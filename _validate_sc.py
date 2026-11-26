@@ -8,6 +8,7 @@ roots = [
     r"C:\odoo-dev\od19_sc\custom_addons\od19_sc_designer",
     r"C:\odoo-dev\od19_sc\custom_addons\od19_sc_ta",
     r"C:\odoo-dev\od19_sc\custom_addons\od19_sc_portal",
+    r"C:\odoo-dev\od19_sc\custom_addons\od19_sc_sd",
 ]
 errors = []
 for root in roots:
