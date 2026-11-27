@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ============================================================ -->
+        <!-- Template 03 (ISO) — หัวเทมเพลต                                 -->
+        <!-- ============================================================ -->
+        <record id="template_iso_03" model="od19.sc.template">
+            <field name="name">ISO Document Control &amp; Compliance Monitoring</field>
+            <field name="code">ISO-03</field>
+            <field name="department">ISO</field>
+            <field name="header_title">ISO Document Control &amp; Compliance Monitoring</field>
+            <field name="header_subtitle">ควบคุมเอกสารคุณภาพและติดตามความสอดคล้องมาตรฐาน ISO (แผนก ISO)</field>
+            <field name="sequence">30</field>
+            <field name="note">เทมเพลต 03 ของ AutoInfo Service Center (ASC) สำหรับแผนก ISO — ควบคุมเอกสารคุณภาพ (Document Control) และติดตามความสอดคล้องมาตรฐาน โดยใช้โมเดล od19.iso.document (ISO Document Control) ปรับแต่งเพิ่มได้จากหน้าจอ Designer</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ① เมนู — จำนวน / ชื่อ / กลุ่มหลัก–ย่อย                          -->
+        <!-- ============================================================ -->
+
+        <!-- กลุ่มหลัก -->
+        <record id="menu_iso_control" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="name">ISO Document Control</field>
+            <field name="sequence">10</field>
+            <field name="menu_type">group</field>
+        </record>
+        <record id="menu_iso_compliance" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="name">Compliance Monitoring</field>
+            <field name="sequence">20</field>
+            <field name="menu_type">group</field>
+        </record>
+        <record id="menu_iso_designer" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="name">Service Designer</field>
+            <field name="sequence">30</field>
+            <field name="menu_type">client</field>
+            <field name="client_tag">od19_sc.designer</field>
+            <field name="group_ids" eval="[(6, 0, [ref('od19_sc_core.group_sc_designer')])]"/>
+        </record>
+
+        <!-- กลุ่มย่อยของ ISO Document Control -->
+        <record id="menu_iso_documents" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="parent_id" ref="menu_iso_control"/>
+            <field name="name">Controlled Documents</field>
+            <field name="sequence">10</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">od19.iso.document</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="menu_iso_categories" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="parent_id" ref="menu_iso_control"/>
+            <field name="name">Document Categories</field>
+            <field name="sequence">20</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">od19.iso.document.category</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="menu_iso_standards" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="parent_id" ref="menu_iso_control"/>
+            <field name="name">ISO Standards</field>
+            <field name="sequence">30</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">od19.iso.standard</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- กลุ่มย่อยของ Compliance Monitoring -->
+        <record id="menu_iso_all_docs" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="parent_id" ref="menu_iso_compliance"/>
+            <field name="name">All Documents</field>
+            <field name="sequence">10</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">od19.iso.document</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="menu_iso_departments" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="parent_id" ref="menu_iso_compliance"/>
+            <field name="name">Departments</field>
+            <field name="sequence">20</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">hr.department</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ② ฟิลด์ / Label / ประเภทข้อมูล                                 -->
+        <!-- ============================================================ -->
+
+        <!-- เอกสารควบคุม (od19.iso.document) -->
+        <record id="fld_doc_review_score" model="od19.sc.field.def">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="mode">create</field>
+            <field name="target_model">od19.iso.document</field>
+            <field name="name">x_iso_review_score</field>
+            <field name="field_description">Review Score</field>
+            <field name="ttype">float</field>
+            <field name="sequence">10</field>
+            <field name="readonly">True</field>
+            <field name="help">คะแนนการตรวจทานเอกสาร — คำนวณโดยสูตร ISO Review Score</field>
+        </record>
+        <record id="fld_doc_risk_level" model="od19.sc.field.def">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="mode">create</field>
+            <field name="target_model">od19.iso.document</field>
+            <field name="name">x_iso_risk_level</field>
+            <field name="field_description">Risk Level</field>
+            <field name="ttype">selection</field>
+            <field name="sequence">20</field>
+            <field name="selection_values">low|Low
+        medium|Medium
+        high|High
+        critical|Critical</field>
+        </record>
+        <record id="fld_doc_compliance_flag" model="od19.sc.field.def">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="mode">create</field>
+            <field name="target_model">od19.iso.document</field>
+            <field name="name">x_iso_compliance_flag</field>
+            <field name="field_description">Compliance Verified</field>
+            <field name="ttype">boolean</field>
+            <field name="sequence">30</field>
+            <field name="help">ทำเครื่องหมายเมื่อเอกสารผ่านการทบทวนความสอดคล้องแล้ว</field>
+        </record>
+        <record id="fld_doc_next_audit" model="od19.sc.field.def">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="mode">create</field>
+            <field name="target_model">od19.iso.document</field>
+            <field name="name">x_iso_next_audit_date</field>
+            <field name="field_description">Next Audit Date</field>
+            <field name="ttype">date</field>
+            <field name="sequence">40</field>
+            <field name="help">วันที่กำหนดตรวจประเมินเอกสารครั้งถัดไป</field>
+        </record>
+        <record id="fld_doc_label" model="od19.sc.field.def">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="mode">create</field>
+            <field name="target_model">od19.iso.document</field>
+            <field name="name">x_iso_doc_label</field>
+            <field name="field_description">Document Label</field>
+            <field name="ttype">char</field>
+            <field name="sequence">50</field>
+            <field name="readonly">True</field>
+        </record>
+
+        <!-- หมวดหมู่เอกสาร (od19.iso.document.category) -->
+        <record id="fld_cat_owner_zone" model="od19.sc.field.def">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="mode">create</field>
+            <field name="target_model">od19.iso.document.category</field>
+            <field name="name">x_iso_owner_zone</field>
+            <field name="field_description">Owner Zone</field>
+            <field name="ttype">selection</field>
+            <field name="sequence">10</field>
+            <field name="selection_values">qa|Quality Assurance
+        qc|Quality Control
+        ohs|Safety &amp; Environment
+        eng|Engineering
+        ops|Operations</field>
+        </record>
+        <record id="fld_cat_review_cycle" model="od19.sc.field.def">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="mode">create</field>
+            <field name="target_model">od19.iso.document.category</field>
+            <field name="name">x_iso_review_cycle_days</field>
+            <field name="field_description">Review Cycle (days)</field>
+            <field name="ttype">integer</field>
+            <field name="sequence">20</field>
+            <field name="help">รอบการตรวจทานมาตรฐานของเอกสารประเภทนี้ (วัน)</field>
+        </record>
+
+        <!-- เปลี่ยน Label ฟิลด์ฐาน (existing) -->
+        <record id="fld_doc_status_label" model="od19.sc.field.def">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="mode">existing</field>
+            <field name="target_model">od19.iso.document</field>
+            <field name="name">status</field>
+            <field name="field_description">Document Lifecycle</field>
+            <field name="ttype">selection</field>
+            <field name="sequence">60</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ③ ดีไซน์ — Liquid Glass design tokens (โทน indigo)             -->
+        <!-- ============================================================ -->
+        <record id="token_primary" model="od19.sc.design.token">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="key">--sc-primary</field>
+            <field name="value">#6366f1</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="token_primary_soft" model="od19.sc.design.token">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="key">--sc-primary-soft</field>
+            <field name="value">rgba(99, 102, 241, 0.14)</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="token_accent" model="od19.sc.design.token">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="key">--sc-accent</field>
+            <field name="value">#f43f5e</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="token_surface" model="od19.sc.design.token">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="key">--sc-surface</field>
+            <field name="value">rgba(255, 255, 255, 0.72)</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="token_surface_strong" model="od19.sc.design.token">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="key">--sc-surface-strong</field>
+            <field name="value">#ffffff</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="token_radius" model="od19.sc.design.token">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="key">--sc-radius</field>
+            <field name="value">14px</field>
+            <field name="sequence">60</field>
+        </record>
+        <record id="token_shadow" model="od19.sc.design.token">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="key">--sc-shadow</field>
+            <field name="value">0 8px 30px rgba(79, 70, 229, 0.12)</field>
+            <field name="sequence">70</field>
+        </record>
+        <record id="token_font" model="od19.sc.design.token">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="key">--sc-font</field>
+            <field name="value">"Inter", "Segoe UI", sans-serif</field>
+            <field name="sequence">80</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ④ การคำนวณ — สูตรคะแนนการตรวจทาน (scheduled)                   -->
+        <!-- ============================================================ -->
+        <record id="formula_review_score" model="od19.sc.formula">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="name">ISO Review Score</field>
+            <field name="target_model">od19.iso.document</field>
+            <field name="target_field">x_iso_review_score</field>
+            <field name="expression">len(record.document_title or "") % 10 + (5 if record.status == "approved" else 0)</field>
+            <field name="trigger">cron</field>
+            <field name="cron_interval_number">1</field>
+            <field name="cron_interval_type">days</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="formula_doc_label" model="od19.sc.formula">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="name">ISO Document Label</field>
+            <field name="target_model">od19.iso.document</field>
+            <field name="target_field">x_iso_doc_label</field>
+            <field name="expression">(record.code or "") + " | " + (record.status or "")</field>
+            <field name="trigger">cron</field>
+            <field name="cron_interval_number">1</field>
+            <field name="cron_interval_type">days</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ⑤ การเชื่อมต่อภายนอก                                          -->
+        <!-- ============================================================ -->
+        <record id="ep_push_docs" model="od19.sc.integration.endpoint">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="name">ISO Legacy API — Document Snapshot</field>
+            <field name="direction">outbound</field>
+            <field name="url">https://example.invalid/iso/api/document-snapshot</field>
+            <field name="method">POST</field>
+            <field name="headers">{"X-Source": "ASC-ISO-03"}</field>
+            <field name="payload_template">{"source": "ASC", "template": "ISO-03", "sample": {"document": "FM-QA-001", "risk": "low"}}</field>
+            <field name="auth_token_param">od19_sc_iso.legacy_api_token</field>
+            <field name="schedule" eval="False"/>
+            <field name="sequence">10</field>
+        </record>
+        <record id="ep_inbound_webhook" model="od19.sc.integration.endpoint">
+            <field name="template_id" ref="template_iso_03"/>
+            <field name="name">ISO Inbound Webhook</field>
+            <field name="direction">inbound</field>
+            <field name="method">POST</field>
+            <field name="schedule" eval="False"/>
+            <field name="sequence">20</field>
+        </record>
+
+    </data>
+</odoo>

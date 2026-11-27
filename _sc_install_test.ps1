@@ -15,9 +15,11 @@ $Log     = Join-Path $Root '_sc_install_test.log'
 
 $addons = @(
     'C:\odoo-dev\od19_sc\custom_addons',
+    'C:\odoo-dev\odoo19\custom_addons',
     "$Root\addons",
     "$Root\odoo\addons",
-    'C:\odoo-dev\odoo19\third_party\oca\helpdesk'
+    'C:\odoo-dev\odoo19\third_party\oca\helpdesk',
+    'C:\odoo-dev\odoo19\third_party\oca\server-backend'
 ) -join ','
 
 $args = @(
