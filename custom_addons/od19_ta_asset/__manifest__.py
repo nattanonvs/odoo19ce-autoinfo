@@ -2,7 +2,7 @@
 {
     "name": "OD19 TA Asset Register (ทะเบียนสินทรัพย์ ATG)",
     "author": "OD19",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Services/After-Sales",
     "summary": "โมดูลเสริมทะเบียนอุปกรณ์ ATG บนฐานมาตรฐาน "
     "(maintenance.equipment + res.partner) ของ Odoo — ไม่เขียนทะเบียนซ้ำ",
@@ -27,6 +27,7 @@ OD19 TA Asset Register (ทะเบียนสินทรัพย์ ATG)
         "mail",
         "maintenance",
         "project",
+        "od19_project_analytic",
     ],
     "data": [
         "security/od19_ta_security.xml",

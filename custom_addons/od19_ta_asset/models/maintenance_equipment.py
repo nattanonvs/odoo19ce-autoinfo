@@ -57,7 +57,12 @@ class MaintenanceEquipment(models.Model):
         help="อุปกรณ์ที่มาแทนที่ชิ้นนี้",
     )
     od19_ta_job_id = fields.Many2one("project.project", string="Source Job")
-    od19_ta_job_no = fields.Char(string="Job No. (legacy)")
+    od19_ta_job_no = fields.Char(
+        related="od19_ta_job_id.job_no",
+        string="Job No.",
+        store=False,
+        help="เลขที่งานที่ดึงมาจาก Source Job โดยตรง — แสดงเท่านั้น ไม่เก็บซ้ำ",
+    )
     od19_ta_model_code = fields.Char(string="Model Code")
     od19_ta_test_date = fields.Date(string="Factory Test Date")
     od19_ta_opt_pressure = fields.Char(string="Option: Pressure")
