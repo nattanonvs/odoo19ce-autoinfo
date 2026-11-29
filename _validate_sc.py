@@ -11,6 +11,7 @@ roots = [
     r"C:\odoo-dev\od19_sc\custom_addons\od19_sc_sd",
     r"C:\odoo-dev\od19_sc\custom_addons\od19_sc_iso",
     r"C:\odoo-dev\od19_sc\custom_addons\od19_sc_hr",
+    r"C:\odoo-dev\od19_sc\custom_addons\od19_sc_finance",
 ]
 errors = []
 for root in roots:
