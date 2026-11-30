@@ -7,10 +7,17 @@
     <template id="od19_pc_card" name="Product Catalog Card">
         <t t-set="labels" t-value="{'industrial': 'Industrial', 'building': 'Building', 'terminal': 'Terminal'}"/>
         <t t-set="img_url" t-value="'/od19_website/static/src/img/products/' + p['img']"/>
-        <article class="od19-pc-card od19-pc-reveal" t-att-data-dept="p['dept']">
+        <t t-set="tag" t-value="p.get('tag')"/>
+        <article class="od19-pc-card od19-pc-reveal" t-att-data-dept="p['dept']" t-att-data-tag="tag or ''">
             <div class="od19-pc-media">
                 <img t-att-src="img_url" t-att-alt="p['name']" loading="lazy"/>
                 <span class="od19-pc-chip" t-esc="labels.get(p['dept'])"/>
+                <span t-if="tag == 'popular'" class="od19-pc-tag od19-pc-tag-popular">
+                    <i class="fa fa-fire" aria-hidden="true"/> Popular
+                </span>
+                <span t-if="tag == 'rare'" class="od19-pc-tag od19-pc-tag-rare">
+                    <i class="fa fa-diamond" aria-hidden="true"/> Rare find
+                </span>
             </div>
             <div class="od19-pc-body">
                 <span class="od19-pc-brand" t-esc="p['brand']"/>
@@ -44,6 +51,8 @@
                 <t t-set="count_building" t-value="len([p for p in products if p['dept'] == 'building'])"/>
                 <t t-set="count_terminal" t-value="len([p for p in products if p['dept'] == 'terminal'])"/>
                 <t t-set="brand_count" t-value="len(set(p['brand'] for p in products))"/>
+                <t t-set="count_popular" t-value="len([p for p in products if p.get('tag') == 'popular'])"/>
+                <t t-set="count_rare" t-value="len([p for p in products if p.get('tag') == 'rare'])"/>
 
                 <!-- Hero -->
                 <section class="od19-pc-hero">
@@ -63,6 +72,7 @@
                             <div class="od19-pc-stat"><strong t-esc="'%d+' % count_all"/><span>Products</span></div>
                             <div class="od19-pc-stat"><strong>3</strong><span>Domains</span></div>
                             <div class="od19-pc-stat"><strong t-esc="brand_count"/><span>Product Brands</span></div>
+                            <div class="od19-pc-stat"><strong t-esc="count_rare"/><span>Rare Finds</span></div>
                         </div>
                         <a href="#od19-pc-catalog" class="od19-pc-hero-btn">
                             Browse Catalog <i class="fa fa-arrow-down"/>
@@ -88,6 +98,17 @@
                         <button type="button" class="od19-pc-pill" data-filter="terminal">
                             <i class="fa fa-tint"/> Terminal
                             <span class="od19-pc-count" t-esc="count_terminal"/>
+                        </button>
+                    </div>
+                    <div class="container od19-pc-filter-inner od19-pc-filter-spotlight">
+                        <span class="od19-pc-filter-label">Spotlight</span>
+                        <button type="button" class="od19-pc-pill od19-pc-pill-popular" data-filter="popular">
+                            <i class="fa fa-fire"/> Popular picks
+                            <span class="od19-pc-count" t-esc="count_popular"/>
+                        </button>
+                        <button type="button" class="od19-pc-pill od19-pc-pill-rare" data-filter="rare">
+                            <i class="fa fa-diamond"/> Rare &amp; hard to find
+                            <span class="od19-pc-count" t-esc="count_rare"/>
                         </button>
                     </div>
                 </div>

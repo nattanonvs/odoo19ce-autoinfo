@@ -3,11 +3,34 @@
     'use strict';
 
     function init() {
-        // Department filter (catalog page only)
+        // Department / spotlight filter (catalog page only)
         var root = document.querySelector('.od19-pc');
         if (root) {
             var pills = root.querySelectorAll('.od19-pc-pill');
             var depts = root.querySelectorAll('.od19-pc-dept');
+            var DEPTS = ['all', 'industrial', 'building', 'terminal'];
+
+            var applyFilter = function (filter) {
+                depts.forEach(function (section) {
+                    var show = true;
+                    if (DEPTS.indexOf(filter) !== -1) {
+                        show = filter === 'all' || section.getAttribute('data-dept') === filter;
+                        section.querySelectorAll('.od19-pc-card').forEach(function (card) {
+                            card.classList.remove('od19-pc-hidden');
+                        });
+                    } else {
+                        // Tag filter (popular / rare): keep only matching cards.
+                        var visible = 0;
+                        section.querySelectorAll('.od19-pc-card').forEach(function (card) {
+                            var match = card.getAttribute('data-tag') === filter;
+                            card.classList.toggle('od19-pc-hidden', !match);
+                            if (match) { visible++; }
+                        });
+                        show = visible > 0;
+                    }
+                    section.classList.toggle('od19-pc-hidden', !show);
+                });
+            };
 
             pills.forEach(function (pill) {
                 pill.addEventListener('click', function () {
@@ -15,10 +38,7 @@
                     pills.forEach(function (p) {
                         p.classList.toggle('active', p === pill);
                     });
-                    depts.forEach(function (section) {
-                        var show = filter === 'all' || section.getAttribute('data-dept') === filter;
-                        section.classList.toggle('od19-pc-hidden', !show);
-                    });
+                    applyFilter(filter);
                 });
             });
         }
