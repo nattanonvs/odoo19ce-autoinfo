@@ -292,3 +292,65 @@ class TestProjectContext(TransactionCase):
         arch = action.search_view_id.get_combined_arch()
         self.assertIn('name="job_no"', arch)
         self.assertIn('name="account_id"', arch)
+
+    # ------------------------------------------------------------------
+    # Linked Project -> analytic distribution on lines (ported from v15
+    # customer_project -> analytic_account_id behaviour)
+    # ------------------------------------------------------------------
+
+    def _create_product(self):
+        return self.env["product.product"].create(
+            {"name": "Consulting Service", "list_price": 100.0}
+        )
+
+    def _create_order_with_line(self, product, analytic_distribution=None):
+        line_vals = {"product_id": product.id, "product_uom_qty": 1.0}
+        if analytic_distribution:
+            line_vals["analytic_distribution"] = analytic_distribution
+        return self.env["sale.order"].create(
+            {
+                "partner_id": self.customer.id,
+                "od19_sale_mode": "one_time",
+                "order_line": [(0, 0, line_vals)],
+            }
+        )
+
+    def test_linked_project_exposes_project_analytic_at_header(self):
+        project = self._create_project("Header Analytic", owner=self.owner)
+        order = self._create_sale_order(project=project)
+        self.assertTrue(project.account_id)
+        self.assertEqual(order.od19_analytic_account_id, project.account_id)
+
+    def test_linked_project_fills_analytic_on_lines(self):
+        project = self._create_project("Fill Analytic", owner=self.owner)
+        product = self._create_product()
+        order = self._create_order_with_line(product)
+        order.od19_project_id = project.id
+
+        self.assertTrue(project.account_id)
+        self.assertEqual(
+            order.order_line.analytic_distribution,
+            {str(project.account_id.id): 100},
+        )
+
+    def test_linked_project_overwrites_existing_line_analytic(self):
+        """Selecting a Linked Project overwrites the analytic on every line,
+        matching the Odoo 15 behaviour."""
+        project = self._create_project("Overwrite Analytic", owner=self.owner)
+        product = self._create_product()
+        other_analytic = self.env["account.analytic.account"].create(
+            {"name": "Other Analytic", "plan_id": project.account_id.plan_id.id}
+        )
+        order = self._create_order_with_line(
+            product, {str(other_analytic.id): 100}
+        )
+        self.assertEqual(
+            order.order_line.analytic_distribution,
+            {str(other_analytic.id): 100},
+        )
+
+        order.od19_project_id = project.id
+        self.assertEqual(
+            order.order_line.analytic_distribution,
+            {str(project.account_id.id): 100},
+        )

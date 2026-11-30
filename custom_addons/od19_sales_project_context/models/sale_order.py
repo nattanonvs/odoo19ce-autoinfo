@@ -30,6 +30,14 @@ class SaleOrder(models.Model):
         help="Job number of the linked project. Non-stored but searchable, so "
              "orders can be found directly by job number.",
     )
+    od19_analytic_account_id = fields.Many2one(
+        "account.analytic.account",
+        string="Analytic Account",
+        related="od19_project_id.account_id",
+        readonly=True,
+        help="Analytic account carried by the linked project. Read-only "
+             "mirror of the project account that the order lines are booked to.",
+    )
 
     @api.onchange("od19_project_id")
     def _onchange_od19_project_id(self):
