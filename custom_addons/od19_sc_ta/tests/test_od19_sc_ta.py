@@ -17,7 +17,7 @@ class TestOd19ScTa(TransactionCase):
         self.assertEqual(tpl.code, "TA-01")
         self.assertEqual(tpl.department, "TA")
         self.assertEqual(tpl.header_title, "TA Service & Equipment Workload Monitoring")
-        self.assertEqual(len(tpl.menu_node_ids), 8)
+        self.assertEqual(len(tpl.menu_node_ids), 7)
         self.assertEqual(len(tpl.field_def_ids), 8)
         self.assertEqual(len(tpl.design_token_ids), 8)
         self.assertEqual(len(tpl.formula_ids), 2)
@@ -25,7 +25,7 @@ class TestOd19ScTa(TransactionCase):
 
     def test_menu_tree_has_parents_and_children(self):
         groups = self.template.menu_node_ids.filtered(lambda n: not n.parent_id)
-        self.assertEqual(len(groups), 3)
+        self.assertEqual(len(groups), 2)
         child = self.template.menu_node_ids.filtered(lambda n: n.name == "Equipment Register")
         self.assertEqual(child.target_model, "maintenance.equipment")
         self.assertEqual(child.parent_id.name, "TA Service")
@@ -35,9 +35,16 @@ class TestOd19ScTa(TransactionCase):
         for node in self.template.menu_node_ids:
             self.assertTrue(node.ir_menu_id, "menu node %s not materialized" % node.name)
             self.assertTrue(node.ir_menu_id.exists())
+        # Designer lives once under the root — not duplicated per template.
         designer = self.template.menu_node_ids.filtered(lambda n: n.menu_type == "client")
-        self.assertEqual(len(designer), 1)
-        self.assertEqual(designer.client_tag, "od19_sc.designer")
+        self.assertFalse(designer)
+        # Top-level work menus hang under a single department menu below the root.
+        dept_menu = self.template.department_menu_id
+        self.assertTrue(dept_menu.exists())
+        self.assertEqual(dept_menu.parent_id, self.env.ref("od19_sc_core.menu_od19_sc_root"))
+        root_nodes = self.template.menu_node_ids.filtered(lambda n: not n.parent_id)
+        for node in root_nodes:
+            self.assertEqual(node.ir_menu_id.parent_id, dept_menu)
 
     def test_apply_materializes_new_fields(self):
         self.template.action_apply()
