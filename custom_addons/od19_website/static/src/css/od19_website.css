@@ -3138,3 +3138,215 @@ a.od19-room-tile:focus {
     margin: 6px 0 14px;
 }
 
+/* ============================================================
+   Product catalog — Popular / Rare spotlight
+   ============================================================ */
+/* Individual cards can be hidden by the spotlight (tag) filter */
+.od19-pc-card.od19-pc-hidden { display: none; }
+
+.od19-pc-tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 30px;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 16px rgba(42, 26, 26, 0.22);
+}
+.od19-pc-tag-popular {
+    background: linear-gradient(135deg, rgba(243, 146, 0, 0.96), rgba(255, 180, 60, 0.96));
+    box-shadow: 0 6px 16px rgba(243, 146, 0, 0.38);
+}
+.od19-pc-tag-rare {
+    background: linear-gradient(135deg, rgba(59, 69, 83, 0.96), rgba(124, 133, 146, 0.96));
+    box-shadow: 0 6px 16px rgba(59, 69, 83, 0.38);
+}
+
+/* Spotlight row inside the sticky filter bar */
+.od19-pc-filter-spotlight {
+    align-items: center;
+    padding-top: 0;
+    border-top: 1px solid #f0e6e6;
+    margin-top: -2px;
+}
+.od19-pc-filter-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #b3a3a3;
+    margin-right: 4px;
+}
+.od19-pc-pill-popular:hover { border-color: var(--od19-secondary); color: #d97f00; }
+.od19-pc-pill-popular.active {
+    background: linear-gradient(135deg, #f39200, #ffb43c);
+    border-color: #f39200;
+    box-shadow: 0 8px 20px rgba(243, 146, 0, 0.32);
+}
+.od19-pc-pill-rare:hover { border-color: #6b7480; color: #4a5361; }
+.od19-pc-pill-rare.active {
+    background: linear-gradient(135deg, #3b4553, #6b7480);
+    border-color: #6b7480;
+    box-shadow: 0 8px 20px rgba(59, 69, 83, 0.32);
+}
+
+/* ============================================================
+   About — detailed growth timeline
+   ============================================================ */
+.od19-tl-item {
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.74));
+    border: 1px solid rgba(158, 36, 36, 0.10);
+    border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                0 8px 22px rgba(42, 26, 26, 0.06);
+}
+.od19-tl-item::before { top: 18px; }
+.od19-tl-points {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 7px;
+}
+.od19-tl-points li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 0.88rem;
+    color: #6f6565;
+    line-height: 1.5;
+}
+.od19-tl-points li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--od19-secondary);
+    box-shadow: 0 0 0 3px rgba(243, 146, 0, 0.16);
+}
+
+/* ============================================================
+   Liquid Glass layer
+   Gloss + translucency + light motion.
+   Only transform / opacity are animated (GPU-friendly) and every
+   new animation is disabled under prefers-reduced-motion.
+   ============================================================ */
+#top_header {
+    background: linear-gradient(135deg,
+                rgba(107, 21, 21, 0.86) 0%,
+                rgba(158, 36, 36, 0.78) 52%,
+                rgba(138, 31, 31, 0.86) 100%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
+                0 8px 30px rgba(107, 21, 21, 0.30);
+}
+.od19-pc-filter {
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+}
+
+/* Glass panels sitting on the dark hero — where translucency shows best */
+.od19-pc-hero-stats .od19-pc-stat,
+.od19-hero-facts li {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    backdrop-filter: blur(8px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.od19-eyebrow {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+/* Glassy specular sheen baked into the light cards (static, cheap) */
+.od19-pc-card,
+.od19-cap-card,
+.od19-service-card,
+.od19-portal-card,
+.od19-contact-card,
+.od19-value,
+.od19-pc-cta-box,
+.od19-day-card,
+.od19-booking-panel {
+    background-image:
+        radial-gradient(130% 90% at 14% -10%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 58%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.80));
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                inset 0 -1px 0 rgba(158, 36, 36, 0.05),
+                0 12px 32px rgba(42, 26, 26, 0.08);
+}
+.od19-pc-card:hover,
+.od19-cap-card:hover,
+.od19-service-card:hover,
+.od19-portal-card:hover {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1),
+                0 22px 48px rgba(42, 26, 26, 0.14);
+}
+
+/* Hover gloss sweep on the product cards (transform only) */
+.od19-pc-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 42%,
+                rgba(255, 255, 255, 0.5) 50%, transparent 58%);
+    transform: translateX(-130%);
+    opacity: 0;
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+.od19-pc-card:hover::after {
+    transform: translateX(130%);
+    opacity: 1;
+}
+
+/* Slow ambient light drift behind the heroes (transform only) */
+.od19-page-hero::after,
+.od19-hero::after {
+    content: "";
+    position: absolute;
+    inset: -30% -15%;
+    background: radial-gradient(600px 300px at 70% 30%, rgba(255, 255, 255, 0.10), transparent 70%);
+    transform: translate3d(-6%, 0, 0);
+    animation: od19-ambient 14s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+@keyframes od19-ambient {
+    0%, 100% { transform: translate3d(-6%, 0, 0); }
+    50% { transform: translate3d(6%, 3%, 0); }
+}
+.od19-page-hero,
+.od19-hero {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .od19-page-hero::after,
+    .od19-hero::after { animation: none; }
+    .od19-pc-card::after { display: none; }
+}
+
