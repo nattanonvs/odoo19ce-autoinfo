@@ -38,6 +38,11 @@ OD19 Service Center Config Engine (ASC)
         "views/od19_sc_views.xml",
         "views/od19_sc_menus.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "od19_sc_core/static/src/js/*.js",
+        ],
+    },
     "installable": True,
     "application": True,
     "license": "LGPL-3",

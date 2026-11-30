@@ -80,6 +80,17 @@ class TestOd19ScCore(TransactionCase):
         self.assertTrue(asset)
         self.assertEqual(asset.bundle, "web.assets_backend")
 
+    def test_theme_css_scopes_tokens_per_department(self):
+        template = self._make_template()  # department "QA"
+        self.env["od19.sc.design.token"].create({
+            "template_id": template.id,
+            "key": "--sc-primary",
+            "value": "#123456",
+        })
+        css = template._build_theme_css()
+        self.assertIn('[data-sc-dept="QA"]', css)
+        self.assertIn("--sc-primary: #123456;", css)
+
     def test_field_def_creates_manual_field(self):
         template = self._make_template()
         field_def = self.env["od19.sc.field.def"].create({

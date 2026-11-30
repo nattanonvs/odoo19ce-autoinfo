@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Menu Engine — สร้าง/แก้เมนูจากข้อมูล (tree) ผ่าน ir.ui.menu + ir.actions.*"""
+import json
 import logging
 
 from odoo import fields, models, _
@@ -42,11 +43,17 @@ class Od19ScMenuNode(models.Model):
         if not menu or not menu.exists():
             menu = self.env["ir.ui.menu"].create({"name": self.name})
             self.ir_menu_id = menu.id
+        if self.parent_id:
+            parent_id = self.parent_id.ir_menu_id.id or False
+        else:
+            # เมนูระดับบนสุดของเทมเพลต → เกาะใต้เมนูชั้น 'แผนก' ใต้รากกลาง
+            # (กันไม่ให้กระจายเป็นรากหลายอันบน navbar)
+            parent_id = self.template_id._department_parent().id or False
         vals = {
             "name": self.name,
             "sequence": self.sequence,
             "active": self.active,
-            "parent_id": self.parent_id.ir_menu_id.id or False,
+            "parent_id": parent_id,
         }
         action_ref = self._materialize_action()
         if action_ref is not False:
@@ -62,6 +69,10 @@ class Od19ScMenuNode(models.Model):
             model = "ir.actions.act_window"
             vals = {"name": self.name, "res_model": self.target_model,
                     "view_mode": self.view_mode or "list,form"}
+            dept = (self.template_id.department or "").strip()
+            if dept:
+                # ให้ front-end รู้ว่ากำลังอยู่ในบริบทแผนกใด → scope ธีมต่อแผนก
+                vals["context"] = json.dumps({"sc_dept": dept})
         elif self.menu_type == "url" and self.target_url:
             model = "ir.actions.act_url"
             vals = {"name": self.name, "url": self.target_url, "target": "self"}

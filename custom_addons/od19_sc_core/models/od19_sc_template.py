@@ -34,6 +34,10 @@ class Od19ScTemplate(models.Model):
     integration_ids = fields.One2many("od19.sc.integration.endpoint", "template_id")
     revision_ids = fields.One2many("od19.sc.revision", "template_id")
 
+    department_menu_id = fields.Many2one(
+        "ir.ui.menu", string="Department Menu", readonly=True, ondelete="set null",
+        help="เมนูชั้น 'แผนก' ใต้ราก Service Center — เป็นที่เกาะของเมนูงานทุกตัว")
+
     menu_node_count = fields.Integer(compute="_compute_counts")
     field_def_count = fields.Integer(compute="_compute_counts")
     design_token_count = fields.Integer(compute="_compute_counts")
@@ -198,9 +202,34 @@ class Od19ScTemplate(models.Model):
     # ------------------------------------------------------------------
     # Materializers
     # ------------------------------------------------------------------
+    def _department_parent(self):
+        """คืนเมนูชั้น 'แผนก' ใต้ราก Service Center (สร้าง/reuse แบบ idempotent).
+
+        ทุกเมนูงานระดับบนสุดของเทมเพลตจะเกาะใต้เมนูนี้ เพื่อไม่ให้กระจายเป็น
+        รากหลายอันบน navbar — โครงที่ได้คือ ราก → แผนก → งาน → action
+        """
+        self.ensure_one()
+        root = self.env.ref("od19_sc_core.menu_od19_sc_root", raise_if_not_found=False)
+        label = self.department or self.name or _("Service Center")
+        menu = self.department_menu_id
+        if menu and menu.exists():
+            vals = {"name": label, "sequence": self.sequence}
+            if root and menu.parent_id.id != root.id:
+                vals["parent_id"] = root.id
+            menu.write(vals)
+            return menu
+        vals = {"name": label, "sequence": self.sequence}
+        if root:
+            vals["parent_id"] = root.id
+        menu = self.env["ir.ui.menu"].create(vals)
+        self.department_menu_id = menu.id
+        return menu
+
     def _materialize_menu(self):
         self.ensure_one()
         nodes = self.menu_node_ids.filtered(lambda n: n.active)
+        if any(not node.parent_id for node in nodes):
+            self._department_parent()
         ordered, seen = [], set()
 
         def visit(node):
@@ -251,16 +280,39 @@ class Od19ScTemplate(models.Model):
             self.env["ir.asset"].create(asset_vals)
         self.env.registry.clear_cache("assets")
 
-    def _build_theme_css(self):
-        tokens = self.env["od19.sc.design.token"].search([("template_id.active", "=", True)])
+    def _theme_tokens_block(self, indent="    "):
+        """บรรทัด CSS ของ design token ทั้งหมดในเทมเพลตนี้."""
+        self.ensure_one()
         lines = []
-        for token in tokens.sorted(lambda t: (t.template_id.sequence, t.sequence, t.id)):
+        for token in self.design_token_ids.sorted(lambda t: (t.sequence, t.id)):
             key = token.key if token.key.startswith("--") else "--%s" % token.key
-            lines.append("  %s: %s;" % (key, token.value))
-        css = ":root {\n%s\n}\n" % "\n".join(lines)
-        for tpl in self.search([("active", "=", True)], order="sequence, id"):
-            if tpl.header_title:
-                css += "\n.o_main_navbar .od19-sc-brand::after { content: \"%s\"; }\n" % tpl.header_title
+            lines.append("%s%s: %s;" % (indent, key, token.value))
+        return "\n".join(lines)
+
+    def _build_theme_css(self):
+        """สร้าง CSS โดยแยก scope ต่อแผนก เพื่อไม่ให้ token ชื่อซ้ำทับกัน.
+
+        ``:root`` ใช้ค่าของเทมเพลตแรกเป็นค่ากลาง (fallback) แล้วแต่ละแผนก
+        จะ override ผ่าน ``[data-sc-dept="<แผนก>"]`` ซึ่งถูกตั้งโดย JS hook
+        ตาม action ที่เปิดอยู่
+        """
+        templates = self.search([("active", "=", True)], order="sequence, id")
+        default_tpl = templates.filtered(lambda t: t.design_token_ids)[:1]
+        blocks = []
+        if default_tpl:
+            blocks.append(":root {\n%s\n}" % default_tpl._theme_tokens_block())
+        for tpl in templates:
+            dept = (tpl.department or "").strip()
+            if dept and tpl.design_token_ids:
+                blocks.append('[data-sc-dept="%s"] {\n%s\n}' % (dept, tpl._theme_tokens_block()))
+        css = "\n".join(blocks)
+        if default_tpl and default_tpl.header_title:
+            css += '\n.o_main_navbar .od19-sc-brand::after { content: "%s"; }\n' % default_tpl.header_title
+        for tpl in templates:
+            dept = (tpl.department or "").strip()
+            if dept and tpl.header_title:
+                css += ('\n[data-sc-dept="%s"] .o_main_navbar .od19-sc-brand::after '
+                        '{ content: "%s"; }\n' % (dept, tpl.header_title))
         return css
 
     def _materialize_formula(self):
