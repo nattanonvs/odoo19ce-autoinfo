@@ -104,7 +104,7 @@
             <xpath expr="//div[hasclass('o_project_kanban_body')]" position="before">
                 <div class="od19-kanban-project-meta text-muted small mb-1">
                     <div class="text-truncate" t-if="record.job_no.raw_value">
-                        <span class="fw-semibold">Job Number:</span> <field name="job_no"/>
+                        <span class="fw-semibold">Project Job No:</span> <field name="job_no"/>
                     </div>
                     <div class="text-truncate">
                         <span class="fw-semibold">Project Name:</span> <field name="name"/>
