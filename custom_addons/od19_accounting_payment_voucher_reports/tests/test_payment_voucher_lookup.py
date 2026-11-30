@@ -204,3 +204,84 @@ class TestVoucherRetrospectiveLookup(AccountTestInvoicingCommon):
         payment.od19_source_move_ids = False
         self.assertFalse(payment.od19_source_move_ids)
 
+
+@tagged("post_install", "-at_install")
+class TestJobNoSearchAndGroup(AccountTestInvoicingCommon):
+    """The register must be able to search and group payments by Job No.
+
+    Job No. is a stored label on the payment, derived from the analytic
+    account of the source bill. The derivation itself is skipped when the
+    ``project`` modules are absent (the report module stays decoupled).
+    """
+
+    def _skip_if_no_job_no_field(self):
+        project_model = self.env.get("project.project")
+        if project_model is None or "job_no" not in project_model._fields:
+            self.skipTest("project.project.job_no is not available")
+
+    def _payment_on_job(self, job_no):
+        # The test user is an accountant, not a project manager, so create the
+        # job with sudo; the derivation under test still runs as the user.
+        project = (
+            self.env["project.project"]
+            .sudo()
+            .create({"name": job_no, "job_no": job_no})
+        )
+        bill = self.init_invoice(
+            "in_invoice",
+            partner=self.partner_a,
+            invoice_date="2016-01-01",
+            post=False,
+            amounts=[1000.0],
+        )
+        bill.invoice_line_ids.analytic_distribution = {
+            str(project.account_id.id): 100
+        }
+        # Thai localisation refuses to post a purchase bill without tax invoice
+        # data, so fill it in like the other helpers in this file.
+        bill.tax_invoice_ids.write(
+            {"tax_invoice_number": "TEST-TAX-001", "tax_invoice_date": "2016-01-01"}
+        )
+        bill.action_post()
+        payment = self.env["account.payment"].create(
+            {
+                "payment_type": "outbound",
+                "partner_type": "supplier",
+                "partner_id": self.partner_a.id,
+                "amount": 1000.0,
+                "journal_id": self.company_data["default_journal_bank"].id,
+                "date": "2016-01-01",
+            }
+        )
+        payment.od19_source_move_ids = bill
+        return payment
+
+    def test_job_no_is_stored_so_it_can_be_searched_and_grouped(self):
+        # A non-stored field cannot be used in a domain or a group-by clause,
+        # so the column has to exist on the payment.
+        self.assertTrue(self.env["account.payment"]._fields["od19_job_no"].store)
+
+    def test_job_no_is_derived_from_source_bill(self):
+        self._skip_if_no_job_no_field()
+        payment = self._payment_on_job("JOB-SG-001")
+        self.assertEqual(payment.od19_job_no, "JOB-SG-001")
+
+    def test_payment_searchable_by_job_no(self):
+        self._skip_if_no_job_no_field()
+        payment = self._payment_on_job("JOB-SG-002")
+        found = self.env["account.payment"].search(
+            [("od19_job_no", "=", "JOB-SG-002")]
+        )
+        self.assertIn(payment, found)
+
+    def test_payment_groupable_by_job_no(self):
+        self._skip_if_no_job_no_field()
+        payment = self._payment_on_job("JOB-SG-003")
+        groups = self.env["account.payment"]._read_group(
+            [("id", "=", payment.id)], ["od19_job_no"], ["__count"]
+        )
+        self.assertEqual(
+            [(job_no, count) for job_no, count in groups],
+            [("JOB-SG-003", 1)],
+        )
+
