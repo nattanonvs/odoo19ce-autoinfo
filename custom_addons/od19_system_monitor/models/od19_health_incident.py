@@ -17,6 +17,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
+from odoo.tools import sql
 
 from .od19_health_common import (
     NOTIFY_EVENT_ALERT,
@@ -118,10 +119,38 @@ class Od19HealthIncident(models.Model):
         for incident in self:
             incident.ai_triage_enabled = enabled
 
-    _fingerprint_open_unique = models.Constraint(
-        "unique(fingerprint, state)",
+    # partial unique index: บังคับเฉพาะเหตุที่ยัง "เปิดอยู่" (open/acknowledged/snoozed)
+    # ห้ามใช้ unique(fingerprint, state) แบบเต็ม เพราะจะทำให้มีหลายแถวที่เป็น closed
+    # ด้วย fingerprint เดียวกันไม่ได้ -> auto-resolve (ปิดเหตุ) จะชน unique ทันที
+    _fingerprint_open_unique = models.UniqueIndex(
+        "(fingerprint, state) WHERE state IN ('open', 'acknowledged', 'snoozed')",
         "ต้องมีเหตุการณ์ที่เปิดอยู่เพียง 1 รายการต่อ fingerprint เดียวกัน",
     )
+
+    def init(self):
+        """ย้าย index ``fingerprint_open_unique`` จาก unique เต็ม (fingerprint, state)
+        ให้เป็น partial unique เฉพาะสถานะเปิด.
+
+        * ถ้าเจอ index แบบเดิม (unique เต็ม ไม่มี WHERE) -> ลบแล้วสร้าง partial ใหม่
+        * ถ้ายังไม่มี index หรือเป็น partial อยู่แล้ว -> ไม่ทำอะไร (ปล่อยให้ _auto_init จัดการ)
+        """
+        super().init()
+        cr = self.env.cr
+        indexname = "od19_health_incident_fingerprint_open_unique"
+        indexdef, _comment = sql.index_definition(cr, indexname)
+        if indexdef and "WHERE" not in indexdef.upper():
+            # index เดิมสร้างด้วย models.Constraint("unique(...)") = PostgreSQL UNIQUE CONSTRAINT
+            # จึงต้อง DROP CONSTRAINT (DROP INDEX จะล้มเหลว เพราะ constraint พึ่ง index นี้อยู่)
+            sql.drop_constraint(cr, self._table, indexname)
+            sql.create_index(
+                cr,
+                indexname,
+                self._table,
+                ["fingerprint", "state"],
+                unique=True,
+                where="state IN ('open', 'acknowledged', 'snoozed')",
+                comment=self._fingerprint_open_unique.get_definition(self.pool),
+            )
 
     # ------------------------------------------------------------------
     # compute
