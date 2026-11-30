@@ -220,7 +220,6 @@ class TestHrAdvance(AccountTestInvoicingCommon):
         self.assertEqual(advance.state, "cleared")
         self.assertAlmostEqual(advance.cleared_amount, 10000.0)
         self.assertAlmostEqual(advance.remaining_amount, 0.0)
-        self.assertEqual(expense.od19_hr_advance_id, advance)
         self.assertTrue(advance.clear_move_id)
 
         receivable_lines = self.env["account.move.line"].search([

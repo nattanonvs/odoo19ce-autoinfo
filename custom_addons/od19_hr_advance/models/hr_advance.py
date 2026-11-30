@@ -123,11 +123,6 @@ class Od19HrAdvance(models.Model):
         compute="_compute_remaining_amount",
         store=True,
     )
-    hr_expense_ids = fields.One2many(
-        "hr.expense",
-        "od19_hr_advance_id",
-        string="Cleared Expenses",
-    )
     company_id = fields.Many2one(
         "res.company",
         string="Company",
