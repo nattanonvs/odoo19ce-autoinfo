@@ -114,7 +114,7 @@ class TestProjectAnalytic(TransactionCase):
         )
         self.assertEqual(
             project.account_id.od19_project_ref,
-            "JOB-2026-043 · Airport Expansion",
+            "JOB-2026-043 : Airport Expansion",
         )
 
     def test_action_create_analytic_links_missing_project(self):
