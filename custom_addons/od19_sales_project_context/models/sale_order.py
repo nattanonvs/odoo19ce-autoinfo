@@ -14,12 +14,12 @@ class SaleOrder(models.Model):
     )
     od19_project_id = fields.Many2one(
         "project.project",
-        string="Linked Project",
+        string="Customer Project",
         tracking=True,
     )
     od19_project_owner_id = fields.Many2one(
         "res.partner",
-        string="Project Owner",
+        string="Project (end-user)",
         tracking=True,
     )
 
