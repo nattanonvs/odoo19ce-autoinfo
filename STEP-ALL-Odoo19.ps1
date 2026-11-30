@@ -12,7 +12,7 @@
     ทุกขั้นตอนเรียกเป็น process แยก ถ้าขั้นใดล้มเหลวจะหยุดทันที (ไม่ไปต่อ)
     ไม่แตะ STEP-4 (backup) เพราะเป็นงานตามตารางเวลารายเดือน ไม่ใช่ส่วนของ start
 
-    ข้อกำหนดของโปรเจกต์: ใช้ฐานข้อมูลเดียวคือ odoo19_pdev เท่านั้น
+    ข้อกำหนดของโปรเจกต์: ให้บริการฐานข้อมูล odoo19_pdev (ค่าเริ่มต้น), odoo19_puat และ odoo19_hist
 
 .EXAMPLE
     # ใช้งานปกติ: pull โค้ด -> update -> start
@@ -67,7 +67,7 @@ function Invoke-StepScript([string]$Path, [string[]]$Arguments) {
 try {
     Write-Host "========================================" -ForegroundColor Cyan
     Write-Host "  STEP-ALL : ครบกระบวนการ Odoo 19" -ForegroundColor Cyan
-    Write-Host "  Database : odoo19_pdev" -ForegroundColor Cyan
+    Write-Host "  Database : odoo19_pdev (ค่าเริ่มต้น) | odoo19_puat | odoo19_hist" -ForegroundColor Cyan
     Write-Host "========================================" -ForegroundColor Cyan
 
     # ---------- 0. git ----------

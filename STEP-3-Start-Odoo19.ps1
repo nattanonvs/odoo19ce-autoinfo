@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     รวมสคริปต์ start ทั้งหมดไว้ที่เดียว (แทน start_odoo.ps1 และ start-odoo19.bat ที่ยกเลิกไปแล้ว)
-    ก่อนเริ่มระบบจะเคลียร์ทุก process / service / database session ที่ "ไม่ตรง" รูปแบบ odoo19_p*
+    ก่อนเริ่มระบบจะเคลียร์ทุก process / service / database session ที่ "ไม่ตรง" รูปแบบ odoo19_pdev / odoo19_puat / odoo19_hist
     เพราะ Odoo server หรือ connection ที่ค้างอยู่บนฐานข้อมูลอื่นเป็นสาเหตุหลักที่ทำให้เครื่องค้าง
 
     ขั้นตอน:
@@ -14,7 +14,7 @@
       [4/5] เริ่ม Nginx (port 80)
       [5/5] อัปเดต Cloudflare DDNS
 
-    ข้อกำหนดของโปรเจกต์: ใช้ฐานข้อมูลเดียวคือ odoo19_pdev เท่านั้น
+    ข้อกำหนดของโปรเจกต์: ให้บริการฐานข้อมูล odoo19_pdev, odoo19_puat และ odoo19_hist
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\STEP-3-Start-Odoo19.ps1
@@ -31,7 +31,7 @@ $ErrorActionPreference = "Continue"   # ทำงานกับ service/process
 
 # ===================== ค่าคงที่ของโปรเจกต์ =====================
 $Root       = $PSScriptRoot
-$TargetDb   = "^odoo19_p"                          # รูปแบบ DB ที่อนุญาต (regex: ขึ้นต้นด้วย odoo19_p)
+$TargetDb   = "^odoo19_(pdev|puat|hist)$"                          # รูปแบบ DB ที่อนุญาต (regex: pdev/puat/hist)
 $PgService  = "postgresql-x64-16"                  # PostgreSQL service เดียวที่เก็บไว้
 $Config     = Join-Path $Root "odoo.conf"
 $OdooLog    = Join-Path $Root "odoo_server.log"
