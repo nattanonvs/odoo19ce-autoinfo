@@ -204,7 +204,7 @@
     }
 
     .o_sc_modal_body {
-        width: min(760px, 96vw);
+        width: calc(min(760px, 96vw));
         background: #fff;
         border-radius: 10px;
         padding: 16px 20px;
