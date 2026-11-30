@@ -56,7 +56,13 @@ class MaintenanceEquipment(models.Model):
         string="Replaced By",
         help="อุปกรณ์ที่มาแทนที่ชิ้นนี้",
     )
-    od19_ta_job_id = fields.Many2one("project.project", string="Source Job")
+    od19_ta_job_id = fields.Many2one(
+        "project.project",
+        string="Source Job",
+        help="งานต้นทาง (project.project) ที่อุปกรณ์นี้ผูกอยู่ — "
+        "พิมพ์เลขที่งานหรือชื่อโปรเจกต์เพื่อค้นหา และเลือกจากรายการที่มีอยู่ "
+        "(ไม่สร้างโปรเจกต์ใหม่จากช่องนี้)",
+    )
     od19_ta_job_no = fields.Char(
         related="od19_ta_job_id.job_no",
         string="Job No.",
@@ -85,3 +91,15 @@ class MaintenanceEquipment(models.Model):
                 and equipment.od19_ta_tank_id.plant_id != equipment.od19_ta_plant_id
             ):
                 equipment.od19_ta_tank_id = False
+
+    def action_open_source_job(self):
+        """Smart button: เปิดโปรเจกต์ (Source Job) ที่อุปกรณ์นี้ผูกอยู่."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.od19_ta_job_id.display_name,
+            "res_model": "project.project",
+            "res_id": self.od19_ta_job_id.id,
+            "view_mode": "form",
+            "target": "current",
+        }
