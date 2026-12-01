@@ -126,3 +126,27 @@ class TestProjectAnalytic(TransactionCase):
         project.action_od19_create_analytic()
         self.assertTrue(project.account_id)
         self.assertEqual(project.account_id.code, "JOB-2026-044")
+
+    def test_display_name_shows_job_no_and_name(self):
+        project = self.env["project.project"].create(
+            {"name": "Tower A", "job_no": "JOB-2026-901"}
+        )
+        self.assertEqual(project.display_name, "(JOB-2026-901) Tower A")
+
+    def test_display_name_falls_back_to_name_without_job_no(self):
+        project = self.env["project.project"].create({"name": "No Job Project"})
+        self.assertEqual(project.display_name, "No Job Project")
+
+    def test_name_search_matches_project_by_job_no(self):
+        project = self.env["project.project"].create(
+            {"name": "Tower A", "job_no": "JOB-2026-902"}
+        )
+        results = self.env["project.project"].name_search("JOB-2026-902")
+        self.assertIn((project.id, "(JOB-2026-902) Tower A"), results)
+
+    def test_name_search_matches_project_by_name(self):
+        project = self.env["project.project"].create(
+            {"name": "Marina Bay", "job_no": "JOB-2026-903"}
+        )
+        results = self.env["project.project"].name_search("Marina Bay")
+        self.assertIn((project.id, "(JOB-2026-903) Marina Bay"), results)

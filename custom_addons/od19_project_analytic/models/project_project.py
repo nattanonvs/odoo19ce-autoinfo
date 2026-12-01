@@ -5,6 +5,10 @@ from odoo.exceptions import ValidationError
 class ProjectProject(models.Model):
     _inherit = "project.project"
 
+    # Let the many2one autocomplete match a project by its job number as well
+    # as its name (searching display_name goes through these fields).
+    _rec_names_search = ["job_no", "name"]
+
     job_no = fields.Char(
         string="Project Job No",
         copy=False,
@@ -53,6 +57,24 @@ class ProjectProject(models.Model):
         "unique(job_no)",
         "Job Number must be unique.",
     )
+
+    @api.depends("job_no", "name")
+    def _compute_display_name(self):
+        """Render every project reference as '(Job No) Project Name'.
+
+        The web client renders and searches relational fields through
+        display_name, so overriding it here updates every many2one dropdown
+        that links to project.project (sale, purchase, analytic, delivery,
+        ...) at once. Combined with ``_rec_names_search`` it also lets users
+        find a project by its job number, not only by its name.
+        """
+        for project in self:
+            if project.job_no:
+                project.display_name = (
+                    f"({project.job_no}) {project.name or ''}".rstrip()
+                )
+            else:
+                project.display_name = project.name or ""
 
     @api.constrains("job_no")
     def _check_job_no_uniqueness(self):
