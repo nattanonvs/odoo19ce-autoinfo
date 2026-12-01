@@ -5,13 +5,18 @@
     <!-- Product Catalog — single card renderer                         -->
     <!-- ============================================================ -->
     <template id="od19_pc_card" name="Product Catalog Card">
-        <t t-set="labels" t-value="{'industrial': 'Industrial', 'building': 'Building', 'terminal': 'Terminal'}"/>
+        <t t-set="group_labels" t-value="website.od19_group_labels()"/>
+        <t t-set="dept_labels" t-value="{'industrial': 'Industrial', 'building': 'Building', 'terminal': 'Terminal'}"/>
         <t t-set="img_url" t-value="'/od19_website/static/src/img/products/' + p['img']"/>
         <t t-set="tag" t-value="p.get('tag')"/>
-        <article class="od19-pc-card od19-pc-reveal" t-att-data-dept="p['dept']" t-att-data-tag="tag or ''">
+        <t t-set="chip" t-value="group_labels.get(p.get('group')) or dept_labels.get(p['dept'])"/>
+        <article class="od19-pc-card od19-pc-reveal"
+                 t-att-data-dept="p['dept']"
+                 t-att-data-group="p.get('group') or ''"
+                 t-att-data-tag="tag or ''">
             <div class="od19-pc-media">
                 <img t-att-src="img_url" t-att-alt="p['name']" loading="lazy"/>
-                <span class="od19-pc-chip" t-esc="labels.get(p['dept'])"/>
+                <span class="od19-pc-chip" t-esc="chip"/>
                 <span t-if="tag == 'popular'" class="od19-pc-tag od19-pc-tag-popular">
                     <i class="fa fa-fire" aria-hidden="true"/> Popular
                 </span>
@@ -42,17 +47,19 @@
         <t t-call="website.layout">
             <div id="wrap" class="od19-pc oe_structure">
 
-                <!-- SP4: catalog is served from website.od19_products() so the
-                     grid, the filter counts and the service-page cross-links
-                     all read from one source of truth. -->
+                <!-- The catalog and its group definitions are served from
+                     website.od19_products() / website.od19_product_groups() so
+                     the grid, the filter counts, the group index and the
+                     service-page cross-links all read from one source. -->
                 <t t-set="products" t-value="website.od19_products()"/>
+                <t t-set="groups" t-value="website.od19_product_groups()"/>
+                <t t-set="departments" t-value="website.od19_departments()"/>
+                <t t-set="dept_map" t-value="{d['key']: d for d in departments}"/>
                 <t t-set="count_all" t-value="len(products)"/>
-                <t t-set="count_industrial" t-value="len([p for p in products if p['dept'] == 'industrial'])"/>
-                <t t-set="count_building" t-value="len([p for p in products if p['dept'] == 'building'])"/>
-                <t t-set="count_terminal" t-value="len([p for p in products if p['dept'] == 'terminal'])"/>
                 <t t-set="brand_count" t-value="len(set(p['brand'] for p in products))"/>
                 <t t-set="count_popular" t-value="len([p for p in products if p.get('tag') == 'popular'])"/>
                 <t t-set="count_rare" t-value="len([p for p in products if p.get('tag') == 'rare'])"/>
+                <t t-set="group_count" t-value="len([g for g in groups if len([p for p in products if p.get('group') == g['key']]) > 0])"/>
 
                 <!-- Hero -->
                 <section class="od19-pc-hero">
@@ -65,12 +72,13 @@
                         <span class="od19-pc-eyebrow">Product Catalog</span>
                         <h1>Technology that makes work <span class="od19-pc-hl">effortless</span></h1>
                         <p class="od19-pc-sub">
-                            Explore best-in-class automation products across the Industrial,
+                            Explore best-in-class automation products across
+                            <t t-esc="group_count"/> specialised groups — Industrial,
                             Building and Terminal domains — selected and supported by Auto-Info.
                         </p>
                         <div class="od19-pc-hero-stats">
                             <div class="od19-pc-stat"><strong t-esc="'%d+' % count_all"/><span>Products</span></div>
-                            <div class="od19-pc-stat"><strong>3</strong><span>Domains</span></div>
+                            <div class="od19-pc-stat"><strong t-esc="group_count"/><span>Product Groups</span></div>
                             <div class="od19-pc-stat"><strong t-esc="brand_count"/><span>Product Brands</span></div>
                             <div class="od19-pc-stat"><strong t-esc="count_rare"/><span>Rare Finds</span></div>
                         </div>
@@ -87,18 +95,24 @@
                             <i class="fa fa-th-large"/> All Products
                             <span class="od19-pc-count" t-esc="count_all"/>
                         </button>
-                        <button type="button" class="od19-pc-pill" data-filter="industrial">
-                            <i class="fa fa-industry"/> Industrial
-                            <span class="od19-pc-count" t-esc="count_industrial"/>
-                        </button>
-                        <button type="button" class="od19-pc-pill" data-filter="building">
-                            <i class="fa fa-building"/> Building
-                            <span class="od19-pc-count" t-esc="count_building"/>
-                        </button>
-                        <button type="button" class="od19-pc-pill" data-filter="terminal">
-                            <i class="fa fa-tint"/> Terminal
-                            <span class="od19-pc-count" t-esc="count_terminal"/>
-                        </button>
+                        <t t-foreach="departments" t-as="d">
+                            <button type="button" class="od19-pc-pill" t-att-data-filter="d['key']">
+                                <i t-attf-class="fa #{d['icon']}"/> <t t-esc="d['label']"/>
+                                <span class="od19-pc-count"
+                                      t-esc="len([p for p in products if p['dept'] == d['key']])"/>
+                            </button>
+                        </t>
+                    </div>
+                    <div class="container od19-pc-filter-inner od19-pc-filter-groups">
+                        <span class="od19-pc-filter-label">By group</span>
+                        <t t-foreach="groups" t-as="g">
+                            <t t-set="gcount" t-value="len([p for p in products if p.get('group') == g['key']])"/>
+                            <button type="button" class="od19-pc-pill od19-pc-pill-group"
+                                    t-if="gcount > 0" t-att-data-filter="g['key']">
+                                <i t-attf-class="fa #{g['icon']}"/> <t t-esc="g['label']"/>
+                                <span class="od19-pc-count" t-esc="gcount"/>
+                            </button>
+                        </t>
                     </div>
                     <div class="container od19-pc-filter-inner od19-pc-filter-spotlight">
                         <span class="od19-pc-filter-label">Spotlight</span>
@@ -113,80 +127,39 @@
                     </div>
                 </div>
 
-                <!-- Industrial -->
-                <section class="od19-pc-dept" data-dept="industrial">
-                    <div class="container">
-                        <div class="od19-pc-dept-head od19-pc-reveal">
-                            <div class="od19-pc-dept-index">01</div>
-                            <div>
-                                <h2>Industrial Automation</h2>
-                                <p>Controllers, drives, sensors and SCADA that keep production lines running without interruption.</p>
-                                <a href="/industrial-automation" class="od19-pc-dept-link">
-                                    Explore Industrial Automation services <i class="fa fa-arrow-right"/>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="od19-pc-grid">
-                            <t t-foreach="products" t-as="product">
-                                <t t-if="product['dept'] == 'industrial'">
-                                    <t t-call="od19_website.od19_pc_card">
-                                        <t t-set="p" t-value="product"/>
+                <!-- Group sections — one per product family -->
+                <t t-foreach="groups" t-as="g">
+                    <t t-set="gproducts" t-value="[p for p in products if p.get('group') == g['key']]"/>
+                    <t t-if="gproducts">
+                        <t t-set="dept" t-value="dept_map.get(g['dept'], {'title': g['dept'], 'url': '/products', 'icon': 'fa-cog'})"/>
+                        <section t-attf-class="od19-pc-dept #{'od19-pc-alt' if g_index % 2 else ''}"
+                                 t-att-data-group="g['key']" t-att-data-dept="g['dept']"
+                                 t-att-id="'group-' + g['key']">
+                            <div class="container">
+                                <div class="od19-pc-dept-head od19-pc-reveal">
+                                    <div class="od19-pc-dept-index">
+                                        <i t-attf-class="fa #{g['icon']}"/>
+                                    </div>
+                                    <div>
+                                        <span class="od19-pc-dept-kicker">
+                                            <t t-esc="'%02d' % (g_index + 1)"/> · <t t-esc="dept['title']"/>
+                                        </span>
+                                        <h2 t-esc="g['label']"/>
+                                        <p t-esc="g['desc']"/>
+                                        <a t-att-href="dept['url']" class="od19-pc-dept-link">
+                                            Explore <t t-esc="dept['title']"/> services <i class="fa fa-arrow-right"/>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="od19-pc-grid">
+                                    <t t-foreach="gproducts" t-as="p">
+                                        <t t-call="od19_website.od19_pc_card"/>
                                     </t>
-                                </t>
-                            </t>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Building -->
-                <section class="od19-pc-dept od19-pc-alt" data-dept="building">
-                    <div class="container">
-                        <div class="od19-pc-dept-head od19-pc-reveal">
-                            <div class="od19-pc-dept-index">02</div>
-                            <div>
-                                <h2>Building Automation</h2>
-                                <p>GMP-ready building systems that protect comfort, compliance and energy performance.</p>
-                                <a href="/building-automation" class="od19-pc-dept-link">
-                                    Explore Building Automation services <i class="fa fa-arrow-right"/>
-                                </a>
+                                </div>
                             </div>
-                        </div>
-                        <div class="od19-pc-grid">
-                            <t t-foreach="products" t-as="product">
-                                <t t-if="product['dept'] == 'building'">
-                                    <t t-call="od19_website.od19_pc_card">
-                                        <t t-set="p" t-value="product"/>
-                                    </t>
-                                </t>
-                            </t>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Terminal -->
-                <section class="od19-pc-dept" data-dept="terminal">
-                    <div class="container">
-                        <div class="od19-pc-dept-head od19-pc-reveal">
-                            <div class="od19-pc-dept-index">03</div>
-                            <div>
-                                <h2>Terminal Automation</h2>
-                                <p>Best-in-class tank gauging and loading technology for safe, efficient terminals.</p>
-                                <a href="/terminal-automation" class="od19-pc-dept-link">
-                                    Explore Terminal Automation services <i class="fa fa-arrow-right"/>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="od19-pc-grid">
-                            <t t-foreach="products" t-as="product">
-                                <t t-if="product['dept'] == 'terminal'">
-                                    <t t-call="od19_website.od19_pc_card">
-                                        <t t-set="p" t-value="product"/>
-                                    </t>
-                                </t>
-                            </t>
-                        </div>
-                    </div>
-                </section>
+                        </section>
+                    </t>
+                </t>
 
                 <!-- CTA -->
                 <section class="od19-pc-cta-section">
@@ -196,9 +169,14 @@
                                 <h2>Cannot find what you are looking for?</h2>
                                 <p>Our engineers will help you specify the right product for your project.</p>
                             </div>
-                            <a href="/contactus" class="btn btn-primary btn-lg">
-                                <i class="fa fa-envelope me-2"/>Talk to an Expert
-                            </a>
+                            <div class="od19-pc-cta-actions">
+                                <a href="/contactus" class="btn btn-hero btn-lg">
+                                    <i class="fa fa-envelope me-2"/>Talk to an Expert
+                                </a>
+                                <a href="/knowledge" class="btn btn-outline-light btn-lg">
+                                    <i class="fa fa-graduation-cap me-2"/>Visit the Knowledge Centre
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </section>

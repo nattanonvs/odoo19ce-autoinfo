@@ -158,6 +158,10 @@
                         </div>
                         <t t-set="all_products" t-value="website.od19_products()"/>
                         <t t-set="featured" t-value="([p for p in all_products if p.get('tag') == 'rare'][:4] + [p for p in all_products if p.get('tag') == 'popular'][:4])"/>
+                        <!-- Same label resolution as the catalog card: prefer the
+                             product-group label, fall back to the domain name. -->
+                        <t t-set="featured_group_labels" t-value="website.od19_group_labels()"/>
+                        <t t-set="featured_dept_labels" t-value="{'industrial': 'Industrial', 'building': 'Building', 'terminal': 'Terminal'}"/>
                         <div class="od19-pf-grid">
                             <t t-foreach="featured" t-as="f">
                                 <t t-set="ftag" t-value="f.get('tag')"/>
@@ -165,7 +169,7 @@
                                     <div class="od19-pf-media">
                                         <img t-att-src="'/od19_website/static/src/img/products/' + f['img']"
                                              t-att-alt="f['name']" loading="lazy"/>
-                                        <span class="od19-pc-chip" t-esc="{'industrial': 'Industrial', 'building': 'Building', 'terminal': 'Terminal'}.get(f['dept'])"/>
+                                        <span class="od19-pc-chip" t-esc="featured_group_labels.get(f.get('group')) or featured_dept_labels.get(f['dept'])"/>
                                         <span t-if="ftag == 'popular'" class="od19-pc-tag od19-pc-tag-popular">
                                             <i class="fa fa-fire" aria-hidden="true"/> Popular
                                         </span>
@@ -183,6 +187,9 @@
                         </div>
                         <div class="od19-pf-more">
                             <a href="/products" class="btn btn-hero">Explore Full Catalog <i class="fa fa-arrow-right"/></a>
+                            <a href="/knowledge" class="btn btn-outline-primary">
+                                Knowledge Centre <i class="fa fa-graduation-cap"/>
+                            </a>
                         </div>
                     </div>
                 </section>

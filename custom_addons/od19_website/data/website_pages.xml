@@ -64,8 +64,19 @@
         <field name="website_id" ref="website.default_website"/>
         <field name="is_published" eval="True"/>
         <field name="website_meta_title">Products | Automation Hardware &amp; Systems | Auto-Info</field>
-        <field name="website_meta_description">Browse the Auto-Info automation catalog: Schneider Electric Modicon PLCs, Magelis HMI and Altivar drives, Siemens Symaro sensors and Desigo CC, Emerson Rosemount instrumentation and OPW loading controllers.</field>
-        <field name="website_meta_keywords">automation products, Modicon M580, M340, Magelis HMI, Altivar, Desigo CC, Symaro, Rosemount, Micro Motion, OPW Fusion, Thailand</field>
+        <field name="website_meta_description">Browse the Auto-Info automation catalog — around 100 products across 15 specialised groups: PLCs and drives, HMI and industrial networking, process instrumentation and SCADA, BMS and HVAC, clean-room systems, tank gauging, loading control and valve actuation.</field>
+        <field name="website_meta_keywords">automation products, PLC, Modicon M580, M340, Magelis HMI, Altivar, Desigo CC, Symaro, Rosemount, Micro Motion, OPW Fusion, tank gauging, BMS, HVAC, Thailand</field>
+    </record>
+
+    <record id="knowledge_page" model="website.page">
+        <field name="name">Knowledge Centre</field>
+        <field name="url">/knowledge</field>
+        <field name="view_id" ref="od19_knowledge_page"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_meta_title">Knowledge Centre | Automation Guides &amp; FAQ | Auto-Info</field>
+        <field name="website_meta_description">Learn industrial, building and terminal automation the practical way: PLC and SCADA fundamentals, drives and motion, process instrumentation, functional safety, BMS and HVAC, clean-room GMP validation, tank gauging and OT cybersecurity — plus answers to common questions.</field>
+        <field name="website_meta_keywords">automation knowledge, PLC tutorial, SCADA guide, BMS guide, tank gauging, functional safety, OT cybersecurity, GMP validation, automation FAQ, Thailand</field>
     </record>
 
     <record id="about_page" model="website.page">

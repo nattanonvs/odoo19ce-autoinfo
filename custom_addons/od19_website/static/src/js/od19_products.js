@@ -1,27 +1,33 @@
-/** Auto-Info Product Catalog — department filter + scroll reveal. */
+/** Auto-Info Product Catalog — group / department / tag filter + scroll reveal. */
 (function () {
     'use strict';
 
     function init() {
-        // Department / spotlight filter (catalog page only)
+        // Catalog filter (catalog page only).  Each pill carries a
+        // ``data-filter`` that is matched generically against each section's
+        // ``data-dept`` (domain), ``data-group`` (product family) or the
+        // per-card ``data-tag`` (popular / rare spotlight).
         var root = document.querySelector('.od19-pc');
         if (root) {
             var pills = root.querySelectorAll('.od19-pc-pill');
-            var depts = root.querySelectorAll('.od19-pc-dept');
-            var DEPTS = ['all', 'industrial', 'building', 'terminal'];
+            var sections = root.querySelectorAll('.od19-pc-dept');
 
             var applyFilter = function (filter) {
-                depts.forEach(function (section) {
-                    var show = true;
-                    if (DEPTS.indexOf(filter) !== -1) {
-                        show = filter === 'all' || section.getAttribute('data-dept') === filter;
-                        section.querySelectorAll('.od19-pc-card').forEach(function (card) {
+                sections.forEach(function (section) {
+                    var cards = section.querySelectorAll('.od19-pc-card');
+                    var show;
+                    if (filter === 'all'
+                        || section.getAttribute('data-dept') === filter
+                        || section.getAttribute('data-group') === filter) {
+                        // Whole section (or whole catalog) matches.
+                        show = true;
+                        cards.forEach(function (card) {
                             card.classList.remove('od19-pc-hidden');
                         });
                     } else {
-                        // Tag filter (popular / rare): keep only matching cards.
+                        // Spotlight tag (popular / rare): keep only matching cards.
                         var visible = 0;
-                        section.querySelectorAll('.od19-pc-card').forEach(function (card) {
+                        cards.forEach(function (card) {
                             var match = card.getAttribute('data-tag') === filter;
                             card.classList.toggle('od19-pc-hidden', !match);
                             if (match) { visible++; }

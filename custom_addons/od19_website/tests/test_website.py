@@ -294,6 +294,7 @@ class TestNavigationIA(HttpCase):
             "/building-automation",
             "/terminal-automation",
             "/products",
+            "/knowledge",
             "/about-us",
             "/quality-certifications",
             "/portfolio",
@@ -363,19 +364,30 @@ class TestProductsServicesSP4(HttpCase):
     """SP4: products catalog and service pages share one content source."""
 
     def test_catalog_is_single_source_of_truth(self):
-        """The catalog lives on the website model and covers three domains."""
+        """The catalog lives on the website model, spans three domains and at
+        least ten specialised product groups."""
         products = self.env["website"].od19_products()
-        self.assertEqual(len(products), 25)
+        self.assertEqual(len(products), 97)
         by_dept = {}
         for product in products:
             by_dept[product["dept"]] = by_dept.get(product["dept"], 0) + 1
-        self.assertEqual(by_dept, {"industrial": 9, "building": 8, "terminal": 8})
+        self.assertEqual(by_dept, {"industrial": 47, "building": 27, "terminal": 23})
+        # Every product belongs to a group and the catalog covers 10+ families.
+        groups = {product["group"] for product in products if product.get("group")}
+        self.assertGreaterEqual(len(groups), 10)
 
     def test_products_page_shows_filter_counts(self):
         """Each filter pill is labelled with the live number of products."""
+        products = self.env["website"].od19_products()
+        groups = self.env["website"].od19_product_groups()
         html = self.url_open("/products").text
-        self.assertEqual(html.count("od19-pc-count"), 4)
-        for count in ("25", "9", "8"):
+        # "All" + three departments + one pill per product group + two spotlight
+        # pills, each carrying a live count.
+        self.assertEqual(html.count("od19-pc-count"), 4 + len(groups) + 2)
+        by_dept = {}
+        for product in products:
+            by_dept[product["dept"]] = by_dept.get(product["dept"], 0) + 1
+        for count in (len(products),) + tuple(by_dept.values()):
             self.assertIn(
                 'class="od19-pc-count">%s<' % count,
                 html,
@@ -383,7 +395,7 @@ class TestProductsServicesSP4(HttpCase):
             )
 
     def test_products_page_links_to_service_pages(self):
-        """Every department links through to its service page."""
+        """Every product group links through to its department service page."""
         html = self.url_open("/products").text
         for url in (
             "/industrial-automation",
@@ -391,12 +403,17 @@ class TestProductsServicesSP4(HttpCase):
             "/terminal-automation",
         ):
             self.assertIn('href="%s"' % url, html, "missing cross-link to %s" % url)
-        self.assertEqual(html.count("od19-pc-dept-link"), 3)
+        # One cross-link per product-group section, each pointing at its domain.
+        self.assertEqual(
+            html.count("od19-pc-dept-link"),
+            len(self.env["website"].od19_product_groups()),
+        )
 
     def test_products_hero_stats_reflect_catalog(self):
         """Hero stats are derived from the catalog, not hard-coded."""
+        products = self.env["website"].od19_products()
         html = self.url_open("/products").text
-        self.assertIn("25+", html)
+        self.assertIn("%d+" % len(products), html)
         self.assertIn("<span>Product Brands</span>", html)
         self.assertNotIn("Global Brands", html)
 
@@ -613,13 +630,14 @@ class TestSeoAnalyticsSP7(HttpCase):
         "/building-automation",
         "/terminal-automation",
         "/products",
+        "/knowledge",
         "/about-us",
         "/quality-certifications",
         "/portfolio",
     ]
 
     def test_every_page_has_meta_copy(self):
-        """All eight pages carry a non-empty title, description and keywords."""
+        """Every page carries a non-empty title, description and keywords."""
         pages = self.env["website.page"].search([("url", "in", self.OD19_SEO_PAGES)])
         self.assertEqual(len(pages), len(self.OD19_SEO_PAGES))
         for page in pages:
