@@ -216,15 +216,15 @@ class TestEmployeeLoginRedirect(HttpCase):
 class TestBrandFoundation(HttpCase):
     """SP1: fixed brand logo + branded 404 page."""
 
-    def test_header_uses_autoinfo_logo_svg(self):
-        """The homepage header must render autoinfo_logo.svg as the logo."""
+    def test_header_uses_autoinfo_logo_mark(self):
+        """The homepage header must render the supplied compact logo mark."""
         html = self.url_open("/").text
-        self.assertIn("autoinfo_logo.svg", html)
+        self.assertIn("autoinfo_logo_mark.png", html)
 
     def test_favicon_is_present(self):
         """Favicon link must point at the module favicon."""
         html = self.url_open("/").text
-        self.assertIn("/od19_website/static/src/img/favicon.svg", html)
+        self.assertIn("/od19_website/static/src/img/autoinfo_logo_mark.png", html)
 
     def test_404_page_is_branded(self):
         """A non-existent URL returns the Auto-Info branded 404 page."""
@@ -233,7 +233,7 @@ class TestBrandFoundation(HttpCase):
         html = response.text
         # Branded elements from od19_404 template
         self.assertIn("od19-404-wrap", html)
-        self.assertIn("autoinfo_logo.svg", html)
+        self.assertIn("autoinfo_logo_full.png", html)
         self.assertIn("404", html)
         # Link back home must be present
         self.assertIn('href="/"', html)

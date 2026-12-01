@@ -177,8 +177,7 @@
     <!-- ============================================================ -->
     <template id="od19_layout_assets" name="Auto-Info Layout Assets" inherit_id="website.layout">
         <xpath expr="//head" position="inside">
-            <link rel="icon" type="image/svg+xml" href="/od19_website/static/src/img/favicon.svg"/>
-            <link rel="alternate icon" type="image/jpeg" href="/od19_website/static/src/img/autoinfo_logo.jpg"/>
+            <link rel="icon" type="image/png" href="/od19_website/static/src/img/autoinfo_logo_mark.png"/>
             <meta name="theme-color" content="#9E2424"/>
         </xpath>
     </template>
