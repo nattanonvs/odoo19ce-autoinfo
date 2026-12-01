@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_od19_ar_ap_billing_summary_wizard_form" model="ir.ui.view">
+        <field name="name">od19.ar.ap.billing.summary.wizard.form</field>
+        <field name="model">od19.ar.ap.billing.summary.wizard</field>
+        <field name="arch" type="xml">
+            <form string="AR / AP Billing Summary">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="document_type"/>
+                    </group>
+                    <group>
+                        <field name="granularity"/>
+                        <field name="company_ids" widget="many2many_tags"/>
+                        <field name="partner_ids" widget="many2many_tags"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_generate" string="Generate" type="object" class="btn-primary"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+                <field name="line_ids" readonly="1">
+                    <list create="0" edit="0" delete="0">
+                        <field name="group_label"/>
+                        <field name="document_count" sum="Documents"/>
+                        <field name="amount_total" sum="Order Total"/>
+                        <field name="amount_invoiced" sum="Invoiced / Billed"/>
+                        <field name="amount_to_invoice" sum="Un-invoiced / Un-billed"/>
+                    </list>
+                </field>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_od19_ar_ap_billing_summary_wizard" model="ir.actions.act_window">
+        <field name="name">AR / AP Billing Summary Report</field>
+        <field name="res_model">od19.ar.ap.billing.summary.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_od19_ar_ap_billing_report"
+        name="Generate Report"
+        parent="menu_od19_ar_ap_billing_root"
+        action="action_od19_ar_ap_billing_summary_wizard"
+        groups="account.group_account_user,account.group_account_manager"
+        sequence="40"
+    />
+
+</odoo>
