@@ -5,15 +5,21 @@ from odoo.exceptions import ValidationError
 class ProjectProject(models.Model):
     _inherit = "project.project"
 
+    # Let the many2one autocomplete match a project by its job number as well
+    # as its name (searching display_name goes through these fields).
+    _rec_names_search = ["job_no", "name"]
+
     job_no = fields.Char(
-        string="Job Number",
+        string="Project Job No",
         copy=False,
         tracking=True,
         index=True,
-        help="Job number generated from department + project type + sales "
-             "initials + year + running number. Required at the UI level but "
-             "optional at the model level so core modules (e.g. sale_project) "
-             "can still create projects.",
+        help="Project Job No is generated automatically from the project "
+             "sequence (department + project type + sales initials + year + "
+             "running number). It can be edited manually, but must stay unique "
+             "across all projects. Required at the UI level but optional at the "
+             "model level so core modules (e.g. sale_project) can still create "
+             "projects.",
     )
     od19_department_id = fields.Many2one(
         "hr.department",
@@ -26,7 +32,7 @@ class ProjectProject(models.Model):
     )
     project_owner_id = fields.Many2one(
         "res.partner",
-        string="Project Owner",
+        string="Project (end-user)",
         tracking=True,
         domain="[('od19_is_project_owner', '=', True)]",
     )
@@ -51,6 +57,24 @@ class ProjectProject(models.Model):
         "unique(job_no)",
         "Job Number must be unique.",
     )
+
+    @api.depends("job_no", "name")
+    def _compute_display_name(self):
+        """Render every project reference as '(Job No) Project Name'.
+
+        The web client renders and searches relational fields through
+        display_name, so overriding it here updates every many2one dropdown
+        that links to project.project (sale, purchase, analytic, delivery,
+        ...) at once. Combined with ``_rec_names_search`` it also lets users
+        find a project by its job number, not only by its name.
+        """
+        for project in self:
+            if project.job_no:
+                project.display_name = (
+                    f"({project.job_no}) {project.name or ''}".rstrip()
+                )
+            else:
+                project.display_name = project.name or ""
 
     @api.constrains("job_no")
     def _check_job_no_uniqueness(self):

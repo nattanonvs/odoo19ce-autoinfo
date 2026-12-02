@@ -153,27 +153,119 @@
                         <div class="od19-section-title">
                             <h2>Our Journey</h2>
                             <div class="od19-divider"/>
+                            <p class="od19-careers-lead">From a Bangkok engineering start-up to a total integrated
+                               automation partner across three domains.</p>
                         </div>
                         <div class="od19-timeline">
                             <div class="od19-tl-item od19-pc-reveal">
-                                <div class="od19-tl-year">FOUNDATION</div>
-                                <h4>Established in Bangkok</h4>
-                                <p>Auto-Info is founded as an automation solution provider serving Thai industry.</p>
+                                <div class="od19-tl-year">FOUNDATION · Est. in Bangkok</div>
+                                <h4>Auto-Info is founded</h4>
+                                <p>Auto-Info is established in Bangkok as an automation solution provider serving
+                                   Thai industry — built on the belief that customers need a partner, not just a supplier.</p>
+                                <ul class="od19-tl-points">
+                                    <li>Head office established in Ladprao, Bangkok</li>
+                                    <li>First industrial control and instrumentation projects for Thai manufacturing</li>
+                                    <li>Foundation of an engineering-first, service-led culture</li>
+                                </ul>
                             </div>
                             <div class="od19-tl-item od19-pc-reveal">
-                                <div class="od19-tl-year">GROWTH</div>
-                                <h4>Industrial &amp; Terminal practices</h4>
-                                <p>Expansion into process control, SCADA and terminal load-out automation projects.</p>
+                                <div class="od19-tl-year">EARLY GROWTH · Engineering core</div>
+                                <h4>Building the in-house engineering team</h4>
+                                <p>We invest in our own engineers and infrastructure, moving from pure supply towards
+                                   full system design, integration and delivery.</p>
+                                <ul class="od19-tl-points">
+                                    <li>In-house engineering and project management team assembled</li>
+                                    <li>Panel building, wiring and factory acceptance testing capability</li>
+                                    <li>Long-term service &amp; maintenance contracts introduced</li>
+                                </ul>
                             </div>
                             <div class="od19-tl-item od19-pc-reveal">
-                                <div class="od19-tl-year">LEADERSHIP</div>
-                                <h4>Life-science &amp; GMP/CSV focus</h4>
-                                <p>Became a leading partner for Building Automation in Thailand's life-science sector.</p>
+                                <div class="od19-tl-year">INDUSTRIAL AUTOMATION · IA practice</div>
+                                <h4>Industrial Automation practice matures</h4>
+                                <p>The Industrial Automation domain expands into process control, SCADA centralisation
+                                   and legacy controller migration for continuous and batch plants.</p>
+                                <ul class="od19-tl-points">
+                                    <li>SCADA centralised information, historian and alarm management</li>
+                                    <li>PLC / DCS migration executed during planned shutdowns</li>
+                                    <li>Drives, motion and safety integration on the plant floor</li>
+                                </ul>
                             </div>
                             <div class="od19-tl-item od19-pc-reveal">
-                                <div class="od19-tl-year">TODAY</div>
-                                <h4>Total integrated automation</h4>
-                                <p>Delivering design, implementation, training and long-term service under one roof.</p>
+                                <div class="od19-tl-year">TERMINAL AUTOMATION · TA practice</div>
+                                <h4>Terminal Automation practice</h4>
+                                <p>Auto-Info brings best-in-class tank gauging and loading technology to fuel depots,
+                                   tank farms and terminals across Thailand.</p>
+                                <ul class="od19-tl-points">
+                                    <li>Tank gauging, inventory and reconciliation systems</li>
+                                    <li>Loading arms, metering skids and batch control</li>
+                                    <li>Independent overfill protection and vapour recovery</li>
+                                </ul>
+                            </div>
+                            <div class="od19-tl-item od19-pc-reveal">
+                                <div class="od19-tl-year">BUILDING AUTOMATION · BA practice</div>
+                                <h4>Building Automation practice</h4>
+                                <p>The Building Automation domain grows to cover HVAC, energy and multi-protocol
+                                   building management across commercial and industrial estates.</p>
+                                <ul class="od19-tl-points">
+                                    <li>HVAC control, VAV / AHU automation and BMS platforms</li>
+                                    <li>Energy metering, dashboards and ISO 50001-aligned reporting</li>
+                                    <li>Retrofit and modernisation of existing building systems</li>
+                                </ul>
+                            </div>
+                            <div class="od19-tl-item od19-pc-reveal">
+                                <div class="od19-tl-year">LIFE SCIENCE · GMP/CSV leadership</div>
+                                <h4>Market leader in life-science Building Automation</h4>
+                                <p>Auto-Info becomes a leading partner for Building Automation in Thailand's life-science
+                                   sector, delivering GMP-compliant clean-room and HVAC systems.</p>
+                                <ul class="od19-tl-points">
+                                    <li>GMP clean-room pressure cascade and HVAC control</li>
+                                    <li>Continuous environmental monitoring with full audit trail</li>
+                                    <li>Preferred partner for pharmaceutical and biotech clients</li>
+                                </ul>
+                            </div>
+                            <div class="od19-tl-item od19-pc-reveal">
+                                <div class="od19-tl-year">COMPLIANCE · Validation discipline</div>
+                                <h4>GMP &amp; CSV validation discipline</h4>
+                                <p>We formalise computer system validation and data-integrity practice so regulated
+                                   customers receive inspection-ready documentation with every delivery.</p>
+                                <ul class="od19-tl-points">
+                                    <li>Computer System Validation aligned with GAMP 5</li>
+                                    <li>Validation master plan, risk assessment and IQ / OQ / PQ protocols</li>
+                                    <li>21 CFR Part 11 audit-trail and data-integrity controls</li>
+                                </ul>
+                            </div>
+                            <div class="od19-tl-item od19-pc-reveal">
+                                <div class="od19-tl-year">QUALITY · ISO 9001 process</div>
+                                <h4>Certified quality management process</h4>
+                                <p>Our quality management system is certified to ISO 9001:2015, covering project
+                                   delivery, engineering, service and procurement.</p>
+                                <ul class="od19-tl-points">
+                                    <li>Documented quality procedures and project records</li>
+                                    <li>Annual surveillance and re-certification audits</li>
+                                    <li>Customer feedback and corrective-action process</li>
+                                </ul>
+                            </div>
+                            <div class="od19-tl-item od19-pc-reveal">
+                                <div class="od19-tl-year">DIGITAL · IIoT &amp; security</div>
+                                <h4>Industrial IoT, analytics and OT security</h4>
+                                <p>We embrace digital transformation — connecting the shop floor to the top floor with
+                                   edge analytics, cloud insight and secure OT networks.</p>
+                                <ul class="od19-tl-points">
+                                    <li>Edge control and cloud analytics for real-time visibility</li>
+                                    <li>Energy optimisation and predictive maintenance</li>
+                                    <li>IEC 62443-aligned OT cybersecurity for control networks</li>
+                                </ul>
+                            </div>
+                            <div class="od19-tl-item od19-pc-reveal">
+                                <div class="od19-tl-year">TODAY · Total integrated automation</div>
+                                <h4>Design, deliver, train and service — under one roof</h4>
+                                <p>Today Auto-Info delivers total integrated automation across Industrial, Building and
+                                   Terminal domains, from a single control panel to a fully integrated plant.</p>
+                                <ul class="od19-tl-points">
+                                    <li>System design, project management and implementation</li>
+                                    <li>Training programmes and long-term service contracts</li>
+                                    <li>500+ projects delivered with a 20+ year track record</li>
+                                </ul>
                             </div>
                         </div>
                     </div>

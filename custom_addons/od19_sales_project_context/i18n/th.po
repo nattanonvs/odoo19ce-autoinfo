@@ -118,8 +118,8 @@ msgstr "หมายเหตุ"
 
 #. module: od19_sales_project_context
 #: model:ir.model.fields,field_description:od19_sales_project_context.field_sale_order__od19_project_id
-msgid "Linked Project"
-msgstr "โครงการ"
+msgid "Customer Project"
+msgstr "โครงการลูกค้า"
 
 #. module: od19_sales_project_context
 #: model:ir.model.fields,field_description:od19_sales_project_context.field_sale_order__od19_sale_mode
@@ -138,8 +138,8 @@ msgstr "โปรเจกต์"
 
 #. module: od19_sales_project_context
 #: model:ir.model.fields,field_description:od19_sales_project_context.field_sale_order__od19_project_owner_id
-msgid "Project Owner"
-msgstr "เจ้าของโครงการ"
+msgid "Project (end-user)"
+msgstr "โครงการ (ผู้ใช้ปลายทาง)"
 
 #. module: od19_sales_project_context
 #: model:ir.actions.act_window,name:od19_sales_project_context.action_od19_sales_project

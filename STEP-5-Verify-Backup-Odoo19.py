@@ -15,11 +15,12 @@
 
 คืนค่า exit: 0 = ผ่าน, 1 = ไม่ผ่าน
 
-ข้อกำหนดของโปรเจกต์: ใช้ฐานข้อมูลเดียวคือ odoo19_pdev เท่านั้น
+ข้อกำหนดของโปรเจกต์: ค่าเริ่มต้นตรวจฐานข้อมูล odoo19_pdev, odoo19_puat และ odoo19_hist
+    (วนอัตโนมัติทีละฐานข้อมูล โดยเลือกไฟล์สำรองล่าสุดของแต่ละ DB จาก manifest)
     (ฐานข้อมูลชั่วคราวใช้เฉพาะระหว่างตรวจสอบ และถูกลบทุกครั้ง)
 
 ใช้งาน:
-    venv19\\Scripts\\python.exe STEP-5-Verify-Backup-Odoo19.py [--conf odoo.conf] [--db odoo19_pdev]
+    venv19\\Scripts\\python.exe STEP-5-Verify-Backup-Odoo19.py [--conf odoo.conf] [--db odoo19_pdev odoo19_puat odoo19_hist]
 """
 
 import argparse
@@ -53,15 +54,6 @@ def _sha256_and_size(path):
     return h.hexdigest(), size
 
 
-def _newest_backup(folder):
-    files = []
-    for pattern in ("*.dump.zip", "*.dump"):
-        files.extend(glob.glob(os.path.join(folder, pattern)))
-    if not files:
-        return None
-    return max(files, key=os.path.getmtime)
-
-
 def _manifest_entries(manifest_path):
     entries = []
     if not os.path.exists(manifest_path):
@@ -78,17 +70,34 @@ def _manifest_entries(manifest_path):
     return entries
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Odoo 19 backup restore drill (STEP-5)")
-    parser.add_argument("--conf", default=os.path.join(PROJECT_ROOT, "odoo.conf"))
-    parser.add_argument("--db", default="odoo19_pdev", help="source database (default: odoo19_pdev)")
-    parser.add_argument("--folder", default=os.path.join(PROJECT_ROOT, "backups"), help="backup folder")
-    parser.add_argument("--temp-db", default="odoo19_restoretest", help="temporary restore database name")
-    args = parser.parse_args()
+def _newest_backup_for_db(folder, db):
+    """เลือกไฟล์สำรองล่าสุดที่เป็นของฐานข้อมูล db (อ้างจาก manifest ก่อน แล้วจึงชื่อไฟล์)"""
+    entries = _manifest_entries(os.path.join(folder, "backup-manifest.jsonl"))
+    candidates = []
+    for entry in entries:
+        if entry.get("db") != db:
+            continue
+        path = os.path.join(folder, entry.get("file", ""))
+        if os.path.isfile(path):
+            candidates.append(path)
+    if candidates:
+        return max(candidates, key=os.path.getmtime)
 
+    # ไม่พบบันทึกใน manifest -> หาไฟล์ที่ชื่อมีชื่อฐานข้อมูล
+    files = []
+    for pattern in ("*.dump.zip", "*.dump"):
+        files.extend(glob.glob(os.path.join(folder, pattern)))
+    named = [f for f in files if db in os.path.basename(f)]
+    if named:
+        return max(named, key=os.path.getmtime)
+    return None
+
+
+def _verify_database(args, db):
+    """กู้คืนไฟล์สำรองล่าสุดของ db ลงฐานข้อมูลชั่วคราว แล้วตรวจสอบ (คืน 0 = ผ่าน, 1 = ไม่ผ่าน)"""
     from odoo.tools import config as odoo_config
 
-    odoo_config.parse_config(["-c", args.conf, "--database", args.db])
+    odoo_config.parse_config(["-c", args.conf, "--database", db])
 
     # ปลดล็อกเฉพาะโปรเซสนี้ - จำเป็นสำหรับ restore_db / exp_drop (@check_db_management_enabled)
     odoo_config["list_db"] = True
@@ -97,10 +106,12 @@ def main():
     from odoo.service import db as odoo_db
     from odoo.tools import SQL
 
-    # ---- ขั้นที่ 1: เลือกไฟล์สำรองล่าสุด ----
-    backup_path = _newest_backup(args.folder)
+    print(f"==== verify database: {db} ====")
+
+    # ---- ขั้นที่ 1: เลือกไฟล์สำรองล่าสุดของ db ----
+    backup_path = _newest_backup_for_db(args.folder, db)
     if not backup_path:
-        print(f"ERROR: ไม่พบไฟล์สำรองใน {args.folder}")
+        print(f"ERROR: ไม่พบไฟล์สำรองของ {db} ใน {args.folder}")
         return 1
 
     digest, size = _sha256_and_size(backup_path)
@@ -174,6 +185,27 @@ def main():
                 print(f"cleanup     : ลบ {temp} แล้ว")
         except Exception as exc:  # noqa: BLE001
             print(f"WARN: ลบ temp db ไม่สำเร็จ: {exc}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Odoo 19 backup restore drill (STEP-5)")
+    parser.add_argument("--conf", default=os.path.join(PROJECT_ROOT, "odoo.conf"))
+    parser.add_argument(
+        "--db",
+        nargs="+",
+        default=["odoo19_pdev", "odoo19_puat", "odoo19_hist"],
+        help="source database(s) (default: odoo19_pdev odoo19_puat odoo19_hist)",
+    )
+    parser.add_argument("--folder", default=os.path.join(PROJECT_ROOT, "backups"), help="backup folder")
+    parser.add_argument("--temp-db", default="odoo19_restoretest", help="temporary restore database name")
+    args = parser.parse_args()
+
+    rc = 0
+    for db in args.db:
+        rc = _verify_database(args, db) or rc
+
+    print("verify finished")
+    return rc
 
 
 if __name__ == "__main__":

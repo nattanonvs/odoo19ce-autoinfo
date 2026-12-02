@@ -30,7 +30,7 @@
 
 **Gate**: **ต้องถือ lease** ก่อนทุกครั้ง — ดู [03-lease.md](03-lease.md)
 
-- เขียน / `-u` / migration บน DB ที่แชร์ (`odoo19_pdev`, `odoo19_puat`)
+- เขียน / `-u` / migration บน DB ที่แชร์ (`odoo19_pdev`, `odoo19_puat`, `odoo19_hist`)
 - แตะ Odoo instance หรือพอร์ตที่แชร์ (`8070`)
 - ลบ/สร้าง filestore หรือ data-dir ของ DB ที่แชร์
 - `git worktree add/remove/prune`

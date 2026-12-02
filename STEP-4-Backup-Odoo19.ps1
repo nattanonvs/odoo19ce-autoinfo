@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    STEP-4 : Backup ฐานข้อมูล Odoo 19 (ค่าเริ่มต้น odoo19_pdev)
+    STEP-4 : Backup ฐานข้อมูล Odoo 19 (ค่าเริ่มต้น odoo19_pdev, odoo19_puat และ odoo19_hist)
 
 .DESCRIPTION
     ตัวห่อสำหรับ Windows Task Scheduler (งานรายเดือน วันที่ 1 เวลา 03:00)
@@ -10,16 +10,17 @@
     เพราะ odoo.conf ตั้ง list_db = False ทำให้ OCA auto_backup ที่ทำงานเป็น cron
     ภายในเซิร์ฟเวอร์จะโดน AccessDenied เสมอ จึงต้องรัน backup นอกเซิร์ฟเวอร์แบบนี้
 
-    ข้อกำหนดของโปรเจกต์: ใช้ฐานข้อมูลเดียวคือ odoo19_pdev เท่านั้น
+    ข้อกำหนดของโปรเจกต์: ค่าเริ่มต้นสำรองข้อมูลฐานข้อมูล odoo19_pdev, odoo19_puat
+    และ odoo19_hist (วนอัตโนมัติทีละฐานข้อมูล)
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\STEP-4-Backup-Odoo19.ps1
 
 .EXAMPLE
-    powershell -ExecutionPolicy Bypass -File .\STEP-4-Backup-Odoo19.ps1 -Database odoo19_pdev
+    powershell -ExecutionPolicy Bypass -File .\STEP-4-Backup-Odoo19.ps1 -Database odoo19_pdev,odoo19_puat,odoo19_hist
 #>
 param(
-    [string]$Database = "odoo19_pdev"
+    [string[]]$Database = @("odoo19_pdev", "odoo19_puat", "odoo19_hist")
 )
 
 $ErrorActionPreference = 'Stop'
@@ -44,7 +45,7 @@ if ($PgRoot) {
 $env:PYTHONPATH = "$Root;$env:PYTHONPATH"
 
 $stamp = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
-Add-Content -Path $Log -Value "[$stamp] ==== backup start (db: $Database) ===="
+Add-Content -Path $Log -Value "[$stamp] ==== backup start (db: $($Database -join ', ')) ===="
 
 & $Python $Script --conf $Config --db $Database *>&1 | Tee-Object -FilePath $Log -Append
 $code = $LASTEXITCODE

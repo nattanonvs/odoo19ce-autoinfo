@@ -114,9 +114,6 @@ class Od19HrAdvanceClear(models.TransientModel):
                 _("Please select a journal for the returned cash.")
             )
 
-        if expenses:
-            expenses.write({"od19_hr_advance_id": advance.id})
-
         move = self._create_clearing_move(
             expenses, expense_total, self.returned_amount
         )

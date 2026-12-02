@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================ -->
+    <!-- Knowledge Centre (/knowledge)                                  -->
+    <!--                                                              -->
+    <!-- A learning hub: short, self-contained automation topics plus  -->
+    <!-- a quotable FAQ.  Content is served from the model so the page, -->
+    <!-- the navigation and the FAQPage structured data stay in sync.  -->
+    <!-- ============================================================ -->
+    <template id="od19_knowledge_page" name="Knowledge Centre">
+        <t t-call="website.layout">
+            <div id="wrap" class="od19-kb">
+
+                <t t-set="topics" t-value="website.od19_knowledge_topics()"/>
+                <t t-set="faqs" t-value="website.od19_knowledge_faq()"/>
+                <t t-set="dept_map" t-value="{d['key']: d for d in website.od19_departments()}"/>
+
+                <!-- Hero -->
+                <section class="od19-kb-hero">
+                    <div class="container od19-kb-hero-inner">
+                        <nav class="od19-breadcrumb">
+                            <a href="/">Home</a>
+                            <i class="fa fa-angle-right"/>
+                            <span>Knowledge Centre</span>
+                        </nav>
+                        <span class="od19-kb-eyebrow">Knowledge Centre</span>
+                        <h1>Learning the technology <span class="od19-kb-hl">behind the automation</span></h1>
+                        <p class="od19-kb-sub">
+                            Clear, practical explanations of the systems we deliver — from PLC
+                            and SCADA fundamentals to tank gauging, GMP validation and OT
+                            cybersecurity. Written by our engineers, for anyone who has to
+                            specify, run or maintain automation.
+                        </p>
+                        <div class="od19-kb-hero-stats">
+                            <div class="od19-kb-stat"><strong t-esc="len(topics)"/><span>Learning Topics</span></div>
+                            <div class="od19-kb-stat"><strong t-esc="len(faqs)"/><span>Answered Questions</span></div>
+                            <div class="od19-kb-stat"><strong>3</strong><span>Domains</span></div>
+                        </div>
+                        <a href="#od19-kb-topics" class="od19-kb-hero-btn">
+                            Start Learning <i class="fa fa-arrow-down"/>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Topics -->
+                <section class="od19-kb-section" id="od19-kb-topics">
+                    <div class="container">
+                        <div class="od19-section-title">
+                            <h2>Learning Topics</h2>
+                            <div class="od19-divider"/>
+                            <p class="od19-kb-sub">Each topic explains the essentials and links straight
+                               into the matching product family.</p>
+                        </div>
+                        <div class="od19-kb-grid">
+                            <article t-foreach="topics" t-as="t" class="od19-kb-card od19-pc-reveal">
+                                <t t-set="dept" t-value="dept_map.get(t['dept'], {'label': t['dept'].title(), 'title': t['dept'].title(), 'url': '/products'})"/>
+                                <div class="od19-kb-card-head">
+                                    <span class="od19-kb-icon"><i t-attf-class="fa #{t['icon']}"/></span>
+                                    <div>
+                                        <span class="od19-kb-dept-chip" t-esc="dept['title']"/>
+                                        <h3 t-esc="t['title']"/>
+                                    </div>
+                                </div>
+                                <p class="od19-kb-summary" t-esc="t['summary']"/>
+                                <ul class="od19-kb-points">
+                                    <li t-foreach="t['points']" t-as="pt">
+                                        <i class="fa fa-check-circle-o"/> <t t-esc="pt"/>
+                                    </li>
+                                </ul>
+                                <div class="od19-kb-card-links">
+                                    <a t-att-href="'/products#group-' + t['key']" class="od19-kb-link">
+                                        View products <i class="fa fa-arrow-right"/>
+                                    </a>
+                                    <a t-att-href="dept['url']" class="od19-kb-link od19-kb-link-alt">
+                                        <t t-esc="dept['title']"/> <i class="fa fa-arrow-right"/>
+                                    </a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ -->
+                <section class="od19-kb-section od19-kb-alt" id="od19-kb-faq">
+                    <div class="container">
+                        <div class="od19-section-title">
+                            <h2>Frequently Asked Questions</h2>
+                            <div class="od19-divider"/>
+                            <p class="od19-kb-sub">The questions our customers and partners ask most.</p>
+                        </div>
+                        <div class="od19-kb-faq">
+                            <details t-foreach="faqs" t-as="f" class="od19-kb-faq-item"
+                                     t-att-open="'open' if f_index == 0 else None">
+                                <summary>
+                                    <span t-esc="f['q']"/>
+                                    <i class="fa fa-plus" aria-hidden="true"/>
+                                </summary>
+                                <div class="od19-kb-faq-answer">
+                                    <p t-esc="f['a']"/>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CTA -->
+                <section class="od19-kb-cta">
+                    <div class="container">
+                        <div class="od19-kb-cta-box">
+                            <div>
+                                <h2>Need an answer specific to your site?</h2>
+                                <p>Our engineers will help you apply these ideas to your real project.</p>
+                            </div>
+                            <div class="od19-kb-cta-actions">
+                                <a href="/contactus" class="btn btn-hero btn-lg">
+                                    <i class="fa fa-envelope me-2"/>Ask an Engineer
+                                </a>
+                                <a href="/products" class="btn btn-outline-light btn-lg">
+                                    <i class="fa fa-th-large me-2"/>Browse Products
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </t>
+    </template>
+
+</odoo>

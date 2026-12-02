@@ -396,6 +396,8 @@ def build_invoice(rec, l15, warns):
         'journal_id': journal.id,
         'date': rec['date'],
         'invoice_date': rec['invoice_date'] or rec['date'],
+        # ยึดวันครบกำหนดจริงของ od15 (ถ้าไม่ส่ง Odoo19 จะ fallback เป็นวันนี้)
+        'invoice_date_due': rec['invoice_date_due'] or False,
         'ref': ref,
         'invoice_line_ids': inv_lines,
     }
@@ -463,6 +465,9 @@ def build_entry(rec, l15, warns):
             'line_ids': lines,
         })
     move.action_post()
+    # entry: write วันครบกำหนดหลัง post (create vals มักถูก compute ทับเป็นวันนี้)
+    if rec.get('invoice_date_due'):
+        move.write({'invoice_date_due': rec['invoice_date_due']})
     return move
 
 
@@ -545,7 +550,7 @@ def fetch_population(limit=0):
     for mt in TYPES:
         sql = (
             "SELECT m.id, m.name, m.move_type, m.date, m.ref, m.partner_id, "
-            "       m.invoice_date, j.code AS jcode "
+            "       m.invoice_date, m.invoice_date_due, j.code AS jcode "
             "FROM account_move m JOIN account_journal j ON j.id=m.journal_id "
             "WHERE m.state='posted' AND m.date BETWEEN %(d1)s AND %(d2)s "
             "  AND m.move_type=%(mt)s")
