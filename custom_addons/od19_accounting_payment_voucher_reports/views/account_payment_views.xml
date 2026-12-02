@@ -214,6 +214,7 @@
         <field name="arch" type="xml">
             <search string="ค้นหาใบสำคัญจ่าย/รับ">
                 <field name="od19_voucher_no"/>
+                <field name="od19_job_no"/>
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="memo"/>
@@ -246,6 +247,8 @@
                         domain="[]" context="{'group_by': 'state'}"/>
                 <filter name="group_partner" string="คู่ค้า"
                         domain="[]" context="{'group_by': 'partner_id'}"/>
+                <filter name="group_job_no" string="เลขที่งาน / Job No."
+                        domain="[]" context="{'group_by': 'od19_job_no'}"/>
                 <filter name="group_journal" string="ช่องทางจ่าย"
                         domain="[]" context="{'group_by': 'journal_id'}"/>
                 <filter name="group_prepared_by" string="ผู้จัดทำ"

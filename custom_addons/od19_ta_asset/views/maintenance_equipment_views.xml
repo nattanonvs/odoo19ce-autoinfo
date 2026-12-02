@@ -8,6 +8,24 @@
         <field name="model">maintenance.equipment</field>
         <field name="inherit_id" ref="maintenance.hr_equipment_view_form" />
         <field name="arch" type="xml">
+            <!-- Smart button: เปิด Source Job (project.project) ที่ผูกอยู่ -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_open_source_job"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-briefcase"
+                    invisible="not od19_ta_job_id"
+                    help="เปิดโปรเจกต์ (Source Job) ที่อุปกรณ์นี้ผูกอยู่"
+                >
+                    <div class="o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="od19_ta_job_no" />
+                        </span>
+                        <span class="o_stat_text">Source Job</span>
+                    </div>
+                </button>
+            </xpath>
             <xpath expr="//notebook/page[@name='description']" position="after">
                 <page string="ATG / TA" name="od19_ta">
                     <group>
@@ -38,7 +56,10 @@
                         </group>
                         <group string="Traceability">
                             <field name="od19_ta_replaces_id" />
-                            <field name="od19_ta_job_id" />
+                            <field
+                                name="od19_ta_job_id"
+                                options="{'no_create': True, 'no_quick_create': True}"
+                            />
                             <field name="od19_ta_job_no" />
                             <field name="od19_ta_model_code" />
                         </group>
@@ -80,6 +101,7 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='name']" position="after">
                 <field name="od19_ta_is_ta" column_invisible="True" />
+                <field name="od19_ta_job_no" optional="show" />
                 <field name="od19_ta_plant_id" optional="show" />
                 <field name="od19_ta_tank_id" optional="hide" />
                 <field name="od19_ta_state" optional="show" />
@@ -96,6 +118,7 @@
             <xpath expr="//field[@name='owner_user_id']" position="after">
                 <field name="od19_ta_plant_id" />
                 <field name="od19_ta_tank_id" />
+                <field name="od19_ta_job_id" string="Source Job" />
             </xpath>
             <xpath expr="//filter[@name='inactive']" position="before">
                 <filter
@@ -117,6 +140,11 @@
                 <separator />
             </xpath>
             <xpath expr="//group" position="inside">
+                <filter
+                    string="Source Job"
+                    name="group_od19_ta_job"
+                    context="{'group_by': 'od19_ta_job_id'}"
+                />
                 <filter
                     string="Plant"
                     name="group_od19_ta_plant"
