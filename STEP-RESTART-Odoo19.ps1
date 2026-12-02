@@ -10,7 +10,7 @@
     ใช้หลังแก้ไขโค้ด Python / ไฟล์ config (Odoo ต้องรีสตาร์ทให้การเปลี่ยนแปลงมีผล)
     ถ้าขั้นตอนใดล้มเหลวจะหยุดทันที (ไม่ไปต่อ) และรายงาน exit code
 
-    ข้อกำหนดของโปรเจกต์: ใช้ฐานข้อมูลเดียวคือ odoo19_pdev เท่านั้น
+    ข้อกำหนดของโปรเจกต์: ให้บริการฐานข้อมูล odoo19_pdev, odoo19_puat และ odoo19_hist
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\STEP-RESTART-Odoo19.ps1

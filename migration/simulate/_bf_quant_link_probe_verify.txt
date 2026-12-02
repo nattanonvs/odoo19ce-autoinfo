@@ -1,0 +1,126 @@
+==============================================================================
+od15: Bring Forward + stock_quant ที่ผูกไว้
+==============================================================================
+  BF = {'id': 6, 'doc_no': 'BF/2022/12/0001', 'date': datetime.date(2022, 12, 31), 'state': 'computed', 'journal_id': 38, 'move_id': None}
+  od15 quant ที่ผูก BF = 388 รายการ
+  แยกตาม usage: {'internal': 87, 'inventory': 301}
+  lot_id ที่ไม่ว่าง = 388 | product ที่ map tmpl ได้ = 388
+
+==============================================================================
+od19: stock.quant ปัจจุบัน
+==============================================================================
+  quant ที่ผูก od19_bf_id แล้ว = 387
+  od19.bring.forward = 1 ใบ
+     {'id': 12, 'doc_no': 'BF/2022/12/0001', 'date': datetime.date(2022, 12, 31), 'state': 'computed', 'mode': 'manual', 'date_from': None, 'date_to': None, 'journal_id': 5646, 'move_id': None}
+
+  -- จำนวนเอกสารที่ link เข้า BF (od15 เทียบ od19) --
+    account.move.customer      od15=220    od19=219
+    account.move.vendor        od15=492    od19=489
+    account.move.cust_cn       od15=4      od19=4
+    account.move.cust_dn       od15=0      od19=0
+    account.move.vendor_cn     od15=2      od19=2
+    account.payment            od15=0      od19=0
+    account.payment.receipt    od15=0      od19=0
+    account.asset              od15=0      od19=0
+    stock.move                 od15=1069   od19=1067
+    stock.quant                od15=388    od19=387
+  stock.quant ทั้งหมด = 37664 รายการ
+
+==============================================================================
+ผลการจับคู่ natural key
+==============================================================================
+  od15 BF quant ทั้งหมด           = 388
+    - map product ไม่ได้ (no-template) = 1
+    - map location ไม่ได้             = 0
+  จำนวน key (product+loc+lot) ไม่ซ้ำ = 387
+    - เจอ quant od19 (matched)        = 387 key (387 quant od15)
+    - ไม่เจอ quant od19 (missing)     = 0 key (0 quant od15)
+
+  เทียบปริมาณของ key ที่ matched:
+    - ปริมาณตรง (<= 0.0001) = 381 key
+    - ปริมาณต่าง            = 6 key
+
+  ตัวอย่าง key ที่ปริมาณต่าง (สูงสุด 15):
+    od15=1.0000         od19=16.0000        | ('[6ES7131-6BF00-0AA0] SIMATIC ET 200SP, digital input module, DI 8x 24 V DC Basic', 'WH/Stock', 'BF/202231126ES7131-6BF00-0AA0')
+    od15=1.0000         od19=7.0000         | ('[6ES7132-6BF00-0AA0] SIMATIC ET 200SP, digital output module, DQ 8x 24 V DC/0.5 A Basic', 'WH/Stock', 'BF/202231126ES7132-6BF00-0AA0')
+    od15=4.0000         od19=11.0000        | ('[6GK1901-1BB11-2AB0] Industrial Ethernet FastConnect RJ45 plug 180 4x 2, RJ45 plug-in connector (10/100/1000 Mbit/s)', 'WH/Stock', 'BF/202231126GK1901-1BB11-2AB0')
+    od15=3.0000         od19=15.0000        | ('[QAA2071] Room temperature sensor 4..20mA', 'WH/Stock', 'BF/20223112QAA2071')
+    od15=-1.0000        od19=0.0000         | ('[MA0185100] COAXIAL CABLE TAP', 'Inventory adjustment', 'BF/20223112MA0185100')
+    od15=-1.0000        od19=0.0000         | ('[MA0186100] COAXIAL CABLE SPLITTER', 'Inventory adjustment', 'BF/20223112MA0186100')
+
+  -- วิเคราะห์สาเหตุ: od15 breakdown + od19 ทุก location ของ product+lot เดียวกัน --
+  KEY: ('[6ES7131-6BF00-0AA0] SIMATIC ET 200SP, digital input module, DI 8x 24 V DC Basic', 'WH/Stock', 'BF/202231126ES7131-6BF00-0AA0')
+       od15: sum=1.0000 n=1
+           quant#1187   qty=1.0000       loc=WH/Stock/IA/SIEMENS (internal)
+       od19: sum(all loc)=0.0000 n=3
+           quant#23716  qty=0.0000       loc=Customers (customer)
+           quant#3566   qty=16.0000      loc=WH/Stock (internal)
+           quant#3565   qty=-16.0000     loc=Inventory adjustment (inventory)
+       od15 (ALL quants ของ lot นี้ ไม่จำกัด BF link): n=3
+           [BF] quant#1187   qty=1.0000       loc=WH/Stock/IA/SIEMENS (internal)
+           [BF] quant#2397   qty=-16.0000     loc=Virtual Locations/Inventory adjustment (inventory)
+           [  ] quant#3654   qty=15.0000      loc=WH/Stock/BA/SIEMENS PLC (internal)
+       od15 internal รวม = 16.0000
+  KEY: ('[6ES7132-6BF00-0AA0] SIMATIC ET 200SP, digital output module, DQ 8x 24 V DC/0.5 A Basic', 'WH/Stock', 'BF/202231126ES7132-6BF00-0AA0')
+       od15: sum=1.0000 n=1
+           quant#1188   qty=1.0000       loc=WH/Stock/IA/SIEMENS (internal)
+       od19: sum(all loc)=0.0000 n=3
+           quant#16430  qty=3.0000       loc=Customers (customer)
+           quant#3568   qty=7.0000       loc=WH/Stock (internal)
+           quant#3567   qty=-10.0000     loc=Inventory adjustment (inventory)
+       od15 (ALL quants ของ lot นี้ ไม่จำกัด BF link): n=4
+           [BF] quant#1188   qty=1.0000       loc=WH/Stock/IA/SIEMENS (internal)
+           [BF] quant#2398   qty=-10.0000     loc=Virtual Locations/Inventory adjustment (inventory)
+           [  ] quant#3656   qty=6.0000       loc=WH/Stock/BA/SIEMENS PLC (internal)
+           [  ] quant#20472  qty=3.0000       loc=Partner Locations/Customers (customer)
+       od15 internal รวม = 7.0000
+  KEY: ('[6GK1901-1BB11-2AB0] Industrial Ethernet FastConnect RJ45 plug 180 4x 2, RJ45 plug-in connector (10/100/1000 Mbit/s)', 'WH/Stock', 'BF/202231126GK1901-1BB11-2AB0')
+       od15: sum=4.0000 n=1
+           quant#1191   qty=4.0000       loc=WH/Stock/IA/SIEMENS (internal)
+       od19: sum(all loc)=0.0000 n=3
+           quant#24156  qty=1.0000       loc=Customers (customer)
+           quant#3574   qty=11.0000      loc=WH/Stock (internal)
+           quant#3573   qty=-12.0000     loc=Inventory adjustment (inventory)
+       od15 (ALL quants ของ lot นี้ ไม่จำกัด BF link): n=4
+           [BF] quant#1191   qty=4.0000       loc=WH/Stock/IA/SIEMENS (internal)
+           [BF] quant#2401   qty=-12.0000     loc=Virtual Locations/Inventory adjustment (inventory)
+           [  ] quant#3666   qty=7.0000       loc=WH/Stock/BA/SIEMENS PLC (internal)
+           [  ] quant#29441  qty=1.0000       loc=Partner Locations/Customers (customer)
+       od15 internal รวม = 11.0000
+  KEY: ('[QAA2071] Room temperature sensor 4..20mA', 'WH/Stock', 'BF/20223112QAA2071')
+       od15: sum=3.0000 n=1
+           quant#1220   qty=3.0000       loc=WH/Stock/IA/SIEMENS (internal)
+       od19: sum(all loc)=0.0000 n=2
+           quant#3632   qty=15.0000      loc=WH/Stock (internal)
+           quant#3631   qty=-15.0000     loc=Inventory adjustment (inventory)
+       od15 (ALL quants ของ lot นี้ ไม่จำกัด BF link): n=3
+           [BF] quant#1220   qty=3.0000       loc=WH/Stock/IA/SIEMENS (internal)
+           [BF] quant#2409   qty=-15.0000     loc=Virtual Locations/Inventory adjustment (inventory)
+           [  ] quant#4409   qty=12.0000      loc=WH/Stock/BA/SIEMENS BMS (internal)
+       od15 internal รวม = 15.0000
+  KEY: ('[MA0185100] COAXIAL CABLE TAP', 'Inventory adjustment', 'BF/20223112MA0185100')
+       od15: sum=-1.0000 n=1
+           quant#2341   qty=-1.0000      loc=Virtual Locations/Inventory adjustment (inventory)
+       od19: sum(all loc)=0.0000 n=2
+           quant#3528   qty=0.0000       loc=WH/Stock (internal)
+           quant#3527   qty=0.0000       loc=Inventory adjustment (inventory)
+       od15 (ALL quants ของ lot นี้ ไม่จำกัด BF link): n=2
+           [BF] quant#2341   qty=-1.0000      loc=Virtual Locations/Inventory adjustment (inventory)
+           [  ] quant#15696  qty=1.0000       loc=Virtual Locations/Good Issue (inventory)
+       od15 internal รวม = 0.0000
+  KEY: ('[MA0186100] COAXIAL CABLE SPLITTER', 'Inventory adjustment', 'BF/20223112MA0186100')
+       od15: sum=-1.0000 n=1
+           quant#2342   qty=-1.0000      loc=Virtual Locations/Inventory adjustment (inventory)
+       od19: sum(all loc)=0.0000 n=2
+           quant#3530   qty=0.0000       loc=WH/Stock (internal)
+           quant#3529   qty=0.0000       loc=Inventory adjustment (inventory)
+       od15 (ALL quants ของ lot นี้ ไม่จำกัด BF link): n=2
+           [BF] quant#2342   qty=-1.0000      loc=Virtual Locations/Inventory adjustment (inventory)
+           [  ] quant#15697  qty=1.0000       loc=Virtual Locations/Good Issue (inventory)
+       od15 internal รวม = 0.0000
+
+  ปริมาณรวม od15 BF quant = -1322.0000
+  ปริมาณรวม od19 (matched) = -1280.0000
+  ผลต่าง = 42.0000
+
+หมายเหตุ: สคริปต์นี้ไม่ commit — odoo shell จะ rollback เมื่อจบ (ไม่มีการเขียนลง DB)

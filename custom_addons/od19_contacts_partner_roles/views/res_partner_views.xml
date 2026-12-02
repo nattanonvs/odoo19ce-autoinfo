@@ -27,7 +27,7 @@
                     domain="[('od19_is_commercial_customer', '=', True)]"
                 />
                 <filter
-                    string="Project Owners"
+                    string="Project (end-user)"
                     name="od19_project_owners"
                     domain="[('od19_is_project_owner', '=', True)]"
                 />

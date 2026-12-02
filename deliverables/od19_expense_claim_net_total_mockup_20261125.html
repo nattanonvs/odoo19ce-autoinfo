@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ข้อเสนอปรับหน้า /odoo/expenses (od19.expense.claim) — OD19</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#9E2424; --maroon-soft:#c76b6b; --ink:#1f2430; --muted:#8b93a3;
+    --line:#e7eaef; --bg:#f6f7f9; --card:#ffffff; --ok:#1f8a54; --warn:#b7791f;
+    --toll:#eef3fb; --pd:#fdf3e9; --mil:#f6eefb; --gen:#eefbf3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 20px 64px;font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;
+       background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+  .wrap{max-width:1120px;margin:0 auto}
+  .banner{background:#2b1c1c;color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;
+          display:flex;gap:10px;align-items:center;margin-bottom:20px}
+  .banner b{color:#ffcfcf;font-weight:600}
+  h1{font-size:22px;font-weight:700;margin:0 0 4px}
+  h1 .sub{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:4px}
+  h2{font-size:16px;font-weight:700;color:var(--maroon);margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+        box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05);margin-bottom:22px}
+  .card>header{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;
+               justify-content:space-between;align-items:baseline;gap:12px;background:linear-gradient(180deg,#fff,#fbfcfd)}
+  .tag{font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:2px 10px;white-space:nowrap}
+  .body{padding:18px}
+  /* Odoo-ish header */
+  .odoo-bar{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  .odoo-bar .crumb{background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+  .stbar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 18px}
+  .stbar span{font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;border:1px solid var(--line);color:var(--muted);background:#fff}
+  .stbar .on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+  /* summary strip */
+  .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:8px}
+  @media(max-width:860px){.sum{grid-template-columns:repeat(2,1fr)}}
+  .kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+  .kpi .l{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .kpi .v{font-size:19px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+  .kpi.g{background:var(--gen)} .kpi.p{background:var(--pd)} .kpi.m{background:var(--mil)} .kpi.t{background:var(--toll)}
+  .net{grid-column:1/-1;background:#fff;border:2px solid var(--maroon);border-radius:12px;
+       padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+  .net .lbl{font-weight:700;color:var(--maroon);font-size:15px}
+  .net .lbl small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+  .net .val{font-size:26px;font-weight:800;color:var(--maroon);font-variant-numeric:tabular-nums}
+  /* tabs */
+  .tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);padding:0 18px;background:#fbfcfd}
+  .tabs button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--muted);
+               padding:12px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px}
+  .tabs button .b{font-size:11px;color:#fff;background:var(--maroon-soft);border-radius:20px;padding:1px 7px;margin-left:6px}
+  .tabs button.on{color:var(--maroon);border-bottom-color:var(--maroon)}
+  /* tables */
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  thead th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);
+           font-weight:600;background:#fafbfc;white-space:nowrap}
+  td.amt,th.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.total td{background:#f3f5f8;font-weight:700}
+  .add{color:var(--maroon);font-weight:600;font-size:13.5px}
+  .pill{font-size:11px;padding:2px 8px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+  .soft{color:var(--muted)}
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:900px){.two{grid-template-columns:1fr}}
+  ul{margin:6px 0 0;padding-left:18px} li{margin:3px 0}
+  .k{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#f2f4f7;border:1px solid var(--line);
+     border-radius:5px;padding:1px 6px;color:#384152}
+  .ok{color:var(--ok);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <b>ข้อเสนอออกแบบ</b> ปรับหน้า <b>/odoo/expenses/</b> (โมดูล <b>od19_hr_expense_claim</b>) — เพิ่มความสอดคล้อง + ตารางค่าผ่านทาง + ยอดเบิกรวมสุทธิ
+  </div>
+
+  <h1>ใบเบิกค่าใช้จ่าย (Expense Claim)
+    <span class="sub">หน้าจอจำลอง — เฉพาะหน้า /odoo/expenses เท่านั้น (ไม่กระทบหน้าอื่น)</span>
+  </h1>
+
+  <!-- ================= PROPOSED FORM ================= -->
+  <div class="card" style="margin-top:18px">
+    <div class="odoo-bar">
+      <span class="crumb">Expenses</span> / <span class="crumb">ใบเบิกของฉัน</span> / <b style="color:var(--ink)">EXP/2026/00042</b>
+    </div>
+    <div class="body" style="padding-bottom:6px">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px">
+        <div>
+          <div style="font-size:12px;color:var(--muted)">พนักงาน</div>
+          <div style="font-weight:700">สมชาย ใจดี (ฝ่ายขาย)</div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted)">วันที่เบิก</div>
+          <div style="font-weight:600">25/11/2026</div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted)">วิธีจ่าย (Paid By)</div>
+          <div style="font-weight:600">พนักงานสำรองจ่าย (to reimburse)</div>
+        </div>
+        <div><span class="pill">แนบหลักฐาน 4 ไฟล์</span></div>
+      </div>
+      <div class="stbar">
+        <span>Draft</span><span>Submitted</span><span class="on">Approved</span>
+        <span>Sent to Accounting</span><span>Posted</span><span>Paid</span>
+      </div>
+    </div>
+
+    <!-- Summary strip: breakdown + net total -->
+    <div class="body" style="padding-top:0">
+      <div class="sum">
+        <div class="kpi g"><div class="l">🧾 รายการเบิกทั่วไป</div><div class="v">12,500.00</div></div>
+        <div class="kpi p"><div class="l">🍽️ ค่าเบี้ยเลี้ยง (ม.42(3))</div><div class="v">3,000.00</div></div>
+        <div class="kpi m"><div class="l">🚗 ค่าเดินทาง / ไมเลจ</div><div class="v">2,340.00</div></div>
+        <div class="kpi t"><div class="l">🛣️ ค่าผ่านทาง</div><div class="v">1,180.00</div></div>
+
+        <div class="net">
+          <div class="lbl">ยอดเบิกรวมสุทธิของเอกสารเบิกนี้
+            <small>Net Reimbursement Total = ทั่วไป + เบี้ยเลี้ยง + ไมเลจ + ค่าผ่านทาง</small>
+          </div>
+          <div class="val">฿ 19,020.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button>รายการเบิกทั่วไป <span class="b">4</span></button>
+      <button>ค่าเบี้ยเลี้ยง <span class="b">2</span></button>
+      <button>ค่าเดินทาง (ไมเลจ) <span class="b">1</span></button>
+      <button class="on">ค่าผ่านทาง <span class="b">3</span></button>
+      <button>หมายเหตุ</button>
+    </div>
+
+    <!-- Toll tab content (NEW) -->
+    <div class="body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-size:13px;color:var(--muted)">ระบุค่าผ่านทาง <b>แต่ละช่วง</b> ตามใบเสร็จที่มีในมือ — กรอกจำนวนใบต่อแถว ระบบคำนวณยอดสุทธิให้อัตโนมัติ</div>
+        <span class="pill">เพิ่ม/ลบแถวได้เอง</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:110px">วันที่</th>
+            <th>จาก (จุดขึ้นทาง)</th>
+            <th>ถึง (จุดลงทาง)</th>
+            <th style="width:130px">เลขที่ใบเสร็จ</th>
+            <th class="amt" style="width:90px">จำนวนใบ</th>
+            <th class="amt" style="width:120px">ค่าผ่านทาง/ใบ</th>
+            <th class="amt" style="width:120px">ยอดสุทธิ</th>
+            <th style="width:120px">หมายเหตุ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>23/11/2026</td><td>บางปะอิน</td><td>ด่านดินแดง</td>
+            <td>TR-0098123</td><td class="amt">2</td><td class="amt">75.00</td><td class="amt">150.00</td><td class="soft">ไป-กลับ</td>
+          </tr>
+          <tr>
+            <td>23/11/2026</td><td>ด่านดินแดง</td><td>อโศก</td>
+            <td>TR-0098124</td><td class="amt">2</td><td class="amt">65.00</td><td class="amt">130.00</td><td class="soft">ไป-กลับ</td>
+          </tr>
+          <tr>
+            <td>24/11/2026</td><td>ศรีนครินทร์</td><td>สุขุมวิท 62</td>
+            <td>TR-0098210 / 211 / 212 / 213</td><td class="amt">4</td><td class="amt">225.00</td><td class="amt">900.00</td><td class="soft">ชุดใบเสร็จทีม</td>
+          </tr>
+          <tr><td colspan="8" class="add">＋ เพิ่มรายการค่าผ่านทาง</td></tr>
+          <tr class="total">
+            <td colspan="4">รวมค่าผ่านทางทั้งสิ้น</td>
+            <td class="amt">8</td><td></td><td class="amt">1,180.00</td><td></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note">ยอดสุทธิต่อแถว = <span class="k">จำนวนใบ × ค่าผ่านทาง/ใบ</span> &nbsp;·&nbsp; ยอดรวมค่าผ่านทางถูกส่งเข้าบัญชีโดยอัตโนมัติผ่านบรรทัดสรุป 1 บรรทัด (ไม่ต้องคีย์ซ้ำ)</div>
+    </div>
+  </div>
+
+  <!-- ================= SECONDARY: GENERAL TAB ================= -->
+  <div class="two">
+    <div class="card">
+      <header><h2>แท็บ “รายการเบิกทั่วไป” (ทำข้อมูลให้สอดคล้อง)</h2><span class="tag">Consistency</span></header>
+      <table>
+        <thead>
+          <tr><th>วันที่</th><th>รายละเอียด</th><th>หมวด (Category)</th><th class="amt">ยอด</th><th>Analytic</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>20/11</td><td>ซื้อวัสดุสำนักงาน</td><td>วัสดุสิ้นเปลือง</td><td class="amt">3,500.00</td><td class="soft">PJ-1024</td></tr>
+          <tr><td>21/11</td><td>ค่าเข้าเยี่ยมลูกค้า</td><td>ค่าใช้จ่ายอื่น</td><td class="amt">4,000.00</td><td class="soft">PJ-1024</td></tr>
+          <tr><td>22/11</td><td>ค่าที่พักค้างคืน</td><td>ค่าที่พัก</td><td class="amt">5,000.00</td><td class="soft">PJ-1031</td></tr>
+          <tr><td colspan="5" class="add">＋ เพิ่มรายการเบิกทั่วไป (ได้หลายรายการ)</td></tr>
+        </tbody>
+      </table>
+      <div class="body" style="padding-top:8px">
+        <div class="note">ดึงเขตข้อมูลชุดเดียวกับหน้าค่าใช้จ่ายอื่น: <span class="k">date</span>, <span class="k">product_id</span>,
+        <span class="k">quantity</span>, <span class="k">price_unit</span>, <span class="k">total_amount</span>, <span class="k">analytic_distribution</span>,
+        <span class="k">od19_document_type</span> — เพื่อให้กรอกจบในหน้าเดียว</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <header><h2>โมเดลข้อมูลที่เพิ่ม</h2><span class="tag">Data model</span></header>
+      <div class="body">
+        <p style="margin:0 0 8px"><b>โมเดลใหม่ 1 ตัว</b> (เฉพาะค่าผ่านทาง)</p>
+        <ul>
+          <li><span class="k">od19.expense.toll.line</span> — ตารางค่าผ่านทาง
+            <ul>
+              <li><span class="k">claim_id</span> · <span class="k">date</span></li>
+              <li><span class="k">segment_from</span> / <span class="k">segment_to</span></li>
+              <li><span class="k">receipt_no</span>, <span class="k">receipt_count</span> (จำนวนใบ)</li>
+              <li><span class="k">unit_amount</span> (ต่อใบ)</li>
+              <li><span class="k">net_amount</span> = count × unit <span class="ok">(คำนวณ)</span></li>
+            </ul>
+          </li>
+        </ul>
+        <p style="margin:12px 0 8px"><b>ฟิลด์เพิ่มบนหัวใบ</b> <span class="k">od19.expense.claim</span></p>
+        <ul>
+          <li><span class="k">toll_line_ids</span> (One2many)</li>
+          <li><span class="k">toll_total</span>, <span class="k">general_total</span>, <span class="k">per_diem_total</span>, <span class="k">mileage_total</span></li>
+          <li><span class="k">net_total</span> = รวมทุกส่วน <span class="ok">(ยอดเบิกรวมสุทธิ)</span></li>
+        </ul>
+        <div class="note">ไม่แตะโมเดล/หน้าจอของโมดูลอื่น — เพิ่มเฉพาะการแสดงผลบนหน้า /odoo/expenses</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FLOW ================= -->
+  <div class="card">
+    <header><h2>การทำงาน / พฤติกรรมที่เสนอ</h2><span class="tag">Behaviour</span></header>
+    <div class="body">
+      <ul>
+        <li><b>เลือกหมวด (Category)</b> → ถ้าเป็นหมวดทั่วไป แสดงเฉพาะช่องทั่วไป; ถ้าหมวดไมเลจ (มีธง <span class="k">od19_is_mileage_category</span>) แสดงช่องระยะทาง; ถ้าเป็นเบี้ยเลี้ยงแสดงช่องวงเงิน ม.42(3)</li>
+        <li><b>หลายรายการเบิก</b> → แท็บ “รายการเบิกทั่วไป” เพิ่มได้ไม่จำกัดแถว (1 ใบเบิก = หลายรายการ)</li>
+        <li><b>ค่าผ่านทาง</b> → 1 แถว = 1 ช่วงทาง · ระบุ “จำนวนใบ” ต่อแถว ระบบรวมยอดสุทธิ (count × ต่อใบ) และรวมทั้งเอกสาร</li>
+        <li><b>ยอดเบิกรวมสุทธิ</b> → แสดงเด่นที่ด้านบนหัวใบ ใช้ยอดเดียวกับที่ส่งเข้าบัญชี เพื่อไม่ให้ยอดไม่ตรงกัน</li>
+        <li><b>บัญชี</b> → ยอดค่าผ่านทางถูกส่งเข้า <span class="k">hr.expense</span> เป็น <b>บรรทัดสรุป 1 บรรทัด</b> อัตโนมัติ (ตัด VAT เหมือนไมเลจ) → กลไก Post เดิมใช้ได้ไม่ต้องแก้</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="note" style="text-align:center;margin-top:8px">ใช่ไหมกับแนวทางนี้? เลือกได้: (A) แยกเป็นแท็บตามประเภท [แนะนำ] · (B) รวมเป็นตารางเดียว + คอลัมน์ “ประเภท” · (C) ให้ค่าผ่านทางมีหมวดสินค้าของตัวเอง</p>
+</div>
+</body>
+</html>

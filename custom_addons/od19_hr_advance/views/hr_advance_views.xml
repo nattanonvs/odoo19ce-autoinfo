@@ -77,16 +77,6 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="Cleared Expenses" name="cleared_expenses">
-                            <field name="hr_expense_ids" readonly="1">
-                                <list>
-                                    <field name="name"/>
-                                    <field name="date"/>
-                                    <field name="total_amount" sum="Total"/>
-                                    <field name="state"/>
-                                </list>
-                            </field>
-                        </page>
                         <page string="Notes" name="notes">
                             <field name="note" placeholder="Internal notes..."/>
                         </page>

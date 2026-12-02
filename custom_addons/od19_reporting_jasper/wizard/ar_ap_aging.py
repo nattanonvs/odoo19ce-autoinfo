@@ -12,8 +12,10 @@ Odoo 19 adaptations applied to ``jrxml/ar_ap_aging_report.jrxml``:
   ``aa.user_type_id -> account_account_type.type`` join is replaced by the
   ``account_account.account_type`` selection (``asset_receivable`` /
   ``liability_payable``).
-* ``res_partner.customer`` / ``res_partner.supplier`` are replaced by
-  ``customer_rank`` / ``supplier_rank``.
+* ``res_partner.customer`` / ``res_partner.supplier`` boolean flags drive the
+  AR/AP scope filter (``rp.customer`` / ``rp.supplier``), matching the legacy
+  jrxml; the ``customer_rank`` / ``supplier_rank`` columns are not used because
+  Odoo inflates them and they cannot be reset.
 * The legacy code derived the Buddhist-era offset from ``date_format``, which
   only ever holds a format string, so BE was silently ignored; it now follows
   ``date_type``.
@@ -77,13 +79,13 @@ class ArApAgingReport(models.TransientModel):
         "res.partner",
         relation="od19_ar_ap_aging_report_customer_rel",
         string="Customer",
-        domain=[("customer_rank", ">", 0)],
+        domain=[("customer", "=", True)],
     )
     vendor_ids = fields.Many2many(
         "res.partner",
         relation="od19_ar_ap_aging_report_vendor_rel",
         string="Vendor",
-        domain=[("supplier_rank", ">", 0)],
+        domain=[("supplier", "=", True)],
     )
 
     def _legacy_date_text(self):

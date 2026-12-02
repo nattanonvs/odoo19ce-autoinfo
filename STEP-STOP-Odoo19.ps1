@@ -13,7 +13,7 @@
     ค่าเริ่มต้นไม่แตะ PostgreSQL — ฐานข้อมูลยังเปิดให้บริการ/สำรองข้อมูลได้ตามปกติ
     (ใช้ -StopPostgres เมื่อต้องการหยุดทั้งสแตกจริง ๆ เช่นก่อนปิดเครื่อง)
 
-    ข้อกำหนดของโปรเจกต์: ใช้ฐานข้อมูลเดียวคือ odoo19_pdev เท่านั้น
+    ข้อกำหนดของโปรเจกต์: ให้บริการฐานข้อมูล odoo19_pdev, odoo19_puat และ odoo19_hist
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\STEP-STOP-Odoo19.ps1
