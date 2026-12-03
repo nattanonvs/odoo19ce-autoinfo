@@ -1,0 +1,129 @@
+term_id,canonical_en,standard_th,context,modules,translate,bilingual,bilingual_rule,deprecated
+EXP-001,Expense Claim,ใบเบิกค่าใช้จ่าย,เอกสารขอเบิก,od19_hr_expense_claim,Y,N,,ใบเบิก;Expense Report
+EXP-002,Expense Line,รายการค่าใช้จ่าย,บรรทัดในใบเบิก,od19_hr_expense_claim;od19_hr_expense_enhanced;od19_hr_expense_thai,Y,N,,รายการเบิก
+EXP-003,Expense,ค่าใช้จ่าย,คำรวม,od19_hr_expense_claim;od19_hr_expense_enhanced,Y,N,,รายจ่าย
+EXP-004,Employee Expenses,ค่าใช้จ่ายพนักงาน,ศูนย์งานบัญชี,od19_hr_expense_claim,Y,N,,รายจ่ายพนักงาน;Employee Expenses (Legacy)
+EXP-005,Advance,เงินทดรอง,เงินสำรองจ่าย,od19_hr_advance,Y,N,,เงินทดรองจ่าย
+EXP-006,Requester,ผู้เบิก,ผู้ยื่นคำขอ,od19_hr_expense_claim;od19_hr_expense_portal,Y,N,,ผู้ขอเบิก
+EXP-007,Accounting Review,ตรวจสอบโดยฝ่ายบัญชี,ขั้นตอนอนุมัติ,od19_hr_expense_claim,Y,N,,ตรวจบัญชี
+EXP-008,Reimburse,คืนเงิน,จ่ายคืนพนักงาน,od19_hr_expense_claim,Y,N,,ชดใช้
+EXP-009,Submit,ส่ง,ปุ่มยื่นเอกสาร,od19_hr_expense_claim;od19_billing_request,Y,N,,
+EXP-010,Send for Accounting,ยืนยันส่งบัญชี,ปุ่มยืนยันส่งฝ่ายบัญชี,od19_hr_expense_claim,Y,N,,ยืนยันส่งบัญชี(hardcode)
+EXP-011,Breakdown,สรุปยอดเบิก,สรุปยอดในใบเบิก,od19_hr_expense_claim,Y,N,,สรุปยอด
+EXP-012,Per Diem,เบี้ยเลี้ยง,ค่าเบี้ยเลี้ยง,od19_hr_expense_enhanced,Y,N,,เบี้ยเลี้ยง ม.42(3)
+EXP-013,Mileage,ค่าเดินทาง,ค่าเดินทางตามระยะทาง,od19_hr_expense_enhanced,Y,N,,
+EXP-014,Standard Limits,วงเงินมาตรฐาน,เพดานวงเงิน,od19_hr_expense_enhanced,Y,N,,
+EXP-015,Rate per km,อัตราต่อ กม.,อัตราต่อกิโลเมตร,od19_hr_expense_enhanced,Y,N,,
+EXP-016,Return Unused Advance,คืนเงินทดรอง,คืนเงินทดรองคงเหลือ,od19_hr_expense_enhanced,Y,N,,Return Cash
+EXP-017,Reset Cash State,รีเซ็ตสถานะเงินสด,รีเซ็ตสถานะการเงิน,od19_hr_expense_enhanced,Y,N,,
+EXP-018,Delegate Approval,มอบหมายการอนุมัติ,มอบสิทธิ์อนุมัติ,od19_hr_expense_enhanced,Y,N,,
+EXP-019,Delegation,การมอบหมาย,การมอบสิทธิ์,od19_hr_expense_enhanced,Y,N,,
+ACC-001,Payer,ผู้จ่ายเงิน,ผู้จ่ายในเอกสาร,od19_accounting_features,Y,N,,
+ACC-002,Payee,ผู้รับเงิน,ผู้รับในเอกสาร,od19_accounting_features,Y,N,,
+ACC-003,Payment,การจ่ายเงิน,,account,Y,N,,
+ACC-004,Receipt,การรับเงิน,,account,Y,N,,
+ACC-005,Document Type,ประเภทเอกสาร,ประเภทการเปิดเอกสาร,od19_accounting_features,Y,N,,ประเภทการเปิดเอกสาร
+ACC-006,Prepare Payment,เตรียมจ่าย,คิวงานจ่าย,od19_accounting_payment_voucher_reports,Y,N,,เตรียมการจ่าย;เตรียมจ่าย / Prepare
+ACC-007,Prepare Receipt,เตรียมรับ,คิวงานรับ,od19_accounting_payment_voucher_reports,Y,N,,เตรียมการรับ
+ACC-008,Approve,อนุมัติ,ปุ่มอนุมัติ,od19_accounting_payment_voucher_reports,Y,N,,
+ACC-009,Override Approval,ข้ามการอนุมัติ,อนุมัติข้ามขั้น,od19_accounting_payment_voucher_reports,Y,N,,ข้ามการอนุมัติ;Override
+ACC-010,Totals,สรุปยอด,แถบสรุปยอด,od19_accounting_payment_voucher_reports,Y,N,,สรุปยอด / Totals
+ACC-011,Amount,จำนวนเงิน,,account,Y,N,,ยอดรับ/จ่าย / Amount;จำนวนเงิน / Amount
+ACC-012,Fees,ค่าธรรมเนียม,,od19_accounting_payment_fee;od19_accounting_payment_voucher_reports,Y,N,,
+ACC-013,Outstanding,ค้างจ่าย,ยังไม่จ่าย,od19_accounting_payment_voucher_reports,Y,N,,ยังไม่จ่าย / Outstanding
+ACC-014,Print Register,พิมพ์ทะเบียน,พิมพ์สมุดทะเบียน,od19_accounting_payment_voucher_reports,Y,N,,
+ACC-015,Payment Voucher,ใบสำคัญจ่าย,,od19_payment_pull;od19_accounting_payment_voucher_reports,Y,N,,
+ACC-016,Receipt Voucher,ใบสำคัญรับ,,od19_payment_pull,Y,N,,
+ACC-017,Source Document,เอกสารต้นทาง,,od19_document_pull;od19_billing_request;od19_payment_pull,Y,N,,ต้นทาง;Source
+ACC-018,Pull Lines,ดึงรายการ,ดึงบรรทัดจากเอกสารต้นทาง,od19_document_pull;od19_billing_request;od19_payment_pull,Y,N,,ดึงรายการ & สร้างใบสำคัญ
+ACC-019,Manage/Remove Source,จัดการ/ลบเอกสารต้นทาง,,od19_document_pull,Y,N,,
+ACC-020,Confirm Removal,ยืนยันการลบ,,od19_document_pull,Y,N,,
+ACC-021,GRNI,ของรับแล้วยังไม่วางบิล,Goods Received Not Invoiced,od19_document_pull,Y,Y,E2,GRNI / ของรับแล้วยังไม่วางบิล
+ACC-022,Trade Discount,ส่วนลดพิเศษ,,od19_purchase_wizards,Y,N,,
+ACC-023,Apply Discount,ใช้ส่วนลด,,od19_purchase_wizards,Y,N,,
+ACC-024,Vendor Bill,ใบแจ้งหนี้ผู้ขาย,,od19_purchase_wizards;od19_document_pull,Y,N,,Create Invoice/Bill;Create Bill
+ACC-025,Downpayment,เงินมัดจำ,เงินจ่ายล่วงหน้า,od19_sale_wizards,Y,N,,Downpayment Info
+ACC-026,Retention,เงินประกันผลงาน,,od19_sales_retention,Y,N,,
+ACC-027,Retention Outstanding,เงินประกันผลงานค้างคืน,,od19_sales_retention,Y,N,,Retention Outstanding (ค้างคืน)
+ACC-028,Bad Debt Write-off,ตัดหนี้สูญ,,od19_accounting_doubtful_debt,Y,N,,
+ACC-029,Doubtful Debt,หนี้สงสัยจะสูญ,,od19_accounting_doubtful_debt,Y,N,,
+ACC-030,Doubtful Debt Allowance,ค่าเผื่อหนี้สงสัยจะสูญ,,od19_accounting_doubtful_debt,Y,N,,
+ACC-031,Aging Buckets,ช่วงอายุหนี้,,od19_accounting_doubtful_debt,Y,N,,
+ACC-032,Suspense Account,บัญชีพัก,,od19_accounting_features,Y,N,,
+ACC-033,Intercompany Account,บัญชีระหว่างบริษัท,,od19_accounting_features,Y,N,,
+ACC-034,Bring Forward Journal,สมุดรายวันยกมา,สมุดรายวันยกยอด,od19_accounting_bring_forward,Y,N,,
+ACC-035,Petty Cash,เงินสดย่อย,,od19_accounting_petty_cash,Y,N,,
+ACC-036,Supporting Document,เอกสารประกอบ,,od19_accounting_petty_cash;od19_hr_expense_enhanced,Y,N,,เอกสารประกอบ / Document
+ACC-037,Billing Request,ใบขอวางบิล,,od19_billing_request,Y,N,,คำขอเปิดบิล;Billing Requests / คำขอเปิดบิล
+ACC-038,Billing Queue,คิวรอวางบิล,,od19_billing_request,Y,N,,คิวรอออกบิล;Billing Queue / คิวรอออกบิล
+ACC-039,Issue Invoice,ออกใบแจ้งหนี้,,od19_billing_request,Y,N,,Create Invoice/Bill / ออกบิล
+ACC-040,Reject,ตีกลับ,ส่งคืนเอกสาร,od19_billing_request,Y,N,,
+ACC-041,Evidence,หลักฐาน,,od19_billing_request;od19_sales_billing_evidence,Y,N,,
+ACC-042,AP Original,ต้นฉบับใบแจ้งหนี้ผู้ขาย,,od19_billing_request,Y,N,,AP Original / ต้นฉบับจริง
+ACC-043,Journal,สมุดรายวัน,,account,Y,N,,
+ACC-044,Value Added Tax (VAT),ภาษีมูลค่าเพิ่ม,,account;od19_accounting_features,Y,Y,E3,ภาษีมูลค่าเพิ่ม / VAT
+ACC-045,Withholding Tax (WHT),ภาษีหัก ณ ที่จ่าย,,account;od19_accounting_features;od19_hr_expense_enhanced,Y,Y,E3,หัก ณ ที่จ่าย / Withholding Tax;หัก ณ ที่จ่าย
+ACC-046,Output VAT,ภาษีขาย,,od19_accounting_features,Y,N,,
+ACC-047,Input VAT,ภาษีซื้อ,,od19_accounting_features,Y,N,,
+ACC-048,VAT Payable Account,บัญชีภาษีมูลค่าเพิ่มค้างจ่าย,,od19_accounting_features,Y,N,,
+ACC-049,VAT Refundable Account,บัญชีภาษีมูลค่าเพิ่มรอขอคืน,,od19_accounting_features,Y,N,,
+ACC-050,WHT Payable Account,บัญชีภาษีหัก ณ ที่จ่ายค้างจ่าย,,od19_accounting_features,Y,N,,
+ACC-051,WHT to Remit Account,บัญชีภาษีหัก ณ ที่จ่ายนำส่ง,,od19_accounting_features,Y,N,,
+SYS-001,AI Assistant,ผู้ช่วย AI,,od19_ai_assistant,Y,N,,
+SYS-002,Chat,บทสนทนา,,od19_ai_assistant,Y,N,,แชท
+SYS-003,Conversation History,ประวัติการสนทนา,,od19_ai_assistant,Y,N,,
+SYS-004,Capability,ความสามารถ,,od19_ai_assistant,Y,N,,
+SYS-005,Tool Log,บันทึกการเรียกเครื่องมือ,,od19_ai_assistant,Y,N,,
+SYS-006,Document Hub,ศูนย์เอกสาร,,od19_document_hub,Y,N,,
+SYS-007,Retention Policy,นโยบายการเก็บรักษาเอกสาร,,od19_document_hub,Y,N,,
+SYS-008,Document Category,หมวดหมู่เอกสาร,,od19_document_hub,Y,N,,
+SYS-009,Extracted Text,ข้อความที่สกัดได้,ข้อความจากเอกสารแนบ,od19_document_hub,Y,N,,
+SYS-010,Offline Draft,ร่างอัตโนมัติ,แบบร่างออฟไลน์,od19_offline_draft,Y,N,,Offline Draft / ร่างอัตโนมัติ
+SYS-011,Field Hint,คำแนะนำช่องกรอก,,od19_field_hints,Y,N,,
+SYS-013,Nonconformity,ความไม่สอดคล้อง,ISO 9001,od19_iso_nonconformity,Y,N,,ไม่สอดคล้อง
+SYS-014,Corrective Action (CAPA),การแก้ไข/ป้องกัน,ISO,od19_iso_nonconformity,Y,Y,E2,CAPA
+SYS-015,Risk & Opportunity,ความเสี่ยงและโอกาส,ISO,od19_iso_risk,Y,N,,ความเสี่ยง/โอกาส;Risk &amp; Opportunity
+SYS-016,Management Review,การทบทวนของฝ่ายบริหาร,ISO,od19_iso_management_review,Y,N,,การทบทวนระบบจัดการ
+SYS-017,Supplier Quality,คุณภาพผู้จำหน่าย,ISO,od19_iso_supplier_quality,Y,N,,
+SYS-018,Approved Supplier List (ASL),รายชื่อผู้จำหน่ายที่อนุมัติ,ISO,od19_iso_supplier_quality,Y,Y,E2,ASL
+SYS-019,Calibration,การสอบเทียบ,ISO,od19_iso_calibration,Y,N,,
+SYS-020,Internal Audit,การตรวจสอบภายใน,ISO,od19_iso_internal_audit,Y,N,,
+SYS-021,Audit Finding,ผลการตรวจสอบ,ISO,od19_iso_internal_audit,Y,N,,ผลการตรวจสอบ (Findings)
+SYS-022,Revision,แก้ไขครั้งที่,ISO Document Control,od19_iso_document_control,Y,N,,Revision
+SYS-023,Superseded,ถูกแทนที่,ISO Document Control,od19_iso_print_control,Y,N,,superseded
+SYS-024,ISO Dashboard,แดชบอร์ด ISO,,od19_iso_reporting,Y,N,,
+SYS-025,ISO Report,รายงาน ISO,,od19_iso_reporting,Y,N,,
+DOC-001,Terms & Conditions,เงื่อนไข,,od19_sale_terms;od19_purchase_terms,Y,N,,Terms / เงื่อนไข
+DOC-002,Content,เนื้อหาเงื่อนไข,,od19_sale_terms;od19_purchase_terms,Y,N,,Content / เนื้อหาเงื่อนไข
+DOC-003,Internal Note,หมายเหตุภายใน,,od19_sale_terms,Y,N,,
+DOC-004,Combined Terms Preview,ตัวอย่างข้อความเงื่อนไขรวม,,od19_sale_terms;od19_purchase_terms,Y,N,,
+DOC-005,Change Delivery Date,เปลี่ยนวันที่จัดส่ง,,od19_sale_wizards,Y,N,,
+DOC-006,Additional Lines,บรรทัดเพิ่มเติม,,od19_stock_picking_features,Y,N,,
+INV-001,Goods Issue,ใบเบิกสินค้า,,od19_goods_issue,Y,N,,
+INV-002,Issue Type,ประเภทการเบิก,,od19_goods_issue,Y,N,,
+INV-003,FIFO Valuation,มูลค่าสินค้า FIFO,,od19_stock_fifo,Y,Y,E2,FIFO Stock Valuation
+INV-004,Valuation As-Of,ประเมินมูลค่า ณ วันที่,,od19_stock_fifo,Y,N,,FIFO Valuation As-Of
+INV-005,Stock Revaluation,ปรับมูลค่าสินค้า,,od19_stock_fifo;od19_stock_valuation_adjustment,Y,N,,
+INV-006,BF Stock Revaluation,ปรับมูลค่าสินค้ายกมา,,od19_stock_fifo,Y,N,,
+INV-007,Apply Revaluation,ยืนยันการปรับมูลค่า,,od19_stock_fifo,Y,N,,
+TAX-001,VAT Sales Register,สมุดรายการภาษีขาย,,od19_thai_tax_reports,Y,N,,
+TAX-002,VAT Purchase Register,สมุดรายการภาษีซื้อ,,od19_thai_tax_reports,Y,N,,
+TAX-003,WHT Register,สมุดภาษีหัก ณ ที่จ่าย,,od19_thai_tax_reports,Y,N,,
+TAX-004,P.P.30 Register,แบบแสดงรายการ ภ.พ.30,,od19_thai_tax_reports,N,Y,E1,PP30 Register
+TAX-005,P.P.36 Register,แบบแสดงรายการ ภ.พ.36,,od19_thai_tax_reports,N,Y,E1,PP36 Register
+TAX-006,P.P.40 (SBT) Register,แบบแสดงรายการ ภ.ธ.40,ภาษีธุรกิจเฉพาะ,od19_thai_tax_reports,N,Y,E1,PP40 SBT Register
+TAX-007,P.N.D.3 Register,แบบแสดงรายการ ภ.ง.ด.3,,od19_thai_tax_reports,N,Y,E1,PND3 Register
+TAX-008,P.N.D.53 Register,แบบแสดงรายการ ภ.ง.ด.53,,od19_thai_tax_reports,N,Y,E1,PND53 Register
+TAX-009,P.N.D.54 Register,แบบแสดงรายการ ภ.ง.ด.54,,od19_thai_tax_reports,N,Y,E1,PND54 Register
+TAX-010,P.N.D.50 Register,แบบแสดงรายการ ภ.ง.ด.50,ภาษีเงินได้นิติบุคคลรายปี,od19_thai_tax_reports,N,Y,E1,PND50 Register
+TAX-011,P.N.D.51 Register,แบบแสดงรายการ ภ.ง.ด.51,ภาษีเงินได้นิติบุคคลครึ่งปี,od19_thai_tax_reports,N,Y,E1,PND51 Register
+TAX-012,e-Withholding Tax,ภาษีหัก ณ ที่จ่ายอิเล็กทรอนิกส์,,od19_thai_tax_reports,Y,N,,
+TAX-013,Deferred Tax (TAS 12),ภาษีเงินได้รอตัดบัญชี,TAS 12,od19_thai_tax_reports,Y,Y,E2,Deferred Tax (TAS 12 — ภาษีเงินได้รอตัดบัญชี)
+TAX-014,Stamp Duty,อากรแสตมป์,,od19_thai_tax_reports,Y,N,,
+TAX-015,Stamp Duty Register,ทะเบียนอากรแสตมป์,,od19_thai_tax_reports,Y,N,,
+TAX-016,Stamp Duty Rates,บัญชีอัตราอากรแสตมป์,,od19_thai_tax_reports,Y,N,,
+TAX-017,NPAE Financial Statement,งบการเงินตามแบบ NPAE,,od19_thai_tax_reports,N,Y,E1,NPAE Financial Statement
+TAX-018,S.B.Ch.3 Filing,งบการเงินนำส่ง DBD ส.บช.3,,od19_thai_tax_reports,N,Y,E1,SBC3 DBD Filing
+TAX-019,Buddhist Year (B.E.),ปีพุทธศักราช (พ.ศ.),,od19_thai_localization_base,Y,Y,E2,Use Buddhist Year (พ.ศ.)
+JOB-001,Cost Center,ศูนย์งาน,ศูนย์งานฝ่าย,od19_hr_expense_claim,Y,N,,ศูนย์งานฝ่ายบัญชี
+JOB-002,Analytic Account,บัญชีวิเคราะห์,,od19_project_analytic,Y,N,,Analytic

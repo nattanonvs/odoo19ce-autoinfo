@@ -18,7 +18,7 @@ class Od19PaymentVatLine(models.Model):
 
     payment_id = fields.Many2one(
         comodel_name="account.payment",
-        string="ชำระเงิน / Payment",
+        string="Payment",
         required=True,
         ondelete="cascade",
         index=True,
@@ -37,30 +37,30 @@ class Od19PaymentVatLine(models.Model):
     )
     tax_id = fields.Many2one(
         comodel_name="account.tax",
-        string="ภาษี / Tax",
+        string="Tax",
         check_company=True,
     )
     base_amount = fields.Monetary(
-        string="ฐานภาษี / Base Amount",
+        string="Base Amount",
         currency_field="currency_id",
     )
     vat_amount = fields.Monetary(
-        string="ยอดภาษีมูลค่าเพิ่ม / VAT Amount",
+        string="VAT Amount",
         currency_field="currency_id",
         compute="_compute_vat_amount",
         store=True,
         readonly=False,
-        help="ยอด VAT = ฐานภาษี x อัตรา (แก้ไขได้ — มติ K4/K5).",
+        help="VAT amount = tax base x rate (editable — decision K4/K5).",
     )
     vat_date = fields.Date(
-        string="วันที่ภาษี / VAT Date",
+        string="VAT Date",
         default=fields.Date.context_today,
-        help="วันที่ของภาษีมูลค่าเพิ่ม แก้ไขได้แยกจากวันชำระ สำหรับ "
-        "ภาษีขาย/ภาษีซื้อที่ยังไม่ถึงกำหนด (undue VAT — มติ K9).",
+        help="VAT date, editable independently of the payment date, for output "
+        "or input VAT that is not yet due (undue VAT — decision K9).",
     )
     invoice_id = fields.Many2one(
         comodel_name="account.move",
-        string="เอกสารอ้างอิง / Reference Document",
+        string="Reference Document",
     )
 
     @api.depends("tax_id", "base_amount", "currency_id")

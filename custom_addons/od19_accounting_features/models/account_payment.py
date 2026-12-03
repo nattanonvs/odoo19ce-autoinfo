@@ -22,23 +22,24 @@ class AccountPayment(models.Model):
     # ------------------------------------------------------------------
     od19_payer_id = fields.Many2one(
         comodel_name="res.partner",
-        string="ผู้จ่ายเงิน / Payer",
+        string="Payer",
         compute="_compute_od19_payer_id",
         store=True,
         readonly=False,
         precompute=True,
-        help="Partner who actually pays. ฝั่งจ่าย (outbound) ค่าเริ่มต้นคือบริษัทเรา",
+        help="Partner who actually pays. For outbound payments the default is "
+        "our company.",
     )
     od19_payee_id = fields.Many2one(
         comodel_name="res.partner",
-        string="ผู้รับเงิน / Payee",
+        string="Payee",
         compute="_compute_od19_payee_id",
         store=True,
         readonly=False,
         precompute=True,
         domain="[('supplier_rank', '>', 0)]",
-        help="Partner who actually receives the payment. ฝั่งจ่าย (outbound) "
-        "จำกัดเฉพาะผู้ขาย (Vendor) และเติมจากคู่ค้า (partner_id) อัตโนมัติ",
+        help="Partner who actually receives the payment. For outbound payments "
+        "it is limited to vendors and defaults to the partner.",
     )
 
     # ------------------------------------------------------------------
@@ -46,12 +47,13 @@ class AccountPayment(models.Model):
     # ------------------------------------------------------------------
     od19_receipt_doc_type = fields.Selection(
         selection=[
-            ("tax_invoice", "ใบกำกับภาษี / Tax Invoice"),
-            ("receipt", "ใบรับเงิน / Receipt"),
+            ("tax_invoice", "Tax Invoice"),
+            ("receipt", "Receipt"),
         ],
-        string="ประเภทการเปิดเอกสาร / Receipt document type",
-        help="เลือกประเภทการเปิดเอกสารรับชำระ เพื่อกำหนดชุดเลขที่เอกสาร "
-        "(ใบรับเงิน RE… / ใบกำกับภาษี TI…). ฝั่งจ่ายชำระไม่ใช้ฟิลด์นี้",
+        string="Receipt Document Type",
+        help="Select the type of receipt document, which drives the document "
+        "number series (receipt RE… / tax invoice TI…). Not used for outbound "
+        "payments.",
     )
 
     # ------------------------------------------------------------------
@@ -89,50 +91,51 @@ class AccountPayment(models.Model):
     # (R5, R6/R7 detail, K4/K5/K9)
     # ------------------------------------------------------------------
     od19_exchange_rate = fields.Float(
-        string="อัตราแลกเปลี่ยน / Exchange Rate",
+        string="Exchange Rate",
         digits=(12, 6),
         compute="_compute_od19_exchange_rate",
         store=True,
         readonly=False,
         precompute=True,
-        help="อัตราแลกเปลี่ยนเทียบสกุลเอกสารเป็นสกุลบริษัท ใช้แปลงยอดไปเป็น "
-        "ยอดในบัญชี (balance) ตอน Post. ค่าเริ่มต้นดึงจากอัตราของบริษัท ณ "
-        "วันชำระ และแก้ไขได้ (มติ K5).",
+        help="Exchange rate between the document currency and the company "
+        "currency, used to convert amounts to the accounting balance at "
+        "posting. Defaults to the company rate on the payment date and can be "
+        "edited (decision K5).",
     )
     od19_wht_line_ids = fields.One2many(
         comodel_name="od19.payment.wht.line",
         inverse_name="payment_id",
-        string="บรรทัดหัก ณ ที่จ่าย / WHT lines",
+        string="WHT Lines",
         copy=True,
     )
     od19_vat_line_ids = fields.One2many(
         comodel_name="od19.payment.vat.line",
         inverse_name="payment_id",
-        string="บรรทัดภาษีมูลค่าเพิ่ม / VAT lines",
+        string="VAT Lines",
         copy=True,
     )
     od19_wht_amount = fields.Monetary(
-        string="ยอดหัก ณ ที่จ่าย / WHT Amount",
+        string="WHT Amount",
         currency_field="currency_id",
         compute="_compute_od19_wht_amount",
         store=True,
-        help="ผลรวมยอดหัก ณ ที่จ่ายจาก od19_wht_line_ids "
-        "(ถ้าไม่มีบรรทัด ใช้ค่าเดิม od19_wht_invoice_amount).",
+        help="Total withholding tax from od19_wht_line_ids (falls back to "
+        "od19_wht_invoice_amount when there are no lines).",
     )
     od19_vat_amount = fields.Monetary(
-        string="ยอดภาษีมูลค่าเพิ่ม / VAT Amount",
+        string="VAT Amount",
         currency_field="currency_id",
         compute="_compute_od19_vat_amount",
         store=True,
-        help="ผลรวมภาษีมูลค่าเพิ่มจาก od19_vat_line_ids.",
+        help="Total VAT from od19_vat_line_ids.",
     )
     od19_amount_net = fields.Monetary(
-        string="ยอดรับสุทธิ / Net Received",
+        string="Net Received",
         currency_field="currency_id",
         compute="_compute_od19_amount_net",
         store=True,
-        help="ยอดรับ/จ่ายสุทธิ = amount − WHT − Fees. "
-        "VAT ไม่หักออกจากยอดรับ (มติ K9).",
+        help="Net received / paid amount = amount − WHT − Fees. VAT is not "
+        "deducted from the received amount (decision K9).",
     )
 
     @api.depends(
@@ -370,13 +373,13 @@ class AccountPayment(models.Model):
                 continue
             raise UserError(
                 _(
-                    "ไม่สามารถยืนยันการจ่ายชำระได้ เนื่องจากไม่พบการตั้งหนี้ "
-                    "(Vendor Bill)\n\n"
-                    "การจ่ายชำระฝั่งเจ้าหนี้ต้องอ้างอิงใบแจ้งหนี้ของผู้ขายที่ "
-                    "post แล้วเท่านั้น กรุณาใช้ปุ่ม \"ชำระเงิน\" (Register "
-                    "Payment) จากใบแจ้งหนี้ผู้ขาย\n\n"
-                    "Payment %(name)s (คู่ค้า: %(partner)s) ไม่ได้ผูกกับ "
-                    "Vendor Bill",
+                    "Unable to validate the payment because no Vendor Bill is "
+                    "linked.\n\n"
+                    "A vendor payment must reference a posted vendor bill. "
+                    "Please use the \"Register Payment\" button on the vendor "
+                    "bill.\n\n"
+                    "Payment %(name)s (partner: %(partner)s) is not linked to "
+                    "a Vendor Bill",
                     name=payment.name or payment.display_name,
                     partner=payment.partner_id.display_name or "-",
                 )
