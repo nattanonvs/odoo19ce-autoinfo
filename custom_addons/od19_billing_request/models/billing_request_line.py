@@ -140,9 +140,11 @@ class Od19BillingRequestLine(models.Model):
     def _check_quantity_positive(self):
         for line in self:
             if line.quantity <= 0:
-                raise ValidationError(
-                    _("Quantity must be greater than zero on every line.")
-                )
+                raise ValidationError(_(
+                    "Cannot save this line because Quantity must be greater "
+                    "than zero. Go to Lines \u203a Quantity, then enter a "
+                    "quantity greater than zero and try again."
+                ))
 
     @api.constrains("quantity")
     def _check_quantity_within_remaining(self):
@@ -159,8 +161,10 @@ class Od19BillingRequestLine(models.Model):
             if line.quantity > available + 1e-6:
                 raise ValidationError(
                     _(
-                        "Cannot bill %(qty)s: only %(remaining)s remaining on "
-                        "%(product)s."
+                        "Cannot save this line because Quantity %(qty)s is "
+                        "more than the %(remaining)s still billable on "
+                        "%(product)s. Go to Lines \u203a Quantity, then lower "
+                        "it to at most %(remaining)s and try again."
                     )
                     % {
                         "qty": line.quantity,
