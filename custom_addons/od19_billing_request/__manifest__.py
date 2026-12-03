@@ -3,7 +3,7 @@
 
 {
     "name": "OD19 Billing Request (คำขอเปิดบิลกลาง)",
-    "version": "19.0.1.5.0",
+    "version": "19.0.1.6.0",
     "category": "Accounting",
     "summary": "Unified AR/AP billing request from IN/OUT/SO/PO",
     "author": "TRAE",
@@ -25,6 +25,7 @@
         "views/stock_picking_views.xml",
         "views/sale_order_views.xml",
         "views/purchase_order_views.xml",
+        "views/product_views.xml",
         "views/billing_request_menus.xml",
     ],
     "installable": True,
