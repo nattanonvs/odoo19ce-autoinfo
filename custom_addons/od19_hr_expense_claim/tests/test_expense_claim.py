@@ -794,3 +794,80 @@ class TestExpenseClaim(AccountTestInvoicingCommon):
         self.assertAlmostEqual(claim.mileage_total, 0.0)
         self.assertAlmostEqual(claim.net_total, 240.0)
         self.assertAlmostEqual(claim.net_total, claim.total_amount)
+
+    # ---------------------------------------------------------------
+    # P3: server-side submit gate + actionable feedback (T12 / §8)
+    # ---------------------------------------------------------------
+    def test_submit_without_lines_is_blocked_actionably(self):
+        """T12: gate lives on the server (method called directly, no UI)."""
+        claim = self.Claim.create({
+            "employee_id": self.employee.id,
+            "company_id": self.env.company.id,
+        })
+        with self.assertRaises(UserError) as ctx:
+            claim.action_submit()
+        message = str(ctx.exception)
+        self.assertIn("Cannot submit this claim", message)
+        self.assertIn("Expense Lines is missing", message)
+        self.assertIn("try again", message)
+        self.assertEqual(claim.state, "draft")
+        self.assertFalse(claim.review_ids)
+
+    def test_submit_line_without_analytic_is_blocked_actionably(self):
+        claim = self.Claim.create({
+            "employee_id": self.employee.id,
+            "company_id": self.env.company.id,
+            "line_ids": [Command.create({
+                "name": "No analytic line",
+                "product_id": self.product.id,
+                "total_amount": 100.0,
+                "employee_id": self.employee.id,
+                "payment_mode": "own_account",
+                "company_id": self.env.company.id,
+            })],
+        })
+        with self.assertRaises(UserError) as ctx:
+            claim.action_submit()
+        message = str(ctx.exception)
+        self.assertIn("Analytic Account", message)
+        self.assertIn("Expense Lines", message)
+        self.assertIn("try again", message)
+        self.assertEqual(claim.state, "draft")
+
+    def test_submit_advance_without_amount_is_blocked_actionably(self):
+        """T12: advance submit without an amount -> What / Where / To do."""
+        claim = self._make_advance(amount=0.0)
+        with self.assertRaises(UserError) as ctx:
+            claim.action_submit()
+        message = str(ctx.exception)
+        self.assertIn("Cannot submit this claim", message)
+        self.assertIn("Requested Amount is missing", message)
+        self.assertIn("Go to Claim Details", message)
+        self.assertIn("try again", message)
+        self.assertEqual(claim.state, "draft")
+
+    def test_constraint_message_is_actionable_english(self):
+        """L4 constraint messages answer What/Where/To do (no generic text)."""
+        with self.assertRaises(ValidationError) as ctx:
+            self.Claim.create({
+                "employee_id": self.employee.id,
+                "company_id": self.env.company.id,
+                "line_ids": [
+                    Command.create({
+                        "name": "Own", "product_id": self.product.id,
+                        "total_amount": 10.0, "employee_id": self.employee.id,
+                        "payment_mode": "own_account",
+                        "company_id": self.env.company.id,
+                    }),
+                    Command.create({
+                        "name": "Company", "product_id": self.product.id,
+                        "total_amount": 20.0, "employee_id": self.employee.id,
+                        "payment_mode": "company_account",
+                        "company_id": self.env.company.id,
+                    }),
+                ],
+            })
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this claim", message)
+        self.assertIn("Go to Expense Lines", message)
+        self.assertIn("try again", message)
