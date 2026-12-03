@@ -10,7 +10,7 @@ advance is cleared, which is the acceptance criterion of Wave 6 / WS-03.
 """
 
 from odoo import Command, fields
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import new_test_user
 
@@ -286,3 +286,69 @@ class TestHrAdvance(AccountTestInvoicingCommon):
         self.assertEqual(advance.state, "cancel")
         advance.action_draft()
         self.assertEqual(advance.state, "draft")
+
+    # ------------------------------------------------------------------
+    # P3: server-side gates + actionable feedback (T12 / Standard §8)
+    # ------------------------------------------------------------------
+    def test_amount_constraint_message_is_actionable(self):
+        """L4 constraint answers What / Where / To do (negative amount)."""
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.hr.advance"].create({
+                "employee_id": self.employee.id,
+                "date": fields.Date.context_today(self.env.user),
+                "amount": -100.0,
+                "advance_account_id": self.advance_account.id,
+                "company_id": self.env.company.id,
+            })
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this advance", message)
+        self.assertIn("Amount must be greater than zero", message)
+        self.assertIn("Go to Advance Details", message)
+        self.assertIn("try again", message)
+
+    def test_pay_without_account_is_blocked_actionably(self):
+        """T12: gate lives on the server (method called directly, no UI)."""
+        advance = self.env["od19.hr.advance"].create({
+            "employee_id": self.employee.id,
+            "date": fields.Date.context_today(self.env.user),
+            "amount": 5000.0,
+            "journal_id": self.bank_journal.id,
+            "company_id": self.env.company.id,
+        })
+        self._approve_advance(advance)
+        self.assertEqual(advance.state, "approved")
+        with self.assertRaises(UserError) as ctx:
+            advance.action_pay()
+        message = str(ctx.exception)
+        self.assertIn("Cannot pay this advance", message)
+        self.assertIn("Employee Advance Account is missing", message)
+        self.assertIn("Go to Advance Details", message)
+        self.assertIn("try again", message)
+        self.assertEqual(advance.state, "approved")
+
+    def test_pay_without_journal_is_blocked_actionably(self):
+        """T12: the server gate requires the journal before payment."""
+        advance = self.env["od19.hr.advance"].create({
+            "employee_id": self.employee.id,
+            "date": fields.Date.context_today(self.env.user),
+            "amount": 5000.0,
+            "advance_account_id": self.advance_account.id,
+            "company_id": self.env.company.id,
+        })
+        self._approve_advance(advance)
+        with self.assertRaises(UserError) as ctx:
+            advance.action_pay()
+        message = str(ctx.exception)
+        self.assertIn("Cannot pay this advance", message)
+        self.assertIn("Payment Journal is missing", message)
+        self.assertIn("try again", message)
+        self.assertEqual(advance.state, "approved")
+
+    def test_pay_before_approval_message_is_actionable(self):
+        advance = self._create_advance()
+        with self.assertRaises(UserError) as ctx:
+            advance.action_pay()
+        message = str(ctx.exception)
+        self.assertIn("Cannot pay this advance", message)
+        self.assertIn("Draft", message)
+        self.assertIn("Only approved advances can be paid", message)
