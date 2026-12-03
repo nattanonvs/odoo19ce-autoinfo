@@ -287,6 +287,7 @@ class TestCheque(TransactionCase):
                 "partner_id": self.supplier.id,
                 "bank_id": self.bank.id,
                 "journal_id": self.bank_journal.id,
+                "pay_to": "Test Supplier",
                 "amount": 50000.0,
                 "cheque_date": "2024-01-15",
                 "due_date": "2024-02-15",
