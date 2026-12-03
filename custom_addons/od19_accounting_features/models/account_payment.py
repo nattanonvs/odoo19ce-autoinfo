@@ -79,7 +79,7 @@ class AccountPayment(models.Model):
         help="Withholding tax type (OCA l10n_th_account_tax).",
     )
     od19_wht_invoice_amount = fields.Monetary(
-        string="WHT Amount",
+        string="WHT Invoice Amount",
         currency_field="currency_id",
         compute="_compute_od19_wht_invoice_amount",
         store=True,

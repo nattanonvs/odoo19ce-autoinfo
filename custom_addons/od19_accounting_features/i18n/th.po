@@ -374,8 +374,7 @@ msgid "The journal entries that will be cancelled."
 msgstr "รายการสมุดรายวันที่จะถูกยกเลิก"
 
 #. module: od19_accounting_features
-#: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment__od19_wht_invoice_amount
-#: model_terms:ir.ui.view,arch_db:od19_accounting_features.view_account_payment_form_od19
+#: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment__od19_wht_amount
 msgid "WHT Amount"
 msgstr "จำนวนภาษีหัก ณ ที่จ่าย"
 
@@ -384,6 +383,11 @@ msgstr "จำนวนภาษีหัก ณ ที่จ่าย"
 #: model_terms:ir.ui.view,arch_db:od19_accounting_features.view_account_payment_form_od19
 msgid "WHT Base Amount"
 msgstr "มูลค่าฐานภาษีหัก ณ ที่จ่าย"
+
+#. module: od19_accounting_features
+#: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment__od19_wht_invoice_amount
+msgid "WHT Invoice Amount"
+msgstr "จำนวนภาษีหัก ณ ที่จ่าย (ตามใบกำกับ)"
 
 #. module: od19_accounting_features
 #: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment__od19_wht_rate
