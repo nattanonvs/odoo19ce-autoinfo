@@ -2,7 +2,7 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
 from odoo import fields
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -28,6 +28,15 @@ class TestIsoCustomerSatisfaction(TransactionCase):
         }
         vals.update(overrides)
         return self.env["od19.iso.customer.satisfaction"].create(vals)
+
+    def _add_item(self, survey, score=4):
+        return self.env["od19.iso.csat.item"].create({
+            "survey_id": survey.id,
+            "name": "Quality",
+            "category": "quality",
+            "max_score": 5,
+            "score": score,
+        })
 
     def test_create_survey_with_minimal_fields(self):
         survey = self._create_survey()
@@ -88,6 +97,7 @@ class TestIsoCustomerSatisfaction(TransactionCase):
         survey.action_sent()
         self.assertEqual(survey.status, "sent")
 
+        self._add_item(survey)
         survey.action_complete()
         self.assertEqual(survey.status, "completed")
 
@@ -97,8 +107,33 @@ class TestIsoCustomerSatisfaction(TransactionCase):
         survey.action_cancel()
         self.assertEqual(survey.status, "cancelled")
 
+    def test_complete_blocked_without_items(self):
+        survey = self._create_survey()
+        survey.action_sent()
+        with self.assertRaises(UserError) as ctx:
+            survey.action_complete()
+        self.assertEqual(survey.status, "sent")
+        message = str(ctx.exception)
+        self.assertIn("Assessment Items", message)
+        self.assertIn("at least one assessment item", message)
+
+    def test_close_blocked_without_items(self):
+        survey = self._create_survey()
+        with self.assertRaises(UserError):
+            survey.action_close()
+        self.assertEqual(survey.status, "draft")
+        self.assertFalse(survey.close_date)
+
+    def test_complete_gate_is_server_side(self):
+        survey = self._create_survey()
+        survey.action_sent()
+        with self.assertRaises(UserError):
+            survey.sudo().action_complete()
+        self.assertEqual(survey.status, "sent")
+
     def test_survey_close_sets_date(self):
         survey = self._create_survey()
+        self._add_item(survey)
         survey.action_close()
         self.assertEqual(survey.status, "completed")
         self.assertTrue(survey.close_date)
