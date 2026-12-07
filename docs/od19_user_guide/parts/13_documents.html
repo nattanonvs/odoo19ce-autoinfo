@@ -2,7 +2,7 @@
 id=documents
 title=เอกสาร ความรู้ และการลงนาม
 icon=📄
-sub=ศูนย์รวมเอกสารและหมวดหมู่ · ดึงรายการจากเอกสารต้นทาง · เลขที่เอกสารไทย · การลงนามอิเล็กทรอนิกส์ · ประกาศองค์กร · คลังความรู้
+sub=ศูนย์รวมเอกสารและหมวดหมู่ · ดึงรายการจากเอกสารต้นทาง · เลขที่เอกสารไทย · การลงนามอิเล็กทรอนิกส์ · ประกาศองค์กร · คลังความรู้ · แฟ้มเรื่องเรียกร้อง
 -->
 
 <section class="part" id="documents">
@@ -26,6 +26,7 @@ sub=ศูนย์รวมเอกสารและหมวดหมู่ 
       <li><a href="#doc-4">การลงนามเอกสารอิเล็กทรอนิกส์ (Document Signing)</a></li>
       <li><a href="#doc-5">ประกาศองค์กร (Announcement)</a></li>
       <li><a href="#doc-6">คลังความรู้ (Knowledge Enhanced)</a></li>
+      <li><a href="#doc-7">แฟ้มเรื่องเรียกร้อง (Claim Documents)</a></li>
     </ol>
   </nav>
 
@@ -440,6 +441,63 @@ sub=ศูนย์รวมเอกสารและหมวดหมู่ 
   </div>
   <div class="callout note">
     <strong>หมายเหตุ:</strong> แอป Knowledge ถูกกำหนดให้ผู้ใช้ภายในทุกคนมองเห็นอัตโนมัติ จึงไม่ต้องตั้งสิทธิ์เพิ่มเพื่อเข้าถึงเมนู
+  </div>
+
+  <hr>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="doc-7"><span class="mtag">od19_claim_document</span> แฟ้มเรื่องเรียกร้อง (Claim Documents)</h3>
+  <p>
+    โมดูลนี้เป็น <strong>แฟ้มและทะเบียนแบบฟอร์มสำหรับ “เรื่องเรียกร้อง”</strong> —
+    เคลมประกัน, คืนสินค้า, เรียกร้องผู้ขาย, ประกันภัย, ขอเปิดบิล หรือขออนุมัติจัดซื้อ ฯลฯ
+    โดยมี <strong>ทะเบียนแบบฟอร์ม (มี Revision และวันที่มีผล)</strong> และ
+    <strong>เรื่องเรียกร้องที่อ้างอิงแบบฟอร์ม</strong> พร้อมแนบหลักฐานและนโยบายเก็บรักษา
+  </p>
+
+  <h4>เมนู</h4>
+  <ul>
+    <li><span class="path">ศูนย์เอกสาร › แฟ้มเรื่องเรียกร้อง</span> — ทะเบียนเรื่องเรียกร้องทั้งหมด</li>
+    <li><span class="path">ศูนย์เอกสาร › ทะเบียนแบบฟอร์ม</span> — ทะเบียนแบบฟอร์มมาตรฐาน (มี Revision)</li>
+  </ul>
+
+  <h4>ประเภทเรื่องเรียกร้อง (Claim Type)</h4>
+  <p>
+    <span class="pill">เคลมประกัน</span> · <span class="pill">คืนสินค้า</span> · <span class="pill">เรียกร้องผู้ขาย</span> ·
+    <span class="pill">ประกันภัย</span> · <span class="pill">ขอเปิดบิล</span> · <span class="pill">ขออนุมัติจัดซื้อ</span> ·
+    <span class="pill">ภายในไอที</span> · <span class="pill">อื่น ๆ</span>
+  </p>
+
+  <h4>สถานะเรื่องเรียกร้อง</h4>
+  <p>
+    <span class="badge b-gray">ร่าง</span> → <span class="badge b-blue">ส่งแล้ว</span> →
+    <span class="badge b-green">อนุมัติ</span> → <span class="badge b-gray">ปิด (closed)</span> ·
+    ยกเลิกได้ (<span class="badge b-red">cancelled</span>)
+  </p>
+
+  <h4>ขั้นตอนการใช้งาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">ตั้งทะเบียนแบบฟอร์ม</span> ที่ “ทะเบียนแบบฟอร์ม” สร้างแบบฟอร์ม ระบุ <span class="pill">รหัส</span>, <span class="pill">Rev</span>, <span class="pill">ประเภท</span>, <span class="pill">วันที่มีผล</span> และแนบไฟล์ต้นฉบับ</li>
+    <li><span class="stitle">เปิดเรื่องเรียกร้อง</span> ที่ “แฟ้มเรื่องเรียกร้อง” กดสร้าง เลือก <span class="pill">ประเภท</span>, <span class="pill">แบบฟอร์ม (ถ้ามี)</span>, คู่ค้า และแผนก</li>
+    <li><span class="stitle">แนบหลักฐาน</span> แนบเอกสาร/ภาพถ่ายที่เกี่ยวข้อง พร้อมเลือก <span class="pill">นโยบายเก็บรักษา</span></li>
+    <li><span class="stitle">ส่งและติดตาม</span> กดส่งเรื่องเข้ากระบวนการอนุมัติ แล้วติดตามสถานะจนปิดเรื่อง</li>
+  </ol>
+
+  <h4>ฟิลด์สำคัญ</h4>
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">เลขที่เรื่อง (Request No.)</span></td><td>รูปแบบ <code>CLM/ปี/เลข</code></td></tr>
+      <tr><td><span class="pill">เรื่อง / คู่ค้า / แผนก</span></td><td>หัวข้อเรื่อง ผู้เกี่ยวข้อง และหน่วยงานเจ้าของเรื่อง</td></tr>
+      <tr><td><span class="pill">แบบฟอร์มอ้างอิง</span></td><td>เชื่อมกับทะเบียนแบบฟอร์ม (รหัส + Rev)</td></tr>
+      <tr><td><span class="pill">นโยบายเก็บรักษา</span> / <span class="pill">Legal Hold</span></td><td>กำหนดอายุเก็บและล็อกเอกสารทางกฎหมาย</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout note">
+    <strong>ทะเบียนแบบฟอร์ม:</strong> ระบบบังคับรหัส + Rev เป็นเอกลักษณ์ (ห้ามซ้ำ) เพื่อควบคุมการแก้ไขแบบฟอร์มอย่างมีรุ่น
+  </div>
+  <div class="callout tip">
+    <strong>เชื่อมกับศูนย์เอกสารกลาง:</strong> ไฟล์แนบของเรื่องเรียกร้องถูกจัดเก็บในระบบเอกสารกลาง (doc-1) จึงค้นหาและกำหนดหมวด/ความลับได้จากที่เดียว
   </div>
 
 </section>
