@@ -3,7 +3,7 @@
 
 {
     "name": "OD19 Billing Request (คำขอเปิดบิลกลาง)",
-    "version": "19.0.1.6.0",
+    "version": "19.0.1.7.0",
     "category": "Accounting",
     "summary": "Unified AR/AP billing request from IN/OUT/SO/PO",
     "author": "TRAE",
@@ -16,6 +16,7 @@
         "hr",
         "od19_sales_billing_evidence",
         "od19_document_pull",
+        "od19_validation",
     ],
     "data": [
         "security/od19_billing_request_security.xml",

@@ -82,3 +82,22 @@ class TestBillingRequestGuards(TransactionCase):
         self.assertAlmostEqual(self.sale_line.qty_invoiced, 10.0)
         with self.assertRaises(ValidationError):
             self._request_with(1.0)
+
+    # P3: actionable line-level messages (Standard §8.2)
+    def test_zero_quantity_message_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self._request_with(0.0)
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this line", message)
+        self.assertIn("Quantity must be greater than zero", message)
+        self.assertIn("Go to Lines", message)
+        self.assertIn("try again", message)
+
+    def test_over_bill_message_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self._request_with(11.0)
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this line", message)
+        self.assertIn("still billable on", message)
+        self.assertIn("Go to Lines", message)
+        self.assertIn("try again", message)

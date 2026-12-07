@@ -14,7 +14,12 @@ class Od19HrAdvance(models.Model):
 
     _name = "od19.hr.advance"
     _description = "Employee Advance"
-    _inherit = ["mail.thread", "mail.activity.mixin", "tier.validation"]
+    _inherit = [
+        "mail.thread",
+        "mail.activity.mixin",
+        "tier.validation",
+        "od19.validation.mixin",
+    ]
     _order = "date desc, id desc"
 
     # OCA tier validation: submitting an advance always goes through the two
@@ -75,9 +80,9 @@ class Od19HrAdvance(models.Model):
     advance_account_id = fields.Many2one(
         "account.account",
         string="Employee Advance Account",
-        required=True,
         tracking=True,
-        help="บัญชีลูกหนี้พนักงาน/เงินทดรองจ่าย ที่ใช้ติดตามยอดคงค้างจนกว่าจะเคลียร์ครบ",
+        help="บัญชีลูกหนี้พนักงาน/เงินทดรองจ่าย ที่ใช้ติดตามยอดคงค้างจนกว่าจะเคลียร์ครบ "
+             "(กำหนดโดยฝ่ายบัญชีก่อนจ่ายเงิน — ไม่บังคับตอนสร้างใบ)",
     )
     journal_id = fields.Many2one(
         "account.journal",
@@ -174,9 +179,11 @@ class Od19HrAdvance(models.Model):
     def _check_amount(self):
         for advance in self:
             if advance.amount <= 0:
-                raise ValidationError(
-                    _("Advance amount must be greater than zero.")
-                )
+                raise ValidationError(_(
+                    "Cannot save this advance because Amount must be greater "
+                    "than zero. Go to Advance Details \u203a Amount, then enter "
+                    "an amount greater than zero and try again."
+                ))
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -190,6 +197,32 @@ class Od19HrAdvance(models.Model):
     # ------------------------------------------------------------------
     # Workflow
     # ------------------------------------------------------------------
+    def _od19_state_label(self):
+        """Human label of the current status, for actionable messages."""
+        self.ensure_one()
+        return dict(self._fields["state"].selection).get(self.state, self.state)
+
+    def _od19_confirm_required(self):
+        """Fields that must be set before submitting for approval.
+
+        Answers *What is wrong? / Where? / What should the user do?* through
+        the shared ``od19.validation.mixin`` (OD19 Validation & Feedback
+        Standard §6: draft → submitted needs the employee and a positive
+        amount; the receivable account is the accountant's job at pay time).
+        """
+        self.ensure_one()
+        return (
+            ["employee_id", "amount"],
+            {
+                "employee_id": _("Advance Details"),
+                "amount": _("Advance Details"),
+            },
+            {
+                "employee_id": _("select the employee requesting the advance"),
+                "amount": _("enter an amount greater than zero"),
+            },
+        )
+
     def action_confirm(self):
         """ส่งคำขออนุมัติ (ผ่านสายอนุมัติขั้นบันได 2 ชั้น).
 
@@ -200,26 +233,28 @@ class Od19HrAdvance(models.Model):
         awaiting = self.browse()
         for advance in self:
             if advance.state not in ("draft", "waiting_approval"):
-                raise UserError(
-                    _("Only draft advances can be submitted for approval.")
-                )
-            if not advance.employee_id:
-                raise UserError(_("Please select an employee."))
-            if not advance.advance_account_id:
-                raise UserError(
-                    _("Please select the employee advance account.")
-                )
+                raise UserError(_(
+                    "Cannot submit this advance because it is %(state)s. "
+                    "Only draft or waiting-approval advances can be submitted."
+                ) % {"state": advance._od19_state_label()})
+            fields_required, section_map, fix_map = advance._od19_confirm_required()
+            advance._od19_require(
+                fields_required,
+                _("submit this advance"),
+                section_map=section_map,
+                fix_map=fix_map,
+            )
             # ``need_validation`` เป็น computed แบบไม่เก็บค่า จึงอาจค้างค่าเดิม
             # ที่ cache ไว้ก่อนสร้างคำขออนุมัติ ให้ล้างก่อนตรวจสอบ
             advance.invalidate_recordset(["need_validation"])
             if advance.review_ids:
                 if advance.validation_status != "validated":
-                    raise UserError(
-                        _(
-                            "This advance is waiting for tier validation before "
-                            "it can be approved."
-                        )
-                    )
+                    raise UserError(_(
+                        "Cannot approve this advance because the tier "
+                        "approvals are not complete yet (status: %(status)s). "
+                        "Open the approval reviews, then wait for all approvers "
+                        "to approve and try again."
+                    ) % {"status": advance.validation_status})
             elif advance.need_validation:
                 awaiting |= advance
         if awaiting:
@@ -281,6 +316,28 @@ class Od19HrAdvance(models.Model):
             method_line.payment_account_id = outstanding
         return method_line
 
+    def _od19_pay_required(self):
+        """Accounting must provide the receivable account and journal first.
+
+        OD19 Validation & Feedback Standard §6: submitted → paid needs the
+        employee advance account and the payment journal (right data, right
+        stage — accounting owns the ledger, the employee does not).
+        """
+        self.ensure_one()
+        return (
+            ["advance_account_id", "journal_id"],
+            {
+                "advance_account_id": _("Advance Details"),
+                "journal_id": _("Advance Details"),
+            },
+            {
+                "advance_account_id": _(
+                    "select the employee advance / receivable account"),
+                "journal_id": _(
+                    "select the bank or cash journal used to pay the advance"),
+            },
+        )
+
     def action_pay(self):
         """จ่ายเงินทดรองให้พนักงานด้วย ``account.payment`` จริง.
 
@@ -289,17 +346,24 @@ class Od19HrAdvance(models.Model):
         """
         for advance in self:
             if advance.state != "approved":
-                raise UserError(_("Only approved advances can be paid."))
+                raise UserError(_(
+                    "Cannot pay this advance because it is %(state)s. Only "
+                    "approved advances can be paid — approve it first, then "
+                    "try again."
+                ) % {"state": advance._od19_state_label()})
             if not advance.partner_id:
-                raise UserError(
-                    _(
-                        "No contact is linked to the employee %s, please "
-                        "configure one."
-                    )
-                    % advance.employee_id.name
-                )
-            if not advance.advance_account_id:
-                raise UserError(_("Please select the employee advance account."))
+                raise UserError(_(
+                    "Cannot pay this advance because employee %(name)s has no "
+                    "contact. Go to the employee form, then set a Work Contact "
+                    "and try again."
+                ) % {"name": advance.employee_id.name})
+            fields_required, section_map, fix_map = advance._od19_pay_required()
+            advance._od19_require(
+                fields_required,
+                _("pay this advance"),
+                section_map=section_map,
+                fix_map=fix_map,
+            )
             journal = advance._od19_get_payment_journal()
             method_line = advance._od19_get_payment_method_line(journal)
             date = advance.payment_date or fields.Date.context_today(advance)
@@ -346,17 +410,19 @@ class Od19HrAdvance(models.Model):
     def action_cancel(self):
         for advance in self:
             if advance.state in ("paid", "cleared"):
-                raise UserError(
-                    _("Paid or cleared advances cannot be cancelled.")
-                )
+                raise UserError(_(
+                    "Cannot cancel this advance because it is %(state)s. "
+                    "Paid or cleared advances cannot be cancelled."
+                ) % {"state": advance._od19_state_label()})
             advance.state = "cancel"
         return True
 
     def action_draft(self):
         for advance in self:
             if advance.state != "cancel":
-                raise UserError(
-                    _("Only cancelled advances can be reset to draft.")
-                )
+                raise UserError(_(
+                    "Cannot reset this advance to draft because it is "
+                    "%(state)s. Only cancelled advances can be reset to draft."
+                ) % {"state": advance._od19_state_label()})
             advance.state = "draft"
         return True

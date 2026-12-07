@@ -18,7 +18,12 @@ class Od19ExpenseClaim(models.Model):
 
     _name = "od19.expense.claim"
     _description = "Expense Claim / ใบเบิกค่าใช้จ่าย"
-    _inherit = ["mail.thread", "mail.activity.mixin", "tier.validation"]
+    _inherit = [
+        "mail.thread",
+        "mail.activity.mixin",
+        "tier.validation",
+        "od19.validation.mixin",
+    ]
     _order = "date desc, id desc"
 
     # OCA tier.validation — อนุมัติ 3 ชั้นที่หัวใบ
@@ -368,9 +373,10 @@ class Od19ExpenseClaim(models.Model):
                 continue
             modes = set(claim.line_ids.mapped("payment_mode"))
             if len(modes) > 1:
-                raise ValidationError(
-                    _("ทุกบรรทัดในใบเบิกต้องใช้วิธีจ่าย (Paid By) เดียวกัน")
-                )
+                raise ValidationError(_(
+                    "Cannot save this claim because its expense lines use "
+                    "different Paid By methods. Go to Expense Lines, then set "
+                    "the same Paid By on every line and try again."))
 
     @api.constrains("claim_type", "claim_source", "payment_mode", "purpose",
                     "advance_account_id", "cash_fund_id")
@@ -379,46 +385,93 @@ class Od19ExpenseClaim(models.Model):
             if claim.claim_type == "advance":
                 if claim.payment_mode != "company_account":
                     raise ValidationError(_(
-                        "เงินทดรองต้องจ่ายโดยบริษัทก่อน (Paid By = Company)"))
+                        "Cannot save this advance because Paid By is not "
+                        "Company. Go to Claim Details \u203a Paid By, then "
+                        "select \"Company\" and try again."))
                 if not claim.purpose:
                     raise ValidationError(_(
-                        "ต้องระบุวัตถุประสงค์ (Purpose) สำหรับเงินทดรอง"))
+                        "Cannot save this advance because Purpose is missing. "
+                        "Go to Claim Details \u203a Purpose, then describe the "
+                        "purpose of this cash advance and try again."))
                 if not claim.advance_account_id:
                     raise ValidationError(_(
-                        "ต้องระบุบัญชีเงินทดรอง/ลูกหนี้พนักงาน"))
+                        "Cannot save this advance because Employee Advance "
+                        "Account is missing. Go to Claim Details \u203a "
+                        "Employee Advance Account, then select the account "
+                        "and try again."))
             elif claim.claim_type == "petty_cash":
                 if claim.claim_source != "on_behalf":
                     raise ValidationError(_(
-                        "เงินสดย่อยต้องเป็นรายการที่ฝ่ายบัญชีทำแทน (On Behalf)"))
+                        "Cannot save this petty cash claim because Source is "
+                        "not \"Accounting (On Behalf)\". Go to Claim Details "
+                        "\u203a Source, then select \"Accounting (On Behalf)\" "
+                        "and try again."))
                 if not claim.cash_fund_id:
-                    raise ValidationError(_("ต้องระบุกองทุนเงินสดย่อย"))
+                    raise ValidationError(_(
+                        "Cannot save this petty cash claim because Petty Cash "
+                        "Fund is missing. Go to Claim Details \u203a Petty Cash "
+                        "Fund, then select the fund and try again."))
 
     # ------------------------------------------------------------------
     # Workflow
     # ------------------------------------------------------------------
+    def _od19_submit_required(self):
+        """Fields that must be set before submitting, with Where / How-to-fix.
+
+        Relies on the shared ``od19.validation.mixin`` so the blocked action
+        answers *What is wrong? Where? What should the user do?* (OD19
+        Validation & Feedback Standard, \u00a78). The required set depends on
+        the claim type.
+        """
+        self.ensure_one()
+        if self.claim_type == "advance":
+            # เงินทดรองยังไม่มีบรรทัดตอนสร้าง -> บังคับเฉพาะข้อมูลหัวใบ
+            # (บังคับ analytic ตอนเคลียร์ที่มีบรรทัดจริง — §9)
+            return (
+                ["amount", "purpose", "advance_account_id"],
+                {
+                    "amount": _("Claim Details"),
+                    "purpose": _("Claim Details"),
+                    "advance_account_id": _("Claim Details"),
+                },
+                {
+                    "amount": _(
+                        "enter the advance amount (must be greater than zero)"),
+                    "purpose": _("describe the purpose of this cash advance"),
+                    "advance_account_id": _(
+                        "select the employee advance / receivable account"),
+                },
+            )
+        return (
+            ["line_ids"],
+            {},
+            {"line_ids": _("add at least one expense line")},
+        )
+
     def action_submit(self):
         """ส่งใบเบิกเพื่อขออนุมัติ 3 ชั้นที่หัวใบ."""
         for claim in self:
             if claim.state != "draft":
-                raise UserError(_("ส่งได้เฉพาะใบเบิกที่เป็นฉบับร่าง"))
-            if claim.claim_type == "advance":
-                # เงินทดรองยังไม่มีบรรทัดตอนสร้าง -> บังคับเฉพาะข้อมูลหัวใบ
-                # (บังคับ analytic ตอนเคลียร์ที่มีบรรทัดจริง — §9)
-                if not claim.amount or claim.amount <= 0:
-                    raise UserError(_("ต้องระบุจำนวนเงินทดรองที่ต้องการเบิก"))
-                if not claim.purpose:
-                    raise UserError(_("ต้องระบุวัตถุประสงค์ (Purpose) ก่อนส่งอนุมัติ"))
-                if not claim.advance_account_id:
-                    raise UserError(_("ต้องระบุบัญชีเงินทดรอง/ลูกหนี้พนักงานก่อนส่งอนุมัติ"))
-            else:
-                if not claim.line_ids:
-                    raise UserError(_("ใบเบิกต้องมีอย่างน้อย 1 บรรทัด"))
+                raise UserError(_(
+                    "Cannot submit this claim because its status is not "
+                    "Draft. Only draft claims can be submitted."))
+            fields_required, section_map, fix_map = claim._od19_submit_required()
+            claim._od19_require(
+                fields_required,
+                _("submit this claim"),
+                section_map=section_map,
+                fix_map=fix_map,
+            )
+            if claim.claim_type != "advance":
                 missing_analytic = claim.line_ids.filtered(
                     lambda line: not line.analytic_distribution)
                 if missing_analytic:
                     raise UserError(_(
-                        "ต้องระบุ Analytic Account ให้ครบทุกรายการก่อนส่งอนุมัติ "
-                        "(ขาด %s รายการ)", len(missing_analytic)))
+                        "Cannot submit this claim because %(count)s expense "
+                        "line(s) have no Analytic Account. Go to Expense "
+                        "Lines, then set the Analytic Account on every line "
+                        "and try again."
+                    ) % {"count": len(missing_analytic)})
                 claim.line_ids.write({"approval_state": "submitted"})
             claim.write({
                 "state": "submitted",

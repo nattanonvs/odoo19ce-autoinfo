@@ -10,7 +10,12 @@ _ACTIVE_REQUEST_STATES = ("draft", "submitted", "invoiced")
 class Od19BillingRequest(models.Model):
     _name = "od19.billing.request"
     _description = "OD19 Billing Request"
-    _inherit = ["mail.thread", "mail.activity.mixin", "od19.document.pull.mixin"]
+    _inherit = [
+        "mail.thread",
+        "mail.activity.mixin",
+        "od19.document.pull.mixin",
+        "od19.validation.mixin",
+    ]
     _order = "date_request desc, id desc"
 
     name = fields.Char(
@@ -478,15 +483,24 @@ class Od19BillingRequest(models.Model):
     # ------------------------------------------------------------------
     # Flow
     # ------------------------------------------------------------------
+    def _od19_state_label(self):
+        """Human label of the current status, for actionable messages."""
+        self.ensure_one()
+        return dict(self._fields["state"].selection).get(self.state, self.state)
+
     def action_submit(self):
         for request in self:
             if request.state != "draft":
-                raise UserError(
-                    _("Only a draft request can be submitted (state: %s).")
-                    % request.state
-                )
-            if not request.line_ids:
-                raise UserError(_("Add at least one line before submitting."))
+                raise UserError(_(
+                    "Cannot submit this request because it is %(state)s. "
+                    "Only draft requests can be submitted."
+                ) % {"state": request._od19_state_label()})
+            request._od19_require(
+                ["line_ids"],
+                _("submit this request"),
+                section_map={"line_ids": _("Billing Request")},
+                fix_map={"line_ids": _("add at least one billing line")},
+            )
             request._od19_check_evidence_before_submit()
             request.state = "submitted"
             request._od19_notify_accounting()
@@ -495,14 +509,21 @@ class Od19BillingRequest(models.Model):
     def action_reject(self):
         for request in self:
             if request.state != "submitted":
-                raise UserError(_("Only a submitted request can be rejected."))
+                raise UserError(_(
+                    "Cannot reject this request because it is %(state)s. "
+                    "Only submitted requests can be rejected."
+                ) % {"state": request._od19_state_label()})
             request.state = "rejected"
         return True
 
     def action_reset_draft(self):
         for request in self:
             if request.state not in ("rejected", "cancelled"):
-                raise UserError(_("Only rejected/cancelled requests can be reset."))
+                raise UserError(_(
+                    "Cannot reset this request to draft because it is "
+                    "%(state)s. Only rejected or cancelled requests can be "
+                    "reset."
+                ) % {"state": request._od19_state_label()})
             request.reject_reason = False
             request.state = "draft"
         return True
@@ -510,7 +531,10 @@ class Od19BillingRequest(models.Model):
     def action_cancel(self):
         for request in self:
             if request.state == "invoiced":
-                raise UserError(_("An invoiced request cannot be cancelled."))
+                raise UserError(_(
+                    "Cannot cancel this request because it is %(state)s. "
+                    "Invoiced requests cannot be cancelled."
+                ) % {"state": request._od19_state_label()})
             request.state = "cancelled"
         return True
 
@@ -518,13 +542,12 @@ class Od19BillingRequest(models.Model):
         self.ensure_one()
         if self.direction == "ar" and self.company_id.od19_ar_require_evidence:
             if not self.evidence_ok:
-                raise UserError(
-                    _(
-                        "AR requires at least one verified evidence "
-                        "(delivery note / customer PO / service report) "
-                        "before submitting."
-                    )
-                )
+                raise UserError(_(
+                    "Cannot submit this request because no verified "
+                    "supporting document is attached. Go to Evidence \u203a "
+                    "Evidence, then verify at least one delivery note, "
+                    "customer PO or service report and try again."
+                ))
         return True
 
     def _od19_notify_accounting(self):
@@ -559,15 +582,28 @@ class Od19BillingRequest(models.Model):
         )
         self.invalidate_recordset(["state", "target_move_id"])
         if self.state != "submitted":
-            raise UserError(
-                _("Only a submitted request can be billed (state: %s).") % self.state
-            )
+            raise UserError(_(
+                "Cannot create the document because this request is "
+                "%(state)s. Only submitted requests can be billed."
+            ) % {"state": self._od19_state_label()})
         if self.target_move_id:
-            raise UserError(_("This request already has a target document."))
-        if not self.line_ids:
-            raise UserError(_("Add at least one line before creating the document."))
-        if not self.partner_id:
-            raise UserError(_("Please set the partner before creating the document."))
+            raise UserError(_(
+                "Cannot create the document because this request already has "
+                "a target document (%(target)s). Open it instead of creating "
+                "a new one."
+            ) % {"target": self.target_move_id.display_name})
+        self._od19_require(
+            ["line_ids", "partner_id"],
+            _("create the document"),
+            section_map={
+                "line_ids": _("Billing Request"),
+                "partner_id": _("Billing Request"),
+            },
+            fix_map={
+                "line_ids": _("add at least one billing line"),
+                "partner_id": _("select the customer or vendor"),
+            },
+        )
         self._od19_check_before_create_document()
         move = self._od19_build_move()
         # Link target lines *before* flagging the request as invoiced so a
@@ -580,19 +616,17 @@ class Od19BillingRequest(models.Model):
         self.ensure_one()
         if self.direction == "ap":
             if self.company_id.od19_ap_require_original and not self.original_received:
-                raise UserError(
-                    _(
-                        "ยังไม่ได้รับต้นฉบับเอกสาร — กรุณาระบุ 'รับต้นฉบับจริงแล้ว' "
-                        "ก่อนออกบิล"
-                    )
-                )
+                raise UserError(_(
+                    "Cannot create the bill because the original vendor "
+                    "document has not been received. Go to AP Original \u203a "
+                    "Original Document Received, then tick it and try again."
+                ))
             if not self.evidence_ok:
-                raise UserError(
-                    _(
-                        "AP requires at least one verified evidence "
-                        "(vendor tax invoice / invoice) before creating the bill."
-                    )
-                )
+                raise UserError(_(
+                    "Cannot create the bill because no verified evidence is "
+                    "attached. Go to Evidence \u203a Evidence, then verify the "
+                    "vendor tax invoice or invoice and try again."
+                ))
         return True
 
     def _od19_build_move(self):
