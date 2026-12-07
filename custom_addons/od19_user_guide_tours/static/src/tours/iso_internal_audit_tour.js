@@ -136,7 +136,7 @@ registry.category("web_tour.tours").add("od19_iso_internal_audit_tour", {
         // --- Audit Workflow ---
         {
             trigger: "button[name='action_plan']",
-            content: markup(_t("Click <b>วางแปรยัง</b> (Plan) to set the audit in planned state.")),
+            content: markup(_t("Click <b>วางแผน</b> (Plan) to set the audit in planned state.")),
             tooltipPosition: "left",
             run: "click",
         },
