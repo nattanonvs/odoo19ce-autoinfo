@@ -2,7 +2,7 @@
 {
     "name": "OD19 Service Center — Template 03 (ISO)",
     "author": "OD19",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Services/Service Center",
     "summary": "เทมเพลต 03 (แผนก ISO): ISO Document Control & Compliance Monitoring — "
     "เมนู · ฟิลด์ · ธีม · สูตรคะแนนการตรวจทาน · การเชื่อมต่อ สำหรับ Service Center",
