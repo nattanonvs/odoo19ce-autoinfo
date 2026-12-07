@@ -23,7 +23,7 @@
         <field name="arch" type="xml">
             <form string="หลักสูตรการฝึกอบรม">
                 <header>
-                    <button name="action_plan" type="object" string="วางแปรยัง" invisible="state != 'draft'"/>
+                    <button name="action_plan" type="object" string="วางแผน" invisible="state != 'draft'"/>
                     <button name="action_start" type="object" string="เริ่มจัดฝึก" invisible="state != 'planned'"/>
                     <button name="action_complete" type="object" string="จบหลักสูตร" invisible="state != 'in_progress'"/>
                     <button name="action_cancel" type="object" string="ยกเลิก" invisible="state in ('completed','cancelled')"/>

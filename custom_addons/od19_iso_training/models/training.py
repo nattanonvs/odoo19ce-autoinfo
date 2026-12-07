@@ -7,7 +7,7 @@ from odoo.exceptions import ValidationError
 
 COURSE_STATUS = [
     ("draft", "ร่าง"),
-    ("planned", "วางแปรยัง"),
+    ("planned", "วางแผนแล้ว"),
     ("in_progress", "กำลังจัดฝึก"),
     ("completed", "จบหลักสูตร"),
     ("cancelled", "ยกเลิก"),
