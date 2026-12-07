@@ -2,7 +2,7 @@
 {
     "name": "OD19 Service Center — Config Engine (ASC)",
     "author": "OD19",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Services/Service Center",
     "summary": "เอนจินกลางของ AutoInfo Service Center (ASC) — ปรับแต่ง 5 มิติ "
     "(เมนู · ฟิลด์/Label · ดีไซน์ · การคำนวณ · การเชื่อมต่อ) เป็นข้อมูล ไม่ใช่โค้ด",

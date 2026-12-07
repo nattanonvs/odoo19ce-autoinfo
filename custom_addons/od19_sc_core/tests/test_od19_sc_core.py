@@ -68,6 +68,51 @@ class TestOd19ScCore(TransactionCase):
         action = self.env["ir.actions.act_window"].browse(int(action_id))
         self.assertEqual(action.res_model, "res.partner")
 
+    def test_unlink_cleans_materialized_menu_and_action(self):
+        template = self._make_template()
+        node = self.env["od19.sc.menu.node"].create({
+            "template_id": template.id,
+            "name": "QA Report",
+            "menu_type": "window",
+            "target_model": "res.partner",
+            "view_mode": "list,form",
+        })
+        node._materialize()
+        menu = node.ir_menu_id
+        model_name, action_id = node.ir_action_id.split(",")
+        action = self.env[model_name].browse(int(action_id))
+        self.assertTrue(menu.exists())
+        self.assertTrue(action.exists())
+
+        node.unlink()
+
+        self.assertFalse(menu.exists())
+        self.assertFalse(action.exists())
+
+    def test_unlink_cleans_materialized_subtree(self):
+        template = self._make_template()
+        parent = self.env["od19.sc.menu.node"].create({
+            "template_id": template.id,
+            "name": "QA Root",
+            "menu_type": "group",
+        })
+        parent._materialize()
+        child = self.env["od19.sc.menu.node"].create({
+            "template_id": template.id,
+            "parent_id": parent.id,
+            "name": "QA Child",
+            "menu_type": "group",
+        })
+        child._materialize()
+        parent_menu, child_menu = parent.ir_menu_id, child.ir_menu_id
+        self.assertEqual(child_menu.parent_id, parent_menu)
+
+        # ลบเฉพาะพ่อ → ต้องเก็บกวาดเมนูของทั้ง subtree (ลูกถูกลบด้วย cascade ที่ DB)
+        parent.unlink()
+
+        self.assertFalse(parent_menu.exists())
+        self.assertFalse(child_menu.exists())
+
     def test_theme_asset_created(self):
         template = self._make_template()
         self.env["od19.sc.design.token"].create({
