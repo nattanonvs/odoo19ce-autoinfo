@@ -110,8 +110,9 @@ class AccountPayment(models.Model):
 
     # ------------------------------------------------------------------
     # Retrospective look-up helpers (register, back-link and reports).
-    # Everything below is derived, never stored, so no ledger data is
-    # duplicated on the payment.
+    # Below is derived, never stored, so no ledger data is duplicated on
+    # the payment — except ``od19_job_no``, which is kept in a column so
+    # the register can search and group payments by Job No.
     # ------------------------------------------------------------------
     od19_source_move_ids = fields.Many2many(
         comodel_name="account.move",
@@ -171,6 +172,10 @@ class AccountPayment(models.Model):
     od19_job_no = fields.Char(
         string="Job No.",
         compute="_compute_od19_job_no",
+        store=True,
+        help="เลขที่งานที่ดึงจากเอกสารต้นทางผ่านบัญชีวิเคราะห์ของโปรเจกต์ — "
+        "เก็บค่าไว้เพื่อให้ค้นหาและจัดกลุ่มรายการจ่ายตามเลขที่งานได้ "
+        "(ถ้าฐานข้อมูลไม่มีโมดูล project ค่าจะว่าง)",
     )
     # Cheque details are surfaced through guarded fields so the report does
     # not need a hard dependency on the cheque module.
