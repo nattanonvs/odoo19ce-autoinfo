@@ -14,11 +14,11 @@ class Od19BillingRequest(models.Model):
     _order = "date_request desc, id desc"
 
     name = fields.Char(
-        string="Number / เลขที่คำขอ", default="/", copy=False, readonly=True
+        string="Number", default="/", copy=False, readonly=True
     )
     direction = fields.Selection(
-        [("ar", "AR - ลูกหนี้ / Customer"), ("ap", "AP - เจ้าหนี้ / Vendor")],
-        string="Direction / ทิศทาง",
+        [("ar", "Customer"), ("ap", "Vendor")],
+        string="Direction",
         required=True,
         default="ar",
         tracking=True,
@@ -31,37 +31,37 @@ class Od19BillingRequest(models.Model):
             ("rejected", "Rejected"),
             ("cancelled", "Cancelled"),
         ],
-        string="Status / สถานะ",
+        string="Status",
         default="draft",
         required=True,
         copy=False,
         tracking=True,
     )
     date_request = fields.Date(
-        string="Request Date / วันที่แจ้ง",
+        string="Request Date",
         default=fields.Date.context_today,
         required=True,
     )
-    note = fields.Text(string="Note / หมายเหตุ")
+    note = fields.Text(string="Note")
 
     # --- ผู้แจ้ง ---
     requested_by_id = fields.Many2one(
         "res.users",
-        string="Requested By / ผู้แจ้ง",
+        string="Requested By",
         default=lambda self: self.env.user,
         required=True,
         tracking=True,
     )
     requested_employee_id = fields.Many2one(
         "hr.employee",
-        string="Requested Employee / พนักงานผู้แจ้ง",
+        string="Requested Employee",
         compute="_compute_requester_info",
         store=True,
         readonly=False,
     )
     department_id = fields.Many2one(
         "hr.department",
-        string="Department / แผนก",
+        string="Department",
         compute="_compute_requester_info",
         store=True,
         readonly=False,
@@ -76,7 +76,7 @@ class Od19BillingRequest(models.Model):
     # in the chatter through ``origin_model``/``partner_id`` instead.
     origin_ref = fields.Reference(
         selection="_selection_origin_ref",
-        string="Origin / เอกสารต้นทาง",
+        string="Origin",
     )
     origin_model = fields.Char(
         string="Origin Model",
@@ -85,7 +85,7 @@ class Od19BillingRequest(models.Model):
     )
     partner_id = fields.Many2one(
         "res.partner",
-        string="Partner / คู่ค้า",
+        string="Partner",
         compute="_compute_origin_info",
         store=True,
         readonly=False,
@@ -107,15 +107,15 @@ class Od19BillingRequest(models.Model):
     )
     target_move_id = fields.Many2one(
         "account.move",
-        string="Target Invoice/Bill / เอกสารปลายทาง",
+        string="Target Invoice/Bill",
         readonly=True,
         copy=False,
     )
 
     # --- นโยบาย AR ---
     ar_billing_mode = fields.Selection(
-        [("direct", "Direct / ออกบิลเลย"), ("two_step", "Two Step / วางบิลก่อน")],
-        string="AR Billing Mode / โหมดวางบิล AR",
+        [("direct", "Direct"), ("two_step", "Two Step")],
+        string="AR Billing Mode",
         compute="_compute_ar_billing_mode",
         store=True,
         readonly=False,
@@ -123,19 +123,19 @@ class Od19BillingRequest(models.Model):
 
     # --- ต้นฉบับจริง (AP) ---
     original_received = fields.Boolean(
-        string="Original Document Received / รับต้นฉบับจริงแล้ว", tracking=True
+        string="Original Document Received", tracking=True
     )
-    original_received_date = fields.Date(string="Original Received Date / วันที่รับต้นฉบับ")
+    original_received_date = fields.Date(string="Original Received Date")
     original_received_by_id = fields.Many2one(
-        "res.users", string="Original Received By / ผู้รับต้นฉบับ"
+        "res.users", string="Original Received By"
     )
 
-    reject_reason = fields.Text(string="Reject Reason / เหตุผลที่ตีกลับ")
+    reject_reason = fields.Text(string="Reject Reason")
     line_ids = fields.One2many(
-        "od19.billing.request.line", "request_id", string="Lines / รายการ"
+        "od19.billing.request.line", "request_id", string="Lines"
     )
     evidence_ids = fields.One2many(
-        "od19.billing.evidence", "billing_request_id", string="Evidence / หลักฐาน"
+        "od19.billing.evidence", "billing_request_id", string="Evidence"
     )
     evidence_ok = fields.Boolean(
         string="Evidence Ready", compute="_compute_evidence_ok"
@@ -147,9 +147,9 @@ class Od19BillingRequest(models.Model):
     @api.model
     def _selection_origin_ref(self):
         return [
-            ("stock.picking", _("Transfer / ใบรับ-ส่งสินค้า")),
-            ("sale.order", _("Sale Order / ใบสั่งขาย")),
-            ("purchase.order", _("Purchase Order / ใบสั่งซื้อ")),
+            ("stock.picking", _("Transfer")),
+            ("sale.order", _("Sale Order")),
+            ("purchase.order", _("Purchase Order")),
         ]
 
     @api.model
@@ -301,12 +301,12 @@ class Od19BillingRequest(models.Model):
             return [
                 {
                     "model": "purchase.order",
-                    "label": _("Purchase Order / ใบสั่งซื้อ"),
+                    "label": _("Purchase Order"),
                     "domain": partner_domain + [("state", "in", ("purchase", "done"))],
                 },
                 {
                     "model": "stock.picking",
-                    "label": _("Receipt / ใบรับของ"),
+                    "label": _("Receipt"),
                     "domain": partner_domain
                     + [("picking_type_code", "=", "incoming"), ("state", "=", "done")],
                 },
@@ -314,12 +314,12 @@ class Od19BillingRequest(models.Model):
         return [
             {
                 "model": "sale.order",
-                "label": _("Sale Order / ใบสั่งขาย"),
+                "label": _("Sale Order"),
                 "domain": partner_domain + [("state", "=", "sale")],
             },
             {
                 "model": "stock.picking",
-                "label": _("Delivery / ใบส่งของ"),
+                "label": _("Delivery"),
                 "domain": partner_domain
                 + [("picking_type_code", "=", "outgoing"), ("state", "=", "done")],
             },
@@ -540,7 +540,7 @@ class Od19BillingRequest(models.Model):
                 date_deadline=fields.Date.context_today(self),
                 summary=_("Billing Request %s awaiting billing") % self.name,
                 note=_(
-                    "คำขอเปิดบิล %(name)s (%(direction)s) รอการออกบิลโดยบัญชี"
+                    "Billing Request %(name)s (%(direction)s) awaiting billing by the accounting team"
                 )
                 % {"name": self.name, "direction": self.direction.upper()},
                 user_id=user.id,
@@ -582,8 +582,8 @@ class Od19BillingRequest(models.Model):
             if self.company_id.od19_ap_require_original and not self.original_received:
                 raise UserError(
                     _(
-                        "ยังไม่ได้รับต้นฉบับเอกสาร — กรุณาระบุ 'รับต้นฉบับจริงแล้ว' "
-                        "ก่อนออกบิล"
+                        "Original document not yet received — please tick "
+                        "'Original Document Received' before creating the bill."
                     )
                 )
             if not self.evidence_ok:

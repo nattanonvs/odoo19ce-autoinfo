@@ -48,25 +48,496 @@ msgstr "คำขอเปิดบิล"
 
 #. module: od19_billing_request
 #: model_terms:ir.ui.view,arch_db:od19_billing_request.view_od19_billing_request_form
-msgid "Submit / ส่งให้บัญชี"
+msgid "Submit"
 msgstr "ส่งให้บัญชี"
 
 #. module: od19_billing_request
 #: model_terms:ir.ui.view,arch_db:od19_billing_request.view_od19_billing_request_form
-msgid "Create Invoice/Bill / ออกบิล"
+msgid "Create Invoice/Bill"
 msgstr "ออกบิล"
 
 #. module: od19_billing_request
 #: model_terms:ir.ui.view,arch_db:od19_billing_request.view_od19_billing_request_form
-msgid "Lines / รายการ"
+msgid "Lines"
 msgstr "รายการ"
 
 #. module: od19_billing_request
 #: model_terms:ir.ui.view,arch_db:od19_billing_request.view_od19_billing_request_form
-msgid "Evidence / หลักฐาน"
+msgid "Evidence"
 msgstr "หลักฐาน"
 
 #. module: od19_billing_request
 #: model:ir.actions.act_window,name:od19_billing_request.action_od19_billing_request_queue
-msgid "Billing Queue / คิวรอออกบิล"
+msgid "Billing Queue"
 msgstr "คิวรอออกบิล"
+
+#. module: od19_billing_request
+msgid "Requires Original"
+msgstr "ต้องมีต้นฉบับจริง"
+
+#. module: od19_billing_request
+msgid "Number"
+msgstr "เลขที่คำขอ"
+
+#. module: od19_billing_request
+msgid "Customer"
+msgstr "AR - ลูกหนี้"
+
+#. module: od19_billing_request
+msgid "Vendor"
+msgstr "AP - เจ้าหนี้"
+
+#. module: od19_billing_request
+msgid "Direction"
+msgstr "ทิศทาง"
+
+#. module: od19_billing_request
+msgid "Status"
+msgstr "สถานะ"
+
+#. module: od19_billing_request
+msgid "Request Date"
+msgstr "วันที่แจ้ง"
+
+#. module: od19_billing_request
+msgid "Note"
+msgstr "หมายเหตุ"
+
+#. module: od19_billing_request
+msgid "Requested By"
+msgstr "ผู้แจ้ง"
+
+#. module: od19_billing_request
+msgid "Requested Employee"
+msgstr "พนักงานผู้แจ้ง"
+
+#. module: od19_billing_request
+msgid "Department"
+msgstr "แผนก"
+
+#. module: od19_billing_request
+msgid "Request"
+msgstr "คำขอ"
+
+#. module: od19_billing_request
+msgid "Product"
+msgstr "สินค้า"
+
+#. module: od19_billing_request
+msgid "Description"
+msgstr "รายละเอียด"
+
+#. module: od19_billing_request
+msgid "UoM"
+msgstr "หน่วย"
+
+#. module: od19_billing_request
+msgid "Quantity"
+msgstr "จำนวน"
+
+#. module: od19_billing_request
+msgid "Unit Price"
+msgstr "ราคาต่อหน่วย"
+
+#. module: od19_billing_request
+msgid "Taxes"
+msgstr "ภาษี"
+
+#. module: od19_billing_request
+msgid "Target Line"
+msgstr "บรรทัดปลายทาง"
+
+#. module: od19_billing_request
+msgid "Ordered Qty"
+msgstr "จำนวนตามต้นทาง"
+
+#. module: od19_billing_request
+msgid "Already Requested"
+msgstr "แจ้งแล้ว"
+
+#. module: od19_billing_request
+msgid "Invoiced"
+msgstr "ออกบิลแล้ว"
+
+#. module: od19_billing_request
+msgid "Remaining to Bill"
+msgstr "คงเหลือที่เปิดบิลได้"
+
+#. module: od19_billing_request
+msgid "Direct"
+msgstr "ออกบิลเลย"
+
+#. module: od19_billing_request
+msgid "Two Step"
+msgstr "วางบิลก่อน"
+
+#. module: od19_billing_request
+msgid "Use Company Default"
+msgstr "ตามบริษัท"
+
+#. module: od19_billing_request
+msgid "Use Partner/Company Default"
+msgstr "ตามค่าปริยาย"
+
+#. module: od19_billing_request
+msgid "Billing Requester"
+msgstr "ผู้แจ้งเปิดบิล"
+
+#. module: od19_billing_request
+msgid "Billing Accounting"
+msgstr "บัญชีผู้เปิดบิล"
+
+#. module: od19_billing_request
+msgid "Billing Request: own"
+msgstr "คำขอของตัวเอง"
+
+#. module: od19_billing_request
+msgid "Billing Request: all"
+msgstr "ทั้งหมด"
+
+#. module: od19_billing_request
+msgid "Billing Request Line: own request"
+msgstr "บรรทัดของคำขอตัวเอง"
+
+#. module: od19_billing_request
+msgid "Billing Request Line: all"
+msgstr "ทั้งหมด"
+
+#. module: od19_billing_request
+msgid "Billing Requests"
+msgstr "คำขอเปิดบิล"
+
+#. module: od19_billing_request
+msgid "All Requests"
+msgstr "คำขอทั้งหมด"
+
+#. module: od19_billing_request
+msgid "Reject"
+msgstr "ตีกลับ"
+
+#. module: od19_billing_request
+msgid "Pull Lines"
+msgstr "ดึงรายการ"
+
+#. module: od19_billing_request
+msgid "Manage Source"
+msgstr "จัดการต้นทาง"
+
+#. module: od19_billing_request
+msgid "AP Original"
+msgstr "ต้นฉบับจริง"
+
+#. module: od19_billing_request
+msgid "Other Info"
+msgstr "ข้อมูลอื่น"
+
+#. module: od19_billing_request
+msgid "Origin"
+msgstr "เอกสารต้นทาง"
+
+#. module: od19_billing_request
+msgid "Partner"
+msgstr "คู่ค้า"
+
+#. module: od19_billing_request
+msgid "Target Invoice/Bill"
+msgstr "เอกสารปลายทาง"
+
+#. module: od19_billing_request
+msgid "AR Billing Mode"
+msgstr "โหมดวางบิล AR"
+
+#. module: od19_billing_request
+msgid "Original Document Received"
+msgstr "รับต้นฉบับจริงแล้ว"
+
+#. module: od19_billing_request
+msgid "Original Received Date"
+msgstr "วันที่รับต้นฉบับ"
+
+#. module: od19_billing_request
+msgid "Original Received By"
+msgstr "ผู้รับต้นฉบับ"
+
+#. module: od19_billing_request
+msgid "Reject Reason"
+msgstr "เหตุผลที่ตีกลับ"
+
+#. module: od19_billing_request
+msgid "Transfer"
+msgstr "ใบรับ-ส่งสินค้า"
+
+#. module: od19_billing_request
+msgid "Sale Order"
+msgstr "ใบสั่งขาย"
+
+#. module: od19_billing_request
+msgid "Purchase Order"
+msgstr "ใบสั่งซื้อ"
+
+#. module: od19_billing_request
+msgid "Receipt"
+msgstr "ใบรับของ"
+
+#. module: od19_billing_request
+msgid "Delivery"
+msgstr "ใบส่งของ"
+
+#. module: od19_billing_request
+msgid "<span class=\"o_stat_text\">Billing Request</span>"
+msgstr "<span class=\"o_stat_text\">คำขอเปิดบิล</span>"
+
+#. module: od19_billing_request
+msgid "A billing request can only be created for a delivery (outgoing) or a receipt (incoming)."
+msgstr "สร้างคำขอเปิดบิลได้เฉพาะจากใบส่งของ (ขาออก) หรือใบรับของ (ขาเข้า) เท่านั้น"
+
+#. module: od19_billing_request
+msgid "AP"
+msgstr "AP"
+
+#. module: od19_billing_request
+msgid "AR"
+msgstr "AR"
+
+#. module: od19_billing_request
+msgid "Billing Evidence"
+msgstr "หลักฐานการเปิดบิล"
+
+#. module: od19_billing_request
+msgid "Billing Evidence Type"
+msgstr "ประเภทหลักฐานการเปิดบิล"
+
+#. module: od19_billing_request
+#, python-format
+msgid "Billing Request %(name)s (%(direction)s) awaiting billing by the accounting team"
+msgstr "คำขอเปิดบิล %(name)s (%(direction)s) รอฝ่ายบัญชีออกบิล"
+
+#. module: od19_billing_request
+#, python-format
+msgid "Billing Request %s awaiting billing"
+msgstr "คำขอเปิดบิล %s รอออกบิล"
+
+#. module: od19_billing_request
+msgid "Billing Request Available"
+msgstr "เปิดคำขอได้"
+
+#. module: od19_billing_request
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#. module: od19_billing_request
+msgid "Cancelled"
+msgstr "ยกเลิกแล้ว"
+
+#. module: od19_billing_request
+#, python-format
+msgid "Cannot cancel this request because it is %(state)s. Invoiced requests cannot be cancelled."
+msgstr "ยกเลิกคำขอนี้ไม่ได้เพราะอยู่ในสถานะ %(state)s คำขอที่ออกบิลแล้วจะยกเลิกไม่ได้"
+
+#. module: od19_billing_request
+msgid "Cannot create the bill because no verified evidence is attached. Go to Evidence › Evidence, then verify the vendor tax invoice or invoice and try again."
+msgstr "ออกบิลไม่ได้เพราะยังไม่มีหลักฐานที่ตรวจสอบแล้ว ไปที่ หลักฐาน › หลักฐาน แล้วตรวจสอบใบกำกับภาษีหรือใบแจ้งหนี้ของผู้ขาย แล้วลองอีกครั้ง"
+
+#. module: od19_billing_request
+msgid "Cannot create the bill because the original vendor document has not been received. Go to AP Original › Original Document Received, then tick it and try again."
+msgstr "ออกบิลไม่ได้เพราะยังไม่ได้รับต้นฉบับเอกสารจากผู้ขาย ไปที่ ต้นฉบับจริง › รับต้นฉบับจริง แล้วทำเครื่องหมายถูกแล้วลองอีกครั้ง"
+
+#. module: od19_billing_request
+#, python-format
+msgid "Cannot create the document because this request already has a target document (%(target)s). Open it instead of creating a new one."
+msgstr "ออกเอกสารไม่ได้เพราะคำขอนี้มีเอกสารปลายทางแล้ว (%(target)s) โปรดเปิดเอกสารนั้นแทนการสร้างใหม่"
+
+#. module: od19_billing_request
+#, python-format
+msgid "Cannot create the document because this request is %(state)s. Only submitted requests can be billed."
+msgstr "ออกเอกสารไม่ได้เพราะคำขอนี้อยู่ในสถานะ %(state)s ออกบิลได้เฉพาะคำขอที่ส่งให้บัญชีแล้ว"
+
+#. module: od19_billing_request
+#, python-format
+msgid "Cannot reject this request because it is %(state)s. Only submitted requests can be rejected."
+msgstr "ตีกลับคำขอนี้ไม่ได้เพราะอยู่ในสถานะ %(state)s ตีกลับได้เฉพาะคำขอที่ส่งให้บัญชีแล้ว"
+
+#. module: od19_billing_request
+#, python-format
+msgid "Cannot reset this request to draft because it is %(state)s. Only rejected or cancelled requests can be reset."
+msgstr "รีเซ็ตคำขอนี้กลับเป็นร่างไม่ได้เพราะอยู่ในสถานะ %(state)s รีเซ็ตได้เฉพาะคำขอที่ถูกตีกลับหรือยกเลิกแล้ว"
+
+#. module: od19_billing_request
+#, python-format
+msgid "Cannot save this line because Quantity %(qty)s is more than the %(remaining)s still billable on %(product)s. Go to Lines › Quantity, then lower it to at most %(remaining)s and try again."
+msgstr "บันทึกรายการนี้ไม่ได้เพราะจำนวน %(qty)s มากกว่ายอดที่ยังเปิดบิลได้ %(remaining)s ของ %(product)s ไปที่ รายการ › จำนวน แล้วลดให้ไม่เกิน %(remaining)s แล้วลองอีกครั้ง"
+
+#. module: od19_billing_request
+msgid "Cannot save this line because Quantity must be greater than zero. Go to Lines › Quantity, then enter a quantity greater than zero and try again."
+msgstr "บันทึกรายการนี้ไม่ได้เพราะจำนวนต้องมากกว่าศูนย์ ไปที่ รายการ › จำนวน แล้วกรอกจำนวนที่มากกว่าศูนย์แล้วลองอีกครั้ง"
+
+#. module: od19_billing_request
+#, python-format
+msgid "Cannot submit this request because it is %(state)s. Only draft requests can be submitted."
+msgstr "ส่งคำขอนี้ไม่ได้เพราะอยู่ในสถานะ %(state)s ส่งได้เฉพาะคำขอที่เป็นฉบับร่าง"
+
+#. module: od19_billing_request
+msgid "Cannot submit this request because no verified supporting document is attached. Go to Evidence › Evidence, then verify at least one delivery note, customer PO or service report and try again."
+msgstr "ส่งคำขอนี้ไม่ได้เพราะยังไม่มีเอกสารประกอบที่ตรวจสอบแล้ว ไปที่ หลักฐาน › หลักฐาน แล้วตรวจสอบใบส่งของ ใบสั่งซื้อของลูกค้า หรือรายงานให้บริการอย่างน้อย 1 ฉบับ แล้วลองอีกครั้ง"
+
+#. module: od19_billing_request
+msgid "Companies"
+msgstr "บริษัท"
+
+#. module: od19_billing_request
+msgid "Company"
+msgstr "บริษัท"
+
+#. module: od19_billing_request
+msgid "Contact"
+msgstr "ผู้ติดต่อ"
+
+#. module: od19_billing_request
+msgid "Created by"
+msgstr "สร้างโดย"
+
+#. module: od19_billing_request
+#, python-format
+msgid "Created document has %(move)s line(s) but the request has %(request)s line(s); aborting to keep traceability."
+msgstr "เอกสารที่สร้างมี %(move)s รายการ แต่คำขอมี %(request)s รายการ จึงยกเลิกเพื่อรักษาความสามารถในการตรวจสอบย้อนกลับ"
+
+#. module: od19_billing_request
+msgid "Created on"
+msgstr "สร้างเมื่อ"
+
+#. module: od19_billing_request
+msgid "Currency"
+msgstr "สกุลเงิน"
+
+#. module: od19_billing_request
+msgid "Customer Invoice"
+msgstr "ใบแจ้งหนี้"
+
+#. module: od19_billing_request
+msgid "Default AR Billing Mode"
+msgstr "โหมดวางบิล AR เริ่มต้น"
+
+#. module: od19_billing_request
+#, python-format
+msgid "Discount (%)"
+msgstr "ส่วนลด (%)"
+
+#. module: od19_billing_request
+msgid "Display Name"
+msgstr "ชื่อที่แสดง"
+
+#. module: od19_billing_request
+msgid "Draft"
+msgstr "ร่าง"
+
+#. module: od19_billing_request
+msgid "Evidence Ready"
+msgstr "หลักฐานพร้อม"
+
+#. module: od19_billing_request
+msgid "ID"
+msgstr "ID"
+
+#. module: od19_billing_request
+msgid "Last Updated by"
+msgstr "แก้ไขล่าสุดโดย"
+
+#. module: od19_billing_request
+msgid "Last Updated on"
+msgstr "แก้ไขล่าสุดเมื่อ"
+
+#. module: od19_billing_request
+msgid "Origin Line ID"
+msgstr "ID บรรทัดต้นทาง"
+
+#. module: od19_billing_request
+msgid "Origin Line Model"
+msgstr "โมเดลบรรทัดต้นทาง"
+
+#. module: od19_billing_request
+msgid "Origin Model"
+msgstr "โมเดลต้นทาง"
+
+#. module: od19_billing_request
+msgid "Purchase Order Line"
+msgstr "รายการใบสั่งซื้อ"
+
+#. module: od19_billing_request
+msgid "Rejected"
+msgstr "ตีกลับ"
+
+#. module: od19_billing_request
+msgid "Require AR Evidence before Submit"
+msgstr "บังคับหลักฐาน AR ก่อนส่ง"
+
+#. module: od19_billing_request
+msgid "Require Original Vendor Document before Bill"
+msgstr "บังคับต้นฉบับผู้ขายก่อนออกบิล"
+
+#. module: od19_billing_request
+msgid "Reset to Draft"
+msgstr "กลับเป็นร่าง"
+
+#. module: od19_billing_request
+msgid "Sale Order Line"
+msgstr "รายการใบสั่งขาย"
+
+#. module: od19_billing_request
+msgid "Sales Order"
+msgstr "ใบสั่งขาย"
+
+#. module: od19_billing_request
+msgid "Sequence"
+msgstr "ลำดับ"
+
+#. module: od19_billing_request
+msgid "Show the Billing Request button only when at least one line is set to Control Policy 'On ordered quantities' and can still be invoiced (qty_to_invoice > 0); lines set to 'On received quantities' are excluded so the bill is created from the receipt instead."
+msgstr "แสดงปุ่มคำขอเปิดบิลเฉพาะเมื่อมีอย่างน้อย 1 รายการที่ตั้งนโยบายควบคุมเป็น 'ตามจำนวนที่สั่ง' และยังออกบิลได้ (qty_to_invoice > 0) ส่วนรายการที่ตั้งเป็น 'ตามจำนวนที่รับ' จะถูกตัดออก เพื่อให้ออกบิลจากใบรับของแทน"
+
+#. module: od19_billing_request
+msgid "Show the Billing Request button only when at least one line is set to Invoice Policy 'Ordered quantities' and can still be invoiced (qty_to_invoice > 0); lines set to 'Delivered quantities' are excluded so the bill is created from the delivery instead."
+msgstr "แสดงปุ่มคำขอเปิดบิลเฉพาะเมื่อมีอย่างน้อย 1 รายการที่ตั้งนโยบายออกบิลเป็น 'ตามจำนวนที่สั่ง' และยังออกบิลได้ (qty_to_invoice > 0) ส่วนรายการที่ตั้งเป็น 'ตามจำนวนที่ส่ง' จะถูกตัดออก เพื่อให้ออกบิลจากใบส่งของแทน"
+
+#. module: od19_billing_request
+msgid "Stock Move"
+msgstr "การเคลื่อนไหวสินค้า"
+
+#. module: od19_billing_request
+msgid "Submitted"
+msgstr "ส่งให้บัญชีแล้ว"
+
+#. module: od19_billing_request
+msgid "Target Document Type"
+msgstr "ประเภทเอกสารปลายทาง"
+
+#. module: od19_billing_request
+msgid "The purchase order must be confirmed before a billing request can be opened."
+msgstr "ต้องยืนยันใบสั่งซื้อก่อนจึงจะเปิดคำขอเปิดบิลได้"
+
+#. module: od19_billing_request
+msgid "The sales order must be confirmed before a billing request can be opened."
+msgstr "ต้องยืนยันใบสั่งขายก่อนจึงจะเปิดคำขอเปิดบิลได้"
+
+#. module: od19_billing_request
+msgid "The transfer must be completed before a billing request can be opened."
+msgstr "ต้องทำใบรับ-ส่งสินค้าให้เสร็จก่อนจึงจะเปิดคำขอเปิดบิลได้"
+
+#. module: od19_billing_request
+msgid "Vendor Bill"
+msgstr "บิลเจ้าหนี้"
+
+#. module: od19_billing_request
+msgid "add at least one billing line"
+msgstr "เพิ่มรายการวางบิลอย่างน้อย 1 รายการ"
+
+#. module: od19_billing_request
+msgid "create the document"
+msgstr "ออกเอกสาร"
+
+#. module: od19_billing_request
+msgid "select the customer or vendor"
+msgstr "เลือกคู่ค้า"
+
+#. module: od19_billing_request
+msgid "submit this request"
+msgstr "ส่งคำขอ"

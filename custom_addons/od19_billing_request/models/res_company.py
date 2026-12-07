@@ -5,7 +5,7 @@ class ResCompany(models.Model):
     _inherit = "res.company"
 
     od19_ar_billing_mode_default = fields.Selection(
-        [("direct", "Direct / ออกบิลเลย"), ("two_step", "Two Step / วางบิลก่อน")],
+        [("direct", "Direct"), ("two_step", "Two Step")],
         string="Default AR Billing Mode",
         default="direct",
     )
