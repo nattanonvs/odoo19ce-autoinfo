@@ -22,6 +22,11 @@ msgstr "Revision ต้องเป็นตัวเลขเท่านั้
 
 #. module: od19_iso_document_control
 #: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Document code '%(code)s' already exists."
+msgstr "รหัสเอกสาร '%(code)s' มีอยู่แล้วในระบบ"
+
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
 msgid "The %s has not been set. Please configure it before proceeding."
 msgstr "ยังไม่ได้กำหนด %s กรุณาตั้งค่าก่อนดำเนินการ"
 

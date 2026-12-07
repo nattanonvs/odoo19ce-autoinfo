@@ -31,10 +31,10 @@ class PurchaseOrder(models.Model):
             ].selection
             label = dict(selection).get(status, status)
             return _(
-                "ไม่สามารถสร้าง/แก้ไขใบสั่งซื้อกับผู้จำหน่าย '%(name)s' "
-                "ได้ เนื่องจากสถานะผู้จำหน่ายเป็น '%(status)s' "
-                "หากต้องการดำเนินการต่อ โปรดให้ผู้จัดการยืนยัน override "
-                "และระบุเหตุผล"
+                "Cannot create/edit purchase order for vendor '%(name)s' "
+                "because the vendor status is '%(status)s'. "
+                "To continue, please ask a manager to confirm the override "
+                "and provide a reason."
             ) % {"name": partner.display_name, "status": label}
         return False
 
@@ -72,8 +72,8 @@ class PurchaseOrder(models.Model):
         message = msg
         if not can_override:
             message += _(
-                "\n(ผู้ใช้ปัจจุบันไม่มีสิทธิ์ override "
-                "ต้องเป็น Purchase Manager หรือ System Administrator)"
+                "\n(The current user is not allowed to override; "
+                "must be Purchase Manager or System Administrator)"
             )
         elif not override or not reason:
             message += _("\n(Please confirm the override and provide a reason)")

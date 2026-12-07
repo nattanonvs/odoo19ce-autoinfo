@@ -197,8 +197,8 @@ class IsoAnnualPlanSchedule(models.Model):
         if self._has_open_activity(summary):
             return
         note = _(
-            "กิจกรรม '%(activity)s' (%(month)s) กำหนดดำเนินการภายใน %(days)s วัน "
-            "(วันที่ตามแผน: %(date)s) ผู้รับผิดชอบ: %(user)s"
+            "Activity '%(activity)s' (%(month)s) is due within %(days)s day(s) "
+            "(planned date: %(date)s). Responsible: %(user)s"
         ) % {
             "activity": self.line_id.name,
             "month": MONTH_THAI.get(self.month, ""),
@@ -220,8 +220,8 @@ class IsoAnnualPlanSchedule(models.Model):
         if self._has_open_activity(summary):
             return
         note = _(
-            "กิจกรรม '%(activity)s' (%(month)s) เลยกำหนดมาแล้ว %(days)s วัน "
-            "(วันที่ตามแผน: %(date)s) ผู้รับผิดชอบ: %(user)s"
+            "Activity '%(activity)s' (%(month)s) is %(days)s day(s) overdue "
+            "(planned date: %(date)s). Responsible: %(user)s"
         ) % {
             "activity": self.line_id.name,
             "month": MONTH_THAI.get(self.month, ""),

@@ -29,3 +29,21 @@ msgstr "ความสามารถใกล้หมดอายุ: %(emp)s
 #: code:addons/od19_iso_training/models/training.py:0
 msgid "Competence expired: %(emp)s"
 msgstr "ความสามารถหมดอายุแล้ว: %(emp)s"
+
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid ""
+"Competence '%(comp)s' of %(emp)s will expire within "
+"%(days)s day(s) (expiry date: %(due)s)"
+msgstr ""
+"ความสามารถ '%(comp)s' ของ %(emp)s จะหมดอายุภายใน %(days)s วัน "
+"(วันหมดอายุ: %(due)s)"
+
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid ""
+"Competence '%(comp)s' of %(emp)s has been expired for "
+"%(days)s day(s) (expiry date: %(due)s)"
+msgstr ""
+"ความสามารถ '%(comp)s' ของ %(emp)s หมดอายุมาแล้ว %(days)s วัน "
+"(วันหมดอายุ: %(due)s)"

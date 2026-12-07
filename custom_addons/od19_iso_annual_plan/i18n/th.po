@@ -39,3 +39,21 @@ msgstr "แผนงาน ISO ใกล้ถึงกำหนด (ล่ว�
 #: code:addons/od19_iso_annual_plan/models/iso_annual_plan_schedule.py:0
 msgid "ISO plan overdue"
 msgstr "แผนงาน ISO เลยกำหนด"
+
+#. module: od19_iso_annual_plan
+#: code:addons/od19_iso_annual_plan/models/iso_annual_plan_schedule.py:0
+msgid ""
+"Activity '%(activity)s' (%(month)s) is due within %(days)s day(s) "
+"(planned date: %(date)s). Responsible: %(user)s"
+msgstr ""
+"กิจกรรม '%(activity)s' (%(month)s) กำหนดดำเนินการภายใน %(days)s วัน "
+"(วันที่ตามแผน: %(date)s) ผู้รับผิดชอบ: %(user)s"
+
+#. module: od19_iso_annual_plan
+#: code:addons/od19_iso_annual_plan/models/iso_annual_plan_schedule.py:0
+msgid ""
+"Activity '%(activity)s' (%(month)s) is %(days)s day(s) overdue "
+"(planned date: %(date)s). Responsible: %(user)s"
+msgstr ""
+"กิจกรรม '%(activity)s' (%(month)s) เลยกำหนดมาแล้ว %(days)s วัน "
+"(วันที่ตามแผน: %(date)s) ผู้รับผิดชอบ: %(user)s"

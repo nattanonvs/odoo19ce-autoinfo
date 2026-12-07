@@ -41,11 +41,25 @@ from pathlib import Path
 THAI = re.compile(r"[\u0e00-\u0e7f]")
 BILINGUAL = re.compile(r"\s/\s")
 
-ATTR = re.compile(r"""\b(string|name|help)\s*=\s*"([^"]*)\"""")
-TRANSLATE_CALL = re.compile(r"""(?<![A-Za-z0-9_])_(?:t|lt)?\(\s*"([^"]*)\"""")
-RAISE_CALL = re.compile(
-    r"""raise\s+(?:UserError|ValidationError)\s*\(\s*(?:_\()?\s*"([^"]*)\""""
+# A single string literal, then any number of adjacent literals (implicit
+# concatenation, possibly across lines). Matching the whole sequence lets the
+# guard see multi-line ``_(...)`` calls and ``string=`` values that split a
+# message over several string literals — a blind spot of line-by-line scanning.
+_LITERAL = r'"(?:[^"\\]|\\.)*"'
+_LITERAL_SEQ = rf"{_LITERAL}(?:\s*{_LITERAL})*"
+
+ATTR = re.compile(
+    rf"""\b(string|name|help)\s*=\s*({_LITERAL_SEQ})""", re.S
 )
+TRANSLATE_CALL = re.compile(
+    rf"""(?<![A-Za-z0-9_])_(?:t|lt)?\(\s*({_LITERAL_SEQ})""", re.S
+)
+RAISE_CALL = re.compile(
+    rf"""raise\s+(?:UserError|ValidationError)\s*\(\s*(?:_\(\s*)?({_LITERAL_SEQ})""",
+    re.S,
+)
+
+_ONE_LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"', re.S)
 
 SCANNED_SUFFIXES = (".py", ".xml", ".js")
 DEFAULT_ROOTS = ("custom_addons",)
@@ -81,36 +95,70 @@ def is_allowlisted(text: str, allow: list[re.Pattern]) -> bool:
     return any(p.search(text) for p in allow)
 
 
-def scan_line(text: str) -> list[tuple[str, str]]:
-    """Return ``(rule, detail)`` findings for a single source line."""
-    findings: list[tuple[str, str]] = []
+def _join_literals(raw: str) -> str:
+    """Join implicitly-concatenated string literals into one value."""
+    return "".join(m.group(1) for m in _ONE_LITERAL.finditer(raw))
 
-    for _attr, value in ATTR.findall(text):
+
+def scan_source_findings(text: str) -> list[tuple[str, int, str]]:
+    """Return ``(rule, lineno, detail)`` findings for a whole source file.
+
+    The file is scanned as one block (not line by line) so that messages split
+    over several implicitly-concatenated string literals — e.g. a multi-line
+    ``_(...)`` call — are matched as a single unit.
+    """
+    findings: list[tuple[str, int, str]] = []
+
+    def lineno_at(offset: int) -> int:
+        return text.count("\n", 0, offset) + 1
+
+    for match in ATTR.finditer(text):
+        value = _join_literals(match.group(2))
+        rule = None
         if BILINGUAL.search(value):
-            findings.append(("R1", f'string="{value}"'))
-        if THAI.search(value):
-            findings.append(("R2", f'string="{value}"'))
+            rule = "R1"
+        elif THAI.search(value):
+            rule = "R2"
+        if rule:
+            findings.append((rule, lineno_at(match.start()), f'string="{value}"'))
 
-    for literal in TRANSLATE_CALL.findall(text):
+    for match in TRANSLATE_CALL.finditer(text):
+        literal = _join_literals(match.group(1))
         if THAI.search(literal):
-            findings.append(("R3", literal))
+            findings.append(("R3", lineno_at(match.start()), literal))
 
-    for literal in RAISE_CALL.findall(text):
+    for match in RAISE_CALL.finditer(text):
+        literal = _join_literals(match.group(1))
         # _("...") literals are handled by R3, so skip them here.
-        if THAI.search(literal) and not TRANSLATE_CALL.search(text):
-            findings.append(("R4", literal))
+        if THAI.search(literal) and not TRANSLATE_CALL.search(match.group(0)):
+            findings.append(("R4", lineno_at(match.start()), literal))
 
     return findings
 
 
-def scan_text(
-    path: str, text: str, allow: list[re.Pattern], out: list[tuple[str, str]]
+def _line_text(lines: list[str], lineno: int) -> str:
+    return lines[lineno - 1] if 1 <= lineno <= len(lines) else ""
+
+
+def scan_source(
+    path: str,
+    text: str,
+    allow: list[re.Pattern],
+    out: list[tuple[str, str]],
+    only_lines: set[int] | None = None,
 ) -> None:
-    for lineno, line in enumerate(text.splitlines(), start=1):
-        for rule, detail in scan_line(line):
-            if is_allowlisted(line, allow):
-                continue
-            out.append((rule, f"{path}:{lineno}: [{rule}] {RULE_LABEL[rule]}\n    {detail}"))
+    """Scan ``text`` and append findings to ``out``.
+
+    ``only_lines`` restricts reporting to specific 1-based line numbers (used
+    by the CI diff mode to check only added lines).
+    """
+    lines = text.splitlines()
+    for rule, lineno, detail in scan_source_findings(text):
+        if only_lines is not None and lineno not in only_lines:
+            continue
+        if is_allowlisted(_line_text(lines, lineno), allow):
+            continue
+        out.append((rule, f"{path}:{lineno}: [{rule}] {RULE_LABEL[rule]}\n    {detail}"))
 
 
 def iter_files(roots: list[str]) -> list[Path]:
@@ -177,19 +225,31 @@ def main(argv: list[str] | None = None) -> int:
         for path in iter_files(roots):
             if path.suffix not in SCANNED_SUFFIXES:
                 continue
-            scan_text(str(path), path.read_text(encoding="utf-8", errors="replace"), allow, findings)
+            scan_source(
+                str(path),
+                path.read_text(encoding="utf-8", errors="replace"),
+                allow,
+                findings,
+            )
         heading = "full-tree audit"
     else:
         roots = args.root or []
-        for path, lineno, text in added_lines_from_git(args.base, args.head, roots):
+        added_by_path: dict[str, set[int]] = {}
+        for path, lineno, _text in added_lines_from_git(args.base, args.head, roots):
             if not path.endswith(SCANNED_SUFFIXES):
                 continue
-            for rule, detail in scan_line(text):
-                if is_allowlisted(text, allow):
-                    continue
-                findings.append(
-                    (rule, f"{path}:{lineno}: [{rule}] {RULE_LABEL[rule]}\n    {detail}")
-                )
+            added_by_path.setdefault(path, set()).add(lineno)
+        for path, linenos in added_by_path.items():
+            file = Path(path)
+            if not file.is_file():
+                continue
+            scan_source(
+                path,
+                file.read_text(encoding="utf-8", errors="replace"),
+                allow,
+                findings,
+                only_lines=linenos,
+            )
         heading = f"added lines only (base {args.base})"
 
     errors = [msg for rule, msg in findings if rule not in WARNING_RULES]

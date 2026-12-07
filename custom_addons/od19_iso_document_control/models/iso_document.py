@@ -313,7 +313,7 @@ class IsoDocument(models.Model):
             if duplicates:
                 raise ValidationError(
                     _(
-                        "รหัสเอกสาร '%(code)s' มีอยู่แล้วในระบบ",
+                        "Document code '%(code)s' already exists.",
                         code=doc.code,
                     )
                 )

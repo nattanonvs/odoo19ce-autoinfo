@@ -215,7 +215,7 @@ class TestIsoAnnualPlan(TransactionCase):
             ]
         )
         self.assertEqual(len(activity), 1)
-        self.assertIn("เลยกำหนด", activity.summary)
+        self.assertIn("ISO plan overdue", activity.summary)
 
 
 class TestIsoAnnualPlanGate(TransactionCase):

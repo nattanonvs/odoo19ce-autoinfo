@@ -26,3 +26,25 @@ msgstr ""
 #: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
 msgid "Score must be between 0 and %.2f for '%s'"
 msgstr "คะแนนต้องอยู่ระหว่าง 0 ถึง %.2f สำหรับ '%s'"
+
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/purchase_order.py:0
+msgid ""
+"Cannot create/edit purchase order for vendor '%(name)s' "
+"because the vendor status is '%(status)s'. "
+"To continue, please ask a manager to confirm the override "
+"and provide a reason."
+msgstr ""
+"ไม่สามารถสร้าง/แก้ไขใบสั่งซื้อกับผู้จำหน่าย '%(name)s' "
+"ได้ เนื่องจากสถานะผู้จำหน่ายเป็น '%(status)s' "
+"หากต้องการดำเนินการต่อ โปรดให้ผู้จัดการยืนยัน override "
+"และระบุเหตุผล"
+
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/purchase_order.py:0
+msgid ""
+"\n(The current user is not allowed to override; "
+"must be Purchase Manager or System Administrator)"
+msgstr ""
+"\n(ผู้ใช้ปัจจุบันไม่มีสิทธิ์ override "
+"ต้องเป็น Purchase Manager หรือ System Administrator)"

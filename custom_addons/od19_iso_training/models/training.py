@@ -264,8 +264,8 @@ class IsoEmployeeCompetence(models.Model):
                 continue
             days_left = (rec.valid_to - today).days
             note = _(
-                "ความสามารถ '%(comp)s' ของ %(emp)s จะหมดอายุภายใน %(days)s วัน "
-                "(วันหมดอายุ: %(due)s)"
+                "Competence '%(comp)s' of %(emp)s will expire within "
+                "%(days)s day(s) (expiry date: %(due)s)"
             ) % {
                 "comp": rec.competence_id.name,
                 "emp": rec.employee_id.name,
@@ -287,8 +287,8 @@ class IsoEmployeeCompetence(models.Model):
                 continue
             expired_days = (today - rec.valid_to).days
             note = _(
-                "ความสามารถ '%(comp)s' ของ %(emp)s หมดอายุมาแล้ว %(days)s วัน "
-                "(วันหมดอายุ: %(due)s)"
+                "Competence '%(comp)s' of %(emp)s has been expired for "
+                "%(days)s day(s) (expiry date: %(due)s)"
             ) % {
                 "comp": rec.competence_id.name,
                 "emp": rec.employee_id.name,

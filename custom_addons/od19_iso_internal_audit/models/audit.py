@@ -257,8 +257,8 @@ class IsoAudit(models.Model):
                 continue
             days_left = (audit.date_planned - today).days
             note = _(
-                "การตรวจสอบ '%(title)s' (เลขที่ %(name)s) กำหนดเริ่มภายใน "
-                "%(days)s วัน (วันที่วางแผน: %(due)s) แผนก: %(dept)s"
+                "Audit '%(title)s' (No. %(name)s) will start within "
+                "%(days)s day(s) (planned date: %(due)s). Department: %(dept)s"
             ) % {
                 "title": audit.title,
                 "name": audit.name,
@@ -416,8 +416,8 @@ class IsoAuditFinding(models.Model):
                 continue
             days_left = (finding.due_date - today).days
             note = _(
-                "ข้อบกพร่อง '%(title)s' (การตรวจสอบ %(audit)s) ต้องแก้ไข "
-                "ภายใน %(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Finding '%(title)s' (Audit %(audit)s) must be resolved "
+                "within %(days)s day(s) (due date: %(due)s)"
             ) % {
                 "title": finding.name,
                 "audit": finding.audit_id.name,
@@ -442,8 +442,8 @@ class IsoAuditFinding(models.Model):
                 continue
             overdue_days = (today - finding.due_date).days
             note = _(
-                "ข้อบกพร่อง '%(title)s' (การตรวจสอบ %(audit)s) เกินกำหนดมาแล้ว "
-                "%(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Finding '%(title)s' (Audit %(audit)s) is %(days)s day(s) "
+                "overdue (due date: %(due)s)"
             ) % {
                 "title": finding.name,
                 "audit": finding.audit_id.name,
