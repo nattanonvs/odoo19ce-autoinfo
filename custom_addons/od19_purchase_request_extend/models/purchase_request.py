@@ -3,7 +3,7 @@ from odoo.exceptions import UserError
 
 
 class PurchaseRequest(models.Model):
-    _inherit = "purchase.request"
+    _inherit = ["purchase.request", "od19.validation.mixin"]
 
     od19_request_reason = fields.Text(
         string="เหตุผลในการขอซื้อ / Request Reason",
@@ -72,6 +72,34 @@ class PurchaseRequest(models.Model):
             else:
                 rec.department_id = False
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        return {
+            "submit": (
+                ["requested_by", "department_id"],
+                {
+                    "requested_by": _("Requester"),
+                    "department_id": _("Requesting Department"),
+                },
+                {
+                    "requested_by": _("select the requester"),
+                    "department_id": _("select the requesting department"),
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def button_to_approve(self):
         for rec in self:
             if (
@@ -84,6 +112,9 @@ class PurchaseRequest(models.Model):
                         "สำหรับคำขอที่มีความเร่งด่วน Urgent หรือ Emergency"
                     )
                 )
+            rec._od19_gate(
+                "submit", _("submit this purchase request for approval")
+            )
         result = super().button_to_approve()
         self._od19_notify_approver()
         return result

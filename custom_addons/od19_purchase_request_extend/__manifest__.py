@@ -12,6 +12,7 @@
         "account_asset_management",
         "od19_internal_issue",
         "od19_notification_multi_channel",
+        "od19_validation",
     ],
     "data": [
         "security/purchase_request_security.xml",
