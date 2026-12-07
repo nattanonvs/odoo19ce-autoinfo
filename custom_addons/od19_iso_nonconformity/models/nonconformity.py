@@ -208,13 +208,13 @@ class IsoNonconformity(models.Model):
     def _check_dates(self):
         for rec in self:
             if rec.due_date and rec.action_date and rec.action_date > rec.due_date:
-                raise ValidationError(_("วันดำเนินการต้องไม่หลังวันกำหนด"))
+                raise ValidationError(_("Action date must not be after the due date"))
 
     @api.constrains("state", "verification_date")
     def _check_verification(self):
         for rec in self:
             if rec.state == "closed" and not rec.verification_date:
-                raise ValidationError(_("กรุณากรอกวันที่ตรวจสอบก่อนปิด"))
+                raise ValidationError(_("Please enter the verification date before closing"))
 
     # ------------------------------------------------------------------
     # Cron: due reminders
@@ -274,13 +274,13 @@ class IsoNonconformity(models.Model):
             ]
         )
         for nc in due_ncs:
-            summary = _("การแก้ไขไม่สอดคล้องใกล้ครบกำหนด: %s") % nc.name
+            summary = _("Nonconformity correction due soon: %s") % nc.name
             if nc._has_open_activity(summary):
                 continue
             days_left = (nc.due_date - today).days
             note = _(
-                "ความไม่สอดคล้อง '%(title)s' (เลขที่ %(name)s) ต้องดำเนินการแก้ไข "
-                "ภายใน %(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Nonconformity '%(title)s' (no. %(name)s) must be corrected "
+                "within %(days)s day(s) (due date: %(due)s)"
             ) % {
                 "title": nc.title,
                 "name": nc.name,
@@ -300,13 +300,13 @@ class IsoNonconformity(models.Model):
             ]
         )
         for nc in overdue_ncs:
-            summary = _("การแก้ไขไม่สอดคล้องเกินกำหนด: %s") % nc.name
+            summary = _("Nonconformity correction overdue: %s") % nc.name
             if nc._has_open_activity(summary):
                 continue
             overdue_days = (today - nc.due_date).days
             note = _(
-                "ความไม่สอดคล้อง '%(title)s' (เลขที่ %(name)s) เกินกำหนดมาแล้ว "
-                "%(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Nonconformity '%(title)s' (no. %(name)s) is overdue by "
+                "%(days)s day(s) (due date: %(due)s)"
             ) % {
                 "title": nc.title,
                 "name": nc.name,

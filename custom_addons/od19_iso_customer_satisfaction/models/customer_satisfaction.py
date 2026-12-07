@@ -160,7 +160,7 @@ class IsoCsatItem(models.Model):
         for rec in self:
             if rec.score < 0 or rec.score > rec.max_score:
                 raise ValidationError(
-                    _("คะแนน '%s' ต้องอยู่ระหว่าง 0 ถึง %.2f") % (rec.name, rec.max_score)
+                    _("Score '%s' must be between 0 and %.2f") % (rec.name, rec.max_score)
                 )
 
 

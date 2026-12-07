@@ -336,13 +336,13 @@ class IsoRisk(models.Model):
             ]
         )
         for risk in due_risks:
-            summary = _("การจัดการความเสี่ยงใกล้ครบกำหนด: %s") % risk.name
+            summary = _("Risk treatment due soon: %s") % risk.name
             if risk._has_open_activity(summary):
                 continue
             days_left = (risk.due_date - today).days
             note = _(
-                "ความเสี่ยง/โอกาส '%(title)s' (รหัส %(name)s) ต้องดำเนินการ "
-                "ภายใน %(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Risk/opportunity '%(title)s' (code %(name)s) must be treated "
+                "within %(days)s day(s) (due date: %(due)s)"
             ) % {
                 "title": risk.title,
                 "name": risk.name,
@@ -362,13 +362,13 @@ class IsoRisk(models.Model):
             ]
         )
         for risk in overdue_risks:
-            summary = _("การจัดการความเสี่ยงเกินกำหนด: %s") % risk.name
+            summary = _("Risk treatment overdue: %s") % risk.name
             if risk._has_open_activity(summary):
                 continue
             overdue_days = (today - risk.due_date).days
             note = _(
-                "ความเสี่ยง/โอกาส '%(title)s' (รหัส %(name)s) เกินกำหนดมาแล้ว "
-                "%(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Risk/opportunity '%(title)s' (code %(name)s) is overdue by "
+                "%(days)s day(s) (due date: %(due)s)"
             ) % {
                 "title": risk.title,
                 "name": risk.name,

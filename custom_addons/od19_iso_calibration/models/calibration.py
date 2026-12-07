@@ -197,8 +197,8 @@ class IsoCalibrationEquipment(models.Model):
         for equipment in due_equipment:
             days_left = (equipment.next_calibration_date - today).days
             note = _(
-                "เครื่องมือ '%(name)s' (รหัส %(code)s) ต้องสอบเทียบภายใน "
-                "%(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Equipment '%(name)s' (code %(code)s) must be calibrated within "
+                "%(days)s day(s) (due date: %(due)s)"
             ) % {
                 "name": equipment.name,
                 "code": equipment.code,
@@ -207,7 +207,7 @@ class IsoCalibrationEquipment(models.Model):
             }
             equipment._create_calibration_activity(
                 "mail.mail_activity_data_todo",
-                _("สอบเทียบใกล้ครบกำหนด: %s") % equipment.name,
+                _("Calibration due soon: %s") % equipment.name,
                 note,
             )
             equipment.reminder_sent = True
@@ -223,8 +223,8 @@ class IsoCalibrationEquipment(models.Model):
         for equipment in overdue_equipment:
             overdue_days = (today - equipment.next_calibration_date).days
             note = _(
-                "เครื่องมือ '%(name)s' (รหัส %(code)s) หมดอายุสอบเทียบมาแล้ว "
-                "%(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Equipment '%(name)s' (code %(code)s) calibration is overdue by "
+                "%(days)s day(s) (due date: %(due)s)"
             ) % {
                 "name": equipment.name,
                 "code": equipment.code,
@@ -236,14 +236,14 @@ class IsoCalibrationEquipment(models.Model):
                 [
                     ("res_model", "=", "od19.iso.calibration.equipment"),
                     ("res_id", "=", equipment.id),
-                    ("summary", "like", "หมดอายุสอบเทียบ"),
+                    ("summary", "like", "Calibration overdue"),
                 ],
                 limit=1,
             )
             if not existing:
                 equipment._create_calibration_activity(
                     "mail.mail_activity_data_warning",
-                    _("หมดอายุสอบเทียบ: %s") % equipment.name,
+                    _("Calibration overdue: %s") % equipment.name,
                     note,
                 )
             equipment.message_post(body=note)
