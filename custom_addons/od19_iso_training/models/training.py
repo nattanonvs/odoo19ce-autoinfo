@@ -28,7 +28,7 @@ class IsoTrainingCourse(models.Model):
 
     _name = "od19.iso.training.course"
     _description = "ISO Training Course"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "date desc"
 
     name = fields.Char(string="ชื่อหลักสูตร", required=True, tracking=True)
@@ -67,6 +67,28 @@ class IsoTrainingCourse(models.Model):
     conclusion = fields.Text(string="สรุปผล", tracking=True)
     attachment_ids = fields.Many2many("ir.attachment", string="ไฟล์แนบ")
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        return {
+            "complete": (
+                ["participant_ids"],
+                {"participant_ids": _("Participants")},
+                {"participant_ids": _("add at least one participant")},
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_plan(self):
         self.write({"state": "planned"})
 
@@ -74,6 +96,8 @@ class IsoTrainingCourse(models.Model):
         self.write({"state": "in_progress"})
 
     def action_complete(self):
+        for course in self:
+            course._od19_gate("complete", _("mark this course as completed"))
         self.write({"state": "completed"})
 
     def action_cancel(self):
