@@ -21,8 +21,8 @@ class Od19TaPlant(models.Model):
         string="Owner",
         required=True,
         tracking=True,
-        domain="[('is_company', '=', True)]",
-        help="เจ้าของไซต์ (ใช้ res.partner มาตรฐาน)",
+        domain="[('is_company', '=', True), ('od19_ta_is_company', '=', True)]",
+        help="เจ้าของไซต์ (ใช้ res.partner มาตรฐาน) — ต้องเป็นบริษัทในทะเบียน TA",
     )
     province = fields.Char(string="Province")
     street = fields.Text(string="Site Address")
@@ -66,6 +66,13 @@ class Od19TaPlant(models.Model):
     def _compute_atg_tank_count(self):
         for plant in self:
             plant.atg_tank_count = len(plant.tank_ids.filtered("equipment_ids"))
+
+    @api.onchange("partner_id")
+    def _onchange_partner_id_ta_company(self):
+        """เมื่อเลือกเจ้าของไซต์ ให้ทำเครื่องหมาย partner เป็นบริษัททะเบียน TA อัตโนมัติ."""
+        for plant in self:
+            if plant.partner_id and not plant.partner_id.od19_ta_is_company:
+                plant.partner_id.od19_ta_is_company = True
 
     def action_view_tanks(self):
         self.ensure_one()

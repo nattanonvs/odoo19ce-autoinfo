@@ -2,7 +2,7 @@
 id=acc-reports
 title=บัญชีและการเงิน — รายงานและภาษี
 icon=🧾
-sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายงานภาษีไทย, งบการเงิน MIS, รายงานปิดงานบัญชี, เงินเข้า, หนี้สงสัยจะสูญ, ใบสำคัญจ่าย-รับ, อัตราแลกเปลี่ยน BOT, คำขอเปิดบิลกลาง และรหัสเอกสารบัญชี
+sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายงานภาษีไทย, งบการเงิน MIS, รายงานปิดงานบัญชี, เงินเข้า, หนี้สงสัยจะสูญ, ใบสำคัญจ่าย-รับ, อัตราแลกเปลี่ยน BOT, คำขอเปิดบิลกลาง, รหัสเอกสารบัญชี, งบการเงินระดับหัวข้อบัญชี และดึงเอกสารสร้างใบสำคัญ
 -->
 <section class="part" id="acc-reports">
   <div class="part-head">
@@ -29,6 +29,8 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
       <li><a href="#acc2-9">อัตราแลกเปลี่ยน BOT (Currency Rate Bot)</a></li>
       <li><a href="#acc2-10">คำขอเปิดบิลกลาง (Billing Request)</a></li>
       <li><a href="#acc2-11">รหัสเอกสารบัญชี (Document Sequences)</a></li>
+      <li><a href="#acc2-12">งบการเงินระดับหัวข้อบัญชี (MIS Financial Statements)</a></li>
+      <li><a href="#acc2-13">ดึงเอกสารสร้างใบสำคัญ (Payment Pull)</a></li>
     </ol>
   </nav>
 
@@ -686,9 +688,101 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
     ตัวเลขและคำนำหน้าแสดงได้จริงจะขึ้นกับความละเอียดแต่ละบริษัท (company_id = False หมายถึงใช้ร่วมกันทุกบริษัท)
   </div>
 
+  <!-- ============================================================= -->
+  <h3 class="mod" id="acc2-12"><span class="mtag">od19_mis_financial_statements</span> งบการเงินระดับหัวข้อบัญชี (MIS Financial Statements)</h3>
+
+  <h4>วัตถุประสงค์</h4>
+  <p>
+    โมดูลนี้ต่อยอด <b>MIS Builder</b> ให้พร้อมใช้งานงบการเงินมาตรฐานทันที —
+    โดยไม่สร้างโมเดลหรือเมนูใหม่ แต่ <b>ติดตั้งชุดรายงาน MIS สำเร็จรูป</b> (งบแสดงฐานะทางการเงิน, งบกำไรขาดทุน,
+    งบกระแสเงินสด และงบประมาณ) พร้อมสไตล์การจัดรูปแบบและชุดเปรียบเทียบงวดให้ครบ
+  </p>
+
+  <h4>เมนู / ตำแหน่งใช้งาน</h4>
+  <p>อยู่ภายใต้แอป <b>การบัญชี</b> ในเมนูด้านบนสุดของโมดูล MIS (<span class="path">Accounting › MIS Reports / Budgets</span> ตามที่ MIS Builder ติดตั้งไว้)</p>
+
+  <h4>รายงาน MIS ที่ติดตั้งให้</h4>
+  <table>
+    <thead><tr><th>รายงาน</th><th>รหัส</th><th>รายละเอียด</th></tr></thead>
+    <tbody>
+      <tr><td>งบแสดงฐานะทางการเงิน</td><td><code>mis_report_balance_sheet</code></td><td>สินทรัพย์ / หนี้สิน / ส่วนของผู้ถือหุ้น</td></tr>
+      <tr><td>งบกำไรขาดทุน</td><td><code>mis_report_profit_loss</code></td><td>รายได้ − ค่าใช้จ่าย = กำไร/ขาดทุน</td></tr>
+      <tr><td>งบกระแสเงินสด (วิธีทางอ้อม)</td><td><code>mis_report_cash_flow</code></td><td>กระแสเงินสดจากกิจกรรมดำเนินงาน/ลงทุน/จัดหาเงิน</td></tr>
+      <tr><td>งบประมาณประจำปี</td><td><code>mis_budget_annual_pl</code></td><td>งบประมาณกำไรขาดทุนเทียบผลจริง</td></tr>
+    </tbody>
+  </table>
+
+  <h4>ชุดเปรียบเทียบงวด (Instances)</h4>
+  <p>
+    แต่ละรายงานมี Instance ที่ตั้งค่าเปรียบเทียบไว้แล้ว: <b>เดือนปัจจุบัน / เดือนก่อน / เดือนเดียวกันของปีก่อน</b>
+    และตั้งรูปแบบการพิมพ์เป็น <b>แนวนอน (landscape PDF)</b> โดยดึงเฉพาะรายการที่ <b>ลงบัญชีแล้ว (posted)</b>
+  </p>
+
+  <h4>สไตล์การจัดรูปแบบ (Styles)</h4>
+  <p>
+    ติดตั้งสไตล์พร้อมใช้: <span class="pill">บรรทัดทั่วไป</span>, <span class="pill">กลุ่มหัวข้อ</span>,
+    <span class="pill">ยอดรวมย่อย</span>, <span class="pill">ยอดรวม</span>, <span class="pill">ค่าดี (เขียว)</span>,
+    <span class="pill">ค่าผิดปกติ (แดง)</span>
+  </p>
+
+  <h4>การใช้งาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">เปิดรายงาน</span> ไปที่เมนู MIS ของแอปการบัญชี แล้วเลือกรายงานที่ต้องการ</li>
+    <li><span class="stitle">เลือกงวด/บริษัท</span> เลือกช่วงวันที่และบริษัทที่ต้องการดู (รองรับหลายบริษัท)</li>
+    <li><span class="stitle">เทียบงวด</span> เลือกคอลัมน์เปรียบเทียบ (เดือนก่อน/ปีก่อน) ตามที่ตั้งไว้ใน Instance</li>
+    <li><span class="stitle">พิมพ์/ส่งออก</span> พิมพ์เป็น PDF แนวนอนเพื่อส่งผู้บริหารหรือใช้ในรายงานประจำงวด</li>
+  </ol>
+
+  <div class="callout note">
+    <b>หมายเหตุ:</b> ข้อมูลถูกติดตั้งแบบ <code>noupdate="1"</code> — ปรับแก้รายงาน/สไตล์ได้จากหน้าจอ MIS Builder โดยไม่ถูกเขียนทับเมื่ออัปเดตโมดูล
+  </div>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="acc2-13"><span class="mtag">od19_payment_pull</span> ดึงเอกสารสร้างใบสำคัญ (Payment Pull)</h3>
+
+  <h4>วัตถุประสงค์</h4>
+  <p>
+    แทนการสร้างใบสำคัญจ่าย/รับทีละใบ โมดูลนี้เพิ่ม <b>วิซาร์ด “ดึงเอกสาร”</b> —
+    เลือกเอกสารค้างชำระหลายใบพร้อมกัน (ใบแจ้งหนี้/ใบวางบิล) แล้วสร้าง<b>ใบสำคัญจ่าย/รับ (Payment Voucher) เป็นชุด</b>ได้ในครั้งเดียว
+    พร้อมตัวเลือก “รวมตามคู่ค้า”, “เฉพาะที่เกินกำหนด”, “รวมรายการคืนเงิน”
+  </p>
+
+  <h4>จุดเข้าใช้งาน</h4>
+  <ul>
+    <li><span class="path">การบัญชี › ใบสำคัญจ่าย/รับ › ปุ่ม New</span> — ถูกแทนที่ด้วยปุ่ม <span class="badge b-blue">New Payment Voucher (Pull)</span> / <span class="badge b-blue">New Receipt Voucher (Pull)</span></li>
+  </ul>
+
+  <h4>ขั้นตอนดึงเอกสาร</h4>
+  <ol class="steps">
+    <li><span class="stitle">เปิดวิซาร์ด</span> กด <b>New Payment / Receipt Voucher (Pull)</b> จากเมนูใบสำคัญ</li>
+    <li><span class="stitle">เลือกทิศทางและขอบเขต</span> ระบุ <span class="pill">ประเภท (จ่าย/รับ)</span>, บริษัท, <span class="pill">คู่ค้า</span> (ถ้าต้องการเจาะจง), ช่วงวันที่ และติ๊ก <span class="pill">เฉพาะที่เกินกำหนด</span> / <span class="pill">รวมรายการคืนเงิน</span> ตามต้องการ</li>
+    <li><span class="stitle">ติ๊กรายการ</span> เลือกบรรทัดเอกสารที่ต้องการ (ระบบแสดงยอดรวม / ยอดคงเหลือ / ยอดที่จะจ่าย) และแก้ <span class="pill">ยอดที่จะจ่าย</span> รายบรรทัดได้</li>
+    <li><span class="stitle">ตั้งค่าการจ่าย</span> เลือก <span class="pill">สมุดบัญชี</span>, <span class="pill">วันที่จ่าย</span> และเปิด <span class="pill">รวมตามคู่ค้า</span> หากต้องการออกใบเดียวต่อคู่ค้า</li>
+    <li><span class="stitle">ดึงข้อมูล</span> กด <span class="badge b-green">Pull</span> — ระบบสร้างใบสำคัญผ่านกลไก <code>account.payment.register</code> โดยใบที่ได้อยู่สถานะ <b>ร่าง (draft)</b></li>
+  </ol>
+
+  <h4>ฟิลด์สำคัญของวิซาร์ด</h4>
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">ประเภท (Payment Type)</span></td><td>Outbound (จ่าย) / Inbound (รับ)</td></tr>
+      <tr><td><span class="pill">คู่ค้า (Partner)</span></td><td>เจาะจงคู่ค้า (เว้นว่าง = ทุกราย)</td></tr>
+      <tr><td><span class="pill">ช่วงวันที่ / เฉพาะเกินกำหนด</span></td><td>กรองเอกสารตามวันครบกำหนด</td></tr>
+      <tr><td><span class="pill">รวมรายการคืนเงิน</span></td><td>รวมใบลดหนี้/รายการคืนเงินที่เกี่ยวข้อง</td></tr>
+      <tr><td><span class="pill">รวมตามคู่ค้า</span></td><td>ออกใบสำคัญเดียวต่อคู่ค้า (แทนใบแยกต่อเอกสาร)</td></tr>
+      <tr><td><span class="pill">ยอดที่จะจ่าย (รายบรรทัด)</span></td><td>ปรับยอดจ่ายแบบบางส่วน (partial) ได้ทีละบรรทัด</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <strong>เงื่อนไข:</strong> ต้องเลือกอย่างน้อย <b>1 เอกสาร</b> และยอดที่จะจ่ายต้อง <b>มากกว่าศูนย์และไม่เกินยอดคงเหลือ</b>
+    ของเอกสารนั้น — เอกสารต้นทางต้องอยู่สถานะ <b>ลงบัญชีแล้ว (posted)</b> และยังมียอดคงเหลือ
+    กรณีจ่ายบางส่วน (partial) ระบบจะออกใบแยกให้เสมอ
+  </div>
+
   <hr>
   <p class="footnote">
-    ส่วนที่ 4 (บัญชีและการเงิน — รายงานและภาษี) · ครอบคลุม 11 โมดูล ·
+    ส่วนที่ 4 (บัญชีและการเงิน — รายงานและภาษี) · ครอบคลุม 13 โมดูล ·
     เนื้อหาอ้างอิงจากโค้ดโมดูลจริงใน <code>custom_addons/</code> (manifest, models, views, data, report)
   </p>
 </section>

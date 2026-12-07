@@ -210,6 +210,8 @@
                                    invisible="menu_type != 'window'"/>
                             <field name="view_mode"
                                    invisible="menu_type != 'window'"/>
+                            <field name="domain"
+                                   invisible="menu_type != 'window'"/>
                             <field name="target_url"
                                    invisible="menu_type != 'url'"/>
                             <field name="client_tag"

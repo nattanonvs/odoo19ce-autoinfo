@@ -45,6 +45,8 @@
             <field name="menu_type">window</field>
             <field name="target_model">maintenance.equipment</field>
             <field name="view_mode">list,form</field>
+            <!-- ทะเบียนอุปกรณ์ฝั่งบริการ: ไม่ปนกับสินทรัพย์ถาวรของบริษัท -->
+            <field name="domain">[('od19_asset_class', '!=', 'company')]</field>
         </record>
         <record id="menu_ta_requests" model="od19.sc.menu.node">
             <field name="template_id" ref="template_ta_01"/>

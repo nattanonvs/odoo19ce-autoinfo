@@ -29,6 +29,9 @@ class Od19ScMenuNode(models.Model):
         string="Type", default="group", required=True)
     target_model = fields.Char(string="Model", help="เช่น maintenance.equipment")
     view_mode = fields.Char(default="list,form")
+    domain = fields.Char(
+        help="ir.actions.act_window domain (Python list) — ใช้กรองข้อมูลของเมนู window "
+        "เช่น [('od19_asset_class', '!=', 'company')]")
     target_url = fields.Char()
     client_tag = fields.Char(help="tag ของ ir.actions.client เช่น od19_sc.designer")
     group_ids = fields.Many2many("res.groups", string="Visible to groups")
@@ -69,6 +72,8 @@ class Od19ScMenuNode(models.Model):
             model = "ir.actions.act_window"
             vals = {"name": self.name, "res_model": self.target_model,
                     "view_mode": self.view_mode or "list,form"}
+            if self.domain:
+                vals["domain"] = self.domain
             dept = (self.template_id.department or "").strip()
             if dept:
                 # ให้ front-end รู้ว่ากำลังอยู่ในบริบทแผนกใด → scope ธีมต่อแผนก
@@ -93,3 +98,66 @@ class Od19ScMenuNode(models.Model):
         ref = "%s,%s" % (model, action.id)
         self.ir_action_id = ref
         return ref
+
+    # ------------------------------------------------------------------
+    # Lifecycle — เก็บกวาดของจริงเมื่อโหนดถูกลบ
+    # ------------------------------------------------------------------
+    def _materialized_action(self):
+        """คืน action record ที่ materialize ไว้ (จาก ref 'model,id') หรือ empty."""
+        self.ensure_one()
+        if self.ir_action_id and "," in self.ir_action_id:
+            model_name, raw_id = self.ir_action_id.split(",", 1)
+            if model_name in self.env:
+                return self.env[model_name].browse(int(raw_id)).exists()
+        return self.env["ir.actions.act_window"]
+
+    def _collect_subtree(self):
+        """self + โหนดลูกทั้งหมด (cascade ที่ DB จะไม่เรียก override ให้)."""
+        nodes = self
+        frontier = self.ids
+        Node = self.env["od19.sc.menu.node"]
+        while frontier:
+            children = Node.search([("parent_id", "in", frontier)])
+            if not children:
+                break
+            nodes |= children
+            frontier = children.ids
+        return nodes
+
+    def _action_still_used(self, action):
+        """True ถ้า action ยังถูกอ้างอิงที่อื่น (เมนู/โหนด/XML) — ห้ามลบ."""
+        ref = "%s,%s" % (action._name, action.id)
+        if self.env["od19.sc.menu.node"].search_count(
+                [("ir_action_id", "=", ref), ("id", "!=", self.id)]):
+            return True
+        if self.env["ir.ui.menu"].search_count([("action", "=", ref)]):
+            return True
+        if self.env["ir.model.data"].search_count(
+                [("model", "=", action._name), ("res_id", "=", action.id)]):
+            return True
+        return False
+
+    def _unlink_materialized(self):
+        """ลบเมนู/action จริงของโหนดนี้ ถ้าไม่มีใครอ้างอิง กันค้างบน navbar."""
+        self.ensure_one()
+        menu = self.ir_menu_id
+        if menu.exists() and not menu.child_id:
+            menu.unlink()
+        action = self._materialized_action()
+        if action and not self._action_still_used(action):
+            action.unlink()
+
+    def unlink(self):
+        # ลบเมนู/action ของทั้ง subtree ก่อน — ลึกสุดก่อน เพื่อให้เมนูพ่อว่างลูก
+        # แล้วลบได้ (ir.ui.menu.parent_id เป็น ondelete="restrict")
+        tree = self._collect_subtree()
+
+        def _depth(node):
+            depth, parent = 0, node.parent_id
+            while parent and parent in tree:
+                depth, parent = depth + 1, parent.parent_id
+            return depth
+
+        for node in tree.sorted(key=_depth, reverse=True):
+            node._unlink_materialized()
+        return super().unlink()

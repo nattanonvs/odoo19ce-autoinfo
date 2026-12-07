@@ -18,63 +18,63 @@ class Od19PaymentPullWizard(models.TransientModel):
 
     payment_type = fields.Selection(
         selection=[
-            ("outbound", "จ่าย (เจ้าหนี้) / Outbound (Vendor)"),
-            ("inbound", "รับ (ลูกหนี้) / Inbound (Customer)"),
+            ("outbound", "Outbound (Vendor)"),
+            ("inbound", "Inbound (Customer)"),
         ],
-        string="ประเภทใบสำคัญ / Voucher Type",
+        string="Voucher Type",
         required=True,
         default="outbound",
     )
     company_id = fields.Many2one(
         "res.company",
-        string="บริษัท / Company",
+        string="Company",
         required=True,
         default=lambda self: self.env.company,
     )
     partner_id = fields.Many2one(
         "res.partner",
-        string="คู่ค้า (ตัวกรอง) / Partner filter",
+        string="Partner filter",
     )
-    date_from = fields.Date(string="ตั้งแต่วันที่ / Date from")
-    date_to = fields.Date(string="ถึงวันที่ / Date to")
-    only_overdue = fields.Boolean(string="เฉพาะเกินกำหนด / Only overdue")
-    include_refunds = fields.Boolean(string="รวมใบลดหนี้/คืนเงิน / Include refunds")
+    date_from = fields.Date(string="Date from")
+    date_to = fields.Date(string="Date to")
+    only_overdue = fields.Boolean(string="Only overdue")
+    include_refunds = fields.Boolean(string="Include refunds")
     journal_id = fields.Many2one(
         "account.journal",
-        string="สมุดบัญชี / Journal",
+        string="Journal",
         required=True,
         domain="[('type', 'in', ('bank', 'cash')), ('company_id', '=', company_id)]",
     )
     payment_date = fields.Date(
-        string="วันที่จ่าย/รับ / Payment date",
+        string="Payment date",
         required=True,
         default=fields.Date.context_today,
     )
     group_by_partner = fields.Boolean(
-        string="รวมเป็นใบสำคัญเดียวต่อคู่ค้า / One voucher per partner",
+        string="One voucher per partner",
         default=True,
     )
     line_ids = fields.One2many(
         "od19.payment.pull.wizard.line",
         "wizard_id",
-        string="รายการเอกสาร / Documents",
+        string="Documents",
     )
     currency_id = fields.Many2one(
         "res.currency",
-        string="สกุลเงิน / Currency",
+        string="Currency",
         compute="_compute_currency_id",
     )
     selected_count = fields.Integer(
-        string="จำนวนที่เลือก / Selected count",
+        string="Selected count",
         compute="_compute_selected_totals",
     )
     selected_amount = fields.Monetary(
-        string="ยอดรวมที่เลือก / Selected amount",
+        string="Selected amount",
         currency_field="currency_id",
         compute="_compute_selected_totals",
     )
     planned_voucher_count = fields.Integer(
-        string="จำนวนใบสำคัญที่จะสร้าง / Planned vouchers",
+        string="Planned vouchers",
         compute="_compute_selected_totals",
     )
 
@@ -271,7 +271,6 @@ class Od19PaymentPullWizard(models.TransientModel):
         if not lines:
             raise UserError(
                 _(
-                    "กรุณาเลือกรายการเอกสารอย่างน้อย 1 รายการ / "
                     "Please select at least one document."
                 )
             )
@@ -279,7 +278,6 @@ class Od19PaymentPullWizard(models.TransientModel):
             if line.currency_id.compare_amounts(line.amount_to_pay, 0.0) <= 0:
                 raise UserError(
                     _(
-                        "ยอดจ่ายของเอกสาร %(doc)s ต้องมากกว่า 0 / "
                         "The amount to pay for %(doc)s must be greater than 0.",
                         doc=line.ref or line.move_id.display_name,
                     )
@@ -287,7 +285,6 @@ class Od19PaymentPullWizard(models.TransientModel):
             if line.currency_id.compare_amounts(line.amount_to_pay, line.amount_residual) > 0:
                 raise UserError(
                     _(
-                        "ยอดจ่ายของเอกสาร %(doc)s เกินยอดค้างชำระ / "
                         "The amount to pay for %(doc)s exceeds the residual amount.",
                         doc=line.ref or line.move_id.display_name,
                     )
@@ -352,16 +349,15 @@ class Od19PaymentPullWizard(models.TransientModel):
             "tag": "display_notification",
             "params": {
                 "type": "success",
-                "title": _("สร้างใบสำคัญเรียบร้อย / Vouchers created"),
+                "title": _("Vouchers created"),
                 "message": _(
-                    "สร้างใบสำคัญจำนวน %(count)s ใบ ในสถานะร่าง / "
                     "%(count)s voucher(s) created in draft state.",
                     count=len(payments),
                 ),
                 "sticky": False,
                 "next": {
                     "type": "ir.actions.act_window",
-                    "name": _("ใบสำคัญที่สร้าง / Created Vouchers"),
+                    "name": _("Created Vouchers"),
                     "res_model": "account.payment",
                     "view_mode": "list,form",
                     "views": [

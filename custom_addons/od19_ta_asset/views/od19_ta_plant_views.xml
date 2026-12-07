@@ -64,7 +64,7 @@
                             <field
                                 name="partner_id"
                                 options="{'no_create': True}"
-                                context="{'default_is_company': True}"
+                                context="{'default_is_company': True, 'default_od19_ta_is_company': True}"
                             />
                             <field name="province" />
                         </group>

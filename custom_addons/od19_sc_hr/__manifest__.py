@@ -2,7 +2,7 @@
 {
     "name": "OD19 Service Center — Template 04 (HR)",
     "author": "OD19",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Services/Service Center",
     "summary": "เทมเพลต 04 (แผนก HR): HR Service Desk & Workforce Analytics — "
     "เมนู · ฟิลด์ · ธีม · สูตรคะแนนพนักงาน · การเชื่อมต่อ สำหรับ Service Center",
