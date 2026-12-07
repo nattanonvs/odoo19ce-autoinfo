@@ -49,7 +49,7 @@ class IsoAnnualPlan(models.Model):
 
     _name = "od19.iso.annual.plan"
     _description = "ISO Annual Plan"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "year desc, name"
 
     name = fields.Char(string="ชื่อแผนงาน", required=True, tracking=True)
@@ -133,7 +133,31 @@ class IsoAnnualPlan(models.Model):
                 values.append(int(token))
         return sorted(set(values), reverse=True)
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        return {
+            "approve": (
+                ["line_ids"],
+                {"line_ids": _("Plan Activities")},
+                {"line_ids": _("add at least one activity to the plan")},
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_approve(self):
+        for plan in self:
+            plan._od19_gate("approve", _("approve this annual plan"))
         self.write({"state": "approved"})
 
     def action_close(self):
