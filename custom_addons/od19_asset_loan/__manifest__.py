@@ -20,6 +20,7 @@ Manage internal tool/equipment loans:
         "mail",
         "account_asset_management",
         "od19_notification_multi_channel",
+        "od19_asset_registry",
     ],
     "data": [
         "security/asset_loan_security.xml",
