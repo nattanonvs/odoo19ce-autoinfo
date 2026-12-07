@@ -2,7 +2,7 @@
 {
     "name": "OD19 HR - Employee Advance (เงินทดรองจ่ายพนักงาน)",
     "author": "OD19",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.1.1",
     "category": "Human Resources/Expenses",
     "summary": "ใบเบิกเงินทดรองจ่ายพนักงาน: อนุมัติ 2 ชั้น, จ่ายเงินจริง, เคลียร์และคืนเงินส่วนที่เหลือ",
     "depends": [
@@ -12,6 +12,7 @@
         "base_tier_validation",
         "od19_accounting_features",
         "od19_hr_expense_enhanced",
+        "od19_validation",
     ],
     "data": [
         "security/ir.model.access.csv",

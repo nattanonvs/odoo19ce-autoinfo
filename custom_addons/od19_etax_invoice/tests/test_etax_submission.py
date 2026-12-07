@@ -20,7 +20,10 @@ from odoo.tests import tagged
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 from ..lib import batch_export, rd_gateway
-from .test_etax_document import _generate_self_signed_certificate
+from .test_etax_document import (
+    _disable_external_86_4,
+    _generate_self_signed_certificate,
+)
 
 ENDPOINT = "https://etax.rd.go.th/mock"
 PROVIDER_ID = "TEST-PROVIDER"
@@ -45,6 +48,7 @@ class TestOd19EtaxSubmission(AccountTestInvoicingCommon):
         cls.company.od19_etax_enabled = True
         # A Thai e-Tax issuer must bear a tax registration.
         cls.company.vat = "0105558000014"
+        _disable_external_86_4(cls.company)
 
     @classmethod
     def setup_independent_user(cls):
@@ -74,6 +78,9 @@ class TestOd19EtaxSubmission(AccountTestInvoicingCommon):
     # ------------------------------------------------------------------
     def _create_signed_document(self):
         invoice = self._create_invoice(post=True)
+        # A full tax invoice reports the buyer's tax registration (OD19
+        # Validation Standard §6), so the customer must be VAT registered.
+        invoice.partner_id.vat = "0105558000014"
         document = self.env["od19.etax.document"].create({
             "move_id": invoice.id,
             "document_type": "tax_invoice",
