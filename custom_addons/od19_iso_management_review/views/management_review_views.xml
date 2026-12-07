@@ -21,7 +21,7 @@
         <field name="arch" type="xml">
             <form string="การทบทวนระบบจัดการ">
                 <header>
-                    <button name="action_plan" type="object" string="วางแปรยัง" invisible="state != 'draft'"/>
+                    <button name="action_plan" type="object" string="วางแผน" invisible="state != 'draft'"/>
                     <button name="action_start" type="object" string="เริ่มประชุม" invisible="state != 'planned'"/>
                     <button name="action_reviewed" type="object" string="ทบทวนแล้ว" invisible="state != 'in_progress'"/>
                     <button name="action_close" type="object" string="ปิด" class="btn-primary" invisible="state not in ('reviewed','in_progress')"/>

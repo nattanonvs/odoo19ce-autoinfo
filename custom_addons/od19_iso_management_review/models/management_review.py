@@ -7,7 +7,7 @@ from odoo.exceptions import ValidationError
 
 MR_STATUS = [
     ("draft", "ร่าง"),
-    ("planned", "วางแปรยัง"),
+    ("planned", "วางแผนแล้ว"),
     ("in_progress", "กำลังประชุม"),
     ("reviewed", "ทบทวนแล้ว"),
     ("closed", "ปิด"),
