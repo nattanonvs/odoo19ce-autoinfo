@@ -7,7 +7,8 @@ and ``docs/od19_validation_feedback_standard_20261202.md`` (P6/P7).
 
 Rules
 -----
-R1  Bilingual inline label : ``string="Thai / English"`` in string/name/help  [error]
+R1  Bilingual inline label : a translatable attribute (string/name/help) that
+                             mixes Thai and English inline in one literal       [error]
 R2  Hardcoded Thai label   : Thai text inside ``string=`` / ``name=`` / ``help=`` [warn]
 R3  Thai msgid             : Thai inside ``_()`` / ``_t()`` / ``_lt()`` literals  [error]
 R4  Raw Thai error         : Thai in ``raise UserError(...)`` / ``ValidationError(...)``
