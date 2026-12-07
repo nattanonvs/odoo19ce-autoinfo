@@ -27,6 +27,7 @@ OD19 TA Asset Register (ทะเบียนสินทรัพย์ ATG)
         "mail",
         "maintenance",
         "project",
+        "od19_asset_registry",
     ],
     "data": [
         "security/od19_ta_security.xml",
