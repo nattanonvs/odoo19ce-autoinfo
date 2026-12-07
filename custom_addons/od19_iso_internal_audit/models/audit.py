@@ -7,7 +7,7 @@ from odoo.exceptions import UserError, ValidationError
 
 AUDIT_STATUS = [
     ("draft", "ร่าง"),
-    ("planned", "วางแปรยัง"),
+    ("planned", "วางแผนแล้ว"),
     ("in_progress", "กำลังดำเนินการ"),
     ("report", "รายงานผล"),
     ("follow_up", "ติดตามผล"),
