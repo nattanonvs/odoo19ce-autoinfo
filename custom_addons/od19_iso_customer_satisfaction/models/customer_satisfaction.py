@@ -27,7 +27,7 @@ class IsoCustomerSatisfactionSurvey(models.Model):
 
     _name = "od19.iso.customer.satisfaction"
     _description = "ISO Customer Satisfaction Survey"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "date desc"
 
     name = fields.Char(
@@ -84,10 +84,34 @@ class IsoCustomerSatisfactionSurvey(models.Model):
             else:
                 rec.overall_score = 0
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        return {
+            "complete": (
+                ["item_ids"],
+                {"item_ids": _("Assessment Items")},
+                {"item_ids": _("add at least one assessment item")},
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_sent(self):
         self.write({"status": "sent"})
 
     def action_complete(self):
+        for survey in self:
+            survey._od19_gate("complete", _("mark this survey as completed"))
         self.write({"status": "completed"})
 
     def action_cancel(self):
@@ -97,6 +121,8 @@ class IsoCustomerSatisfactionSurvey(models.Model):
         self.write({"status": "draft"})
 
     def action_close(self):
+        for survey in self:
+            survey._od19_gate("complete", _("close this survey"))
         self.write({"status": "completed", "close_date": fields.Date.today()})
 
 
