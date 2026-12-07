@@ -15,7 +15,7 @@
 |---|---|---|
 | Odoo dev/prod (แชร์) | `8070` | **ห้าม agent รัน/ปิด** ต้องขออนุมัติ — **ยกเว้น** deploy+restart ใน S1 (ดู [04-delivery.md §2](04-delivery.md)) |
 | Test ต่อ agent | `8081`–`8099` | ผูกกับ AGENT_ID ห้ามซ้ำกัน |
-| DB หลัก (แชร์) | `odoo19_pdev`, `odoo19_puat` | ต้องถือ lease ถ้าเขียน |
+| DB หลัก (แชร์) | `odoo19_pdev`, `odoo19_puat`, `odoo19_hist` | ต้องถือ lease ถ้าเขียน (`odoo19_hist` ติดตั้งพร้อม S2 — ดู [04-delivery.md §3](04-delivery.md)) |
 | DB ทดสอบส่วนตัว | `odoo19_t_<AGENT_ID>` | สร้างจาก template ของตัวเอง |
 
 ## 3. Worktree & Branch Naming (การสร้าง worktree/branch)

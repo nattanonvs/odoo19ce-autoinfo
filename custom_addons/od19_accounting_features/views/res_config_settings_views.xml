@@ -9,9 +9,9 @@
         <field name="inherit_id" ref="account.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//app[@name='account']" position="inside">
-                <block title="Accounts Payable (ทำจ่าย)" id="od19_ap_bill_first">
+                <block title="Accounts Payable" id="od19_ap_bill_first">
                     <setting string="Require Vendor Bill before Payment"
-                             help="When enabled, a vendor (outbound) payment cannot be posted unless it is generated from a Vendor Bill (ตั้งหนี้). Standalone vendor payments that are not linked to any bill are blocked.">
+                             help="When enabled, a vendor (outbound) payment cannot be posted unless it is generated from a Vendor Bill. Standalone vendor payments that are not linked to any bill are blocked.">
                         <field name="od19_require_vendor_bill_for_payment"/>
                     </setting>
                 </block>
@@ -19,42 +19,42 @@
                     <setting string="BOT URL" help="Base URL of the Revenue Department (BOT) e-Tax invoice lookup. The invoice number is appended as ?id=invoice_name.">
                         <div class="content-group">
                             <div class="mt16">
-                            <label for="od19_bot_url" string="BOT URL (รายการภาษี)" class="col-lg-3 o_light_label"/>
+                            <label for="od19_bot_url" string="BOT URL" class="col-lg-3 o_light_label"/>
                             <field name="od19_bot_url"/>
                             </div>
                         </div>
                     </setting>
                 </block>
-                <block title="Period Clearing Default Accounts (บัญชีคุมสำหรับกระทบยอดปิดงวด)" id="od19_clearing_accounts">
-                    <setting string="Output VAT Account (ภาษีขาย)"
+                <block title="Period Clearing Default Accounts" id="od19_clearing_accounts">
+                    <setting string="Output VAT Account"
                              help="Control account accumulating output VAT cleared by the VAT Clearing (ภ.พ.30) wizard.">
                         <field name="od19_vat_output_account_id" options="{'no_create': True}"/>
                     </setting>
-                    <setting string="Input VAT Account (ภาษีซื้อ)"
+                    <setting string="Input VAT Account"
                              help="Control account accumulating input VAT cleared by the VAT Clearing (ภ.พ.30) wizard.">
                         <field name="od19_vat_input_account_id" options="{'no_create': True}"/>
                     </setting>
-                    <setting string="VAT Payable Account (ภาษีมูลค่าเพิ่มค้างจ่าย)"
+                    <setting string="VAT Payable Account"
                              help="Account receiving the net VAT payable at period close.">
                         <field name="od19_vat_settlement_account_id" options="{'no_create': True}"/>
                     </setting>
-                    <setting string="VAT Refundable Account (ภาษีมูลค่าเพิ่มรอขอคืน)"
+                    <setting string="VAT Refundable Account"
                              help="Account receiving the net VAT refundable when input VAT exceeds output VAT.">
                         <field name="od19_vat_refund_account_id" options="{'no_create': True}"/>
                     </setting>
-                    <setting string="WHT Payable Accounts (ภาษีหัก ณ ที่จ่ายค้างจ่าย)"
+                    <setting string="WHT Payable Accounts"
                              help="Control accounts accumulating withholding tax payable per rate, cleared by the WHT Clearing wizard.">
                         <field name="od19_wht_payable_account_ids" widget="many2many_tags" options="{'no_create': True}"/>
                     </setting>
-                    <setting string="WHT to Remit Account (ภาษีหัก ณ ที่จ่ายนำส่ง)"
+                    <setting string="WHT to Remit Account"
                              help="Account receiving the consolidated WHT payable before remitting to the Revenue Department.">
                         <field name="od19_wht_settlement_account_id" options="{'no_create': True}"/>
                     </setting>
-                    <setting string="Suspense Accounts (บัญชีพัก)"
+                    <setting string="Suspense Accounts"
                              help="Suspense / pending-investigation accounts reconciled by the Suspense Clearing wizard.">
                         <field name="od19_suspense_account_ids" widget="many2many_tags" options="{'no_create': True}"/>
                     </setting>
-                    <setting string="Intercompany Accounts (บัญชีระหว่างบริษัท)"
+                    <setting string="Intercompany Accounts"
                              help="Intercompany due to / due from accounts reconciled by the Intercompany Clearing wizard.">
                         <field name="od19_intercompany_account_ids" widget="many2many_tags" options="{'no_create': True}"/>
                     </setting>

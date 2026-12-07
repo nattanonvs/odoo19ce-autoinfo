@@ -69,9 +69,9 @@
                             <field name="name"/>
                             <field name="cheque_type"/>
                             <field name="cheque_book_id" readonly="1"/>
-                            <field name="journal_id"/>
+                            <field name="journal_id" required="cheque_type == 'customer'"/>
                             <field name="partner_id"/>
-                            <field name="pay_to"/>
+                            <field name="pay_to" required="cheque_type == 'supplier'"/>
                         </group>
                         <group>
                             <field name="amount"/>
@@ -84,7 +84,7 @@
                     </group>
                     <group>
                         <group>
-                            <field name="bank_id"/>
+                            <field name="bank_id" required="cheque_type == 'supplier'"/>
                             <field name="bank_branch"/>
                             <field name="memo"/>
                         </group>

@@ -2,7 +2,7 @@
 id=hr
 title=บุคคลและค่าใช้จ่ายพนักงาน
 icon=👥
-sub=ใบเบิกค่าใช้จ่าย · เงินทดรองพนักงาน · ลงเวลาด้วย ZKTeco · จองห้องประชุม · ยกย่องเพื่อนร่วมงาน
+sub=ใบเบิกค่าใช้จ่าย · เงินทดรองพนักงาน · ลงเวลาด้วย ZKTeco · จองห้องประชุม · ยกย่องเพื่อนร่วมงาน · ใบเบิกค่าใช้จ่ายรวมหลายรายการ
 -->
 
 <section class="part" id="hr">
@@ -26,6 +26,7 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
       <li><a href="#hr-5">ลงเวลาด้วยเครื่อง ZKTeco</a></li>
       <li><a href="#hr-6">จองห้องประชุม (Meeting Room Booking)</a></li>
       <li><a href="#hr-7">ยกย่องเพื่อนร่วมงาน (Recognition / Kudos)</a></li>
+      <li><a href="#hr-8">ใบเบิกค่าใช้จ่ายรวมหลายรายการ (Expense Claim)</a></li>
     </ol>
   </nav>
 
@@ -544,6 +545,86 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
   </div>
   <div class="callout tip">
     วันเกิดจะแสดงบนกำแพงเฉพาะกรณีที่พนักงานตั้งค่าเปิดเผยวันเกิด (ไม่ตั้งเป็น “ซ่อน”) เพื่อรักษาความเป็นส่วนตัว
+  </div>
+
+  <hr>
+
+  <!-- ============================================================ -->
+  <h3 class="mod" id="hr-8"><span class="mtag">od19_hr_expense_claim</span> ใบเบิกค่าใช้จ่ายรวมหลายรายการ (Expense Claim)</h3>
+  <p>
+    โมดูลนี้ต่อยอด <strong>ใบเบิกค่าใช้จ่าย (hr.expense)</strong> ให้รองรับ <strong>การยื่นเบิกหลายรายการในเอกสารเดียว</strong> —
+    รวมค่าใช้จ่ายทั่วไป, เบี้ยเลี้ยง (Per Diem), ค่าเดินทางตามระยะ (Mileage) และค่าทางด่วน (Toll)
+    ไว้ในใบเบิกใบเดียว พร้อม <strong>อนุมัติ 3 ชั้น (Tier Validation)</strong> และรองรับทั้ง
+    <strong>การเบิกคืน (Reimbursement)</strong>, <strong>เงินทดรอง (Advance)</strong> และ <strong>เงินสดย่อย (Petty Cash)</strong>
+  </p>
+
+  <h4>เมนู</h4>
+  <ul>
+    <li><span class="path">ค่าใช้จ่าย › ใบเบิกของฉัน</span> — ยื่นและติดตามใบเบิกของตัวเอง</li>
+    <li><span class="path">ค่าใช้จ่าย › ใบเบิกทั้งหมด</span> — ดูทุกใบ (ผู้จัดการค่าใช้จ่าย/ผู้จัดการบัญชี)</li>
+    <li><span class="path">ค่าใช้จ่าย › ใบขอเงินทดรอง</span> — ใบขอเบิกเงินทดรองล่วงหน้า</li>
+    <li><span class="path">ค่าใช้จ่าย › เงินสดย่อย / ฝ่ายบัญชี</span> — งานเงินสดย่อยของฝ่ายบัญชี</li>
+    <li><span class="path">ค่าใช้จ่าย › ศูนย์งานฝ่ายบัญชี</span> — คิวงานที่ฝ่ายบัญชีต้องดำเนินการ</li>
+  </ul>
+
+  <h4>ประเภทการเบิก (Claim Type)</h4>
+  <table>
+    <thead><tr><th>ประเภท</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-blue">Reimbursement</span></td><td>เบิกคืนเงินที่พนักงานออกไปก่อน</td></tr>
+      <tr><td><span class="badge b-amber">Advance</span></td><td>ขอเบิกเงินทดรองล่วงหน้า (ใช้แล้วมาเคลียร์ทีหลัง)</td></tr>
+      <tr><td><span class="badge b-gray">Petty Cash</span></td><td>เบิกจากเงินสดย่อย (ยกเว้นขั้นอนุมัติ CEO)</td></tr>
+    </tbody>
+  </table>
+
+  <h4>4 แท็บบรรทัดค่าใช้จ่าย</h4>
+  <div class="grid two">
+    <div class="tile"><div class="t">ค่าใช้จ่ายทั่วไป</div><p>ค่าอาหาร/ที่พัก/วัสดุ ฯลฯ พร้อมแนบใบเสร็จ</p></div>
+    <div class="tile"><div class="t">เบี้ยเลี้ยง (Per Diem)</div><p>เบี้ยเลี้ยงรายวันตามนโยบาย</p></div>
+    <div class="tile"><div class="t">ค่าเดินทางตามระยะ</div><p>คำนวณจากระยะทาง × อัตรา/กม.</p></div>
+    <div class="tile"><div class="t">ค่าทางด่วน (Toll)</div><p>ค่าผ่านทางที่เกิดขึ้นจริง</p></div>
+  </div>
+
+  <h4>ขั้นตอนการใช้งาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">สร้างใบเบิก</span> ที่เมนู “ใบเบิกของฉัน” กดสร้าง ระบุ <span class="pill">ประเภทการเบิก</span> และ <span class="pill">ที่มา (Self Service / On Behalf)</span></li>
+    <li><span class="stitle">เพิ่มรายการ</span> เพิ่มบรรทัดในแท็บที่ต้องการ (ทั่วไป/เบี้ยเลี้ยง/ระยะทาง/ทางด่วน) และแนบหลักฐาน</li>
+    <li><span class="stitle">ส่งขออนุมัติ</span> กด <span class="badge b-blue">ส่ง (Submit)</span> — เข้าสู่การอนุมัติ 3 ชั้น</li>
+    <li><span class="stitle">ประกบใบสำคัญบัญชี</span> เมื่ออนุมัติแล้ว ฝ่ายบัญชีใช้ปุ่ม <span class="badge b-green">ส่งไปบัญชี / ลงบัญชี / จ่ายเงิน</span> เพื่อออกใบสำคัญและจ่ายคืน</li>
+    <li><span class="stitle">เคลียร์เงินทดรอง</span> กรณีเป็นเงินทดรอง เมื่อใช้จ่ายแล้วกดปุ่มเคลียร์เพื่อปิดยอดคงเหลือ (<span class="pill">remaining_amount</span>)</li>
+  </ol>
+
+  <h4>การอนุมัติ 3 ชั้น (Tier Validation)</h4>
+  <table>
+    <thead><tr><th>ลำดับ</th><th>ผู้อนุมัติ</th><th>หมายเหตุ</th></tr></thead>
+    <tbody>
+      <tr><td>ชั้นที่ 1</td><td>หัวหน้าแผนก</td><td>ตรวจความถูกต้องของค่าใช้จ่าย</td></tr>
+      <tr><td>ชั้นที่ 2</td><td>ฝ่ายบัญชี</td><td>ตรวจหลักฐานและความสมเหตุสมผล</td></tr>
+      <tr><td>ชั้นที่ 3</td><td>CEO</td><td>อนุมัติขั้นสุดท้าย (ยกเว้นเงินสดย่อย)</td></tr>
+    </tbody>
+  </table>
+
+  <h4>สถานะเอกสาร</h4>
+  <p>
+    <span class="badge b-gray">ร่าง</span> → <span class="badge b-blue">ส่งแล้ว</span> → <span class="badge b-green">อนุมัติแล้ว</span> →
+    <span class="badge b-blue">ส่งไปบัญชี</span> → <span class="badge b-green">ลงบัญชีแล้ว</span> → <span class="badge b-green">จ่ายแล้ว</span> → <span class="badge b-gray">เคลียร์แล้ว</span>
+    · ปฏิเสธได้ (<span class="badge b-red">refused</span>)
+    · สถานะเงินสดย่อย: <span class="badge b-gray">ยังไม่จ่าย</span> → <span class="badge b-blue">จ่ายแล้ว</span> → <span class="badge b-amber">ใช้บางส่วน</span> → <span class="badge b-green">เคลียร์ครบ</span>
+  </p>
+
+  <h4>ฟิลด์สำคัญ</h4>
+  <ul>
+    <li><span class="pill">เลขที่ใบเบิก</span> — รูปแบบ <code>EXP/ปี/เลข 5 หลัก</code></li>
+    <li><span class="pill">ที่มา (Claim Source)</span> — Self Service (ยื่นเอง) / On Behalf (ยื่นแทน)</li>
+    <li><span class="pill">วิธีจ่าย (Payment Mode)</span> — โอน/เงินสด ตามนโยบาย</li>
+    <li><span class="pill">ยอดสุทธิ (Net Total)</span> — ยอดรวมหลังหักภาษี/เงินทดรองที่เกี่ยวข้อง</li>
+  </ul>
+
+  <div class="callout note">
+    <strong>เชื่อมโยง:</strong> ใบเบิกแต่ละใบเชื่อมกับใบขอเงินทดรอง (<code>od19_hr_advance_id</code>) และมีเอกสารพิมพ์ “ใบเบิกค่าใช้จ่าย” ที่มีช่องลงนาม 3 ช่อง
+  </div>
+  <div class="callout tip">
+    <strong>เงินทดรอง:</strong> ระบบมีวิซาร์ด <b>เคลียร์เงินทดรอง</b> ให้ปิดยอดการใช้จ่ายได้สะดวก โดยระบบจะคำนวณยอดใช้ไปและยอดคงเหลือให้อัตโนมัติ
   </div>
 
 </section>

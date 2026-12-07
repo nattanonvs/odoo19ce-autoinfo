@@ -11,7 +11,7 @@ class ResPartner(models.Model):
     # requires accepting mobile as a valid contact channel.
     mobile = fields.Char(string="Mobile")
     od19_is_commercial_customer = fields.Boolean(string="Commercial Customer")
-    od19_is_project_owner = fields.Boolean(string="Project Owner")
+    od19_is_project_owner = fields.Boolean(string="Project (end-user)")
     od19_is_contractor = fields.Boolean(string="Contractor")
 
     @staticmethod

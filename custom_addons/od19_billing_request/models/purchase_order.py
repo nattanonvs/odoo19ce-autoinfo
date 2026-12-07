@@ -10,10 +10,10 @@ class PurchaseOrder(models.Model):
     od19_billing_request_available = fields.Boolean(
         string="Billing Request Available",
         compute="_compute_od19_billing_request_available",
-        help="แสดงปุ่มเปิดคำขอเปิดบิลเฉพาะเมื่อมีบรรทัดที่ตั้ง Control Policy "
-        "เป็น 'On ordered quantities' และยังเปิดบิลได้ (qty_to_invoice > 0) "
-        "อย่างน้อย 1 บรรทัด; บรรทัดที่ตั้ง 'On received quantities' "
-        "จะไม่แสดง เพื่อให้ไปเปิดบิลจากใบรับของแทน",
+        help="Show the Billing Request button only when at least one line is "
+        "set to Control Policy 'On ordered quantities' and can still be "
+        "invoiced (qty_to_invoice > 0); lines set to 'On received quantities' "
+        "are excluded so the bill is created from the receipt instead.",
     )
 
     @api.depends(
@@ -41,7 +41,10 @@ class PurchaseOrder(models.Model):
         """
         self.ensure_one()
         if self.state not in ("purchase", "done"):
-            raise UserError(_("ต้องยืนยันใบสั่งซื้อก่อนจึงจะเปิดคำขอเปิดบิลได้"))
+            raise UserError(
+                _("The purchase order must be confirmed before a billing "
+                  "request can be opened.")
+            )
         request = self.env["od19.billing.request"].create(
             {
                 "direction": "ap",
@@ -54,7 +57,7 @@ class PurchaseOrder(models.Model):
             request._od19_pull_apply(self, lines)
         return {
             "type": "ir.actions.act_window",
-            "name": _("Billing Request / คำขอเปิดบิล"),
+            "name": _("Billing Request"),
             "res_model": "od19.billing.request",
             "res_id": request.id,
             "view_mode": "form",

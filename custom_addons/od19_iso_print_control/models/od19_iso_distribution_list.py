@@ -108,7 +108,7 @@ class Od19IsoDistributionList(models.Model):
                 continue
             if not rec.line_ids:
                 raise UserError(
-                    _("ต้องมีผู้รับอย่างน้อย 1 รายก่อนประกาศใช้ทะเบียนแจกจ่าย")
+                    _("At least one recipient is required before activating the distribution list")
                 )
             # ทะเบียน active อื่นของเอกสารเดียวกัน → superseded
             siblings = self.search([
@@ -119,19 +119,19 @@ class Od19IsoDistributionList(models.Model):
             siblings.write({"state": SUPERSEDED})
             rec.state = ACTIVE
             rec.message_post(
-                body=_("ประกาศใช้ทะเบียนแจกจ่าย %s (Rev.%s)")
+                body=_("Distribution list %s activated (Rev.%s)")
                 % (rec.name, rec.revision or "-")
             )
 
     def action_supersede(self):
         for rec in self:
             rec.state = SUPERSEDED
-            rec.message_post(body=_("ตั้งทะเบียนแจกจ่าย %s เป็น superseded") % rec.name)
+            rec.message_post(body=_("Distribution list %s set to superseded") % rec.name)
 
     def action_reset_draft(self):
         for rec in self:
             if rec.state == SUPERSEDED:
-                raise UserError(_("ไม่สามารถย้อนสถานะจาก superseded ได้"))
+                raise UserError(_("Cannot reset the state from superseded"))
             rec.state = DRAFT
 
 

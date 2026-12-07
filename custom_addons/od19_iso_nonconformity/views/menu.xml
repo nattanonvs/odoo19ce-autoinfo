@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <menuitem id="menu_iso_nc" name="ไม่สอดคล้อง / CAPA"
+    <menuitem id="menu_iso_nc" name="Nonconformity &amp; CAPA"
               parent="od19_iso_document_control.menu_iso_management"
               sequence="40"/>
 

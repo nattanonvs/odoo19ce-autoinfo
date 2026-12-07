@@ -47,14 +47,14 @@ class Od19AccountVatClearWizard(models.TransientModel):
 
     _name = "od19.account.vat.clear.wizard"
     _inherit = ["od19.clear.wizard.mixin"]
-    _description = "VAT Clearing (ภ.พ.30)"
+    _description = "VAT Clearing"
 
     output_vat_account_ids = fields.Many2many(
         comodel_name="account.account",
         relation="od19_vat_clear_output_rel",
         column1="wizard_id",
         column2="account_id",
-        string="Output VAT (ภาษีขาย)",
+        string="Output VAT",
         domain="[('reconcile', '=', True), ('company_ids', 'in', company_id)]",
         default=lambda self: self.env.company.od19_vat_output_account_id.ids,
     )
@@ -63,20 +63,20 @@ class Od19AccountVatClearWizard(models.TransientModel):
         relation="od19_vat_clear_input_rel",
         column1="wizard_id",
         column2="account_id",
-        string="Input VAT (ภาษีซื้อ)",
+        string="Input VAT",
         domain="[('reconcile', '=', True), ('company_ids', 'in', company_id)]",
         default=lambda self: self.env.company.od19_vat_input_account_id.ids,
     )
     settlement_account_id = fields.Many2one(
         comodel_name="account.account",
-        string="VAT Payable (ภาษีมูลค่าเพิ่มค้างจ่าย)",
+        string="VAT Payable",
         domain="[('account_type', 'in', ('liability_current', 'liability_payable')),"
         " ('company_ids', 'in', company_id)]",
         default=lambda self: self.env.company.od19_vat_settlement_account_id.id,
     )
     refund_account_id = fields.Many2one(
         comodel_name="account.account",
-        string="VAT Refundable (ภาษีมูลค่าเพิ่มรอขอคืน)",
+        string="VAT Refundable",
         domain="[('account_type', 'in', ('asset_current', 'asset_receivable')),"
         " ('company_ids', 'in', company_id)]",
         default=lambda self: self.env.company.od19_vat_refund_account_id.id,
@@ -98,9 +98,9 @@ class Od19AccountVatClearWizard(models.TransientModel):
     )
     net_vat_type = fields.Selection(
         selection=[
-            ("payable", "Payable / ค้างจ่าย"),
-            ("refundable", "Refundable / รอขอคืน"),
-            ("zero", "Zero / สุทธิเป็นศูนย์"),
+            ("payable", "Payable"),
+            ("refundable", "Refundable"),
+            ("zero", "Zero"),
         ],
         string="Net VAT Type",
         compute="_compute_vat_balances",
@@ -175,8 +175,8 @@ class Od19AccountVatClearWizard(models.TransientModel):
             if not self.settlement_account_id:
                 raise UserError(
                     self.env._(
-                        "กรุณาเลือกบัญชีภาษีมูลค่าเพิ่มค้างจ่าย (VAT Payable) "
-                        "ก่อนล้างยอด"
+                        "Please select a VAT Payable account before "
+                        "clearing the balance."
                     )
                 )
             line_commands.append(
@@ -191,8 +191,8 @@ class Od19AccountVatClearWizard(models.TransientModel):
             if not self.refund_account_id:
                 raise UserError(
                     self.env._(
-                        "ภาษีซื้อมากกว่าภาษีขาย กรุณาเลือกบัญชีภาษีมูลค่าเพิ่ม "
-                        "รอขอคืน (VAT Refundable) ก่อนล้างยอด"
+                        "Input VAT exceeds output VAT. Please select a VAT "
+                        "Refundable account before clearing the balance."
                     )
                 )
             line_commands.append(

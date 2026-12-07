@@ -96,3 +96,61 @@ class TestPurchaseRequestExtend(TransactionCase):
         with self.assertRaises(UserError):
             request.button_to_approve()
         self.assertEqual(request.state, "draft")
+
+
+class TestPurchaseRequestGate(TransactionCase):
+    """Server-side gate on the submit-for-approval transition (P4 Tier-2)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.Request = cls.env["purchase.request"]
+        cls.Line = cls.env["purchase.request.line"]
+        cls.Product = cls.env["product.product"]
+        cls.product = cls.Product.create(
+            {"name": "PR Gate Product", "type": "consu"}
+        )
+
+    def _create_requester(self, department):
+        user = self.env["res.users"].create(
+            {"name": "PR Gate User", "login": "pr_gate_user"}
+        )
+        self.env["hr.employee"].create(
+            {
+                "name": "PR Gate User",
+                "user_id": user.id,
+                "department_id": department.id,
+            }
+        )
+        return user
+
+    def _add_line(self, request):
+        return self.Line.create(
+            {
+                "request_id": request.id,
+                "product_id": self.product.id,
+                "product_qty": 1.0,
+                "product_uom_id": self.product.uom_id.id,
+            }
+        )
+
+    def test_submit_blocked_without_department(self):
+        request = self.Request.create({})
+        with self.assertRaises(UserError) as ctx:
+            request.button_to_approve()
+        self.assertEqual(request.state, "draft")
+        self.assertIn("Requesting Department", str(ctx.exception))
+
+    def test_submit_allowed_with_department(self):
+        department = self.env["hr.department"].create({"name": "PR Gate Dept"})
+        user = self._create_requester(department)
+        request = self.Request.create({"requested_by": user.id})
+        self._add_line(request)
+        request.button_to_approve()
+        self.assertEqual(request.state, "to_approve")
+
+    def test_submit_gate_is_server_side(self):
+        request = self.Request.create({})
+        with self.assertRaises(UserError):
+            request.sudo().button_to_approve()
+        self.assertEqual(request.state, "draft")

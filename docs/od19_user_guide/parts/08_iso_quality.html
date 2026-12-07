@@ -2,7 +2,7 @@
 id=iso
 title=ระบบคุณภาพ ISO
 icon=✅
-sub=ISO 9001 ระบบคุณภาพ — เอกสารควบคุม, ความเสี่ยง, NC/CAPA, ตรวจสอบภายใน, สอบเทียบเครื่องมือ, ฝึกอบรม, คุณภาพผู้จำหน่าย, ความพึงพอใจลูกค้า, ทบทวนผู้บริหาร และใบคำขอ DAR
+sub=ISO 9001 ระบบคุณภาพ — เอกสารควบคุม, ความเสี่ยง, NC/CAPA, ตรวจสอบภายใน, สอบเทียบเครื่องมือ, ฝึกอบรม, คุณภาพผู้จำหน่าย, ความพึงพอใจลูกค้า, ทบทวนผู้บริหาร, ใบคำขอ DAR, ควบคุมการพิมพ์/แจกจ่ายสำเนา และรายงาน ISO
 -->
 
 <section class="part" id="iso">
@@ -31,6 +31,8 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
       <li><a href="#iso-9">การทบทวนระบบจัดการ (Management Review)</a></li>
       <li><a href="#iso-10">ใบคำขอ DAR (Document Action Request)</a></li>
       <li><a href="#iso-11">แผนงาน ISO ประจำปี (Annual Plan · ตารางทั้งปี)</a></li>
+      <li><a href="#iso-12">ควบคุมการพิมพ์และแจกจ่ายสำเนา (Print &amp; Distribution Control)</a></li>
+      <li><a href="#iso-13">รายงานและแดชบอร์ด ISO (ISO Reporting)</a></li>
     </ol>
   </nav>
 
@@ -624,6 +626,102 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
   <div class="callout tip">
     <strong>มุมมองภาพรวมทั้งปี:</strong> ใช้เมนู <span class="path">ISO Management › แผนงาน ISO ประจำปี › ตารางแผนงานทั้งปี</span>
     เพื่อดูทุกแผนพร้อมกัน และจัดกลุ่มตาม แผนงาน / ปี / แผนก ได้จากตัวกรอง “จัดกลุ่ม”
+  </div>
+
+  <hr>
+
+  <!-- ============================================================ -->
+  <h3 class="mod" id="iso-12"><span class="mtag">od19_iso_print_control</span> ควบคุมการพิมพ์และแจกจ่ายสำเนา (Print &amp; Distribution Control)</h3>
+  <p>
+    โมดูลนี้ควบคุม <strong>การพิมพ์และการแจกจ่าย “สำเนาควบคุม” ของเอกสาร ISO</strong> ให้ตรวจสอบย้อนกลับได้ —
+    ขออนุมัติพิมพ์, ออกเลขกำกับสำเนา (Controlled / Uncontrolled), บันทึกผู้รับ-ผู้ถือสำเนา และติดตามการคืน/ทำลาย
+    เอกสารเก่าเมื่อมีการแก้ไข Revision ใหม่
+  </p>
+
+  <h4>เมนู</h4>
+  <ul>
+    <li><span class="path">ISO Management › ควบคุมเอกสาร › รายงานการพิมพ์ › ทะเบียนพิมพ์</span> — ใบขออนุมัติพิมพ์เอกสาร</li>
+    <li><span class="path">ISO Management › ควบคุมเอกสาร › รายงานการพิมพ์ › ทะเบียนแจกจ่าย</span> — รายการแจกจ่ายสำเนา</li>
+    <li><span class="path">ISO Management › ควบคุมเอกสาร › รายงานการพิมพ์ › สำเนาค้างคืน</span> — สำเนาที่ต้องติดตามคืน</li>
+    <li><span class="path">ISO Management › ตั้งค่า ISO Print › Sequences</span> — รหัสเลขกำกับสำเนา</li>
+  </ul>
+
+  <h4>สถานะเอกสาร</h4>
+  <ul>
+    <li><strong>ใบขอพิมพ์ (Request):</strong> <span class="badge b-gray">ร่าง</span> → <span class="badge b-blue">รอตรวจ</span> → <span class="badge b-green">อนุมัติ</span> → <span class="badge b-blue">พิมพ์แล้ว</span> · ยกเลิกได้ (<span class="badge b-red">cancelled</span>)</li>
+    <li><strong>สำเนา (Copy):</strong> <span class="badge b-blue">จองไว้</span> → <span class="badge b-blue">จ่ายแล้ว</span> → <span class="badge b-green">คืนแล้ว</span> / <span class="badge b-amber">เปลี่ยนสำเนา</span> / <span class="badge b-red">ทำลายแล้ว</span> / <span class="badge b-red">สูญหาย</span></li>
+    <li><strong>ทะเบียนแจกจ่าย (Distribution List):</strong> <span class="badge b-gray">ร่าง</span> → <span class="badge b-green">ใช้งาน</span> / <span class="badge b-gray">ถูกแทนที่</span></li>
+  </ul>
+
+  <h4>ประเภทการขอพิมพ์</h4>
+  <p>
+    <span class="pill">พิมพ์ใหม่ (New Print)</span> · <span class="pill">พิมพ์ซ้ำ (Reprint)</span> ·
+    <span class="pill">เปลี่ยนตาม Revision (Replace Revision)</span>
+  </p>
+
+  <h4>ขั้นตอนการใช้งาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">ขออนุมัติพิมพ์</span> สร้างใบขอพิมพ์ เลือก <span class="pill">เอกสาร ISO</span>, Revision และระบุ <span class="pill">จำนวนสำเนา</span> + <span class="pill">ประเภทสำเนา (ควบคุม/ไม่ควบคุม)</span></li>
+    <li><span class="stitle">อนุมัติ</span> ผู้ควบคุมเอกสาร (DCC) ตรวจและกดอนุมัติ ระบบจะออกเลขกำกับสำเนา (เช่น <code>PRN{yy}-{NNN}</code>)</li>
+    <li><span class="stitle">จ่ายสำเนา</span> ใช้วิซาร์ด “จ่าย/คืน/เปลี่ยนสำเนา” ระบุผู้รับสำเนาแต่ละฉบับ</li>
+    <li><span class="stitle">ติดตามคืน</span> สำเนาที่ต้องคืนจะปรากฏใน “สำเนาค้างคืน” และมีงานประจำ (cron) รายวันเตือนเมื่อเกินกำหนดคืน</li>
+    <li><span class="stitle">จัดการเมื่อแก้ Revision</span> เมื่อเอกสารออก Revision ใหม่ ระบบตั้งสำเนาเก่าเป็น <b>ถูกแทนที่</b> และสร้างใบขอพิมพ์แบบ “เปลี่ยนตาม Revision” ให้อัตโนมัติ</li>
+  </ol>
+
+  <h4>สิทธิ์การใช้งาน</h4>
+  <table>
+    <thead><tr><th>กลุ่ม</th><th>สิทธิ์</th></tr></thead>
+    <tbody>
+      <tr><td>ผู้ใช้พิมพ์ (Print User)</td><td>สร้าง/ดูใบขอพิมพ์ของตัวเอง</td></tr>
+      <tr><td>ผู้ควบคุมเอกสาร (DCC / Print Controller)</td><td>อนุมัติ จ่าย คืน และเปลี่ยนสำเนา</td></tr>
+      <tr><td>ผู้จัดการ (Print Manager)</td><td>ดูแลตั้งค่าและทะเบียนทั้งหมด</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout note">
+    <strong>เอกสารพิมพ์และ QR:</strong> โมดูลมีรายงาน “ตราประทับสำเนา + QR” สำหรับติดบนสำเนาควบคุม เพื่อให้สแกนตรวจสอบที่มาได้ รวมถึงรายงานทะเบียนพิมพ์/แจกจ่าย/สำเนาค้างคืน-สูญหาย
+  </div>
+
+  <!-- ============================================================ -->
+  <h3 class="mod" id="iso-13"><span class="mtag">od19_iso_reporting</span> รายงานและแดชบอร์ด ISO (ISO Reporting)</h3>
+  <p>
+    โมดูลนี้รวม <strong>มุมมองรายงานและแดชบอร์ดสำหรับงาน ISO</strong> ไว้ที่เดียว —
+    ดูงานค้างรออนุมัติ, คำขอที่กำลังดำเนินการ, เอกสารขึ้นทะเบียน, ประวัติการแก้ไข, ทะเบียนแจกจ่าย และทะเบียนการพิมพ์
+    พร้อม <strong>แดชบอร์ด ISO Control Board</strong> ที่สรุป KPI และจุดที่ต้องเฝ้าระวัง
+  </p>
+
+  <h4>เมนูรายงาน (ภายใต้ ISO Management)</h4>
+  <ul>
+    <li><span class="path">ISO Management › แดชบอร์ด ISO</span> — ISO Control Board</li>
+    <li><span class="path">ISO Management › รายงาน ISO › งานค้างรออนุมัติ</span></li>
+    <li><span class="path">ISO Management › รายงาน ISO › คำขอที่ใช้งานอยู่</span></li>
+    <li><span class="path">ISO Management › รายงาน ISO › เอกสารขึ้นทะเบียน</span></li>
+    <li><span class="path">ISO Management › รายงาน ISO › เอกสาร ISO ทั้งหมด</span></li>
+    <li><span class="path">ISO Management › รายงาน ISO › ทะเบียนเอกสารควบคุม</span></li>
+    <li><span class="path">ISO Management › รายงาน ISO › รายงานประวัติการแก้ไข</span></li>
+    <li><span class="path">ISO Management › รายงาน ISO › รายงานทะเบียนแจกจ่าย</span></li>
+    <li><span class="path">ISO Management › รายงาน ISO › ทะเบียนการพิมพ์</span></li>
+  </ul>
+
+  <h4>แดชบอร์ด ISO Control Board</h4>
+  <table>
+    <thead><tr><th>โซน</th><th>เนื้อหา</th></tr></thead>
+    <tbody>
+      <tr><td>KPI Zone (4)</td><td>ตัวชี้วัดหลักของงานควบคุมเอกสารและงานค้าง</td></tr>
+      <tr><td>Alert Zone (3)</td><td>รายการที่ต้องเฝ้าระวัง (เกินกำหนด/รออนุมัติ)</td></tr>
+      <tr><td>Trend Zone (2 กราฟ)</td><td>แนวโน้มตามช่วงเวลา</td></tr>
+      <tr><td>Detail Zone (2 รายการ)</td><td>รายละเอียดเชิงลึกประกอบการตัดสินใจ</td></tr>
+    </tbody>
+  </table>
+
+  <h4>การติดตาม SLA ของ DAR</h4>
+  <p>
+    โมดูลนี้ขยายใบคำขอ DAR (<code>od19.iso.dar</code>) เพิ่มฟิลด์ <span class="pill">sla_due_date</span> =
+    วันที่สร้าง + จำนวนวัน SLA ซึ่งใช้ในการเตือนคำขอที่ใกล้/เกินกำหนด เพื่อให้การแก้ไขเอกสารเสร็จตามเวลา
+  </p>
+
+  <div class="callout tip">
+    <strong>ใช้งานร่วมกับส่วนอื่น:</strong> รายงาน “ทะเบียนแจกจ่าย/ทะเบียนการพิมพ์” มาจากโมดูลควบคุมการพิมพ์ด้านบน (iso-12) — จึงเห็นข้อมูลครบในมุมเดียว
   </div>
 
   <hr>

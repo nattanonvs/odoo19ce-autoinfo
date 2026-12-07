@@ -8,7 +8,7 @@
       2. ตัดเอาเฉพาะโมดูลที่มีโฟลเดอร์อยู่ใน custom_addons (โมดูลที่โปรเจกต์พัฒนเอง)
       3. สั่ง update แบบ batch เดียว: odoo-bin -u <list> --stop-after-init
 
-    ฐานข้อมูลที่รองรับ: odoo19_pdev (ค่าเริ่มต้น) และ odoo19_puat
+    ฐานข้อมูลที่รองรับ: odoo19_pdev (ค่าเริ่มต้น), odoo19_puat และ odoo19_hist
     ถ้าไม่ระบุ -Database จะแสดงเมนูให้เลือก (ข้ามเมนูและใช้ค่าเริ่มต้นเมื่อสั่ง -NoPause)
 
 .EXAMPLE
@@ -33,7 +33,7 @@ $ErrorActionPreference = "Stop"
 
 # ===================== ค่าคงที่ของโปรเจกต์ =====================
 $Root         = $PSScriptRoot
-$AllowedDatabases = @("odoo19_pdev", "odoo19_puat")  # ฐานข้อมูลที่อนุญาตให้ใช้
+$AllowedDatabases = @("odoo19_pdev", "odoo19_puat", "odoo19_hist")  # ฐานข้อมูลที่อนุญาตให้ใช้
 $Python       = Join-Path $Root "venv19\Scripts\python.exe"
 $OdooBin      = Join-Path $Root "odoo-bin"
 $Config       = Join-Path $Root "odoo.conf"

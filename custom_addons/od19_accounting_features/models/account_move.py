@@ -50,12 +50,12 @@ class AccountMove(models.Model):
     # ------------------------------------------------------------------
     od19_payer_id = fields.Many2one(
         comodel_name="res.partner",
-        string="ผู้จ่ายเงิน / Payer",
+        string="Payer",
         help="Partner who actually pays for this prepayment.",
     )
     od19_payee_id = fields.Many2one(
         comodel_name="res.partner",
-        string="ผู้รับเงิน / Payee",
+        string="Payee",
         help="Partner who actually receives this prepayment.",
     )
 
@@ -223,9 +223,8 @@ class AccountMove(models.Model):
         "move_type IN ('in_invoice', 'in_refund') "
         "AND ref IS NOT NULL AND ref <> '')",
         lambda env, diagnostics: env._(
-            "เลขที่ใบกำกับซื้อซ้ำ: คู่ค้ารายนี้มีใบแจ้งหนี้/ใบลดหนี้ที่ใช้เลขที่อ้างอิงนี้แล้วในบริษัทนี้\n"
-            "Duplicate supplier reference: this partner already has a vendor bill "
-            "or refund using this reference in this company."
+            "Duplicate supplier reference: this partner already has a vendor "
+            "bill or refund using this reference in this company."
         ),
     )
 

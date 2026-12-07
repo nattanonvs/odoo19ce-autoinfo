@@ -5,7 +5,7 @@
     "summary": "ISO 9001 / ISO 14001 Management Review Meeting",
     "author": "TRAE",
     "license": "LGPL-3",
-    "depends": ["od19_iso_document_control", "od19_iso_internal_audit", "od19_iso_nonconformity", "hr"],
+    "depends": ["od19_iso_document_control", "od19_iso_internal_audit", "od19_iso_nonconformity", "od19_validation", "hr"],
     "data": [
         "security/ir.model.access.csv",
         "data/management_review_data.xml",

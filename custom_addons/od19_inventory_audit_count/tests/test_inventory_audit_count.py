@@ -207,3 +207,28 @@ class TestInventoryAuditCount(TransactionCase):
         session.action_create_adjustment()
         with self.assertRaises(UserError):
             session.action_cancel()
+
+    # ------------------------------------------------------------------
+    # Server-side gate (OD19 Validation & Feedback Standard §8)
+    # ------------------------------------------------------------------
+    def test_mark_counted_blocked_without_lines(self):
+        """Gate: a session with no count lines cannot be marked as counted."""
+        session = self.env["od19.stock.count.session"].create(
+            {"name": "Empty Count", "location_id": self.location.id}
+        )
+        with self.assertRaises(UserError) as ctx:
+            session.action_mark_counted()
+        self.assertEqual(session.state, "scheduled")
+        # The error must be actionable (Where / What-to-do).
+        message = str(ctx.exception)
+        self.assertIn("Count Lines", message)
+        self.assertIn("add at least one count line", message)
+
+    def test_mark_counted_gate_is_server_side(self):
+        """T12: even an ORM/sudo caller bypassing the form is blocked."""
+        session = self.env["od19.stock.count.session"].create(
+            {"name": "Empty Count", "location_id": self.location.id}
+        )
+        with self.assertRaises(UserError):
+            session.sudo().action_mark_counted()
+        self.assertEqual(session.state, "scheduled")

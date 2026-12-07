@@ -1,6 +1,7 @@
 # Copyright 2026 TRAE
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
+from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase
 
 
@@ -84,3 +85,72 @@ class TestIsoDocumentSequence(TransactionCase):
     def test_department_code_related(self):
         doc = self._create_doc()
         self.assertEqual(doc.department_code, "PU")
+
+    # ------------------------------------------------------------------
+    # 4-level approval workflow gates (OD19 Validation & Feedback §8)
+    # ------------------------------------------------------------------
+    def _fill_roles(self, doc, user=None):
+        """Assign every approval role to an active user."""
+        user = user or self.env.user
+        doc.write(
+            {
+                "reviewer_id": user.id,
+                "approver_id": user.id,
+                "final_approver_id": user.id,
+            }
+        )
+
+    def test_submit_blocked_without_reviewer(self):
+        """Gate: cannot submit for review without a reviewer assigned."""
+        doc = self._create_doc()
+        with self.assertRaises(UserError) as ctx:
+            doc.action_submit_for_review()
+        self.assertEqual(doc.status, "draft")
+        # The error must be actionable (Where / What-to-do), not generic.
+        message = str(ctx.exception)
+        self.assertIn("Approval", message)
+        self.assertIn("reviewer", message.lower())
+
+    def test_review_approve_blocked_without_approver(self):
+        """Gate: cannot move to approval without an approver assigned."""
+        doc = self._create_doc()
+        doc.reviewer_id = self.env.user.id
+        doc.action_submit_for_review()
+        with self.assertRaises(UserError):
+            doc.action_review_approve()
+        self.assertEqual(doc.status, "review")
+
+    def test_approve_blocked_without_final_approver(self):
+        """Gate: cannot move to final approval without a final approver."""
+        doc = self._create_doc()
+        self._fill_roles(doc)
+        doc.action_submit_for_review()
+        doc.action_review_approve()
+        # Clear the final approver to isolate the last gate.
+        doc.final_approver_id = False
+        with self.assertRaises(UserError):
+            doc.action_approve()
+        self.assertEqual(doc.status, "approval")
+
+    def test_gate_not_bypassable_with_sudo(self):
+        """T12: an ORM/RPC/SQL-level caller (sudo, bypassing the form) is still
+        blocked by the server-side gate, which does not live only in the UI."""
+        doc = self._create_doc()
+        with self.assertRaises(UserError):
+            doc.sudo().action_submit_for_review()
+        self.assertEqual(doc.status, "draft")
+
+    def test_full_approval_flow(self):
+        """Happy path: assign every role, walk the 4 approval steps."""
+        doc = self._create_doc()
+        self._fill_roles(doc)
+        doc.action_submit_for_review()
+        self.assertEqual(doc.status, "review")
+        doc.action_review_approve()
+        self.assertEqual(doc.status, "approval")
+        doc.action_approve()
+        self.assertEqual(doc.status, "final_approval")
+        doc.action_final_approve()
+        self.assertEqual(doc.status, "approved")
+        self.assertTrue(doc.effective_date)
+        self.assertTrue(doc.revision_history_ids)

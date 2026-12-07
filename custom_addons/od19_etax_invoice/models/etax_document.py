@@ -22,6 +22,11 @@ from lxml import etree
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+from odoo.addons.od19_validation.models.od19_validation_mixin import (
+    od19_build_error_summary,
+    od19_build_single_error,
+)
+
 from ..lib import namespaces, qr, signer, validator, xml_builder
 
 _logger = logging.getLogger(__name__)
@@ -32,7 +37,7 @@ _ALLOWED_MOVE_TYPES = ("out_invoice", "out_refund", "out_receipt")
 class Od19EtaxDocument(models.Model):
     _name = "od19.etax.document"
     _description = "e-Tax Invoice / e-Receipt Document"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "issue_datetime desc, id desc"
 
     name = fields.Char(
@@ -94,6 +99,12 @@ class Od19EtaxDocument(models.Model):
         related="company_id.od19_etax_enabled",
         string="e-Tax Invoice Enabled",
         readonly=True,
+    )
+    od19_issue_ready = fields.Boolean(
+        string="Ready to Issue",
+        compute="_compute_od19_issue_ready",
+        help="Whether every element required to generate and sign the e-Tax "
+        "XML is present (issuing company and customer tax ID, billable lines).",
     )
 
     issue_datetime = fields.Datetime(
@@ -188,16 +199,99 @@ class Od19EtaxDocument(models.Model):
             )
             record.purpose_code = spec.get("purpose_code", False)
 
+    @api.depends(
+        "document_type",
+        "company_id.partner_id.vat",
+        "move_id.commercial_partner_id.vat",
+        "move_id.invoice_line_ids.quantity",
+    )
+    def _compute_od19_issue_ready(self):
+        for record in self:
+            record.od19_issue_ready = not record._od19_issue_blockers()
+
     @api.constrains("move_id")
     def _check_move(self):
         for record in self:
             if record.move_id and record.move_id.move_type not in _ALLOWED_MOVE_TYPES:
                 raise ValidationError(
                     self.env._(
-                        "An e-Tax document can only be issued for a customer "
-                        "invoice, credit note or receipt."
+                        "Cannot save this e-Tax document because journal entry "
+                        "%s is not a customer invoice, credit note or receipt. "
+                        "Go to Journal Entry, then select a customer invoice / "
+                        "credit note / receipt and try again.",
+                        record.move_id.display_name,
                     )
                 )
+
+    # ------------------------------------------------------------------
+    # Workflow validation (OD19 Validation & Feedback Standard §6)
+    # ------------------------------------------------------------------
+    def _od19_state_label(self):
+        """Human label of the current status, for actionable messages."""
+        self.ensure_one()
+        return dict(self._fields["state"].selection).get(self.state, self.state)
+
+    def _od19_issue_blockers(self):
+        """Return the actionable problems that block issuing the document.
+
+        Implements the OD19 Validation & Feedback Standard §6 (draft → issued):
+        the issuing company and — for the document families that report the
+        buyer — the customer must carry a Thai tax registration, and the
+        journal entry must hold at least one billable line. Each entry answers
+        *What is wrong? / Where? / What should the user do?*; the list is empty
+        when the document is ready to be generated and signed.
+        """
+        self.ensure_one()
+        items = []
+        seller = self.company_id.partner_id
+        if not seller.vat:
+            items.append({
+                "label": self.env._("Company Tax ID"),
+                "section": self.env._("Company"),
+                "fix": self.env._("set the Tax ID (VAT) of the issuing company"),
+            })
+        buyer = self.move_id.commercial_partner_id
+        buyer_required = (
+            not namespaces.omits_buyer_party(self.document_type)
+            and not namespaces.uses_minimal_profile(self.document_type)
+        )
+        if buyer_required and not (buyer and buyer.vat):
+            items.append({
+                "label": self.env._("Customer Tax ID"),
+                "section": self.env._("Customer"),
+                "fix": self.env._("set the Tax ID (VAT) of the customer"),
+            })
+        if (
+            not namespaces.uses_minimal_profile(self.document_type)
+            and not self._document_lines()
+        ):
+            items.append({
+                "label": self.env._("Invoice Lines"),
+                "section": self.env._("Journal Entry"),
+                "fix": self.env._("add at least one billable product line"),
+            })
+        return items
+
+    def _od19_gate_issue(self, action):
+        """Raise the aggregated, actionable error when the document is not ready.
+
+        Collects *every* missing element so the user fixes them in one pass and
+        raises a single :class:`~odoo.exceptions.UserError`. The gate lives on
+        the server so it cannot be bypassed through RPC/import.
+        """
+        self.ensure_one()
+        items = self._od19_issue_blockers()
+        if not items:
+            return
+        if len(items) == 1:
+            item = items[0]
+            message = od19_build_single_error(
+                action, item["label"], item["section"], item["fix"]
+            )
+        else:
+            message = od19_build_error_summary(action, items)
+        _logger.info("OD19 e-Tax validation blocked '%s': %s", action, message)
+        raise UserError(message)
 
     # ------------------------------------------------------------------
     # Data exposed to the XML builder
@@ -257,14 +351,25 @@ class Od19EtaxDocument(models.Model):
     def _build_unsigned_tree(self):
         """Build and validate the unsigned XML tree."""
         self.ensure_one()
-        tree = xml_builder.build_unsigned_tree(self)
+        try:
+            tree = xml_builder.build_unsigned_tree(self)
+        except xml_builder.BuildError as error:
+            raise UserError(
+                self.env._(
+                    "Cannot generate the e-Tax XML because the journal entry "
+                    "is incomplete (%s). Complete the customer invoice and "
+                    "try again.",
+                    error,
+                )
+            ) from error
         try:
             validator.assert_valid(tree, self.document_type)
         except validator.ValidationError as error:
             raise UserError(
                 self.env._(
-                    "ไฟล์ XML e-Tax ไม่ผ่านการตรวจสอบตาม Schema ของ ETDA "
-                    "(ขมธอ.3-2560)\n%s",
+                    "Cannot generate the e-Tax XML because it does not "
+                    "conform to the ETDA schema (ขมธอ.3-2560): %s. Complete "
+                    "the missing elements and try again.",
                     error,
                 )
             ) from error
@@ -288,6 +393,9 @@ class Od19EtaxDocument(models.Model):
                         "A cancelled e-Tax document cannot be regenerated."
                     )
                 )
+            record._od19_gate_issue(
+                self.env._("generate the e-Tax XML")
+            )
             tree = record._build_unsigned_tree()
             content = etree.tostring(
                 tree, xml_declaration=True, encoding="UTF-8", pretty_print=True
@@ -306,11 +414,15 @@ class Od19EtaxDocument(models.Model):
             if record.move_id.state != "posted":
                 raise UserError(
                     self.env._(
-                        "Journal entry %s must be posted before the e-Tax "
-                        "document can be signed.",
+                        "Cannot sign the e-Tax document because journal entry "
+                        "%s is not posted. Post the journal entry first, then "
+                        "try again.",
                         record.move_id.display_name,
                     )
                 )
+            record._od19_gate_issue(
+                self.env._("sign the e-Tax document")
+            )
             certificate = record._get_certificate()
             certificate._check_usable()
             tree = record._build_unsigned_tree()
@@ -387,10 +499,13 @@ class Od19EtaxDocument(models.Model):
         if self.state != "signed":
             raise UserError(
                 self.env._(
-                    "เอกสาร %s ต้องอยู่ในสถานะลงนามแล้วก่อนนำส่งไปยังสรรพากร",
-                    self.name,
-                )
+                    "Cannot submit the e-Tax document to the RD because it is "
+                    "%(state)s. Sign the document first, then try again."
+                ) % {"state": self._od19_state_label()}
             )
+        self._od19_gate_issue(
+            self.env._("submit the e-Tax document to the RD")
+        )
         submission = self.env["od19.etax.submission"].create({
             "company_id": self.company_id.id,
             "document_ids": [Command.set(self.ids)],

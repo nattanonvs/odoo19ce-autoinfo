@@ -1,0 +1,50 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_iso_supplier_quality
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/purchase_order.py:0
+msgid ""
+"\n(Please confirm the override and provide a reason)"
+msgstr ""
+"\n(กรุณาติ๊กยืนยัน override และระบุเหตุผล)"
+
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Score must be between 0 and %.2f for '%s'"
+msgstr "คะแนนต้องอยู่ระหว่าง 0 ถึง %.2f สำหรับ '%s'"
+
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/purchase_order.py:0
+msgid ""
+"Cannot create/edit purchase order for vendor '%(name)s' "
+"because the vendor status is '%(status)s'. "
+"To continue, please ask a manager to confirm the override "
+"and provide a reason."
+msgstr ""
+"ไม่สามารถสร้าง/แก้ไขใบสั่งซื้อกับผู้จำหน่าย '%(name)s' "
+"ได้ เนื่องจากสถานะผู้จำหน่ายเป็น '%(status)s' "
+"หากต้องการดำเนินการต่อ โปรดให้ผู้จัดการยืนยัน override "
+"และระบุเหตุผล"
+
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/purchase_order.py:0
+msgid ""
+"\n(The current user is not allowed to override; "
+"must be Purchase Manager or System Administrator)"
+msgstr ""
+"\n(ผู้ใช้ปัจจุบันไม่มีสิทธิ์ override "
+"ต้องเป็น Purchase Manager หรือ System Administrator)"

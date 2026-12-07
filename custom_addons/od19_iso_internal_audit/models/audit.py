@@ -7,7 +7,7 @@ from odoo.exceptions import UserError, ValidationError
 
 AUDIT_STATUS = [
     ("draft", "ร่าง"),
-    ("planned", "วางแปรยัง"),
+    ("planned", "วางแผนแล้ว"),
     ("in_progress", "กำลังดำเนินการ"),
     ("report", "รายงานผล"),
     ("follow_up", "ติดตามผล"),
@@ -42,7 +42,7 @@ class IsoAuditProgram(models.Model):
 
     _name = "od19.iso.audit.program"
     _description = "ISO Audit Programme"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "name desc"
 
     name = fields.Char(string="ชื่อแผนการตรวจสอบ", required=True, tracking=True)
@@ -64,6 +64,13 @@ class IsoAuditProgram(models.Model):
     note = fields.Text(string="หมายเหตุ")
 
     def action_approve(self):
+        for program in self:
+            program._od19_require(
+                ["scope"],
+                _("approve this audit programme"),
+                section_map={"scope": _("Audit Programme")},
+                fix_map={"scope": _("define the scope of the audit programme")},
+            )
         self.write({"state": "approved"})
 
     def action_close(self):
@@ -73,7 +80,7 @@ class IsoAuditProgram(models.Model):
     def _check_year(self):
         for rec in self:
             if rec.year < 2000 or rec.year > 2100:
-                raise ValidationError(_("ปีต้องอยู่ระหว่าง 2000 ถึง 2100"))
+                raise ValidationError(_("Year must be between 2000 and 2100"))
 
 
 class IsoAudit(models.Model):
@@ -81,7 +88,7 @@ class IsoAudit(models.Model):
 
     _name = "od19.iso.audit"
     _description = "ISO Internal Audit"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "date_planned desc"
 
     name = fields.Char(
@@ -128,19 +135,59 @@ class IsoAudit(models.Model):
     close_date = fields.Date(string="วันที่ปิดการตรวจสอบ", tracking=True)
     attachment_ids = fields.Many2many("ir.attachment", string="ไฟล์แนบ")
 
+    def _od19_gate_specs(self):
+        """Required data per audit stage, with Where / How-to-fix (Tier-2)."""
+        return {
+            "in_progress": (
+                ["scope", "criteria"],
+                {
+                    "scope": _("Scope & Criteria"),
+                    "criteria": _("Scope & Criteria"),
+                },
+                {
+                    "scope": _("define the audit scope"),
+                    "criteria": _("state the audit criteria"),
+                },
+            ),
+            "report": (
+                ["summary"],
+                {"summary": _("Conclusion")},
+                {"summary": _("summarise the audit result")},
+            ),
+            "closed": (
+                ["conclusion"],
+                {"conclusion": _("Conclusion")},
+                {"conclusion": _("select the audit conclusion")},
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        """Block the stage change while any required field is missing."""
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required, action_label, section_map=section_map, fix_map=fix_map,
+        )
+
     def action_plan(self):
         self.write({"state": "planned"})
 
     def action_start(self):
+        for audit in self:
+            audit._od19_gate("in_progress", _("start this audit"))
         self.write({"state": "in_progress", "date_start": fields.Date.today()})
 
     def action_report(self):
+        for audit in self:
+            audit._od19_gate("report", _("mark this audit as reported"))
         self.write({"state": "report", "report_date": fields.Date.today()})
 
     def action_follow_up(self):
         self.write({"state": "follow_up", "follow_up_date": fields.Date.today()})
 
     def action_close(self):
+        for audit in self:
+            audit._od19_gate("closed", _("close this audit"))
         self.write({"state": "closed", "close_date": fields.Date.today()})
 
     def action_cancel(self):
@@ -153,7 +200,7 @@ class IsoAudit(models.Model):
     def _check_dates(self):
         for rec in self:
             if rec.date_start and rec.date_end and rec.date_start > rec.date_end:
-                raise ValidationError(_("วันที่เริ่มต้นต้องไม่หลังวันที่สิ้นสุด"))
+                raise ValidationError(_("Start date must not be after the end date"))
 
     # ------------------------------------------------------------------
     # Cron: planned audit reminders
@@ -205,13 +252,13 @@ class IsoAudit(models.Model):
             ]
         )
         for audit in audits:
-            summary = _("การตรวจสอบภายในใกล้ถึงกำหนด: %s") % audit.name
+            summary = _("Internal audit due soon: %s") % audit.name
             if audit._has_open_activity(summary):
                 continue
             days_left = (audit.date_planned - today).days
             note = _(
-                "การตรวจสอบ '%(title)s' (เลขที่ %(name)s) กำหนดเริ่มภายใน "
-                "%(days)s วัน (วันที่วางแผน: %(due)s) แผนก: %(dept)s"
+                "Audit '%(title)s' (No. %(name)s) will start within "
+                "%(days)s day(s) (planned date: %(due)s). Department: %(dept)s"
             ) % {
                 "title": audit.title,
                 "name": audit.name,
@@ -230,7 +277,7 @@ class IsoAuditFinding(models.Model):
 
     _name = "od19.iso.audit.finding"
     _description = "ISO Audit Finding"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "audit_id, id"
 
     name = fields.Char(string="หัวข้อ", required=True, tracking=True)
@@ -252,13 +299,53 @@ class IsoAuditFinding(models.Model):
     verification_date = fields.Date(string="วันที่ตรวจสอบ", tracking=True)
     close_date = fields.Date(string="วันที่ปิด", tracking=True)
 
+    def _od19_gate_specs(self):
+        """Required data per finding stage, with Where / How-to-fix (Tier-2)."""
+        return {
+            "in_progress": (
+                ["responsible_id", "due_date"],
+                {
+                    "responsible_id": _("Finding"),
+                    "due_date": _("Finding"),
+                },
+                {
+                    "responsible_id": _("assign the person accountable"),
+                    "due_date": _("set the corrective action due date"),
+                },
+            ),
+            "verified": (
+                ["correct_action"],
+                {"correct_action": _("Corrective Action")},
+                {"correct_action": _("describe the corrective action taken")},
+            ),
+            "closed": (
+                ["verification_date"],
+                {"verification_date": _("Verification")},
+                {"verification_date": _("verify the corrective action before closing")},
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        """Block the stage change while any required field is missing."""
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required, action_label, section_map=section_map, fix_map=fix_map,
+        )
+
     def action_in_progress(self):
+        for finding in self:
+            finding._od19_gate("in_progress", _("start correcting this finding"))
         self.write({"status": "in_progress"})
 
     def action_verify(self):
+        for finding in self:
+            finding._od19_gate("verified", _("verify this finding"))
         self.write({"status": "verified", "verification_date": fields.Date.today()})
 
     def action_close(self):
+        for finding in self:
+            finding._od19_gate("closed", _("close this finding"))
         self.write({"status": "closed", "close_date": fields.Date.today()})
 
     def action_open(self):
@@ -324,13 +411,13 @@ class IsoAuditFinding(models.Model):
             ]
         )
         for finding in due_findings:
-            summary = _("ข้อบกพร่องจากการตรวจสอบใกล้ครบกำหนด: %s") % finding.name
+            summary = _("Audit finding due soon: %s") % finding.name
             if finding._has_open_activity(summary):
                 continue
             days_left = (finding.due_date - today).days
             note = _(
-                "ข้อบกพร่อง '%(title)s' (การตรวจสอบ %(audit)s) ต้องแก้ไข "
-                "ภายใน %(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Finding '%(title)s' (Audit %(audit)s) must be resolved "
+                "within %(days)s day(s) (due date: %(due)s)"
             ) % {
                 "title": finding.name,
                 "audit": finding.audit_id.name,
@@ -350,13 +437,13 @@ class IsoAuditFinding(models.Model):
             ]
         )
         for finding in overdue_findings:
-            summary = _("ข้อบกพร่องจากการตรวจสอบเกินกำหนด: %s") % finding.name
+            summary = _("Audit finding overdue: %s") % finding.name
             if finding._has_open_activity(summary):
                 continue
             overdue_days = (today - finding.due_date).days
             note = _(
-                "ข้อบกพร่อง '%(title)s' (การตรวจสอบ %(audit)s) เกินกำหนดมาแล้ว "
-                "%(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Finding '%(title)s' (Audit %(audit)s) is %(days)s day(s) "
+                "overdue (due date: %(due)s)"
             ) % {
                 "title": finding.name,
                 "audit": finding.audit_id.name,

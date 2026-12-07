@@ -2,7 +2,7 @@
 id=acc-core
 title=บัญชีและการเงิน — แกนหลัก
 icon=💰
-sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN · Prepare Payments · เงินสดย่อย · ค่าธรรมเนียมธนาคาร · กระทบยอด · เงินล่วงหน้า · บังคับบัญชีวิเคราะห์
+sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN · Prepare Payments · เงินสดย่อย · ค่าธรรมเนียมธนาคาร · กระทบยอด · เงินล่วงหน้า · บังคับบัญชีวิเคราะห์ · ยกยอดปิดงวด (Bring Forward)
 -->
 
 <section class="part" id="acc-core">
@@ -29,6 +29,7 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
       <li><a href="#acc1-7">Accounting Reconcile UI</a></li>
       <li><a href="#acc1-8">Advance Payment</a></li>
       <li><a href="#acc1-9">Accounting Analytic Require</a></li>
+      <li><a href="#acc1-10">Bring Forward (ยกยอดปิดงวด)</a></li>
     </ol>
   </nav>
 
@@ -568,6 +569,59 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
   <div class="callout warn">
     ถ้าลงบัญชีไม่ได้พร้อมข้อความ “Analytic account is required…” ให้กลับไปเพิ่ม Analytic Distribution
     ในบรรทัดที่ระบบระบุ แล้วลงบัญชีอีกครั้ง
+  </div>
+
+  <!-- ================= acc1-10 ================= -->
+  <h3 class="mod" id="acc1-10"><span class="mtag">od19_accounting_bring_forward</span> ยกยอดปิดงวด (Bring Forward)</h3>
+  <p>
+    โมดูลนี้ใช้ <strong>ยกยอดคงเหลือ (Bring Forward) จากงวดก่อนเข้าสู่งวดใหม่</strong> ตอนปิดงวด —
+    ระบบจะ “รวมเอกสารต้นทาง” (ใบสำคัญจ่าย/รับ, สินทรัพย์, สต็อก ฯลฯ) มาคำนวณเป็นยอดยกมาแยกตามเป้าหมาย
+    แล้วสร้าง <strong>รายการบัญชีเปิดงวด (Opening Entry)</strong> ที่มียอดเดบิต = เครดิตเสมอ
+    ช่วยลดการกรอกเปิดงวดด้วยมือและกันยอดไม่ตรง
+  </p>
+
+  <h4>เมนู</h4>
+  <ul>
+    <li><span class="path">การบัญชี › Periodical Processing › Bring Forward</span> — ทะเบียนเอกสารยกยอดปิดงวด (ต้องมีกลุ่มผู้ใช้บัญชี)</li>
+  </ul>
+
+  <h4>ขั้นตอนปิดงวดยกยอด</h4>
+  <ol class="steps">
+    <li><span class="stitle">สร้างเอกสารยกยอด</span> กด <span class="pill">สร้าง</span> ระบุ <span class="pill">วันที่เอกสาร</span>, <span class="pill">สมุดบัญชี (Journal)</span>, <span class="pill">โหมด (Manual / Automatic)</span> และช่วงวันที่ <span class="pill">ตั้งแต่–ถึง</span></li>
+    <li><span class="stitle">รวมเอกสารต้นทาง</span> กด <span class="badge b-blue">Gather Documents</span> — ระบบรวบรวมเอกสารที่เกี่ยวข้อง (ใบสำคัญจ่าย/รับ, สินทรัพย์, สต็อก) เข้ามาเป็นบรรทัดเป้าหมาย</li>
+    <li><span class="stitle">คำนวณยอดยกมา</span> กด <span class="badge b-blue">Compute</span> — ระบบคำนวณยอดเดบิต/เครดิตเป้าหมายของแต่ละบรรทัด และแสดงผลต่าง (Difference)</li>
+    <li><span class="stitle">ตรวจความสมดุล</span> ตรวจว่ายอด <span class="pill">Difference</span> เป็นศูนย์ (เดบิต = เครดิต) ก่อนไปขั้นถัดไป</li>
+    <li><span class="stitle">ลงบัญชี</span> กด <span class="badge b-green">Post</span> — ระบบสร้างรายการบัญชีเปิดงวดตามยอดยกมา (สถานะเปลี่ยนเป็น Posted)</li>
+  </ol>
+
+  <h4>สถานะเอกสาร</h4>
+  <p>
+    <span class="badge b-gray">ร่าง (draft)</span> →
+    <span class="badge b-blue">คำนวณแล้ว (computed)</span> →
+    <span class="badge b-green">ลงบัญชีแล้ว (posted)</span>
+    · ยกเลิกได้เป็น <span class="badge b-red">cancelled</span>
+  </p>
+
+  <h4>ฟิลด์สำคัญ</h4>
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">เลขที่เอกสาร</span> / <span class="pill">ชื่อเอกสาร</span></td><td>รหัสและชื่อของเอกสารยกยอด</td></tr>
+      <tr><td><span class="pill">วันที่ (Date)</span></td><td>วันที่ของเอกสารยกยอด (วันที่เปิดงวดใหม่)</td></tr>
+      <tr><td><span class="pill">สมุดบัญชี (Journal)</span></td><td>สมุดบัญชีที่ใช้ลงรายการยกมา</td></tr>
+      <tr><td><span class="pill">โหมด (Mode)</span></td><td>Manual (กรอกเอง) / Automatic (คำนวณอัตโนมัติ)</td></tr>
+      <tr><td><span class="pill">ช่วงวันที่ (From/To)</span></td><td>ช่วงเอกสารต้นทางที่จะนำมายกยอด</td></tr>
+      <tr><td><span class="pill">รายการบัญชี (Move)</span></td><td>รายการบัญชีเปิดงวดที่ระบบสร้างหลังลงบัญชี</td></tr>
+      <tr><td><span class="pill">บรรทัดเป้าหมาย (Lines)</span></td><td>ยอดเดบิต/เครดิตเป้าหมายต่อบรรทัด + ปุ่มคำนวณ + ผลต่าง</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout note">
+    <strong>มุมมองหลายบริษัท:</strong> เอกสารยกยอดมีกฎความปลอดภัยแยกตามบริษัท (Multi-company) — เห็นเฉพาะเอกสารของบริษัทที่ตัวเองมีสิทธิ์
+  </div>
+  <div class="callout warn">
+    <strong>ข้อควรระวัง:</strong> ต้องมียอด “เดบิต = เครดิต” ในทุกบรรทัดเป้าหมายก่อนกด <span class="badge b-green">Post</span>
+    มิฉะนั้นระบบจะไม่ยอมให้ลงบัญชี — ให้กลับไปตรวจหรือแก้ยอดบรรทัดที่ผลต่างไม่เป็นศูนย์
   </div>
 
 </section>

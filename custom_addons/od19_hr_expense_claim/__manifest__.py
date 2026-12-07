@@ -2,7 +2,7 @@
 {
     "name": "OD19 HR - Expense Claim (ใบเบิกค่าใช้จ่ายรวมหลายรายการ)",
     "author": "OD19",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.7.1",
     "category": "Human Resources/Expenses",
     "summary": "หัวใบเบิกค่าใช้จ่ายรวมหลายรายการ + อนุมัติ 3 ชั้นที่หัวใบ",
     "depends": [
@@ -12,6 +12,7 @@
         "base_tier_validation_forward",
         "od19_hr_expense_thai",
         "od19_approval_center",
+        "od19_validation",
         "mail",
     ],
     "data": [
@@ -20,8 +21,11 @@
         "data/ir_sequence_data.xml",
         "data/tier_definition_data.xml",
         "data/approval_source_data.xml",
+        "report/od19_expense_claim_report.xml",
         "views/od19_expense_claim_views.xml",
+        "wizards/clear_claim_views.xml",
     ],
+    "icon": "/od19_hr_expense_claim/static/description/icon.svg",
     "installable": True,
     "application": False,
     "license": "LGPL-3",

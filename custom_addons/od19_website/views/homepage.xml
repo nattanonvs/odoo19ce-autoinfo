@@ -153,26 +153,29 @@
                         <div class="od19-section-title">
                             <h2>Featured Products</h2>
                             <div class="od19-divider"/>
-                            <p class="od19-pf-sub">Equipment our engineers rely on every day — across
-                               Industrial, Building and Terminal automation.</p>
+                            <p class="od19-pf-sub">Rare finds and crowd favourites our engineers rely
+                               on every day — across Industrial, Building and Terminal automation.</p>
                         </div>
-                        <t t-set="featured" t-value="[
-                            {'dept': 'Industrial', 'brand': 'Schneider Electric', 'name': 'Modicon M580',
-                             'img': 'home/featured-1.jpg'},
-                            {'dept': 'Building', 'brand': 'Siemens', 'name': 'Desigo CC',
-                             'img': 'home/featured-2.jpg'},
-                            {'dept': 'Terminal', 'brand': 'Emerson', 'name': 'Fusion 4 MSC-L',
-                             'img': 'home/featured-3.jpg'},
-                            {'dept': 'Terminal', 'brand': 'Honeywell Enraf', 'name': 'Servo Gauge 854 ATG',
-                             'img': 'home/featured-4.jpg'}
-                        ]"/>
+                        <t t-set="all_products" t-value="website.od19_products()"/>
+                        <t t-set="featured" t-value="([p for p in all_products if p.get('tag') == 'rare'][:4] + [p for p in all_products if p.get('tag') == 'popular'][:4])"/>
+                        <!-- Same label resolution as the catalog card: prefer the
+                             product-group label, fall back to the domain name. -->
+                        <t t-set="featured_group_labels" t-value="website.od19_group_labels()"/>
+                        <t t-set="featured_dept_labels" t-value="{'industrial': 'Industrial', 'building': 'Building', 'terminal': 'Terminal'}"/>
                         <div class="od19-pf-grid">
                             <t t-foreach="featured" t-as="f">
+                                <t t-set="ftag" t-value="f.get('tag')"/>
                                 <a href="/products" class="od19-pf-card od19-pc-reveal">
                                     <div class="od19-pf-media">
-                                        <img t-att-src="'/od19_website/static/src/img/' + f['img']"
+                                        <img t-att-src="'/od19_website/static/src/img/products/' + f['img']"
                                              t-att-alt="f['name']" loading="lazy"/>
-                                        <span class="od19-pc-chip" t-esc="f['dept']"/>
+                                        <span class="od19-pc-chip" t-esc="featured_group_labels.get(f.get('group')) or featured_dept_labels.get(f['dept'])"/>
+                                        <span t-if="ftag == 'popular'" class="od19-pc-tag od19-pc-tag-popular">
+                                            <i class="fa fa-fire" aria-hidden="true"/> Popular
+                                        </span>
+                                        <span t-if="ftag == 'rare'" class="od19-pc-tag od19-pc-tag-rare">
+                                            <i class="fa fa-diamond" aria-hidden="true"/> Rare find
+                                        </span>
                                     </div>
                                     <div class="od19-pf-body">
                                         <span class="od19-pc-brand" t-esc="f['brand']"/>
@@ -184,6 +187,9 @@
                         </div>
                         <div class="od19-pf-more">
                             <a href="/products" class="btn btn-hero">Explore Full Catalog <i class="fa fa-arrow-right"/></a>
+                            <a href="/knowledge" class="btn btn-outline-primary">
+                                Knowledge Centre <i class="fa fa-graduation-cap"/>
+                            </a>
                         </div>
                     </div>
                 </section>

@@ -57,6 +57,19 @@ def _generate_self_signed_certificate():
     return key_pem, certificate.public_bytes(serialization.Encoding.PEM)
 
 
+def _disable_external_86_4(company):
+    """Switch off the optional OD19 Section 86/4 enforcer for a test company.
+
+    ``od19_thai_tax_reports`` (installed in the shared database, but not a
+    dependency of this module) refuses to post a customer invoice whose buyer
+    carries a VAT number while ``od19_enforce_86_4_validation`` is on. These
+    e-Tax tests deliberately post VAT-registered buyers, so the enforcer is
+    turned off inside the rolled-back test transaction when the field exists.
+    """
+    if "od19_enforce_86_4_validation" in company._fields:
+        company.od19_enforce_86_4_validation = False
+
+
 @tagged("post_install", "-at_install")
 class TestOd19EtaxDocument(AccountTestInvoicingCommon):
 
@@ -78,6 +91,7 @@ class TestOd19EtaxDocument(AccountTestInvoicingCommon):
         # CancellationNote profile requires ``SpecifiedTaxRegistration`` on the
         # seller and the invoicer parties.
         cls.company.vat = "0105558000014"
+        _disable_external_86_4(cls.company)
 
     @classmethod
     def setup_independent_user(cls):
@@ -104,6 +118,9 @@ class TestOd19EtaxDocument(AccountTestInvoicingCommon):
     def _create_document(self, move_type="out_invoice", document_type="tax_invoice",
                          post=True):
         invoice = self._create_invoice(move_type=move_type, post=post)
+        # A full tax invoice / note reports the buyer's tax registration, so the
+        # customer must be VAT registered (OD19 Validation Standard §6).
+        invoice.partner_id.vat = "0105558000014"
         return self.env["od19.etax.document"].create({
             "move_id": invoice.id,
             "document_type": document_type,
@@ -150,6 +167,9 @@ class TestOd19EtaxDocument(AccountTestInvoicingCommon):
     def test_debit_note_type_code(self):
         """A debit note (ใบเพิ่มหนี้) reports UN/ECE 1001 code 80."""
         move = self._create_note_move("dn")
+        # A full debit note reports the buyer's tax registration (OD19
+        # Validation Standard §6), so the customer must be VAT registered.
+        move.partner_id.vat = "0105558000014"
         self.assertEqual(move._od19_etax_default_type(), "debit_credit_note")
         document = self.env["od19.etax.document"].create({
             "move_id": move.id,
@@ -240,6 +260,10 @@ class TestOd19EtaxDocument(AccountTestInvoicingCommon):
         """Every offered family must build XSD-valid XML."""
         for document_type in dict(namespaces.DOCUMENT_TYPE_SELECTION):
             invoice = self._create_invoice(move_type="out_invoice")
+            # The families that report the buyer require its tax registration
+            # (OD19 Validation Standard §6); the abbreviated/cancellation
+            # profiles do not, but a VAT customer is valid for those too.
+            invoice.partner_id.vat = "0105558000014"
             document = self.env["od19.etax.document"].create({
                 "move_id": invoice.id,
                 "document_type": document_type,

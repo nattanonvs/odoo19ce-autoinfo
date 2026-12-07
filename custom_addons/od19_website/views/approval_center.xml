@@ -35,7 +35,7 @@
                                           t-esc="row['age_days']"/>
                                 </td>
                                 <td class="text-end">
-                                    <a t-att-href="row['url']" target="_blank"
+                                    <a t-att-href="row['url']" target="_blank" rel="noopener"
                                        class="btn btn-sm btn-outline-primary">
                                         <i class="fa fa-external-link"/> เปิด
                                     </a>

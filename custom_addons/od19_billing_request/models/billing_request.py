@@ -10,15 +10,20 @@ _ACTIVE_REQUEST_STATES = ("draft", "submitted", "invoiced")
 class Od19BillingRequest(models.Model):
     _name = "od19.billing.request"
     _description = "OD19 Billing Request"
-    _inherit = ["mail.thread", "mail.activity.mixin", "od19.document.pull.mixin"]
+    _inherit = [
+        "mail.thread",
+        "mail.activity.mixin",
+        "od19.document.pull.mixin",
+        "od19.validation.mixin",
+    ]
     _order = "date_request desc, id desc"
 
     name = fields.Char(
-        string="Number / เลขที่คำขอ", default="/", copy=False, readonly=True
+        string="Number", default="/", copy=False, readonly=True
     )
     direction = fields.Selection(
-        [("ar", "AR - ลูกหนี้ / Customer"), ("ap", "AP - เจ้าหนี้ / Vendor")],
-        string="Direction / ทิศทาง",
+        [("ar", "Customer"), ("ap", "Vendor")],
+        string="Direction",
         required=True,
         default="ar",
         tracking=True,
@@ -31,37 +36,37 @@ class Od19BillingRequest(models.Model):
             ("rejected", "Rejected"),
             ("cancelled", "Cancelled"),
         ],
-        string="Status / สถานะ",
+        string="Status",
         default="draft",
         required=True,
         copy=False,
         tracking=True,
     )
     date_request = fields.Date(
-        string="Request Date / วันที่แจ้ง",
+        string="Request Date",
         default=fields.Date.context_today,
         required=True,
     )
-    note = fields.Text(string="Note / หมายเหตุ")
+    note = fields.Text(string="Note")
 
     # --- ผู้แจ้ง ---
     requested_by_id = fields.Many2one(
         "res.users",
-        string="Requested By / ผู้แจ้ง",
+        string="Requested By",
         default=lambda self: self.env.user,
         required=True,
         tracking=True,
     )
     requested_employee_id = fields.Many2one(
         "hr.employee",
-        string="Requested Employee / พนักงานผู้แจ้ง",
+        string="Requested Employee",
         compute="_compute_requester_info",
         store=True,
         readonly=False,
     )
     department_id = fields.Many2one(
         "hr.department",
-        string="Department / แผนก",
+        string="Department",
         compute="_compute_requester_info",
         store=True,
         readonly=False,
@@ -76,7 +81,7 @@ class Od19BillingRequest(models.Model):
     # in the chatter through ``origin_model``/``partner_id`` instead.
     origin_ref = fields.Reference(
         selection="_selection_origin_ref",
-        string="Origin / เอกสารต้นทาง",
+        string="Origin",
     )
     origin_model = fields.Char(
         string="Origin Model",
@@ -85,7 +90,7 @@ class Od19BillingRequest(models.Model):
     )
     partner_id = fields.Many2one(
         "res.partner",
-        string="Partner / คู่ค้า",
+        string="Partner",
         compute="_compute_origin_info",
         store=True,
         readonly=False,
@@ -107,15 +112,15 @@ class Od19BillingRequest(models.Model):
     )
     target_move_id = fields.Many2one(
         "account.move",
-        string="Target Invoice/Bill / เอกสารปลายทาง",
+        string="Target Invoice/Bill",
         readonly=True,
         copy=False,
     )
 
     # --- นโยบาย AR ---
     ar_billing_mode = fields.Selection(
-        [("direct", "Direct / ออกบิลเลย"), ("two_step", "Two Step / วางบิลก่อน")],
-        string="AR Billing Mode / โหมดวางบิล AR",
+        [("direct", "Direct"), ("two_step", "Two Step")],
+        string="AR Billing Mode",
         compute="_compute_ar_billing_mode",
         store=True,
         readonly=False,
@@ -123,19 +128,19 @@ class Od19BillingRequest(models.Model):
 
     # --- ต้นฉบับจริง (AP) ---
     original_received = fields.Boolean(
-        string="Original Document Received / รับต้นฉบับจริงแล้ว", tracking=True
+        string="Original Document Received", tracking=True
     )
-    original_received_date = fields.Date(string="Original Received Date / วันที่รับต้นฉบับ")
+    original_received_date = fields.Date(string="Original Received Date")
     original_received_by_id = fields.Many2one(
-        "res.users", string="Original Received By / ผู้รับต้นฉบับ"
+        "res.users", string="Original Received By"
     )
 
-    reject_reason = fields.Text(string="Reject Reason / เหตุผลที่ตีกลับ")
+    reject_reason = fields.Text(string="Reject Reason")
     line_ids = fields.One2many(
-        "od19.billing.request.line", "request_id", string="Lines / รายการ"
+        "od19.billing.request.line", "request_id", string="Lines"
     )
     evidence_ids = fields.One2many(
-        "od19.billing.evidence", "billing_request_id", string="Evidence / หลักฐาน"
+        "od19.billing.evidence", "billing_request_id", string="Evidence"
     )
     evidence_ok = fields.Boolean(
         string="Evidence Ready", compute="_compute_evidence_ok"
@@ -147,9 +152,9 @@ class Od19BillingRequest(models.Model):
     @api.model
     def _selection_origin_ref(self):
         return [
-            ("stock.picking", _("Transfer / ใบรับ-ส่งสินค้า")),
-            ("sale.order", _("Sale Order / ใบสั่งขาย")),
-            ("purchase.order", _("Purchase Order / ใบสั่งซื้อ")),
+            ("stock.picking", _("Transfer")),
+            ("sale.order", _("Sale Order")),
+            ("purchase.order", _("Purchase Order")),
         ]
 
     @api.model
@@ -301,12 +306,12 @@ class Od19BillingRequest(models.Model):
             return [
                 {
                     "model": "purchase.order",
-                    "label": _("Purchase Order / ใบสั่งซื้อ"),
+                    "label": _("Purchase Order"),
                     "domain": partner_domain + [("state", "in", ("purchase", "done"))],
                 },
                 {
                     "model": "stock.picking",
-                    "label": _("Receipt / ใบรับของ"),
+                    "label": _("Receipt"),
                     "domain": partner_domain
                     + [("picking_type_code", "=", "incoming"), ("state", "=", "done")],
                 },
@@ -314,12 +319,12 @@ class Od19BillingRequest(models.Model):
         return [
             {
                 "model": "sale.order",
-                "label": _("Sale Order / ใบสั่งขาย"),
+                "label": _("Sale Order"),
                 "domain": partner_domain + [("state", "=", "sale")],
             },
             {
                 "model": "stock.picking",
-                "label": _("Delivery / ใบส่งของ"),
+                "label": _("Delivery"),
                 "domain": partner_domain
                 + [("picking_type_code", "=", "outgoing"), ("state", "=", "done")],
             },
@@ -478,15 +483,24 @@ class Od19BillingRequest(models.Model):
     # ------------------------------------------------------------------
     # Flow
     # ------------------------------------------------------------------
+    def _od19_state_label(self):
+        """Human label of the current status, for actionable messages."""
+        self.ensure_one()
+        return dict(self._fields["state"].selection).get(self.state, self.state)
+
     def action_submit(self):
         for request in self:
             if request.state != "draft":
-                raise UserError(
-                    _("Only a draft request can be submitted (state: %s).")
-                    % request.state
-                )
-            if not request.line_ids:
-                raise UserError(_("Add at least one line before submitting."))
+                raise UserError(_(
+                    "Cannot submit this request because it is %(state)s. "
+                    "Only draft requests can be submitted."
+                ) % {"state": request._od19_state_label()})
+            request._od19_require(
+                ["line_ids"],
+                _("submit this request"),
+                section_map={"line_ids": _("Billing Request")},
+                fix_map={"line_ids": _("add at least one billing line")},
+            )
             request._od19_check_evidence_before_submit()
             request.state = "submitted"
             request._od19_notify_accounting()
@@ -495,14 +509,21 @@ class Od19BillingRequest(models.Model):
     def action_reject(self):
         for request in self:
             if request.state != "submitted":
-                raise UserError(_("Only a submitted request can be rejected."))
+                raise UserError(_(
+                    "Cannot reject this request because it is %(state)s. "
+                    "Only submitted requests can be rejected."
+                ) % {"state": request._od19_state_label()})
             request.state = "rejected"
         return True
 
     def action_reset_draft(self):
         for request in self:
             if request.state not in ("rejected", "cancelled"):
-                raise UserError(_("Only rejected/cancelled requests can be reset."))
+                raise UserError(_(
+                    "Cannot reset this request to draft because it is "
+                    "%(state)s. Only rejected or cancelled requests can be "
+                    "reset."
+                ) % {"state": request._od19_state_label()})
             request.reject_reason = False
             request.state = "draft"
         return True
@@ -510,7 +531,10 @@ class Od19BillingRequest(models.Model):
     def action_cancel(self):
         for request in self:
             if request.state == "invoiced":
-                raise UserError(_("An invoiced request cannot be cancelled."))
+                raise UserError(_(
+                    "Cannot cancel this request because it is %(state)s. "
+                    "Invoiced requests cannot be cancelled."
+                ) % {"state": request._od19_state_label()})
             request.state = "cancelled"
         return True
 
@@ -518,13 +542,12 @@ class Od19BillingRequest(models.Model):
         self.ensure_one()
         if self.direction == "ar" and self.company_id.od19_ar_require_evidence:
             if not self.evidence_ok:
-                raise UserError(
-                    _(
-                        "AR requires at least one verified evidence "
-                        "(delivery note / customer PO / service report) "
-                        "before submitting."
-                    )
-                )
+                raise UserError(_(
+                    "Cannot submit this request because no verified "
+                    "supporting document is attached. Go to Evidence \u203a "
+                    "Evidence, then verify at least one delivery note, "
+                    "customer PO or service report and try again."
+                ))
         return True
 
     def _od19_notify_accounting(self):
@@ -540,7 +563,7 @@ class Od19BillingRequest(models.Model):
                 date_deadline=fields.Date.context_today(self),
                 summary=_("Billing Request %s awaiting billing") % self.name,
                 note=_(
-                    "คำขอเปิดบิล %(name)s (%(direction)s) รอการออกบิลโดยบัญชี"
+                    "Billing Request %(name)s (%(direction)s) awaiting billing by the accounting team"
                 )
                 % {"name": self.name, "direction": self.direction.upper()},
                 user_id=user.id,
@@ -559,15 +582,28 @@ class Od19BillingRequest(models.Model):
         )
         self.invalidate_recordset(["state", "target_move_id"])
         if self.state != "submitted":
-            raise UserError(
-                _("Only a submitted request can be billed (state: %s).") % self.state
-            )
+            raise UserError(_(
+                "Cannot create the document because this request is "
+                "%(state)s. Only submitted requests can be billed."
+            ) % {"state": self._od19_state_label()})
         if self.target_move_id:
-            raise UserError(_("This request already has a target document."))
-        if not self.line_ids:
-            raise UserError(_("Add at least one line before creating the document."))
-        if not self.partner_id:
-            raise UserError(_("Please set the partner before creating the document."))
+            raise UserError(_(
+                "Cannot create the document because this request already has "
+                "a target document (%(target)s). Open it instead of creating "
+                "a new one."
+            ) % {"target": self.target_move_id.display_name})
+        self._od19_require(
+            ["line_ids", "partner_id"],
+            _("create the document"),
+            section_map={
+                "line_ids": _("Billing Request"),
+                "partner_id": _("Billing Request"),
+            },
+            fix_map={
+                "line_ids": _("add at least one billing line"),
+                "partner_id": _("select the customer or vendor"),
+            },
+        )
         self._od19_check_before_create_document()
         move = self._od19_build_move()
         # Link target lines *before* flagging the request as invoiced so a
@@ -580,19 +616,17 @@ class Od19BillingRequest(models.Model):
         self.ensure_one()
         if self.direction == "ap":
             if self.company_id.od19_ap_require_original and not self.original_received:
-                raise UserError(
-                    _(
-                        "ยังไม่ได้รับต้นฉบับเอกสาร — กรุณาระบุ 'รับต้นฉบับจริงแล้ว' "
-                        "ก่อนออกบิล"
-                    )
-                )
+                raise UserError(_(
+                    "Cannot create the bill because the original vendor "
+                    "document has not been received. Go to AP Original \u203a "
+                    "Original Document Received, then tick it and try again."
+                ))
             if not self.evidence_ok:
-                raise UserError(
-                    _(
-                        "AP requires at least one verified evidence "
-                        "(vendor tax invoice / invoice) before creating the bill."
-                    )
-                )
+                raise UserError(_(
+                    "Cannot create the bill because no verified evidence is "
+                    "attached. Go to Evidence \u203a Evidence, then verify the "
+                    "vendor tax invoice or invoice and try again."
+                ))
         return True
 
     def _od19_build_move(self):

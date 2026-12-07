@@ -617,9 +617,15 @@ header .o_navlink_background .oi-search {
 }
 .od19-pc-hero-stats {
     display: flex;
-    gap: 46px;
+    gap: 16px 18px;
     margin-bottom: 34px;
     flex-wrap: wrap;
+}
+.od19-pc-stat {
+    padding: 14px 24px;
+    border-radius: 16px;
+    min-width: 148px;
+    text-align: center;
 }
 .od19-pc-stat strong {
     display: block;
@@ -1082,7 +1088,8 @@ header .o_navlink_background .oi-search {
 
 @media (max-width: 768px) {
     .od19-pc-hero h1 { font-size: 2.1rem; }
-    .od19-pc-hero-stats { gap: 28px; }
+    .od19-pc-hero-stats { gap: 12px; }
+    .od19-pc-stat { min-width: 132px; padding: 12px 18px; }
     .od19-pc-dept-head { gap: 14px; }
     .od19-pc-dept-index { font-size: 1.9rem; }
     .od19-pc-cta-box { padding: 32px 26px; }
@@ -1928,7 +1935,13 @@ header .o_navlink_background .oi-search {
     gap: 10px 30px;
     font-size: 0.92rem;
 }
-.od19-hero-facts li { display: inline-flex; align-items: center; gap: 8px; }
+.od19-hero-facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 15px;
+    border-radius: 30px;
+}
 .od19-hero-facts i { color: var(--od19-secondary); }
 
 .od19-split { padding: 72px 0; }
@@ -3256,5 +3269,613 @@ a.od19-room-tile:focus {
     border-left: 4px solid var(--od19-secondary);
     padding-left: 10px;
     margin: 6px 0 14px;
+}
+
+/* ============================================================
+   Product catalog — Popular / Rare spotlight
+   ============================================================ */
+/* Individual cards can be hidden by the spotlight (tag) filter */
+.od19-pc-card.od19-pc-hidden { display: none; }
+
+.od19-pc-tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 30px;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 16px rgba(42, 26, 26, 0.22);
+}
+.od19-pc-tag-popular {
+    background: linear-gradient(135deg, rgba(243, 146, 0, 0.96), rgba(255, 180, 60, 0.96));
+    box-shadow: 0 6px 16px rgba(243, 146, 0, 0.38);
+}
+.od19-pc-tag-rare {
+    background: linear-gradient(135deg, rgba(59, 69, 83, 0.96), rgba(124, 133, 146, 0.96));
+    box-shadow: 0 6px 16px rgba(59, 69, 83, 0.38);
+}
+
+/* Spotlight row inside the sticky filter bar */
+.od19-pc-filter-spotlight {
+    align-items: center;
+    padding-top: 0;
+    border-top: 1px solid #f0e6e6;
+    margin-top: -2px;
+}
+.od19-pc-filter-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #b3a3a3;
+    margin-right: 4px;
+}
+.od19-pc-pill-popular:hover { border-color: var(--od19-secondary); color: #d97f00; }
+.od19-pc-pill-popular.active {
+    background: linear-gradient(135deg, #f39200, #ffb43c);
+    border-color: #f39200;
+    box-shadow: 0 8px 20px rgba(243, 146, 0, 0.32);
+}
+.od19-pc-pill-rare:hover { border-color: #6b7480; color: #4a5361; }
+.od19-pc-pill-rare.active {
+    background: linear-gradient(135deg, #3b4553, #6b7480);
+    border-color: #6b7480;
+    box-shadow: 0 8px 20px rgba(59, 69, 83, 0.32);
+}
+
+/* ============================================================
+   About — detailed growth timeline
+   ============================================================ */
+.od19-tl-item {
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.74));
+    border: 1px solid rgba(158, 36, 36, 0.10);
+    border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                0 8px 22px rgba(42, 26, 26, 0.06);
+}
+.od19-tl-item::before { top: 18px; }
+.od19-tl-points {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 7px;
+}
+.od19-tl-points li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 0.88rem;
+    color: #6f6565;
+    line-height: 1.5;
+}
+.od19-tl-points li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--od19-secondary);
+    box-shadow: 0 0 0 3px rgba(243, 146, 0, 0.16);
+}
+
+/* ============================================================
+   Liquid Glass layer
+   Gloss + translucency + light motion.
+   Only transform / opacity are animated (GPU-friendly) and every
+   new animation is disabled under prefers-reduced-motion.
+   ============================================================ */
+#top_header {
+    background: linear-gradient(135deg,
+                rgba(107, 21, 21, 0.86) 0%,
+                rgba(158, 36, 36, 0.78) 52%,
+                rgba(138, 31, 31, 0.86) 100%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
+                0 8px 30px rgba(107, 21, 21, 0.30);
+}
+.od19-pc-filter {
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+}
+
+/* Glass panels sitting on the dark hero — where translucency shows best */
+.od19-pc-hero-stats .od19-pc-stat,
+.od19-hero-facts li {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    backdrop-filter: blur(8px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.od19-eyebrow {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+/* Glassy specular sheen baked into the light cards (static, cheap) */
+.od19-pc-card,
+.od19-cap-card,
+.od19-service-card,
+.od19-portal-card,
+.od19-contact-card,
+.od19-value,
+.od19-pc-cta-box,
+.od19-day-card,
+.od19-booking-panel {
+    background-image:
+        radial-gradient(130% 90% at 14% -10%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 58%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.80));
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                inset 0 -1px 0 rgba(158, 36, 36, 0.05),
+                0 12px 32px rgba(42, 26, 26, 0.08);
+}
+.od19-pc-card:hover,
+.od19-cap-card:hover,
+.od19-service-card:hover,
+.od19-portal-card:hover {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1),
+                0 22px 48px rgba(42, 26, 26, 0.14);
+}
+
+/* Hover gloss sweep on the product cards (transform only) */
+.od19-pc-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 42%,
+                rgba(255, 255, 255, 0.5) 50%, transparent 58%);
+    transform: translateX(-130%);
+    opacity: 0;
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+.od19-pc-card:hover::after {
+    transform: translateX(130%);
+    opacity: 1;
+}
+
+/* Slow ambient light drift behind the heroes (transform only) */
+.od19-page-hero::after,
+.od19-hero::after {
+    content: "";
+    position: absolute;
+    inset: -30% -15%;
+    background: radial-gradient(600px 300px at 70% 30%, rgba(255, 255, 255, 0.10), transparent 70%);
+    transform: translate3d(-6%, 0, 0);
+    animation: od19-ambient 14s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+@keyframes od19-ambient {
+    0%, 100% { transform: translate3d(-6%, 0, 0); }
+    50% { transform: translate3d(6%, 3%, 0); }
+}
+.od19-page-hero,
+.od19-hero {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .od19-page-hero::after,
+    .od19-hero::after { animation: none; }
+    .od19-pc-card::after { display: none; }
+}
+
+/* ============================================================
+   Knowledge Centre (/knowledge)
+   A learning hub that mirrors the catalog's gloss-and-glass
+   language so both pages feel like the same product.
+   ============================================================ */
+.od19-kb {
+    background: #fbfaf9;
+}
+
+/* ---------- Hero ---------- */
+.od19-kb-hero {
+    position: relative;
+    background-color: #1c0f0f;
+    background-image:
+        linear-gradient(115deg, rgba(26, 15, 15, 0.94) 0%, rgba(122, 27, 27, 0.86) 55%, rgba(158, 36, 36, 0.72) 100%),
+        url('/od19_website/static/src/img/misc/hero-circuit.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    padding: 96px 0 84px;
+    overflow: hidden;
+}
+.od19-kb-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 82% 18%, rgba(243, 146, 0, 0.22), transparent 42%),
+        linear-gradient(180deg, transparent 60%, rgba(28, 15, 15, 0.55));
+    pointer-events: none;
+}
+.od19-kb-hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+}
+.od19-kb-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #ffd9a8;
+    border: 1px solid rgba(243, 146, 0, 0.5);
+    border-radius: 30px;
+    padding: 6px 18px;
+    margin-bottom: 22px;
+    background: rgba(243, 146, 0, 0.08);
+}
+.od19-kb-hero h1 {
+    font-size: 3.1rem;
+    font-weight: 800;
+    line-height: 1.12;
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
+}
+.od19-kb-hl {
+    background: linear-gradient(90deg, #f39200, #ffcf7a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.od19-kb-sub {
+    font-size: 1.05rem;
+    color: var(--od19-gray);
+    max-width: 640px;
+    margin-bottom: 32px;
+}
+.od19-kb-hero .od19-kb-sub {
+    font-size: 1.15rem;
+    color: #fff;
+    opacity: 0.9;
+}
+.od19-kb-hero-stats {
+    display: flex;
+    gap: 46px;
+    margin-bottom: 34px;
+    flex-wrap: wrap;
+}
+.od19-kb-stat strong {
+    display: block;
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+}
+.od19-kb-stat span {
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.72;
+}
+.od19-kb-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #f39200;
+    color: #fff !important;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 10px 26px rgba(243, 146, 0, 0.32);
+}
+.od19-kb-hero-btn:hover {
+    background: #d98200;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(243, 146, 0, 0.4);
+}
+
+/* ---------- Sections ---------- */
+.od19-kb-section {
+    padding: 80px 0;
+}
+.od19-kb-section.od19-kb-alt {
+    background: #ffffff;
+    border-top: 1px solid #f2eaea;
+    border-bottom: 1px solid #f2eaea;
+}
+
+/* ---------- Topic cards ---------- */
+.od19-kb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 26px;
+}
+.od19-kb-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 26px 24px;
+    border-radius: 18px;
+    overflow: hidden;
+}
+.od19-kb-card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+.od19-kb-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    color: #fff;
+    background: linear-gradient(140deg, var(--od19-primary) 0%, var(--od19-primary-dark) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                0 8px 18px rgba(158, 36, 36, 0.28);
+}
+.od19-kb-icon i {
+    font-size: 1.4rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+.od19-kb-dept-chip {
+    display: inline-block;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--od19-primary);
+    background: rgba(158, 36, 36, 0.08);
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin-bottom: 6px;
+}
+.od19-kb-card h3 {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--od19-dark);
+    margin: 0;
+}
+.od19-kb-summary {
+    color: var(--od19-gray);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 16px;
+}
+.od19-kb-points {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+.od19-kb-points li {
+    display: flex;
+    gap: 9px;
+    font-size: 0.9rem;
+    color: #5b4a4a;
+    line-height: 1.5;
+}
+.od19-kb-points i {
+    color: var(--od19-secondary);
+    margin-top: 3px;
+}
+.od19-kb-card-links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(158, 36, 36, 0.08);
+}
+.od19-kb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--od19-primary);
+    text-decoration: none;
+}
+.od19-kb-link i { transition: transform 0.2s ease; }
+.od19-kb-link:hover { color: var(--od19-secondary); }
+.od19-kb-link:hover i { transform: translateX(4px); }
+.od19-kb-link-alt { color: #7b6a6a; }
+
+/* ---------- FAQ ---------- */
+.od19-kb-faq {
+    max-width: 860px;
+    margin: 0 auto;
+    display: grid;
+    gap: 14px;
+}
+.od19-kb-faq-item {
+    border-radius: 14px;
+    overflow: hidden;
+}
+.od19-kb-faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-weight: 700;
+    color: var(--od19-dark);
+}
+.od19-kb-faq-item summary::-webkit-details-marker { display: none; }
+.od19-kb-faq-item summary i {
+    color: var(--od19-primary);
+    transition: transform 0.25s ease;
+}
+.od19-kb-faq-item[open] summary i { transform: rotate(45deg); }
+.od19-kb-faq-answer {
+    padding: 0 22px 20px;
+}
+.od19-kb-faq-answer p {
+    margin: 0;
+    color: var(--od19-gray);
+    line-height: 1.65;
+}
+
+/* ---------- CTA ---------- */
+.od19-kb-cta {
+    padding: 0 0 90px;
+}
+.od19-kb-cta-box {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 40px 44px;
+    border-radius: 22px;
+    color: #fff;
+    background: linear-gradient(120deg, rgba(107, 21, 21, 0.98) 0%,
+                rgba(158, 36, 36, 0.94) 58%, rgba(243, 146, 0, 0.9) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                0 22px 48px rgba(107, 21, 21, 0.3);
+}
+.od19-kb-cta-box h2 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    margin: 0 0 8px;
+    color: #fff;
+}
+.od19-kb-cta-box p {
+    margin: 0;
+    opacity: 0.92;
+}
+.od19-kb-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 767.98px) {
+    .od19-kb-hero { padding: 72px 0 60px; }
+    .od19-kb-hero h1 { font-size: 2rem; }
+    .od19-kb-hero-stats { gap: 28px; }
+    .od19-kb-section { padding: 56px 0; }
+    .od19-kb-cta-box { padding: 30px 26px; }
+    .od19-kb-cta-box h2 { font-size: 1.4rem; }
+}
+
+/* ============================================================
+   Liquid Crystal Gloss & Glass — extended layer
+   Faceted crystal sheen on the dark heroes and a polished glass
+   surface on the knowledge cards / FAQ / CTA.  Only static
+   gradients here; all motion stays transform/opacity and is
+   disabled under prefers-reduced-motion.
+   ============================================================ */
+
+/* Faceted crystal sheen over the brand heroes. */
+.od19-pc-hero::before,
+.od19-page-hero::before,
+.od19-kb-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(118deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 24%),
+        linear-gradient(300deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 28%),
+        conic-gradient(from 205deg at 76% 34%,
+            rgba(255, 255, 255, 0.12),
+            rgba(255, 255, 255, 0) 30%,
+            rgba(243, 146, 0, 0.12) 52%,
+            rgba(255, 255, 255, 0) 74%);
+}
+
+/* Glass surfaces: knowledge cards, FAQ rows and the CTA panel. */
+.od19-kb-card,
+.od19-kb-faq-item {
+    background-image:
+        radial-gradient(130% 90% at 14% -10%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 58%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.82));
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                inset 0 -1px 0 rgba(158, 36, 36, 0.05),
+                0 12px 32px rgba(42, 26, 26, 0.08);
+}
+.od19-kb-card:hover,
+.od19-kb-faq-item:hover {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1),
+                0 20px 44px rgba(42, 26, 26, 0.14);
+}
+
+/* Crystal facet corner inside each knowledge card (static). */
+.od19-kb-card::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    right: -30%;
+    width: 70%;
+    height: 90%;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(243, 146, 0, 0.1), rgba(255, 255, 255, 0) 70%);
+    transform: rotate(12deg);
+}
+
+/* Hover gloss sweep across the knowledge cards (transform only). */
+.od19-kb-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 42%,
+                rgba(255, 255, 255, 0.55) 50%, transparent 58%);
+    transform: translateX(-130%);
+    opacity: 0;
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+.od19-kb-card:hover::after {
+    transform: translateX(130%);
+    opacity: 1;
+}
+.od19-kb-card > * { position: relative; z-index: 3; }
+
+/* Gloss sheen across the CTA panel (static, sits under the content). */
+.od19-kb-cta-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%,
+                rgba(255, 255, 255, 0) 45%);
+}
+.od19-kb-cta-box > * { position: relative; z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+    .od19-kb-card::after { display: none; }
 }
 

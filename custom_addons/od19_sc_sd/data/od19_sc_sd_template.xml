@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ลบโหนด Service Designer ที่เคยซ้ำในเทมเพลต (ย้ายไปเป็นเมนูกลางอันเดียวแล้ว)
+             noupdate="1" ไม่ลบ record ที่ถูกถอดออกจาก XML ให้เอง จึงต้องสั่ง delete ชัดเจน -->
+        <delete model="od19.sc.menu.node" id="menu_sd_designer"/>
+
+        <!-- ============================================================ -->
+        <!-- Template 02 (SD) — หัวเทมเพลต                                  -->
+        <!-- ============================================================ -->
+        <record id="template_sd_02" model="od19.sc.template">
+            <field name="name">SD Service Desk &amp; Ticket Resolution Monitoring</field>
+            <field name="code">SD-02</field>
+            <field name="department">SD</field>
+            <field name="header_title">SD Service Desk &amp; Ticket Resolution Monitoring</field>
+            <field name="header_subtitle">ศูนย์รับเรื่องและติดตามการแก้ไขปัญหาบริการ (แผนก SD)</field>
+            <field name="sequence">20</field>
+            <field name="note">เทมเพลต 02 ของ AutoInfo Service Center (ASC) สำหรับแผนก SD (Service Desk) — รับเรื่องและติดตามการแก้ไขปัญหาบริการ โดยใช้โมเดลมาตรฐาน helpdesk.ticket (OCA) ปรับแต่งเพิ่มได้จากหน้าจอ Designer</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ① เมนู — จำนวน / ชื่อ / กลุ่มหลัก–ย่อย                          -->
+        <!-- ============================================================ -->
+
+        <!-- กลุ่มหลัก -->
+        <record id="menu_sd_service" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="name">SD Service Desk</field>
+            <field name="sequence">10</field>
+            <field name="menu_type">group</field>
+        </record>
+        <record id="menu_resolution" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="name">Resolution Monitoring</field>
+            <field name="sequence">20</field>
+            <field name="menu_type">group</field>
+        </record>
+        <!-- กลุ่มย่อยของ SD Service Desk -->
+        <record id="menu_sd_tickets" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="parent_id" ref="menu_sd_service"/>
+            <field name="name">Tickets</field>
+            <field name="sequence">10</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">helpdesk.ticket</field>
+            <field name="view_mode">list,kanban,form</field>
+        </record>
+        <record id="menu_sd_teams" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="parent_id" ref="menu_sd_service"/>
+            <field name="name">Teams</field>
+            <field name="sequence">20</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">helpdesk.ticket.team</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="menu_sd_categories" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="parent_id" ref="menu_sd_service"/>
+            <field name="name">Categories</field>
+            <field name="sequence">30</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">helpdesk.ticket.category</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- กลุ่มย่อยของ Resolution Monitoring -->
+        <record id="menu_rm_all" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="parent_id" ref="menu_resolution"/>
+            <field name="name">All Tickets</field>
+            <field name="sequence">10</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">helpdesk.ticket</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="menu_rm_customers" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="parent_id" ref="menu_resolution"/>
+            <field name="name">Customers</field>
+            <field name="sequence">20</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ② ฟิลด์ / Label / ประเภทข้อมูล                                 -->
+        <!-- ============================================================ -->
+
+        <!-- ตั๋วงานบริการ (helpdesk.ticket) -->
+        <record id="fld_ticket_sla" model="od19.sc.field.def">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="mode">create</field>
+            <field name="target_model">helpdesk.ticket</field>
+            <field name="name">x_sd_sla_hours</field>
+            <field name="field_description">SLA (hours)</field>
+            <field name="ttype">float</field>
+            <field name="sequence">10</field>
+            <field name="help">เวลาที่ตกลงให้แก้ไข (ชั่วโมง) นับจากเวลารับเรื่อง</field>
+        </record>
+        <record id="fld_ticket_escalation" model="od19.sc.field.def">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="mode">create</field>
+            <field name="target_model">helpdesk.ticket</field>
+            <field name="name">x_sd_escalation_level</field>
+            <field name="field_description">Escalation Level</field>
+            <field name="ttype">selection</field>
+            <field name="sequence">20</field>
+            <field name="selection_values">none|None
+        level1|Level 1 — Team Lead
+        level2|Level 2 — Manager
+        level3|Level 3 — Department Head</field>
+        </record>
+        <record id="fld_ticket_root_cause" model="od19.sc.field.def">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="mode">create</field>
+            <field name="target_model">helpdesk.ticket</field>
+            <field name="name">x_sd_root_cause</field>
+            <field name="field_description">Root Cause</field>
+            <field name="ttype">selection</field>
+            <field name="sequence">30</field>
+            <field name="selection_values">process|Process
+        system|System / Application
+        human|Human Error
+        hardware|Hardware
+        external|External Vendor</field>
+        </record>
+        <record id="fld_ticket_points" model="od19.sc.field.def">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="mode">create</field>
+            <field name="target_model">helpdesk.ticket</field>
+            <field name="name">x_sd_resolution_points</field>
+            <field name="field_description">Resolution Points</field>
+            <field name="ttype">integer</field>
+            <field name="sequence">40</field>
+            <field name="readonly">True</field>
+            <field name="help">คะแนนการแก้ไข — คำนวณโดยสูตร Resolution Points</field>
+        </record>
+        <record id="fld_ticket_label" model="od19.sc.field.def">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="mode">create</field>
+            <field name="target_model">helpdesk.ticket</field>
+            <field name="name">x_sd_service_label</field>
+            <field name="field_description">Service Label</field>
+            <field name="ttype">char</field>
+            <field name="sequence">50</field>
+            <field name="readonly">True</field>
+        </record>
+
+        <!-- ทีมบริการ (helpdesk.ticket.team) -->
+        <record id="fld_team_zone" model="od19.sc.field.def">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="mode">create</field>
+            <field name="target_model">helpdesk.ticket.team</field>
+            <field name="name">x_sd_team_zone</field>
+            <field name="field_description">Service Zone</field>
+            <field name="ttype">selection</field>
+            <field name="sequence">10</field>
+            <field name="selection_values">north|North
+    central|Central
+    south|South
+    east|East
+    west|West</field>
+        </record>
+        <record id="fld_team_capacity" model="od19.sc.field.def">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="mode">create</field>
+            <field name="target_model">helpdesk.ticket.team</field>
+            <field name="name">x_sd_team_capacity</field>
+            <field name="field_description">Daily Capacity</field>
+            <field name="ttype">integer</field>
+            <field name="sequence">20</field>
+            <field name="help">จำนวนตั๋วที่ทีมรับได้ต่อวัน</field>
+        </record>
+
+        <!-- เปลี่ยน Label ฟิลด์ฐาน (existing) -->
+        <record id="fld_ticket_priority_label" model="od19.sc.field.def">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="mode">existing</field>
+            <field name="target_model">helpdesk.ticket</field>
+            <field name="name">priority</field>
+            <field name="field_description">Urgency Level</field>
+            <field name="ttype">selection</field>
+            <field name="sequence">60</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ③ ดีไซน์ — Liquid Glass design tokens (โทน teal)               -->
+        <!-- ============================================================ -->
+        <record id="token_primary" model="od19.sc.design.token">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="key">--sc-primary</field>
+            <field name="value">#0ea5a4</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="token_primary_soft" model="od19.sc.design.token">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="key">--sc-primary-soft</field>
+            <field name="value">rgba(14, 165, 164, 0.14)</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="token_accent" model="od19.sc.design.token">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="key">--sc-accent</field>
+            <field name="value">#f59e0b</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="token_surface" model="od19.sc.design.token">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="key">--sc-surface</field>
+            <field name="value">rgba(255, 255, 255, 0.72)</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="token_surface_strong" model="od19.sc.design.token">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="key">--sc-surface-strong</field>
+            <field name="value">#ffffff</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="token_radius" model="od19.sc.design.token">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="key">--sc-radius</field>
+            <field name="value">14px</field>
+            <field name="sequence">60</field>
+        </record>
+        <record id="token_shadow" model="od19.sc.design.token">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="key">--sc-shadow</field>
+            <field name="value">0 8px 30px rgba(13, 148, 136, 0.12)</field>
+            <field name="sequence">70</field>
+        </record>
+        <record id="token_font" model="od19.sc.design.token">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="key">--sc-font</field>
+            <field name="value">"Inter", "Segoe UI", sans-serif</field>
+            <field name="sequence">80</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ④ การคำนวณ — สูตรคุณภาพการแก้ไข (scheduled)                    -->
+        <!-- ============================================================ -->
+        <record id="formula_resolution_points" model="od19.sc.formula">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="name">SD Resolution Points</field>
+            <field name="target_model">helpdesk.ticket</field>
+            <field name="target_field">x_sd_resolution_points</field>
+            <field name="expression">int(record.priority or 0) * 10 + (5 if record.closed else 0)</field>
+            <field name="trigger">cron</field>
+            <field name="cron_interval_number">1</field>
+            <field name="cron_interval_type">days</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="formula_service_label" model="od19.sc.formula">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="name">SD Service Label</field>
+            <field name="target_model">helpdesk.ticket</field>
+            <field name="target_field">x_sd_service_label</field>
+            <field name="expression">(record.name or "") + " - " + (record.stage_id.name or "New")</field>
+            <field name="trigger">cron</field>
+            <field name="cron_interval_number">1</field>
+            <field name="cron_interval_type">days</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ⑤ การเชื่อมต่อภายนอก                                          -->
+        <!-- ============================================================ -->
+        <record id="ep_push_tickets" model="od19.sc.integration.endpoint">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="name">SD Legacy API — Ticket Snapshot</field>
+            <field name="direction">outbound</field>
+            <field name="url">https://example.invalid/sd/api/ticket-snapshot</field>
+            <field name="method">POST</field>
+            <field name="headers">{"X-Source": "ASC-SD-02"}</field>
+            <field name="payload_template">{"source": "ASC", "template": "SD-02", "sample": {"ticket": "SD-0001", "escalation": "none"}}</field>
+            <field name="auth_token_param">od19_sc_sd.legacy_api_token</field>
+            <field name="schedule" eval="False"/>
+            <field name="sequence">10</field>
+        </record>
+        <record id="ep_inbound_webhook" model="od19.sc.integration.endpoint">
+            <field name="template_id" ref="template_sd_02"/>
+            <field name="name">SD Inbound Webhook</field>
+            <field name="direction">inbound</field>
+            <field name="method">POST</field>
+            <field name="schedule" eval="False"/>
+            <field name="sequence">20</field>
+        </record>
+
+    </data>
+</odoo>

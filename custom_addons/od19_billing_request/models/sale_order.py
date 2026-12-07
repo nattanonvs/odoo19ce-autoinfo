@@ -9,9 +9,9 @@ class SaleOrder(models.Model):
 
     od19_ar_billing_mode = fields.Selection(
         [
-            ("default", "Use Partner/Company Default / ตามค่าปริยาย"),
-            ("direct", "Direct / ออกบิลเลย"),
-            ("two_step", "Two Step / วางบิลก่อน"),
+            ("default", "Use Partner/Company Default"),
+            ("direct", "Direct"),
+            ("two_step", "Two Step"),
         ],
         string="AR Billing Mode",
         default="default",
@@ -20,10 +20,10 @@ class SaleOrder(models.Model):
     od19_billing_request_available = fields.Boolean(
         string="Billing Request Available",
         compute="_compute_od19_billing_request_available",
-        help="แสดงปุ่มเปิดคำขอเปิดบิลเฉพาะเมื่อมีบรรทัดที่ตั้ง Invoice Policy "
-        "เป็น 'Ordered quantities' และยังเปิดบิลได้ (qty_to_invoice > 0) "
-        "อย่างน้อย 1 บรรทัด; บรรทัดที่ตั้ง 'Delivered quantities' "
-        "จะไม่แสดง เพื่อให้ไปเปิดบิลจากใบส่งของแทน",
+        help="Show the Billing Request button only when at least one line is "
+        "set to Invoice Policy 'Ordered quantities' and can still be "
+        "invoiced (qty_to_invoice > 0); lines set to 'Delivered quantities' "
+        "are excluded so the bill is created from the delivery instead.",
     )
 
     @api.depends(
@@ -47,7 +47,10 @@ class SaleOrder(models.Model):
         """
         self.ensure_one()
         if self.state != "sale":
-            raise UserError(_("ต้องยืนยันใบสั่งขายก่อนจึงจะเปิดคำขอเปิดบิลได้"))
+            raise UserError(
+                _("The sales order must be confirmed before a billing "
+                  "request can be opened.")
+            )
         request = self.env["od19.billing.request"].create(
             {
                 "direction": "ar",
@@ -60,7 +63,7 @@ class SaleOrder(models.Model):
             request._od19_pull_apply(self, lines)
         return {
             "type": "ir.actions.act_window",
-            "name": _("Billing Request / คำขอเปิดบิล"),
+            "name": _("Billing Request"),
             "res_model": "od19.billing.request",
             "res_id": request.id,
             "view_mode": "form",

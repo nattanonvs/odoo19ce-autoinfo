@@ -153,42 +153,42 @@ class Od19IsoPrintCopy(models.Model):
         for rec in self:
             if rec.state != RESERVED:
                 raise UserError(
-                    _("จ่ายสำเนาได้เฉพาะสำเนาที่สำรองไว้ (reserved) เท่านั้น")
+                    _("Only reserved copies can be issued")
                 )
             rec.state = ISSUED
             if not rec.issue_date:
                 rec.issue_date = fields.Date.today()
             rec.message_post(
-                body=_("จ่ายสำเนา %s โดย %s") % (rec.name, self.env.user.name)
+                body=_("Copy %s issued by %s") % (rec.name, self.env.user.name)
             )
 
     def action_return(self):
         for rec in self:
             if rec.state != ISSUED:
-                raise UserError(_("คืนได้เฉพาะสำเนาที่จ่ายแล้วเท่านั้น"))
+                raise UserError(_("Only issued copies can be returned"))
             rec.state = RETURNED
             rec.return_date = fields.Date.today()
             rec.message_post(
-                body=_("รับคืนสำเนา %s") % rec.name
+                body=_("Copy %s returned") % rec.name
             )
 
     def action_destroy(self):
         for rec in self:
             if rec.state not in (RESERVED, ISSUED):
                 raise UserError(
-                    _("ทำลายได้เฉพาะสำเนาที่ยังไม่คืน/ไม่ถูกแทนที่")
+                    _("Only copies that are not returned or replaced can be destroyed")
                 )
             rec.state = DESTROYED
-            rec.message_post(body=_("ทำลายสำเนา %s") % rec.name)
+            rec.message_post(body=_("Copy %s destroyed") % rec.name)
 
     def action_mark_lost(self):
         for rec in self:
             if rec.state not in (RESERVED, ISSUED):
                 raise UserError(
-                    _("บันทึกสูญหายได้เฉพาะสำเนาที่ยังไม่คืน/ไม่ถูกแทนที่")
+                    _("Only copies that are not returned or replaced can be marked as lost")
                 )
             rec.state = LOST
-            rec.message_post(body=_("บันทึกสำเนา %s สูญหาย") % rec.name)
+            rec.message_post(body=_("Copy %s marked as lost") % rec.name)
 
     # ------------------------------------------------------------------
     # G1: revision-driven replacement
@@ -214,12 +214,12 @@ class Od19IsoPrintCopy(models.Model):
             "copies_count": len(copies),
             "copy_type": copies[0].copy_type,
             "requester_id": self.env.user.id,
-            "note": _("สร้างอัตโนมัติ: เอกสารเปลี่ยน revision เป็น %s")
+            "note": _("Auto-created: document revision changed to %s")
             % new_revision,
         })
         copies.write({"state": REPLACED})
         request.message_post(
-            body=_("ตรวจพบการเปลี่ยน revision เป็น %s — ต้องพิมพ์แทนสำเนาเดิม %s ใบ")
+            body=_("Revision change detected to %s — %s original copies must be reprinted")
             % (new_revision, len(copies))
         )
         return request
@@ -247,8 +247,8 @@ class Od19IsoPrintCopy(models.Model):
             copy.activity_schedule(
                 "mail.mail_activity_data_todo",
                 user_id=user.id,
-                summary=_("สำเนา %s ค้างคืนเกินกำหนด") % copy.name,
-                note=_("กรุณาคืนสำเนา %s ภายในกำหนด %s")
+                summary=_("Copy %s overdue for return") % copy.name,
+                note=_("Please return copy %s by %s")
                 % (copy.name, copy.return_due_date),
             )
         return True

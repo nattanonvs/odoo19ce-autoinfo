@@ -14,13 +14,29 @@ class SaleOrder(models.Model):
     )
     od19_project_id = fields.Many2one(
         "project.project",
-        string="Linked Project",
+        string="Customer Project",
         tracking=True,
     )
     od19_project_owner_id = fields.Many2one(
         "res.partner",
-        string="Project Owner",
+        string="Project (end-user)",
         tracking=True,
+    )
+    od19_job_no = fields.Char(
+        string="Job Number",
+        related="od19_project_id.job_no",
+        readonly=True,
+        store=False,
+        help="Job number of the linked project. Non-stored but searchable, so "
+             "orders can be found directly by job number.",
+    )
+    od19_analytic_account_id = fields.Many2one(
+        "account.analytic.account",
+        string="Analytic Account",
+        related="od19_project_id.account_id",
+        readonly=True,
+        help="Analytic account carried by the linked project. Read-only "
+             "mirror of the project account that the order lines are booked to.",
     )
 
     @api.onchange("od19_project_id")

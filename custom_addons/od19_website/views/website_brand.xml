@@ -2,13 +2,13 @@
 <odoo>
 
     <!-- ============================================================ -->
-    <!-- Header logo: force autoinfo_logo.svg as the site logo         -->
+    <!-- Header logo: use the supplied compact Auto-Info mark          -->
     <!-- (replaces the binary website.logo so the brand is fixed)      -->
     <!-- ============================================================ -->
     <template id="od19_header_brand_logo" name="Auto-Info Header Brand Logo"
               inherit_id="website.option_header_brand_logo" priority="30">
         <xpath expr="//span[@t-field='website.logo']" position="replace">
-            <img src="/od19_website/static/src/img/autoinfo_logo.svg"
+            <img src="/od19_website/static/src/img/autoinfo_logo_mark.png"
                  class="img-fluid"
                  role="img"
                  t-att-aria-label="'Logo of %s' % website.name"
@@ -28,9 +28,9 @@
                 <section class="od19-404-section">
                     <div class="container text-center py-5">
                         <div class="od19-404-logo mb-4">
-                            <img src="/od19_website/static/src/img/autoinfo_logo.svg"
+                            <img src="/od19_website/static/src/img/autoinfo_logo_full.png"
                                  alt="Auto-Info Logo"
-                                 style="height: 80px; width: auto;"/>
+                                 style="width: 220px; height: auto;"/>
                         </div>
                         <h1 class="od19-404-code" style="font-size: 6rem; font-weight: 700; color: #9E2424; line-height: 1;">
                             404

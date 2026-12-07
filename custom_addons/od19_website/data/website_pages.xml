@@ -68,6 +68,17 @@
         <field name="website_meta_keywords">automation products, Modicon M580, M340, Magelis HMI, Altivar, Desigo CC, Symaro, Rosemount, Micro Motion, OPW Fusion, Thailand, 自动化产品, 变频器, 仪器仪表, 泰国</field>
     </record>
 
+    <record id="knowledge_page" model="website.page">
+        <field name="name">Knowledge Centre</field>
+        <field name="url">/knowledge</field>
+        <field name="view_id" ref="od19_knowledge_page"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_meta_title">Knowledge Centre | Automation Guides &amp; FAQ | Auto-Info</field>
+        <field name="website_meta_description">Learn industrial, building and terminal automation the practical way: PLC and SCADA fundamentals, drives and motion, process instrumentation, functional safety, BMS and HVAC, clean-room GMP validation, tank gauging and OT cybersecurity — plus answers to common questions.</field>
+        <field name="website_meta_keywords">automation knowledge, PLC tutorial, SCADA guide, BMS guide, tank gauging, functional safety, OT cybersecurity, GMP validation, automation FAQ, Thailand</field>
+    </record>
+
     <record id="about_page" model="website.page">
         <field name="name">About Us</field>
         <field name="url">/about-us</field>

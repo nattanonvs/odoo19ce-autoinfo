@@ -1,0 +1,970 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* od19_accounting_payment_voucher_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 23:04+0700\n"
+"PO-Revision-Date: 2026-12-07 23:04+0700\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.actions.report,print_report_name:od19_accounting_payment_voucher_reports.action_report_payment_receipt
+msgid "'Payment Receipt - %s' % (object.od19_voucher_no or object.name)"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.actions.report,print_report_name:od19_accounting_payment_voucher_reports.action_report_payment_voucher
+msgid "'Payment Voucher - %s' % (object.od19_voucher_no or object.name)"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.actions.report,print_report_name:od19_accounting_payment_voucher_reports.action_report_payment_voucher_register
+msgid "'Payment Voucher Register'"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "<span class=\"od19-lbl\">ครบกำหนด / Due:</span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "<span class=\"od19-lbl\">จำนวนเงิน (ตัวอักษร) / Amount in words:</span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "<span class=\"od19-lbl\">ช่องทาง / Method:</span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "<span class=\"od19-lbl\">บริษัท / Company:</span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "<span class=\"od19-lbl\">พิมพ์เมื่อ / Printed on:</span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "<span class=\"od19-lbl\">วันที่ / Date:</span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "<span class=\"od19-lbl\">เงื่อนไข / Terms:</span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "<span class=\"od19-lbl\">เช็ค / Cheque:</span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "<span class=\"od19-lbl\">เลขที่ / No.:</span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "<span class=\"od19-lbl\">เลขที่งาน / Job No.:</span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "<span class=\"od19-lbl\">เลขประจำตัวผู้เสียภาษี / Tax ID:</span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "<span> (</span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid ""
+"<span> · </span>\n"
+"                                        <span class=\"od19-lbl\">พนักงานขาย:</span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "<span> · ลงวันที่ </span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "<span> — </span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "<span>)</span>"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.res_config_settings_view_form_od19_payable_gate
+msgid "Accounts Payable – Prepare/Approve Gate"
+msgstr "ประตูตรวจสอบเจ้าหนี้ (AP) – เตรียม/อนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Amount"
+msgstr "ยอดรับ/จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#. odoo-python
+#: code:addons/od19_accounting_payment_voucher_reports/models/account_payment.py:0
+msgid "An override reason must be entered before proceeding."
+msgstr "ต้องระบุเหตุผลการข้ามการอนุมัติก่อนดำเนินการต่อ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_approval_override
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+msgid "Approval Override"
+msgstr "ข้ามการอนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+msgid "Approve"
+msgstr "อนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:res.groups,comment:od19_accounting_payment_voucher_reports.group_od19_payment_approver
+msgid ""
+"Approve vendor payments and use the \"skip approval\" override with a "
+"mandatory reason."
+msgstr "อนุมัติการจ่ายให้เจ้าหนี้ และใช้การข้ามการอนุมัติพร้อมระบุเหตุผลบังคับ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields.selection,name:od19_accounting_payment_voucher_reports.selection__account_payment__od19_prepare_state__approved
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+msgid "Approved"
+msgstr "อนุมัติแล้ว"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_approved_by
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Approved by"
+msgstr "ผู้อนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+msgid "Approved by me"
+msgstr "ที่ฉันอนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_approved_date
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Approved on"
+msgstr "วันที่อนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_cheque_bank
+msgid "Bank"
+msgstr "ธนาคาร"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_cheque_bank_branch
+msgid "Branch"
+msgstr "สาขา"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+msgid "Cancelled"
+msgstr "ยกเลิกแล้ว"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_cheque_number
+msgid "Cheque No."
+msgstr "เลขที่เช็ค"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_cheque_date
+msgid "Cheque date"
+msgstr "วันที่เช็ค"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model,name:od19_accounting_payment_voucher_reports.model_res_company
+msgid "Companies"
+msgstr "บริษัท"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model,name:od19_accounting_payment_voucher_reports.model_res_config_settings
+msgid "Config Settings"
+msgstr "ตั้งค่าระบบ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:res.groups,comment:od19_accounting_payment_voucher_reports.group_od19_payment_admin
+msgid ""
+"Configure the payables control gate and bypass the segregation-of-duties "
+"rule."
+msgstr "กำหนดค่าประตูตรวจสอบเจ้าหนี้ และตั้งค่าข้อยกเว้นการแยกหน้าที่"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.actions.act_window,help:od19_accounting_payment_voucher_reports.action_od19_payment_vouchers
+msgid ""
+"Create a payment from a vendor bill with the\n"
+"                <b>Register Payment</b> button, then choose\n"
+"                <b>Prepare Payment</b> to enter the\n"
+"                Prepare -&gt; Approve -&gt; Pay flow."
+msgstr "สร้างรายการจ่ายจากบิลเจ้าหนี้ด้วยปุ่ม <b>ลงทะเบียนชำระ</b> จากนั้นเลือก <b>เตรียมจ่าย</b> เพื่อเข้าสู่ขั้นตอน เตรียม → อนุมัติ → จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.actions.act_window,help:od19_accounting_payment_voucher_reports.action_od19_receipt_vouchers
+msgid ""
+"Create a receipt from a customer invoice with the\n"
+"                <b>Register Payment</b> button."
+msgstr "สร้างรายการรับชำระจากใบแจ้งหนี้ลูกค้าด้วยปุ่ม <b>ลงทะเบียนชำระ</b>"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_account_payment_register__od19_prepare_payment
+msgid ""
+"Create the payment as a draft so it can be prepared and approved before "
+"posting and settling the invoice."
+msgstr "สร้างรายการจ่ายเป็นฉบับร่าง เพื่อให้เตรียมและอนุมัติก่อนลงบัญชีและตัดชำระใบแจ้งหนี้ได้"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Date"
+msgstr "วันที่"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_direction_label
+msgid "Direction"
+msgstr "ทิศทาง"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_move__display_name
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__display_name
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment_register__display_name
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_res_company__display_name
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "ชื่อที่แสดง"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_account_payment__od19_source_move_ids
+msgid ""
+"Documents this payment settles — freely selectable per K7/R9 (the document "
+"type is only an initial filter, never rigid). Defaults to the lines staged "
+"at prepare time and the already reconciled ones; the user may add or remove "
+"the partner's documents."
+msgstr "เอกสารที่รายการจ่ายนี้ตัดชำระ — เลือกได้อิสระตาม K7/R9 (ประเภทเอกสารเป็นเพียงตัวกรองเริ่มต้น ไม่ตายตัว) ค่าเริ่มต้นคือรายการที่ตั้งไว้ตอนเตรียมจ่ายและรายการที่ตัดชำระแล้ว ผู้ใช้สามารถเพิ่มหรือลบเอกสารของคู่ค้าได้"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields.selection,name:od19_accounting_payment_voucher_reports.selection__account_payment__od19_prepare_state__draft
+msgid "Draft"
+msgstr "ร่าง"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+msgid "Draft (not prepared)"
+msgstr "ร่าง (ยังไม่เตรียม)"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_due_date
+msgid "Due date"
+msgstr "วันครบกำหนด"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.res_config_settings_view_form_od19_payable_gate
+msgid "Enforce Prepare → Approve before Payment"
+msgstr "บังคับ เตรียม → อนุมัติ ก่อนจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+msgid "Enter override reason (mandatory)..."
+msgstr "ระบุเหตุผลการข้ามการอนุมัติ (บังคับ)..."
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+msgid "Fees"
+msgstr "ค่าธรรมเนียม"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Grand total"
+msgstr "ยอดรวมทั้งสิ้น"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_move__id
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__id
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment_register__id
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_res_company__id
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_account_payment__od19_pending_reconcile_line_ids
+msgid ""
+"Invoice / bill lines staged when the payment was created in Prepare mode; "
+"they are reconciled automatically on Post."
+msgstr "รายการใบแจ้งหนี้/บิลที่ตั้งไว้เมื่อสร้างรายการจ่ายในโหมดเตรียมจ่าย จะถูกตัดชำระอัตโนมัติเมื่อลงบัญชี"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+msgid "Invoices"
+msgstr "เอกสารต้นทาง"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_job_no
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+msgid "Job No."
+msgstr "เลขที่งาน"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_account_payment__od19_job_no
+msgid ""
+"Job No. pulled from the source documents through the project's analytic "
+"accounts. Stored so payments can be searched and grouped by Job No. (empty "
+"when the database has no project module)."
+msgstr "เลขที่งานที่ดึงจากเอกสารต้นทางผ่านบัญชีวิเคราะห์ของโครงการ จัดเก็บไว้เพื่อให้ค้นหาและจัดกลุ่มรายการจ่ายตามเลขที่งานได้ (ว่างเปล่าหากฐานข้อมูลไม่มีโมดูลโครงการ)"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Journal"
+msgstr "ช่องทาง"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model,name:od19_accounting_payment_voucher_reports.model_account_move
+msgid "Journal Entry"
+msgstr "รายการสมุดรายวัน"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_account_payment__od19_override_reason
+msgid ""
+"Mandatory reason that must be entered before using \"Override\" as an audit "
+"trail."
+msgstr "เหตุผลบังคับที่ต้องระบุก่อนใช้การข้ามการอนุมัติ เพื่อเป็นร่องรอยการตรวจสอบ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.actions.act_window,help:od19_accounting_payment_voucher_reports.action_od19_payment_vouchers
+msgid "No payment vouchers yet"
+msgstr "ยังไม่มีใบสำคัญจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.actions.act_window,help:od19_accounting_payment_voucher_reports.action_od19_receipt_vouchers
+msgid "No receipt vouchers yet"
+msgstr "ยังไม่มีใบสำคัญรับเงิน"
+
+#. module: od19_accounting_payment_voucher_reports
+#. odoo-python
+#: code:addons/od19_accounting_payment_voucher_reports/models/account_payment.py:0
+msgid "Only draft payments can be prepared."
+msgstr "เตรียมจ่ายได้เฉพาะรายการจ่ายที่เป็นฉบับร่างเท่านั้น"
+
+#. module: od19_accounting_payment_voucher_reports
+#. odoo-python
+#: code:addons/od19_accounting_payment_voucher_reports/models/account_payment.py:0
+msgid "Only payment approvers or administrators may use \"Override\"."
+msgstr "เฉพาะผู้อนุมัติการจ่ายหรือผู้ดูแลระบบเท่านั้นที่ใช้การข้ามการอนุมัติได้"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+msgid "Outstanding"
+msgstr "ยังไม่จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_override_by
+msgid "Overridden by"
+msgstr "ผู้สั่งข้ามการอนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Override"
+msgstr "ข้ามการอนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_override_reason
+msgid "Override reason"
+msgstr "เหตุผลการข้ามการอนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+#. odoo-python
+#: code:addons/od19_accounting_payment_voucher_reports/models/account_payment.py:0
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_payee_display
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Paid to"
+msgstr "จ่ายให้/รับจาก"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Partner"
+msgstr "คู่ค้า"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model,name:od19_accounting_payment_voucher_reports.model_account_payment_register
+msgid "Pay"
+msgstr "จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:res.groups.privilege,name:od19_accounting_payment_voucher_reports.res_groups_privilege_od19_payment_gate
+msgid "Payables Control Gate"
+msgstr "ประตูตรวจสอบเจ้าหนี้"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:res.groups,name:od19_accounting_payment_voucher_reports.group_od19_payment_approver
+msgid "Payment Approver"
+msgstr "ผู้อนุมัติการจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:res.groups,name:od19_accounting_payment_voucher_reports.group_od19_payment_admin
+msgid "Payment Control Administrator"
+msgstr "ผู้ดูแลการควบคุมการจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+msgid "Payment Receipt"
+msgstr "ใบสำคัญรับเงิน"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Payment Status"
+msgstr "สถานะจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "Payment Voucher"
+msgstr "ใบสำคัญจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "Payment Voucher Register"
+msgstr "ทะเบียนใบสำคัญจ่าย/รับ"
+
+#. module: od19_accounting_payment_voucher_reports
+#. odoo-python
+#: code:addons/od19_accounting_payment_voucher_reports/models/account_move.py:0
+#: model:ir.actions.act_window,name:od19_accounting_payment_voucher_reports.action_od19_payment_vouchers
+#: model:ir.ui.menu,name:od19_accounting_payment_voucher_reports.menu_od19_prepare_payment
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_move_form_od19_voucher
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Payment Vouchers"
+msgstr "ใบสำคัญจ่าย/รับ"
+
+#. module: od19_accounting_payment_voucher_reports
+#. odoo-python
+#: code:addons/od19_accounting_payment_voucher_reports/models/account_payment.py:0
+msgid "Payment approval override by %(user)s — reason: %(reason)s"
+msgstr "ข้ามการอนุมัติการจ่ายโดย %(user)s — เหตุผล: %(reason)s"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_payment_term_name
+msgid "Payment terms"
+msgstr "เงื่อนไขชำระ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_account_payment__od19_voucher_no
+msgid ""
+"Payment voucher (PV) or payment receipt (RV) number drawn from ir.sequence."
+msgstr "เลขที่ใบสำคัญจ่าย (PV) หรือใบสำคัญรับเงิน (RV) ที่ออกจาก ir.sequence"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_bank_statement_line__od19_payment_ids
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_move__od19_payment_ids
+msgid "Payment vouchers"
+msgstr "ใบสำคัญจ่าย/รับ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model,name:od19_accounting_payment_voucher_reports.model_account_payment
+msgid "Payments"
+msgstr "รายการจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_account_bank_statement_line__od19_payment_ids
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_account_move__od19_payment_ids
+msgid ""
+"Payments that settled / are staged to settle this document, including the "
+"ones held for reconciliation."
+msgstr "รายการจ่ายที่ตัดชำระ / ตั้งไว้เพื่อตัดชำระเอกสารนี้ รวมถึงรายการที่กันไว้รอตัดชำระ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+msgid "Prepare"
+msgstr "เตรียมจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_prepare_state
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Prepare Step"
+msgstr "ขั้นเตรียมจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment_register__od19_prepare_payment
+msgid "Prepare payment"
+msgstr "เตรียมจ่าย (ไม่ Post ทันที)"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_account_payment__od19_prepare_state
+msgid "Prepare step: Draft -> Prepared -> Approved."
+msgstr "ขั้นเตรียมจ่าย: ร่าง -> เตรียมจ่าย -> อนุมัติแล้ว"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields.selection,name:od19_accounting_payment_voucher_reports.selection__account_payment__od19_prepare_state__prepared
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+msgid "Prepared"
+msgstr "เตรียมจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_prepared_by
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Prepared by"
+msgstr "ผู้จัดทำ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+msgid "Prepared by me"
+msgstr "ที่ฉันจัดทำ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_prepared_date
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Prepared on"
+msgstr "วันที่จัดทำ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Print Register"
+msgstr "พิมพ์ทะเบียน"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.actions.act_window,name:od19_accounting_payment_voucher_reports.action_od19_receipt_vouchers
+#: model:ir.ui.menu,name:od19_accounting_payment_voucher_reports.menu_od19_prepare_receipt
+msgid "Receipt Vouchers"
+msgstr "ใบสำคัญรับเงิน"
+
+#. module: od19_accounting_payment_voucher_reports
+#. odoo-python
+#: code:addons/od19_accounting_payment_voucher_reports/models/account_payment.py:0
+msgid "Received from"
+msgstr "รับชำระจาก"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_res_company__od19_enforce_prepare_approval
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_res_config_settings__od19_enforce_prepare_approval
+msgid "Require Prepare -> Approve before payment (AP)"
+msgstr "บังคับ Prepare→Approve ก่อนจ่าย (AP)"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_res_config_settings__od19_enforce_prepare_approval
+msgid ""
+"Require an outbound (vendor) payment to be prepared and approved before it "
+"can be posted."
+msgstr "บังคับให้รายการจ่ายเจ้าหนี้ (ขาออก) ต้องเตรียมและอนุมัติก่อนจึงจะลงบัญชีได้"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_res_config_settings__od19_enforce_prepare_sod
+msgid ""
+"Require the approver of a payment to be a different user than the one who "
+"prepared it."
+msgstr "บังคับให้ผู้อนุมัติการจ่ายต้องเป็นผู้ใช้คนละคนกับผู้จัดทำ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_salesperson_id
+msgid "Salesperson"
+msgstr "พนักงานขาย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_search
+msgid "Search Payment Vouchers"
+msgstr "ค้นหาใบสำคัญจ่าย/รับ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.res_config_settings_view_form_od19_payable_gate
+msgid "Segregation of Duties (prepare ≠ approve)"
+msgstr "การแยกหน้าที่ (ผู้จัดทำ ≠ ผู้อนุมัติ)"
+
+#. module: od19_accounting_payment_voucher_reports
+#. odoo-python
+#: code:addons/od19_accounting_payment_voucher_reports/models/account_payment.py:0
+msgid ""
+"Segregation of Duties: the preparer cannot approve a payment they created themselves.\n"
+"\n"
+"Please ask another approver to click \"Approve\" (or have an administrator use \"Override\" with a reason)."
+msgstr "การแยกหน้าที่: ผู้จัดทำไม่สามารถอนุมัติรายการจ่ายที่ตนเองสร้างได้\n\nโปรดให้ผู้อนุมัติท่านอื่นกด \"อนุมัติ\" (หรือให้ผู้ดูแลระบบใช้การข้ามการอนุมัติพร้อมระบุเหตุผล)"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_res_company__od19_enforce_prepare_sod
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_res_config_settings__od19_enforce_prepare_sod
+msgid "Segregation of duties: prepare vs approve (SoD)"
+msgstr "แยกหน้าที่ผู้จัดทำ/ผู้อนุมัติ (SoD)"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_account_payment__od19_approval_override
+msgid ""
+"Set when an approver overrides the approval step (urgent case) so the "
+"payment can be posted without approval."
+msgstr "ตั้งค่าเมื่อผู้อนุมัติข้ามขั้นตอนอนุมัติ (กรณีเร่งด่วน) เพื่อให้ลงบัญชีรายการจ่ายได้โดยไม่ต้องอนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_source_move_ids
+msgid "Source documents"
+msgstr "เอกสารต้นทาง"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_pending_reconcile_line_ids
+msgid "Source lines to settle"
+msgstr "รายการตั้งหนี้ที่รอตัดจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_source_reference
+msgid "Source reference"
+msgstr "เอกสารอ้างอิง"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_bill_total_amount
+msgid "Source total"
+msgstr "ยอดรวมเอกสารต้นทาง"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_account_bank_statement_line__od19_voucher_summary
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_account_move__od19_voucher_summary
+msgid ""
+"Summary of voucher numbers, prepare / approve state and payment state, shown"
+" on the bill for retrospective audit."
+msgstr "สรุปเลขที่ใบสำคัญ สถานะเตรียม/อนุมัติ และสถานะการจ่าย แสดงบนบิลเพื่อการตรวจสอบย้อนหลัง"
+
+#. module: od19_accounting_payment_voucher_reports
+#. odoo-python
+#: code:addons/od19_accounting_payment_voucher_reports/models/account_payment.py:0
+msgid "The payment must be prepared before it can be approved."
+msgstr "ต้องเตรียมจ่ายก่อนจึงจะอนุมัติได้"
+
+#. module: od19_accounting_payment_voucher_reports
+#. odoo-python
+#: code:addons/od19_accounting_payment_voucher_reports/models/account_payment.py:0
+msgid ""
+"This payment cannot be posted because it has not been approved yet.\n"
+"\n"
+"Required steps: click \"Prepare\" then \"Approve\" before posting — or use \"Override\" with a reason (urgent case).\n"
+"\n"
+"Payment %(name)s (partner: %(partner)s) is in step \"%(state)s\""
+msgstr "รายการจ่ายนี้ยังลงบัญชีไม่ได้เพราะยังไม่ได้รับการอนุมัติ\n\nขั้นตอนที่ต้องทำ: กด \"เตรียมจ่าย\" แล้ว \"อนุมัติ\" ก่อนลงบัญชี — หรือใช้การข้ามการอนุมัติพร้อมระบุเหตุผล (กรณีเร่งด่วน)\n\nรายการจ่าย %(name)s (คู่ค้า: %(partner)s) อยู่ในขั้น \"%(state)s\""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+msgid "Total VAT"
+msgstr "รวมภาษีมูลค่าเพิ่ม"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+msgid "Total fees"
+msgstr "รวมค่าธรรมเนียม"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+msgid "Total withholding"
+msgstr "รวมหัก ณ ที่จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+msgid "Totals"
+msgstr "สรุปยอด"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_bill_untaxed_amount
+msgid "Untaxed"
+msgstr "ยอดก่อนภาษี"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_bill_tax_amount
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+msgid "VAT"
+msgstr "ภาษีมูลค่าเพิ่ม"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_payment__od19_voucher_no
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_od19_payment_voucher_tree
+msgid "Voucher No."
+msgstr "เลขที่ใบสำคัญ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_bank_statement_line__od19_voucher_count
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_move__od19_voucher_count
+msgid "Voucher count"
+msgstr "จำนวนใบสำคัญ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_bank_statement_line__od19_voucher_summary
+#: model:ir.model.fields,field_description:od19_accounting_payment_voucher_reports.field_account_move__od19_voucher_summary
+msgid "Voucher history"
+msgstr "ประวัติใบสำคัญ"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+msgid "WHT Invoice"
+msgstr "ใบกำกับภาษี"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+msgid "WHT Summary"
+msgstr "สรุปหัก ณ ที่จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.res_config_settings_view_form_od19_payable_gate
+msgid ""
+"When enabled, a vendor (outbound) payment cannot be posted until it has been"
+" prepared and approved."
+msgstr "เมื่อเปิดใช้ รายการจ่ายเจ้าหนี้ (ขาออก) จะลงบัญชีไม่ได้จนกว่าจะเตรียมและอนุมัติแล้ว"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_res_company__od19_enforce_prepare_approval
+msgid ""
+"When enabled, an outbound (vendor) payment cannot be posted until it has "
+"passed the Prepare -> Approve steps. Disabled by default so the gate can be "
+"rolled out progressively."
+msgstr "เมื่อเปิดใช้ รายการจ่ายเจ้าหนี้ (ขาออก) จะลงบัญชีไม่ได้จนกว่าจะผ่านขั้นตอน เตรียม -> อนุมัติ ปิดไว้โดยค่าเริ่มต้นเพื่อให้ทยอยเปิดใช้งานประตูตรวจสอบได้"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.model.fields,help:od19_accounting_payment_voucher_reports.field_res_company__od19_enforce_prepare_sod
+msgid ""
+"When enabled, the user who prepared a payment cannot also approve it "
+"(segregation of duties)."
+msgstr "เมื่อเปิดใช้ ผู้ใช้ที่จัดทำรายการจ่ายจะไม่สามารถอนุมัติรายการนั้นได้ด้วย (การแยกหน้าที่)"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.res_config_settings_view_form_od19_payable_gate
+msgid "When enabled, the user who prepared a payment cannot also approve it."
+msgstr "เมื่อเปิดใช้ ผู้ใช้ที่จัดทำรายการจ่ายจะไม่สามารถอนุมัติรายการนั้นได้ด้วย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+msgid "Withholding Tax"
+msgstr "หัก ณ ที่จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.view_account_payment_form_od19_voucher
+msgid "Withholding base"
+msgstr "ยอดฐานหัก ณ ที่จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+#. odoo-python
+#: code:addons/od19_accounting_payment_voucher_reports/models/account_move.py:0
+msgid "id"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "ก่อนภาษี / Untaxed"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "ขั้นเตรียมจ่าย"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "คู่ค้า"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "จำนวนเงิน"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "จ่ายให้ / Pay to"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "จ่ายให้/รับจาก"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "ช่องทาง"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "ทะเบียนใบสำคัญจ่าย / รับเงิน"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.actions.report,name:od19_accounting_payment_voucher_reports.action_report_payment_voucher_register
+msgid "ทะเบียนใบสำคัญจ่าย/รับ / Payment Voucher Register"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "ผู้จัดทำ"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "ผู้จัดทำ / Prepared by"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "ผู้จ่ายเงิน / Paid by"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "ผู้ตรวจสอบ / Checked by"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "ผู้รับเงิน / Received by"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "ผู้อนุมัติ / Approved by"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+msgid "ผู้ออกใบสำคัญ / Issued by"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "ยอดจ่ายสุทธิ / Net Payable"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+msgid "ยอดรับชำระสุทธิ / Net Received"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "รวม / Total"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "รวมทั้งสิ้น / Grand Total"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+msgid "รับเงินจาก / Received from"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "ร่าง / DRAFT"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "ลำดับ"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "วันที่"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "วันที่ / Date"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "สถานะจ่าย"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "หมายเหตุ: ข้ามการอนุมัติโดย"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "อ้างอิง / Reference"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "เลขที่บิล / Bill"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_register_document
+msgid "เลขที่ใบสำคัญ"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+msgid "เลขที่ใบแจ้งหนี้ / Invoice"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid "ใบสำคัญจ่าย"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.actions.report,name:od19_accounting_payment_voucher_reports.action_report_payment_voucher
+msgid "ใบสำคัญจ่าย / Payment Voucher"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_receipt_document
+msgid "ใบสำคัญรับเงิน"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model:ir.actions.report,name:od19_accounting_payment_voucher_reports.action_report_payment_receipt
+msgid "ใบสำคัญรับเงิน / Payment Receipt"
+msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: model_terms:ir.ui.view,arch_db:od19_accounting_payment_voucher_reports.payment_voucher_document
+msgid ""
+"—\n"
+"                            เหตุผล:"
+msgstr ""

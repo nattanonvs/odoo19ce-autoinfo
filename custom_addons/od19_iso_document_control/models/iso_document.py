@@ -44,7 +44,7 @@ DATE_FORMAT = [
 class IsoDocument(models.Model):
     _name = "od19.iso.document"
     _description = "ISO Controlled Document"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "code"
     _rec_name = "code"
 
@@ -313,7 +313,7 @@ class IsoDocument(models.Model):
             if duplicates:
                 raise ValidationError(
                     _(
-                        "รหัสเอกสาร '%(code)s' มีอยู่แล้วในระบบ",
+                        "Document code '%(code)s' already exists.",
                         code=doc.code,
                     )
                 )
@@ -323,8 +323,50 @@ class IsoDocument(models.Model):
         for doc in self:
             if doc.revision and not doc.revision.isdigit():
                 raise ValidationError(
-                    _("Revision ต้องเป็นตัวเลขเท่านั้น เช่น 00, 01, 02")
+                    _("Revision must be numeric only, e.g. 00, 01, 02")
                 )
+
+    # ------------------------------------------------------------------
+    # Server-side workflow gates
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Required data per approval step with Where / How-to-fix.
+
+        Server-side gate spec for the 4-level document approval workflow
+        (OD19 Validation & Feedback Standard §8, Tier-2). Each entry answers
+        *What is wrong?* (the missing role), *Where?* (the form section) and
+        *What should the user do?* (the fix) so a blocked step is actionable
+        instead of a generic error.
+        """
+        return {
+            "review": (
+                ["reviewer_id"],
+                {"reviewer_id": _("Approval")},
+                {"reviewer_id": _("assign the reviewer who will check the document")},
+            ),
+            "approval": (
+                ["approver_id"],
+                {"approver_id": _("Approval")},
+                {"approver_id": _("assign the approver for the next step")},
+            ),
+            "final_approval": (
+                ["final_approver_id"],
+                {"final_approver_id": _("Approval")},
+                {
+                    "final_approver_id": _(
+                        "assign the final approver who will sign off"
+                    )
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        """Block the stage change while any required field is missing."""
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required, action_label, section_map=section_map, fix_map=fix_map,
+        )
 
     # ------------------------------------------------------------------
     # 4-level approval workflow
@@ -339,13 +381,13 @@ class IsoDocument(models.Model):
         expected_user = self[expected_user_field]
         if not expected_user:
             raise UserError(
-                _("ยังไม่ได้กำหนด %s กรุณาตั้งค่าก่อนดำเนินการ") % field_label
+                _("The %s has not been set. Please configure it before proceeding.") % field_label
             )
         if self.env.user != expected_user and not self.env.user.has_group(
             "base.group_system"
         ):
             raise UserError(
-                _("เฉพาะ %s เท่านั้นที่สามารถดำเนินการขั้นตอนนี้ได้")
+                _("Only %s can perform this step.")
                 % expected_user.name
             )
 
@@ -353,36 +395,34 @@ class IsoDocument(models.Model):
         """Drafter submits the document for review (step 1 -> 2)."""
         for doc in self:
             if doc.status != DRAFT:
-                raise UserError(_("เฉพาะเอกสารสถานะ 'ร่าง' เท่านั้นที่สามารถส่งตรวจทานได้"))
-            if not doc.reviewer_id:
-                raise UserError(_("กรุณากำหนดผู้ตรวจทานก่อนส่งตรวจทาน"))
+                raise UserError(_("Only documents in 'Draft' status can be submitted for review."))
+            doc._od19_gate("review", _("submit this document for review"))
             doc.status = REVIEW
             doc.message_post(
-                body=_("ส่งเอกสารเพื่อตรวจทานโดย %s") % self.env.user.name
+                body=_("Document submitted for review by %s") % self.env.user.name
             )
 
     def action_review_approve(self):
         """Reviewer approves and sends to approver (step 2 -> 3)."""
         for doc in self:
             if doc.status != REVIEW:
-                raise UserError(_("เอกสารนี้ไม่อยู่ในสถานะรอตรวจทาน"))
+                raise UserError(_("This document is not in the pending review status."))
             doc._check_approval_role("reviewer_id")
-            if not doc.approver_id:
-                raise UserError(_("กรุณากำหนดผู้อนุมัติก่อนดำเนินการ"))
+            doc._od19_gate("approval", _("send this document to approval"))
             doc.status = APPROVAL
             doc.message_post(
-                body=_("ตรวจทานผ่านโดย %s") % self.env.user.name
+                body=_("Reviewed and approved by %s") % self.env.user.name
             )
 
     def action_review_reject(self):
         """Reviewer rejects the document back to draft."""
         for doc in self:
             if doc.status != REVIEW:
-                raise UserError(_("เอกสารนี้ไม่อยู่ในสถานะรอตรวจทาน"))
+                raise UserError(_("This document is not in the pending review status."))
             doc._check_approval_role("reviewer_id")
             doc.status = DRAFT
             doc.message_post(
-                body=_("ตรวจทานไม่ผ่าน โดย %s ส่งกลับเป็นร่าง")
+                body=_("Review rejected by %s; returned to draft")
                 % self.env.user.name
             )
 
@@ -390,24 +430,23 @@ class IsoDocument(models.Model):
         """Approver approves and sends to final approval (step 3 -> 4)."""
         for doc in self:
             if doc.status != APPROVAL:
-                raise UserError(_("เอกสารนี้ไม่อยู่ในสถานะรออนุมัติ"))
+                raise UserError(_("This document is not in the pending approval status."))
             doc._check_approval_role("approver_id")
-            if not doc.final_approver_id:
-                raise UserError(_("กรุณากำหนดผู้อนุมัติสุดท้ายก่อนดำเนินการ"))
+            doc._od19_gate("final_approval", _("send this document to final approval"))
             doc.status = FINAL_APPROVAL
             doc.message_post(
-                body=_("อนุมัติโดย %s") % self.env.user.name
+                body=_("Approved by %s") % self.env.user.name
             )
 
     def action_approve_reject(self):
         """Approver rejects the document back to review."""
         for doc in self:
             if doc.status != APPROVAL:
-                raise UserError(_("เอกสารนี้ไม่อยู่ในสถานะรออนุมัติ"))
+                raise UserError(_("This document is not in the pending approval status."))
             doc._check_approval_role("approver_id")
             doc.status = REVIEW
             doc.message_post(
-                body=_("อนุมัติไม่ผ่าน โดย %s ส่งกลับตรวจทาน")
+                body=_("Approval rejected by %s; returned to review")
                 % self.env.user.name
             )
 
@@ -415,7 +454,7 @@ class IsoDocument(models.Model):
         """Final approver approves -> document is effective (step 4 -> approved)."""
         for doc in self:
             if doc.status != FINAL_APPROVAL:
-                raise UserError(_("เอกสารนี้ไม่อยู่ในสถานะรออนุมัติสุดท้าย"))
+                raise UserError(_("This document is not in the pending final approval status."))
             doc._check_approval_role("final_approver_id")
             # Create a revision history record.
             self.env["od19.iso.document.revision"].create(
@@ -424,25 +463,25 @@ class IsoDocument(models.Model):
                     "revision": doc.revision,
                     "effective_date": doc.effective_date,
                     "approved_by": self.env.user.id,
-                    "note": _("อนุมัติเป็นทางการ"),
+                    "note": _("Officially approved"),
                 }
             )
             doc.status = APPROVED
             if not doc.effective_date:
                 doc.effective_date = fields.Date.today()
             doc.message_post(
-                body=_("อนุมัติเป็นทางการโดย %s") % self.env.user.name
+                body=_("Officially approved by %s") % self.env.user.name
             )
 
     def action_final_reject(self):
         """Final approver rejects back to approval."""
         for doc in self:
             if doc.status != FINAL_APPROVAL:
-                raise UserError(_("เอกสารนี้ไม่อยู่ในสถานะรออนุมัติสุดท้าย"))
+                raise UserError(_("This document is not in the pending final approval status."))
             doc._check_approval_role("final_approver_id")
             doc.status = APPROVAL
             doc.message_post(
-                body=_("อนุมัติไม่ผ่านขั้นสุดท้าย โดย %s ส่งกลับรออนุมัติ")
+                body=_("Final approval rejected by %s; returned to pending approval")
                 % self.env.user.name
             )
 
@@ -454,7 +493,7 @@ class IsoDocument(models.Model):
         for doc in self:
             if doc.status not in (APPROVED, OBSOLETE):
                 raise UserError(
-                    _("สามารถสร้าง revision ใหม่ได้เฉพาะเอกสารที่อนุมัติแล้วหรือเลิกใช้เท่านั้น")
+                    _("A new revision can only be created for approved or obsolete documents.")
                 )
             # Archive current revision history.
             self.env["od19.iso.document.revision"].create(
@@ -469,7 +508,7 @@ class IsoDocument(models.Model):
             doc.revision = new_rev
             doc.status = DRAFT
             doc.message_post(
-                body=_("สร้าง revision ใหม่: Rev.%s") % new_rev
+                body=_("New revision created: Rev.%s") % new_rev
             )
 
     def action_mark_obsolete(self):
@@ -477,12 +516,12 @@ class IsoDocument(models.Model):
         for doc in self:
             if doc.status != APPROVED:
                 raise UserError(
-                    _("สามารถเลิกใช้ได้เฉพาะเอกสารที่อนุมัติแล้วเท่านั้น")
+                    _("Only approved documents can be marked obsolete.")
                 )
             doc.status = OBSOLETE
             doc.active = False
             doc.message_post(
-                body=_("เลิกใช้เอกสารโดย %s") % self.env.user.name
+                body=_("Document marked obsolete by %s") % self.env.user.name
             )
 
     def action_reset_to_draft(self):
@@ -490,18 +529,18 @@ class IsoDocument(models.Model):
         for doc in self:
             if doc.status in (APPROVED, OBSOLETE):
                 raise UserError(
-                    _("ไม่สามารถดึงเอกสารที่อนุมัติแล้วกลับเป็นร่างได้")
+                    _("Approved documents cannot be reset to draft.")
                 )
             if self.env.user not in (
                 doc.drafter_id,
                 doc.owner_id,
             ) and not self.env.user.has_group("base.group_system"):
                 raise UserError(
-                    _("เฉพาะผู้จัดทำหรือผู้รับผิดชอบเท่านั้นที่สามารถดึงกลับเป็นร่างได้")
+                    _("Only the drafter or the owner can reset the document to draft.")
                 )
             doc.status = DRAFT
             doc.message_post(
-                body=_("ดึงกลับเป็นร่างโดย %s") % self.env.user.name
+                body=_("Document reset to draft by %s") % self.env.user.name
             )
 
     # ------------------------------------------------------------------
