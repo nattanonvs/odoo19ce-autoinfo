@@ -29,6 +29,9 @@ class Od19ScMenuNode(models.Model):
         string="Type", default="group", required=True)
     target_model = fields.Char(string="Model", help="เช่น maintenance.equipment")
     view_mode = fields.Char(default="list,form")
+    domain = fields.Char(
+        help="ir.actions.act_window domain (Python list) — ใช้กรองข้อมูลของเมนู window "
+        "เช่น [('od19_asset_class', '!=', 'company')]")
     target_url = fields.Char()
     client_tag = fields.Char(help="tag ของ ir.actions.client เช่น od19_sc.designer")
     group_ids = fields.Many2many("res.groups", string="Visible to groups")
@@ -69,6 +72,8 @@ class Od19ScMenuNode(models.Model):
             model = "ir.actions.act_window"
             vals = {"name": self.name, "res_model": self.target_model,
                     "view_mode": self.view_mode or "list,form"}
+            if self.domain:
+                vals["domain"] = self.domain
             dept = (self.template_id.department or "").strip()
             if dept:
                 # ให้ front-end รู้ว่ากำลังอยู่ในบริบทแผนกใด → scope ธีมต่อแผนก
