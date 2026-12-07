@@ -256,7 +256,7 @@ class IsoCalibrationRecord(models.Model):
 
     _name = "od19.iso.calibration.record"
     _description = "ISO Calibration Record"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "date desc"
 
     name = fields.Char(
@@ -284,6 +284,34 @@ class IsoCalibrationRecord(models.Model):
     comment = fields.Text(string="ความคิดเห็น", tracking=True)
     attachment_ids = fields.Many2many("ir.attachment", string="ไฟล์แนบ")
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        return {
+            "pass": (
+                ["accuracy_result", "certificate_no"],
+                {
+                    "accuracy_result": _("Accuracy Result"),
+                    "certificate_no": _("Certificate Number"),
+                },
+                {
+                    "accuracy_result": _("record the calibration accuracy result"),
+                    "certificate_no": _("enter the calibration certificate number"),
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_schedule(self):
         self.write({"status": "scheduled"})
 
@@ -291,6 +319,8 @@ class IsoCalibrationRecord(models.Model):
         self.write({"status": "in_progress"})
 
     def action_pass(self):
+        for record in self:
+            record._od19_gate("pass", _("mark this calibration as passed"))
         self.write({"status": "passed", "passed": True})
         if self.equipment_id:
             self.equipment_id.write(
