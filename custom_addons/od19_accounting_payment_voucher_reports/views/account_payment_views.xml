@@ -10,16 +10,16 @@
         <field name="arch" type="xml">
             <xpath expr="//header/button[@name='action_post']" position="before">
                 <button name="action_od19_prepare"
-                        string="เตรียมจ่าย / Prepare"
+                        string="Prepare"
                         type="object"
                         class="oe_highlight"
                         invisible="state != 'draft' or od19_prepare_state != 'draft'"/>
                 <button name="action_od19_approve"
-                        string="อนุมัติ / Approve"
+                        string="Approve"
                         type="object"
                         invisible="state != 'draft' or od19_prepare_state != 'prepared'"/>
                 <button name="action_od19_override"
-                        string="ข้ามการอนุมัติ / Override"
+                        string="Override"
                         type="object"
                         groups="od19_accounting_payment_voucher_reports.group_od19_payment_approver"
                         invisible="state != 'draft' or od19_approval_override or od19_prepare_state == 'approved'"/>
@@ -44,7 +44,7 @@
                        readonly="1"
                        invisible="not od19_approved_date"/>
                 <field name="od19_override_reason"
-                       placeholder="ระบุเหตุผลการข้ามการอนุมัติ (บังคับ)..."
+                       placeholder="Enter override reason (mandatory)..."
                        groups="od19_accounting_payment_voucher_reports.group_od19_payment_approver"
                        readonly="od19_approval_override"
                        invisible="state != 'draft' or od19_prepare_state == 'approved'"/>
@@ -66,10 +66,10 @@
                  ============================================================ -->
             <xpath expr="//group[@name='main_group']" position="after">
                 <!-- Totals strip (R5): the figures the clerk must know -->
-                <group name="od19_totals_strip" string="สรุปยอด / Totals">
+                <group name="od19_totals_strip" string="Totals">
                     <group>
                         <field name="amount" readonly="state != 'draft'"
-                               string="ยอดรับ/จ่าย / Amount"/>
+                               string="Amount"/>
                         <field name="od19_exchange_rate"/>
                     </group>
                     <group>
@@ -80,7 +80,7 @@
 
                 <notebook>
                     <!-- 1) Fees / Charges (K2/K3) -->
-                    <page string="ค่าธรรมเนียม / Fees" name="od19_fees">
+                    <page string="Fees" name="od19_fees">
                         <field name="od19_fee_ids" nolabel="1">
                             <list editable="bottom">
                                 <field name="name"/>
@@ -89,32 +89,32 @@
                                        widget="analytic_distribution"
                                        optional="hide"/>
                                 <field name="percent" optional="show"/>
-                                <field name="amount" sum="รวมค่าธรรมเนียม"/>
+                                <field name="amount" sum="Total fees"/>
                                 <field name="is_profit" optional="hide"/>
                             </list>
                         </field>
                     </page>
 
                     <!-- 2) Withholding Tax (K2/K3) -->
-                    <page string="หัก ณ ที่จ่าย / Withholding Tax" name="od19_wht">
+                    <page string="Withholding Tax" name="od19_wht">
                         <field name="od19_wht_line_ids" nolabel="1">
                             <list editable="bottom">
                                 <field name="tax_id"/>
                                 <field name="income_type"/>
                                 <field name="pay_amount"/>
-                                <field name="wht_amount" sum="รวมหัก ณ ที่จ่าย"/>
+                                <field name="wht_amount" sum="Total withholding"/>
                                 <field name="account_id" readonly="1"/>
                             </list>
                         </field>
                     </page>
 
                     <!-- 3) VAT (K4/K5/K9) -->
-                    <page string="ภาษีมูลค่าเพิ่ม / VAT" name="od19_vat">
+                    <page string="VAT" name="od19_vat">
                         <field name="od19_vat_line_ids" nolabel="1">
                             <list editable="bottom">
                                 <field name="tax_id"/>
                                 <field name="base_amount"/>
-                                <field name="vat_amount" sum="รวม VAT"/>
+                                <field name="vat_amount" sum="Total VAT"/>
                                 <field name="vat_date"/>
                                 <field name="invoice_id"/>
                             </list>
@@ -126,7 +126,7 @@
                          partner documents and they are reconciled on Post.
                          The document type (in/out invoice·refund) is only an
                          initial filter, never a rigid one. -->
-                    <page string="เอกสารต้นทาง / Invoices" name="od19_invoices">
+                    <page string="Invoices" name="od19_invoices">
                         <field name="od19_source_move_ids" nolabel="1"
                                readonly="state != 'draft'"
                                options="{'no_create': True, 'no_quick_create': True, 'no_create_edit': True}"
@@ -151,7 +151,7 @@
 
                     <!-- 5) WHT Invoice — source document info used to build
                          the withholding base. -->
-                    <page string="ใบกำกับภาษี / WHT Invoice"
+                    <page string="WHT Invoice"
                           name="od19_wht_invoices">
                         <group>
                             <group>
@@ -170,12 +170,12 @@
                     </page>
 
                     <!-- 6) WHT Summary -->
-                    <page string="สรุปหัก ณ ที่จ่าย / WHT Summary"
+                    <page string="WHT Summary"
                           name="od19_wht_summary">
                         <group>
                             <group>
                                 <field name="od19_wht_invoice_base_amount"
-                                       readonly="1" string="ยอดฐานหัก ณ ที่จ่าย"/>
+                                       readonly="1" string="Withholding base"/>
                                 <field name="od19_wht_rate" readonly="1"/>
                                 <field name="od19_wht_invoice_amount" readonly="1"/>
                             </group>
@@ -212,7 +212,7 @@
         <field name="name">account.payment.voucher.search</field>
         <field name="model">account.payment</field>
         <field name="arch" type="xml">
-            <search string="ค้นหาใบสำคัญจ่าย/รับ">
+            <search string="Search Payment Vouchers">
                 <field name="od19_voucher_no"/>
                 <field name="name"/>
                 <field name="partner_id"/>
@@ -221,36 +221,36 @@
                 <field name="date"/>
                 <field name="amount"/>
                 <separator/>
-                <filter name="filter_not_paid" string="ยังไม่จ่าย / Outstanding"
+                <filter name="filter_not_paid" string="Outstanding"
                         domain="[('state', 'not in', ('paid', 'canceled', 'rejected'))]"/>
                 <separator/>
-                <filter name="filter_prepare_draft" string="ร่าง (ยังไม่เตรียม)"
+                <filter name="filter_prepare_draft" string="Draft (not prepared)"
                         domain="[('od19_prepare_state', '=', 'draft')]"/>
-                <filter name="filter_prepared" string="เตรียมจ่ายแล้ว"
+                <filter name="filter_prepared" string="Prepared"
                         domain="[('od19_prepare_state', '=', 'prepared')]"/>
-                <filter name="filter_approved" string="อนุมัติแล้ว"
+                <filter name="filter_approved" string="Approved"
                         domain="[('od19_prepare_state', '=', 'approved')]"/>
-                <filter name="filter_override" string="ข้ามการอนุมัติ"
+                <filter name="filter_override" string="Approval Override"
                         domain="[('od19_approval_override', '=', True)]"/>
                 <separator/>
-                <filter name="filter_canceled" string="ยกเลิกแล้ว"
+                <filter name="filter_canceled" string="Cancelled"
                         domain="[('state', '=', 'canceled')]"/>
                 <separator/>
-                <filter name="filter_my_prepared" string="ที่ฉันจัดทำ"
+                <filter name="filter_my_prepared" string="Prepared by me"
                         domain="[('od19_prepared_by', '=', uid)]"/>
-                <filter name="filter_my_approved" string="ที่ฉันอนุมัติ"
+                <filter name="filter_my_approved" string="Approved by me"
                         domain="[('od19_approved_by', '=', uid)]"/>
-                <filter name="group_prepare_state" string="ขั้นเตรียมจ่าย"
+                <filter name="group_prepare_state" string="Prepare Step"
                         domain="[]" context="{'group_by': 'od19_prepare_state'}"/>
-                <filter name="group_state" string="สถานะจ่าย"
+                <filter name="group_state" string="Payment Status"
                         domain="[]" context="{'group_by': 'state'}"/>
-                <filter name="group_partner" string="คู่ค้า"
+                <filter name="group_partner" string="Partner"
                         domain="[]" context="{'group_by': 'partner_id'}"/>
-                <filter name="group_journal" string="ช่องทางจ่าย"
+                <filter name="group_journal" string="Journal"
                         domain="[]" context="{'group_by': 'journal_id'}"/>
-                <filter name="group_prepared_by" string="ผู้จัดทำ"
+                <filter name="group_prepared_by" string="Prepared by"
                         domain="[]" context="{'group_by': 'od19_prepared_by'}"/>
-                <filter name="group_approved_by" string="ผู้อนุมัติ"
+                <filter name="group_approved_by" string="Approved by"
                         domain="[]" context="{'group_by': 'od19_approved_by'}"/>
             </search>
         </field>
@@ -260,40 +260,40 @@
         <field name="name">account.payment.voucher.list</field>
         <field name="model">account.payment</field>
         <field name="arch" type="xml">
-            <list string="ใบสำคัญจ่าย/รับ" sample="1"
+            <list string="Payment Vouchers" sample="1"
                   decoration-muted="state == 'canceled'"
                   decoration-success="od19_prepare_state == 'approved'"
                   decoration-info="od19_prepare_state == 'prepared'">
                 <header>
                     <button name="%(action_report_payment_voucher_register)d"
                             type="action"
-                            string="พิมพ์ทะเบียน / Print Register"
+                            string="Print Register"
                             class="btn-primary"/>
                 </header>
                 <field name="company_currency_id" column_invisible="True"/>
                 <field name="currency_id" column_invisible="True"/>
                 <field name="company_id" groups="base.group_multi_company" column_invisible="True"/>
                 <field name="amount_company_currency_signed" widget="monetary"
-                       string="จำนวนเงิน / Amount" sum="รวมทั้งสิ้น"/>
-                <field name="od19_voucher_no" string="เลขที่ใบสำคัญ"/>
-                <field name="date" string="วันที่"/>
-                <field name="partner_id" string="คู่ค้า"/>
-                <field name="od19_payee_display" string="จ่ายให้/รับจาก" optional="show"/>
-                <field name="journal_id" string="ช่องทาง"/>
-                <field name="od19_prepare_state" string="ขั้นเตรียมจ่าย" widget="badge"
+                       string="Amount" sum="Grand total"/>
+                <field name="od19_voucher_no" string="Voucher No."/>
+                <field name="date" string="Date"/>
+                <field name="partner_id" string="Partner"/>
+                <field name="od19_payee_display" string="Paid to" optional="show"/>
+                <field name="journal_id" string="Journal"/>
+                <field name="od19_prepare_state" string="Prepare Step" widget="badge"
                        decoration-warning="od19_prepare_state == 'draft'"
                        decoration-info="od19_prepare_state == 'prepared'"
                        decoration-success="od19_prepare_state == 'approved'"/>
-                <field name="state" string="สถานะจ่าย" widget="badge"
+                <field name="state" string="Payment Status" widget="badge"
                        decoration-info="state == 'draft'"
                        decoration-warning="state == 'in_process'"
                        decoration-success="state == 'paid'"
                        decoration-muted="state == 'canceled'"/>
-                <field name="od19_prepared_by" string="ผู้จัดทำ" optional="show"/>
-                <field name="od19_prepared_date" string="วันที่จัดทำ" optional="hide"/>
-                <field name="od19_approved_by" string="ผู้อนุมัติ" optional="show"/>
-                <field name="od19_approved_date" string="วันที่อนุมัติ" optional="hide"/>
-                <field name="od19_approval_override" string="ข้ามอนุมัติ"
+                <field name="od19_prepared_by" string="Prepared by" optional="show"/>
+                <field name="od19_prepared_date" string="Prepared on" optional="hide"/>
+                <field name="od19_approved_by" string="Approved by" optional="show"/>
+                <field name="od19_approved_date" string="Approved on" optional="hide"/>
+                <field name="od19_approval_override" string="Override"
                        widget="boolean_toggle" optional="hide"/>
             </list>
         </field>
@@ -301,7 +301,7 @@
 
     <!-- เมนู Vendors: ใบสำคัญจ่าย (จ่ายผู้ขาย) -->
     <record id="action_od19_payment_vouchers" model="ir.actions.act_window">
-        <field name="name">Payment Vouchers / ใบสำคัญจ่าย</field>
+        <field name="name">Payment Vouchers</field>
         <field name="res_model">account.payment</field>
         <field name="view_mode">list,form</field>
         <field name="domain">[('payment_type', '=', 'outbound')]</field>
@@ -309,18 +309,19 @@
             'default_payment_type': 'outbound', 'default_partner_type': 'supplier'}</field>
         <field name="search_view_id" ref="view_od19_payment_voucher_search"/>
         <field name="help" type="html">
-            <p class="o_view_nocontent_smiling_face">ยังไม่มีใบสำคัญจ่าย</p>
+            <p class="o_view_nocontent_smiling_face">No payment vouchers yet</p>
             <p>
-                สร้างรายการจ่ายได้จากใบตั้งหนี้ผู้ขาย (Vendor Bill) ด้วยปุ่ม
-                <b>Register Payment</b> แล้วเลือก <b>เตรียมจ่าย (Prepare Payment)</b>
-                เพื่อเข้าสู่ขั้นตอน เตรียมจ่าย -> อนุมัติ -> จ่าย
+                Create a payment from a vendor bill with the
+                <b>Register Payment</b> button, then choose
+                <b>Prepare Payment</b> to enter the
+                Prepare -> Approve -> Pay flow.
             </p>
         </field>
     </record>
 
     <!-- เมนู Customers: ใบสำคัญรับเงิน (รับชำระจากลูกค้า) -->
     <record id="action_od19_receipt_vouchers" model="ir.actions.act_window">
-        <field name="name">ใบสำคัญรับเงิน / Receipt Vouchers</field>
+        <field name="name">Receipt Vouchers</field>
         <field name="res_model">account.payment</field>
         <field name="view_mode">list,form</field>
         <field name="domain">[('payment_type', '=', 'inbound')]</field>
@@ -328,10 +329,10 @@
             'default_payment_type': 'inbound', 'default_partner_type': 'customer'}</field>
         <field name="search_view_id" ref="view_od19_payment_voucher_search"/>
         <field name="help" type="html">
-            <p class="o_view_nocontent_smiling_face">ยังไม่มีใบสำคัญรับเงิน</p>
+            <p class="o_view_nocontent_smiling_face">No receipt vouchers yet</p>
             <p>
-                สร้างรายการรับชำระได้จากใบแจ้งหนี้ลูกค้า (Customer Invoice) ด้วยปุ่ม
-                <b>Register Payment</b>
+                Create a receipt from a customer invoice with the
+                <b>Register Payment</b> button.
             </p>
         </field>
     </record>

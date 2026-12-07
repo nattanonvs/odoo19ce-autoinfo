@@ -1,0 +1,455 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* od19_accounting_payment_voucher_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
+"PO-Revision-Date: 2026-12-07 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Payment vouchers"
+msgstr "ใบสำคัญจ่าย/รับ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Voucher count"
+msgstr "จำนวนใบสำคัญ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Voucher history"
+msgstr "ประวัติใบสำคัญ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Payment Vouchers"
+msgstr "ใบสำคัญจ่าย/รับ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Draft"
+msgstr "ร่าง"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Prepared"
+msgstr "เตรียมจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Approved"
+msgstr "อนุมัติแล้ว"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Voucher No."
+msgstr "เลขที่ใบสำคัญ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Prepare Step"
+msgstr "ขั้นเตรียมจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Prepared by"
+msgstr "ผู้จัดทำ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Prepared on"
+msgstr "วันที่จัดทำ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Approved by"
+msgstr "ผู้อนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Approved on"
+msgstr "วันที่อนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Source lines to settle"
+msgstr "รายการตั้งหนี้ที่รอตัดจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Approval Override"
+msgstr "ข้ามการอนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Override reason"
+msgstr "เหตุผลการข้ามการอนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Overridden by"
+msgstr "ผู้สั่งข้ามการอนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Source documents"
+msgstr "เอกสารต้นทาง"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Paid to"
+msgstr "จ่ายให้/รับจาก"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Direction"
+msgstr "ทิศทาง"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Untaxed"
+msgstr "ยอดก่อนภาษี"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "VAT"
+msgstr "ภาษีมูลค่าเพิ่ม"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Source total"
+msgstr "ยอดรวมเอกสารต้นทาง"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Due date"
+msgstr "วันครบกำหนด"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Source reference"
+msgstr "เอกสารอ้างอิง"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Payment terms"
+msgstr "เงื่อนไขชำระ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Salesperson"
+msgstr "พนักงานขาย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Job No."
+msgstr "เลขที่งาน"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Cheque No."
+msgstr "เลขที่เช็ค"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Bank"
+msgstr "ธนาคาร"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Branch"
+msgstr "สาขา"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Cheque date"
+msgstr "วันที่เช็ค"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Invoices"
+msgstr "เอกสารต้นทาง"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Received from"
+msgstr "รับชำระจาก"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Prepare"
+msgstr "เตรียมจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Approve"
+msgstr "อนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Override"
+msgstr "ข้ามการอนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Totals"
+msgstr "สรุปยอด"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Amount"
+msgstr "ยอดรับ/จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Fees"
+msgstr "ค่าธรรมเนียม"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Withholding Tax"
+msgstr "หัก ณ ที่จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "WHT Invoice"
+msgstr "ใบกำกับภาษี"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "WHT Summary"
+msgstr "สรุปหัก ณ ที่จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Outstanding"
+msgstr "ยังไม่จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Print Register"
+msgstr "พิมพ์ทะเบียน"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Receipt Vouchers"
+msgstr "ใบสำคัญรับเงิน"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Prepare payment"
+msgstr "เตรียมจ่าย (ไม่ Post ทันที)"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Require Prepare -> Approve before payment (AP)"
+msgstr "บังคับ Prepare→Approve ก่อนจ่าย (AP)"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Segregation of duties: prepare vs approve (SoD)"
+msgstr "แยกหน้าที่ผู้จัดทำ/ผู้อนุมัติ (SoD)"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Withholding base"
+msgstr "ยอดฐานหัก ณ ที่จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Search Payment Vouchers"
+msgstr "ค้นหาใบสำคัญจ่าย/รับ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Draft (not prepared)"
+msgstr "ร่าง (ยังไม่เตรียม)"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Cancelled"
+msgstr "ยกเลิกแล้ว"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Prepared by me"
+msgstr "ที่ฉันจัดทำ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Approved by me"
+msgstr "ที่ฉันอนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Payment Status"
+msgstr "สถานะจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Partner"
+msgstr "คู่ค้า"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Journal"
+msgstr "ช่องทาง"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Date"
+msgstr "วันที่"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Accounts Payable – Prepare/Approve Gate"
+msgstr "ประตูตรวจสอบเจ้าหนี้ (AP) – เตรียม/อนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "An override reason must be entered before proceeding."
+msgstr "ต้องระบุเหตุผลการข้ามการอนุมัติก่อนดำเนินการต่อ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Approve vendor payments and use the \"skip approval\" override with a mandatory reason."
+msgstr "อนุมัติการจ่ายให้เจ้าหนี้ และใช้การข้ามการอนุมัติพร้อมระบุเหตุผลบังคับ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Companies"
+msgstr "บริษัท"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Config Settings"
+msgstr "ตั้งค่าระบบ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Configure the payables control gate and bypass the segregation-of-duties rule."
+msgstr "กำหนดค่าประตูตรวจสอบเจ้าหนี้ และตั้งค่าข้อยกเว้นการแยกหน้าที่"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Create a payment from a vendor bill with the\n                <b>Register Payment</b> button, then choose\n                <b>Prepare Payment</b> to enter the\n                Prepare -&gt; Approve -&gt; Pay flow."
+msgstr "สร้างรายการจ่ายจากบิลเจ้าหนี้ด้วยปุ่ม <b>ลงทะเบียนชำระ</b> จากนั้นเลือก <b>เตรียมจ่าย</b> เพื่อเข้าสู่ขั้นตอน เตรียม → อนุมัติ → จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Create a receipt from a customer invoice with the\n                <b>Register Payment</b> button."
+msgstr "สร้างรายการรับชำระจากใบแจ้งหนี้ลูกค้าด้วยปุ่ม <b>ลงทะเบียนชำระ</b>"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Create the payment as a draft so it can be prepared and approved before posting and settling the invoice."
+msgstr "สร้างรายการจ่ายเป็นฉบับร่าง เพื่อให้เตรียมและอนุมัติก่อนลงบัญชีและตัดชำระใบแจ้งหนี้ได้"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Display Name"
+msgstr "ชื่อที่แสดง"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Documents this payment settles — freely selectable per K7/R9 (the document type is only an initial filter, never rigid). Defaults to the lines staged at prepare time and the already reconciled ones; the user may add or remove the partner's documents."
+msgstr "เอกสารที่รายการจ่ายนี้ตัดชำระ — เลือกได้อิสระตาม K7/R9 (ประเภทเอกสารเป็นเพียงตัวกรองเริ่มต้น ไม่ตายตัว) ค่าเริ่มต้นคือรายการที่ตั้งไว้ตอนเตรียมจ่ายและรายการที่ตัดชำระแล้ว ผู้ใช้สามารถเพิ่มหรือลบเอกสารของคู่ค้าได้"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Enforce Prepare → Approve before Payment"
+msgstr "บังคับ เตรียม → อนุมัติ ก่อนจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Enter override reason (mandatory)..."
+msgstr "ระบุเหตุผลการข้ามการอนุมัติ (บังคับ)..."
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Grand total"
+msgstr "ยอดรวมทั้งสิ้น"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "ID"
+msgstr "ID"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Invoice / bill lines staged when the payment was created in Prepare mode; they are reconciled automatically on Post."
+msgstr "รายการใบแจ้งหนี้/บิลที่ตั้งไว้เมื่อสร้างรายการจ่ายในโหมดเตรียมจ่าย จะถูกตัดชำระอัตโนมัติเมื่อลงบัญชี"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Job No. pulled from the source documents through the project's analytic accounts. Stored so payments can be searched and grouped by Job No. (empty when the database has no project module)."
+msgstr "เลขที่งานที่ดึงจากเอกสารต้นทางผ่านบัญชีวิเคราะห์ของโครงการ จัดเก็บไว้เพื่อให้ค้นหาและจัดกลุ่มรายการจ่ายตามเลขที่งานได้ (ว่างเปล่าหากฐานข้อมูลไม่มีโมดูลโครงการ)"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Journal Entry"
+msgstr "รายการสมุดรายวัน"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Mandatory reason that must be entered before using \"Override\" as an audit trail."
+msgstr "เหตุผลบังคับที่ต้องระบุก่อนใช้การข้ามการอนุมัติ เพื่อเป็นร่องรอยการตรวจสอบ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "No payment vouchers yet"
+msgstr "ยังไม่มีใบสำคัญจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "No receipt vouchers yet"
+msgstr "ยังไม่มีใบสำคัญรับเงิน"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Only draft payments can be prepared."
+msgstr "เตรียมจ่ายได้เฉพาะรายการจ่ายที่เป็นฉบับร่างเท่านั้น"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Only payment approvers or administrators may use \"Override\"."
+msgstr "เฉพาะผู้อนุมัติการจ่ายหรือผู้ดูแลระบบเท่านั้นที่ใช้การข้ามการอนุมัติได้"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Pay"
+msgstr "จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Payables Control Gate"
+msgstr "ประตูตรวจสอบเจ้าหนี้"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Payment Approver"
+msgstr "ผู้อนุมัติการจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Payment Control Administrator"
+msgstr "ผู้ดูแลการควบคุมการจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Payment Receipt"
+msgstr "ใบสำคัญรับเงิน"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Payment Voucher"
+msgstr "ใบสำคัญจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Payment Voucher Register"
+msgstr "ทะเบียนใบสำคัญจ่าย/รับ"
+
+#. module: od19_accounting_payment_voucher_reports
+#, python-format
+msgid "Payment approval override by %(user)s — reason: %(reason)s"
+msgstr "ข้ามการอนุมัติการจ่ายโดย %(user)s — เหตุผล: %(reason)s"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Payment voucher (PV) or payment receipt (RV) number drawn from ir.sequence."
+msgstr "เลขที่ใบสำคัญจ่าย (PV) หรือใบสำคัญรับเงิน (RV) ที่ออกจาก ir.sequence"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Payments"
+msgstr "รายการจ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Payments that settled / are staged to settle this document, including the ones held for reconciliation."
+msgstr "รายการจ่ายที่ตัดชำระ / ตั้งไว้เพื่อตัดชำระเอกสารนี้ รวมถึงรายการที่กันไว้รอตัดชำระ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Prepare step: Draft -> Prepared -> Approved."
+msgstr "ขั้นเตรียมจ่าย: ร่าง -> เตรียมจ่าย -> อนุมัติแล้ว"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Require an outbound (vendor) payment to be prepared and approved before it can be posted."
+msgstr "บังคับให้รายการจ่ายเจ้าหนี้ (ขาออก) ต้องเตรียมและอนุมัติก่อนจึงจะลงบัญชีได้"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Require the approver of a payment to be a different user than the one who prepared it."
+msgstr "บังคับให้ผู้อนุมัติการจ่ายต้องเป็นผู้ใช้คนละคนกับผู้จัดทำ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Segregation of Duties (prepare ≠ approve)"
+msgstr "การแยกหน้าที่ (ผู้จัดทำ ≠ ผู้อนุมัติ)"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Segregation of Duties: the preparer cannot approve a payment they created themselves.\n\nPlease ask another approver to click \"Approve\" (or have an administrator use \"Override\" with a reason)."
+msgstr "การแยกหน้าที่: ผู้จัดทำไม่สามารถอนุมัติรายการจ่ายที่ตนเองสร้างได้\n\nโปรดให้ผู้อนุมัติท่านอื่นกด \"อนุมัติ\" (หรือให้ผู้ดูแลระบบใช้การข้ามการอนุมัติพร้อมระบุเหตุผล)"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Set when an approver overrides the approval step (urgent case) so the payment can be posted without approval."
+msgstr "ตั้งค่าเมื่อผู้อนุมัติข้ามขั้นตอนอนุมัติ (กรณีเร่งด่วน) เพื่อให้ลงบัญชีรายการจ่ายได้โดยไม่ต้องอนุมัติ"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Summary of voucher numbers, prepare / approve state and payment state, shown on the bill for retrospective audit."
+msgstr "สรุปเลขที่ใบสำคัญ สถานะเตรียม/อนุมัติ และสถานะการจ่าย แสดงบนบิลเพื่อการตรวจสอบย้อนหลัง"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "The payment must be prepared before it can be approved."
+msgstr "ต้องเตรียมจ่ายก่อนจึงจะอนุมัติได้"
+
+#. module: od19_accounting_payment_voucher_reports
+#, python-format
+msgid "This payment cannot be posted because it has not been approved yet.\n\nRequired steps: click \"Prepare\" then \"Approve\" before posting — or use \"Override\" with a reason (urgent case).\n\nPayment %(name)s (partner: %(partner)s) is in step \"%(state)s\""
+msgstr "รายการจ่ายนี้ยังลงบัญชีไม่ได้เพราะยังไม่ได้รับการอนุมัติ\n\nขั้นตอนที่ต้องทำ: กด \"เตรียมจ่าย\" แล้ว \"อนุมัติ\" ก่อนลงบัญชี — หรือใช้การข้ามการอนุมัติพร้อมระบุเหตุผล (กรณีเร่งด่วน)\n\nรายการจ่าย %(name)s (คู่ค้า: %(partner)s) อยู่ในขั้น \"%(state)s\""
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Total VAT"
+msgstr "รวมภาษีมูลค่าเพิ่ม"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Total fees"
+msgstr "รวมค่าธรรมเนียม"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "Total withholding"
+msgstr "รวมหัก ณ ที่จ่าย"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "When enabled, a vendor (outbound) payment cannot be posted until it has been prepared and approved."
+msgstr "เมื่อเปิดใช้ รายการจ่ายเจ้าหนี้ (ขาออก) จะลงบัญชีไม่ได้จนกว่าจะเตรียมและอนุมัติแล้ว"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "When enabled, an outbound (vendor) payment cannot be posted until it has passed the Prepare -> Approve steps. Disabled by default so the gate can be rolled out progressively."
+msgstr "เมื่อเปิดใช้ รายการจ่ายเจ้าหนี้ (ขาออก) จะลงบัญชีไม่ได้จนกว่าจะผ่านขั้นตอน เตรียม -> อนุมัติ ปิดไว้โดยค่าเริ่มต้นเพื่อให้ทยอยเปิดใช้งานประตูตรวจสอบได้"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "When enabled, the user who prepared a payment cannot also approve it (segregation of duties)."
+msgstr "เมื่อเปิดใช้ ผู้ใช้ที่จัดทำรายการจ่ายจะไม่สามารถอนุมัติรายการนั้นได้ด้วย (การแยกหน้าที่)"
+
+#. module: od19_accounting_payment_voucher_reports
+msgid "When enabled, the user who prepared a payment cannot also approve it."
+msgstr "เมื่อเปิดใช้ ผู้ใช้ที่จัดทำรายการจ่ายจะไม่สามารถอนุมัติรายการนั้นได้ด้วย"
