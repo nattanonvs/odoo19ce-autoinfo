@@ -30,6 +30,16 @@ class TestOd19ScTa(TransactionCase):
         self.assertEqual(child.target_model, "maintenance.equipment")
         self.assertEqual(child.parent_id.name, "TA Service")
 
+    def test_equipment_register_excludes_company_assets(self):
+        node = self.template.menu_node_ids.filtered(
+            lambda n: n.name == "Equipment Register")
+        self.assertIn("od19_asset_class", node.domain or "")
+        self.template.action_apply()
+        action = node._materialized_action()
+        self.assertTrue(action.exists())
+        self.assertIn("od19_asset_class", action.domain)
+        self.assertIn("company", action.domain)
+
     def test_apply_materializes_menu(self):
         self.template.action_apply()
         for node in self.template.menu_node_ids:
