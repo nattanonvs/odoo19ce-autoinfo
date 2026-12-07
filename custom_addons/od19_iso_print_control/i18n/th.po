@@ -1,0 +1,140 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_iso_print_control
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_iso_print_control
+msgid "At least one recipient is required before activating the distribution list"
+msgstr "ต้องมีผู้รับอย่างน้อย 1 รายก่อนประกาศใช้ทะเบียนแจกจ่าย"
+
+#. module: od19_iso_print_control
+msgid "Distribution list %s activated (Rev.%s)"
+msgstr "ประกาศใช้ทะเบียนแจกจ่าย %s (Rev.%s)"
+
+#. module: od19_iso_print_control
+msgid "Distribution list %s set to superseded"
+msgstr "ตั้งทะเบียนแจกจ่าย %s เป็น superseded"
+
+#. module: od19_iso_print_control
+msgid "Cannot reset the state from superseded"
+msgstr "ไม่สามารถย้อนสถานะจาก superseded ได้"
+
+#. module: od19_iso_print_control
+msgid "Only reserved copies can be issued"
+msgstr "จ่ายสำเนาได้เฉพาะสำเนาที่สำรองไว้ (reserved) เท่านั้น"
+
+#. module: od19_iso_print_control
+msgid "Copy %s issued by %s"
+msgstr "จ่ายสำเนา %s โดย %s"
+
+#. module: od19_iso_print_control
+msgid "Only issued copies can be returned"
+msgstr "คืนได้เฉพาะสำเนาที่จ่ายแล้วเท่านั้น"
+
+#. module: od19_iso_print_control
+msgid "Copy %s returned"
+msgstr "รับคืนสำเนา %s"
+
+#. module: od19_iso_print_control
+msgid "Only copies that are not returned or replaced can be destroyed"
+msgstr "ทำลายได้เฉพาะสำเนาที่ยังไม่คืน/ไม่ถูกแทนที่"
+
+#. module: od19_iso_print_control
+msgid "Copy %s destroyed"
+msgstr "ทำลายสำเนา %s"
+
+#. module: od19_iso_print_control
+msgid "Only copies that are not returned or replaced can be marked as lost"
+msgstr "บันทึกสูญหายได้เฉพาะสำเนาที่ยังไม่คืน/ไม่ถูกแทนที่"
+
+#. module: od19_iso_print_control
+msgid "Copy %s marked as lost"
+msgstr "บันทึกสำเนา %s สูญหาย"
+
+#. module: od19_iso_print_control
+msgid "Auto-created: document revision changed to %s"
+msgstr "สร้างอัตโนมัติ: เอกสารเปลี่ยน revision เป็น %s"
+
+#. module: od19_iso_print_control
+msgid "Revision change detected to %s — %s original copies must be reprinted"
+msgstr "ตรวจพบการเปลี่ยน revision เป็น %s — ต้องพิมพ์แทนสำเนาเดิม %s ใบ"
+
+#. module: od19_iso_print_control
+msgid "Copy %s overdue for return"
+msgstr "สำเนา %s ค้างคืนเกินกำหนด"
+
+#. module: od19_iso_print_control
+msgid "Please return copy %s by %s"
+msgstr "กรุณาคืนสำเนา %s ภายในกำหนด %s"
+
+#. module: od19_iso_print_control
+msgid "Only draft print requests can be submitted for approval"
+msgstr "ส่งอนุมัติได้เฉพาะใบขอพิมพ์ที่เป็นฉบับร่าง"
+
+#. module: od19_iso_print_control
+msgid "The number of copies must be greater than 0"
+msgstr "จำนวนสำเนาต้องมากกว่า 0"
+
+#. module: od19_iso_print_control
+msgid "Requested approval to print %s copies"
+msgstr "ส่งขออนุมัติพิมพ์ %s สำเนา"
+
+#. module: od19_iso_print_control
+msgid "Only print requests awaiting approval can be approved"
+msgstr "อนุมัติได้เฉพาะใบขอพิมพ์ที่รออนุมัติ"
+
+#. module: od19_iso_print_control
+msgid "Approved printing of %s copies"
+msgstr "อนุมัติการพิมพ์ %s สำเนา"
+
+#. module: od19_iso_print_control
+msgid "Only approved requests can be marked as printed"
+msgstr "บันทึกการพิมพ์ได้เฉพาะใบที่อนุมัติแล้ว"
+
+#. module: od19_iso_print_control
+msgid "Document printed by %s"
+msgstr "พิมพ์เอกสารจริงโดย %s"
+
+#. module: od19_iso_print_control
+msgid "A print request that has been printed cannot be cancelled"
+msgstr "ไม่สามารถยกเลิกใบขอพิมพ์ที่พิมพ์แล้ว"
+
+#. module: od19_iso_print_control
+msgid "Print request cancelled"
+msgstr "ยกเลิกใบขอพิมพ์"
+
+#. module: od19_iso_print_control
+msgid "Created %s controlled copies for printing"
+msgstr "สร้างสำเนาควบคุม %s ใบสำหรับพิมพ์"
+
+#. module: od19_iso_print_control
+msgid "Please select at least 1 copy"
+msgstr "กรุณาเลือกสำเนาอย่างน้อย 1 ใบ"
+
+#. module: od19_iso_print_control
+msgid "Copies issued by %s"
+msgstr "จ่ายสำเนาโดย %s"
+
+#. module: od19_iso_print_control
+msgid "Only issued copies can be replaced"
+msgstr "เปลี่ยนฉบับได้เฉพาะสำเนาที่จ่ายแล้วเท่านั้น"
+
+#. module: od19_iso_print_control
+msgid "Copy %s replaced — %s"
+msgstr "เปลี่ยนฉบับสำเนา %s — %s"
+
+#. module: od19_iso_print_control
+msgid "Stamp & QR"
+msgstr "ตราประทับ / QR"

@@ -113,14 +113,14 @@ class IsoAnnualPlan(models.Model):
     def _check_year(self):
         for plan in self:
             if plan.year < 2000 or plan.year > 2100:
-                raise ValidationError(_("ปีต้องอยู่ระหว่าง 2000 ถึง 2100"))
+                raise ValidationError(_("Year must be between 2000 and 2100"))
 
     @api.constrains("reminder_days")
     def _check_reminder_days(self):
         for plan in self:
             if plan.reminder_days and not plan._get_reminder_thresholds():
                 raise ValidationError(
-                    _("รูปแบบแจ้งล่วงหน้าไม่ถูกต้อง ตัวอย่างที่ถูกต้อง: 30,15,7")
+                    _("Invalid reminder format. Valid example: 30,15,7")
                 )
 
     def _get_reminder_thresholds(self):
@@ -171,7 +171,7 @@ class IsoAnnualPlan(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("ตารางแผนงาน ISO ทั้งปี"),
+            "name": _("ISO annual plan matrix"),
             "res_model": "od19.iso.annual.plan.line",
             "view_mode": "list,form",
             "domain": [("plan_id", "=", self.id)],

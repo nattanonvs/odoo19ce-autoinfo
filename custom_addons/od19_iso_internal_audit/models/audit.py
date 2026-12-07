@@ -80,7 +80,7 @@ class IsoAuditProgram(models.Model):
     def _check_year(self):
         for rec in self:
             if rec.year < 2000 or rec.year > 2100:
-                raise ValidationError(_("ปีต้องอยู่ระหว่าง 2000 ถึง 2100"))
+                raise ValidationError(_("Year must be between 2000 and 2100"))
 
 
 class IsoAudit(models.Model):
@@ -200,7 +200,7 @@ class IsoAudit(models.Model):
     def _check_dates(self):
         for rec in self:
             if rec.date_start and rec.date_end and rec.date_start > rec.date_end:
-                raise ValidationError(_("วันที่เริ่มต้นต้องไม่หลังวันที่สิ้นสุด"))
+                raise ValidationError(_("Start date must not be after the end date"))
 
     # ------------------------------------------------------------------
     # Cron: planned audit reminders
@@ -252,7 +252,7 @@ class IsoAudit(models.Model):
             ]
         )
         for audit in audits:
-            summary = _("การตรวจสอบภายในใกล้ถึงกำหนด: %s") % audit.name
+            summary = _("Internal audit due soon: %s") % audit.name
             if audit._has_open_activity(summary):
                 continue
             days_left = (audit.date_planned - today).days
@@ -411,7 +411,7 @@ class IsoAuditFinding(models.Model):
             ]
         )
         for finding in due_findings:
-            summary = _("ข้อบกพร่องจากการตรวจสอบใกล้ครบกำหนด: %s") % finding.name
+            summary = _("Audit finding due soon: %s") % finding.name
             if finding._has_open_activity(summary):
                 continue
             days_left = (finding.due_date - today).days
@@ -437,7 +437,7 @@ class IsoAuditFinding(models.Model):
             ]
         )
         for finding in overdue_findings:
-            summary = _("ข้อบกพร่องจากการตรวจสอบเกินกำหนด: %s") % finding.name
+            summary = _("Audit finding overdue: %s") % finding.name
             if finding._has_open_activity(summary):
                 continue
             overdue_days = (today - finding.due_date).days

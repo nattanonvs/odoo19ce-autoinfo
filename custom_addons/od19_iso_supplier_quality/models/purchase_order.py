@@ -76,7 +76,7 @@ class PurchaseOrder(models.Model):
                 "ต้องเป็น Purchase Manager หรือ System Administrator)"
             )
         elif not override or not reason:
-            message += _("\n(กรุณาติ๊กยืนยัน override และระบุเหตุผล)")
+            message += _("\n(Please confirm the override and provide a reason)")
         raise UserError(message)
 
     @api.model_create_multi

@@ -1,0 +1,41 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_iso_annual_plan
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_iso_annual_plan
+#: code:addons/od19_iso_annual_plan/models/iso_annual_plan.py:0
+msgid "Year must be between 2000 and 2100"
+msgstr "ปีต้องอยู่ระหว่าง 2000 ถึง 2100"
+
+#. module: od19_iso_annual_plan
+#: code:addons/od19_iso_annual_plan/models/iso_annual_plan.py:0
+msgid "Invalid reminder format. Valid example: 30,15,7"
+msgstr "รูปแบบแจ้งล่วงหน้าไม่ถูกต้อง ตัวอย่างที่ถูกต้อง: 30,15,7"
+
+#. module: od19_iso_annual_plan
+#: code:addons/od19_iso_annual_plan/models/iso_annual_plan.py:0
+msgid "ISO annual plan matrix"
+msgstr "ตารางแผนงาน ISO ทั้งปี"
+
+#. module: od19_iso_annual_plan
+#: code:addons/od19_iso_annual_plan/models/iso_annual_plan_schedule.py:0
+msgid "ISO plan due soon (%s days ahead)"
+msgstr "แผนงาน ISO ใกล้ถึงกำหนด (ล่วงหน้า %s วัน)"
+
+#. module: od19_iso_annual_plan
+#: code:addons/od19_iso_annual_plan/models/iso_annual_plan_schedule.py:0
+msgid "ISO plan overdue"
+msgstr "แผนงาน ISO เลยกำหนด"

@@ -203,7 +203,7 @@ class IsoSupplierEvalCriteria(models.Model):
         for rec in self:
             if rec.score < 0 or rec.score > rec.max_score:
                 raise ValidationError(
-                    _("คะแนนต้องอยู่ระหว่าง 0 ถึง %.2f สำหรับ '%s'") % (rec.max_score, rec.name)
+                    _("Score must be between 0 and %.2f for '%s'") % (rec.max_score, rec.name)
                 )
 
 

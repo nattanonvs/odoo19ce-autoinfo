@@ -110,7 +110,7 @@ class IsoTrainingCourse(models.Model):
     def _check_max_participants(self):
         for rec in self:
             if rec.max_participants < 0:
-                raise ValidationError(_("จำนวนผู้เข้าร่วมสูงสุดต้องไม่ติดลบ"))
+                raise ValidationError(_("Maximum participants must not be negative"))
 
 
 class IsoTrainingParticipant(models.Model):
@@ -257,7 +257,7 @@ class IsoEmployeeCompetence(models.Model):
             ]
         )
         for rec in due_records:
-            summary = _("ความสามารถใกล้หมดอายุ: %(emp)s") % {
+            summary = _("Competence expiring soon: %(emp)s") % {
                 "emp": rec.employee_id.name,
             }
             if rec._has_open_activity(summary):
@@ -280,7 +280,7 @@ class IsoEmployeeCompetence(models.Model):
         # Competence already expired.
         expired_records = self.search([("valid_to", "<", today)])
         for rec in expired_records:
-            summary = _("ความสามารถหมดอายุแล้ว: %(emp)s") % {
+            summary = _("Competence expired: %(emp)s") % {
                 "emp": rec.employee_id.name,
             }
             if rec._has_open_activity(summary):
