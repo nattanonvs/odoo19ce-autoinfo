@@ -44,7 +44,7 @@ DATE_FORMAT = [
 class IsoDocument(models.Model):
     _name = "od19.iso.document"
     _description = "ISO Controlled Document"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "code"
     _rec_name = "code"
 
@@ -327,6 +327,48 @@ class IsoDocument(models.Model):
                 )
 
     # ------------------------------------------------------------------
+    # Server-side workflow gates
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Required data per approval step with Where / How-to-fix.
+
+        Server-side gate spec for the 4-level document approval workflow
+        (OD19 Validation & Feedback Standard §8, Tier-2). Each entry answers
+        *What is wrong?* (the missing role), *Where?* (the form section) and
+        *What should the user do?* (the fix) so a blocked step is actionable
+        instead of a generic error.
+        """
+        return {
+            "review": (
+                ["reviewer_id"],
+                {"reviewer_id": _("Approval")},
+                {"reviewer_id": _("assign the reviewer who will check the document")},
+            ),
+            "approval": (
+                ["approver_id"],
+                {"approver_id": _("Approval")},
+                {"approver_id": _("assign the approver for the next step")},
+            ),
+            "final_approval": (
+                ["final_approver_id"],
+                {"final_approver_id": _("Approval")},
+                {
+                    "final_approver_id": _(
+                        "assign the final approver who will sign off"
+                    )
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        """Block the stage change while any required field is missing."""
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required, action_label, section_map=section_map, fix_map=fix_map,
+        )
+
+    # ------------------------------------------------------------------
     # 4-level approval workflow
     # ------------------------------------------------------------------
     def _check_approval_role(self, expected_user_field):
@@ -354,8 +396,7 @@ class IsoDocument(models.Model):
         for doc in self:
             if doc.status != DRAFT:
                 raise UserError(_("เฉพาะเอกสารสถานะ 'ร่าง' เท่านั้นที่สามารถส่งตรวจทานได้"))
-            if not doc.reviewer_id:
-                raise UserError(_("กรุณากำหนดผู้ตรวจทานก่อนส่งตรวจทาน"))
+            doc._od19_gate("review", _("submit this document for review"))
             doc.status = REVIEW
             doc.message_post(
                 body=_("ส่งเอกสารเพื่อตรวจทานโดย %s") % self.env.user.name
@@ -367,8 +408,7 @@ class IsoDocument(models.Model):
             if doc.status != REVIEW:
                 raise UserError(_("เอกสารนี้ไม่อยู่ในสถานะรอตรวจทาน"))
             doc._check_approval_role("reviewer_id")
-            if not doc.approver_id:
-                raise UserError(_("กรุณากำหนดผู้อนุมัติก่อนดำเนินการ"))
+            doc._od19_gate("approval", _("send this document to approval"))
             doc.status = APPROVAL
             doc.message_post(
                 body=_("ตรวจทานผ่านโดย %s") % self.env.user.name
@@ -392,8 +432,7 @@ class IsoDocument(models.Model):
             if doc.status != APPROVAL:
                 raise UserError(_("เอกสารนี้ไม่อยู่ในสถานะรออนุมัติ"))
             doc._check_approval_role("approver_id")
-            if not doc.final_approver_id:
-                raise UserError(_("กรุณากำหนดผู้อนุมัติสุดท้ายก่อนดำเนินการ"))
+            doc._od19_gate("final_approval", _("send this document to final approval"))
             doc.status = FINAL_APPROVAL
             doc.message_post(
                 body=_("อนุมัติโดย %s") % self.env.user.name

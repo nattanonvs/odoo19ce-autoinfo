@@ -15,6 +15,7 @@
         "hr",
         "web",
         "od19_security_roles",
+        "od19_validation",
     ],
     "data": [
         "security/ir.model.access.csv",
