@@ -39,7 +39,7 @@ class IsoSupplierEvaluation(models.Model):
 
     _name = "od19.iso.supplier.evaluation"
     _description = "ISO Supplier Evaluation"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "date desc"
 
     name = fields.Char(
@@ -116,10 +116,40 @@ class IsoSupplierEvaluation(models.Model):
             else:
                 rec.grade = "F"
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        return {
+            "done": (
+                ["criteria_ids", "result"],
+                {
+                    "criteria_ids": _("Evaluation Criteria"),
+                    "result": _("Evaluation Result"),
+                },
+                {
+                    "criteria_ids": _("add at least one evaluation criterion"),
+                    "result": _("set the evaluation result"),
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_start(self):
         self.write({"status": "in_progress"})
 
     def action_done(self):
+        for evaluation in self:
+            evaluation._od19_gate("done", _("mark this evaluation as done"))
         self.write({"status": "done"})
         # Update partner status if result is set
         for rec in self:
@@ -173,7 +203,7 @@ class IsoSupplierEvalCriteria(models.Model):
         for rec in self:
             if rec.score < 0 or rec.score > rec.max_score:
                 raise ValidationError(
-                    _("คะแนนต้องอยู่ระหว่าง 0 ถึง %.2f สำหรับ '%s'") % (rec.max_score, rec.name)
+                    _("Score must be between 0 and %.2f for '%s'") % (rec.max_score, rec.name)
                 )
 
 

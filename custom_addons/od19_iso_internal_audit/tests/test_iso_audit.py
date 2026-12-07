@@ -2,7 +2,7 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
 from odoo import fields
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests.common import TransactionCase
 
 
@@ -34,11 +34,25 @@ class TestIsoAuditProgram(TransactionCase):
             self._create_program(year=2101)
 
     def test_program_state_transitions(self):
-        program = self._create_program()
+        program = self._create_program(scope="All ISO management system processes")
         program.action_approve()
         self.assertEqual(program.state, "approved")
         program.action_close()
         self.assertEqual(program.state, "closed")
+
+    def test_program_approve_blocked_without_scope(self):
+        """Gate: a programme cannot be approved without a defined scope."""
+        program = self._create_program()
+        with self.assertRaises(UserError):
+            program.action_approve()
+        self.assertEqual(program.state, "draft")
+
+    def test_program_approve_bypass_via_orm_is_blocked(self):
+        """T12: approving straight through the ORM is blocked server-side."""
+        program = self._create_program()
+        with self.assertRaises(UserError):
+            program.action_approve()
+        self.assertNotEqual(program.state, "approved")
 
 
 class TestIsoAudit(TransactionCase):
@@ -62,6 +76,10 @@ class TestIsoAudit(TransactionCase):
         vals.update(overrides)
         return self.Audit.create(vals)
 
+    def _fill_scope_criteria(self, audit):
+        audit.scope = "Manufacturing process"
+        audit.criteria = "ISO 9001:2015 clause 8.5"
+
     def test_audit_name_auto_sequence(self):
         audit = self._create_audit()
         self.assertTrue(audit.name)
@@ -77,10 +95,12 @@ class TestIsoAudit(TransactionCase):
         audit.action_plan()
         self.assertEqual(audit.state, "planned")
 
+        self._fill_scope_criteria(audit)
         audit.action_start()
         self.assertEqual(audit.state, "in_progress")
         self.assertTrue(audit.date_start)
 
+        audit.summary = "Audit performed; no major findings"
         audit.action_report()
         self.assertEqual(audit.state, "report")
         self.assertTrue(audit.report_date)
@@ -89,6 +109,7 @@ class TestIsoAudit(TransactionCase):
         self.assertEqual(audit.state, "follow_up")
         self.assertTrue(audit.follow_up_date)
 
+        audit.conclusion = "conforming"
         audit.action_close()
         self.assertEqual(audit.state, "closed")
         self.assertTrue(audit.close_date)
@@ -98,6 +119,34 @@ class TestIsoAudit(TransactionCase):
 
         audit.action_cancel()
         self.assertEqual(audit.state, "cancel")
+
+    def test_audit_start_blocked_without_scope_criteria(self):
+        """Gate: an audit cannot start without scope and criteria."""
+        audit = self._create_audit()
+        audit.action_plan()
+        with self.assertRaises(UserError):
+            audit.action_start()
+        self.assertEqual(audit.state, "planned")
+
+    def test_audit_close_blocked_without_conclusion(self):
+        """Gate: an audit cannot close without a recorded conclusion."""
+        audit = self._create_audit()
+        audit.action_plan()
+        self._fill_scope_criteria(audit)
+        audit.action_start()
+        audit.summary = "Audit performed"
+        audit.action_report()
+        with self.assertRaises(UserError):
+            audit.action_close()
+        self.assertEqual(audit.state, "report")
+
+    def test_audit_start_bypass_via_orm_is_blocked(self):
+        """T12: calling action_start straight through the ORM is blocked."""
+        audit = self._create_audit()
+        audit.action_plan()
+        with self.assertRaises(UserError):
+            audit.action_start()
+        self.assertNotEqual(audit.state, "in_progress")
 
     def test_audit_date_constraint(self):
         with self.assertRaises(ValidationError):
@@ -141,6 +190,7 @@ class TestIsoAudit(TransactionCase):
         audit = self._create_audit(
             date_planned=fields.Date.add(fields.Date.today(), days=3)
         )
+        self._fill_scope_criteria(audit)
         audit.action_start()
         self.env["od19.iso.audit"]._cron_audit_planned_reminder()
         self.assertFalse(self._audit_activities(audit))
@@ -174,6 +224,10 @@ class TestIsoAuditFinding(TransactionCase):
         vals.update(overrides)
         return self.Finding.create(vals)
 
+    def _fill_finding_for_progress(self, finding):
+        finding.responsible_id = self.env.user.id
+        finding.due_date = fields.Date.add(fields.Date.today(), days=7)
+
     def test_finding_defaults(self):
         finding = self._create_finding()
         self.assertEqual(finding.status, "open")
@@ -181,9 +235,11 @@ class TestIsoAuditFinding(TransactionCase):
     def test_finding_status_flow(self):
         finding = self._create_finding()
 
+        self._fill_finding_for_progress(finding)
         finding.action_in_progress()
         self.assertEqual(finding.status, "in_progress")
 
+        finding.correct_action = "Rework the batch and re-inspect"
         finding.action_verify()
         self.assertEqual(finding.status, "verified")
         self.assertTrue(finding.verification_date)
@@ -194,6 +250,29 @@ class TestIsoAuditFinding(TransactionCase):
 
         finding.action_open()
         self.assertEqual(finding.status, "open")
+
+    def test_finding_progress_blocked_without_owner(self):
+        """Gate: correcting a finding needs an owner and a due date."""
+        finding = self._create_finding()
+        with self.assertRaises(UserError):
+            finding.action_in_progress()
+        self.assertEqual(finding.status, "open")
+
+    def test_finding_verify_blocked_without_corrective_action(self):
+        """Gate: a finding cannot be verified without a corrective action."""
+        finding = self._create_finding()
+        self._fill_finding_for_progress(finding)
+        finding.action_in_progress()
+        with self.assertRaises(UserError):
+            finding.action_verify()
+        self.assertEqual(finding.status, "in_progress")
+
+    def test_finding_close_bypass_via_orm_is_blocked(self):
+        """T12: closing straight from open (ORM) is blocked server-side."""
+        finding = self._create_finding()
+        with self.assertRaises(UserError):
+            finding.action_close()
+        self.assertNotEqual(finding.status, "closed")
 
     def test_finding_linked_to_audit(self):
         finding = self._create_finding()
@@ -233,6 +312,10 @@ class TestIsoAuditFinding(TransactionCase):
         finding = self._create_finding(
             due_date=fields.Date.add(fields.Date.today(), days=3)
         )
+        self._fill_finding_for_progress(finding)
+        finding.action_in_progress()
+        finding.correct_action = "Rework the batch"
+        finding.action_verify()
         finding.action_close()
         self.env["od19.iso.audit.finding"]._cron_finding_due_reminder()
         self.assertFalse(self._finding_activities(finding))

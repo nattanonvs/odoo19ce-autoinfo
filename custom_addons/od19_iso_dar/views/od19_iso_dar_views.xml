@@ -145,7 +145,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="การพิมพ์ / แจกจ่าย">
+                        <page string="Printing &amp; Distribution">
                             <group>
                                 <field name="print_scope"
                                        invisible="request_type not in ('print','new_with_print','revise_with_print','broad_distribution')"/>

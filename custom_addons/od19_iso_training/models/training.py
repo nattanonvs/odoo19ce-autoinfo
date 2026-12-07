@@ -7,7 +7,7 @@ from odoo.exceptions import ValidationError
 
 COURSE_STATUS = [
     ("draft", "ร่าง"),
-    ("planned", "วางแปรยัง"),
+    ("planned", "วางแผนแล้ว"),
     ("in_progress", "กำลังจัดฝึก"),
     ("completed", "จบหลักสูตร"),
     ("cancelled", "ยกเลิก"),
@@ -28,7 +28,7 @@ class IsoTrainingCourse(models.Model):
 
     _name = "od19.iso.training.course"
     _description = "ISO Training Course"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "date desc"
 
     name = fields.Char(string="ชื่อหลักสูตร", required=True, tracking=True)
@@ -67,6 +67,28 @@ class IsoTrainingCourse(models.Model):
     conclusion = fields.Text(string="สรุปผล", tracking=True)
     attachment_ids = fields.Many2many("ir.attachment", string="ไฟล์แนบ")
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        return {
+            "complete": (
+                ["participant_ids"],
+                {"participant_ids": _("Participants")},
+                {"participant_ids": _("add at least one participant")},
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_plan(self):
         self.write({"state": "planned"})
 
@@ -74,6 +96,8 @@ class IsoTrainingCourse(models.Model):
         self.write({"state": "in_progress"})
 
     def action_complete(self):
+        for course in self:
+            course._od19_gate("complete", _("mark this course as completed"))
         self.write({"state": "completed"})
 
     def action_cancel(self):
@@ -86,7 +110,7 @@ class IsoTrainingCourse(models.Model):
     def _check_max_participants(self):
         for rec in self:
             if rec.max_participants < 0:
-                raise ValidationError(_("จำนวนผู้เข้าร่วมสูงสุดต้องไม่ติดลบ"))
+                raise ValidationError(_("Maximum participants must not be negative"))
 
 
 class IsoTrainingParticipant(models.Model):
@@ -233,15 +257,15 @@ class IsoEmployeeCompetence(models.Model):
             ]
         )
         for rec in due_records:
-            summary = _("ความสามารถใกล้หมดอายุ: %(emp)s") % {
+            summary = _("Competence expiring soon: %(emp)s") % {
                 "emp": rec.employee_id.name,
             }
             if rec._has_open_activity(summary):
                 continue
             days_left = (rec.valid_to - today).days
             note = _(
-                "ความสามารถ '%(comp)s' ของ %(emp)s จะหมดอายุภายใน %(days)s วัน "
-                "(วันหมดอายุ: %(due)s)"
+                "Competence '%(comp)s' of %(emp)s will expire within "
+                "%(days)s day(s) (expiry date: %(due)s)"
             ) % {
                 "comp": rec.competence_id.name,
                 "emp": rec.employee_id.name,
@@ -256,15 +280,15 @@ class IsoEmployeeCompetence(models.Model):
         # Competence already expired.
         expired_records = self.search([("valid_to", "<", today)])
         for rec in expired_records:
-            summary = _("ความสามารถหมดอายุแล้ว: %(emp)s") % {
+            summary = _("Competence expired: %(emp)s") % {
                 "emp": rec.employee_id.name,
             }
             if rec._has_open_activity(summary):
                 continue
             expired_days = (today - rec.valid_to).days
             note = _(
-                "ความสามารถ '%(comp)s' ของ %(emp)s หมดอายุมาแล้ว %(days)s วัน "
-                "(วันหมดอายุ: %(due)s)"
+                "Competence '%(comp)s' of %(emp)s has been expired for "
+                "%(days)s day(s) (expiry date: %(due)s)"
             ) % {
                 "comp": rec.competence_id.name,
                 "emp": rec.employee_id.name,

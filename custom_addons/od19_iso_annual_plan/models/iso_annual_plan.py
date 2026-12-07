@@ -49,7 +49,7 @@ class IsoAnnualPlan(models.Model):
 
     _name = "od19.iso.annual.plan"
     _description = "ISO Annual Plan"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "year desc, name"
 
     name = fields.Char(string="ชื่อแผนงาน", required=True, tracking=True)
@@ -113,14 +113,14 @@ class IsoAnnualPlan(models.Model):
     def _check_year(self):
         for plan in self:
             if plan.year < 2000 or plan.year > 2100:
-                raise ValidationError(_("ปีต้องอยู่ระหว่าง 2000 ถึง 2100"))
+                raise ValidationError(_("Year must be between 2000 and 2100"))
 
     @api.constrains("reminder_days")
     def _check_reminder_days(self):
         for plan in self:
             if plan.reminder_days and not plan._get_reminder_thresholds():
                 raise ValidationError(
-                    _("รูปแบบแจ้งล่วงหน้าไม่ถูกต้อง ตัวอย่างที่ถูกต้อง: 30,15,7")
+                    _("Invalid reminder format. Valid example: 30,15,7")
                 )
 
     def _get_reminder_thresholds(self):
@@ -133,7 +133,31 @@ class IsoAnnualPlan(models.Model):
                 values.append(int(token))
         return sorted(set(values), reverse=True)
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        return {
+            "approve": (
+                ["line_ids"],
+                {"line_ids": _("Plan Activities")},
+                {"line_ids": _("add at least one activity to the plan")},
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_approve(self):
+        for plan in self:
+            plan._od19_gate("approve", _("approve this annual plan"))
         self.write({"state": "approved"})
 
     def action_close(self):
@@ -147,7 +171,7 @@ class IsoAnnualPlan(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("ตารางแผนงาน ISO ทั้งปี"),
+            "name": _("ISO annual plan matrix"),
             "res_model": "od19.iso.annual.plan.line",
             "view_mode": "list,form",
             "domain": [("plan_id", "=", self.id)],

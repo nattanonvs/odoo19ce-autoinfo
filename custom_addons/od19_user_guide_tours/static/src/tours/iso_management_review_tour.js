@@ -77,7 +77,7 @@ registry.category("web_tour.tours").add("od19_iso_management_review_tour", {
         // --- Management Review Workflow ---
         {
             trigger: "button[name='action_plan']",
-            content: markup(_t("Click <b>วางแปรยัง</b> (Plan) to schedule the review.")),
+            content: markup(_t("Click <b>วางแผน</b> (Plan) to schedule the review.")),
             tooltipPosition: "left",
             run: "click",
         },

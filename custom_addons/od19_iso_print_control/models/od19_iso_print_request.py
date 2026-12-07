@@ -133,39 +133,39 @@ class Od19IsoPrintRequest(models.Model):
     def action_submit(self):
         for rec in self:
             if rec.state != DRAFT:
-                raise UserError(_("ส่งอนุมัติได้เฉพาะใบขอพิมพ์ที่เป็นฉบับร่าง"))
+                raise UserError(_("Only draft print requests can be submitted for approval"))
             if rec.copies_count <= 0:
-                raise UserError(_("จำนวนสำเนาต้องมากกว่า 0"))
+                raise UserError(_("The number of copies must be greater than 0"))
             rec.state = REVIEW
-            rec.message_post(body=_("ส่งขออนุมัติพิมพ์ %s สำเนา") % rec.copies_count)
+            rec.message_post(body=_("Requested approval to print %s copies") % rec.copies_count)
 
     def action_approve(self):
         for rec in self:
             if rec.state != REVIEW:
-                raise UserError(_("อนุมัติได้เฉพาะใบขอพิมพ์ที่รออนุมัติ"))
+                raise UserError(_("Only print requests awaiting approval can be approved"))
             rec._apply_approval_effect()
             rec.state = APPROVED
             rec.message_post(
-                body=_("อนุมัติการพิมพ์ %s สำเนา") % rec.copies_count
+                body=_("Approved printing of %s copies") % rec.copies_count
             )
 
     def action_mark_printed(self):
         for rec in self:
             if rec.state != APPROVED:
-                raise UserError(_("บันทึกการพิมพ์ได้เฉพาะใบที่อนุมัติแล้ว"))
+                raise UserError(_("Only approved requests can be marked as printed"))
             rec.state = PRINTED
             rec.printed_by_id = self.env.user
             rec.print_date = fields.Datetime.now()
             rec.message_post(
-                body=_("พิมพ์เอกสารจริงโดย %s") % self.env.user.name
+                body=_("Document printed by %s") % self.env.user.name
             )
 
     def action_cancel(self):
         for rec in self:
             if rec.state == PRINTED:
-                raise UserError(_("ไม่สามารถยกเลิกใบขอพิมพ์ที่พิมพ์แล้ว"))
+                raise UserError(_("A print request that has been printed cannot be cancelled"))
             rec.state = CANCELLED
-            rec.message_post(body=_("ยกเลิกใบขอพิมพ์"))
+            rec.message_post(body=_("Print request cancelled"))
 
     def action_reset_draft(self):
         for rec in self:
@@ -193,6 +193,6 @@ class Od19IsoPrintRequest(models.Model):
                 "copy_type": self.copy_type,
             })
         self.message_post(
-            body=_("สร้างสำเนาควบคุม %s ใบสำหรับพิมพ์") % self.copies_count
+            body=_("Created %s controlled copies for printing") % self.copies_count
         )
         return True

@@ -1,0 +1,15 @@
+# OD19 Validation/i18n guard — regex allowlist.
+#
+# One regular expression per line (Python `re` syntax). Any source line that
+# matches a pattern is exempt from the guard. Blank lines and lines starting
+# with `#` are ignored.
+#
+# Prefer fixing the code (English msgid + i18n/th.po). Add an entry here only
+# for accepted, documented technical debt.
+
+# --- R3: user-guide tour steps quote the Thai UI button label --------------
+# The ISO modules still label their workflow buttons in Thai (no i18n/th.po
+# yet), and the tours consistently quote that Thai label inside `_t()`:
+#   "Click <b>วางแผน</b> (Plan) to ..."
+# Convert together with the button i18n during the P6 label migration.
+Click <b>วางแผน</b> \(Plan\)

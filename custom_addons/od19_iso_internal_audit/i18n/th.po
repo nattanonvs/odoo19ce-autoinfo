@@ -1,0 +1,68 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_iso_internal_audit
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Year must be between 2000 and 2100"
+msgstr "ปีต้องอยู่ระหว่าง 2000 ถึง 2100"
+
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Start date must not be after the end date"
+msgstr "วันที่เริ่มต้นต้องไม่หลังวันที่สิ้นสุด"
+
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Internal audit due soon: %s"
+msgstr "การตรวจสอบภายในใกล้ถึงกำหนด: %s"
+
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audit finding due soon: %s"
+msgstr "ข้อบกพร่องจากการตรวจสอบใกล้ครบกำหนด: %s"
+
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audit finding overdue: %s"
+msgstr "ข้อบกพร่องจากการตรวจสอบเกินกำหนด: %s"
+
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid ""
+"Audit '%(title)s' (No. %(name)s) will start within "
+"%(days)s day(s) (planned date: %(due)s). Department: %(dept)s"
+msgstr ""
+"การตรวจสอบ '%(title)s' (เลขที่ %(name)s) กำหนดเริ่มภายใน "
+"%(days)s วัน (วันที่วางแผน: %(due)s) แผนก: %(dept)s"
+
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid ""
+"Finding '%(title)s' (Audit %(audit)s) must be resolved "
+"within %(days)s day(s) (due date: %(due)s)"
+msgstr ""
+"ข้อบกพร่อง '%(title)s' (การตรวจสอบ %(audit)s) ต้องแก้ไข "
+"ภายใน %(days)s วัน (วันครบกำหนด: %(due)s)"
+
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid ""
+"Finding '%(title)s' (Audit %(audit)s) is %(days)s day(s) "
+"overdue (due date: %(due)s)"
+msgstr ""
+"ข้อบกพร่อง '%(title)s' (การตรวจสอบ %(audit)s) เกินกำหนดมาแล้ว "
+"%(days)s วัน (วันครบกำหนด: %(due)s)"

@@ -29,18 +29,18 @@ class IsoDocument(models.Model):
         for doc in self:
             if doc.status != "approved":
                 raise UserError(
-                    _("สามารถเพิ่ม revision ได้เฉพาะเอกสารที่อนุมัติแล้วเท่านั้น")
+                    _("A new revision can only be added to an approved document")
                 )
             self.env["od19.iso.document.revision"].create({
                 "document_id": doc.id,
                 "revision": doc.revision,
                 "effective_date": doc.effective_date,
                 "approved_by": self.env.user.id,
-                "note": _("เพิ่ม revision ใหม่ (คงสถานะอนุมัติ)"),
+                "note": _("New revision added (keeps approved status)"),
             })
             doc.revision = f"{int(doc.revision) + 1:02d}"
             doc.message_post(
-                body=_("เพิ่ม revision ใหม่ Rev.%s (คงสถานะอนุมัติ)") % doc.revision
+                body=_("New revision Rev.%s added (keeps approved status)") % doc.revision
             )
 
     def action_view_dar(self):

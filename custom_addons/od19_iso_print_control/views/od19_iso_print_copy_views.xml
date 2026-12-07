@@ -96,7 +96,7 @@
                             <field name="replaced_from_id"/>
                         </group>
                     </group>
-                    <group string="ตราประทับ / QR">
+                    <group string="Stamp &amp; QR">
                         <field name="stamp_text" readonly="1"/>
                         <field name="qr_payload" readonly="1"/>
                     </group>

@@ -75,7 +75,7 @@ class IsoRisk(models.Model):
 
     _name = "od19.iso.risk"
     _description = "ISO Risk and Opportunity"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "risk_score desc, id"
 
     name = fields.Char(
@@ -169,22 +169,107 @@ class IsoRisk(models.Model):
             else:
                 rec.residual_score = 0
 
+    def _od19_gate_specs(self):
+        """Required data per workflow stage with Where / How-to-fix.
+
+        Server-side gate spec for the Risk & Opportunity workflow (OD19
+        Validation & Feedback Standard §8, Tier-2). Each entry answers *What
+        is wrong?* (the missing field), *Where?* (the form section) and *What
+        should the user do?* (the fix), so a blocked stage change is
+        actionable instead of a generic error.
+        """
+        return {
+            "analyzed": (
+                ["likelihood", "severity"],
+                {
+                    "likelihood": _("Analysis & Evaluation"),
+                    "severity": _("Analysis & Evaluation"),
+                },
+                {
+                    "likelihood": _("rate how likely the risk is to occur"),
+                    "severity": _("rate the impact severity of the risk"),
+                },
+            ),
+            "evaluated": (
+                ["risk_owner_id", "risk_appetite"],
+                {
+                    "risk_owner_id": _("Evaluation"),
+                    "risk_appetite": _("Evaluation"),
+                },
+                {
+                    "risk_owner_id": _("assign the risk owner"),
+                    "risk_appetite": _("decide whether to accept or treat the risk"),
+                },
+            ),
+            "treated": (
+                ["treatment_type", "treatment_plan", "treatment_responsible_id", "due_date"],
+                {
+                    "treatment_type": _("Treatment"),
+                    "treatment_plan": _("Treatment"),
+                    "treatment_responsible_id": _("Treatment"),
+                    "due_date": _("Treatment"),
+                },
+                {
+                    "treatment_type": _("choose the treatment option"),
+                    "treatment_plan": _("describe the treatment plan"),
+                    "treatment_responsible_id": _("assign who carries out the treatment"),
+                    "due_date": _("set the treatment due date"),
+                },
+            ),
+            "monitored": (
+                ["residual_likelihood", "residual_severity", "effectiveness"],
+                {
+                    "residual_likelihood": _("Monitoring"),
+                    "residual_severity": _("Monitoring"),
+                    "effectiveness": _("Monitoring"),
+                },
+                {
+                    "residual_likelihood": _("rate the residual likelihood"),
+                    "residual_severity": _("rate the residual severity"),
+                    "effectiveness": _("assess the treatment effectiveness"),
+                },
+            ),
+            "closed": (
+                ["effectiveness"],
+                {"effectiveness": _("Monitoring")},
+                {"effectiveness": _("assess the treatment effectiveness before closing")},
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        """Block the stage change while any required field is missing."""
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required, action_label, section_map=section_map, fix_map=fix_map,
+        )
+
     def action_identified(self):
         self.write({"state": "identified"})
 
     def action_analyzed(self):
+        for risk in self:
+            risk._od19_gate("analyzed", _("mark this risk as analyzed"))
         self.write({"state": "analyzed"})
 
     def action_evaluated(self):
+        for risk in self:
+            risk._od19_gate("evaluated", _("mark this risk as evaluated"))
         self.write({"state": "evaluated"})
 
     def action_treated(self):
+        for risk in self:
+            risk._od19_gate("treated", _("start treating this risk"))
         self.write({"state": "treated"})
 
     def action_monitored(self):
+        for risk in self:
+            risk._od19_gate("monitored", _("move this risk to monitoring"))
         self.write({"state": "monitored"})
 
     def action_close(self):
+        for risk in self:
+            risk._od19_gate("closed", _("close this risk"))
         self.write({"state": "closed", "close_date": fields.Date.today()})
 
     def action_cancel(self):
@@ -251,13 +336,13 @@ class IsoRisk(models.Model):
             ]
         )
         for risk in due_risks:
-            summary = _("การจัดการความเสี่ยงใกล้ครบกำหนด: %s") % risk.name
+            summary = _("Risk treatment due soon: %s") % risk.name
             if risk._has_open_activity(summary):
                 continue
             days_left = (risk.due_date - today).days
             note = _(
-                "ความเสี่ยง/โอกาส '%(title)s' (รหัส %(name)s) ต้องดำเนินการ "
-                "ภายใน %(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Risk/opportunity '%(title)s' (code %(name)s) must be treated "
+                "within %(days)s day(s) (due date: %(due)s)"
             ) % {
                 "title": risk.title,
                 "name": risk.name,
@@ -277,13 +362,13 @@ class IsoRisk(models.Model):
             ]
         )
         for risk in overdue_risks:
-            summary = _("การจัดการความเสี่ยงเกินกำหนด: %s") % risk.name
+            summary = _("Risk treatment overdue: %s") % risk.name
             if risk._has_open_activity(summary):
                 continue
             overdue_days = (today - risk.due_date).days
             note = _(
-                "ความเสี่ยง/โอกาส '%(title)s' (รหัส %(name)s) เกินกำหนดมาแล้ว "
-                "%(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Risk/opportunity '%(title)s' (code %(name)s) is overdue by "
+                "%(days)s day(s) (due date: %(due)s)"
             ) % {
                 "title": risk.title,
                 "name": risk.name,

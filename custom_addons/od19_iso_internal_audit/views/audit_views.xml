@@ -92,7 +92,7 @@
         <field name="arch" type="xml">
             <form string="การตรวจสอบภายใน">
                 <header>
-                    <button name="action_plan" type="object" string="วางแปรยัง" invisible="state != 'draft'"/>
+                    <button name="action_plan" type="object" string="วางแผน" invisible="state != 'draft'"/>
                     <button name="action_start" type="object" string="เริ่มตรวจสอบ" invisible="state != 'planned'"/>
                     <button name="action_report" type="object" string="รายงานผล" invisible="state != 'in_progress'"/>
                     <button name="action_follow_up" type="object" string="ติดตามผล" invisible="state not in ('report','follow_up')"/>

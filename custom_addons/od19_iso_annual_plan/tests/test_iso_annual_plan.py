@@ -2,7 +2,7 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
 from odoo import fields
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests.common import TransactionCase
 
 
@@ -215,4 +215,50 @@ class TestIsoAnnualPlan(TransactionCase):
             ]
         )
         self.assertEqual(len(activity), 1)
-        self.assertIn("เลยกำหนด", activity.summary)
+        self.assertIn("ISO plan overdue", activity.summary)
+
+
+class TestIsoAnnualPlanGate(TransactionCase):
+    """Server-side gate on the plan approval transition (P4 Tier-2)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.Plan = cls.env["od19.iso.annual.plan"]
+        cls.Line = cls.env["od19.iso.annual.plan.line"]
+        cls.activity_audit = cls.env.ref(
+            "od19_iso_annual_plan.plan_activity_internal_audit"
+        )
+
+    def _create_plan(self, **overrides):
+        vals = {"name": "Gate Plan", "year": fields.Date.today().year}
+        vals.update(overrides)
+        return self.Plan.create(vals)
+
+    def _add_line(self, plan):
+        return self.Line.create(
+            {
+                "plan_id": plan.id,
+                "activity_type_id": self.activity_audit.id,
+                "name": self.activity_audit.name,
+            }
+        )
+
+    def test_approve_blocked_without_activities(self):
+        plan = self._create_plan()
+        with self.assertRaises(UserError) as ctx:
+            plan.action_approve()
+        self.assertEqual(plan.state, "draft")
+        self.assertIn("Plan Activities", str(ctx.exception))
+
+    def test_approve_allowed_with_activity(self):
+        plan = self._create_plan()
+        self._add_line(plan)
+        plan.action_approve()
+        self.assertEqual(plan.state, "approved")
+
+    def test_approve_gate_is_server_side(self):
+        plan = self._create_plan()
+        with self.assertRaises(UserError):
+            plan.sudo().action_approve()
+        self.assertEqual(plan.state, "draft")
