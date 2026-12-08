@@ -12,5 +12,12 @@
             <field name="model_id" ref="model_maintenance_request_part"/>
             <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
         </record>
+
+        <!-- §W multi-company: บรรทัดค่าแรงผูกกับบริษัทของใบงาน -->
+        <record id="maintenance_request_labor_comp_rule" model="ir.rule">
+            <field name="name">Maintenance Request Labor Multi-company</field>
+            <field name="model_id" ref="model_maintenance_request_labor"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
     </data>
 </odoo>

@@ -13,6 +13,7 @@
         "od19_security_roles",
         "maintenance",
         "stock",
+        "purchase",
         "mail",
     ],
     "data": [
