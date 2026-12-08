@@ -30,8 +30,13 @@ class SaleOrder(models.Model):
                 order.od19_project_owner_id = (
                     order.od19_project_id.project_owner_id
                 )
+                # Carry the selected Linked Project into the core billable
+                # project field shown in the "Other Info" tab, so the order
+                # exposes the same project in both places.
+                order.project_id = order.od19_project_id
             else:
                 order.od19_project_owner_id = False
+                order.project_id = False
 
     @api.constrains("od19_project_id", "od19_project_owner_id")
     def _check_project_owner_consistency(self):

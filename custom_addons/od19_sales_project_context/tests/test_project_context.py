@@ -115,6 +115,32 @@ class TestProjectContext(TransactionCase):
         order._onchange_od19_project_id()
         self.assertEqual(order.od19_project_owner_id, self.owner)
 
+    def test_onchange_project_fills_core_project_field(self):
+        project = self._create_project("Other Info Project", owner=self.owner)
+        order = self.env["sale.order"].new(
+            {
+                "partner_id": self.customer.id,
+                "od19_sale_mode": "one_time",
+            }
+        )
+        order.od19_project_id = project
+        order._onchange_od19_project_id()
+        self.assertEqual(order.project_id, project)
+
+    def test_onchange_clearing_project_clears_core_project_field(self):
+        project = self._create_project("Cleared Project", owner=self.owner)
+        order = self.env["sale.order"].new(
+            {
+                "partner_id": self.customer.id,
+                "od19_sale_mode": "one_time",
+                "od19_project_id": project.id,
+                "project_id": project.id,
+            }
+        )
+        order.od19_project_id = False
+        order._onchange_od19_project_id()
+        self.assertFalse(order.project_id)
+
     # ------------------------------------------------------------------
     # B7 - Project cost & profit analysis before quoting
     # ------------------------------------------------------------------
