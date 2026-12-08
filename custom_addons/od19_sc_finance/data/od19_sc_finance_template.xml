@@ -17,6 +17,8 @@
             <field name="header_subtitle">ศูนย์บริการงานการเงินและวิเคราะห์บัญชี (แผนกการเงิน/บัญชี)</field>
             <field name="sequence">50</field>
             <field name="note">เทมเพลต 05 ของ AutoInfo Service Center (ASC) สำหรับแผนกการเงิน/บัญชี (Finance) — บริการงานการเงินและวิเคราะห์บัญชี โดยใช้โมเดลมาตรฐาน account.move / account.journal / account.payment (Odoo Account) ปรับแต่งเพิ่มได้จากหน้าจอ Designer</field>
+            <!-- กั้นเมนูทั้งแผนก: เห็นเฉพาะกลุ่มสิทธิ Financial and Accounting (+ Administrator ที่ imply ไว้) -->
+            <field name="menu_group_ids" eval="[(6, 0, [ref('od19_sc_core.group_od19_sc_fin_acc')])]"/>
         </record>
 
         <!-- ============================================================ -->
