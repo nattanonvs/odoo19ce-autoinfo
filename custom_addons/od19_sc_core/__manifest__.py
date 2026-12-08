@@ -2,7 +2,7 @@
 {
     "name": "OD19 Service Center — Config Engine (ASC)",
     "author": "OD19",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.2.0",
     "category": "Services/Service Center",
     "summary": "เอนจินกลางของ AutoInfo Service Center (ASC) — ปรับแต่ง 5 มิติ "
     "(เมนู · ฟิลด์/Label · ดีไซน์ · การคำนวณ · การเชื่อมต่อ) เป็นข้อมูล ไม่ใช่โค้ด",
@@ -31,10 +31,13 @@ OD19 Service Center Config Engine (ASC)
         "mail",
         "web",
         "base_automation",
+        "od19_security_roles",
     ],
     "data": [
         "security/od19_sc_security.xml",
+        "security/od19_sc_permission_groups.xml",
         "security/ir.model.access.csv",
+        "data/od19_sc_cron.xml",
         "views/od19_sc_views.xml",
         "views/od19_sc_menus.xml",
     ],

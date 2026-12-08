@@ -32,19 +32,29 @@ class Od19ScTemplate(models.Model):
     design_token_ids = fields.One2many("od19.sc.design.token", "template_id")
     formula_ids = fields.One2many("od19.sc.formula", "template_id")
     integration_ids = fields.One2many("od19.sc.integration.endpoint", "template_id")
+    right_rule_ids = fields.One2many("od19.sc.right.rule", "template_id")
     revision_ids = fields.One2many("od19.sc.revision", "template_id")
 
     department_menu_id = fields.Many2one(
         "ir.ui.menu", string="Department Menu", readonly=True, ondelete="set null",
         help="เมนูชั้น 'แผนก' ใต้ราก Service Center — เป็นที่เกาะของเมนูงานทุกตัว")
+    menu_group_ids = fields.Many2many(
+        "res.groups", "od19_sc_template_menu_group_rel",
+        "template_id", "group_id",
+        string="Menu Access Groups",
+        help="กลุ่มสิทธิที่เห็นเมนูทั้งแผนกของเทมเพลตนี้ "
+        "(เขียนลง ir.ui.menu.group_ids ของเมนูชั้นแผนกตอน materialize) — "
+        "เว้นว่าง = ทุกคนที่เข้าถึง Service Center เห็น")
 
     menu_node_count = fields.Integer(compute="_compute_counts")
     field_def_count = fields.Integer(compute="_compute_counts")
     design_token_count = fields.Integer(compute="_compute_counts")
     formula_count = fields.Integer(compute="_compute_counts")
     integration_count = fields.Integer(compute="_compute_counts")
+    right_rule_count = fields.Integer(compute="_compute_counts")
 
-    @api.depends("menu_node_ids", "field_def_ids", "design_token_ids", "formula_ids", "integration_ids")
+    @api.depends("menu_node_ids", "field_def_ids", "design_token_ids", "formula_ids",
+                 "integration_ids", "right_rule_ids")
     def _compute_counts(self):
         for tpl in self:
             tpl.menu_node_count = len(tpl.menu_node_ids)
@@ -52,6 +62,7 @@ class Od19ScTemplate(models.Model):
             tpl.design_token_count = len(tpl.design_token_ids)
             tpl.formula_count = len(tpl.formula_ids)
             tpl.integration_count = len(tpl.integration_ids)
+            tpl.right_rule_count = len(tpl.right_rule_ids)
 
     # ------------------------------------------------------------------
     # Snapshot / restore (revision)
@@ -69,6 +80,9 @@ class Od19ScTemplate(models.Model):
                                          "payload_template", "auth_token_param", "schedule",
                                          "cron_interval_number", "cron_interval_type",
                                          "sequence", "active"],
+        "od19.sc.right.rule": ["name", "sequence", "model_id", "group_ids",
+                               "perm_read", "perm_write", "perm_create", "perm_unlink",
+                               "active"],
     }
 
     @api.model
@@ -102,16 +116,19 @@ class Od19ScTemplate(models.Model):
             menu_dump.append(vals)
         data["od19.sc.menu.node"] = menu_dump
         for model_name in ("od19.sc.field.def", "od19.sc.design.token", "od19.sc.formula",
-                           "od19.sc.integration.endpoint"):
-            recs = self.env[model_name].search([("template_id", "=", self.id)])
+                           "od19.sc.integration.endpoint", "od19.sc.right.rule"):
+            recs = self.env[model_name].with_context(active_test=False).search(
+                [("template_id", "=", self.id)])
             data[model_name] = [self._rec_vals(r, self._SNAPSHOT_FIELDS[model_name]) for r in recs]
         return data
 
     def _restore_snapshot(self, data):
         self.ensure_one()
         for model_name in ("od19.sc.menu.node", "od19.sc.field.def", "od19.sc.design.token",
-                           "od19.sc.formula", "od19.sc.integration.endpoint"):
-            self.env[model_name].search([("template_id", "=", self.id)]).unlink()
+                           "od19.sc.formula", "od19.sc.integration.endpoint",
+                           "od19.sc.right.rule"):
+            self.env[model_name].with_context(active_test=False).search(
+                [("template_id", "=", self.id)]).unlink()
         meta = data.get("meta") or {}
         self.write({
             "header_title": meta.get("header_title"),
@@ -130,7 +147,7 @@ class Od19ScTemplate(models.Model):
                 node.group_ids = [(6, 0, group_ids)]
             node_recs.append(node)
         for model_name in ("od19.sc.field.def", "od19.sc.design.token", "od19.sc.formula",
-                           "od19.sc.integration.endpoint"):
+                           "od19.sc.integration.endpoint", "od19.sc.right.rule"):
             for vals in data.get(model_name, []):
                 self.env[model_name].create(dict(vals, template_id=self.id))
         self._materialize_all()
@@ -180,6 +197,7 @@ class Od19ScTemplate(models.Model):
             _("Design tokens: %s") % len(self.design_token_ids),
             _("Formulas: %s") % len(self.formula_ids),
             _("Integrations: %s") % len(self.integration_ids),
+            _("Rights rules: %s") % len(self.right_rule_ids),
         ]
         return "\n".join(lines)
 
@@ -190,6 +208,7 @@ class Od19ScTemplate(models.Model):
         self._materialize_theme()
         self._materialize_formula()
         self._materialize_integration()
+        self._materialize_rights()
         return True
 
     def action_rollback_last(self):
@@ -211,14 +230,16 @@ class Od19ScTemplate(models.Model):
         self.ensure_one()
         root = self.env.ref("od19_sc_core.menu_od19_sc_root", raise_if_not_found=False)
         label = self.department or self.name or _("Service Center")
+        # กลุ่มที่เห็นเมนูชั้นแผนก — กั้นทั้ง subtree เพราะเมนูลูกซ่อนตามเมนูแม่
+        group_cmds = [(6, 0, self.menu_group_ids.ids)]
         menu = self.department_menu_id
         if menu and menu.exists():
-            vals = {"name": label, "sequence": self.sequence}
+            vals = {"name": label, "sequence": self.sequence, "group_ids": group_cmds}
             if root and menu.parent_id.id != root.id:
                 vals["parent_id"] = root.id
             menu.write(vals)
             return menu
-        vals = {"name": label, "sequence": self.sequence}
+        vals = {"name": label, "sequence": self.sequence, "group_ids": group_cmds}
         if root:
             vals["parent_id"] = root.id
         menu = self.env["ir.ui.menu"].create(vals)
@@ -324,3 +345,14 @@ class Od19ScTemplate(models.Model):
         self.ensure_one()
         for endpoint in self.integration_ids.filtered("active"):
             endpoint._materialize()
+
+    def _materialize_rights(self):
+        """แปลงแถวสิทธิให้เป็น ir.model.access — ล้าง ACL ของแถวที่ปิดก่อน แล้วค่อยสร้างของที่เปิด."""
+        self.ensure_one()
+        # ต้องค้นด้วย active_test=False เพราะ right_rule_ids (O2M) กรองแถว inactive ออกอัตโนมัติ
+        rules = self.env["od19.sc.right.rule"].with_context(active_test=False).search(
+            [("template_id", "=", self.id)])
+        inactive = rules.filtered(lambda rule: not rule.active)
+        self.env["od19.sc.right.rule"]._unmaterialize_rules(inactive)
+        for rule in rules.filtered("active"):
+            rule._materialize()
