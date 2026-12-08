@@ -128,12 +128,12 @@ export const od19NavHistoryService = {
             try {
                 loaded = await action.loadState(target);
             } catch (error) {
-                console.warn("[od19_web_navigation] ไม่สามารถย้อนกลับได้:", error);
+                console.warn("[od19_web_navigation] Unable to replay navigation history:", error);
             } finally {
                 replaying = false;
             }
             if (!loaded) {
-                console.warn("[od19_web_navigation] ไม่พบหน้าที่ต้องการย้อนกลับไป");
+                console.warn("[od19_web_navigation] Target page for back navigation was not found");
                 state.cursor = previous;
             }
         }
