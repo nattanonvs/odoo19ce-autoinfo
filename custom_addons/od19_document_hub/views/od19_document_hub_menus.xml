@@ -2,7 +2,7 @@
 <odoo>
     <menuitem id="menu_od19_document_root"
               name="ศูนย์เอกสาร"
-              web_icon="od19_document_hub,static/description/icon.png"
+              web_icon="od19_document_hub,static/description/icon.svg"
               groups="group_document_user"
               sequence="60"/>
 
