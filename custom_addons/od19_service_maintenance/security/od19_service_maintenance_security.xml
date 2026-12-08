@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Record rules สำหรับโมดูล Service Maintenance
+        กลุ่ม (Support/Technician/Manager) ประกาศไว้ที่ od19_service_site แล้ว —
+        ที่นี่เพิ่มเฉพาะ rule ที่ยังไม่มีใน core/OCA
+    -->
+    <data noupdate="1">
+        <!-- §AH multi-company: บรรทัดอะไหล่ผูกกับบริษัทของใบงาน -->
+        <record id="maintenance_request_part_comp_rule" model="ir.rule">
+            <field name="name">Maintenance Request Part Multi-company</field>
+            <field name="model_id" ref="model_maintenance_request_part"/>
+            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        </record>
+    </data>
+</odoo>

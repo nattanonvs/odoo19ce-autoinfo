@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==============================================================
+         §AD Maintenance Request form — service workflow UI
+         ต่อยอดจาก maintenance.hr_equipment_request_view_form (core) เท่านั้น
+         - ปุ่ม workflow บังคับที่ Python (§Y/§Z/§AA) ที่นี่เพียงซ่อน/แสดงตาม service_state
+         - statusbar ใหม่ service_state (คง stage_id ของ core ไว้ตามเดิม)
+         - Smart buttons (§AE): Source Ticket / Equipment / Parts
+         - Tabs (§AD): Service / Diagnosis / Parts / Testing
+         ============================================================== -->
+    <record id="od19_svc_mr_view_form" model="ir.ui.view">
+        <field name="name">maintenance.request.form.od19.service</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- ปุ่ม workflow วางก่อน stage_id ของ core -->
+            <xpath expr="//header/field[@name='stage_id']" position="before">
+                <button name="action_assign_technician" string="Assign Technician" type="object"
+                        class="btn-primary" invisible="service_state != 'new'"/>
+                <button name="action_start_diagnosis" string="Start Diagnosis" type="object"
+                        class="btn-primary" invisible="service_state != 'assigned'"/>
+                <button name="action_request_parts" string="Request Parts" type="object"
+                        invisible="service_state != 'diagnosis'"/>
+                <button name="action_no_parts_required" string="No Parts Required" type="object"
+                        invisible="service_state not in ['diagnosis', 'waiting_parts']"/>
+                <button name="action_parts_ready" string="Parts Ready" type="object"
+                        class="btn-primary" invisible="service_state != 'waiting_parts'"/>
+                <button name="action_start_service" string="Start Service" type="object"
+                        class="btn-primary" invisible="service_state != 'ready'"/>
+                <button name="action_send_to_testing" string="Send to Testing" type="object"
+                        class="btn-primary" invisible="service_state != 'in_progress'"/>
+                <button name="action_pass_test" string="Pass Test" type="object"
+                        class="btn-primary" invisible="service_state != 'testing'"/>
+                <button name="action_fail_test" string="Fail / Rework" type="object"
+                        invisible="service_state != 'testing'"/>
+                <button name="action_complete_service" string="Complete Service" type="object"
+                        class="btn-primary" invisible="service_state != 'testing'"/>
+                <button name="action_verify_service" string="Verify Service" type="object"
+                        class="btn-primary" invisible="service_state != 'completed'"/>
+                <button name="action_reopen_service" string="Reopen"
+                        type="object"
+                        groups="od19_service_site.group_service_manager"
+                        invisible="service_state not in ['completed', 'verified', 'cancelled']"/>
+                <button name="action_cancel_service" string="Cancel"
+                        type="object"
+                        groups="od19_service_site.group_service_manager"
+                        invisible="service_state not in ['new', 'assigned', 'diagnosis', 'waiting_parts', 'ready', 'in_progress', 'testing']"/>
+            </xpath>
+
+            <!-- §AD statusbar สถานะบริการ (แสดงควบคู่กับ stage_id ของ core) -->
+            <xpath expr="//header/field[@name='stage_id']" position="after">
+                <field name="service_state" widget="statusbar" options="{'clickable': '0'}"/>
+            </xpath>
+
+            <!-- §AE Smart buttons -->
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_source_ticket" type="object" class="oe_stat_button"
+                            icon="fa-ticket" invisible="not helpdesk_ticket_id">
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">Source</span>
+                            <span class="o_stat_text">Ticket</span>
+                        </div>
+                    </button>
+                    <button name="action_view_equipment" type="object" class="oe_stat_button"
+                            icon="fa-cogs" invisible="not equipment_id">
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">Equipment</span>
+                        </div>
+                    </button>
+                    <button name="action_view_parts" type="object" class="oe_stat_button"
+                            icon="fa-cube" invisible="part_count == 0">
+                        <field string="Parts" name="part_count" widget="statinfo"/>
+                    </button>
+                </div>
+            </xpath>
+
+            <!-- §L/§AD ลิงก์บริการด้านบนฟอร์ม -->
+            <xpath expr="//notebook" position="before">
+                <group name="od19_service_links">
+                    <group>
+                        <field name="helpdesk_ticket_id"/>
+                        <field name="customer_id"/>
+                        <field name="site_id" options="{'no_create': True}"
+                               domain="[('customer_id', '=', customer_id)]"/>
+                        <field name="project_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="criticality"/>
+                        <field name="service_state" invisible="1"/>
+                        <field name="parts_ready" invisible="1"/>
+                        <field name="parts_reconciled" invisible="1"/>
+                        <field name="part_count" invisible="1"/>
+                    </group>
+                </group>
+            </xpath>
+
+            <!-- §AD Tabs -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Service" name="od19_service">
+                    <group>
+                        <group>
+                            <field name="service_type"/>
+                            <field name="service_start_datetime"/>
+                            <field name="service_end_datetime"/>
+                            <field name="completion_date"/>
+                        </group>
+                        <group>
+                            <field name="cancel_reason" invisible="not cancel_reason"/>
+                            <field name="reopen_reason" invisible="not reopen_reason"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reported_problem" placeholder="Problem reported by the customer..."/>
+                        <field name="symptom" placeholder="Observed symptom..."/>
+                    </group>
+                    <group string="Work &amp; Resolution">
+                        <field name="work_performed" placeholder="Work performed..."/>
+                        <field name="resolution" placeholder="Resolution..."/>
+                    </group>
+                </page>
+
+                <page string="Diagnosis" name="od19_diagnosis">
+                    <group>
+                        <group>
+                            <field name="root_cause_id"/>
+                            <field name="diagnosis_start_datetime"/>
+                        </group>
+                    </group>
+                    <field name="diagnosis" placeholder="Root cause analysis / diagnosis..."/>
+                    <field name="corrective_action" placeholder="Corrective action taken..."/>
+                </page>
+
+                <page string="Parts" name="od19_parts">
+                    <group>
+                        <group>
+                            <field name="parts_ready"/>
+                        </group>
+                        <group>
+                            <field name="parts_reconciled"/>
+                        </group>
+                    </group>
+                    <field name="part_ids">
+                        <list editable="bottom">
+                            <field name="product_id"/>
+                            <field name="description"/>
+                            <field name="product_uom_id" groups="uom.group_uom"/>
+                            <field name="requested_qty"/>
+                            <field name="issued_qty"/>
+                            <field name="used_qty"/>
+                            <field name="returned_qty"/>
+                            <field name="source_type"/>
+                            <field name="stock_location_id" groups="stock.group_stock_user"/>
+                            <field name="lot_id"/>
+                            <field name="unit_cost"/>
+                            <field name="actual_cost"/>
+                            <field name="is_ready" column_invisible="True"/>
+                            <field name="is_reconciled" column_invisible="True"/>
+                            <field name="warranty_replacement"/>
+                            <field name="old_serial"/>
+                            <field name="new_serial"/>
+                        </list>
+                    </field>
+                </page>
+
+                <page string="Testing" name="od19_testing">
+                    <group>
+                        <group>
+                            <field name="test_result"/>
+                            <field name="test_date"/>
+                            <field name="tested_by_id"/>
+                        </group>
+                    </group>
+                    <field name="test_procedure" placeholder="Test procedure..."/>
+                    <field name="test_result_detail" placeholder="Result detail..."/>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- ==============================================================
+         §AG/§AD list + kanban สำหรับ Service Center (ไม่กระทบ view ของ core)
+         ============================================================== -->
+    <record id="od19_svc_mr_view_list" model="ir.ui.view">
+        <field name="name">maintenance.request.list.od19.service</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <list string="Service Requests" multi_edit="1" sample="1">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="site_id"/>
+                <field name="equipment_id"/>
+                <field name="service_type"/>
+                <field name="service_state" widget="badge"
+                       decoration-success="service_state in ['completed', 'verified']"
+                       decoration-danger="service_state == 'cancelled'"
+                       decoration-warning="service_state == 'waiting_parts'"/>
+                <field name="user_id"/>
+                <field name="priority" widget="priority"/>
+                <field name="schedule_date"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="od19_svc_mr_view_kanban" model="ir.ui.view">
+        <field name="name">maintenance.request.kanban.od19.service</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="service_state" sample="1" class="o_kanban_small_column">
+                <field name="service_state"/>
+                <field name="parts_ready"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <field name="customer_id" t-if="record.customer_id.raw_value"/>
+                        <field name="site_id" t-if="record.site_id.raw_value"/>
+                        <field name="equipment_id" t-if="record.equipment_id.raw_value"/>
+                        <div class="d-flex align-items-center">
+                            <field name="service_type"/>
+                            <field name="priority" widget="priority" class="ms-auto"/>
+                        </div>
+                        <footer>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <span class="badge text-bg-warning ms-auto"
+                                  t-if="record.service_state.raw_value == 'waiting_parts' and not record.parts_ready.raw_value">
+                                Parts pending
+                            </span>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+</odoo>
