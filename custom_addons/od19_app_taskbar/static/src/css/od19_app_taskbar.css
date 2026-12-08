@@ -3,6 +3,10 @@
    ========================================================================== */
 
 .o_od19_taskbar_root {
+    /* สีเน้นให้ตรงกับระบบ (ใช้ชุดเดียวกับ od19_dashboard / od19_ai_assistant) */
+    --o_od19_tb_accent: #9e2424;
+    /* ระดับความทึบของพื้นแถบ (0..1) — ปรับได้จากสไลเดอร์ในพาเนลเลือกแอป */
+    --o_od19_tb_alpha: 0.95;
     position: fixed;
     left: 0;
     right: 0;
@@ -31,7 +35,9 @@ body.o_od19_taskbar_present .o_web_client > .o_action_manager {
     padding: 0 8px;
     border-radius: 16px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    background: linear-gradient(180deg, rgba(34, 37, 44, 0.95) 0%, rgba(19, 21, 26, 0.97) 100%);
+    background: linear-gradient(180deg,
+        rgba(34, 37, 44, var(--o_od19_tb_alpha)) 0%,
+        rgba(19, 21, 26, calc(var(--o_od19_tb_alpha) + 0.04)) 100%);
     box-shadow: 0 14px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -168,11 +174,11 @@ body.o_od19_taskbar_present .o_web_client > .o_action_manager {
     white-space: nowrap;
 }
 
-/* ปุ่มลอยตอนซ่อนแถบ */
+/* ปุ่มลอยตอนซ่อนแถบ — วางมุมซ้ายล่าง เพื่อไม่ให้ถูกพาเนล AI (มุมขวา) บัง */
 .o_od19_tb_show {
     pointer-events: auto;
     position: absolute;
-    right: 14px;
+    left: 14px;
     bottom: 14px;
     width: 42px;
     height: 42px;
@@ -182,7 +188,7 @@ body.o_od19_taskbar_present .o_web_client > .o_action_manager {
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 12px;
     color: #ffffff;
-    background: linear-gradient(180deg, #b02a2a 0%, #7a1b1b 100%);
+    background: linear-gradient(180deg, var(--o_od19_tb_accent) 0%, #6f1a1a 100%);
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
     cursor: pointer;
     transition: transform 0.12s ease;
@@ -236,6 +242,28 @@ body.o_od19_taskbar_present .o_web_client > .o_action_manager {
     font-weight: 600;
 }
 
+.o_od19_tb_picker_tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.o_od19_tb_opacity {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #5b6270;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.o_od19_tb_opacity input[type="range"] {
+    width: 110px;
+    accent-color: var(--o_od19_tb_accent);
+    cursor: pointer;
+}
+
 .o_od19_tb_search {
     flex: 1 1 auto;
     max-width: 300px;
@@ -250,8 +278,8 @@ body.o_od19_taskbar_present .o_web_client > .o_action_manager {
 
 .o_od19_tb_search:focus {
     outline: none;
-    border-color: #b02a2a;
-    box-shadow: 0 0 0 3px rgba(176, 42, 42, 0.14);
+    border-color: var(--o_od19_tb_accent);
+    box-shadow: 0 0 0 3px rgba(158, 36, 36, 0.16);
 }
 
 .o_od19_tb_grid {
@@ -274,13 +302,13 @@ body.o_od19_taskbar_present .o_web_client > .o_action_manager {
 }
 
 .o_od19_tb_tile:hover {
-    border-color: rgba(176, 42, 42, 0.5);
+    border-color: rgba(158, 36, 36, 0.5);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
 }
 
 .o_od19_tb_tile--pinned {
-    border-color: rgba(176, 42, 42, 0.55);
-    background: #fdf5f5;
+    border-color: rgba(158, 36, 36, 0.55);
+    background: #faf1f1;
 }
 
 .o_od19_tb_tile_open {
@@ -344,7 +372,7 @@ body.o_od19_taskbar_present .o_web_client > .o_action_manager {
 }
 
 .o_od19_pinned {
-    color: #b02a2a;
+    color: var(--o_od19_tb_accent);
 }
 
 .o_od19_unpinned {

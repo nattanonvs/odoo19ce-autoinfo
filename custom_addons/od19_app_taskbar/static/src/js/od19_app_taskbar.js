@@ -16,7 +16,19 @@ import { useService } from "@web/core/utils/hooks";
 import { Component, onWillDestroy, onWillStart, useEffect, useState } from "@odoo/owl";
 
 const HIDDEN_KEY = "od19_app_taskbar.hidden";
+const OPACITY_KEY = "od19_app_taskbar.opacity";
 const BODY_CLASS = "o_od19_taskbar_present";
+const DEFAULT_OPACITY = 95;
+const MIN_OPACITY = 30;
+
+/** อ่านระดับความทึบ (%) จาก localStorage แล้วจำกัดค่าให้อยู่ระหว่าง MIN_OPACITY ถึง 100 */
+function clampOpacity(raw) {
+    const value = Number.parseInt(raw, 10);
+    if (Number.isNaN(value)) {
+        return DEFAULT_OPACITY;
+    }
+    return Math.min(100, Math.max(MIN_OPACITY, value));
+}
 
 export class Od19AppTaskbar extends Component {
     static template = "od19_app_taskbar.Taskbar";
@@ -31,6 +43,7 @@ export class Od19AppTaskbar extends Component {
             allAppsOpen: false,
             search: "",
             hidden: browser.localStorage.getItem(HIDDEN_KEY) === "1",
+            opacity: clampOpacity(browser.localStorage.getItem(OPACITY_KEY)),
             tick: 0,
         });
 
@@ -85,6 +98,11 @@ export class Od19AppTaskbar extends Component {
             return apps;
         }
         return apps.filter((app) => (app.name || "").toLowerCase().includes(query));
+    }
+
+    /** ส่งระดับความโปร่งแสงให้ CSS ผ่าน custom property --o_od19_tb_alpha (0..1) */
+    get rootStyle() {
+        return `--o_od19_tb_alpha:${(this.state.opacity / 100).toFixed(2)}`;
     }
 
     // --------------------------------------------------------------- actions
@@ -153,9 +171,19 @@ export class Od19AppTaskbar extends Component {
         this.state.search = ev.target.value;
     }
 
+    setOpacity(ev) {
+        this.state.opacity = clampOpacity(ev.target.value);
+        browser.localStorage.setItem(OPACITY_KEY, String(this.state.opacity));
+    }
+
     toggleHidden() {
         this.state.hidden = !this.state.hidden;
         browser.localStorage.setItem(HIDDEN_KEY, this.state.hidden ? "1" : "0");
+        // ยืด/หดแถบ -> เก็บพาเนลเลือก/ปักหมุดแอปกลับอัตโนมัติ
+        if (this.state.allAppsOpen) {
+            this.state.allAppsOpen = false;
+            this.state.search = "";
+        }
     }
 }
 

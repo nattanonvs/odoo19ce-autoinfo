@@ -2,7 +2,7 @@
 <templates xml:space="preserve">
 
     <t t-name="od19_app_taskbar.Taskbar">
-        <div class="o_od19_taskbar_root" t-att-data-tick="state.tick">
+        <div class="o_od19_taskbar_root" t-att-data-tick="state.tick" t-att-style="rootStyle">
 
             <!-- ปุ่มลอยตอนซ่อนแถบ -->
             <button t-if="state.hidden"
@@ -67,11 +67,19 @@
                 t-on-click.stop="">
                 <div class="o_od19_tb_picker_head">
                     <span class="o_od19_tb_picker_title">แอปทั้งหมด</span>
-                    <input type="text"
-                        class="o_od19_tb_search"
-                        placeholder="ค้นหาแอป..."
-                        t-att-value="state.search"
-                        t-on-input="setSearch"/>
+                    <div class="o_od19_tb_picker_tools">
+                        <label class="o_od19_tb_opacity" title="ปรับความโปร่งแสงของแถบ">
+                            <i class="fa fa-adjust" aria-hidden="true"/>
+                            <input type="range" min="30" max="100" step="5"
+                                t-att-value="state.opacity"
+                                t-on-input="setOpacity"/>
+                        </label>
+                        <input type="text"
+                            class="o_od19_tb_search"
+                            placeholder="ค้นหาแอป..."
+                            t-att-value="state.search"
+                            t-on-input="setSearch"/>
+                    </div>
                 </div>
                 <div class="o_od19_tb_grid">
                     <div t-foreach="filteredApps" t-as="app" t-key="app.id"
