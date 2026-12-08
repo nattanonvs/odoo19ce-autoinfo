@@ -13,6 +13,7 @@
         "od19_security_roles",
         "maintenance",
         "stock",
+        "purchase",
         "mail",
     ],
     "data": [
@@ -26,4 +27,5 @@
     ],
     "installable": True,
     "application": False,
+    "icon": "/od19_service_maintenance/static/description/icon.svg",
 }

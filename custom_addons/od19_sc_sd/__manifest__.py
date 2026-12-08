@@ -44,4 +44,5 @@ Designed Template ชุดที่สองของแพลตฟอร์�
     "installable": True,
     "application": False,
     "license": "LGPL-3",
+    "icon": "/od19_sc_sd/static/description/icon.svg",
 }

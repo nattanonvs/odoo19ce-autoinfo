@@ -38,4 +38,5 @@ OD19 Asset Registry (ทะเบียนชั้นความเป็น�
     "application": False,
     "auto_install": False,
     "license": "LGPL-3",
+    "icon": "/od19_asset_registry/static/description/icon.svg",
 }

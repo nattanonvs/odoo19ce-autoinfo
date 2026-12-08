@@ -38,4 +38,5 @@ OD19 Service — Site & Root Cause (Service Core)
     "application": False,
     "auto_install": False,
     "license": "LGPL-3",
+    "icon": "/od19_service_site/static/description/icon.svg",
 }

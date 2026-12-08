@@ -48,4 +48,5 @@ Designed Template ชุดที่ห้าของแพลตฟอร์�
     "installable": True,
     "application": False,
     "license": "LGPL-3",
+    "icon": "/od19_sc_finance/static/description/icon.svg",
 }

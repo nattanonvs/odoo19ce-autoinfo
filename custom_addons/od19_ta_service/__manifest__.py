@@ -35,4 +35,5 @@ OD19 TA Service (งานบริการ ATG)
     "installable": True,
     "application": False,
     "license": "LGPL-3",
+    "icon": "/od19_ta_service/static/description/icon.svg",
 }

@@ -191,6 +191,82 @@ class MaintenanceRequest(models.Model):
         string="Parts Count",
         compute="_compute_part_count",
     )
+    part_transfer_count = fields.Integer(
+        string="Part Transfers",
+        compute="_compute_part_transfer_count",
+        help="จำนวนใบโอนสต๊อกอะไหล่ (เบิก/คืน) ของใบงานนี้",
+    )
+    purchase_order_count = fields.Integer(
+        string="Purchase Orders",
+        compute="_compute_purchase_order_count",
+        help="จำนวนใบขอซื้อ (RFQ/PO) ที่เกิดจากอะไหล่ของใบงานนี้",
+    )
+
+    # ------------------------------------------------------------------
+    # §V/§W PHASE 4 — Cost & Labor
+    # ------------------------------------------------------------------
+    labor_ids = fields.One2many(
+        "maintenance.request.labor",
+        "maintenance_request_id",
+        string="Labor",
+        copy=True,
+    )
+    labor_count = fields.Integer(
+        string="Labor Lines",
+        compute="_compute_cost_rollup",
+        store=True,
+    )
+    labor_hours = fields.Float(
+        string="Labor Hours",
+        digits="Product Unit of Measure",
+        compute="_compute_cost_rollup",
+        store=True,
+    )
+    parts_cost = fields.Monetary(
+        string="Parts Cost",
+        currency_field="currency_id",
+        compute="_compute_cost_rollup",
+        store=True,
+        help="รวมจากบรรทัดอะไหล่ (จำนวนใช้จริง × ต้นทุน)",
+    )
+    labor_cost = fields.Monetary(
+        string="Labor Cost",
+        currency_field="currency_id",
+        compute="_compute_cost_rollup",
+        store=True,
+        help="รวมจากบรรทัดแรงงาน (ชั่วโมง × อัตรา)",
+    )
+    travel_cost = fields.Monetary(
+        string="Travel Cost",
+        currency_field="currency_id",
+        help="ค่าเดินทาง (กรอกเอง)",
+    )
+    external_cost = fields.Monetary(
+        string="External Cost",
+        currency_field="currency_id",
+        help="ค่าบริการภายนอก/ผู้รับเหมา (กรอกเอง)",
+    )
+    total_service_cost = fields.Monetary(
+        string="Total Service Cost",
+        currency_field="currency_id",
+        compute="_compute_total_service_cost",
+        store=True,
+        help="= อะไหล่ + แรงงาน + เดินทาง + ภายนอก",
+    )
+    # §AK มิติวิเคราะห์ — ดึงสัญญาบริการจากอุปกรณ์มาไว้บนใบงานเพื่อ group-by ได้
+    service_contract_id = fields.Many2one(
+        "contract.contract",
+        string="Service Contract",
+        related="equipment_id.service_contract_id",
+        store=True,
+        index=True,
+        help="สัญญาบริการของอุปกรณ์ (ใช้วิเคราะห์ต้นทุน/กำไรตามสัญญา)",
+    )
+    is_recurring_failure = fields.Boolean(
+        string="Recurring Failure",
+        compute="_compute_is_recurring_failure",
+        help="รากเหตุเดียวกันเกิดซ้ำกับใบงานอื่นของอุปกรณ์เดียวกัน",
+    )
 
     # ------------------------------------------------------------------
     # Compute
@@ -205,6 +281,61 @@ class MaintenanceRequest(models.Model):
     def _compute_part_count(self):
         for request in self:
             request.part_count = len(request.part_ids)
+
+    @api.depends("part_ids.transfer_count")
+    def _compute_part_transfer_count(self):
+        for request in self:
+            request.part_transfer_count = sum(
+                request.part_ids.mapped("transfer_count")
+            )
+
+    @api.depends("part_ids.purchase_line_ids.order_id")
+    def _compute_purchase_order_count(self):
+        for request in self:
+            request.purchase_order_count = len(
+                request.part_ids.purchase_line_ids.order_id
+            )
+
+    # ------------------------------------------------------------------
+    # §V/§W PHASE 4 — Cost rollup
+    # ------------------------------------------------------------------
+    @api.depends("part_ids.actual_cost", "labor_ids.cost", "labor_ids.hours")
+    def _compute_cost_rollup(self):
+        for request in self:
+            request.labor_count = len(request.labor_ids)
+            request.labor_hours = sum(request.labor_ids.mapped("hours"))
+            request.parts_cost = sum(request.part_ids.mapped("actual_cost"))
+            request.labor_cost = sum(request.labor_ids.mapped("cost"))
+
+    @api.depends("parts_cost", "labor_cost", "travel_cost", "external_cost")
+    def _compute_total_service_cost(self):
+        for request in self:
+            request.total_service_cost = (
+                request.parts_cost
+                + request.labor_cost
+                + request.travel_cost
+                + request.external_cost
+            )
+
+    # ------------------------------------------------------------------
+    # §AK PHASE 4 — Reliability indicator (recurring failure)
+    # ------------------------------------------------------------------
+    @api.depends("equipment_id", "root_cause_id")
+    def _compute_is_recurring_failure(self):
+        for request in self:
+            recurring = False
+            if request.equipment_id and request.root_cause_id:
+                recurring = bool(
+                    self.search_count(
+                        [
+                            ("id", "!=", request.id),
+                            ("equipment_id", "=", request.equipment_id.id),
+                            ("root_cause_id", "=", request.root_cause_id.id),
+                            ("service_state", "!=", "cancelled"),
+                        ]
+                    )
+                )
+            request.is_recurring_failure = recurring
 
     # ------------------------------------------------------------------
     # Sync completion_date <-> core close_date (§L user decision)
@@ -375,6 +506,13 @@ class MaintenanceRequest(models.Model):
                 raise UserError(_("Not all requested parts have been issued yet."))
             request.service_state = "ready"
 
+    def action_issue_parts(self):
+        """§Q เบิกอะไหล่ทุกบรรทัดที่ยังขาดให้ครบตามจำนวนที่ขอ (ผ่าน stock move)."""
+        for request in self:
+            request._require_service_state("diagnosis", "waiting_parts", "ready")
+            for part in request.part_ids.filtered(lambda p: p.qty_to_issue > 0):
+                part.action_issue()
+
     def action_start_service(self):
         now = fields.Datetime.now()
         for request in self:
@@ -503,4 +641,27 @@ class MaintenanceRequest(models.Model):
             "view_mode": "list,form",
             "domain": [("maintenance_request_id", "=", self.id)],
             "context": {"default_maintenance_request_id": self.id},
+        }
+
+    def action_view_part_transfers(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Part Transfers"),
+            "res_model": "stock.picking",
+            "view_mode": "list,form",
+            "domain": [("od19_sc_request_id", "=", self.id)],
+            "context": {"default_od19_sc_request_id": self.id},
+        }
+
+    def action_view_purchase_orders(self):
+        """§AD เปิดรายการใบขอซื้อ (RFQ/PO) ที่เกิดจากอะไหล่ของใบงานนี้."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Purchase Orders"),
+            "res_model": "purchase.order",
+            "view_mode": "list,form",
+            "domain": [("od19_sc_request_id", "=", self.id)],
+            "context": {"default_od19_sc_request_id": self.id},
         }
