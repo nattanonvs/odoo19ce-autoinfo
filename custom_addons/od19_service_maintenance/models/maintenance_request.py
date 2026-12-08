@@ -88,6 +88,13 @@ class MaintenanceRequest(models.Model):
         string="Currency",
         related="company_id.currency_id",
     )
+    department_id = fields.Many2one(
+        "hr.department",
+        string="Department",
+        index=True,
+        tracking=True,
+        help="แผนกที่รับผิดชอบงานนี้ — ค่าเริ่มต้นดึงจากอุปกรณ์ → ผู้แจ้ง → ช่าง (แก้ไขได้)",
+    )
 
     # ------------------------------------------------------------------
     # §L ข้อมูลงานบริการ
@@ -209,6 +216,10 @@ class MaintenanceRequest(models.Model):
                 vals["close_date"] = vals["completion_date"]
             elif "close_date" in vals and "completion_date" not in vals:
                 vals["completion_date"] = vals["close_date"]
+            if not vals.get("department_id"):
+                department_id = self._od19_department_from_vals(vals)
+                if department_id:
+                    vals["department_id"] = department_id
         return super().create(vals_list)
 
     def write(self, vals):
@@ -245,6 +256,41 @@ class MaintenanceRequest(models.Model):
                     and request.project_id != request.equipment_id.project_id
                 ):
                     request.project_id = request.equipment_id.project_id
+
+    # ------------------------------------------------------------------
+    # §L แผนกเริ่มต้นของงานบริการ (อุปกรณ์ → ผู้แจ้ง → ช่าง)
+    # ------------------------------------------------------------------
+    @api.model
+    def _od19_department_from_vals(self, vals):
+        """หาแผนกเริ่มต้นจากค่าใน vals ตามลำดับ อุปกรณ์ → ผู้แจ้ง → ช่าง."""
+        equipment_id = vals.get("equipment_id")
+        if equipment_id:
+            department = self.env["maintenance.equipment"].browse(equipment_id).department_id
+            if department:
+                return department.id
+        for key in ("owner_user_id", "user_id"):
+            user_id = vals.get(key)
+            if user_id:
+                department = self.env["res.users"].browse(user_id).od19_department_id
+                if department:
+                    return department.id
+        return False
+
+    def _od19_default_department_id(self):
+        self.ensure_one()
+        if self.equipment_id.department_id:
+            return self.equipment_id.department_id
+        if self.owner_user_id.od19_department_id:
+            return self.owner_user_id.od19_department_id
+        if self.user_id.od19_department_id:
+            return self.user_id.od19_department_id
+        return self.env["hr.department"]
+
+    @api.onchange("equipment_id", "owner_user_id", "user_id")
+    def _onchange_department_id_service(self):
+        for request in self:
+            if not request.department_id:
+                request.department_id = request._od19_default_department_id()
 
     # ------------------------------------------------------------------
     # Constraints (§AJ)
