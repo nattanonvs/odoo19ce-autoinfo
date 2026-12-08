@@ -1,16 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Service Center Portal">
   <defs>
-    <linearGradient id="ascp" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#4f46e5"/>
-      <stop offset="1" stop-color="#06b6d4"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B02A2A"/>
+      <stop offset="1" stop-color="#7A1B1B"/>
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#ascp)"/>
-  <g fill="#ffffff">
-    <rect x="16" y="18" width="14" height="10" rx="2" opacity="0.95"/>
-    <rect x="34" y="18" width="14" height="10" rx="2" opacity="0.75"/>
-    <rect x="16" y="32" width="14" height="10" rx="2" opacity="0.75"/>
-    <rect x="34" y="32" width="14" height="10" rx="2" opacity="0.95"/>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <rect x="24" y="30" width="80" height="68" rx="10" fill="#ffffff"/>
+  <rect x="24" y="30" width="80" height="18" rx="10" fill="#E8B4B4"/>
+  <circle cx="37" cy="39" r="3.5" fill="#9E2424"/>
+  <circle cx="48" cy="39" r="3.5" fill="#9E2424"/>
+  <g fill="#9E2424">
+    <rect x="40" y="72" width="12" height="18" rx="3"/>
+    <rect x="58" y="62" width="12" height="28" rx="3"/>
+    <rect x="76" y="68" width="12" height="22" rx="3"/>
   </g>
-  <rect x="16" y="47" width="32" height="4" rx="2" fill="#ffffff" opacity="0.85"/>
 </svg>

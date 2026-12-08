@@ -11,4 +11,5 @@
     "application": False,
     "license": "LGPL-3",
     "auto_install": False,
+    "icon": "/od19_validation/static/description/icon.svg",
 }

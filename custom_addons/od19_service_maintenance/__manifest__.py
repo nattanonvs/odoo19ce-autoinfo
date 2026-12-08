@@ -27,4 +27,5 @@
     ],
     "installable": True,
     "application": False,
+    "icon": "/od19_service_maintenance/static/description/icon.svg",
 }

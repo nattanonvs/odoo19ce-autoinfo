@@ -46,4 +46,5 @@ Control ขององค์กร) โดยไม่ต้องเขีย�
     "installable": True,
     "application": False,
     "license": "LGPL-3",
+    "icon": "/od19_sc_iso/static/description/icon.svg",
 }

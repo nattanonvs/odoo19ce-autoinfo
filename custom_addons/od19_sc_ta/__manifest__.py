@@ -42,4 +42,5 @@ Designed Template ชุดแรกของแพลตฟอร์ม AutoInf
     "installable": True,
     "application": False,
     "license": "LGPL-3",
+    "icon": "/od19_sc_ta/static/description/icon.svg",
 }

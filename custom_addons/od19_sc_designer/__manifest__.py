@@ -41,5 +41,5 @@ OD19 Service Center — Designer
     "installable": True,
     "application": False,
     "license": "LGPL-3",
-    "icon": "/od19_sc_core/static/description/icon.svg",
+    "icon": "/od19_sc_designer/static/description/icon.svg",
 }

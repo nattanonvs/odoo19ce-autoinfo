@@ -36,5 +36,5 @@ OD19 TA Portal (พอร์ทัลลูกค้า ATG)
     "installable": True,
     "application": False,
     "license": "LGPL-3",
-    "icon": "/od19_ta_asset/static/description/icon.svg",
+    "icon": "/od19_ta_portal/static/description/icon.svg",
 }

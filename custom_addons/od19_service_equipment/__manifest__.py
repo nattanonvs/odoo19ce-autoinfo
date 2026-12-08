@@ -61,4 +61,5 @@ OD19 Service — Equipment Master (Service Core)
     "application": False,
     "auto_install": False,
     "license": "LGPL-3",
+    "icon": "/od19_service_equipment/static/description/icon.svg",
 }
