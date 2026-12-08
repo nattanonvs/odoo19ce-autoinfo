@@ -86,6 +86,7 @@
                         <field name="site_id" options="{'no_create': True}"
                                domain="[('customer_id', '=', customer_id)]"/>
                         <field name="project_id" options="{'no_create': True}"/>
+                        <field name="department_id" options="{'no_create': True}"/>
                     </group>
                     <group>
                         <field name="criticality"/>
@@ -193,6 +194,7 @@
                 <field name="customer_id"/>
                 <field name="site_id"/>
                 <field name="equipment_id"/>
+                <field name="department_id"/>
                 <field name="service_type"/>
                 <field name="service_state" widget="badge"
                        decoration-success="service_state in ['completed', 'verified']"

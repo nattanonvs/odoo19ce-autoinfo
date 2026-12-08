@@ -566,3 +566,163 @@ class TestServiceMaintenanceFlow(TransactionCase):
 
         with self.assertRaises(ValidationError):
             part.used_qty = -1.0
+
+
+@tagged("post_install", "-at_install")
+class TestServiceMaintenanceDepartmentScope(TransactionCase):
+    """Department-based record rules on maintenance.request / maintenance.equipment.
+
+    Reuses the central OD19 pattern (see od19_internal_issue): the *scope* rule
+    (``group_od19_department_scope`` = "Department Only") limits read/write/unlink
+    to the user's own department plus records that carry no department; the *all*
+    rule (``group_od19_department_all``) is OR-ed with it and therefore wins for
+    all-department roles (Administrator implies this group).
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.Request = cls.env["maintenance.request"]
+        cls.Equipment = cls.env["maintenance.equipment"]
+        cls.Team = cls.env["maintenance.team"].create({"name": "Scope Team"})
+
+        cls.dept_x = cls.env["hr.department"].create({"name": "Scope Dept X (test)"})
+        cls.dept_y = cls.env["hr.department"].create({"name": "Scope Dept Y (test)"})
+
+        cls.group_user = cls.env.ref("base.group_user")
+        cls.group_scope = cls.env.ref("od19_security_roles.group_od19_department_scope")
+        cls.group_all = cls.env.ref("od19_security_roles.group_od19_department_all")
+
+        cls.user_x = cls._scoped_user("Scope X", "od19_svc_scope_x", cls.dept_x)
+        cls.user_y = cls._scoped_user("Scope Y", "od19_svc_scope_y", cls.dept_y)
+        cls.user_all = cls._scoped_user(
+            "Scope All", "od19_svc_scope_all", False, all_departments=True
+        )
+
+        cls.req_x = cls.Request.create(
+            {
+                "name": "Req X",
+                "maintenance_team_id": cls.Team.id,
+                "department_id": cls.dept_x.id,
+            }
+        )
+        cls.req_y = cls.Request.create(
+            {
+                "name": "Req Y",
+                "maintenance_team_id": cls.Team.id,
+                "department_id": cls.dept_y.id,
+            }
+        )
+        cls.req_none = cls.Request.create(
+            {"name": "Req None", "maintenance_team_id": cls.Team.id}
+        )
+
+        cls.equip_x = cls.Equipment.create(
+            {"name": "Equip X", "department_id": cls.dept_x.id}
+        )
+        cls.equip_y = cls.Equipment.create(
+            {"name": "Equip Y", "department_id": cls.dept_y.id}
+        )
+        cls.equip_none = cls.Equipment.create({"name": "Equip None"})
+
+    @classmethod
+    def _scoped_user(cls, name, login, department, all_departments=False):
+        group = cls.group_all if all_departments else cls.group_scope
+        user = cls.env["res.users"].create(
+            {
+                "name": name,
+                "login": login,
+                "group_ids": [(6, 0, [cls.group_user.id, group.id])],
+            }
+        )
+        if department:
+            # od19_security_roles mirrors the department from hr.employee on
+            # create and would clear it here; set it explicitly for the fixture.
+            user.with_context(od19_skip_department_sync=True).write(
+                {"od19_department_id": department.id}
+            )
+        return user
+
+    # ------------------------------------------------------------------
+    # maintenance.request — visibility by department
+    # ------------------------------------------------------------------
+    def test_request_scope_sees_own_and_unassigned(self):
+        visible = self.Request.with_user(self.user_x).search(
+            [("name", "in", ["Req X", "Req Y", "Req None"])]
+        )
+        self.assertIn(self.req_x, visible)
+        self.assertIn(self.req_none, visible)
+        self.assertNotIn(self.req_y, visible)
+
+    def test_request_scope_mutually_isolated(self):
+        visible = self.Request.with_user(self.user_y).search(
+            [("name", "in", ["Req X", "Req Y"])]
+        )
+        self.assertIn(self.req_y, visible)
+        self.assertNotIn(self.req_x, visible)
+
+    def test_request_all_group_sees_every_department(self):
+        visible = self.Request.with_user(self.user_all).search(
+            [("name", "in", ["Req X", "Req Y", "Req None"])]
+        )
+        self.assertEqual(visible, self.req_x | self.req_y | self.req_none)
+
+    # ------------------------------------------------------------------
+    # maintenance.equipment — visibility by department
+    # ------------------------------------------------------------------
+    def test_equipment_scope_sees_own_and_unassigned(self):
+        visible = self.Equipment.with_user(self.user_x).search(
+            [("name", "in", ["Equip X", "Equip Y", "Equip None"])]
+        )
+        self.assertIn(self.equip_x, visible)
+        self.assertIn(self.equip_none, visible)
+        self.assertNotIn(self.equip_y, visible)
+
+    def test_equipment_all_group_sees_every_department(self):
+        visible = self.Equipment.with_user(self.user_all).search(
+            [("name", "in", ["Equip X", "Equip Y", "Equip None"])]
+        )
+        self.assertEqual(visible, self.equip_x | self.equip_y | self.equip_none)
+
+    # ------------------------------------------------------------------
+    # Default department chain: equipment -> reporter -> technician
+    # ------------------------------------------------------------------
+    def test_department_defaults_from_equipment(self):
+        req = self.Request.create(
+            {
+                "name": "From equipment",
+                "maintenance_team_id": self.Team.id,
+                "equipment_id": self.equip_x.id,
+            }
+        )
+        self.assertEqual(req.department_id, self.dept_x)
+
+    def test_department_defaults_from_owner_then_technician(self):
+        req_owner = self.Request.create(
+            {
+                "name": "From owner",
+                "maintenance_team_id": self.Team.id,
+                "owner_user_id": self.user_x.id,
+            }
+        )
+        self.assertEqual(req_owner.department_id, self.dept_x)
+
+        req_tech = self.Request.create(
+            {
+                "name": "From technician",
+                "maintenance_team_id": self.Team.id,
+                "user_id": self.user_y.id,
+            }
+        )
+        self.assertEqual(req_tech.department_id, self.dept_y)
+
+    def test_department_is_editable(self):
+        req = self.Request.create(
+            {
+                "name": "Editable",
+                "maintenance_team_id": self.Team.id,
+                "department_id": self.dept_x.id,
+            }
+        )
+        req.department_id = self.dept_y
+        self.assertEqual(req.department_id, self.dept_y)
