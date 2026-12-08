@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Service security category (single place for the whole service family) -->
+    <record id="module_category_od19_service" model="ir.module.category">
+        <field name="name">Service</field>
+        <field name="sequence">18</field>
+    </record>
+
+    <!-- Odoo 19: groups live under a res.groups.privilege, not directly under
+         a category (res.groups.category_id no longer exists). -->
+    <record id="privilege_od19_service" model="res.groups.privilege">
+        <field name="name">Service</field>
+        <field name="category_id" ref="module_category_od19_service"/>
+    </record>
+
+    <!-- Support: create Maintenance from Helpdesk, view progress, verify -->
+    <record id="group_service_support" model="res.groups">
+        <field name="name">Support</field>
+        <field name="privilege_id" ref="privilege_od19_service"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Support: create Maintenance from Helpdesk, view service progress, verify customer-side resolution.</field>
+    </record>
+
+    <!-- Technician: diagnose, request parts, record usage/labor, test -->
+    <record id="group_service_technician" model="res.groups">
+        <field name="name">Technician</field>
+        <field name="privilege_id" ref="privilege_od19_service"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Technician: diagnose, request parts, record usage, record labor, perform service, test.</field>
+    </record>
+
+    <!-- Service Manager: assign/reassign/reopen/cancel, oversee workflow -->
+    <record id="group_service_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="privilege_id" ref="privilege_od19_service"/>
+        <field name="implied_ids" eval="[(4, ref('group_service_support')), (4, ref('group_service_technician'))]"/>
+        <field name="comment">Service Manager: assign, reassign, reopen, cancel and oversee the service workflow.</field>
+    </record>
+</odoo>
