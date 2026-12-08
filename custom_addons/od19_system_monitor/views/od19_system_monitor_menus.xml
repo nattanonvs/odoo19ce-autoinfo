@@ -5,6 +5,7 @@
     <menuitem id="menu_od19_health_root"
               name="System Health"
               sequence="86"
+              web_icon="od19_system_monitor,static/description/icon.svg"
               groups="od19_system_monitor.group_od19_health_user"/>
 
     <!-- ===================== ภาพรวม ===================== -->
