@@ -43,6 +43,8 @@
        p.vat as partner_tax,
        p.phone as partner_phone,
        p.mobile as partner_mobile,
+       COALESCE(NULLIF(cpn.name,''), p.name, '') as partner_contact,
+       COALESCE(NULLIF(cpn.phone,''), p.phone, '') as partner_contact_phone,
 	   
 	   sp.name as doc_number,
 	   sp.scheduled_date as doc_date,
@@ -71,6 +73,7 @@ left outer join res_country as cc on cc.id = cpartner.country_id
 left join company_address_header_report c2 ON c2.id = sp.company_id
 
 inner join res_partner as p on p.id = sp.partner_id
+left outer join res_partner as cpn on cpn.id = sp.od19_contact_person_id
 left outer join res_country_state as pp on pp.id = p.state_id
 left outer join res_country as pc on pc.id = p.country_id
 
@@ -116,6 +119,12 @@ $P!{ids}]]>
 	</field>
 	<field name="partner_branch_code" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="partner_branch_code"/>
+	</field>
+	<field name="partner_contact" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="partner_contact"/>
+	</field>
+	<field name="partner_contact_phone" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="partner_contact_phone"/>
 	</field>
 	<field name="partner_phone" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="partner_phone"/>
@@ -396,7 +405,9 @@ $P!{ids}]]>
 							<textElement verticalAlignment="Middle" markup="styled">
 								<font fontName="TH Sarabun New" size="12"/>
 							</textElement>
-							<textFieldExpression><![CDATA["<style isBold='true'>" + "โทร : " + "</style>" + IF($F{partner_phone}==null,"", $F{partner_phone}) + " "+ IF($F{partner_mobile}==null,"", $F{partner_mobile})]]></textFieldExpression>
+							<textFieldExpression><![CDATA["<style isBold='true'>" + "โทร : " + "</style>" + IF($F{partner_phone}==null,"", $F{partner_phone}) + " "+ IF($F{partner_mobile}==null,"", $F{partner_mobile})
++ "\n" + "<style isBold='true'>" + "ผู้ติดต่อ : " + "</style>" + IF($F{partner_contact}==null,"",$F{partner_contact})
++ "\n" + "<style isBold='true'>" + "เบอร์โทร  : " + "</style>" + IF($F{partner_contact_phone}==null,"",$F{partner_contact_phone})]]></textFieldExpression>
 						</textField>
 						<textField>
 							<reportElement x="20" y="36" width="319" height="20" uuid="08150412-8baf-4a4a-b001-0f201195e442"/>
