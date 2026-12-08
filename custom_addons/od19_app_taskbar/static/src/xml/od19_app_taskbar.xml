@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="od19_app_taskbar.Taskbar">
+        <div class="o_od19_taskbar_root" t-att-data-tick="state.tick">
+
+            <!-- ปุ่มลอยตอนซ่อนแถบ -->
+            <button t-if="state.hidden"
+                type="button"
+                class="o_od19_tb_show d-print-none"
+                title="แสดงแถบแอป"
+                t-on-click="toggleHidden">
+                <i class="fa fa-th-large" aria-hidden="true"/>
+            </button>
+
+            <!-- ตัวแถบ -->
+            <div t-else="" class="o_od19_tb d-print-none">
+                <button type="button"
+                    class="o_od19_tb_btn o_od19_tb_btn--start"
+                    title="แอปทั้งหมด"
+                    t-on-click="toggleAllApps">
+                    <i class="fa fa-th-large" aria-hidden="true"/>
+                </button>
+
+                <span class="o_od19_tb_sep" aria-hidden="true"/>
+
+                <div class="o_od19_tb_apps">
+                    <button t-foreach="pinnedApps" t-as="app" t-key="app.id"
+                        type="button"
+                        t-att-class="{
+                            'o_od19_tb_app': true,
+                            'o_od19_tb_app--active': isCurrent(app),
+                        }"
+                        t-att-title="app.name"
+                        t-on-click="() => this.openApp(app)"
+                        t-on-contextmenu.prevent="() => this.unpin(app)">
+                        <img t-if="app.webIconData"
+                            class="o_od19_tb_icon"
+                            t-attf-src="{{ app.webIconData }}"
+                            t-att-alt="app.name"/>
+                        <i t-else="" class="fa fa-cube o_od19_tb_icon o_od19_tb_icon--fallback" aria-hidden="true"/>
+                        <span class="o_od19_tb_tip" t-esc="app.name"/>
+                    </button>
+
+                    <span t-if="!pinnedApps.length" class="o_od19_tb_hint">
+                        คลิกปุ่มซ้ายเพื่อเลือกแอปที่จะปักหมุดไว้บนแถบ
+                    </span>
+                </div>
+
+                <span class="o_od19_tb_sep" aria-hidden="true"/>
+
+                <button type="button"
+                    class="o_od19_tb_btn o_od19_tb_btn--end"
+                    title="ซ่อนแถบแอป"
+                    t-on-click="toggleHidden">
+                    <i class="fa fa-chevron-down" aria-hidden="true"/>
+                </button>
+            </div>
+
+            <!-- พาเนลเลือก/ปักหมุดแอป -->
+            <div t-if="state.allAppsOpen"
+                class="o_od19_tb_backdrop d-print-none"
+                t-on-click="toggleAllApps"/>
+
+            <div t-if="state.allAppsOpen"
+                class="o_od19_tb_picker d-print-none"
+                t-on-click.stop="">
+                <div class="o_od19_tb_picker_head">
+                    <span class="o_od19_tb_picker_title">แอปทั้งหมด</span>
+                    <input type="text"
+                        class="o_od19_tb_search"
+                        placeholder="ค้นหาแอป..."
+                        t-att-value="state.search"
+                        t-on-input="setSearch"/>
+                </div>
+                <div class="o_od19_tb_grid">
+                    <div t-foreach="filteredApps" t-as="app" t-key="app.id"
+                        t-att-class="{
+                            'o_od19_tb_tile': true,
+                            'o_od19_tb_tile--pinned': isPinned(app),
+                        }">
+                        <button type="button"
+                            class="o_od19_tb_tile_open"
+                            t-att-title="app.name"
+                            t-on-click="() => this.openApp(app)">
+                            <img t-if="app.webIconData"
+                                class="o_od19_tb_tile_icon"
+                                t-attf-src="{{ app.webIconData }}"
+                                t-att-alt="app.name"/>
+                            <i t-else="" class="fa fa-cube o_od19_tb_tile_icon o_od19_tb_tile_icon--fallback" aria-hidden="true"/>
+                            <span class="o_od19_tb_tile_label" t-esc="app.name"/>
+                        </button>
+                        <button type="button"
+                            class="o_od19_tb_pin"
+                            t-att-title="isPinned(app) ? 'ถอดหมุด' : 'ปักหมุดขึ้นแถบ'"
+                            t-on-click.stop="() => this.togglePin(app)">
+                            <i t-att-class="isPinned(app) ? 'fa fa-thumb-tack o_od19_pinned' : 'fa fa-thumb-tack o_od19_unpinned'" aria-hidden="true"/>
+                        </button>
+                    </div>
+
+                    <div t-if="!filteredApps.length" class="o_od19_tb_noresult">
+                        ไม่พบแอปที่ตรงกับคำค้น
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </t>
+
+</templates>
