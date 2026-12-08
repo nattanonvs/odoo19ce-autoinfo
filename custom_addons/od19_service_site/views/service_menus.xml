@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Single Service Center root: all service submenus hang below it -->
+    <menuitem id="menu_od19_service_root"
+              name="Service"
+              parent="od19_sc_core.menu_od19_sc_root"
+              sequence="50"/>
+
+    <menuitem id="menu_od19_service_sites"
+              name="Sites"
+              parent="menu_od19_service_root"
+              action="action_service_site"
+              sequence="10"/>
+
+    <menuitem id="menu_od19_service_root_causes"
+              name="Root Causes"
+              parent="menu_od19_service_root"
+              action="action_service_root_cause"
+              sequence="90"/>
+</odoo>
