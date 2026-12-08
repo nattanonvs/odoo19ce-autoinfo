@@ -19,20 +19,20 @@ registry.category("web_tour.tours").add("od19_iso_document_control_tour", {
 
         // --- Configuration: Standards ---
         {
-            trigger: navSection('ตั้งค่า'),
-            content: markup(_t("Open the <b>ตั้งค่า (Configuration)</b> menu.")),
+            trigger: navSection("Configuration"),
+            content: markup(_t("Open the <b>Configuration</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('มาตรฐาน ISO'),
-            content: markup(_t("Open <b>มาตรฐาน ISO</b> to define ISO standards (e.g. ISO 9001, ISO 14001).")),
+            trigger: navItem("ISO Standards"),
+            content: markup(_t("Open <b>ISO Standards</b> to define ISO standards (e.g. ISO 9001, ISO 14001).")),
             tooltipPosition: "bottom",
             run: "click",
         },
         // The action switch is asynchronous; wait for the target list before
         // clicking "New" so the record lands in the right model.
-        waitForAction('มาตรฐาน ISO'),
+        waitForAction("ISO Standards"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new ISO standard."),
@@ -54,18 +54,18 @@ registry.category("web_tour.tours").add("od19_iso_document_control_tour", {
 
         // --- Document Categories ---
         {
-            trigger: navSection('ตั้งค่า'),
-            content: markup(_t("Open the <b>ตั้งค่า (Configuration)</b> menu.")),
+            trigger: navSection("Configuration"),
+            content: markup(_t("Open the <b>Configuration</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('ประเภทเอกสาร'),
-            content: markup(_t("Open <b>ประเภทเอกสาร</b> to define document categories.")),
+            trigger: navItem("Document Categories"),
+            content: markup(_t("Open <b>Document Categories</b> to define document categories.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction('ประเภทเอกสาร'),
+        waitForAction("Document Categories"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new document category."),
@@ -87,18 +87,18 @@ registry.category("web_tour.tours").add("od19_iso_document_control_tour", {
 
         // --- Create Controlled Document ---
         {
-            trigger: navSection('ควบคุมเอกสาร'),
-            content: markup(_t("Open the <b>ควบคุมเอกสาร</b> menu.")),
+            trigger: navSection("Document Control"),
+            content: markup(_t("Open the <b>Document Control</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('เอกสารควบคุม'),
-            content: markup(_t("Open <b>เอกสารควบคุม</b> to create a controlled document.")),
+            trigger: navItem("Controlled Documents"),
+            content: markup(_t("Open <b>Controlled Documents</b> to create a controlled document.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction('เอกสารควบคุม'),
+        waitForAction("Controlled Documents"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new controlled document."),
@@ -113,10 +113,10 @@ registry.category("web_tour.tours").add("od19_iso_document_control_tour", {
         {
             trigger: ".o_field_widget[name='category_id'] input",
             content: _t("Type to search the document category."),
-            run: "edit ขั้นตอน",
+            run: "edit " + _t("Procedure"),
         },
         {
-            trigger: ".o-autocomplete--dropdown-item:contains('ขั้นตอนการทำงาน')",
+            trigger: `.o-autocomplete--dropdown-item:contains('${_t("Procedure Manual")}')`,
             run: "click",
         },
         {
@@ -143,7 +143,7 @@ registry.category("web_tour.tours").add("od19_iso_document_control_tour", {
         },
         {
             trigger: ".o_field_widget[name='drafter_id'] input",
-            content: markup(_t("Set the <b>Drafter</b> (ผู้จัดทำ).")),
+            content: markup(_t("Set the <b>Drafter</b>.")),
             run: "edit Administrator",
         },
         {
@@ -152,7 +152,7 @@ registry.category("web_tour.tours").add("od19_iso_document_control_tour", {
         },
         {
             trigger: ".o_field_widget[name='reviewer_id'] input",
-            content: markup(_t("Set the <b>Reviewer</b> (ผู้ตรวจทาน).")),
+            content: markup(_t("Set the <b>Reviewer</b>.")),
             run: "edit Administrator",
         },
         {
@@ -161,7 +161,7 @@ registry.category("web_tour.tours").add("od19_iso_document_control_tour", {
         },
         {
             trigger: ".o_field_widget[name='approver_id'] input",
-            content: markup(_t("Set the <b>Approver</b> (ผู้อนุมัติ).")),
+            content: markup(_t("Set the <b>Approver</b>.")),
             run: "edit Administrator",
         },
         {
@@ -170,7 +170,7 @@ registry.category("web_tour.tours").add("od19_iso_document_control_tour", {
         },
         {
             trigger: ".o_field_widget[name='final_approver_id'] input",
-            content: markup(_t("Set the <b>Final Approver</b> (ผู้อนุมัติสุดท้าย).")),
+            content: markup(_t("Set the <b>Final Approver</b>.")),
             run: "edit Administrator",
         },
         {
@@ -193,33 +193,33 @@ registry.category("web_tour.tours").add("od19_iso_document_control_tour", {
         // --- 4-Level Approval Workflow ---
         {
             trigger: "button[name='action_submit_for_review']",
-            content: markup(_t("Click <b>ส่งตรวจทาน</b> (Submit for Review).")),
+            content: markup(_t("Click <b>Submit for Review</b>.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_review_approve']",
-            content: markup(_t("The Reviewer clicks <b>ตรวจทานผ่าน</b> (Review Approve).")),
+            content: markup(_t("The Reviewer clicks <b>Review Approve</b>.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_approve']",
-            content: markup(_t("The Approver clicks <b>อนุมัติ</b> (Approve).")),
+            content: markup(_t("The Approver clicks <b>Approve</b>.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_final_approve']",
-            content: markup(_t("The Final Approver clicks <b>อนุมัติสุดท้าย</b> (Final Approve).")),
+            content: markup(_t("The Final Approver clicks <b>Final Approve</b>.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_mark_obsolete']",
             content: markup(_t(
-                "When the document is no longer needed, click <b>เลิกใช้</b> (Mark Obsolete). " +
-                "Use <b>สร้าง Revision ใหม่</b> to create a new revision."
+                "When the document is no longer needed, click <b>Mark Obsolete</b>. " +
+                "Use <b>Create New Revision</b> to create a new revision."
             )),
             tooltipPosition: "left",
             run: "click",

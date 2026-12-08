@@ -20,26 +20,26 @@ registry.category("web_tour.tours").add("od19_iso_training_tour", {
         ),
 
         {
-            trigger: navSection('การจัดการ ISO'),
-            content: markup(_t("Open the <b>การจัดการ ISO</b> menu.")),
+            trigger: navSection("ISO Management"),
+            content: markup(_t("Open the <b>ISO Management</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-header:text('การฝึกอบรมและความสามารถ')",
-            content: markup(_t("Open the <b>การฝึกอบรมและความสามารถ (Training &amp; Competence)</b> menu.")),
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Training &amp; Competence")}')`,
+            content: markup(_t("Open the <b>Training &amp; Competence</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('หลักสูตรการฝึกอบรม'),
-            content: markup(_t("Open <b>หลักสูตรการฝึกอบรม (Training Courses)</b>.")),
+            trigger: navItem("Training Courses"),
+            content: markup(_t("Open <b>Training Courses</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         // The action switch is asynchronous; wait for the target list before
         // clicking "New" so the record lands in the right model.
-        waitForAction('หลักสูตรการฝึกอบรม'),
+        waitForAction("Training Courses"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new training course."),
@@ -61,19 +61,19 @@ registry.category("web_tour.tours").add("od19_iso_training_tour", {
         // --- Course Workflow ---
         {
             trigger: "button[name='action_plan']",
-            content: markup(_t("Click <b>วางแผน</b> (Plan) to confirm the course schedule.")),
+            content: markup(_t("Click <b>Plan</b> to confirm the course schedule.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_start']",
-            content: markup(_t("Click <b>เริ่มจัดฝึก</b> (Start) when the training begins.")),
+            content: markup(_t("Click <b>Start</b> when the training begins.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_complete']",
-            content: markup(_t("Click <b>จบหลักสูตร</b> (Complete) when the training is finished.")),
+            content: markup(_t("Click <b>Complete</b> when the training is finished.")),
             tooltipPosition: "left",
             run: "click",
         },
@@ -81,24 +81,24 @@ registry.category("web_tour.tours").add("od19_iso_training_tour", {
 
         // --- Competences ---
         {
-            trigger: navSection('การจัดการ ISO'),
-            content: markup(_t("Open the <b>การจัดการ ISO</b> menu.")),
+            trigger: navSection("ISO Management"),
+            content: markup(_t("Open the <b>ISO Management</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-header:text('การฝึกอบรมและความสามารถ')",
-            content: markup(_t("Open the <b>การฝึกอบรมและความสามารถ (Training &amp; Competence)</b> menu.")),
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Training &amp; Competence")}')`,
+            content: markup(_t("Open the <b>Training &amp; Competence</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('ความสามารถ/ทักษะ'),
-            content: markup(_t("Open <b>ความสามารถ/ทักษะ (Competences)</b> to define required skills.")),
+            trigger: navItem("Competences"),
+            content: markup(_t("Open <b>Competences</b> to define required skills.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction('ความสามารถ/ทักษะ'),
+        waitForAction("Competences"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new competence/skill."),
@@ -115,24 +115,24 @@ registry.category("web_tour.tours").add("od19_iso_training_tour", {
 
         // --- Employee Competence Matrix ---
         {
-            trigger: navSection('การจัดการ ISO'),
-            content: markup(_t("Open the <b>การจัดการ ISO</b> menu.")),
+            trigger: navSection("ISO Management"),
+            content: markup(_t("Open the <b>ISO Management</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-header:text('การฝึกอบรมและความสามารถ')",
-            content: markup(_t("Open the <b>การฝึกอบรมและความสามารถ (Training &amp; Competence)</b> menu.")),
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Training &amp; Competence")}')`,
+            content: markup(_t("Open the <b>Training &amp; Competence</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('ตารางความสามารถพนักงาน'),
-            content: markup(_t("Open <b>ตารางความสามารถพนักงาน (Employee Competence Matrix)</b> to assign competences to employees.")),
+            trigger: navItem("Employee Competence Matrix"),
+            content: markup(_t("Open <b>Employee Competence Matrix</b> to assign competences to employees.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction('ตารางความสามารถพนักงาน'),
+        waitForAction("Employee Competence Matrix"),
 
         {
             trigger: ".o_list_renderer",

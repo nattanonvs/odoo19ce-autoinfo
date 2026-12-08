@@ -31,9 +31,10 @@ import { stepUtils as coreStepUtils } from "@web_tour/tour_utils";
  * clicked nothing at all.
  */
 export function navSection(label) {
+    const text = _t(label);
     return (
-        `.o_menu_sections .dropdown-toggle:text('${label}'), ` +
-        `.o_menu_sections .o_nav_entry:text('${label}')`
+        `.o_menu_sections .dropdown-toggle:text('${text}'), ` +
+        `.o_menu_sections .o_nav_entry:text('${text}')`
     );
 }
 
@@ -49,7 +50,7 @@ export function navSection(label) {
  * dropdown before using this selector.
  */
 export function navItem(label) {
-    return `.dropdown-menu .dropdown-item:text('${label}')`;
+    return `.dropdown-menu .dropdown-item:text('${_t(label)}')`;
 }
 
 /**
@@ -64,7 +65,7 @@ export function navItem(label) {
  */
 export function waitForAction(name) {
     return {
-        trigger: `.o_last_breadcrumb_item:contains('${name}')`,
+        trigger: `.o_last_breadcrumb_item:contains('${_t(name)}')`,
     };
 }
 

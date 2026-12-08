@@ -63,7 +63,7 @@ registry.category("web_tour.tours").add("od19_purchase_terms_tour", {
         {
             trigger: ".o_field_widget[name='content'] textarea",
             content: _t("Type the standard wording printed on purchase orders."),
-            run: "edit ส่งของที่คลังสินค้าบริษัทภายใน 15 วัน",
+            run: "edit " + _t("Deliver the goods to the company warehouse within 15 days."),
         },
         ...stepUtils.saveForm(),
         ...stepUtils.discardForm(),

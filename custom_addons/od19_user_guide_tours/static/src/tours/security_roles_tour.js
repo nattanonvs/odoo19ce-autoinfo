@@ -17,17 +17,17 @@ registry.category("web_tour.tours").add("od19_security_roles_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "base.menu_administration",
-            markup(_t("มาดูการจัดการ <b>บทบาทและขอบเขตแผนก</b> ของผู้ใช้งานกัน"))
+            markup(_t("Let's review <b>user roles and department scope</b>."))
         ),
         {
             trigger: navSection("Users & Companies"),
-            content: markup(_t("เปิดเมนู <b>Users & Companies</b>")),
+            content: markup(_t("Open the <b>Users & Companies</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Users"),
-            content: markup(_t("เปิด <b>Users</b> เพื่อดูรายชื่อผู้ใช้งานทั้งหมด")),
+            content: markup(_t("Open <b>Users</b> to see all users.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -35,36 +35,36 @@ registry.category("web_tour.tours").add("od19_security_roles_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "ลิสต์ผู้ใช้แสดง <b>บทบาท (Role)</b> และคอลัมน์ <b>แผนก</b> " +
-                "ที่ถูก mirror มาจากแผนกของพนักงานโดยอัตโนมัติ"
+                "The user list shows the <b>Role</b> and the <b>Department</b> column, " +
+                "mirrored automatically from the employee's department."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_list_renderer .o_data_row:first td.o_data_cell[name='name']",
-            content: markup(_t("เปิดผู้ใช้คนแรกเพื่อดูรายละเอียดสิทธิ์")),
+            content: markup(_t("Open the first user to see their access details.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: "a.nav-link:contains('Access Rights')",
-            content: markup(_t("เปิดแท็บ <b>Access Rights</b> ที่รวมบทบาทและกลุ่มความปลอดภัย")),
+            content: markup(_t("Open the <b>Access Rights</b> tab that gathers roles and security groups.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_field_widget[name='role']",
             content: markup(_t(
-                "<b>Role</b> คือบทบาทกลางของ OD19 (เช่น ผู้จัดการบัญชี/ขาย) " +
-                "แต่ละบทบาทจะ imply กลุ่มความปลอดภัยที่จำเป็นให้โดยอัตโนมัติ"
+                "<b>Role</b> is the central OD19 role (e.g. Accounting/Sales Manager); " +
+                "each role automatically implies the required security groups."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='od19_department_id']",
             content: markup(_t(
-                "<b>แผนก</b> กำหนดขอบเขตการมองเห็นข้อมูล (อ่านอย่างเดียว) " +
-                "ควบคู่กับกลุ่มกลาง <b>OD19 Department Scope / All Departments</b>"
+                "<b>Department</b> defines the data visibility scope (read-only), " +
+                "together with the central <b>OD19 Department Scope / All Departments</b> group."
             )),
             tooltipPosition: "bottom",
         },
@@ -72,8 +72,8 @@ registry.category("web_tour.tours").add("od19_security_roles_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "จบการแนะนำ <b>บทบาทความปลอดภัย</b> แล้ว! บริหารบทบาทที่ Role " +
-                "และกำหนดขอบเขตแผนกที่ Access Rights → OD19 Roles"
+                "Security roles tour complete! Manage roles under Role and set the " +
+                "department scope under Access Rights → OD19 Roles."
             )),
             run: "click",
         },

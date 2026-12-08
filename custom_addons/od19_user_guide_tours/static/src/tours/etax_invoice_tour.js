@@ -4,7 +4,7 @@ import { stepUtils, navSection, navItem, waitForAction } from "@od19_user_guide_
 import { markup } from "@odoo/owl";
 
 /**
- * OD19 e-Tax Invoice Tour (ขมธอ.3-2560)
+ * OD19 e-Tax Invoice Tour (ETDA Recommendation 3-2560)
  *
  * Walks the user through the Thai e-Tax invoicing module that lives inside
  * the Accounting application:
@@ -18,7 +18,7 @@ registry.category("web_tour.tours").add("od19_etax_invoice_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "account.menu_finance",
-            markup(_t("Let's issue an <b>e-Tax Invoice</b> (ขมธอ.3-2560)."))
+            markup(_t("Let's issue an <b>e-Tax Invoice</b> (ETDA Recommendation 3-2560)."))
         ),
 
         {
@@ -59,7 +59,7 @@ registry.category("web_tour.tours").add("od19_etax_invoice_tour", {
         {
             trigger: ".o_field_widget[name='document_type']",
             content: markup(_t(
-                "Choose the <b>document type</b>: tax invoice, e-receipt (ใบเสร็จรับเงิน) " +
+                "Choose the <b>document type</b>: tax invoice, e-receipt " +
                 "or one of the debit / credit notes."
             )),
             tooltipPosition: "bottom",
