@@ -60,8 +60,8 @@ SELECT
 	,COALESCE(c.company_website,'') AS company_website
 
 	,pn.name AS vendor_name
-	,sp.od19_contact_name as contact_name
-	,sp.od19_contact_phone as contact_phone
+	,COALESCE(NULLIF(cp.name,''), sp.od19_contact_name) AS contact_name
+	,COALESCE(NULLIF(cp.phone,''), sp.od19_contact_phone) AS contact_phone
 	,CONCAT(pn.street,' ',pn.street2) as vendor_address
 	,pn.phone AS phone
 	,pn.mobile AS mobile
@@ -254,6 +254,7 @@ LEFT JOIN company_address_header_report c ON c.id=sp.company_id
 LEFT JOIN res_company comp ON comp.id = sp.company_id
 LEFT JOIN ir_attachment att ON att.res_id = comp.id and att.res_model = 'res.company' and att.res_field='logo_iso'
 LEFT JOIN res_partner pn ON pn.id=sp.partner_id
+LEFT JOIN res_partner cp ON cp.id = sp.od19_contact_person_id
 LEFT JOIN stock_move sm ON sm.picking_id=sp.id AND sm.company_id=sp.company_id
 LEFT JOIN stock_move_line sml ON sml.move_id=sm.id
 LEFT JOIN product_product pp on pp.id=sm.product_id 
@@ -286,8 +287,8 @@ SELECT
 	,COALESCE(c.company_website,'') AS company_website
 
 	,pn.name AS vendor_name
-	,sp.od19_contact_name as contact_name
-	,sp.od19_contact_phone as contact_phone
+	,COALESCE(NULLIF(cp.name,''), sp.od19_contact_name) AS contact_name
+	,COALESCE(NULLIF(cp.phone,''), sp.od19_contact_phone) AS contact_phone
 	,CONCAT(pn.street,' ',pn.street2) as vendor_address
 	,pn.phone AS phone
 	,pn.mobile AS mobile
@@ -451,6 +452,7 @@ LEFT JOIN company_address_header_report c ON c.id=sp.company_id
 LEFT JOIN res_company comp ON comp.id = sp.company_id
 LEFT JOIN ir_attachment att ON att.res_id = comp.id and att.res_model = 'res.company' and att.res_field='logo_iso'
 LEFT JOIN res_partner pn ON pn.id=sp.partner_id
+LEFT JOIN res_partner cp ON cp.id = sp.od19_contact_person_id
 LEFT JOIN stock_picking_type st ON st.id=sp.picking_type_id
 JOIN od19_stock_picking_additional_line apl ON apl.picking_id = sp.id
 LEFT JOIN uom_uom apu ON apu.id = apl.product_uom_id
