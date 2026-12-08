@@ -32,4 +32,5 @@
     "installable": True,
     "application": False,
     "auto_install": False,
+    "icon": "/od19_billing_request/static/description/icon.svg",
 }

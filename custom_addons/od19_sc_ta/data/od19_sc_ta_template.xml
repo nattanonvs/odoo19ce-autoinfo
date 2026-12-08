@@ -17,6 +17,8 @@
             <field name="header_subtitle">ศูนย์ติดตามภาระงานบริการลูกค้าและอุปกรณ์ (แผนก TA)</field>
             <field name="sequence">10</field>
             <field name="note">เทมเพลต 01 ของ AutoInfo Service Center (ASC) สำหรับแผนก TA — ติดตามภาระงานบริการลูกค้าและอุปกรณ์ โดยใช้โมเดลมาตรฐาน maintenance.equipment / maintenance.request / res.partner ปรับแต่งเพิ่มได้จากหน้าจอ Designer</field>
+            <!-- กั้นเมนูทั้งแผนก: เห็นเฉพาะกลุ่มสิทธิ TA (+ Administrator ที่ imply ไว้) -->
+            <field name="menu_group_ids" eval="[(6, 0, [ref('od19_sc_core.group_od19_sc_ta')])]"/>
         </record>
 
         <!-- ============================================================ -->

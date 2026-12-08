@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- เมนู Service ที่มีอยู่ (จาก od19_service_site) จะเป็นโฮสต์ของเมนูงานบริการ
+         ส่วน "TA Asset Register" ที่นี่เป็นเพียง 'ทางลัด' ไปยัง action เดิมของ TA
+         (โมดูล od19_ta_asset และเมนูรากของมันยังคงอยู่ครบ ไม่ถูกย้าย/ลบ) -->
+
+    <menuitem id="menu_od19_service_equipment"
+              name="Equipment"
+              parent="od19_service_site.menu_od19_service_root"
+              action="action_od19_service_equipment"
+              sequence="20"/>
+
+    <menuitem id="menu_od19_service_levels"
+              name="Service Levels"
+              parent="od19_service_site.menu_od19_service_root"
+              action="action_od19_service_level"
+              sequence="30"/>
+
+    <!-- ทางลัดไปยังทะเบียน TA ที่มีอยู่ (แสดงเฉพาะกลุ่ม TA) -->
+    <menuitem id="menu_od19_service_ta_root"
+              name="TA Asset Register"
+              parent="od19_service_site.menu_od19_service_root"
+              groups="od19_ta_asset.group_od19_ta_user"
+              sequence="40"/>
+
+    <menuitem id="menu_od19_service_ta_equipment"
+              name="ATG Equipment"
+              parent="menu_od19_service_ta_root"
+              action="od19_ta_asset.od19_ta_equipment_action"
+              sequence="10"/>
+
+    <menuitem id="menu_od19_service_ta_plants"
+              name="Plants &amp; Tanks"
+              parent="menu_od19_service_ta_root"
+              action="od19_ta_asset.od19_ta_plant_action"
+              sequence="20"/>
+</odoo>
