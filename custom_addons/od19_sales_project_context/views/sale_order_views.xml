@@ -8,9 +8,20 @@
             <xpath expr="//field[@name='partner_id']" position="attributes">
                 <attribute name="domain">[('od19_is_commercial_customer', '=', True)]</attribute>
             </xpath>
+            <xpath expr="//field[@name='project_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
             <xpath expr="//field[@name='partner_id']" position="after">
                 <field name="od19_sale_mode"/>
                 <field name="od19_project_id" domain="[('active', '=', True)]"/>
+                <button
+                    name="action_open_project_quick_create"
+                    type="object"
+                    string="Create New Project"
+                    icon="fa-plus"
+                    class="btn-link"
+                    invisible="od19_project_id"
+                />
                 <field
                     name="od19_analytic_account_id"
                     readonly="1"
@@ -35,13 +46,6 @@
                         <span class="o_stat_text">Analysis</span>
                     </div>
                 </button>
-            </xpath>
-            <!-- The billable core field project_id is empty on every order in
-                 this deployment; the real project link is od19_project_id
-                 (shown above as "Linked Project"). Hide the empty core field
-                 so the order carries a single, unambiguous project link. -->
-            <xpath expr="//field[@name='project_id']" position="attributes">
-                <attribute name="invisible">1</attribute>
             </xpath>
         </field>
     </record>
