@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- เพิ่มเฉพาะฟิลด์เชื่อม Site master กลาง บนฟอร์ม Plant ของ TA (ไม่แตะของเดิม) -->
+    <record id="view_od19_ta_plant_form_service_site" model="ir.ui.view">
+        <field name="name">od19.ta.plant.form.service.site</field>
+        <field name="model">od19.ta.plant</field>
+        <field name="inherit_id" ref="od19_ta_asset.od19_ta_plant_view_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="service_site_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>
