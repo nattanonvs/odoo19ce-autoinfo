@@ -16,6 +16,7 @@
         "od19_iso_document_control",
         "od19_security_roles",
         "od19_notification_multi_channel",
+        "od19_validation",
     ],
     "data": [
         "security/ir.model.access.csv",

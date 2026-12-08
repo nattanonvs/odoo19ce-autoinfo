@@ -18,10 +18,11 @@
        - เขียน sidecar ``<ไฟล์สำรอง>.sha256`` ข้างไฟล์
        - ต่อท้ายบันทึก ``backups/backup-manifest.jsonl`` เพื่อให้ STEP-5 ตรวจเทียบภายหลัง
 
-ข้อกำหนดของโปรเจกต์: ใช้ฐานข้อมูลเดียวคือ odoo19_pdev เท่านั้น
+ข้อกำหนดของโปรเจกต์: ค่าเริ่มต้นสำรองข้อมูลฐานข้อมูล odoo19_pdev, odoo19_puat
+และ odoo19_hist (วนอัตโนมัติทีละฐานข้อมูล)
 
 ใช้งาน:
-    venv19\\Scripts\\python.exe STEP-4-Backup-Odoo19.py [--conf odoo.conf] [--db odoo19_pdev]
+    venv19\\Scripts\\python.exe STEP-4-Backup-Odoo19.py [--conf odoo.conf] [--db odoo19_pdev odoo19_puat odoo19_hist]
 หรือเรียกผ่านตัวห่อสำหรับ Task Scheduler: STEP-4-Backup-Odoo19.ps1
 """
 
@@ -84,19 +85,11 @@ def _record_checksum(folder, db_name, manifest_path):
     print(f"CHECKSUM {os.path.basename(path)} size={size} sha256={digest}")
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Odoo 19 standalone database backup runner (STEP-4)")
-    parser.add_argument(
-        "--conf",
-        default=os.path.join(PROJECT_ROOT, "odoo.conf"),
-        help="path to odoo.conf (default: <project>/odoo.conf)",
-    )
-    parser.add_argument("--db", default="odoo19_pdev", help="database name (default: odoo19_pdev)")
-    args = parser.parse_args()
-
+def _backup_database(args, db, manifest_path):
+    """สำรองฐานข้อมูลหนึ่งตัว (db) แล้วบันทึก checksum/size ลง sidecar + manifest"""
     from odoo.tools import config as odoo_config
 
-    odoo_config.parse_config(["-c", args.conf, "--database", args.db])
+    odoo_config.parse_config(["-c", args.conf, "--database", db])
 
     # ปลดล็อกเฉพาะโปรเซสนี้ - ไม่ได้แก้ไฟล์ config ของเซิร์ฟเวอร์หลัก
     odoo_config["list_db"] = True
@@ -104,14 +97,12 @@ def main():
     from odoo.api import SUPERUSER_ID, Environment
     from odoo.modules.registry import Registry
 
-    manifest_path = os.path.join(PROJECT_ROOT, "backups", "backup-manifest.jsonl")
-
-    registry = Registry(args.db)
+    registry = Registry(db)
     with registry.cursor() as cr:
         env = Environment(cr, SUPERUSER_ID, {})
         backups = env["db.backup"].search([])
         if not backups:
-            print("ERROR: ไม่พบรายการ Database Backup (db.backup) ในระบบ")
+            print(f"ERROR: ไม่พบรายการ Database Backup (db.backup) ในระบบ ({db})")
             return 1
 
         for rec in backups:
@@ -121,10 +112,34 @@ def main():
 
         # ตรวจ checksum + size ของไฟล์ที่สร้างล่าสุด
         for rec in backups:
-            _record_checksum(rec.folder, args.db, manifest_path)
+            _record_checksum(rec.folder, db, manifest_path)
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Odoo 19 standalone database backup runner (STEP-4)")
+    parser.add_argument(
+        "--conf",
+        default=os.path.join(PROJECT_ROOT, "odoo.conf"),
+        help="path to odoo.conf (default: <project>/odoo.conf)",
+    )
+    parser.add_argument(
+        "--db",
+        nargs="+",
+        default=["odoo19_pdev", "odoo19_puat", "odoo19_hist"],
+        help="database name(s) (default: odoo19_pdev odoo19_puat odoo19_hist)",
+    )
+    args = parser.parse_args()
+
+    manifest_path = os.path.join(PROJECT_ROOT, "backups", "backup-manifest.jsonl")
+
+    rc = 0
+    for db in args.db:
+        print(f"==== backup database: {db} ====")
+        rc = _backup_database(args, db, manifest_path) or rc
 
     print("backup finished")
-    return 0
+    return rc
 
 
 if __name__ == "__main__":

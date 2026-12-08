@@ -33,10 +33,10 @@ class Od19ClearWizardMixin(models.AbstractModel):
         string="Currency",
     )
     date_to = fields.Date(
-        string="As of Date (ณ วันที่)",
+        string="As of Date",
         required=True,
         default=lambda self: fields.Date.context_today(self),
-        help="ล้างยอดรายการค้างทั้งหมดที่มีวันทีต่ำกว่าหรือเท่ากับวันที่นี้",
+        help="Clear every open item with a date on or before this date.",
     )
     journal_id = fields.Many2one(
         comodel_name="account.journal",

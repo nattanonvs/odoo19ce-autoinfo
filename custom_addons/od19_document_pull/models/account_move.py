@@ -10,7 +10,7 @@ class AccountMove(models.Model):
     _inherit = ["account.move", "od19.document.pull.mixin"]
 
     od19_pull_source_label = fields.Char(
-        string="Source Documents / เอกสารต้นทาง",
+        string="Source Documents",
         compute="_compute_od19_pull_source_label",
     )
 
@@ -39,7 +39,7 @@ class AccountMove(models.Model):
             specs += [
                 {
                     "model": "purchase.order",
-                    "label": _("Purchase Order / ใบสั่งซื้อ"),
+                    "label": _("Purchase Order"),
                     "domain": [
                         ("partner_id", "=", self.partner_id.id),
                         ("state", "in", ("purchase", "done")),
@@ -47,7 +47,7 @@ class AccountMove(models.Model):
                 },
                 {
                     "model": "account.move",
-                    "label": _("Previous Vendor Bill / ใบวางบิลเดิม"),
+                    "label": _("Previous Vendor Bill"),
                     "domain": [
                         ("partner_id", "=", self.partner_id.id),
                         ("move_type", "=", "in_invoice"),
@@ -60,7 +60,7 @@ class AccountMove(models.Model):
             specs += [
                 {
                     "model": "sale.order",
-                    "label": _("Sale Order / ใบสั่งขาย"),
+                    "label": _("Sale Order"),
                     "domain": [
                         ("partner_id", "=", self.partner_id.id),
                         ("state", "in", ("sale", "done")),
@@ -72,7 +72,7 @@ class AccountMove(models.Model):
             specs.append(
                 {
                     "model": "stock.picking",
-                    "label": _("Receipt/Delivery / ใบรับ-ใบส่งของ"),
+                    "label": _("Receipt/Delivery"),
                     "domain": [
                         ("partner_id", "=", self.partner_id.id),
                         ("picking_type_code", "in", picking_types),

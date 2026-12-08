@@ -1,13 +1,17 @@
 {
     "name": "OD19 Sales Project Context",
     "author": "OD19",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.4.0",
     "depends": [
         "sale_management",
+        "sale_project",
         "mail",
         "od19_contacts_partner_roles",
         "od19_project_analytic",
         "od19_project_enhanced",
+        # Owns ``project.project.od19_project_type`` (NOT NULL). Without this
+        # dependency our tests may run before the field is registered, and any
+        # project creation would violate the not-null constraint.
         "od19_project_document_sequence",
     ],
     "data": [

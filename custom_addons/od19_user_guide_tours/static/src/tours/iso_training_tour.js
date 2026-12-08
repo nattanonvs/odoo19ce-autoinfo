@@ -61,7 +61,7 @@ registry.category("web_tour.tours").add("od19_iso_training_tour", {
         // --- Course Workflow ---
         {
             trigger: "button[name='action_plan']",
-            content: markup(_t("Click <b>วางแปรยัง</b> (Plan) to confirm the course schedule.")),
+            content: markup(_t("Click <b>วางแผน</b> (Plan) to confirm the course schedule.")),
             tooltipPosition: "left",
             run: "click",
         },

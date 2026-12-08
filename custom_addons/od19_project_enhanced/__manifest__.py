@@ -1,7 +1,7 @@
 {
     "name": "OD19 Project Enhanced",
     "author": "OD19",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Services/Project",
     "summary": "Extend project management with risk report, hierarchical project type, deadline notification, no backward stage change, job assignment fields, and department Many2one",
     "depends": [
@@ -25,6 +25,11 @@
         "views/project_pnl_report_views.xml",
         "report/job_assignment_report.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "od19_project_enhanced/static/src/scss/od19_project_form.scss",
+        ],
+    },
     "installable": True,
     "license": "LGPL-3",
     "icon": "/od19_project_enhanced/static/description/icon.svg",

@@ -63,9 +63,9 @@
                        col="2"
                        invisible="not od19_is_downpayment">
                     <field name="od19_payer_id"
-                           string="ผู้จ่ายเงิน / Payer"/>
+                           string="Payer"/>
                     <field name="od19_payee_id"
-                           string="ผู้รับเงิน / Payee"/>
+                           string="Payee"/>
                 </group>
             </xpath>
         </field>

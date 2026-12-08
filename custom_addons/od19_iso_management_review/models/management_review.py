@@ -7,7 +7,7 @@ from odoo.exceptions import ValidationError
 
 MR_STATUS = [
     ("draft", "ร่าง"),
-    ("planned", "วางแปรยัง"),
+    ("planned", "วางแผนแล้ว"),
     ("in_progress", "กำลังประชุม"),
     ("reviewed", "ทบทวนแล้ว"),
     ("closed", "ปิด"),
@@ -44,7 +44,7 @@ class IsoManagementReview(models.Model):
 
     _name = "od19.iso.management.review"
     _description = "ISO Management Review"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "date desc"
 
     name = fields.Char(
@@ -86,16 +86,70 @@ class IsoManagementReview(models.Model):
     close_date = fields.Date(string="วันที่ปิด", tracking=True)
     attachment_ids = fields.Many2many("ir.attachment", string="ไฟล์แนบ")
 
+    def _od19_gate_specs(self):
+        """Required data per workflow stage with Where / How-to-fix.
+
+        Server-side gate spec for the Management Review workflow (OD19
+        Validation & Feedback Standard §8, Tier-2). Each entry answers *What
+        is wrong?* (the missing field), *Where?* (the form section) and *What
+        should the user do?* (the fix), so a blocked stage change is
+        actionable instead of a generic error.
+        """
+        return {
+            "planned": (
+                ["attendee_ids"],
+                {"attendee_ids": _("Meeting")},
+                {"attendee_ids": _("invite at least one attendee")},
+            ),
+            "in_progress": (
+                ["input_ids"],
+                {"input_ids": _("Inputs")},
+                {"input_ids": _("add at least one item to review (ISO 9001 §9.3.2)")},
+            ),
+            "reviewed": (
+                ["output_summary", "decision_ids"],
+                {
+                    "output_summary": _("Review Outputs"),
+                    "decision_ids": _("Review Outputs"),
+                },
+                {
+                    "output_summary": _("write the review summary"),
+                    "decision_ids": _("record at least one decision (ISO 9001 §9.3.3)"),
+                },
+            ),
+            "closed": (
+                ["minutes"],
+                {"minutes": _("Minutes")},
+                {"minutes": _("attach the meeting minutes")},
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        """Block the stage change while any required field is missing."""
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required, action_label, section_map=section_map, fix_map=fix_map,
+        )
+
     def action_plan(self):
+        for review in self:
+            review._od19_gate("planned", _("plan this management review"))
         self.write({"state": "planned"})
 
     def action_start(self):
+        for review in self:
+            review._od19_gate("in_progress", _("start this management review"))
         self.write({"state": "in_progress"})
 
     def action_reviewed(self):
+        for review in self:
+            review._od19_gate("reviewed", _("mark this management review as reviewed"))
         self.write({"state": "reviewed"})
 
     def action_close(self):
+        for review in self:
+            review._od19_gate("closed", _("close this management review"))
         self.write({"state": "closed", "close_date": fields.Date.today()})
 
     def action_cancel(self):

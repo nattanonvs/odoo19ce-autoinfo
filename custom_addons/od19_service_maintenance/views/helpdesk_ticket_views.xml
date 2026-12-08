@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==============================================================
+         §J Helpdesk -> Maintenance integration
+         ต่อยอดจาก helpdesk_mgmt.ticket_view_form (OCA) เท่านั้น
+         - ปุ่ม "Create Maintenance" (§K)
+         - Smart button "Maintenance" (§AE)
+         - กลุ่มบริบทบริการ: Site / Equipment / Technical Classification ...
+         - เปลี่ยน label ของ OCA category_id เป็น "Issue Type" (§J)
+         ไม่ประกาศฟิลด์ซ้ำกับ OCA และไม่แก้ core/OCA
+         ============================================================== -->
+    <record id="od19_svc_ticket_view_form" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.view.form.od19.service</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.ticket_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- §K ปุ่มสร้างใบงานซ่อมจาก Ticket -->
+            <xpath expr="//header" position="inside">
+                <button name="action_create_service_maintenance"
+                        string="Create Maintenance"
+                        type="object"
+                        class="btn-primary"
+                        invisible="stage_id.closed"/>
+            </xpath>
+
+            <!-- §AE Smart button: Maintenance Requests ของ Ticket นี้ -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button"
+                        type="object"
+                        name="action_view_service_maintenance"
+                        icon="fa-wrench"
+                        invisible="maintenance_count == 0">
+                    <field string="Maintenance" name="maintenance_count" widget="statinfo"/>
+                </button>
+                <button class="oe_stat_button"
+                        type="object"
+                        name="action_view_service_equipment"
+                        icon="fa-cogs"
+                        invisible="not equipment_id">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Equipment</span>
+                    </div>
+                </button>
+                <button class="oe_stat_button"
+                        type="object"
+                        name="action_view_service_history"
+                        icon="fa-history"
+                        invisible="not equipment_id">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Service</span>
+                        <span class="o_stat_text">History</span>
+                    </div>
+                </button>
+            </xpath>
+
+            <!-- §J บริบทบริการ (Customer -> Site -> Equipment) -->
+            <xpath expr="//group[@name='main']" position="after">
+                <group name="od19_service_context" string="Service Context">
+                    <group>
+                        <field name="maintenance_required"/>
+                        <field name="technical_classification"/>
+                        <field name="site_id"
+                               options="{'no_create': True}"
+                               domain="[('customer_id', '=', partner_id)]"/>
+                    </group>
+                    <group>
+                        <field name="equipment_id"
+                               options="{'no_create': True}"
+                               domain="[('site_id', '=', site_id)]"/>
+                        <field name="verification_status"/>
+                    </group>
+                </group>
+            </xpath>
+
+            <!-- §J ใช้ category_id ของ OCA เป็น "Issue Type" (ไม่สร้าง master ซ้ำ) -->
+            <xpath expr="//field[@name='category_id']" position="attributes">
+                <attribute name="string">Issue Type</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,21 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_iso_customer_satisfaction
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Score '%s' must be between 0 and %.2f"
+msgstr "คะแนน '%s' ต้องอยู่ระหว่าง 0 ถึง %.2f"

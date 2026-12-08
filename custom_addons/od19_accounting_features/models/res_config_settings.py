@@ -10,7 +10,7 @@ class ResConfigSettings(models.TransientModel):
     od19_bot_url = fields.Char(
         related="company_id.od19_bot_url",
         readonly=False,
-        string="BOT URL (รายการภาษี)",
+        string="BOT URL",
         help="Base URL of the Revenue Department (BOT) e-Tax invoice lookup. "
         "The invoice number is appended as ?id=<invoice_name>.",
     )
@@ -18,9 +18,8 @@ class ResConfigSettings(models.TransientModel):
     od19_require_vendor_bill_for_payment = fields.Boolean(
         related="company_id.od19_require_vendor_bill_for_payment",
         readonly=False,
-        string="บังคับตั้งหนี้ก่อนจ่าย (AP)",
-        help="Require a Vendor Bill (ตั้งหนี้) before an outbound payment can be "
-        "posted.",
+        string="Require Vendor Bill Before Payment (AP)",
+        help="Require a Vendor Bill before an outbound payment can be posted.",
     )
 
     # ------------------------------------------------------------------
@@ -29,40 +28,40 @@ class ResConfigSettings(models.TransientModel):
     od19_vat_output_account_id = fields.Many2one(
         related="company_id.od19_vat_output_account_id",
         readonly=False,
-        string="Output VAT Account (ภาษีขาย)",
+        string="Output VAT Account",
     )
     od19_vat_input_account_id = fields.Many2one(
         related="company_id.od19_vat_input_account_id",
         readonly=False,
-        string="Input VAT Account (ภาษีซื้อ)",
+        string="Input VAT Account",
     )
     od19_vat_settlement_account_id = fields.Many2one(
         related="company_id.od19_vat_settlement_account_id",
         readonly=False,
-        string="VAT Payable Account (ภาษีมูลค่าเพิ่มค้างจ่าย)",
+        string="VAT Payable Account",
     )
     od19_vat_refund_account_id = fields.Many2one(
         related="company_id.od19_vat_refund_account_id",
         readonly=False,
-        string="VAT Refundable Account (ภาษีมูลค่าเพิ่มรอขอคืน)",
+        string="VAT Refundable Account",
     )
     od19_wht_payable_account_ids = fields.Many2many(
         related="company_id.od19_wht_payable_account_ids",
         readonly=False,
-        string="WHT Payable Accounts (ภาษีหัก ณ ที่จ่ายค้างจ่าย)",
+        string="WHT Payable Accounts",
     )
     od19_wht_settlement_account_id = fields.Many2one(
         related="company_id.od19_wht_settlement_account_id",
         readonly=False,
-        string="WHT to Remit Account (ภาษีหัก ณ ที่จ่ายนำส่ง)",
+        string="WHT to Remit Account",
     )
     od19_suspense_account_ids = fields.Many2many(
         related="company_id.od19_suspense_account_ids",
         readonly=False,
-        string="Suspense Accounts (บัญชีพัก)",
+        string="Suspense Accounts",
     )
     od19_intercompany_account_ids = fields.Many2many(
         related="company_id.od19_intercompany_account_ids",
         readonly=False,
-        string="Intercompany Accounts (บัญชีระหว่างบริษัท)",
+        string="Intercompany Accounts",
     )

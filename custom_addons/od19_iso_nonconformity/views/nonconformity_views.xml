@@ -6,7 +6,7 @@
         <field name="name">od19.iso.nonconformity.tree</field>
         <field name="model">od19.iso.nonconformity</field>
         <field name="arch" type="xml">
-            <list string="ไม่สอดคล้อง / CAPA">
+            <list string="Nonconformity &amp; CAPA">
                 <field name="name"/>
                 <field name="title"/>
                 <field name="severity"/>
@@ -23,7 +23,7 @@
         <field name="name">od19.iso.nonconformity.form</field>
         <field name="model">od19.iso.nonconformity</field>
         <field name="arch" type="xml">
-            <form string="ไม่สอดคล้อง / CAPA">
+            <form string="Nonconformity &amp; CAPA">
                 <header>
                     <button name="action_open" type="object" string="เปิด" invisible="state != 'draft'"/>
                     <button name="action_analysis" type="object" string="วิเคราะห์สาเหตุ" invisible="state != 'open'"/>
@@ -103,7 +103,7 @@
     </record>
 
     <record id="action_iso_nc" model="ir.actions.act_window">
-        <field name="name">ไม่สอดคล้อง / CAPA</field>
+        <field name="name">Nonconformity &amp; CAPA</field>
         <field name="res_model">od19.iso.nonconformity</field>
         <field name="view_mode">list,form</field>
         <field name="help" type="html"><p class="o_view_nocontent_smiling_face">สร้างรายการไม่สอดคล้องใหม่</p></field>

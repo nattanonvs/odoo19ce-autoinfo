@@ -11,19 +11,19 @@
     </record>
 
     <record id="group_od19_billing_requester" model="res.groups">
-        <field name="name">Billing Requester / ผู้แจ้งเปิดบิล</field>
+        <field name="name">Billing Requester</field>
         <field name="privilege_id" ref="privilege_od19_billing_request"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     </record>
 
     <record id="group_od19_billing_accounting" model="res.groups">
-        <field name="name">Billing Accounting / บัญชีผู้เปิดบิล</field>
+        <field name="name">Billing Accounting</field>
         <field name="privilege_id" ref="privilege_od19_billing_request"/>
         <field name="implied_ids" eval="[(4, ref('account.group_account_invoice'))]"/>
     </record>
 
     <record id="rule_od19_billing_request_requester" model="ir.rule">
-        <field name="name">Billing Request: own / คำขอของตัวเอง</field>
+        <field name="name">Billing Request: own</field>
         <field name="model_id" ref="model_od19_billing_request"/>
         <field name="domain_force">[('requested_by_id', '=', user.id)]</field>
         <field name="groups" eval="[(4, ref('group_od19_billing_requester'))]"/>
@@ -34,21 +34,21 @@
     </record>
 
     <record id="rule_od19_billing_request_accounting" model="ir.rule">
-        <field name="name">Billing Request: all / ทั้งหมด</field>
+        <field name="name">Billing Request: all</field>
         <field name="model_id" ref="model_od19_billing_request"/>
         <field name="domain_force">[(1, '=', 1)]</field>
         <field name="groups" eval="[(4, ref('group_od19_billing_accounting'))]"/>
     </record>
 
     <record id="rule_od19_billing_request_line_requester" model="ir.rule">
-        <field name="name">Billing Request Line: own request / บรรทัดของคำขอตัวเอง</field>
+        <field name="name">Billing Request Line: own request</field>
         <field name="model_id" ref="model_od19_billing_request_line"/>
         <field name="domain_force">[('request_id.requested_by_id', '=', user.id)]</field>
         <field name="groups" eval="[(4, ref('group_od19_billing_requester'))]"/>
     </record>
 
     <record id="rule_od19_billing_request_line_accounting" model="ir.rule">
-        <field name="name">Billing Request Line: all / ทั้งหมด</field>
+        <field name="name">Billing Request Line: all</field>
         <field name="model_id" ref="model_od19_billing_request_line"/>
         <field name="domain_force">[(1, '=', 1)]</field>
         <field name="groups" eval="[(4, ref('group_od19_billing_accounting'))]"/>

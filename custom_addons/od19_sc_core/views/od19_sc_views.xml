@@ -16,6 +16,7 @@
                 <field name="design_token_count"/>
                 <field name="formula_count"/>
                 <field name="integration_count"/>
+                <field name="right_rule_count"/>
                 <field name="active" optional="show"/>
             </list>
         </field>
@@ -51,6 +52,8 @@
                         <group>
                             <field name="header_title" placeholder="เช่น TA Service &amp; Equipment Workload Monitoring"/>
                             <field name="header_subtitle"/>
+                            <field name="menu_group_ids" widget="many2many_tags"
+                                   help="กลุ่มสิทธิที่เห็นเมนูของเทมเพลตนี้ (เว้นว่าง = ทุกคนเห็น)"/>
                         </group>
                     </group>
                     <notebook>
@@ -66,6 +69,21 @@
                                     <field name="client_tag" optional="hide"/>
                                     <field name="group_ids" widget="many2many_tags" optional="hide"/>
                                     <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="สิทธิ" name="rights">
+                            <field name="right_rule_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name" optional="show"/>
+                                    <field name="model_id"/>
+                                    <field name="group_ids" widget="many2many_tags"/>
+                                    <field name="perm_read"/>
+                                    <field name="perm_write"/>
+                                    <field name="perm_create"/>
+                                    <field name="perm_unlink"/>
+                                    <field name="active" optional="hide"/>
                                 </list>
                             </field>
                         </page>
@@ -209,6 +227,8 @@
                             <field name="target_model"
                                    invisible="menu_type != 'window'"/>
                             <field name="view_mode"
+                                   invisible="menu_type != 'window'"/>
+                            <field name="domain"
                                    invisible="menu_type != 'window'"/>
                             <field name="target_url"
                                    invisible="menu_type != 'url'"/>
@@ -489,6 +509,58 @@
                         </group>
                     </group>
                     <field name="snapshot" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ===================== Rights Rule ===================== -->
+    <record id="view_od19_sc_right_rule_list" model="ir.ui.view">
+        <field name="name">od19.sc.right.rule.list</field>
+        <field name="model">od19.sc.right.rule</field>
+        <field name="arch" type="xml">
+            <list string="Rights Rules">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="template_id"/>
+                <field name="model_id"/>
+                <field name="group_ids" widget="many2many_tags"/>
+                <field name="perm_read"/>
+                <field name="perm_write"/>
+                <field name="perm_create"/>
+                <field name="perm_unlink"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_od19_sc_right_rule_form" model="ir.ui.view">
+        <field name="name">od19.sc.right.rule.form</field>
+        <field name="model">od19.sc.right.rule</field>
+        <field name="arch" type="xml">
+            <form string="Rights Rule">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="template_id"/>
+                            <field name="model_id"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Groups">
+                            <field name="group_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <group string="Scope">
+                        <field name="perm_read"/>
+                        <field name="perm_write"/>
+                        <field name="perm_create"/>
+                        <field name="perm_unlink"/>
+                    </group>
+                    <group string="Materialized" groups="base.group_no_one">
+                        <field name="ir_access_ids"/>
+                    </group>
                 </sheet>
             </form>
         </field>

@@ -6,9 +6,9 @@ class ResPartner(models.Model):
 
     od19_ar_billing_mode = fields.Selection(
         [
-            ("default", "Use Company Default / ตามบริษัท"),
-            ("direct", "Direct / ออกบิลเลย"),
-            ("two_step", "Two Step / วางบิลก่อน"),
+            ("default", "Use Company Default"),
+            ("direct", "Direct"),
+            ("two_step", "Two Step"),
         ],
         string="AR Billing Mode",
         default="default",

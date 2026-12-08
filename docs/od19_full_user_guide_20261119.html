@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="th">
 <head>
 <meta charset="utf-8">
@@ -462,9 +462,10 @@
       <strong>ช่องค้นหาข้ามทุกส่วน</strong> ในตัว — ใช้สำหรับการใช้งานจริง การอบรม และการพิมพ์เป็น A4
     </p>
     <div class="meta">
-      <div><span>เวอร์ชันคู่มือ</span><strong>v1.0 · 19 พ.ย. 2569</strong></div>
+      <div><span>เวอร์ชันคู่มือ</span><strong>v1.1</strong></div>
+      <div><span>ปรับปรุงล่าสุด</span><strong>7 ธ.ค. 2569 · 2026-12-07</strong></div>
       <div><span>ขอบเขต</span><strong>ทุกโมดูล custom_addons (od19_*)</strong></div>
-      <div><span>จำนวนส่วน</span><strong>18 ส่วน · 138 โมดูล</strong></div>
+      <div><span>จำนวนส่วน</span><strong>19 ส่วน · 152 โมดูล</strong></div>
       <div><span>ระบบพื้นฐาน</span><strong>Odoo 19 CE · AutoInfo</strong></div>
     </div>
   </header>
@@ -474,7 +475,7 @@
     <!-- ============ MASTER TOC ============ -->
     <nav class="mtoc" id="masterToc">
       <h3>สารบัญคู่มือฉบับเต็ม</h3>
-      <ol class="lvl1"><li class="tocpart"><a href="#overview"><span class="tocico">🧭</span>ภาพรวมระบบและวิธีใช้คู่มือ</a><div class="tocsub">แนวคิดกลางของระบบ · การนำทาง · การอนุมัติหลายชั้น · บทบาทผู้ใช้ · เลขที่เอกสาร · สัญลักษณ์ในคู่มือ</div><ul class="tocmods"><li><a href="#ov-1">overview ระบบนี้คืออะไร</a></li><li><a href="#ov-2">overview โครงสร้างเมนูหลักของระบบ</a></li><li><a href="#ov-3">base_tier_validation แนวคิดการอนุมัติหลายชั้น (Tier Validation)</a></li><li><a href="#ov-4">od19_security_roles · od19_role_catalog บทบาทและสิทธิ์ผู้ใช้ (Security Roles)</a></li><li><a href="#ov-5">od19_document_sequence · od19_thai_localization_base เอกสารและเลขที่เอกสาร</a></li><li><a href="#ov-6">od19_web_navigation · od19_offline_draft การนำทางและทางลัด</a></li><li><a href="#ov-7">สัญลักษณ์ที่ใช้ในคู่มือนี้</a></li><li><a href="#ov-8">แผนผังโดเมนและจำนวนโมดูล</a></li></ul></li><li class="tocpart"><a href="#flow"><span class="tocico">🔗</span>เส้นทางกระบวนการธุรกิจครบวงจร</a><div class="tocsub">แผนที่เส้นทางตั้งแต่รับพนักงานจนถึง ISO · จุดส่งต่อระหว่างฝ่าย (handoff) · เดินเรื่องจริง 8 เส้นทาง · KPI ผู้บริหาร</div><ul class="tocmods"><li><a href="#flow-1">how-to-read วิธีอ่านแผนที่ และความหมายของ “จุดส่งต่อ”</a></li><li><a href="#flow-2">flow-map แผนที่ภาพรวม 12 ขั้น (หนึ่งเส้นเรื่องเดียว)</a></li><li><a href="#flow-3">path-A เส้นทาง A · รับพนักงานใหม่ → พร้อมเป็นพนักงานขาย</a></li><li><a href="#flow-4">path-B เส้นทาง B · ลูกค้าสนใจ → ใบเสนอราคา → ยืนยันคำสั่งขาย</a></li><li><a href="#flow-5">path-C เส้นทาง C · เปิดโครงการ → มอบงานวิศวกร → ลงเวลาและเบิกของ</a></li><li><a href="#flow-6">path-D เส้นทาง D · ส่งมอบ → ตรวจรับ → วางบิล → รับเงิน</a></li><li><a href="#flow-7">path-E เส้นทาง E · หลังการขาย ประกัน และบริการรายงวด</a></li><li><a href="#flow-8">path-F เส้นทาง F · จัดซื้อ–รับของ–จ่ายผู้ขาย (เส้นทางสนับสนุน)</a></li><li><a href="#flow-9">path-G เส้นทาง G · KPI ผู้บริหาร → สร้างมาตรฐาน ISO</a></li><li><a href="#flow-10">handoff-matrix ตารางสรุปจุดส่งต่อทั้งหมด (Handoff Matrix)</a></li></ul></li><li class="tocpart"><a href="#acc-core"><span class="tocico">💰</span>บัญชีและการเงิน — แกนหลัก</a><div class="tocsub">คุณสมบัติบัญชีไทย · เช็ค · DN/CN · Prepare Payments · เงินสดย่อย · ค่าธรรมเนียมธนาคาร · กระทบยอด · เงินล่วงหน้า · บังคับบัญชีวิเคราะห์</div><ul class="tocmods"><li><a href="#acc1-1">od19_accounting_features คุณสมบัติบัญชีแกนหลัก และการกระทบยอดปิดงวด</a></li><li><a href="#acc1-2">od19_accounting_cheque การบริหารเช็ค (รับ–จ่าย) และสมุดเช็ค</a></li><li><a href="#acc1-3">od19_accounting_dncn ใบเพิ่มหนี้ / ใบลดหนี้ / ออกใบแจ้งหนี้ใหม่</a></li><li><a href="#acc1-4">od19_accounting_prepayment การเตรียมจ่าย (Prepare Payments / Billing)</a></li><li><a href="#acc1-5">od19_accounting_petty_cash เงินสดย่อย (Petty Cash)</a></li><li><a href="#acc1-6">od19_accounting_payment_fee ค่าธรรมเนียมการจ่าย (Payment Fee / Bank Charges)</a></li><li><a href="#acc1-7">od19_accounting_reconcile_ui หน้าจอกระทบยอด (OCA Bridge)</a></li><li><a href="#acc1-8">od19_accounting_advance เงินล่วงหน้า (Advance Payment)</a></li><li><a href="#acc1-9">od19_accounting_analytic_require บังคับบัญชีวิเคราะห์ (Analytic Require)</a></li></ul></li><li class="tocpart"><a href="#acc-reports"><span class="tocico">🧾</span>บัญชีและการเงิน — รายงานและภาษี</a><div class="tocsub">งานบัญชีเชิงลึก: e-Tax Invoice, รายงานภาษีไทย, งบการเงิน MIS, รายงานปิดงานบัญชี, เงินเข้า, หนี้สงสัยจะสูญ, ใบสำคัญจ่าย-รับ, อัตราแลกเปลี่ยน BOT, คำขอเปิดบิลกลาง และรหัสเอกสารบัญชี</div><ul class="tocmods"><li><a href="#acc2-1">od19_etax_invoice e-Tax Invoice &amp; e-Receipt (ใบกำกับภาษีอิเล็กทรอนิกส์)</a></li><li><a href="#acc2-2">od19_thai_tax_reports รายงานภาษีไทย (Thai Tax Reports)</a></li><li><a href="#acc2-3">od19_mis_balance_sheet งบแสดงฐานะทางการเงิน (MIS Balance Sheet)</a></li><li><a href="#acc2-4">od19_accounting_reporting รายงานบัญชีและการเงิน (Accounting Reporting)</a></li><li><a href="#acc2-5">od19_accounting_money_in_report รายงานเงินเข้า (Money In Report)</a></li><li><a href="#acc2-6">od19_accounting_operational_closure ปิดงานบัญชีปฏิบัติการ (Operational Closure)</a></li><li><a href="#acc2-7">od19_accounting_doubtful_debt หนี้สงสัยจะสูญ (Doubtful Debt)</a></li><li><a href="#acc2-8">od19_accounting_payment_voucher_reports ใบสำคัญจ่าย-รับเงิน (Payment Voucher &amp; Receipt)</a></li><li><a href="#acc2-9">od19_currency_rate_bot อัตราแลกเปลี่ยน BOT (Currency Rate Bot)</a></li><li><a href="#acc2-10">od19_billing_request คำขอเปิดบิลกลาง (Billing Request)</a></li><li><a href="#acc2-11">od19_accounting_document_sequence รหัสเอกสารบัญชี (Accounting Document Sequences)</a></li></ul></li><li class="tocpart"><a href="#sales"><span class="tocico">🛒</span>การขายและลูกค้า</a><div class="tocsub">ใบเสนอราคา · ใบสั่งขาย · สัญญาการขาย · วงเงินเชื่อและความเสี่ยงลูกค้า · วางบิลและเงินประกันผลงาน · เงื่อนไขการขาย · แบบพิมพ์ใบสั่งขาย (QWeb/Jasper) · เลขที่และแก้ไขใบเสนอราคา</div><ul class="tocmods"><li><a href="#sale-1">od19_sales_customer_risk_gate การควบคุมความเสี่ยงลูกค้าและวงเงินเชื่อ (Credit Gate)</a></li><li><a href="#sale-2">od19_sales_billing_evidence หลักฐานประกอบการวางบิล (Billing Evidence)</a></li><li><a href="#sale-3">od19_sales_confirm_stamp ตราประทับ CONFIRMED บนใบเสนอราคา</a></li><li><a href="#sale-4">od19_sales_contract_core แกนสัญญาการขาย (Sales Contract)</a></li><li><a href="#sale-5">od19_sales_currency_amount ยอดเงินสองสกุลในรายการขาย</a></li><li><a href="#sale-6">od19_sales_oca_bridge_workflow สะพานงานขาย OCA และการอนุมัติตามวงเงิน</a></li><li><a href="#sale-7">od19_sales_project_context บริบทโครงการและกำไรงานขาย</a></li><li><a href="#sale-8">od19_sales_reporting รายงานยอดขายตามโครงการและลูกค้าประจำ</a></li><li><a href="#sale-9">od19_sales_retention เงินประกันผลงาน (Retention)</a></li><li><a href="#sale-10">od19_sales_services_jasper แบบพิมพ์ Jasper งานบริการ</a></li><li><a href="#sale-11">od19_sale_report_native ใบสั่งขาย QWeb (รูปแบบดั้งเดิม / ปรับปรุง)</a></li><li><a href="#sale-12">od19_sale_terms เทมเพลตเงื่อนไขการขาย (Sale Terms)</a></li><li><a href="#sale-13">od19_sale_wizards วิซาร์ดเปลี่ยนวันส่งและข้อมูลเงินมัดจำ</a></li><li><a href="#sale-14">od19_sale_jasper แบบพิมพ์ Jasper งานขาย</a></li><li><a href="#sale-15">od19_quotation_document_sequence เลขที่ใบเสนอราคาตามแผนก และการแก้ไข (Revision)</a></li></ul></li><li class="tocpart"><a href="#purchase"><span class="tocico">📦</span>การจัดซื้อและผู้จำหน่าย</a><div class="tocsub">ใบขอซื้อ (PR) · ใบขอราคา · ใบสั่งซื้อ (PO) · การอนุมัติตามวงเงิน · เลขที่เอกสารรายแผนก · เงื่อนไขการซื้อ · การรับของและวางบิลผู้ขาย</div><ul class="tocmods"><li><a href="#pur-1">od19_purchase_procurement_core แกนการจัดซื้อและการอนุมัติ</a></li><li><a href="#pur-2">od19_purchase_request_extend ส่วนขยายใบขอซื้อ (ไทย)</a></li><li><a href="#pur-3">od19_purchase_revision การแก้ไขใบสั่งซื้อ (Revision)</a></li><li><a href="#pur-4">od19_purchase_document_sequence เลขที่เอกสารตามแผนก</a></li><li><a href="#pur-5">od19_purchase_terms เงื่อนไขการซื้อ (Terms)</a></li><li><a href="#pur-6">od19_purchase_wizards วิซาร์ดช่วยงานจัดซื้อ</a></li><li><a href="#pur-7">od19_purchase_jasper การพิมพ์ด้วย Jasper (J-Report OD15)</a></li></ul></li><li class="tocpart"><a href="#inventory"><span class="tocico">🏭</span>สินค้าคงคลังและคลังสินค้า</a><div class="tocsub">รับ-จ่าย-โอน · มูลค่า FIFO · ปรับมูลค่าสินค้า · นับสต๊อกเพื่อตรวจสอบ · ควบคุมงานคลัง · ใบเบิกสินค้า · คืนสินค้า/RMA · ใบปะหน้าส่งของ · พิมพ์รายงาน Jasper</div><ul class="tocmods"><li><a href="#inv-1">od19_stock_picking_features ส่วนขยายใบรับ-จ่ายสินค้า</a></li><li><a href="#inv-2">od19_stock_fifo ประเมินมูลค่าสินค้าแบบ FIFO</a></li><li><a href="#inv-3">od19_stock_valuation_adjustment ปรับมูลค่าสินค้าคงคลัง</a></li><li><a href="#inv-4">od19_inventory_audit_count นับสต๊อกเพื่อตรวจสอบ (Audit Count)</a></li><li><a href="#inv-5">od19_inventory_execution_control ควบคุมการดำเนินงานคลัง</a></li><li><a href="#inv-6">od19_inventory_reporting รายงานคลังสินค้าและแดชบอร์ดโลจิสติกส์</a></li><li><a href="#inv-7">od19_goods_issue ใบเบิกสินค้า (Goods Issue)</a></li><li><a href="#inv-8">od19_product_return คืนสินค้า / RMA (Product Return)</a></li><li><a href="#inv-9">od19_delivery_label ใบปะหน้าสินค้ารอส่ง (Delivery Label)</a></li><li><a href="#inv-10">od19_stock_jasper แบบพิมพ์และรายงาน Jasper (J-Report OD15)</a></li></ul></li><li class="tocpart"><a href="#hr"><span class="tocico">👥</span>บุคคลและค่าใช้จ่ายพนักงาน</a><div class="tocsub">ใบเบิกค่าใช้จ่าย · เงินทดรองพนักงาน · ลงเวลาด้วย ZKTeco · จองห้องประชุม · ยกย่องเพื่อนร่วมงาน</div><ul class="tocmods"><li><a href="#hr-1">od19_hr_expense_thai ค่าใช้จ่ายพนักงาน (ไทย) — อนุมัติ 3 ชั้น + จ่ายคืนพนักงาน</a></li><li><a href="#hr-2">od19_hr_expense_enhanced ค่าใช้จ่ายส่วนขยาย — เบี้ยเลี้ยง/ค่าเดินทาง/ภาษีหัก/มอบหมายอนุมัติ</a></li><li><a href="#hr-3">od19_hr_expense_portal พอร์ทัลพนักงาน — ยื่นใบเบิกและติดตามสถานะ</a></li><li><a href="#hr-4">od19_hr_advance เงินทดรองจ่ายพนักงาน (Employee Advance)</a></li><li><a href="#hr-5">od19_hr_attendance_zkteco ลงเวลาด้วยเครื่อง ZKTeco</a></li><li><a href="#hr-6">od19_meeting_room_booking จองห้องประชุม (Meeting Room Booking)</a></li><li><a href="#hr-7">od19_recognition ยกย่องเพื่อนร่วมงาน (Recognition / Kudos)</a></li></ul></li><li class="tocpart"><a href="#iso"><span class="tocico">✅</span>ระบบคุณภาพ ISO</a><div class="tocsub">ISO 9001 ระบบคุณภาพ — เอกสารควบคุม, ความเสี่ยง, NC/CAPA, ตรวจสอบภายใน, สอบเทียบเครื่องมือ, ฝึกอบรม, คุณภาพผู้จำหน่าย, ความพึงพอใจลูกค้า, ทบทวนผู้บริหาร และใบคำขอ DAR</div><ul class="tocmods"><li><a href="#iso-1">od19_iso_document_control ควบคุมเอกสาร ISO (Document Control)</a></li><li><a href="#iso-2">od19_iso_risk ความเสี่ยงและโอกาส (Risk &amp; Opportunity)</a></li><li><a href="#iso-3">od19_iso_nonconformity ความไม่สอดคล้องและ CAPA (Nonconformity)</a></li><li><a href="#iso-4">od19_iso_internal_audit การตรวจสอบภายใน (Internal Audit)</a></li><li><a href="#iso-5">od19_iso_calibration การสอบเทียบเครื่องมือวัด (Calibration)</a></li><li><a href="#iso-6">od19_iso_training การฝึกอบรมและความสามารถ (Training &amp; Competence)</a></li><li><a href="#iso-7">od19_iso_supplier_quality คุณภาพผู้จำหน่าย (Supplier Quality)</a></li><li><a href="#iso-8">od19_iso_customer_satisfaction ความพึงพอใจลูกค้า (Customer Satisfaction)</a></li><li><a href="#iso-9">od19_iso_management_review การทบทวนระบบจัดการ (Management Review)</a></li><li><a href="#iso-10">od19_iso_dar ใบคำขอ DAR (Document Action Request)</a></li><li><a href="#iso-11">od19_iso_annual_plan แผนงาน ISO ประจำปี (Annual Plan)</a></li></ul></li><li class="tocpart"><a href="#project"><span class="tocico">📊</span>โครงการและต้นทุน</a><div class="tocsub">ตั้งรหัสงานไทย · ประเภทโครงการ · บัญชีวิเคราะห์ · กำไร-ขาดทุนและความเสี่ยงโครงการ · เรียกเก็บจาก Timesheet · เลขที่เอกสาร</div><ul class="tocmods"><li><a href="#proj-1">od19_project_enhanced โครงการอัจฉริยะ — ประเภทโครงการ, รายงาน P&amp;L และความเสี่ยง</a></li><li><a href="#proj-2">od19_project_analytic รหัสงาน, แผนก, เจ้าของ/ผู้รับเหมา และบัญชีวิเคราะห์</a></li><li><a href="#proj-3">od19_project_timesheet_billing เรียกเก็บค่าบริการจาก Timesheet (Timesheet → Invoice)</a></li><li><a href="#proj-4">od19_project_document_sequence เลขรหัสงาน/รหัสงานย่อยตามแผนกและพนักงานขาย</a></li></ul></li><li class="tocpart"><a href="#service"><span class="tocico">🛠️</span>บริการและหลังการขาย</a><div class="tocsub">ประกัน/เคลม · บัตรบริการและสัญญาบริการรายงวด · QC ควบคุมคุณภาพ · Helpdesk ลูกค้า-ภายใน · รายงาน KPI หลังการขาย · ข้อร้องเรียนภายใน</div><ul class="tocmods"><li><a href="#svc-1">od19_service_warranty ประกันสินค้า และใบเคลม/RMA</a></li><li><a href="#svc-2">od19_service_card บัตรบริการ/บำรุงรักษาเชิงป้องกัน และ SLA</a></li><li><a href="#svc-3">od19_service_contract สัญญาบริการเรียกเก็บรายงวด (PM/AMC)</a></li><li><a href="#svc-4">od19_quality_control ตรวจสอบคุณภาพ (QC) ขาเข้า/ขาออก และ Nonconformity</a></li><li><a href="#svc-5">od19_helpdesk_extension Helpdesk ภายใน vs บริการลูกค้า</a></li><li><a href="#svc-6">od19_after_sales_reporting รายงาน KPI และแดชบอร์ดหลังการขาย</a></li><li><a href="#svc-7">od19_internal_issue แจ้งปัญหาภายใน ความเป็นส่วนตัว และการอนุมัติ</a></li></ul></li><li class="tocpart"><a href="#fleet"><span class="tocico">🚚</span>ยานพาหนะและขนส่ง</a><div class="tocsub">ทะเบียนรถและต้นทุนค่าใช้จ่ายรถ · แจ้งเตือนวันหมดอายุประกัน/ภาษี (Act) · ใบขนส่ง เส้นทาง และการส่งของ</div><ul class="tocmods"><li><a href="#fleet-1">od19_fleet_accounting บัญชีและต้นทุนยานพาหนะ</a></li><li><a href="#fleet-2">od19_fleet_notification แจ้งเตือนประกัน/ภาษี (Act) และงานซ่อม</a></li><li><a href="#fleet-3">od19_transportation ใบขนส่ง เส้นทาง และการส่งของ</a></li></ul></li><li class="tocpart"><a href="#assets"><span class="tocico">🏷️</span>ทรัพย์สิน (ยืม/จำหน่าย)</a><div class="tocsub">ทะเบียนทรัพย์สิน · การยืม-คืนเครื่องมืออุปกรณ์ · การจำหน่าย/ตัดจำหน่ายและออกใบสำคัญบัญชี</div><ul class="tocmods"><li><a href="#asset-1">od19_asset_disposal การจำหน่าย/ตัดจำหน่ายทรัพย์สิน (Asset Disposal)</a></li><li><a href="#asset-2">od19_asset_loan การยืม-คืนเครื่องมือ/อุปกรณ์ (Asset Loan)</a></li></ul></li><li class="tocpart"><a href="#documents"><span class="tocico">📄</span>เอกสาร ความรู้ และการลงนาม</a><div class="tocsub">ศูนย์รวมเอกสารและหมวดหมู่ · ดึงรายการจากเอกสารต้นทาง · เลขที่เอกสารไทย · การลงนามอิเล็กทรอนิกส์ · ประกาศองค์กร · คลังความรู้</div><ul class="tocmods"><li><a href="#doc-1">od19_document_hub ศูนย์เอกสาร (คลังเอกสารกลาง)</a></li><li><a href="#doc-2">od19_document_pull ดึงรายการจากเอกสารต้นทาง (Document Pull)</a></li><li><a href="#doc-3">od19_document_sequence เลขที่เอกสารไทย (Thai Document Sequence)</a></li><li><a href="#doc-4">od19_document_sign การลงนามเอกสารอิเล็กทรอนิกส์ (Document Signing)</a></li><li><a href="#doc-5">od19_announcement ประกาศองค์กร (Announcement)</a></li><li><a href="#doc-6">od19_knowledge_enhanced คลังความรู้ (Knowledge Enhanced)</a></li></ul></li><li class="tocpart"><a href="#website"><span class="tocico">🌐</span>เว็บไซต์และบุคลากร</a><div class="tocsub">เว็บไซต์องค์กรสาธารณะ · เมนูนำทางและแบรนด์ · ระบบรับสมัครงาน · พอร์ทัลพนักงาน · ศูนย์อนุมัติ · SEO และ PDPA</div><ul class="tocmods"><li><a href="#web-1">od19_website ภาพรวมโมดูลและหน้าเว็บสาธารณะ</a></li><li><a href="#web-2">od19_website เมนูนำทาง แบรนด์ ส่วนหัว–ท้าย และการค้นหา</a></li><li><a href="#web-3">od19_website ระบบรับสมัครงาน (Careers &amp; Recruitment)</a></li><li><a href="#web-4">od19_website พอร์ทัลพนักงาน (/employee-portal)</a></li><li><a href="#web-5">od19_website ศูนย์อนุมัติพนักงาน (/my/approvals)</a></li><li><a href="#web-6">od19_website SEO, Analytics และ PDPA</a></li><li><a href="#web-7">od19_website การตั้งค่าเว็บไซต์และข้อมูลแบรนด์</a></li></ul></li><li class="tocpart"><a href="#ai"><span class="tocico">🤖</span>ผู้ช่วย AI และแดชบอร์ด</a><div class="tocsub">แชทผู้ช่วย AI · แดชบอร์ดผู้บริหารพร้อมตัวสร้างในเบราว์เซอร์ · รายงาน JasperReports · ทัวร์แนะนำการใช้งาน</div><ul class="tocmods"><li><a href="#ai-1">od19_ai_assistant ผู้ช่วย AI (แชทและเครื่องมืออ่านข้อมูล)</a></li><li><a href="#ai-2">od19_dashboard แดชบอร์ดผู้บริหารและตัวสร้างแดชบอร์ด</a></li><li><a href="#ai-3">od19_reporting_jasper ระบบรายงาน JasperReports</a></li><li><a href="#ai-4">od19_user_guide_tours ทัวร์แนะนำการใช้งาน (User Guide)</a></li></ul></li><li class="tocpart"><a href="#security"><span class="tocico">🔐</span>สิทธิ์และการอนุมัติ</a><div class="tocsub">บทบาทธุรกิจ · แคตตาล็อกบทบาท · ศูนย์อนุมัติกลาง · การแจ้งเตือนหลายช่องทาง (อีเมล · Odoo · LINE)</div><ul class="tocmods"><li><a href="#sec-1">od19_security_roles ชั้นควบคุมสิทธิ์กลาง (Access Control Layer)</a></li><li><a href="#sec-2">od19_role_catalog แคตตาล็อกบทบาทธุรกิจ (Business Roles)</a></li><li><a href="#sec-3">od19_approval_center ศูนย์อนุมัติกลาง (Approval Center)</a></li><li><a href="#sec-4">od19_notification_multi_channel ศูนย์กลางแจ้งเตือนหลายช่องทาง</a></li></ul></li><li class="tocpart"><a href="#settings"><span class="tocico">⚙️</span>การตั้งค่าและยูทิลิตี้</a><div class="tocsub">ฟอนต์และปีพุทธศักราช · ฟิลด์ไทยของคู่ค้า · คำแปลไทยของโมดูล OCA · การนำทาง/ร่างอัตโนมัติ · คำใบ้ฟิลด์ · ค่าเริ่มต้น UI · ตัวกรองแอป · ฟีเจอร์เบ็ดเตล็ด</div><ul class="tocmods"><li><a href="#set-1">od19_thai_localization_base ฐานข้อมูลไทยและปีพุทธศักราช</a></li><li><a href="#set-2">od19_thai_font_support ฟอนต์ไทย (Sarabun)</a></li><li><a href="#set-3">od19_oca_th_translations คำแปลไทยสำหรับโมดูล OCA</a></li><li><a href="#set-4">od19_partner_thai_fields ฟิลด์ไทยของคู่ค้า</a></li><li><a href="#set-5">od19_partner_document_sequence เลขที่รหัสคู่ค้า (C/V)</a></li><li><a href="#set-6">od19_contacts_partner_roles บทบาทคู่ค้า (Partner Roles)</a></li><li><a href="#set-7">od19_web_navigation ปุ่มย้อนกลับ / ไปข้างหน้า</a></li><li><a href="#set-8">od19_offline_draft ร่างอัตโนมัติ (Offline Draft)</a></li><li><a href="#set-9">od19_field_hints คำใบ้ในช่องกรอก (Field Hints)</a></li><li><a href="#set-10">od19_ui_defaults ค่าเริ่มต้น UI และความอ่านง่าย</a></li><li><a href="#set-11">od19_apps_filter ตัวกรองแอป (OD19 Modules)</a></li><li><a href="#set-12">od19_misc_features ฟีเจอร์เบ็ดเตล็ด (Misc Features)</a></li><li><a href="#set-13">od19_dev_field_marker เครื่องหมายฟิลด์ [od19] (โหมด Dev)</a></li></ul></li></ol>
+      <ol class="lvl1"><li class="tocpart"><a href="#overview"><span class="tocico">🧭</span>ภาพรวมระบบและวิธีใช้คู่มือ</a><div class="tocsub">แนวคิดกลางของระบบ · การนำทาง · การอนุมัติหลายชั้น · บทบาทผู้ใช้ · เลขที่เอกสาร · สัญลักษณ์ในคู่มือ</div><ul class="tocmods"><li><a href="#ov-1">overview ระบบนี้คืออะไร</a></li><li><a href="#ov-2">overview โครงสร้างเมนูหลักของระบบ</a></li><li><a href="#ov-3">base_tier_validation แนวคิดการอนุมัติหลายชั้น (Tier Validation)</a></li><li><a href="#ov-4">od19_security_roles · od19_role_catalog บทบาทและสิทธิ์ผู้ใช้ (Security Roles)</a></li><li><a href="#ov-5">od19_document_sequence · od19_thai_localization_base เอกสารและเลขที่เอกสาร</a></li><li><a href="#ov-6">od19_web_navigation · od19_offline_draft การนำทางและทางลัด</a></li><li><a href="#ov-7">สัญลักษณ์ที่ใช้ในคู่มือนี้</a></li><li><a href="#ov-8">แผนผังโดเมนและจำนวนโมดูล</a></li></ul></li><li class="tocpart"><a href="#flow"><span class="tocico">🔗</span>เส้นทางกระบวนการธุรกิจครบวงจร</a><div class="tocsub">แผนที่เส้นทางตั้งแต่รับพนักงานจนถึง ISO · จุดส่งต่อระหว่างฝ่าย (handoff) · เดินเรื่องจริง 8 เส้นทาง · KPI ผู้บริหาร</div><ul class="tocmods"><li><a href="#flow-1">how-to-read วิธีอ่านแผนที่ และความหมายของ “จุดส่งต่อ”</a></li><li><a href="#flow-2">flow-map แผนที่ภาพรวม 12 ขั้น (หนึ่งเส้นเรื่องเดียว)</a></li><li><a href="#flow-3">path-A เส้นทาง A · รับพนักงานใหม่ → พร้อมเป็นพนักงานขาย</a></li><li><a href="#flow-4">path-B เส้นทาง B · ลูกค้าสนใจ → ใบเสนอราคา → ยืนยันคำสั่งขาย</a></li><li><a href="#flow-5">path-C เส้นทาง C · เปิดโครงการ → มอบงานวิศวกร → ลงเวลาและเบิกของ</a></li><li><a href="#flow-6">path-D เส้นทาง D · ส่งมอบ → ตรวจรับ → วางบิล → รับเงิน</a></li><li><a href="#flow-7">path-E เส้นทาง E · หลังการขาย ประกัน และบริการรายงวด</a></li><li><a href="#flow-8">path-F เส้นทาง F · จัดซื้อ–รับของ–จ่ายผู้ขาย (เส้นทางสนับสนุน)</a></li><li><a href="#flow-9">path-G เส้นทาง G · KPI ผู้บริหาร → สร้างมาตรฐาน ISO</a></li><li><a href="#flow-10">handoff-matrix ตารางสรุปจุดส่งต่อทั้งหมด (Handoff Matrix)</a></li></ul></li><li class="tocpart"><a href="#acc-core"><span class="tocico">💰</span>บัญชีและการเงิน — แกนหลัก</a><div class="tocsub">คุณสมบัติบัญชีไทย · เช็ค · DN/CN · Prepare Payments · เงินสดย่อย · ค่าธรรมเนียมธนาคาร · กระทบยอด · เงินล่วงหน้า · บังคับบัญชีวิเคราะห์ · ยกยอดปิดงวด (Bring Forward)</div><ul class="tocmods"><li><a href="#acc1-1">od19_accounting_features คุณสมบัติบัญชีแกนหลัก และการกระทบยอดปิดงวด</a></li><li><a href="#acc1-2">od19_accounting_cheque การบริหารเช็ค (รับ–จ่าย) และสมุดเช็ค</a></li><li><a href="#acc1-3">od19_accounting_dncn ใบเพิ่มหนี้ / ใบลดหนี้ / ออกใบแจ้งหนี้ใหม่</a></li><li><a href="#acc1-4">od19_accounting_prepayment การเตรียมจ่าย (Prepare Payments / Billing)</a></li><li><a href="#acc1-5">od19_accounting_petty_cash เงินสดย่อย (Petty Cash)</a></li><li><a href="#acc1-6">od19_accounting_payment_fee ค่าธรรมเนียมการจ่าย (Payment Fee / Bank Charges)</a></li><li><a href="#acc1-7">od19_accounting_reconcile_ui หน้าจอกระทบยอด (OCA Bridge)</a></li><li><a href="#acc1-8">od19_accounting_advance เงินล่วงหน้า (Advance Payment)</a></li><li><a href="#acc1-9">od19_accounting_analytic_require บังคับบัญชีวิเคราะห์ (Analytic Require)</a></li><li><a href="#acc1-10">od19_accounting_bring_forward ยกยอดปิดงวด (Bring Forward)</a></li></ul></li><li class="tocpart"><a href="#acc-reports"><span class="tocico">🧾</span>บัญชีและการเงิน — รายงานและภาษี</a><div class="tocsub">งานบัญชีเชิงลึก: e-Tax Invoice, รายงานภาษีไทย, งบการเงิน MIS, รายงานปิดงานบัญชี, เงินเข้า, หนี้สงสัยจะสูญ, ใบสำคัญจ่าย-รับ, อัตราแลกเปลี่ยน BOT, คำขอเปิดบิลกลาง, รหัสเอกสารบัญชี, งบการเงินระดับหัวข้อบัญชี และดึงเอกสารสร้างใบสำคัญ</div><ul class="tocmods"><li><a href="#acc2-1">od19_etax_invoice e-Tax Invoice &amp; e-Receipt (ใบกำกับภาษีอิเล็กทรอนิกส์)</a></li><li><a href="#acc2-2">od19_thai_tax_reports รายงานภาษีไทย (Thai Tax Reports)</a></li><li><a href="#acc2-3">od19_mis_balance_sheet งบแสดงฐานะทางการเงิน (MIS Balance Sheet)</a></li><li><a href="#acc2-4">od19_accounting_reporting รายงานบัญชีและการเงิน (Accounting Reporting)</a></li><li><a href="#acc2-5">od19_accounting_money_in_report รายงานเงินเข้า (Money In Report)</a></li><li><a href="#acc2-6">od19_accounting_operational_closure ปิดงานบัญชีปฏิบัติการ (Operational Closure)</a></li><li><a href="#acc2-7">od19_accounting_doubtful_debt หนี้สงสัยจะสูญ (Doubtful Debt)</a></li><li><a href="#acc2-8">od19_accounting_payment_voucher_reports ใบสำคัญจ่าย-รับเงิน (Payment Voucher &amp; Receipt)</a></li><li><a href="#acc2-9">od19_currency_rate_bot อัตราแลกเปลี่ยน BOT (Currency Rate Bot)</a></li><li><a href="#acc2-10">od19_billing_request คำขอเปิดบิลกลาง (Billing Request)</a></li><li><a href="#acc2-11">od19_accounting_document_sequence รหัสเอกสารบัญชี (Accounting Document Sequences)</a></li><li><a href="#acc2-12">od19_mis_financial_statements งบการเงินระดับหัวข้อบัญชี (MIS Financial Statements)</a></li><li><a href="#acc2-13">od19_payment_pull ดึงเอกสารสร้างใบสำคัญ (Payment Pull)</a></li></ul></li><li class="tocpart"><a href="#sales"><span class="tocico">🛒</span>การขายและลูกค้า</a><div class="tocsub">ใบเสนอราคา · ใบสั่งขาย · สัญญาการขาย · วงเงินเชื่อและความเสี่ยงลูกค้า · วางบิลและเงินประกันผลงาน · เงื่อนไขการขาย · แบบพิมพ์ใบสั่งขาย (QWeb/Jasper) · เลขที่และแก้ไขใบเสนอราคา</div><ul class="tocmods"><li><a href="#sale-1">od19_sales_customer_risk_gate การควบคุมความเสี่ยงลูกค้าและวงเงินเชื่อ (Credit Gate)</a></li><li><a href="#sale-2">od19_sales_billing_evidence หลักฐานประกอบการวางบิล (Billing Evidence)</a></li><li><a href="#sale-3">od19_sales_confirm_stamp ตราประทับ CONFIRMED บนใบเสนอราคา</a></li><li><a href="#sale-4">od19_sales_contract_core แกนสัญญาการขาย (Sales Contract)</a></li><li><a href="#sale-5">od19_sales_currency_amount ยอดเงินสองสกุลในรายการขาย</a></li><li><a href="#sale-6">od19_sales_oca_bridge_workflow สะพานงานขาย OCA และการอนุมัติตามวงเงิน</a></li><li><a href="#sale-7">od19_sales_project_context บริบทโครงการและกำไรงานขาย</a></li><li><a href="#sale-8">od19_sales_reporting รายงานยอดขายตามโครงการและลูกค้าประจำ</a></li><li><a href="#sale-9">od19_sales_retention เงินประกันผลงาน (Retention)</a></li><li><a href="#sale-10">od19_sales_services_jasper แบบพิมพ์ Jasper งานบริการ</a></li><li><a href="#sale-11">od19_sale_report_native ใบสั่งขาย QWeb (รูปแบบดั้งเดิม / ปรับปรุง)</a></li><li><a href="#sale-12">od19_sale_terms เทมเพลตเงื่อนไขการขาย (Sale Terms)</a></li><li><a href="#sale-13">od19_sale_wizards วิซาร์ดเปลี่ยนวันส่งและข้อมูลเงินมัดจำ</a></li><li><a href="#sale-14">od19_sale_jasper แบบพิมพ์ Jasper งานขาย</a></li><li><a href="#sale-15">od19_quotation_document_sequence เลขที่ใบเสนอราคาตามแผนก และการแก้ไข (Revision)</a></li></ul></li><li class="tocpart"><a href="#purchase"><span class="tocico">📦</span>การจัดซื้อและผู้จำหน่าย</a><div class="tocsub">ใบขอซื้อ (PR) · ใบขอราคา · ใบสั่งซื้อ (PO) · การอนุมัติตามวงเงิน · เลขที่เอกสารรายแผนก · เงื่อนไขการซื้อ · การรับของและวางบิลผู้ขาย</div><ul class="tocmods"><li><a href="#pur-1">od19_purchase_procurement_core แกนการจัดซื้อและการอนุมัติ</a></li><li><a href="#pur-2">od19_purchase_request_extend ส่วนขยายใบขอซื้อ (ไทย)</a></li><li><a href="#pur-3">od19_purchase_revision การแก้ไขใบสั่งซื้อ (Revision)</a></li><li><a href="#pur-4">od19_purchase_document_sequence เลขที่เอกสารตามแผนก</a></li><li><a href="#pur-5">od19_purchase_terms เงื่อนไขการซื้อ (Terms)</a></li><li><a href="#pur-6">od19_purchase_wizards วิซาร์ดช่วยงานจัดซื้อ</a></li><li><a href="#pur-7">od19_purchase_jasper การพิมพ์ด้วย Jasper (J-Report OD15)</a></li></ul></li><li class="tocpart"><a href="#inventory"><span class="tocico">🏭</span>สินค้าคงคลังและคลังสินค้า</a><div class="tocsub">รับ-จ่าย-โอน · มูลค่า FIFO · ปรับมูลค่าสินค้า · นับสต๊อกเพื่อตรวจสอบ · ควบคุมงานคลัง · ใบเบิกสินค้า · คืนสินค้า/RMA · ใบปะหน้าส่งของ · พิมพ์รายงาน Jasper</div><ul class="tocmods"><li><a href="#inv-1">od19_stock_picking_features ส่วนขยายใบรับ-จ่ายสินค้า</a></li><li><a href="#inv-2">od19_stock_fifo ประเมินมูลค่าสินค้าแบบ FIFO</a></li><li><a href="#inv-3">od19_stock_valuation_adjustment ปรับมูลค่าสินค้าคงคลัง</a></li><li><a href="#inv-4">od19_inventory_audit_count นับสต๊อกเพื่อตรวจสอบ (Audit Count)</a></li><li><a href="#inv-5">od19_inventory_execution_control ควบคุมการดำเนินงานคลัง</a></li><li><a href="#inv-6">od19_inventory_reporting รายงานคลังสินค้าและแดชบอร์ดโลจิสติกส์</a></li><li><a href="#inv-7">od19_goods_issue ใบเบิกสินค้า (Goods Issue)</a></li><li><a href="#inv-8">od19_product_return คืนสินค้า / RMA (Product Return)</a></li><li><a href="#inv-9">od19_delivery_label ใบปะหน้าสินค้ารอส่ง (Delivery Label)</a></li><li><a href="#inv-10">od19_stock_jasper แบบพิมพ์และรายงาน Jasper (J-Report OD15)</a></li></ul></li><li class="tocpart"><a href="#hr"><span class="tocico">👥</span>บุคคลและค่าใช้จ่ายพนักงาน</a><div class="tocsub">ใบเบิกค่าใช้จ่าย · เงินทดรองพนักงาน · ลงเวลาด้วย ZKTeco · จองห้องประชุม · ยกย่องเพื่อนร่วมงาน · ใบเบิกค่าใช้จ่ายรวมหลายรายการ</div><ul class="tocmods"><li><a href="#hr-1">od19_hr_expense_thai ค่าใช้จ่ายพนักงาน (ไทย) — อนุมัติ 3 ชั้น + จ่ายคืนพนักงาน</a></li><li><a href="#hr-2">od19_hr_expense_enhanced ค่าใช้จ่ายส่วนขยาย — เบี้ยเลี้ยง/ค่าเดินทาง/ภาษีหัก/มอบหมายอนุมัติ</a></li><li><a href="#hr-3">od19_hr_expense_portal พอร์ทัลพนักงาน — ยื่นใบเบิกและติดตามสถานะ</a></li><li><a href="#hr-4">od19_hr_advance เงินทดรองจ่ายพนักงาน (Employee Advance)</a></li><li><a href="#hr-5">od19_hr_attendance_zkteco ลงเวลาด้วยเครื่อง ZKTeco</a></li><li><a href="#hr-6">od19_meeting_room_booking จองห้องประชุม (Meeting Room Booking)</a></li><li><a href="#hr-7">od19_recognition ยกย่องเพื่อนร่วมงาน (Recognition / Kudos)</a></li><li><a href="#hr-8">od19_hr_expense_claim ใบเบิกค่าใช้จ่ายรวมหลายรายการ (Expense Claim)</a></li></ul></li><li class="tocpart"><a href="#iso"><span class="tocico">✅</span>ระบบคุณภาพ ISO</a><div class="tocsub">ISO 9001 ระบบคุณภาพ — เอกสารควบคุม, ความเสี่ยง, NC/CAPA, ตรวจสอบภายใน, สอบเทียบเครื่องมือ, ฝึกอบรม, คุณภาพผู้จำหน่าย, ความพึงพอใจลูกค้า, ทบทวนผู้บริหาร, ใบคำขอ DAR, ควบคุมการพิมพ์/แจกจ่ายสำเนา และรายงาน ISO</div><ul class="tocmods"><li><a href="#iso-1">od19_iso_document_control ควบคุมเอกสาร ISO (Document Control)</a></li><li><a href="#iso-2">od19_iso_risk ความเสี่ยงและโอกาส (Risk &amp; Opportunity)</a></li><li><a href="#iso-3">od19_iso_nonconformity ความไม่สอดคล้องและ CAPA (Nonconformity)</a></li><li><a href="#iso-4">od19_iso_internal_audit การตรวจสอบภายใน (Internal Audit)</a></li><li><a href="#iso-5">od19_iso_calibration การสอบเทียบเครื่องมือวัด (Calibration)</a></li><li><a href="#iso-6">od19_iso_training การฝึกอบรมและความสามารถ (Training &amp; Competence)</a></li><li><a href="#iso-7">od19_iso_supplier_quality คุณภาพผู้จำหน่าย (Supplier Quality)</a></li><li><a href="#iso-8">od19_iso_customer_satisfaction ความพึงพอใจลูกค้า (Customer Satisfaction)</a></li><li><a href="#iso-9">od19_iso_management_review การทบทวนระบบจัดการ (Management Review)</a></li><li><a href="#iso-10">od19_iso_dar ใบคำขอ DAR (Document Action Request)</a></li><li><a href="#iso-11">od19_iso_annual_plan แผนงาน ISO ประจำปี (Annual Plan)</a></li><li><a href="#iso-12">od19_iso_print_control ควบคุมการพิมพ์และแจกจ่ายสำเนา (Print &amp; Distribution Control)</a></li><li><a href="#iso-13">od19_iso_reporting รายงานและแดชบอร์ด ISO (ISO Reporting)</a></li></ul></li><li class="tocpart"><a href="#project"><span class="tocico">📊</span>โครงการและต้นทุน</a><div class="tocsub">ตั้งรหัสงานไทย · ประเภทโครงการ · บัญชีวิเคราะห์ · กำไร-ขาดทุนและความเสี่ยงโครงการ · เรียกเก็บจาก Timesheet · เลขที่เอกสาร</div><ul class="tocmods"><li><a href="#proj-1">od19_project_enhanced โครงการอัจฉริยะ — ประเภทโครงการ, รายงาน P&amp;L และความเสี่ยง</a></li><li><a href="#proj-2">od19_project_analytic รหัสงาน, แผนก, เจ้าของ/ผู้รับเหมา และบัญชีวิเคราะห์</a></li><li><a href="#proj-3">od19_project_timesheet_billing เรียกเก็บค่าบริการจาก Timesheet (Timesheet → Invoice)</a></li><li><a href="#proj-4">od19_project_document_sequence เลขรหัสงาน/รหัสงานย่อยตามแผนกและพนักงานขาย</a></li></ul></li><li class="tocpart"><a href="#service"><span class="tocico">🛠️</span>บริการและหลังการขาย</a><div class="tocsub">ประกัน/เคลม · บัตรบริการและสัญญาบริการรายงวด · QC ควบคุมคุณภาพ · Helpdesk ลูกค้า-ภายใน · รายงาน KPI หลังการขาย · ข้อร้องเรียนภายใน</div><ul class="tocmods"><li><a href="#svc-1">od19_service_warranty ประกันสินค้า และใบเคลม/RMA</a></li><li><a href="#svc-2">od19_service_card บัตรบริการ/บำรุงรักษาเชิงป้องกัน และ SLA</a></li><li><a href="#svc-3">od19_service_contract สัญญาบริการเรียกเก็บรายงวด (PM/AMC)</a></li><li><a href="#svc-4">od19_quality_control ตรวจสอบคุณภาพ (QC) ขาเข้า/ขาออก และ Nonconformity</a></li><li><a href="#svc-5">od19_helpdesk_extension Helpdesk ภายใน vs บริการลูกค้า</a></li><li><a href="#svc-6">od19_after_sales_reporting รายงาน KPI และแดชบอร์ดหลังการขาย</a></li><li><a href="#svc-7">od19_internal_issue แจ้งปัญหาภายใน ความเป็นธรรมของคิว และการแซงคิว</a></li></ul></li><li class="tocpart"><a href="#fleet"><span class="tocico">🚚</span>ยานพาหนะและขนส่ง</a><div class="tocsub">ทะเบียนรถและต้นทุนค่าใช้จ่ายรถ · แจ้งเตือนวันหมดอายุประกัน/ภาษี (Act) · ใบขนส่ง เส้นทาง และการส่งของ</div><ul class="tocmods"><li><a href="#fleet-1">od19_fleet_accounting บัญชีและต้นทุนยานพาหนะ</a></li><li><a href="#fleet-2">od19_fleet_notification แจ้งเตือนประกัน/ภาษี (Act) และงานซ่อม</a></li><li><a href="#fleet-3">od19_transportation ใบขนส่ง เส้นทาง และการส่งของ</a></li></ul></li><li class="tocpart"><a href="#assets"><span class="tocico">🏷️</span>ทรัพย์สิน (ยืม/จำหน่าย)</a><div class="tocsub">ทะเบียนทรัพย์สิน · การยืม-คืนเครื่องมืออุปกรณ์ · การจำหน่าย/ตัดจำหน่ายและออกใบสำคัญบัญชี</div><ul class="tocmods"><li><a href="#asset-1">od19_asset_disposal การจำหน่าย/ตัดจำหน่ายทรัพย์สิน (Asset Disposal)</a></li><li><a href="#asset-2">od19_asset_loan การยืม-คืนเครื่องมือ/อุปกรณ์ (Asset Loan)</a></li></ul></li><li class="tocpart"><a href="#documents"><span class="tocico">📄</span>เอกสาร ความรู้ และการลงนาม</a><div class="tocsub">ศูนย์รวมเอกสารและหมวดหมู่ · ดึงรายการจากเอกสารต้นทาง · เลขที่เอกสารไทย · การลงนามอิเล็กทรอนิกส์ · ประกาศองค์กร · คลังความรู้ · แฟ้มเรื่องเรียกร้อง</div><ul class="tocmods"><li><a href="#doc-1">od19_document_hub ศูนย์เอกสาร (คลังเอกสารกลาง)</a></li><li><a href="#doc-2">od19_document_pull ดึงรายการจากเอกสารต้นทาง (Document Pull)</a></li><li><a href="#doc-3">od19_document_sequence เลขที่เอกสารไทย (Thai Document Sequence)</a></li><li><a href="#doc-4">od19_document_sign การลงนามเอกสารอิเล็กทรอนิกส์ (Document Signing)</a></li><li><a href="#doc-5">od19_announcement ประกาศองค์กร (Announcement)</a></li><li><a href="#doc-6">od19_knowledge_enhanced คลังความรู้ (Knowledge Enhanced)</a></li><li><a href="#doc-7">od19_claim_document แฟ้มเรื่องเรียกร้อง (Claim Documents)</a></li></ul></li><li class="tocpart"><a href="#website"><span class="tocico">🌐</span>เว็บไซต์และบุคลากร</a><div class="tocsub">เว็บไซต์องค์กรสาธารณะ · เมนูนำทางและแบรนด์ · ระบบรับสมัครงาน · พอร์ทัลพนักงาน · ศูนย์อนุมัติ · SEO และ PDPA</div><ul class="tocmods"><li><a href="#web-1">od19_website ภาพรวมโมดูลและหน้าเว็บสาธารณะ</a></li><li><a href="#web-2">od19_website เมนูนำทาง แบรนด์ ส่วนหัว–ท้าย และการค้นหา</a></li><li><a href="#web-3">od19_website ระบบรับสมัครงาน (Careers &amp; Recruitment)</a></li><li><a href="#web-4">od19_website พอร์ทัลพนักงาน (/employee-portal)</a></li><li><a href="#web-5">od19_website ศูนย์อนุมัติพนักงาน (/my/approvals)</a></li><li><a href="#web-6">od19_website SEO, Analytics และ PDPA</a></li><li><a href="#web-7">od19_website การตั้งค่าเว็บไซต์และข้อมูลแบรนด์</a></li></ul></li><li class="tocpart"><a href="#ai"><span class="tocico">🤖</span>ผู้ช่วย AI และแดชบอร์ด</a><div class="tocsub">แชทผู้ช่วย AI · แดชบอร์ดผู้บริหารพร้อมตัวสร้างในเบราว์เซอร์ · รายงาน JasperReports · ทัวร์แนะนำการใช้งาน</div><ul class="tocmods"><li><a href="#ai-1">od19_ai_assistant ผู้ช่วย AI (แชทและเครื่องมืออ่านข้อมูล)</a></li><li><a href="#ai-2">od19_dashboard แดชบอร์ดผู้บริหารและตัวสร้างแดชบอร์ด</a></li><li><a href="#ai-3">od19_reporting_jasper ระบบรายงาน JasperReports</a></li><li><a href="#ai-4">od19_user_guide_tours ทัวร์แนะนำการใช้งาน (User Guide)</a></li></ul></li><li class="tocpart"><a href="#security"><span class="tocico">🔐</span>สิทธิ์และการอนุมัติ</a><div class="tocsub">บทบาทธุรกิจ · แคตตาล็อกบทบาท · ศูนย์อนุมัติกลาง · การแจ้งเตือนหลายช่องทาง (อีเมล · Odoo · LINE)</div><ul class="tocmods"><li><a href="#sec-1">od19_security_roles ชั้นควบคุมสิทธิ์กลาง (Access Control Layer)</a></li><li><a href="#sec-2">od19_role_catalog แคตตาล็อกบทบาทธุรกิจ (Business Roles)</a></li><li><a href="#sec-3">od19_approval_center ศูนย์อนุมัติกลาง (Approval Center)</a></li><li><a href="#sec-4">od19_notification_multi_channel ศูนย์กลางแจ้งเตือนหลายช่องทาง</a></li></ul></li><li class="tocpart"><a href="#settings"><span class="tocico">⚙️</span>การตั้งค่าและยูทิลิตี้</a><div class="tocsub">ฟอนต์และปีพุทธศักราช · ฟิลด์ไทยของคู่ค้า · คำแปลไทยของโมดูล OCA · การนำทาง/ร่างอัตโนมัติ · คำใบ้ฟิลด์ · ค่าเริ่มต้น UI · ตัวกรองแอป · ฟีเจอร์เบ็ดเตล็ด</div><ul class="tocmods"><li><a href="#set-1">od19_thai_localization_base ฐานข้อมูลไทยและปีพุทธศักราช</a></li><li><a href="#set-2">od19_thai_font_support ฟอนต์ไทย (Sarabun)</a></li><li><a href="#set-3">od19_oca_th_translations คำแปลไทยสำหรับโมดูล OCA</a></li><li><a href="#set-4">od19_partner_thai_fields ฟิลด์ไทยของคู่ค้า</a></li><li><a href="#set-5">od19_partner_document_sequence เลขที่รหัสคู่ค้า (C/V)</a></li><li><a href="#set-6">od19_contacts_partner_roles บทบาทคู่ค้า (Partner Roles)</a></li><li><a href="#set-7">od19_web_navigation ปุ่มย้อนกลับ / ไปข้างหน้า</a></li><li><a href="#set-8">od19_offline_draft ร่างอัตโนมัติ (Offline Draft)</a></li><li><a href="#set-9">od19_field_hints คำใบ้ในช่องกรอก (Field Hints)</a></li><li><a href="#set-10">od19_ui_defaults ค่าเริ่มต้น UI และความอ่านง่าย</a></li><li><a href="#set-11">od19_apps_filter ตัวกรองแอป (OD19 Modules)</a></li><li><a href="#set-12">od19_misc_features ฟีเจอร์เบ็ดเตล็ด (Misc Features)</a></li><li><a href="#set-13">od19_dev_field_marker เครื่องหมายฟิลด์ [od19] (โหมด Dev)</a></li></ul></li><li class="tocpart"><a href="#service_center"><span class="tocico">🧰</span>ศูนย์บริการ (Service Center / ASC)</a><div class="tocsub">แพลตฟอร์มปรับแต่ง "5 มิติ" แบบไม่ต้องเขียนโค้ด (เมนู · ฟิลด์/Label · ดีไซน์ · สูตร · การเชื่อมต่อ) · หน้าจอ Designer · เทมเพลตแผนกสำเร็จรูป TA/SD/ISO/HR/Finance · พอร์ทัลและ KPI Cards · แอปทะเบียน TA Asset Register</div><ul class="tocmods"><li><a href="#sc-1">overview Service Center (ASC) คืออะไร</a></li><li><a href="#sc-2">od19_sc_core เอนจินกลาง 5 มิติ</a></li><li><a href="#sc-3">od19_sc_designer หน้าจอออกแบบ (Designer)</a></li><li><a href="#sc-4">od19_sc_ta · od19_sc_sd · od19_sc_iso · od19_sc_hr · od19_sc_finance เทมเพลตแผนกสำเร็จรูป</a></li><li><a href="#sc-5">od19_sc_portal พอร์ทัลบริการ และการ์ด KPI</a></li><li><a href="#sc-6">od19_ta_asset · od19_ta_service ทะเบียน TA Asset Register</a></li><li><a href="#sc-7">สิทธิ์การใช้งาน และเริ่มต้นใช้งานอย่างรวดเร็ว</a></li></ul></li></ol>
     </nav>
 
     <div class="callout note">
@@ -560,6 +561,7 @@ sub=แนวคิดกลางของระบบ · การนำทา
       <tr><td>ผู้ช่วย AI และแดชบอร์ด</td><td>แชท AI, แดชบอร์ด, รายงาน Jasper</td><td>ส่วนที่ 16</td></tr>
       <tr><td>สิทธิ์และการอนุมัติ</td><td>บทบาทธุรกิจ, สิทธิ์เข้าถึง, ศูนย์อนุมัติกลาง, แจ้งเตือน</td><td>ส่วนที่ 17</td></tr>
       <tr><td>การตั้งค่าและยูทิลิตี้</td><td>ฟิลด์/ฟอนต์ไทย, เลขที่เอกสาร, การนำทาง, ร่างอัตโนมัติ</td><td>ส่วนที่ 18</td></tr>
+      <tr><td>ศูนย์บริการ (Service Center / ASC)</td><td>แพลตฟอร์มปรับแต่ง 5 มิติ (ไม่ต้องเขียนโค้ด), Designer, เทมเพลตแผนก, พอร์ทัลและ KPI, ทะเบียน TA</td><td>ส่วนที่ 19</td></tr>
     </tbody>
   </table>
 
@@ -651,7 +653,7 @@ sub=แนวคิดกลางของระบบ · การนำทา
   </table>
 
   <h3 class="mod" id="ov-8">แผนผังโดเมนและจำนวนโมดูล</h3>
-  <p>คู่มือเล่มนี้แบ่งเป็น 18 ส่วน ครอบคลุมโมดูล <code>od19_*</code> ทั้งหมดในระบบ:</p>
+  <p>คู่มือเล่มนี้แบ่งเป็น 19 ส่วน ครอบคลุมโมดูล <code>od19_*</code> ทั้งหมดในระบบ:</p>
   <table>
     <thead><tr><th>ส่วน</th><th>ชื่อส่วน</th><th>โมดูลอ้างอิง</th></tr></thead>
     <tbody>
@@ -673,6 +675,7 @@ sub=แนวคิดกลางของระบบ · การนำทา
       <tr><td>16</td><td>ผู้ช่วย AI และแดชบอร์ด</td><td>od19_ai_assistant · dashboard · *_jasper · reporting_jasper</td></tr>
       <tr><td>17</td><td>สิทธิ์และการอนุมัติ</td><td>od19_security_roles · role_catalog · approval_center · notification_multi_channel</td></tr>
       <tr><td>18</td><td>การตั้งค่าและยูทิลิตี้</td><td>od19_thai_* · partner_thai_fields · web_navigation · offline_draft · field_hints · ui_defaults · apps_filter · misc_features</td></tr>
+      <tr><td>19</td><td>ศูนย์บริการ (Service Center / ASC)</td><td>od19_sc_core · sc_designer · sc_ta · sc_sd · sc_iso · sc_hr · sc_finance · sc_portal · od19_ta_asset · od19_ta_service</td></tr>
     </tbody>
   </table>
 
@@ -1156,7 +1159,7 @@ sub=แผนที่เส้นทางตั้งแต่รับพน�
 id=acc-core
 title=บัญชีและการเงิน — แกนหลัก
 icon=💰
-sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN · Prepare Payments · เงินสดย่อย · ค่าธรรมเนียมธนาคาร · กระทบยอด · เงินล่วงหน้า · บังคับบัญชีวิเคราะห์
+sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN · Prepare Payments · เงินสดย่อย · ค่าธรรมเนียมธนาคาร · กระทบยอด · เงินล่วงหน้า · บังคับบัญชีวิเคราะห์ · ยกยอดปิดงวด (Bring Forward)
 -->
 
 <section class="part" id="acc-core">
@@ -1183,6 +1186,7 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
       <li><a href="#acc1-7">Accounting Reconcile UI</a></li>
       <li><a href="#acc1-8">Advance Payment</a></li>
       <li><a href="#acc1-9">Accounting Analytic Require</a></li>
+      <li><a href="#acc1-10">Bring Forward (ยกยอดปิดงวด)</a></li>
     </ol>
   </nav>
 
@@ -1724,6 +1728,59 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
     ในบรรทัดที่ระบบระบุ แล้วลงบัญชีอีกครั้ง
   </div>
 
+  <!-- ================= acc1-10 ================= -->
+  <h3 class="mod" id="acc1-10"><span class="mtag">od19_accounting_bring_forward</span> ยกยอดปิดงวด (Bring Forward)</h3>
+  <p>
+    โมดูลนี้ใช้ <strong>ยกยอดคงเหลือ (Bring Forward) จากงวดก่อนเข้าสู่งวดใหม่</strong> ตอนปิดงวด —
+    ระบบจะ “รวมเอกสารต้นทาง” (ใบสำคัญจ่าย/รับ, สินทรัพย์, สต็อก ฯลฯ) มาคำนวณเป็นยอดยกมาแยกตามเป้าหมาย
+    แล้วสร้าง <strong>รายการบัญชีเปิดงวด (Opening Entry)</strong> ที่มียอดเดบิต = เครดิตเสมอ
+    ช่วยลดการกรอกเปิดงวดด้วยมือและกันยอดไม่ตรง
+  </p>
+
+  <h4>เมนู</h4>
+  <ul>
+    <li><span class="path">การบัญชี › Periodical Processing › Bring Forward</span> — ทะเบียนเอกสารยกยอดปิดงวด (ต้องมีกลุ่มผู้ใช้บัญชี)</li>
+  </ul>
+
+  <h4>ขั้นตอนปิดงวดยกยอด</h4>
+  <ol class="steps">
+    <li><span class="stitle">สร้างเอกสารยกยอด</span> กด <span class="pill">สร้าง</span> ระบุ <span class="pill">วันที่เอกสาร</span>, <span class="pill">สมุดบัญชี (Journal)</span>, <span class="pill">โหมด (Manual / Automatic)</span> และช่วงวันที่ <span class="pill">ตั้งแต่–ถึง</span></li>
+    <li><span class="stitle">รวมเอกสารต้นทาง</span> กด <span class="badge b-blue">Gather Documents</span> — ระบบรวบรวมเอกสารที่เกี่ยวข้อง (ใบสำคัญจ่าย/รับ, สินทรัพย์, สต็อก) เข้ามาเป็นบรรทัดเป้าหมาย</li>
+    <li><span class="stitle">คำนวณยอดยกมา</span> กด <span class="badge b-blue">Compute</span> — ระบบคำนวณยอดเดบิต/เครดิตเป้าหมายของแต่ละบรรทัด และแสดงผลต่าง (Difference)</li>
+    <li><span class="stitle">ตรวจความสมดุล</span> ตรวจว่ายอด <span class="pill">Difference</span> เป็นศูนย์ (เดบิต = เครดิต) ก่อนไปขั้นถัดไป</li>
+    <li><span class="stitle">ลงบัญชี</span> กด <span class="badge b-green">Post</span> — ระบบสร้างรายการบัญชีเปิดงวดตามยอดยกมา (สถานะเปลี่ยนเป็น Posted)</li>
+  </ol>
+
+  <h4>สถานะเอกสาร</h4>
+  <p>
+    <span class="badge b-gray">ร่าง (draft)</span> →
+    <span class="badge b-blue">คำนวณแล้ว (computed)</span> →
+    <span class="badge b-green">ลงบัญชีแล้ว (posted)</span>
+    · ยกเลิกได้เป็น <span class="badge b-red">cancelled</span>
+  </p>
+
+  <h4>ฟิลด์สำคัญ</h4>
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">เลขที่เอกสาร</span> / <span class="pill">ชื่อเอกสาร</span></td><td>รหัสและชื่อของเอกสารยกยอด</td></tr>
+      <tr><td><span class="pill">วันที่ (Date)</span></td><td>วันที่ของเอกสารยกยอด (วันที่เปิดงวดใหม่)</td></tr>
+      <tr><td><span class="pill">สมุดบัญชี (Journal)</span></td><td>สมุดบัญชีที่ใช้ลงรายการยกมา</td></tr>
+      <tr><td><span class="pill">โหมด (Mode)</span></td><td>Manual (กรอกเอง) / Automatic (คำนวณอัตโนมัติ)</td></tr>
+      <tr><td><span class="pill">ช่วงวันที่ (From/To)</span></td><td>ช่วงเอกสารต้นทางที่จะนำมายกยอด</td></tr>
+      <tr><td><span class="pill">รายการบัญชี (Move)</span></td><td>รายการบัญชีเปิดงวดที่ระบบสร้างหลังลงบัญชี</td></tr>
+      <tr><td><span class="pill">บรรทัดเป้าหมาย (Lines)</span></td><td>ยอดเดบิต/เครดิตเป้าหมายต่อบรรทัด + ปุ่มคำนวณ + ผลต่าง</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout note">
+    <strong>มุมมองหลายบริษัท:</strong> เอกสารยกยอดมีกฎความปลอดภัยแยกตามบริษัท (Multi-company) — เห็นเฉพาะเอกสารของบริษัทที่ตัวเองมีสิทธิ์
+  </div>
+  <div class="callout warn">
+    <strong>ข้อควรระวัง:</strong> ต้องมียอด “เดบิต = เครดิต” ในทุกบรรทัดเป้าหมายก่อนกด <span class="badge b-green">Post</span>
+    มิฉะนั้นระบบจะไม่ยอมให้ลงบัญชี — ให้กลับไปตรวจหรือแก้ยอดบรรทัดที่ผลต่างไม่เป็นศูนย์
+  </div>
+
 </section>
 
 
@@ -1731,7 +1788,7 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
 id=acc-reports
 title=บัญชีและการเงิน — รายงานและภาษี
 icon=🧾
-sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายงานภาษีไทย, งบการเงิน MIS, รายงานปิดงานบัญชี, เงินเข้า, หนี้สงสัยจะสูญ, ใบสำคัญจ่าย-รับ, อัตราแลกเปลี่ยน BOT, คำขอเปิดบิลกลาง และรหัสเอกสารบัญชี
+sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายงานภาษีไทย, งบการเงิน MIS, รายงานปิดงานบัญชี, เงินเข้า, หนี้สงสัยจะสูญ, ใบสำคัญจ่าย-รับ, อัตราแลกเปลี่ยน BOT, คำขอเปิดบิลกลาง, รหัสเอกสารบัญชี, งบการเงินระดับหัวข้อบัญชี และดึงเอกสารสร้างใบสำคัญ
 -->
 <section class="part" id="acc-reports">
   <div class="part-head">
@@ -1758,6 +1815,8 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
       <li><a href="#acc2-9">อัตราแลกเปลี่ยน BOT (Currency Rate Bot)</a></li>
       <li><a href="#acc2-10">คำขอเปิดบิลกลาง (Billing Request)</a></li>
       <li><a href="#acc2-11">รหัสเอกสารบัญชี (Document Sequences)</a></li>
+      <li><a href="#acc2-12">งบการเงินระดับหัวข้อบัญชี (MIS Financial Statements)</a></li>
+      <li><a href="#acc2-13">ดึงเอกสารสร้างใบสำคัญ (Payment Pull)</a></li>
     </ol>
   </nav>
 
@@ -2415,9 +2474,101 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
     ตัวเลขและคำนำหน้าแสดงได้จริงจะขึ้นกับความละเอียดแต่ละบริษัท (company_id = False หมายถึงใช้ร่วมกันทุกบริษัท)
   </div>
 
+  <!-- ============================================================= -->
+  <h3 class="mod" id="acc2-12"><span class="mtag">od19_mis_financial_statements</span> งบการเงินระดับหัวข้อบัญชี (MIS Financial Statements)</h3>
+
+  <h4>วัตถุประสงค์</h4>
+  <p>
+    โมดูลนี้ต่อยอด <b>MIS Builder</b> ให้พร้อมใช้งานงบการเงินมาตรฐานทันที —
+    โดยไม่สร้างโมเดลหรือเมนูใหม่ แต่ <b>ติดตั้งชุดรายงาน MIS สำเร็จรูป</b> (งบแสดงฐานะทางการเงิน, งบกำไรขาดทุน,
+    งบกระแสเงินสด และงบประมาณ) พร้อมสไตล์การจัดรูปแบบและชุดเปรียบเทียบงวดให้ครบ
+  </p>
+
+  <h4>เมนู / ตำแหน่งใช้งาน</h4>
+  <p>อยู่ภายใต้แอป <b>การบัญชี</b> ในเมนูด้านบนสุดของโมดูล MIS (<span class="path">Accounting › MIS Reports / Budgets</span> ตามที่ MIS Builder ติดตั้งไว้)</p>
+
+  <h4>รายงาน MIS ที่ติดตั้งให้</h4>
+  <table>
+    <thead><tr><th>รายงาน</th><th>รหัส</th><th>รายละเอียด</th></tr></thead>
+    <tbody>
+      <tr><td>งบแสดงฐานะทางการเงิน</td><td><code>mis_report_balance_sheet</code></td><td>สินทรัพย์ / หนี้สิน / ส่วนของผู้ถือหุ้น</td></tr>
+      <tr><td>งบกำไรขาดทุน</td><td><code>mis_report_profit_loss</code></td><td>รายได้ − ค่าใช้จ่าย = กำไร/ขาดทุน</td></tr>
+      <tr><td>งบกระแสเงินสด (วิธีทางอ้อม)</td><td><code>mis_report_cash_flow</code></td><td>กระแสเงินสดจากกิจกรรมดำเนินงาน/ลงทุน/จัดหาเงิน</td></tr>
+      <tr><td>งบประมาณประจำปี</td><td><code>mis_budget_annual_pl</code></td><td>งบประมาณกำไรขาดทุนเทียบผลจริง</td></tr>
+    </tbody>
+  </table>
+
+  <h4>ชุดเปรียบเทียบงวด (Instances)</h4>
+  <p>
+    แต่ละรายงานมี Instance ที่ตั้งค่าเปรียบเทียบไว้แล้ว: <b>เดือนปัจจุบัน / เดือนก่อน / เดือนเดียวกันของปีก่อน</b>
+    และตั้งรูปแบบการพิมพ์เป็น <b>แนวนอน (landscape PDF)</b> โดยดึงเฉพาะรายการที่ <b>ลงบัญชีแล้ว (posted)</b>
+  </p>
+
+  <h4>สไตล์การจัดรูปแบบ (Styles)</h4>
+  <p>
+    ติดตั้งสไตล์พร้อมใช้: <span class="pill">บรรทัดทั่วไป</span>, <span class="pill">กลุ่มหัวข้อ</span>,
+    <span class="pill">ยอดรวมย่อย</span>, <span class="pill">ยอดรวม</span>, <span class="pill">ค่าดี (เขียว)</span>,
+    <span class="pill">ค่าผิดปกติ (แดง)</span>
+  </p>
+
+  <h4>การใช้งาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">เปิดรายงาน</span> ไปที่เมนู MIS ของแอปการบัญชี แล้วเลือกรายงานที่ต้องการ</li>
+    <li><span class="stitle">เลือกงวด/บริษัท</span> เลือกช่วงวันที่และบริษัทที่ต้องการดู (รองรับหลายบริษัท)</li>
+    <li><span class="stitle">เทียบงวด</span> เลือกคอลัมน์เปรียบเทียบ (เดือนก่อน/ปีก่อน) ตามที่ตั้งไว้ใน Instance</li>
+    <li><span class="stitle">พิมพ์/ส่งออก</span> พิมพ์เป็น PDF แนวนอนเพื่อส่งผู้บริหารหรือใช้ในรายงานประจำงวด</li>
+  </ol>
+
+  <div class="callout note">
+    <b>หมายเหตุ:</b> ข้อมูลถูกติดตั้งแบบ <code>noupdate="1"</code> — ปรับแก้รายงาน/สไตล์ได้จากหน้าจอ MIS Builder โดยไม่ถูกเขียนทับเมื่ออัปเดตโมดูล
+  </div>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="acc2-13"><span class="mtag">od19_payment_pull</span> ดึงเอกสารสร้างใบสำคัญ (Payment Pull)</h3>
+
+  <h4>วัตถุประสงค์</h4>
+  <p>
+    แทนการสร้างใบสำคัญจ่าย/รับทีละใบ โมดูลนี้เพิ่ม <b>วิซาร์ด “ดึงเอกสาร”</b> —
+    เลือกเอกสารค้างชำระหลายใบพร้อมกัน (ใบแจ้งหนี้/ใบวางบิล) แล้วสร้าง<b>ใบสำคัญจ่าย/รับ (Payment Voucher) เป็นชุด</b>ได้ในครั้งเดียว
+    พร้อมตัวเลือก “รวมตามคู่ค้า”, “เฉพาะที่เกินกำหนด”, “รวมรายการคืนเงิน”
+  </p>
+
+  <h4>จุดเข้าใช้งาน</h4>
+  <ul>
+    <li><span class="path">การบัญชี › ใบสำคัญจ่าย/รับ › ปุ่ม New</span> — ถูกแทนที่ด้วยปุ่ม <span class="badge b-blue">New Payment Voucher (Pull)</span> / <span class="badge b-blue">New Receipt Voucher (Pull)</span></li>
+  </ul>
+
+  <h4>ขั้นตอนดึงเอกสาร</h4>
+  <ol class="steps">
+    <li><span class="stitle">เปิดวิซาร์ด</span> กด <b>New Payment / Receipt Voucher (Pull)</b> จากเมนูใบสำคัญ</li>
+    <li><span class="stitle">เลือกทิศทางและขอบเขต</span> ระบุ <span class="pill">ประเภท (จ่าย/รับ)</span>, บริษัท, <span class="pill">คู่ค้า</span> (ถ้าต้องการเจาะจง), ช่วงวันที่ และติ๊ก <span class="pill">เฉพาะที่เกินกำหนด</span> / <span class="pill">รวมรายการคืนเงิน</span> ตามต้องการ</li>
+    <li><span class="stitle">ติ๊กรายการ</span> เลือกบรรทัดเอกสารที่ต้องการ (ระบบแสดงยอดรวม / ยอดคงเหลือ / ยอดที่จะจ่าย) และแก้ <span class="pill">ยอดที่จะจ่าย</span> รายบรรทัดได้</li>
+    <li><span class="stitle">ตั้งค่าการจ่าย</span> เลือก <span class="pill">สมุดบัญชี</span>, <span class="pill">วันที่จ่าย</span> และเปิด <span class="pill">รวมตามคู่ค้า</span> หากต้องการออกใบเดียวต่อคู่ค้า</li>
+    <li><span class="stitle">ดึงข้อมูล</span> กด <span class="badge b-green">Pull</span> — ระบบสร้างใบสำคัญผ่านกลไก <code>account.payment.register</code> โดยใบที่ได้อยู่สถานะ <b>ร่าง (draft)</b></li>
+  </ol>
+
+  <h4>ฟิลด์สำคัญของวิซาร์ด</h4>
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">ประเภท (Payment Type)</span></td><td>Outbound (จ่าย) / Inbound (รับ)</td></tr>
+      <tr><td><span class="pill">คู่ค้า (Partner)</span></td><td>เจาะจงคู่ค้า (เว้นว่าง = ทุกราย)</td></tr>
+      <tr><td><span class="pill">ช่วงวันที่ / เฉพาะเกินกำหนด</span></td><td>กรองเอกสารตามวันครบกำหนด</td></tr>
+      <tr><td><span class="pill">รวมรายการคืนเงิน</span></td><td>รวมใบลดหนี้/รายการคืนเงินที่เกี่ยวข้อง</td></tr>
+      <tr><td><span class="pill">รวมตามคู่ค้า</span></td><td>ออกใบสำคัญเดียวต่อคู่ค้า (แทนใบแยกต่อเอกสาร)</td></tr>
+      <tr><td><span class="pill">ยอดที่จะจ่าย (รายบรรทัด)</span></td><td>ปรับยอดจ่ายแบบบางส่วน (partial) ได้ทีละบรรทัด</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <strong>เงื่อนไข:</strong> ต้องเลือกอย่างน้อย <b>1 เอกสาร</b> และยอดที่จะจ่ายต้อง <b>มากกว่าศูนย์และไม่เกินยอดคงเหลือ</b>
+    ของเอกสารนั้น — เอกสารต้นทางต้องอยู่สถานะ <b>ลงบัญชีแล้ว (posted)</b> และยังมียอดคงเหลือ
+    กรณีจ่ายบางส่วน (partial) ระบบจะออกใบแยกให้เสมอ
+  </div>
+
   <hr>
   <p class="footnote">
-    ส่วนที่ 4 (บัญชีและการเงิน — รายงานและภาษี) · ครอบคลุม 11 โมดูล ·
+    ส่วนที่ 4 (บัญชีและการเงิน — รายงานและภาษี) · ครอบคลุม 13 โมดูล ·
     เนื้อหาอ้างอิงจากโค้ดโมดูลจริงใน <code>custom_addons/</code> (manifest, models, views, data, report)
   </p>
 </section>
@@ -4465,7 +4616,7 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
 id=hr
 title=บุคคลและค่าใช้จ่ายพนักงาน
 icon=👥
-sub=ใบเบิกค่าใช้จ่าย · เงินทดรองพนักงาน · ลงเวลาด้วย ZKTeco · จองห้องประชุม · ยกย่องเพื่อนร่วมงาน
+sub=ใบเบิกค่าใช้จ่าย · เงินทดรองพนักงาน · ลงเวลาด้วย ZKTeco · จองห้องประชุม · ยกย่องเพื่อนร่วมงาน · ใบเบิกค่าใช้จ่ายรวมหลายรายการ
 -->
 
 <section class="part" id="hr">
@@ -4489,6 +4640,7 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
       <li><a href="#hr-5">ลงเวลาด้วยเครื่อง ZKTeco</a></li>
       <li><a href="#hr-6">จองห้องประชุม (Meeting Room Booking)</a></li>
       <li><a href="#hr-7">ยกย่องเพื่อนร่วมงาน (Recognition / Kudos)</a></li>
+      <li><a href="#hr-8">ใบเบิกค่าใช้จ่ายรวมหลายรายการ (Expense Claim)</a></li>
     </ol>
   </nav>
 
@@ -5009,6 +5161,86 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
     วันเกิดจะแสดงบนกำแพงเฉพาะกรณีที่พนักงานตั้งค่าเปิดเผยวันเกิด (ไม่ตั้งเป็น “ซ่อน”) เพื่อรักษาความเป็นส่วนตัว
   </div>
 
+  <hr>
+
+  <!-- ============================================================ -->
+  <h3 class="mod" id="hr-8"><span class="mtag">od19_hr_expense_claim</span> ใบเบิกค่าใช้จ่ายรวมหลายรายการ (Expense Claim)</h3>
+  <p>
+    โมดูลนี้ต่อยอด <strong>ใบเบิกค่าใช้จ่าย (hr.expense)</strong> ให้รองรับ <strong>การยื่นเบิกหลายรายการในเอกสารเดียว</strong> —
+    รวมค่าใช้จ่ายทั่วไป, เบี้ยเลี้ยง (Per Diem), ค่าเดินทางตามระยะ (Mileage) และค่าทางด่วน (Toll)
+    ไว้ในใบเบิกใบเดียว พร้อม <strong>อนุมัติ 3 ชั้น (Tier Validation)</strong> และรองรับทั้ง
+    <strong>การเบิกคืน (Reimbursement)</strong>, <strong>เงินทดรอง (Advance)</strong> และ <strong>เงินสดย่อย (Petty Cash)</strong>
+  </p>
+
+  <h4>เมนู</h4>
+  <ul>
+    <li><span class="path">ค่าใช้จ่าย › ใบเบิกของฉัน</span> — ยื่นและติดตามใบเบิกของตัวเอง</li>
+    <li><span class="path">ค่าใช้จ่าย › ใบเบิกทั้งหมด</span> — ดูทุกใบ (ผู้จัดการค่าใช้จ่าย/ผู้จัดการบัญชี)</li>
+    <li><span class="path">ค่าใช้จ่าย › ใบขอเงินทดรอง</span> — ใบขอเบิกเงินทดรองล่วงหน้า</li>
+    <li><span class="path">ค่าใช้จ่าย › เงินสดย่อย / ฝ่ายบัญชี</span> — งานเงินสดย่อยของฝ่ายบัญชี</li>
+    <li><span class="path">ค่าใช้จ่าย › ศูนย์งานฝ่ายบัญชี</span> — คิวงานที่ฝ่ายบัญชีต้องดำเนินการ</li>
+  </ul>
+
+  <h4>ประเภทการเบิก (Claim Type)</h4>
+  <table>
+    <thead><tr><th>ประเภท</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-blue">Reimbursement</span></td><td>เบิกคืนเงินที่พนักงานออกไปก่อน</td></tr>
+      <tr><td><span class="badge b-amber">Advance</span></td><td>ขอเบิกเงินทดรองล่วงหน้า (ใช้แล้วมาเคลียร์ทีหลัง)</td></tr>
+      <tr><td><span class="badge b-gray">Petty Cash</span></td><td>เบิกจากเงินสดย่อย (ยกเว้นขั้นอนุมัติ CEO)</td></tr>
+    </tbody>
+  </table>
+
+  <h4>4 แท็บบรรทัดค่าใช้จ่าย</h4>
+  <div class="grid two">
+    <div class="tile"><div class="t">ค่าใช้จ่ายทั่วไป</div><p>ค่าอาหาร/ที่พัก/วัสดุ ฯลฯ พร้อมแนบใบเสร็จ</p></div>
+    <div class="tile"><div class="t">เบี้ยเลี้ยง (Per Diem)</div><p>เบี้ยเลี้ยงรายวันตามนโยบาย</p></div>
+    <div class="tile"><div class="t">ค่าเดินทางตามระยะ</div><p>คำนวณจากระยะทาง × อัตรา/กม.</p></div>
+    <div class="tile"><div class="t">ค่าทางด่วน (Toll)</div><p>ค่าผ่านทางที่เกิดขึ้นจริง</p></div>
+  </div>
+
+  <h4>ขั้นตอนการใช้งาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">สร้างใบเบิก</span> ที่เมนู “ใบเบิกของฉัน” กดสร้าง ระบุ <span class="pill">ประเภทการเบิก</span> และ <span class="pill">ที่มา (Self Service / On Behalf)</span></li>
+    <li><span class="stitle">เพิ่มรายการ</span> เพิ่มบรรทัดในแท็บที่ต้องการ (ทั่วไป/เบี้ยเลี้ยง/ระยะทาง/ทางด่วน) และแนบหลักฐาน</li>
+    <li><span class="stitle">ส่งขออนุมัติ</span> กด <span class="badge b-blue">ส่ง (Submit)</span> — เข้าสู่การอนุมัติ 3 ชั้น</li>
+    <li><span class="stitle">ประกบใบสำคัญบัญชี</span> เมื่ออนุมัติแล้ว ฝ่ายบัญชีใช้ปุ่ม <span class="badge b-green">ส่งไปบัญชี / ลงบัญชี / จ่ายเงิน</span> เพื่อออกใบสำคัญและจ่ายคืน</li>
+    <li><span class="stitle">เคลียร์เงินทดรอง</span> กรณีเป็นเงินทดรอง เมื่อใช้จ่ายแล้วกดปุ่มเคลียร์เพื่อปิดยอดคงเหลือ (<span class="pill">remaining_amount</span>)</li>
+  </ol>
+
+  <h4>การอนุมัติ 3 ชั้น (Tier Validation)</h4>
+  <table>
+    <thead><tr><th>ลำดับ</th><th>ผู้อนุมัติ</th><th>หมายเหตุ</th></tr></thead>
+    <tbody>
+      <tr><td>ชั้นที่ 1</td><td>หัวหน้าแผนก</td><td>ตรวจความถูกต้องของค่าใช้จ่าย</td></tr>
+      <tr><td>ชั้นที่ 2</td><td>ฝ่ายบัญชี</td><td>ตรวจหลักฐานและความสมเหตุสมผล</td></tr>
+      <tr><td>ชั้นที่ 3</td><td>CEO</td><td>อนุมัติขั้นสุดท้าย (ยกเว้นเงินสดย่อย)</td></tr>
+    </tbody>
+  </table>
+
+  <h4>สถานะเอกสาร</h4>
+  <p>
+    <span class="badge b-gray">ร่าง</span> → <span class="badge b-blue">ส่งแล้ว</span> → <span class="badge b-green">อนุมัติแล้ว</span> →
+    <span class="badge b-blue">ส่งไปบัญชี</span> → <span class="badge b-green">ลงบัญชีแล้ว</span> → <span class="badge b-green">จ่ายแล้ว</span> → <span class="badge b-gray">เคลียร์แล้ว</span>
+    · ปฏิเสธได้ (<span class="badge b-red">refused</span>)
+    · สถานะเงินสดย่อย: <span class="badge b-gray">ยังไม่จ่าย</span> → <span class="badge b-blue">จ่ายแล้ว</span> → <span class="badge b-amber">ใช้บางส่วน</span> → <span class="badge b-green">เคลียร์ครบ</span>
+  </p>
+
+  <h4>ฟิลด์สำคัญ</h4>
+  <ul>
+    <li><span class="pill">เลขที่ใบเบิก</span> — รูปแบบ <code>EXP/ปี/เลข 5 หลัก</code></li>
+    <li><span class="pill">ที่มา (Claim Source)</span> — Self Service (ยื่นเอง) / On Behalf (ยื่นแทน)</li>
+    <li><span class="pill">วิธีจ่าย (Payment Mode)</span> — โอน/เงินสด ตามนโยบาย</li>
+    <li><span class="pill">ยอดสุทธิ (Net Total)</span> — ยอดรวมหลังหักภาษี/เงินทดรองที่เกี่ยวข้อง</li>
+  </ul>
+
+  <div class="callout note">
+    <strong>เชื่อมโยง:</strong> ใบเบิกแต่ละใบเชื่อมกับใบขอเงินทดรอง (<code>od19_hr_advance_id</code>) และมีเอกสารพิมพ์ “ใบเบิกค่าใช้จ่าย” ที่มีช่องลงนาม 3 ช่อง
+  </div>
+  <div class="callout tip">
+    <strong>เงินทดรอง:</strong> ระบบมีวิซาร์ด <b>เคลียร์เงินทดรอง</b> ให้ปิดยอดการใช้จ่ายได้สะดวก โดยระบบจะคำนวณยอดใช้ไปและยอดคงเหลือให้อัตโนมัติ
+  </div>
+
 </section>
 
 
@@ -5016,7 +5248,7 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
 id=iso
 title=ระบบคุณภาพ ISO
 icon=✅
-sub=ISO 9001 ระบบคุณภาพ — เอกสารควบคุม, ความเสี่ยง, NC/CAPA, ตรวจสอบภายใน, สอบเทียบเครื่องมือ, ฝึกอบรม, คุณภาพผู้จำหน่าย, ความพึงพอใจลูกค้า, ทบทวนผู้บริหาร และใบคำขอ DAR
+sub=ISO 9001 ระบบคุณภาพ — เอกสารควบคุม, ความเสี่ยง, NC/CAPA, ตรวจสอบภายใน, สอบเทียบเครื่องมือ, ฝึกอบรม, คุณภาพผู้จำหน่าย, ความพึงพอใจลูกค้า, ทบทวนผู้บริหาร, ใบคำขอ DAR, ควบคุมการพิมพ์/แจกจ่ายสำเนา และรายงาน ISO
 -->
 
 <section class="part" id="iso">
@@ -5045,6 +5277,8 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
       <li><a href="#iso-9">การทบทวนระบบจัดการ (Management Review)</a></li>
       <li><a href="#iso-10">ใบคำขอ DAR (Document Action Request)</a></li>
       <li><a href="#iso-11">แผนงาน ISO ประจำปี (Annual Plan · ตารางทั้งปี)</a></li>
+      <li><a href="#iso-12">ควบคุมการพิมพ์และแจกจ่ายสำเนา (Print &amp; Distribution Control)</a></li>
+      <li><a href="#iso-13">รายงานและแดชบอร์ด ISO (ISO Reporting)</a></li>
     </ol>
   </nav>
 
@@ -5638,6 +5872,102 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
   <div class="callout tip">
     <strong>มุมมองภาพรวมทั้งปี:</strong> ใช้เมนู <span class="path">ISO Management › แผนงาน ISO ประจำปี › ตารางแผนงานทั้งปี</span>
     เพื่อดูทุกแผนพร้อมกัน และจัดกลุ่มตาม แผนงาน / ปี / แผนก ได้จากตัวกรอง “จัดกลุ่ม”
+  </div>
+
+  <hr>
+
+  <!-- ============================================================ -->
+  <h3 class="mod" id="iso-12"><span class="mtag">od19_iso_print_control</span> ควบคุมการพิมพ์และแจกจ่ายสำเนา (Print &amp; Distribution Control)</h3>
+  <p>
+    โมดูลนี้ควบคุม <strong>การพิมพ์และการแจกจ่าย “สำเนาควบคุม” ของเอกสาร ISO</strong> ให้ตรวจสอบย้อนกลับได้ —
+    ขออนุมัติพิมพ์, ออกเลขกำกับสำเนา (Controlled / Uncontrolled), บันทึกผู้รับ-ผู้ถือสำเนา และติดตามการคืน/ทำลาย
+    เอกสารเก่าเมื่อมีการแก้ไข Revision ใหม่
+  </p>
+
+  <h4>เมนู</h4>
+  <ul>
+    <li><span class="path">ISO Management › ควบคุมเอกสาร › รายงานการพิมพ์ › ทะเบียนพิมพ์</span> — ใบขออนุมัติพิมพ์เอกสาร</li>
+    <li><span class="path">ISO Management › ควบคุมเอกสาร › รายงานการพิมพ์ › ทะเบียนแจกจ่าย</span> — รายการแจกจ่ายสำเนา</li>
+    <li><span class="path">ISO Management › ควบคุมเอกสาร › รายงานการพิมพ์ › สำเนาค้างคืน</span> — สำเนาที่ต้องติดตามคืน</li>
+    <li><span class="path">ISO Management › ตั้งค่า ISO Print › Sequences</span> — รหัสเลขกำกับสำเนา</li>
+  </ul>
+
+  <h4>สถานะเอกสาร</h4>
+  <ul>
+    <li><strong>ใบขอพิมพ์ (Request):</strong> <span class="badge b-gray">ร่าง</span> → <span class="badge b-blue">รอตรวจ</span> → <span class="badge b-green">อนุมัติ</span> → <span class="badge b-blue">พิมพ์แล้ว</span> · ยกเลิกได้ (<span class="badge b-red">cancelled</span>)</li>
+    <li><strong>สำเนา (Copy):</strong> <span class="badge b-blue">จองไว้</span> → <span class="badge b-blue">จ่ายแล้ว</span> → <span class="badge b-green">คืนแล้ว</span> / <span class="badge b-amber">เปลี่ยนสำเนา</span> / <span class="badge b-red">ทำลายแล้ว</span> / <span class="badge b-red">สูญหาย</span></li>
+    <li><strong>ทะเบียนแจกจ่าย (Distribution List):</strong> <span class="badge b-gray">ร่าง</span> → <span class="badge b-green">ใช้งาน</span> / <span class="badge b-gray">ถูกแทนที่</span></li>
+  </ul>
+
+  <h4>ประเภทการขอพิมพ์</h4>
+  <p>
+    <span class="pill">พิมพ์ใหม่ (New Print)</span> · <span class="pill">พิมพ์ซ้ำ (Reprint)</span> ·
+    <span class="pill">เปลี่ยนตาม Revision (Replace Revision)</span>
+  </p>
+
+  <h4>ขั้นตอนการใช้งาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">ขออนุมัติพิมพ์</span> สร้างใบขอพิมพ์ เลือก <span class="pill">เอกสาร ISO</span>, Revision และระบุ <span class="pill">จำนวนสำเนา</span> + <span class="pill">ประเภทสำเนา (ควบคุม/ไม่ควบคุม)</span></li>
+    <li><span class="stitle">อนุมัติ</span> ผู้ควบคุมเอกสาร (DCC) ตรวจและกดอนุมัติ ระบบจะออกเลขกำกับสำเนา (เช่น <code>PRN{yy}-{NNN}</code>)</li>
+    <li><span class="stitle">จ่ายสำเนา</span> ใช้วิซาร์ด “จ่าย/คืน/เปลี่ยนสำเนา” ระบุผู้รับสำเนาแต่ละฉบับ</li>
+    <li><span class="stitle">ติดตามคืน</span> สำเนาที่ต้องคืนจะปรากฏใน “สำเนาค้างคืน” และมีงานประจำ (cron) รายวันเตือนเมื่อเกินกำหนดคืน</li>
+    <li><span class="stitle">จัดการเมื่อแก้ Revision</span> เมื่อเอกสารออก Revision ใหม่ ระบบตั้งสำเนาเก่าเป็น <b>ถูกแทนที่</b> และสร้างใบขอพิมพ์แบบ “เปลี่ยนตาม Revision” ให้อัตโนมัติ</li>
+  </ol>
+
+  <h4>สิทธิ์การใช้งาน</h4>
+  <table>
+    <thead><tr><th>กลุ่ม</th><th>สิทธิ์</th></tr></thead>
+    <tbody>
+      <tr><td>ผู้ใช้พิมพ์ (Print User)</td><td>สร้าง/ดูใบขอพิมพ์ของตัวเอง</td></tr>
+      <tr><td>ผู้ควบคุมเอกสาร (DCC / Print Controller)</td><td>อนุมัติ จ่าย คืน และเปลี่ยนสำเนา</td></tr>
+      <tr><td>ผู้จัดการ (Print Manager)</td><td>ดูแลตั้งค่าและทะเบียนทั้งหมด</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout note">
+    <strong>เอกสารพิมพ์และ QR:</strong> โมดูลมีรายงาน “ตราประทับสำเนา + QR” สำหรับติดบนสำเนาควบคุม เพื่อให้สแกนตรวจสอบที่มาได้ รวมถึงรายงานทะเบียนพิมพ์/แจกจ่าย/สำเนาค้างคืน-สูญหาย
+  </div>
+
+  <!-- ============================================================ -->
+  <h3 class="mod" id="iso-13"><span class="mtag">od19_iso_reporting</span> รายงานและแดชบอร์ด ISO (ISO Reporting)</h3>
+  <p>
+    โมดูลนี้รวม <strong>มุมมองรายงานและแดชบอร์ดสำหรับงาน ISO</strong> ไว้ที่เดียว —
+    ดูงานค้างรออนุมัติ, คำขอที่กำลังดำเนินการ, เอกสารขึ้นทะเบียน, ประวัติการแก้ไข, ทะเบียนแจกจ่าย และทะเบียนการพิมพ์
+    พร้อม <strong>แดชบอร์ด ISO Control Board</strong> ที่สรุป KPI และจุดที่ต้องเฝ้าระวัง
+  </p>
+
+  <h4>เมนูรายงาน (ภายใต้ ISO Management)</h4>
+  <ul>
+    <li><span class="path">ISO Management › แดชบอร์ด ISO</span> — ISO Control Board</li>
+    <li><span class="path">ISO Management › รายงาน ISO › งานค้างรออนุมัติ</span></li>
+    <li><span class="path">ISO Management › รายงาน ISO › คำขอที่ใช้งานอยู่</span></li>
+    <li><span class="path">ISO Management › รายงาน ISO › เอกสารขึ้นทะเบียน</span></li>
+    <li><span class="path">ISO Management › รายงาน ISO › เอกสาร ISO ทั้งหมด</span></li>
+    <li><span class="path">ISO Management › รายงาน ISO › ทะเบียนเอกสารควบคุม</span></li>
+    <li><span class="path">ISO Management › รายงาน ISO › รายงานประวัติการแก้ไข</span></li>
+    <li><span class="path">ISO Management › รายงาน ISO › รายงานทะเบียนแจกจ่าย</span></li>
+    <li><span class="path">ISO Management › รายงาน ISO › ทะเบียนการพิมพ์</span></li>
+  </ul>
+
+  <h4>แดชบอร์ด ISO Control Board</h4>
+  <table>
+    <thead><tr><th>โซน</th><th>เนื้อหา</th></tr></thead>
+    <tbody>
+      <tr><td>KPI Zone (4)</td><td>ตัวชี้วัดหลักของงานควบคุมเอกสารและงานค้าง</td></tr>
+      <tr><td>Alert Zone (3)</td><td>รายการที่ต้องเฝ้าระวัง (เกินกำหนด/รออนุมัติ)</td></tr>
+      <tr><td>Trend Zone (2 กราฟ)</td><td>แนวโน้มตามช่วงเวลา</td></tr>
+      <tr><td>Detail Zone (2 รายการ)</td><td>รายละเอียดเชิงลึกประกอบการตัดสินใจ</td></tr>
+    </tbody>
+  </table>
+
+  <h4>การติดตาม SLA ของ DAR</h4>
+  <p>
+    โมดูลนี้ขยายใบคำขอ DAR (<code>od19.iso.dar</code>) เพิ่มฟิลด์ <span class="pill">sla_due_date</span> =
+    วันที่สร้าง + จำนวนวัน SLA ซึ่งใช้ในการเตือนคำขอที่ใกล้/เกินกำหนด เพื่อให้การแก้ไขเอกสารเสร็จตามเวลา
+  </p>
+
+  <div class="callout tip">
+    <strong>ใช้งานร่วมกับส่วนอื่น:</strong> รายงาน “ทะเบียนแจกจ่าย/ทะเบียนการพิมพ์” มาจากโมดูลควบคุมการพิมพ์ด้านบน (iso-12) — จึงเห็นข้อมูลครบในมุมเดียว
   </div>
 
   <hr>
@@ -7142,7 +7472,7 @@ sub=ทะเบียนทรัพย์สิน · การยืม-ค�
 id=documents
 title=เอกสาร ความรู้ และการลงนาม
 icon=📄
-sub=ศูนย์รวมเอกสารและหมวดหมู่ · ดึงรายการจากเอกสารต้นทาง · เลขที่เอกสารไทย · การลงนามอิเล็กทรอนิกส์ · ประกาศองค์กร · คลังความรู้
+sub=ศูนย์รวมเอกสารและหมวดหมู่ · ดึงรายการจากเอกสารต้นทาง · เลขที่เอกสารไทย · การลงนามอิเล็กทรอนิกส์ · ประกาศองค์กร · คลังความรู้ · แฟ้มเรื่องเรียกร้อง
 -->
 
 <section class="part" id="documents">
@@ -7166,6 +7496,7 @@ sub=ศูนย์รวมเอกสารและหมวดหมู่ 
       <li><a href="#doc-4">การลงนามเอกสารอิเล็กทรอนิกส์ (Document Signing)</a></li>
       <li><a href="#doc-5">ประกาศองค์กร (Announcement)</a></li>
       <li><a href="#doc-6">คลังความรู้ (Knowledge Enhanced)</a></li>
+      <li><a href="#doc-7">แฟ้มเรื่องเรียกร้อง (Claim Documents)</a></li>
     </ol>
   </nav>
 
@@ -7580,6 +7911,63 @@ sub=ศูนย์รวมเอกสารและหมวดหมู่ 
   </div>
   <div class="callout note">
     <strong>หมายเหตุ:</strong> แอป Knowledge ถูกกำหนดให้ผู้ใช้ภายในทุกคนมองเห็นอัตโนมัติ จึงไม่ต้องตั้งสิทธิ์เพิ่มเพื่อเข้าถึงเมนู
+  </div>
+
+  <hr>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="doc-7"><span class="mtag">od19_claim_document</span> แฟ้มเรื่องเรียกร้อง (Claim Documents)</h3>
+  <p>
+    โมดูลนี้เป็น <strong>แฟ้มและทะเบียนแบบฟอร์มสำหรับ “เรื่องเรียกร้อง”</strong> —
+    เคลมประกัน, คืนสินค้า, เรียกร้องผู้ขาย, ประกันภัย, ขอเปิดบิล หรือขออนุมัติจัดซื้อ ฯลฯ
+    โดยมี <strong>ทะเบียนแบบฟอร์ม (มี Revision และวันที่มีผล)</strong> และ
+    <strong>เรื่องเรียกร้องที่อ้างอิงแบบฟอร์ม</strong> พร้อมแนบหลักฐานและนโยบายเก็บรักษา
+  </p>
+
+  <h4>เมนู</h4>
+  <ul>
+    <li><span class="path">ศูนย์เอกสาร › แฟ้มเรื่องเรียกร้อง</span> — ทะเบียนเรื่องเรียกร้องทั้งหมด</li>
+    <li><span class="path">ศูนย์เอกสาร › ทะเบียนแบบฟอร์ม</span> — ทะเบียนแบบฟอร์มมาตรฐาน (มี Revision)</li>
+  </ul>
+
+  <h4>ประเภทเรื่องเรียกร้อง (Claim Type)</h4>
+  <p>
+    <span class="pill">เคลมประกัน</span> · <span class="pill">คืนสินค้า</span> · <span class="pill">เรียกร้องผู้ขาย</span> ·
+    <span class="pill">ประกันภัย</span> · <span class="pill">ขอเปิดบิล</span> · <span class="pill">ขออนุมัติจัดซื้อ</span> ·
+    <span class="pill">ภายในไอที</span> · <span class="pill">อื่น ๆ</span>
+  </p>
+
+  <h4>สถานะเรื่องเรียกร้อง</h4>
+  <p>
+    <span class="badge b-gray">ร่าง</span> → <span class="badge b-blue">ส่งแล้ว</span> →
+    <span class="badge b-green">อนุมัติ</span> → <span class="badge b-gray">ปิด (closed)</span> ·
+    ยกเลิกได้ (<span class="badge b-red">cancelled</span>)
+  </p>
+
+  <h4>ขั้นตอนการใช้งาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">ตั้งทะเบียนแบบฟอร์ม</span> ที่ “ทะเบียนแบบฟอร์ม” สร้างแบบฟอร์ม ระบุ <span class="pill">รหัส</span>, <span class="pill">Rev</span>, <span class="pill">ประเภท</span>, <span class="pill">วันที่มีผล</span> และแนบไฟล์ต้นฉบับ</li>
+    <li><span class="stitle">เปิดเรื่องเรียกร้อง</span> ที่ “แฟ้มเรื่องเรียกร้อง” กดสร้าง เลือก <span class="pill">ประเภท</span>, <span class="pill">แบบฟอร์ม (ถ้ามี)</span>, คู่ค้า และแผนก</li>
+    <li><span class="stitle">แนบหลักฐาน</span> แนบเอกสาร/ภาพถ่ายที่เกี่ยวข้อง พร้อมเลือก <span class="pill">นโยบายเก็บรักษา</span></li>
+    <li><span class="stitle">ส่งและติดตาม</span> กดส่งเรื่องเข้ากระบวนการอนุมัติ แล้วติดตามสถานะจนปิดเรื่อง</li>
+  </ol>
+
+  <h4>ฟิลด์สำคัญ</h4>
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">เลขที่เรื่อง (Request No.)</span></td><td>รูปแบบ <code>CLM/ปี/เลข</code></td></tr>
+      <tr><td><span class="pill">เรื่อง / คู่ค้า / แผนก</span></td><td>หัวข้อเรื่อง ผู้เกี่ยวข้อง และหน่วยงานเจ้าของเรื่อง</td></tr>
+      <tr><td><span class="pill">แบบฟอร์มอ้างอิง</span></td><td>เชื่อมกับทะเบียนแบบฟอร์ม (รหัส + Rev)</td></tr>
+      <tr><td><span class="pill">นโยบายเก็บรักษา</span> / <span class="pill">Legal Hold</span></td><td>กำหนดอายุเก็บและล็อกเอกสารทางกฎหมาย</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout note">
+    <strong>ทะเบียนแบบฟอร์ม:</strong> ระบบบังคับรหัส + Rev เป็นเอกลักษณ์ (ห้ามซ้ำ) เพื่อควบคุมการแก้ไขแบบฟอร์มอย่างมีรุ่น
+  </div>
+  <div class="callout tip">
+    <strong>เชื่อมกับศูนย์เอกสารกลาง:</strong> ไฟล์แนบของเรื่องเรียกร้องถูกจัดเก็บในระบบเอกสารกลาง (doc-1) จึงค้นหาและกำหนดหมวด/ความลับได้จากที่เดียว
   </div>
 
 </section>
@@ -9219,11 +9607,342 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
 </section>
 
 
+<!--Part
+id=service_center
+title=ศูนย์บริการ (Service Center / ASC)
+icon=🧰
+sub=แพลตฟอร์มปรับแต่ง "5 มิติ" แบบไม่ต้องเขียนโค้ด (เมนู · ฟิลด์/Label · ดีไซน์ · สูตร · การเชื่อมต่อ) · หน้าจอ Designer · เทมเพลตแผนกสำเร็จรูป TA/SD/ISO/HR/Finance · พอร์ทัลและ KPI Cards · แอปทะเบียน TA Asset Register
+-->
+
+<section class="part" id="service_center">
+
+  <div class="part-head">
+    <h2 class="part-title"><span class="part-icon">🧰</span> ส่วนที่ 19 · ศูนย์บริการ (Service Center / ASC)</h2>
+    <p class="part-sub">
+      <b>Service Center (ASC)</b> คือแพลตฟอร์มกลางของ AutoInfo ที่ให้ผู้ดูแลระบบ<b>ปรับแต่งระบบผ่านหน้าจอ</b>
+      โดยไม่ต้องแก้โค้ด — ปรับได้ <b>5 มิติ</b> ได้แก่ <b>เมนู</b>, <b>ฟิลด์/ป้ายชื่อ (Label)</b>, <b>ดีไซน์</b>,
+      <b>สูตรคำนวณ</b> และ <b>การเชื่อมต่อกับระบบภายนอก</b> · พร้อม <b>เทมเพลตแผนกสำเร็จรูป</b> (TA · SD · ISO · HR · Finance)
+      ให้แต่ละแผนกมีหน้าจอทำงานของตัวเอง · รวมถึงระบบที่เกี่ยวเนื่องคือ <b>ทะเบียน TA Asset Register</b> และงานบริการ ATG
+    </p>
+  </div>
+
+  <nav class="toc mini">
+    <h3>สารบัญส่วนนี้</h3>
+    <ol>
+      <li><a href="#sc-1">Service Center (ASC) คืออะไร</a></li>
+      <li><a href="#sc-2">od19_sc_core — เอนจินกลาง 5 มิติ</a></li>
+      <li><a href="#sc-3">od19_sc_designer — หน้าจอออกแบบ</a></li>
+      <li><a href="#sc-4">เทมเพลตแผนกสำเร็จรูป (TA · SD · ISO · HR · Finance)</a></li>
+      <li><a href="#sc-5">od19_sc_portal — พอร์ทัลบริการ และการ์ด KPI</a></li>
+      <li><a href="#sc-6">ทะเบียน TA Asset Register (od19_ta_asset · od19_ta_service)</a></li>
+      <li><a href="#sc-7">สิทธิ์การใช้งาน และเริ่มต้นใช้งานอย่างรวดเร็ว</a></li>
+    </ol>
+  </nav>
+
+  <div class="handoff in">
+    <p class="hd-head">⬅️ ส่วนนี้รับต่อมาจาก <span class="hd-tag">handoff · in</span></p>
+    <div class="hd-flow">
+      <a href="#service">ส่วนที่ 11 · บริการและหลังการขาย</a><span class="hd-arrow">→</span>
+      <strong>ส่วนนี้ (ส่วนที่ 19)</strong>
+    </div>
+    <p class="hd-note">เมื่อต้องการให้แต่ละแผนก (TA/SD/ISO/HR/Finance) มีหน้าจอติดตามงานบริการของตัวเอง จึงเปิดใช้ Service Center เพื่อจัดเมนู ฟิลด์ และสูตรภาระงานให้เหมาะกับแต่ละแผนก</p>
+  </div>
+
+  <div class="handoff out">
+    <p class="hd-head">➡️ ส่วนนี้ส่งต่อไปยัง <span class="hd-tag">handoff · out</span></p>
+    <div class="hd-flow">
+      <strong>ส่วนนี้ (ส่วนที่ 19)</strong><span class="hd-arrow">→</span>
+      <a href="#security">ส่วนที่ 17 · สิทธิ์และการอนุมัติ</a>
+      <a href="#settings">ส่วนที่ 18 · การตั้งค่า</a>
+    </div>
+    <p class="hd-note">กำหนดผู้ใช้เข้ากลุ่ม <b>Designer</b> เพื่อให้จัดการเทมเพลตได้ และตรวจบทบาท/กลุ่มสิทธิ์ที่เกี่ยวข้องในส่วนที่ 17</p>
+  </div>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-1"><span class="mtag">overview</span> Service Center (ASC) คืออะไร</h3>
+  <p>
+    <b>ASC (AutoInfo Service Center)</b> เป็นแนวคิด “<b>ปรับแต่งเป็นข้อมูล ไม่ใช่โค้ด</b>” — คือแทนที่จะแก้โปรแกรม
+    เพื่อเพิ่มเมนู เพิ่มฟิลด์ เปลี่ยนสี หรือใส่สูตรคำนวณ ผู้ดูแลระบบจะ<b>สร้าง/แก้ข้อมูล</b>ในหน้าจอ
+    แล้วกด <b>Apply</b> ให้ระบบสร้างเมนูและฟิลด์จริงให้อัตโนมัติ (และย้อนกลับได้ด้วย <b>Rollback</b>)
+  </p>
+
+  <h4>ปรับได้ 5 มิติ</h4>
+  <div class="grid two">
+    <div class="tile"><div class="t">🧭 มิติที่ 1 · เมนู (Menu)</div><p>กำหนดโครงเมนู กลุ่มงาน และหน้าต่าง (window) ที่เปิด ผ่าน “โหนดเมนู”</p></div>
+    <div class="tile"><div class="t">🏷️ มิติที่ 2 · ฟิลด์/Label (Field)</div><p>สร้างฟิลด์ใหม่บนโมเดลมาตรฐาน หรือเปลี่ยนชื่อ/ป้าย (Label) ของฟิลด์เดิม</p></div>
+    <div class="tile"><div class="t">🎨 มิติที่ 3 · ดีไซน์ (Design)</div><p>กำหนดตัวแปรสี/ธีม (Design Token) ให้แต่ละแผนกมีเอกลักษณ์ของตัวเอง</p></div>
+    <div class="tile"><div class="t">🧮 มิติที่ 4 · สูตร (Formula)</div><p>ใส่สูตรคำนวณ/กฎบนฟิลด์ — ทำงานตอนบันทึก (on write) หรือตามรอบเวลา (cron)</p></div>
+    <div class="tile"><div class="t">🔌 มิติที่ 5 · การเชื่อมต่อ (Integration)</div><p>ตั้งจุดเชื่อมต่อ API ภายนอก ทั้งส่งออก (outbound) และรับเข้า (inbound)</p></div>
+    <div class="tile"><div class="t">🕘 เสริม · ประวัติเวอร์ชัน (Revision)</div><p>เก็บสแนปช็อตก่อน Apply ทุกครั้ง และกู้คืน (Restore) ได้</p></div>
+  </div>
+
+  <div class="callout note">
+    <strong>ระบบนี้มี 2 แอปที่แยกจากกัน:</strong>
+    <ul>
+      <li><b>Service Center</b> — แอปหลักจากโมดูล <code>od19_sc_core</code> (ทำหน้าที่รวมเมนูของทุกแผนกไว้ใต้รากเดียว)</li>
+      <li><b>TA Asset Register</b> — แอปอิสระจากโมดูล <code>od19_ta_asset</code> (ทะเบียนอุปกรณ์ ATG — ดูหัวข้อ 6)</li>
+    </ul>
+  </div>
+
+  <h4>โครงสร้างเมนูของแอป Service Center</h4>
+  <p>เมนูรากชื่อ <b>Service Center</b> รวมเมนูทั้งหมดไว้ในที่เดียว โดยมีทั้งเมนูสำหรับ <b>ผู้ดูแล/ดีไซเนอร์</b> และเมนู <b>แผนก</b>ที่สร้างจากเทมเพลต:</p>
+  <ul>
+    <li><b>ระดับผู้ดูแล (เห็นเฉพาะกลุ่ม Designer):</b> Designer · Designed Templates · Formulas · Integrations · Revisions · Portal Pages · KPI Cards</li>
+    <li><b>ระดับแผนก (สร้างอัตโนมัติเมื่อ Apply เทมเพลต):</b> TA · SD · ISO · HR · Finance — แต่ละแผนกมีเมนูย่อยของงานติดตามของตัวเอง</li>
+  </ul>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-2"><span class="mtag">od19_sc_core</span> เอนจินกลาง 5 มิติ</h3>
+  <p>
+    <code>od19_sc_core</code> เป็นหัวใจของ ASC — จัดเก็บคำจำกัดความทั้งหมด (เมนู ฟิลด์ ดีไซน์ สูตร และการเชื่อมต่อ)
+    เป็นข้อมูลในโมเดลของตัวเอง แล้วค่อย “สร้างของจริง” (materialize) ลงระบบเมื่อกด Apply
+  </p>
+
+  <h4>โมเดลหลัก</h4>
+  <table>
+    <thead><tr><th>โมเดล</th><th>ใช้ทำอะไร</th><th>ฟิลด์/ปุ่มสำคัญ</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>od19.sc.template</code><br><span class="footnote">Designed Template</span></td>
+        <td>หัวเทมเพลตที่รวม 5 มิติไว้ด้วยกัน (โค้ด · แผนก · หัวเรื่อง/คำโปรย)</td>
+        <td><span class="pill">Name</span> · <span class="pill">Code</span> · <span class="pill">Department</span> · <span class="pill">Header Title</span> · ปุ่ม <span class="badge b-blue">Preview</span> <span class="badge b-blue">Apply</span> <span class="badge b-gray">Rollback</span></td>
+      </tr>
+      <tr>
+        <td><code>od19.sc.menu.node</code></td>
+        <td>โหนดเมนูในโครงสร้าง (กลุ่ม/หน้าต่าง/ลิงก์/ไคลเอนต์) ที่จะกลายเป็นเมนูจริง</td>
+        <td><span class="pill">Name</span> · <span class="pill">Parent</span> · <span class="pill">Menu Type</span> · <span class="pill">Target Model</span> · <span class="pill">Sequence</span></td>
+      </tr>
+      <tr>
+        <td><code>od19.sc.field.def</code></td>
+        <td>นิยามฟิลด์ — สร้างฟิลด์ใหม่ หรือแก้ป้ายชื่อ (Label) ของฟิลด์เดิม</td>
+        <td><span class="pill">Mode</span> (create/existing) · <span class="pill">Target Model</span> · <span class="pill">Field Description</span> · <span class="pill">Type</span> · <span class="pill">Required</span></td>
+      </tr>
+      <tr>
+        <td><code>od19.sc.design.token</code></td>
+        <td>ตัวแปร CSS (ดีไซน์) เช่น สีหลัก/สีเน้น ของแต่ละแผนก</td>
+        <td><span class="pill">Key</span> · <span class="pill">Value</span> · <span class="pill">Sequence</span></td>
+      </tr>
+      <tr>
+        <td><code>od19.sc.formula</code></td>
+        <td>สูตร/กฎคำนวณบนฟิลด์เป้าหมาย</td>
+        <td><span class="pill">Target Model/Field</span> · <span class="pill">Expression</span> · <span class="pill">Trigger</span> (on write / cron) · ปุ่ม <span class="badge b-blue">Test</span></td>
+      </tr>
+      <tr>
+        <td><code>od19.sc.integration.endpoint</code></td>
+        <td>จุดเชื่อมต่อระบบภายนอก</td>
+        <td><span class="pill">Direction</span> (outbound/inbound) · <span class="pill">URL</span> · <span class="pill">Method</span> · <span class="pill">Schedule</span> · ปุ่ม <span class="badge b-blue">Test Connection</span> <span class="badge b-blue">Run Now</span></td>
+      </tr>
+      <tr>
+        <td><code>od19.sc.revision</code></td>
+        <td>สแนปช็อตของระบบ ณ ก่อน Apply เพื่อกู้คืนภายหลัง</td>
+        <td><span class="pill">Name</span> · <span class="pill">Snapshot</span> · <span class="pill">Note</span> · ปุ่ม <span class="badge b-gray">Restore</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>เมนู (ระดับผู้ดูแล)</h4>
+  <table>
+    <thead><tr><th>เมนู</th><th>โมเดลที่เปิด</th><th>กลุ่มที่เห็น</th></tr></thead>
+    <tbody>
+      <tr><td><span class="path">Service Center › Designed Templates</span></td><td><code>od19.sc.template</code></td><td>Designer</td></tr>
+      <tr><td><span class="path">Service Center › Formulas</span></td><td><code>od19.sc.formula</code></td><td>Designer</td></tr>
+      <tr><td><span class="path">Service Center › Integrations</span></td><td><code>od19.sc.integration.endpoint</code></td><td>Designer</td></tr>
+      <tr><td><span class="path">Service Center › Revisions</span></td><td><code>od19.sc.revision</code></td><td>Designer</td></tr>
+    </tbody>
+  </table>
+
+  <h4>วงจรการปรับแต่ง (ออกแบบ → ใช้งาน)</h4>
+  <div class="flow">
+    <span class="stp">ออกแบบเทมเพลต</span><span class="arrow">→</span>
+    <span class="stp">Preview</span><span class="arrow">→</span>
+    <span class="stp">Apply (เก็บ Revision อัตโนมัติ)</span><span class="arrow">→</span>
+    <span class="stp">ใช้งานจริง</span><span class="arrow">→</span>
+    <span class="stp">Rollback (ถ้าต้องย้อน)</span>
+  </div>
+  <div class="callout tip">
+    <strong>เคล็ดลับ:</strong> ทดลองด้วย <b>Preview</b> ก่อนกด <b>Apply</b> ทุกครั้ง — ระบบจะเก็บ <b>Revision</b> ให้เองโดยอัตโนมัติ
+    จึงย้อนคืนได้เสมอหากผลลัพธ์ไม่เป็นไปตามต้องการ
+  </div>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-3"><span class="mtag">od19_sc_designer</span> หน้าจอออกแบบ (Designer)</h3>
+  <p>
+    <code>od19_sc_designer</code> เป็นหน้าจอแบบเว็บ (OWL) สำหรับ<b>ออกแบบทุกมิติในที่เดียว</b>
+    มีปุ่ม <b>Preview / Apply / Rollback</b>, ปุ่ม<b>ทดสอบสูตร</b> และปุ่ม<b>ทดสอบการเชื่อมต่อ</b>ในตัว
+    โดยทำงานผ่านตัวเชื่อม RPC (<code>od19.sc.designer</code>) ที่คุยกับโมเดลเอนจิน 5 มิติของ <code>od19_sc_core</code>
+  </p>
+  <h4>เมนู</h4>
+  <p><span class="path">Service Center › Designer</span> (เห็นเฉพาะกลุ่ม <b>Designer</b>)</p>
+  <table>
+    <thead><tr><th>ความสามารถ</th><th>รายละเอียด</th></tr></thead>
+    <tbody>
+      <tr><td>จัดการ 5 มิติ</td><td>แก้เมนู · ฟิลด์/Label · ดีไซน์ · สูตร · การเชื่อมต่อ ผ่านหน้าจอเดียว</td></tr>
+      <tr><td>Preview / Apply / Rollback</td><td>ดูตัวอย่างก่อนใช้จริง · สร้างของจริง · ย้อนคืนจาก Revision</td></tr>
+      <tr><td>ทดสอบสูตร</td><td>ตรวจผลลัพธ์ของสูตรก่อนนำไปใช้จริง</td></tr>
+      <tr><td>ทดสอบการเชื่อมต่อ</td><td>ยิงทดสอบจุดเชื่อมต่อ API ว่าตอบสนองถูกต้อง</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <strong>ข้อควรระวัง:</strong> การ <b>Apply</b> จะสร้างเมนูและฟิลด์จริงลงฐานข้อมูล ควรทดลองใน Pre-UAT (pdev/puat)
+    ก่อนเสมอ และ<a href="#settings">สำรองฐานข้อมูล</a>ตามนโยบายก่อนอัปเดต
+  </div>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-4"><span class="mtag">od19_sc_ta · od19_sc_sd · od19_sc_iso · od19_sc_hr · od19_sc_finance</span> เทมเพลตแผนกสำเร็จรูป</h3>
+  <p>
+    ASC มาพร้อม<b>เทมเพลตแผนก</b> 5 ชุด ที่เตรียมเมนู ฟิลด์ สี ธีม และสูตรไว้ให้แล้ว
+    เมื่อกด <b>Apply</b> ระบบจะสร้างเมนูระดับแผนกใต้ราก <b>Service Center</b> ให้อัตโนมัติ (ตามชื่อแผนก)
+    แล้วติดตั้งเมนูย่อยทั้งหมดของแผนกนั้น
+  </p>
+
+  <table>
+    <thead><tr><th>รหัส</th><th>แผนก</th><th>โมดูล</th><th>โมเดลเอกสารหลัก</th><th>ชื่อหัวเรื่อง (Header)</th></tr></thead>
+    <tbody>
+      <tr><td><code>TA-01</code></td><td>TA</td><td><code>od19_sc_ta</code></td><td><code>maintenance.equipment</code> · <code>maintenance.request</code></td><td>TA Service &amp; Equipment Workload Monitoring</td></tr>
+      <tr><td><code>SD-02</code></td><td>SD</td><td><code>od19_sc_sd</code></td><td><code>helpdesk.ticket</code> · <code>helpdesk.ticket.team</code></td><td>SD Service Desk &amp; Ticket Resolution Monitoring</td></tr>
+      <tr><td><code>ISO-03</code></td><td>ISO</td><td><code>od19_sc_iso</code></td><td><code>od19.iso.document</code> · <code>od19.iso.standard</code></td><td>ISO Document Control &amp; Compliance Monitoring</td></tr>
+      <tr><td><code>HR-04</code></td><td>HR</td><td><code>od19_sc_hr</code></td><td><code>hr.employee</code> · <code>hr.department</code></td><td>HR Service Desk &amp; Workforce Analytics</td></tr>
+      <tr><td><code>FIN-05</code></td><td>Finance</td><td><code>od19_sc_finance</code></td><td><code>account.move</code> · <code>account.journal</code></td><td>Finance Service Desk &amp; Accounting Analytics</td></tr>
+    </tbody>
+  </table>
+
+  <h4>เมนูย่อยมาตรฐานของแต่ละแผนก</h4>
+  <p>เทมเพลตทุกชุดสร้างเมนูย่อยในรูปแบบเดียวกัน คือ <b>ศูนย์งานบริการ (Service Desk)</b> และ <b>ศูนย์ติดตาม (Monitoring)</b>:</p>
+  <table>
+    <thead><tr><th>แผนก</th><th>กลุ่มเมนูที่ 1 — Service Desk</th><th>กลุ่มเมนูที่ 2 — Monitoring</th></tr></thead>
+    <tbody>
+      <tr><td>TA</td><td>Equipment Register · Service Requests · Equipment Categories</td><td>All Service Requests · Customers (Workload Monitoring)</td></tr>
+      <tr><td>SD</td><td>Tickets · Teams · Categories</td><td>All Tickets · Customers (Resolution Monitoring)</td></tr>
+      <tr><td>ISO</td><td>Controlled Documents · Document Categories · ISO Standards</td><td>All Documents · Departments (Compliance Monitoring)</td></tr>
+      <tr><td>HR</td><td>Employees · Departments · Job Positions</td><td>All Employees · Department Analysis (Workforce Analytics)</td></tr>
+      <tr><td>Finance</td><td>Customer Invoices · Vendor Bills · Journals</td><td>All Entries · Payment Analysis (Accounting Analytics)</td></tr>
+    </tbody>
+  </table>
+
+  <h4>ตัวอย่างสิ่งที่แต่ละเทมเพลตเพิ่มให้</h4>
+  <table>
+    <thead><tr><th>แผนก</th><th>ฟิลด์ที่เพิ่ม (ตัวอย่าง)</th><th>สูตรที่ให้มา (ตัวอย่าง)</th></tr></thead>
+    <tbody>
+      <tr><td>TA</td><td>รหัสสินทรัพย์ · เขตบริการ · ระดับความสำคัญ · ช่องทางรับแจ้ง · ชั่วโมง SLA · คะแนนภาระงาน</td><td>คะแนนภาระงาน = ค่าความสำคัญ + 1 + (ชั่วโมงงาน ÷ 8)</td></tr>
+      <tr><td>SD</td><td>ชั่วโมง SLA · ระดับการยกระดับ (Level 1–3) · สาเหตุราก (process/system/human/hardware/external) · คะแนนการแก้ไข</td><td>คะแนนการแก้ไข = ค่าความสำคัญ × 10 + 5 (ถ้าปิดงานแล้ว)</td></tr>
+      <tr><td>ISO</td><td>คะแนนการตรวจทานเอกสาร · ระดับความเสี่ยง · ธงความสอดคล้อง · วันตรวจสอบครั้งถัดไป</td><td>คะแนนตรวจทาน · ป้ายชื่อเอกสาร = รหัส | สถานะ</td></tr>
+      <tr><td>HR</td><td>คะแนนบริการพนักงาน · ขั้นตอนรับพนักงานใหม่ · สิทธิ์รับป้ายเครื่องหมาย · วันทบทวนครั้งถัดไป</td><td>คะแนนบริการ · ป้ายชื่อ = ชื่อ | แผนก</td></tr>
+      <tr><td>Finance</td><td>คะแนนบริการการเงิน · ขั้นตอนอนุมัติเอกสาร · สถานะกระทบยอด · วันทบทวน · ศูนย์ต้นทุนบนสมุดรายวัน</td><td>คะแนนบริการ · ป้ายชื่อ = เลขที่ | คู่ค้า</td></tr>
+    </tbody>
+  </table>
+  <p class="footnote">
+    เทมเพลตทุกชุดยังเตรียม <b>ดีไซน์โทนสี</b> (Design Token) และ <b>จุดเชื่อมต่อ API ภายนอก</b> ตัวอย่างไว้ให้ด้วย
+    (เช่น “Legacy API — Snapshot” สำหรับส่งข้อมูลออก และ “Inbound Webhook” สำหรับรับข้อมูลเข้า)
+  </p>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-5"><span class="mtag">od19_sc_portal</span> พอร์ทัลบริการ และการ์ด KPI</h3>
+  <p>
+    <code>od19_sc_portal</code> ต่อยอด Service Center ให้มี <b>หน้าพอร์ทัล</b> (สำหรับลูกค้า/พนักงานดูแบบ self-service)
+    และ <b>การ์ด KPI</b> ที่ดึงตัวเลขจากเอกสารจริงมาแสดงแบบสรุป
+  </p>
+  <table>
+    <thead><tr><th>โมเดล</th><th>ใช้ทำอะไร</th><th>ฟิลด์สำคัญ</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>od19.sc.portal.page</code></td>
+        <td>หน้าพอร์ทัลที่ผูกกับเทมเพลต และผู้ที่เข้าได้</td>
+        <td><span class="pill">Name</span> · <span class="pill">Template</span> · <span class="pill">Intro</span> · <span class="pill">Published</span> · <span class="pill">Allowed Groups</span></td>
+      </tr>
+      <tr>
+        <td><code>od19.sc.portal.kpi</code></td>
+        <td>การ์ด KPI ที่สรุปตัวเลขจากโมเดลเป้าหมาย</td>
+        <td><span class="pill">Target Model</span> · <span class="pill">Filter (Domain)</span> · <span class="pill">Aggregate</span> (count/sum/avg/min/max) · <span class="pill">Measure Field</span> · <span class="pill">Unit</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <h4>เมนูและเส้นทาง</h4>
+  <ul>
+    <li><span class="path">Service Center › Portal Pages</span> — จัดการหน้าพอร์ทัล (กลุ่ม Designer)</li>
+    <li><span class="path">Service Center › KPI Cards</span> — จัดการการ์ด KPI (กลุ่ม Designer)</li>
+    <li>พอร์ทัลที่ผู้ใช้เข้าดู: <code>/my/service-center</code> (รายการหน้า) และ <code>/my/service-center/&lt;id&gt;</code> (หน้ารายละเอียด)</li>
+  </ul>
+  <div class="callout note">
+    การมองเห็นหน้าพอร์ทัลถูกคุมด้วย <span class="pill">Allowed Groups</span> — ถ้าเว้นว่างไว้ ผู้ใช้ทุกคนจะเห็นหน้านั้นได้
+  </div>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-6"><span class="mtag">od19_ta_asset · od19_ta_service</span> ทะเบียน TA Asset Register</h3>
+  <p>
+    <b>TA Asset Register</b> เป็น<b>แอปแยกต่างหาก</b> (เมนูรากชื่อ “TA Asset Register”) สำหรับทะเบียนอุปกรณ์วัดระดับของเหลว (ATG)
+    โดย<b>ไม่สร้างทะเบียนซ้ำ</b> แต่ต่อยอดบนโมเดลมาตรฐาน (อุปกรณ์/คู่ค้า/ตั๋วงาน) — ใช้คู่กับงานบริการ ATG (PM/CM)
+  </p>
+
+  <h4>เมนูหลัก</h4>
+  <table>
+    <thead><tr><th>เมนู</th><th>ใช้ทำอะไร</th></tr></thead>
+    <tbody>
+      <tr><td><span class="path">TA Asset Register › Plants &amp; Tanks</span></td><td>ทะเบียนไซต์/คลังของลูกค้า และถังภายในไซต์</td></tr>
+      <tr><td><span class="path">TA Asset Register › ATG Equipment</span></td><td>ทะเบียนอุปกรณ์ ATG (ต่อยอดจากอุปกรณ์มาตรฐาน)</td></tr>
+      <tr><td><span class="path">TA Asset Register › TA Companies</span></td><td>ทะเบียนบริษัทลูกค้า TA (พร้อมบทบาท/อุตสาหกรรม)</td></tr>
+      <tr><td><span class="path">TA Asset Register › Service</span></td><td>ตั๋วงานบริการ ATG (Service Tickets) และ “งานของฉัน”</td></tr>
+    </tbody>
+  </table>
+
+  <h4>ข้อมูลที่เก็บ (สรุป)</h4>
+  <table>
+    <thead><tr><th>โมเดล</th><th>ข้อมูลสำคัญ</th></tr></thead>
+    <tbody>
+      <tr><td>ไซต์/คลัง (<code>od19.ta.plant</code>)</td><td>ชื่อ/รหัสไซต์ · เจ้าของ (บริษัท) · จังหวัด · ที่อยู่ · พิกัด · ข้อกำหนดการเข้า · ซอฟต์แวร์/เวอร์ชันระบบเดิม · ชื่อพ้อง (สำหรับจับคู่ข้อมูลเก่า) · ปุ่มดูถัง/ดูอุปกรณ์</td></tr>
+      <tr><td>ถัง (<code>od19.ta.tank</code>)</td><td>ป้ายถัง (Tag) · พื้นที่ (Movement/Offsite/LORRY/C-COT/UTILITY/Other) · ประเภทถัง · สินค้า · ความสูง (มม.) · มี stilling well หรือไม่</td></tr>
+      <tr><td>อุปกรณ์ ATG (ต่อยอด <code>maintenance.equipment</code>)</td><td>ไซต์/ถังที่ติดตั้ง · แหล่งที่มา (จัดหา/ของบุคคลที่สาม) · สถานะ (In Service/Spare/Under Repair/Scrapped) · หน้าที่ · วันที่ติดตั้ง/ถอด · รุ่น · ออปชัน (แรงดันตั้ง/สัญญาณเตือน/SIL 4–20 mA ฯลฯ)</td></tr>
+      <tr><td>บริษัทลูกค้า (ต่อยอด <code>res.partner</code>)</td><td>ประเภทบริษัท (End User/Contractor/Distributor/EPC/Other) · กลุ่มอุตสาหกรรม (Refinery/Petrochem/Terminal/Fuel Marketing/LPG/… ) · รหัสอ้างอิงในระบบเดิม</td></tr>
+      <tr><td>ตั๋วงานบริการ (ต่อยอด <code>helpdesk.ticket</code>)</td><td>ไซต์/ถัง/อุปกรณ์ที่เกี่ยวข้อง · ประเภทงาน (PM/CM/Installation/Calibration/Inspection/Event) · วันที่ทำงาน · สรุปงาน</td></tr>
+    </tbody>
+  </table>
+  <div class="callout tip">
+    ในหน้าฟอร์มของไซต์ ถัง และอุปกรณ์ จะมี<b>ปุ่มลัด (Smart Button) “Tickets”</b> ให้เปิดดูประวัติงานบริการที่ผูกกับรายการนั้นได้ทันที
+  </div>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-7">สิทธิ์การใช้งาน และเริ่มต้นใช้งานอย่างรวดเร็ว</h3>
+  <h4>กลุ่มสิทธิ์ที่เกี่ยวข้อง</h4>
+  <table>
+    <thead><tr><th>โมดูล</th><th>กลุ่ม</th><th>ทำอะไรได้</th></tr></thead>
+    <tbody>
+      <tr><td><code>od19_sc_core</code></td><td><span class="badge b-blue">Designer</span> (<code>group_sc_designer</code>)</td><td>สร้าง/แก้ไข/ลบ เทมเพลต เมนู ฟิลด์ ดีไซน์ สูตร และการเชื่อมต่อ</td></tr>
+      <tr><td><code>od19_ta_asset</code></td><td><span class="badge b-blue">TA User</span> (<code>group_od19_ta_user</code>)</td><td>ดู/เพิ่ม/แก้ไข ไซต์ · ถัง · อุปกรณ์ (ลบไม่ได้)</td></tr>
+      <tr><td><code>od19_ta_asset</code></td><td><span class="badge b-green">TA Manager</span> (<code>group_od19_ta_manager</code>)</td><td>ทำได้ทั้งหมด รวมถึงลบข้อมูล</td></tr>
+      <tr><td><code>od19_ta_service</code></td><td><span class="badge b-blue">TA Service User</span> (<code>group_od19_ta_service</code>)</td><td>บันทึก/ติดตามงานบริการ ATG (รวมสิทธิ์ TA User + Helpdesk User)</td></tr>
+    </tbody>
+  </table>
+  <p class="footnote">ผู้ใช้ทั่วไป (<code>base.group_user</code>) จะ<b>อ่านได้อย่างเดียว</b>ในโมเดลของ Service Center — การแก้ไขต้องอยู่ในกลุ่ม Designer</p>
+
+  <h4>เริ่มต้นใช้งานอย่างรวดเร็ว (5 ขั้น)</h4>
+  <ol class="steps">
+    <li><span class="stitle">เข้าแอป Service Center</span>
+      กดไอคอนแอป <b>Service Center</b> จาก App Switcher (มุมซ้ายบน)</li>
+    <li><span class="stitle">เปิดหน้าจอ Designer</span>
+      ไปที่ <span class="path">Service Center › Designer</span> (ต้องมีสิทธิ์กลุ่ม Designer)</li>
+    <li><span class="stitle">เลือก/ปรับเทมเพลตแผนก</span>
+      เลือกเทมเพลตของแผนกที่ต้องการ (TA/SD/ISO/HR/Finance) แล้วปรับเมนู ฟิลด์ สี และสูตรตามต้องการ</li>
+    <li><span class="stitle">กด Preview แล้วกด Apply</span>
+      ตรวจตัวอย่างก่อน — เมื่อพอใจจึงกด <b>Apply</b> ระบบจะสร้างเมนูและฟิลด์จริง และเก็บ <b>Revision</b> ให้อัตโนมัติ</li>
+    <li><span class="stitle">กำหนดสิทธิ์และเปิดพอร์ทัล (ถ้าต้องการ)</span>
+      มอบหมายผู้ใช้เข้ากลุ่มที่เกี่ยวข้อง (ส่วนที่ 17) และตั้ง <span class="path">Portal Pages</span> + <span class="path">KPI Cards</span> เพื่อเปิดพอร์ทัลบริการ</li>
+  </ol>
+
+  <div class="callout warn">
+    <strong>ข้อควรระวัง:</strong> เทมเพลตแผนกจะสร้าง<b>เมนูจริง</b>ในระบบเมื่อกด Apply เท่านั้น (ก่อน Apply จะเป็นเพียงข้อมูล)
+    — และหากต้องการย้อนกลับ ให้ใช้ <b>Rollback</b> จากเมนู <span class="path">Revisions</span>
+  </div>
+  <div class="callout note">
+    หากไม่เห็นเมนู Service Center หรือเมนูแผนก ให้ตรวจว่า (1) ได้<b>ติดตั้งโมดูล</b>ที่เกี่ยวข้องแล้ว และ (2) บัญชีผู้ใช้อยู่<b>กลุ่ม Designer</b> (สำหรับเมนูผู้ดูแล) หรือได้ Apply เทมเพลตแผนกนั้นแล้ว (สำหรับเมนูแผนก)
+  </div>
+
+</section>
+
+
   </div><!-- /.body -->
 
   <footer class="doc-footer">
-    <p><strong>คู่มือการใช้งานระบบ Odoo 19 — AutoInfo ERP ฉบับเต็ม</strong> · v1.0</p>
-    <p>จัดทำสำหรับการใช้งานภายใน · อ้างอิงจากโมดูลจริงใน <code>custom_addons/</code> (od19_*) · สร้างเมื่อ 2026-11-23</p>
+    <p><strong>คู่มือการใช้งานระบบ Odoo 19 — AutoInfo ERP ฉบับเต็ม</strong> · v1.1</p>
+    <p>จัดทำสำหรับการใช้งานภายใน · อ้างอิงจากโมดูลจริงใน <code>custom_addons/</code> (od19_*) · ปรับปรุงล่าสุด 7 ธ.ค. 2569 (2026-12-07)</p>
     <p class="footnote">เอกสารนี้สร้างจากระบบจริง ณ วันที่ระบุ — หากโมดูลมีการแก้ไข ควรอัปเดตส่วนที่เกี่ยวข้องใน <code>docs/od19_user_guide/parts/</code> แล้ว build ใหม่</p>
   </footer>
 </article>

@@ -105,6 +105,21 @@ def main():
         [], ['code', 'account_type', 'name'])
     type_by_code = {a['code']: a['account_type'] for a in od19_accs}
 
+    # ---- กรอง "ข้อมูลปน" (stray moves ที่ไม่ใช่ข้อมูล replicate) ----------
+    # ข้อมูล replicate ทุกใบผูก External ID __import15__.account_move.<TAG>_<id>
+    # ส่วน move ที่ลง DB ตรง ๆ (manual/test หลัง replicate) จะไม่มี External ID
+    # จึงตัดออก เพื่อเทียบ "ข้อมูล replicate ล้วน" กับ od15 ได้ตรงจริง (read-only)
+    imp_move_ids = set(r['res_id'] for r in env['ir.model.data'].search_read(  # noqa: F821
+        [('module', '=', '__import15__'), ('model', '=', 'account.move')], ['res_id']))
+    rng_move_ids = set(env['account.move'].search([  # noqa: F821
+        ('state', '=', 'posted'), ('date', '>=', D1), ('date', '<=', D2)]).ids)
+    stray_ids = sorted(rng_move_ids - imp_move_ids)
+    if stray_ids:
+        common.log("   [กรอง] พบ move ที่ไม่ใช่ข้อมูล replicate %d ใบ (id %s..%s) — ตัดออกจาก parity"
+                   % (len(stray_ids), stray_ids[0], stray_ids[-1]))
+    else:
+        common.log("   [กรอง] ไม่พบ move ที่ไม่ใช่ข้อมูล replicate — ใช้ข้อมูลทั้งหมด")
+
     # ---- 1) NET ต่อบัญชี -------------------------------------------------
     # od15 -> (od19 code) -> [dr, cr]
     exp = {}
@@ -121,7 +136,8 @@ def main():
 
     # od19
     recs = env['account.move.line'].search_read(  # noqa: F821
-        [('parent_state', '=', 'posted'), ('date', '>=', D1), ('date', '<=', D2)],
+        [('parent_state', '=', 'posted'), ('date', '>=', D1), ('date', '<=', D2),
+         ('move_id', 'not in', stray_ids)],
         ['account_id', 'debit', 'credit'])
     acc_ids = set(r['account_id'][0] for r in recs if r['account_id'])
     code_by_id = {a['id']: a['code'] for a in env['account.account'].browse(  # noqa: F821
@@ -194,7 +210,7 @@ def main():
     p_got = {}
     for r in env['account.move.line'].search_read(  # noqa: F821
             [('parent_state', '=', 'posted'), ('date', '>=', D1), ('date', '<=', D2),
-             ('account_id', 'in', ar_ap_ids)],
+             ('account_id', 'in', ar_ap_ids), ('move_id', 'not in', stray_ids)],
             ['partner_id', 'debit', 'credit']):
         key = (r['partner_id'][1] if r['partner_id'] else '(ไม่มีคู่ค้า)').strip()
         p_got[key] = p_got.get(key, 0.0) + (float(r['debit'] or 0.0) - float(r['credit'] or 0.0))

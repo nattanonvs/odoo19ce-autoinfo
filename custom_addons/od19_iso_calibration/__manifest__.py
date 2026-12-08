@@ -5,7 +5,7 @@
     "summary": "ISO 9001 / ISO 14001 Calibration and Monitoring Equipment Control",
     "author": "TRAE",
     "license": "LGPL-3",
-    "depends": ["od19_iso_document_control", "hr", "maintenance", "od19_security_roles"],
+    "depends": ["od19_iso_document_control", "hr", "maintenance", "od19_security_roles", "od19_validation"],
     "data": [
         "security/ir.model.access.csv",
         "security/od19_department_rule.xml",

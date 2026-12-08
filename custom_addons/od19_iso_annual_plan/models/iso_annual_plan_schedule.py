@@ -192,13 +192,13 @@ class IsoAnnualPlanSchedule(models.Model):
     def _notify_due(self, threshold, days_left):
         """Create the reminder for a schedule approaching its planned date."""
         self.ensure_one()
-        tag = _("แผนงาน ISO ใกล้ถึงกำหนด (ล่วงหน้า %s วัน)") % threshold
+        tag = _("ISO plan due soon (%s days ahead)") % threshold
         summary = "%s: %s" % (tag, self.display_name)
         if self._has_open_activity(summary):
             return
         note = _(
-            "กิจกรรม '%(activity)s' (%(month)s) กำหนดดำเนินการภายใน %(days)s วัน "
-            "(วันที่ตามแผน: %(date)s) ผู้รับผิดชอบ: %(user)s"
+            "Activity '%(activity)s' (%(month)s) is due within %(days)s day(s) "
+            "(planned date: %(date)s). Responsible: %(user)s"
         ) % {
             "activity": self.line_id.name,
             "month": MONTH_THAI.get(self.month, ""),
@@ -215,13 +215,13 @@ class IsoAnnualPlanSchedule(models.Model):
     def _notify_overdue(self, overdue_days):
         """Create the reminder for a schedule that is past its planned date."""
         self.ensure_one()
-        tag = _("แผนงาน ISO เลยกำหนด")
+        tag = _("ISO plan overdue")
         summary = "%s: %s" % (tag, self.display_name)
         if self._has_open_activity(summary):
             return
         note = _(
-            "กิจกรรม '%(activity)s' (%(month)s) เลยกำหนดมาแล้ว %(days)s วัน "
-            "(วันที่ตามแผน: %(date)s) ผู้รับผิดชอบ: %(user)s"
+            "Activity '%(activity)s' (%(month)s) is %(days)s day(s) overdue "
+            "(planned date: %(date)s). Responsible: %(user)s"
         ) % {
             "activity": self.line_id.name,
             "month": MONTH_THAI.get(self.month, ""),

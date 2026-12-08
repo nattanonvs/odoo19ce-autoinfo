@@ -2,7 +2,7 @@
 {
     "name": "OD19 Service Center — Template 02 (SD)",
     "author": "OD19",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Services/Service Center",
     "summary": "เทมเพลต 02 (แผนก SD): SD Service Desk & Ticket Resolution Monitoring — "
     "เมนู · ฟิลด์ · ธีม · สูตรคุณภาพการแก้ไข · การเชื่อมต่อ สำหรับ Service Center",
@@ -44,4 +44,5 @@ Designed Template ชุดที่สองของแพลตฟอร์�
     "installable": True,
     "application": False,
     "license": "LGPL-3",
+    "icon": "/od19_sc_sd/static/description/icon.svg",
 }
