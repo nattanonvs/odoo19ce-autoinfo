@@ -66,6 +66,23 @@ class TestFieldHints(TransactionCase):
         self.assertIn("required_ux", config)
         self.assertTrue(config["required_ux"])
 
+    def test_config_includes_example_hints(self):
+        """config ต้องมีคีย์ example_hints เพื่อให้ฝั่ง client เปิด/ปิด hint ใต้ช่องได้"""
+        config = self.env["od19.field.hints"]._get_client_config()
+        self.assertIn("example_hints", config)
+        self.assertTrue(config["example_hints"])
+
+    def test_settings_toggle_example_hints(self):
+        settings = self.env["res.config.settings"].create(
+            {"od19_field_hints_example_hints": False}
+        )
+        settings.execute()
+        config = self.env["od19.field.hints"]._get_client_config()
+        self.assertFalse(config["example_hints"])
+        self.env["ir.config_parameter"].sudo().set_param(
+            "od19_field_hints.example_hints", "True"
+        )
+
     def test_settings_toggle_required_ux(self):
         settings = self.env["res.config.settings"].create({"od19_field_hints_required_ux": False})
         settings.execute()
@@ -92,6 +109,13 @@ class TestFieldHints(TransactionCase):
         self.assertIn("required_ux", source)
         self.assertIn("o_od19_fh_req_empty", source)
         self.assertIn("o_od19_fh_lbl_req", source)
+        self.assertIn("o_od19_fh_lbl_empty", source)
+        self.assertIn("o_od19_fh_lbl_ok", source)
+        self.assertIn("o_od19_fh_lbl_opt", source)
+        # save-validation dialog ต้อง patch Record._displayInvalidFieldNotification
+        self.assertIn("_displayInvalidFieldNotification", source)
+        # notebook tab count ต้องมี pageCounts
+        self.assertIn("pageCounts", source)
 
     def test_session_info_contains_field_hints(self):
         """config ต้องถูกส่งไปกับ session_info เพื่อให้ฝั่ง client อ่านได้แบบ synchronous"""

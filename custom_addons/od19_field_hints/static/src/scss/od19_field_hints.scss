@@ -6,96 +6,163 @@
 }
 
 // ==========================================================================
-// Required field UX — สัญญาณภาพสำหรับ "ช่องที่ต้องกรอก"
+// Required field UX (v4) — ตาม mockup od19_form_ux_mockup_v4.html
+//  - ป้าย "บังคับ" ใต้ Field Label 3 สถานะ (เทาแดง / เทาเข้มพื้นเทา / เขียว)
+//  - ป้าย "ไม่บังคับ" สำหรับช่องไม่บังคับ
+//  - ช่องบังคับที่ยังว่าง = เส้นใต้สีแบรนด์ (ไม่มีพื้นเหลือง)
+//  - ตัวบ่งชี้แท็บ = พื้นเทาแดง + ตัวเลขเทาแดง (หายเมื่อกรอกครบ)
+//  - ชิป "จำเป็น n/N" มุมขวาบน
+//  - Save-validation dialog ระบุช่องที่ยังว่าง
 // ==========================================================================
-$od19-fh-brand: #9e2424; // จุดแดงหน้าป้ายช่องบังคับ
-$od19-fh-req: #b45309; // แถบ/โทนช่องบังคับที่ยังว่าง (เหลืองอำพัน)
-$od19-fh-req-soft: #fef6e7;
-$od19-fh-req-line: #f0d4a6;
-$od19-fh-ok: #15803d; // ช่องบังคับที่กรอกแล้ว (เขียว)
+$od19-fh-brand: #9e2424;
+$od19-fh-brand-ink: #7c1c1c;
+$od19-fh-brand-soft: #f7edec;
+$od19-fh-brand-line: #ead6d3;
+$od19-fh-ok: #15803d;
+$od19-fh-ok-soft: #eafaf0;
+$od19-fh-ok-line: #bbe7cb;
 $od19-fh-muted: #9ca3af;
+$od19-fh-ink: #111827;
+$od19-fh-ink-soft: #4b5563;
+$od19-fh-label: #374151;
+$od19-fh-line: #e5e7eb;
+$od19-fh-line-strong: #d1d5db;
+$od19-fh-panel: #f9fafb;
 
-// ---- ป้ายชื่อช่อง ----------------------------------------------------------
-.o_form_label.o_od19_fh_lbl_req::before {
-    content: "\2022"; // •
-    color: $od19-fh-brand;
-    font-weight: 900;
-    font-size: 1.05em;
-    line-height: 1;
-    margin-right: 3px;
-    vertical-align: middle;
+// ---- ป้าย "บังคับ" / "ไม่บังคับ" ใต้ Field Label ------------------------
+// ใช้ ::after เพื่อวางป้ายไว้ใต้ข้อความ label (form_label.xml ไม่มี slot)
+.o_form_label.o_od19_fh_lbl_req,
+.o_form_label.o_od19_fh_lbl_opt {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    line-height: 1.3;
 }
 
-.o_form_label.o_od19_fh_lbl_done::after {
-    content: "\2713"; // ✓
-    color: $od19-fh-ok;
-    font-weight: 700;
-    font-size: 0.85em;
-    margin-left: 5px;
-    vertical-align: middle;
+// ป้าย "บังคับ" / "ไม่บังคับ"
+.o_form_label.o_od19_fh_lbl_req::after,
+.o_form_label.o_od19_fh_lbl_opt::after {
+    content: "บังคับ";
+    align-self: flex-start;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.6;
+    padding: 0 7px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    white-space: nowrap;
 }
 
 .o_form_label.o_od19_fh_lbl_opt::after {
     content: "ไม่บังคับ";
-    display: inline-block;
-    margin-left: 6px;
-    padding: 0 6px;
-    font-size: 0.72em;
     font-weight: 400;
-    line-height: 1.5;
+}
+
+// 3 สถานะของป้าย "บังคับ"
+// (1) ยังไม่กรอก — เทาแดง
+.o_form_label.o_od19_fh_lbl_req.o_od19_fh_lbl_empty::after {
+    color: $od19-fh-brand;
+    background: $od19-fh-brand-soft;
+    border-color: $od19-fh-brand-line;
+}
+
+// (2) มีข้อมูลอยู่แล้วแต่ยังไม่ valid — เทาเข้มพื้นเทา
+.o_form_label.o_od19_fh_lbl_req.o_od19_fh_lbl_data::after {
+    color: $od19-fh-label;
+    background: #f3f4f6;
+    border-color: $od19-fh-line;
+}
+
+// (3) กรอกถูกต้องแล้ว — โทนเขียว
+.o_form_label.o_od19_fh_lbl_req.o_od19_fh_lbl_ok::after {
+    color: $od19-fh-ok;
+    background: $od19-fh-ok-soft;
+    border-color: $od19-fh-ok-line;
+}
+
+// ป้าย "ไม่บังคับ" — เทา
+.o_form_label.o_od19_fh_lbl_opt::after {
     color: $od19-fh-muted;
     background: #f3f4f6;
-    border-radius: 5px;
-    vertical-align: middle;
+    border-color: $od19-fh-line;
 }
 
-// ---- สถานะของช่องบังคับ --------------------------------------------------
-.o_field_widget.o_od19_fh_req_empty,
-.o_field_widget.o_od19_fh_req_filled {
-    position: relative;
-    border-radius: 4px;
-}
-
-.o_field_widget.o_od19_fh_req_empty::before,
-.o_field_widget.o_od19_fh_req_filled::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 3px;
-    bottom: 3px;
-    width: 3px;
-    border-radius: 3px;
-    pointer-events: none;
-}
-
-.o_field_widget.o_od19_fh_req_empty {
-    background-color: $od19-fh-req-soft;
-}
-
-.o_field_widget.o_od19_fh_req_empty::before {
-    background: $od19-fh-req;
-}
-
-// ทำให้ input/select/textarea โปร่งใส เพื่อให้พื้นเหลืองอำพันของช่องแสดงออกมา
+// ---- สถานะของช่องบังคับ (บน .o_field_widget) ----------------------------
+// เฉพาะเส้นใต้สีแบรนด์เมื่อยังว่าง — ไม่มีพื้นเหลือง
 .o_field_widget.o_od19_fh_req_empty input,
 .o_field_widget.o_od19_fh_req_empty select,
 .o_field_widget.o_od19_fh_req_empty textarea,
 .o_field_widget.o_od19_fh_req_empty .o_input {
-    background-color: transparent;
+    box-shadow: inset 0 -2px 0 $od19-fh-brand;
 }
 
-.o_field_widget.o_od19_fh_req_filled::before {
-    background: $od19-fh-ok;
+.o_field_widget.o_od19_fh_req_empty input:focus,
+.o_field_widget.o_od19_fh_req_empty select:focus,
+.o_field_widget.o_od19_fh_req_empty textarea:focus,
+.o_field_widget.o_od19_fh_req_empty .o_input:focus {
+    box-shadow: inset 0 -2px 0 $od19-fh-brand, 0 0 0 3px rgba(158, 36, 36, 0.1);
 }
 
-.o_field_widget.o_od19_fh_req_filled input,
-.o_field_widget.o_od19_fh_req_filled select,
-.o_field_widget.o_od19_fh_req_filled textarea,
-.o_field_widget.o_od19_fh_req_filled .o_input {
-    border-color: #cfead9;
+// Flash highlight เมื่อ jump จาก save-dialog
+.o_field_widget.o_od19_fh_flash input,
+.o_field_widget.o_od19_fh_flash select,
+.o_field_widget.o_od19_fh_flash textarea,
+.o_field_widget.o_od19_fh_flash .o_input {
+    animation: o_od19_fh_flash 1.3s ease-out;
 }
 
-// ---- ชิปความคืบหน้า "จำเป็น n/N" -------------------------------------------
+@keyframes o_od19_fh_flash {
+    0% {
+        box-shadow: 0 0 0 4px rgba(158, 36, 36, 0.28);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(158, 36, 36, 0);
+    }
+}
+
+// ---- ตัวอย่างข้อมูลใต้ช่อง (hint) ----------------------------------------
+.o_od19_fh_hint {
+    margin: 6px 0 0;
+    font-size: 11.5px;
+    color: #6b7280;
+    line-height: 1.5;
+}
+
+// ---- Notebook : แท็บที่มีช่องบังคับว่าง = พื้นเทาแดง + ตัวเลข ------------
+// override core .o_page_invalid
+.o_notebook .nav-link.o_page_invalid {
+    color: $od19-fh-brand !important;
+    background-color: $od19-fh-brand-soft !important;
+    box-shadow: inset 0 -2px 0 $od19-fh-brand-line;
+}
+
+.o_notebook .nav-link.o_page_invalid.active {
+    color: $od19-fh-brand !important;
+    background-color: $od19-fh-brand-soft !important;
+    box-shadow: inset 0 -2px 0 $od19-fh-brand;
+}
+
+// ตัวเลขจำนวนช่องว่างบนแท็บ
+.o_od19_fh_tab_count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 6px;
+    margin-left: 6px;
+    border-radius: 999px;
+    background: #fff;
+    color: $od19-fh-brand;
+    border: 1px solid $od19-fh-brand-line;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 1px 1px rgba(17, 24, 39, 0.05);
+    vertical-align: middle;
+}
+
+// ---- ชิปความคืบหน้า "จำเป็น n/N" -----------------------------------------
 .o_od19_fh_progress {
     display: inline-flex;
     align-items: center;
@@ -103,17 +170,18 @@ $od19-fh-muted: #9ca3af;
     margin-inline-start: 12px;
     padding: 5px 14px 5px 12px;
     background: #fff;
-    border: 1px solid #d1d5db;
+    border: 1px solid $od19-fh-line-strong;
     border-radius: 999px;
     font-size: 12.5px;
     font-weight: 600;
-    color: #4b5563;
+    color: $od19-fh-ink-soft;
     box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
     white-space: nowrap;
+    transition: 0.2s;
 }
 
 .o_od19_fh_progress b {
-    color: inherit;
+    color: $od19-fh-ink;
 }
 
 .o_od19_fh_progress_ring {
@@ -121,7 +189,7 @@ $od19-fh-muted: #9ca3af;
     height: 16px;
     border-radius: 50%;
     flex: none;
-    background: conic-gradient($od19-fh-brand 0 60%, #e5e7eb 60% 100%);
+    background: conic-gradient($od19-fh-brand 0 50%, #e5e7eb 50% 100%);
     display: grid;
     place-items: center;
 }
@@ -135,19 +203,129 @@ $od19-fh-muted: #9ca3af;
 }
 
 .o_od19_fh_progress_badge {
-    background: $od19-fh-req;
+    background: $od19-fh-brand;
     color: #fff;
     border-radius: 999px;
     font-size: 11px;
     padding: 1px 8px;
 }
 
-.o_od19_fh_progress_ok {
+// เมื่อกรอกครบทุกช่อง → โทนเขียว
+.o_od19_fh_progress.o_od19_fh_progress_ok {
     color: $od19-fh-ok;
-    border-color: #bbe7cb;
-    background: #eafaf0;
+    border-color: $od19-fh-ok-line;
+    background: $od19-fh-ok-soft;
 }
 
-.o_od19_fh_progress_ok .o_od19_fh_progress_ring {
+.o_od19_fh_progress.o_od19_fh_progress_ok b {
+    color: $od19-fh-ok;
+}
+
+.o_od19_fh_progress.o_od19_fh_progress_ok .o_od19_fh_progress_ring {
     background: conic-gradient($od19-fh-ok 0 100%, $od19-fh-ok 100% 100%);
+}
+
+.o_od19_fh_progress.o_od19_fh_progress_ok .o_od19_fh_progress_badge {
+    display: none;
+}
+
+// ---- Save-validation dialog ----------------------------------------------
+.o_od19_fh_save_dialog .modal-content {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(17, 24, 39, 0.32);
+}
+
+.o_od19_fh_save_dialog .modal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    background: $od19-fh-brand-soft;
+    border-bottom: 1px solid $od19-fh-brand-line;
+    color: $od19-fh-brand;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.o_od19_fh_save_dialog .modal-header .o_od19_fh_dialog_ic {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: $od19-fh-brand;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 15px;
+    flex: none;
+}
+
+.o_od19_fh_save_dialog .modal-body {
+    padding: 16px 18px;
+}
+
+.o_od19_fh_save_dialog .modal-body > p {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    color: $od19-fh-ink-soft;
+}
+
+.o_od19_fh_save_dialog .modal-body > p b {
+    color: $od19-fh-brand;
+}
+
+.o_od19_fh_miss_grp {
+    margin-bottom: 12px;
+}
+
+.o_od19_fh_miss_grp:last-child {
+    margin-bottom: 0;
+}
+
+.o_od19_fh_miss_grp_ttl {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: $od19-fh-muted;
+    margin-bottom: 6px;
+}
+
+.o_od19_fh_miss_btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: $od19-fh-brand;
+    background: $od19-fh-brand-soft;
+    border: 1px solid $od19-fh-brand-line;
+    border-radius: 8px;
+    padding: 5px 12px;
+    margin: 0 8px 8px 0;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.o_od19_fh_miss_btn:hover {
+    background: #f0e3e1;
+    border-color: $od19-fh-brand;
+}
+
+.o_od19_fh_miss_btn::before {
+    content: "\2022";
+    color: $od19-fh-brand;
+    font-weight: 900;
+}
+
+.o_od19_fh_save_dialog .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 12px 18px;
+    border-top: 1px solid $od19-fh-line;
+    background: $od19-fh-panel;
 }

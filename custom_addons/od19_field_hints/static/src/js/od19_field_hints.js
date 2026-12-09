@@ -5,9 +5,10 @@ import { Field } from "@web/views/fields/field";
 /**
  * คำนวณข้อความ hint ของฟิลด์หนึ่ง ๆ
  * กติกา: ใช้ override ก่อน ถ้าไม่มีให้ใช้ required (สำคัญ:) หรือฟิลด์สำคัญ (auto)
+ * หาก allFields = true จะคืนค่า auto hint สำหรับทุกฟิลด์ (ใช้สำหรับ hint ใต้ช่อง)
  * คืนค่า null เมื่อฟิลด์ไม่เข้าเงื่อนไข
  */
-export function buildHint(config, model, name, fieldType, required) {
+export function buildHint(config, model, name, fieldType, required, allFields = false) {
     if (!config || !config.enabled) {
         return null;
     }
@@ -17,7 +18,7 @@ export function buildHint(config, model, name, fieldType, required) {
     }
     const override = config.overrides && config.overrides[model] && config.overrides[model][name];
     const important = ((config.important && config.important[model]) || []).includes(name);
-    if (!override && !required && !important) {
+    if (!override && !required && !important && !allFields) {
         return null;
     }
     const auto = (config.auto && config.auto[fieldType]) || config.default;
@@ -46,5 +47,23 @@ patch(Field.prototype, {
             }
         }
         return props;
+    },
+
+    /** ข้อความตัวอย่างใต้ช่องกรอก — เปิด-ปิดด้วย setting example_hints */
+    get hintText() {
+        const config = session.od19_field_hints;
+        if (!config || !config.enabled || !config.example_hints) {
+            return null;
+        }
+        const record = this.props.record;
+        const meta = record.fields[this.props.name];
+        return buildHint(
+            config,
+            record.resModel,
+            this.props.name,
+            this.type,
+            Boolean(meta && meta.required),
+            true
+        );
     },
 });

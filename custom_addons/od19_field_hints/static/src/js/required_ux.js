@@ -1,10 +1,12 @@
 /**
- * OD19 Field Hints — Required field UX
- * เสริมสัญญาณภาพให้ "ช่องที่ต้องกรอก (Required)":
- *  - จุดแดง • นำหน้าป้ายชื่อช่องบังคับ + ป้าย "ไม่บังคับ" สำหรับช่องที่ไม่บังคับ
- *  - ช่องบังคับที่ยังว่าง = พื้นเหลืองอำพัน + แถบด้านซ้ายสีอำพัน
- *  - ช่องบังคับที่กรอกแล้ว = แถบด้านซ้ายสีเขียว + เครื่องหมายถูกหลังป้ายชื่อ
- *  - ชิปความคืบหน้า "จำเป็น n/N" บนแถบเครื่องมือของฟอร์ม
+ * OD19 Field Hints — Required field UX (v4)
+ * ตาม mockup od19_form_ux_mockup_v4.html:
+ *  - ป้าย "บังคับ" ใต้ Field Label 3 สถานะ (เทาแดง / เทาเข้มพื้นเทา / เขียว)
+ *  - ป้าย "ไม่บังคับ" สำหรับช่องไม่บังคับ
+ *  - ช่องบังคับที่ยังว่าง = เส้นใต้สีแบรนด์ (ไม่มีพื้นเหลือง)
+ *  - ตัวบ่งชี้แท็บ = พื้นเทาแดง + ตัวเลขเทาแดง (หายเมื่อกรอกครบ)
+ *  - ชิป "จำเป็น n/N" มุมขวาบน
+ *  - Save-validation dialog ระบุช่องที่ยังว่าง + คลิก jump + flash
  */
 import { Component, onMounted, onWillUnmount, useState, xml } from "@odoo/owl";
 import { session } from "@web/session";
@@ -12,6 +14,10 @@ import { patch } from "@web/core/utils/patch";
 import { Field, fieldVisualFeedback } from "@web/views/fields/field";
 import { FormController } from "@web/views/form/form_controller";
 import { FormLabel } from "@web/views/form/form_label";
+import { Notebook } from "@web/core/notebook/notebook";
+import { Record } from "@web/model/relational_model/record";
+import { Dialog } from "@web/core/dialog/dialog";
+import { _t } from "@web/core/l10n/translation";
 
 function isEnabled() {
     const config = session.od19_field_hints;
@@ -38,7 +44,7 @@ patch(Field.prototype, {
         if (!isEnabled()) {
             return classNames;
         }
-        // เฉพาะช่องบังคับที่แก้ไขได้ (boolean ไม่ต้องเน้นพื้น)
+        // เฉพาะช่องบังคับที่แก้ไขได้ (boolean ไม่ต้องเน้น)
         if (
             classNames.o_required_modifier &&
             !classNames.o_readonly_modifier &&
@@ -52,7 +58,7 @@ patch(Field.prototype, {
     },
 });
 
-// ---- สถานะของป้ายชื่อ (บน .o_form_label) -----------------------------------
+// ---- สถานะของป้ายชื่อ (บน .o_form_label) 3 สถานะ ---------------------------
 patch(FormLabel.prototype, {
     get className() {
         const className = super.className;
@@ -60,12 +66,13 @@ patch(FormLabel.prototype, {
             return className;
         }
         const { record, fieldName } = this.props;
-        const field = this.props.fieldInfo && this.props.fieldInfo.field;
-        const { required, readonly } = fieldVisualFeedback(
+        const fieldInfo = this.props.fieldInfo || {};
+        const field = fieldInfo.field;
+        const { required, readonly, invalid } = fieldVisualFeedback(
             field,
             record,
             fieldName,
-            this.props.fieldInfo || {}
+            fieldInfo
         );
         if (readonly) {
             return className;
@@ -73,8 +80,13 @@ patch(FormLabel.prototype, {
         const classes = className ? className.split(" ") : [];
         if (required) {
             classes.push("o_od19_fh_lbl_req");
-            if (!isFieldEmpty(field, record, fieldName)) {
-                classes.push("o_od19_fh_lbl_done");
+            const empty = isFieldEmpty(field, record, fieldName);
+            if (empty) {
+                classes.push("o_od19_fh_lbl_empty");
+            } else if (invalid) {
+                classes.push("o_od19_fh_lbl_data");
+            } else {
+                classes.push("o_od19_fh_lbl_ok");
             }
         } else {
             classes.push("o_od19_fh_lbl_opt");
@@ -178,5 +190,164 @@ patch(FormController, {
     components: {
         ...FormController.components,
         RequiredProgress,
+    },
+});
+
+// ---- Notebook tab count (พื้นเทาแดง + ตัวเลข) ------------------------------
+patch(Notebook.prototype, {
+    setup() {
+        super.setup();
+        this.pageCounts = {};
+    },
+
+    computeInvalidPages() {
+        this.invalidPages = new Set();
+        this.pageCounts = {};
+        const root = this.env.model?.root;
+        if (!root) {
+            return;
+        }
+        for (const page of this.navItems) {
+            let count = 0;
+            for (const fieldName of page[1].fieldNames || []) {
+                const fieldInfo = root.activeFields[fieldName];
+                if (!fieldInfo) {
+                    continue;
+                }
+                const field = fieldInfo.field;
+                const { required, readonly } = fieldVisualFeedback(field, root, fieldName, fieldInfo);
+                if (!required || readonly) {
+                    continue;
+                }
+                if (isFieldEmpty(field, root, fieldName)) {
+                    count += 1;
+                }
+            }
+            if (count > 0) {
+                this.invalidPages.add(page[0]);
+                this.pageCounts[page[0]] = count;
+            }
+        }
+    },
+});
+
+// ---- Save-validation dialog ระบุช่องที่ยังว่าง -----------------------------
+function getFieldGroupTitle(fieldName) {
+    const el = document.querySelector(`.o_field_widget[name="${fieldName}"]`);
+    if (!el) {
+        return "ข้อมูลทั่วไป";
+    }
+    // หา group separator ที่ใกล้ที่สุด
+    const group = el.closest(".o_group");
+    if (group) {
+        const sep = group.querySelector(":scope > .o_horizontal_separator");
+        if (sep && sep.textContent.trim()) {
+            return sep.textContent.trim();
+        }
+    }
+    // หา notebook page ที่อยู่
+    const pane = el.closest(".o_notebook_content .tab-pane");
+    if (pane) {
+        const notebook = pane.closest(".o_notebook");
+        if (notebook) {
+            const panes = [...notebook.querySelectorAll(".o_notebook_content .tab-pane")];
+            const idx = panes.indexOf(pane);
+            const links = notebook.querySelectorAll(".o_notebook_headers .nav-link");
+            if (links[idx]) {
+                const txt = links[idx].textContent.trim();
+                if (txt) return txt;
+            }
+        }
+    }
+    return "ข้อมูลทั่วไป";
+}
+
+function buildMissingGroups(record) {
+    const names = [...(record._unsetRequiredFields || [])];
+    if (!names.length) {
+        return [];
+    }
+    const groups = new Map();
+    for (const fieldName of names) {
+        const meta = record.fields[fieldName];
+        const label = (meta && meta.string) || fieldName;
+        const title = getFieldGroupTitle(fieldName);
+        if (!groups.has(title)) {
+            groups.set(title, []);
+        }
+        groups.get(title).push({ name: fieldName, label });
+    }
+    return [...groups.entries()].map(([title, fields]) => ({ title, fields }));
+}
+
+class MissingFieldsDialog extends Component {
+    static template = xml`
+        <Dialog title="'ยังไม่สามารถบันทึกได้'" size="'md'" contentClass="'o_od19_fh_save_dialog'" footer="true">
+            <t t-set-slot="header">
+                <span class="o_od19_fh_dialog_ic">!</span>
+                <span>ยังไม่สามารถบันทึกได้</span>
+            </t>
+            <t t-set-slot="default">
+                <p>พบช่องที่ต้องกรอกแต่ยังไม่ได้กรอกอีก <b><t t-esc="props.total"/></b> ช่อง — กรุณากรอกให้ครบก่อนบันทึก</p>
+                <t t-foreach="props.groups" t-as="group" t-key="group.title">
+                    <div class="o_od19_fh_miss_grp">
+                        <span class="o_od19_fh_miss_grp_ttl"><t t-esc="group.title"/></span>
+                        <div>
+                            <t t-foreach="group.fields" t-as="f" t-key="f.name">
+                                <button class="o_od19_fh_miss_btn" t-on-click="() => this.jump(f.name)">
+                                    <t t-esc="f.label"/>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+            </t>
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary" t-on-click="() => this.close()">ปิด</button>
+                <button class="btn btn-primary" t-on-click="() => this.jumpFirst()">ไปที่ช่องแรกที่ว่าง</button>
+            </t>
+        </Dialog>
+    `;
+    static components = { Dialog };
+    static props = {
+        groups: { type: Array },
+        total: { type: Number },
+        close: { type: Function },
+    };
+
+    jump(fieldName) {
+        this.close();
+        const el = document.querySelector(`.o_field_widget[name="${fieldName}"]`);
+        if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            el.classList.remove("o_od19_fh_flash");
+            void el.offsetWidth;
+            el.classList.add("o_od19_fh_flash");
+            setTimeout(() => el.classList.remove("o_od19_fh_flash"), 1400);
+        }
+    }
+
+    jumpFirst() {
+        const first = this.props.groups[0]?.fields[0];
+        if (first) {
+            this.jump(first.name);
+        } else {
+            this.close();
+        }
+    }
+}
+
+patch(Record.prototype, {
+    _displayInvalidFieldNotification() {
+        if (!isEnabled()) {
+            return super._displayInvalidFieldNotification();
+        }
+        const groups = buildMissingGroups(this);
+        const total = groups.reduce((sum, g) => sum + g.fields.length, 0);
+        if (!total) {
+            return super._displayInvalidFieldNotification();
+        }
+        const close = this.model.dialog.add(MissingFieldsDialog, { groups, total });
+        return close;
     },
 });

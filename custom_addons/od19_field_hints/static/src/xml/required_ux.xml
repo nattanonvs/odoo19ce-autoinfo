@@ -8,4 +8,22 @@
         </xpath>
     </t>
 
+    <!-- เพิ่มตัวเลขจำนวนช่องว่างบนแท็บ notebook -->
+    <t t-inherit="web.Notebook" t-inherit-mode="extension">
+        <xpath expr="//a[hasclass('nav-link')]" position="inside">
+            <span class="o_od19_fh_tab_count" t-if="pageCounts and pageCounts[navItem[0]]">
+                <t t-esc="pageCounts[navItem[0]]" />
+            </span>
+        </xpath>
+    </t>
+
+    <!-- เพิ่มข้อความตัวอย่างใต้ช่องกรอก (ควบคุมด้วย setting example_hints) -->
+    <t t-inherit="web.Field" t-inherit-mode="extension">
+        <xpath expr="//t[@t-component='field.component']" position="after">
+            <p class="o_od19_fh_hint" t-if="hintText">
+                <t t-esc="hintText"/>
+            </p>
+        </xpath>
+    </t>
+
 </templates>
