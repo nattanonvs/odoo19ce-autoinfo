@@ -68,7 +68,8 @@ patch(FormLabel.prototype, {
         }
         const { record, fieldName } = this.props;
         const fieldInfo = this.props.fieldInfo || {};
-        const field = fieldInfo.field;
+        // fieldInfo.field ไม่มีในทุกบริบท (เช่น active field descriptor) — กันไว้ไม่ให้ส่ง undefined เข้า fieldVisualFeedback
+        const field = fieldInfo.field || {};
         const { required, readonly, invalid } = fieldVisualFeedback(
             field,
             record,
@@ -218,7 +219,8 @@ patch(Notebook.prototype, {
                 if (!fieldInfo) {
                     continue;
                 }
-                const field = fieldInfo.field;
+                // activeFields[name] เป็น active field descriptor ที่ไม่มี .field (widget descriptor)
+                const field = fieldInfo.field || {};
                 const { required, readonly } = fieldVisualFeedback(field, root, fieldName, fieldInfo);
                 if (!required || readonly) {
                     continue;
