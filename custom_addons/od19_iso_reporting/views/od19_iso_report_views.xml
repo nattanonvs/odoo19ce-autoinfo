@@ -195,54 +195,54 @@
     <!-- ===================== Report menu ===================== -->
 
     <menuitem id="menu_iso_reporting"
-              name="รายงาน ISO"
+              name="ISO Report"
               parent="od19_iso_document_control.menu_iso_root"
               sequence="60"/>
 
     <menuitem id="menu_iso_report_pending_dar"
-              name="งานค้างรออนุมัติ"
+              name="Jobs Pending Approval"
               parent="menu_iso_reporting"
               action="action_od19_iso_report_pending_dar"
               sequence="10"/>
 
     <menuitem id="menu_iso_report_active_dar"
-              name="คำขอที่ใช้งานอยู่"
+              name="Active Requests"
               parent="menu_iso_reporting"
               action="action_od19_iso_report_active_dar"
               sequence="20"/>
 
     <menuitem id="menu_iso_report_registered_docs"
-              name="เอกสารขึ้นทะเบียน"
+              name="Registered Document"
               parent="menu_iso_reporting"
               action="action_od19_iso_report_registered_docs"
               sequence="30"/>
 
     <menuitem id="menu_iso_report_all_docs"
-              name="เอกสาร ISO ทั้งหมด"
+              name="All ISO Documents"
               parent="menu_iso_reporting"
               action="action_od19_iso_report_all_docs"
               sequence="40"/>
 
     <menuitem id="menu_iso_report_document_register"
-              name="ทะเบียนเอกสารควบคุม"
+              name="Controlled Document Register"
               parent="menu_iso_reporting"
               action="action_od19_iso_report_document_register"
               sequence="50"/>
 
     <menuitem id="menu_iso_report_revision"
-              name="รายงานประวัติการแก้ไข"
+              name="Revision History Report"
               parent="menu_iso_reporting"
               action="action_od19_iso_report_revision"
               sequence="60"/>
 
     <menuitem id="menu_iso_report_distribution"
-              name="รายงานทะเบียนแจกจ่าย"
+              name="Distribution Register Report"
               parent="menu_iso_reporting"
               action="action_od19_iso_report_distribution"
               sequence="70"/>
 
     <menuitem id="menu_iso_report_print_register"
-              name="ทะเบียนการพิมพ์"
+              name="Print Register"
               parent="menu_iso_reporting"
               action="action_od19_iso_report_print_register"
               sequence="80"/>

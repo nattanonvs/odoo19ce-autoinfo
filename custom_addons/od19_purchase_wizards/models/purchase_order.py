@@ -9,7 +9,7 @@ class PurchaseOrder(models.Model):
     _inherit = "purchase.order"
 
     od19_your_ref = fields.Char(
-        string="Your Reference / เลขที่อ้างอิงของคุณ",
+        string="Your Reference",
         help="Your reference number propagated from the purchase request.",
     )
 
@@ -21,7 +21,7 @@ class PurchaseOrder(models.Model):
                 _("Trade discount can only be applied on draft purchase orders.")
             )
         return {
-            "name": _("Trade Discount / ส่วนลดพิเศษ"),
+            "name": _("Trade Discount"),
             "type": "ir.actions.act_window",
             "res_model": "od19.purchase.trade.discount",
             "view_mode": "form",
@@ -45,7 +45,7 @@ class PurchaseOrder(models.Model):
                 )
             )
         return {
-            "name": _("Create Vendor Bill / สร้างใบแจ้งหนี้ผู้ขาย"),
+            "name": _("Create Vendor Bill"),
             "type": "ir.actions.act_window",
             "res_model": "od19.purchase.create.vendor.bill",
             "view_mode": "form",

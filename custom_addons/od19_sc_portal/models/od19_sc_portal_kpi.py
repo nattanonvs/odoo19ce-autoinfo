@@ -25,16 +25,16 @@ class Od19ScPortalKpi(models.Model):
     active = fields.Boolean(default=True)
 
     target_model = fields.Char(
-        required=True, help="โมเดลต้นทาง เช่น maintenance.equipment, helpdesk.ticket")
+        required=True, help="Source Model e.g. maintenance.equipment, helpdesk.ticket")
     domain_filter = fields.Char(
-        default="[]", help="โดเมนกรองข้อมูล (Python list) เช่น [('state', '=', 'done')]")
+        default="[]", help="Data filter domain (Python list) e.g. [('state', '=', 'done')]")
     aggregate = fields.Selection(
         [("count", "Count"), ("sum", "Sum"), ("avg", "Average"),
          ("min", "Minimum"), ("max", "Maximum")],
         default="count", required=True)
     measure_field = fields.Char(
-        help="ฟิลด์ที่ใช้วัดค่า — ต้องระบุเมื่อชนิดการรวมไม่ใช่ Count")
-    unit = fields.Char(help="หน่วยต่อท้ายค่า เช่น รายการ, ชั่วโมง, %")
+        help="Field to aggregate - required when the aggregation type is not Count")
+    unit = fields.Char(help="Unit suffix, e.g. item, hour, %")
 
     value = fields.Float(compute="_compute_card")
     value_display = fields.Char(compute="_compute_card")

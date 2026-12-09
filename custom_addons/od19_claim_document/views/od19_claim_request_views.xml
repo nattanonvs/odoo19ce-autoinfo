@@ -4,7 +4,7 @@
         <field name="name">od19.claim.request.tree</field>
         <field name="model">od19.claim.request</field>
         <field name="arch" type="xml">
-            <list string="แฟ้มเรื่องเรียกร้อง">
+            <list string="Claim File">
                 <field name="name"/>
                 <field name="request_date"/>
                 <field name="claim_type"/>
@@ -22,19 +22,19 @@
         <field name="name">od19.claim.request.form</field>
         <field name="model">od19.claim.request</field>
         <field name="arch" type="xml">
-            <form string="เรื่องเรียกร้อง">
+            <form string="Claim">
                 <header>
-                    <button name="action_submit" type="object" string="ยื่นเรื่อง"
+                    <button name="action_submit" type="object" string="Submit Issue"
                             class="oe_highlight" invisible="state != 'draft'"/>
-                    <button name="action_approve" type="object" string="อนุมัติ"
+                    <button name="action_approve" type="object" string="Approve"
                             class="oe_highlight" invisible="state != 'submitted'"/>
-                    <button name="action_close" type="object" string="ปิดเรื่อง"
+                    <button name="action_close" type="object" string="Close Issue"
                             invisible="state not in ('submitted', 'approved')"/>
-                    <button name="action_cancel" type="object" string="ยกเลิก"
+                    <button name="action_cancel" type="object" string="Cancel"
                             invisible="state in ('closed', 'cancelled')"/>
-                    <button name="action_reset_draft" type="object" string="กลับเป็นฉบับร่าง"
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
                             invisible="state == 'draft'"/>
-                    <button name="action_print_form" type="object" string="พิมพ์แบบฟอร์ม"/>
+                    <button name="action_print_form" type="object" string="Print Form"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="draft,submitted,approved,closed"/>
                 </header>
@@ -57,17 +57,17 @@
                         </group>
                     </group>
                     <group>
-                        <group string="การจัดเก็บเอกสาร">
+                        <group string="Document Archiving">
                             <field name="category_id"/>
                             <field name="retention_policy_id"/>
                             <field name="legal_hold"/>
                         </group>
                     </group>
                     <notebook>
-                        <page string="รายละเอียด">
+                        <page string="Details">
                             <field name="description"/>
                         </page>
-                        <page string="ไฟล์แนบ/หลักฐาน">
+                        <page string="Attachment/Evidence">
                             <field name="attachment_ids" widget="many2many_binary"/>
                         </page>
                     </notebook>
@@ -86,16 +86,16 @@
                 <field name="subject"/>
                 <field name="partner_id"/>
                 <field name="form_id"/>
-                <filter name="filter_draft" string="ฉบับร่าง" domain="[('state', '=', 'draft')]"/>
-                <filter name="filter_closed" string="ปิดเรื่อง" domain="[('state', '=', 'closed')]"/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_closed" string="Close Issue" domain="[('state', '=', 'closed')]"/>
                 <separator/>
-                <filter name="filter_legal_hold" string="ห้ามทำลาย" domain="[('legal_hold', '=', True)]"/>
+                <filter name="filter_legal_hold" string="Do Not Destroy" domain="[('legal_hold', '=', True)]"/>
                 <group>
-                    <filter name="group_claim_type" string="ชนิดเรื่องเรียกร้อง"
+                    <filter name="group_claim_type" string="Claim Type"
                             context="{'group_by': 'claim_type'}"/>
-                    <filter name="group_state" string="สถานะ"
+                    <filter name="group_state" string="Status"
                             context="{'group_by': 'state'}"/>
-                    <filter name="group_department" string="แผนก"
+                    <filter name="group_department" string="Department"
                             context="{'group_by': 'department_id'}"/>
                 </group>
             </search>

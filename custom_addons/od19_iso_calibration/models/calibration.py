@@ -45,11 +45,11 @@ class IsoCalibrationEquipment(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "name"
 
-    name = fields.Char(string="ชื่อเครื่องมือ", required=True, tracking=True)
-    code = fields.Char(string="รหัสเครื่องมือ", required=True, tracking=True)
-    serial_no = fields.Char(string="หมายเลขซีเรียล", tracking=True)
-    manufacturer = fields.Char(string="ยี่ห้อ/ผู้ผลิต", tracking=True)
-    model = fields.Char(string="รุ่น", tracking=True)
+    name = fields.Char(string="Tool Name", required=True, tracking=True)
+    code = fields.Char(string="Tool Code", required=True, tracking=True)
+    serial_no = fields.Char(string="Serial Number", tracking=True)
+    manufacturer = fields.Char(string="Brand/Manufacturer", tracking=True)
+    model = fields.Char(string="Model", tracking=True)
     category = fields.Selection(
         [
             ("dimensional", "เครื่องมือวัดขนาด"),
@@ -61,45 +61,45 @@ class IsoCalibrationEquipment(models.Model):
             ("environmental", "สิ่งแวดล้อม"),
             ("other", "อื่นๆ"),
         ],
-        string="ประเภท", required=True, tracking=True,
+        string="Type", required=True, tracking=True,
     )
-    location = fields.Char(string="ตำแหน่งการใช้งาน", tracking=True)
-    department_id = fields.Many2one("hr.department", string="แผนก", tracking=True)
-    owner_id = fields.Many2one("hr.employee", string="ผู้รับผิดชอบ", tracking=True)
-    accuracy_range = fields.Char(string="ช่วงความถูกต้อง", tracking=True)
-    resolution = fields.Char(string="ความละเอียด", tracking=True)
-    traceability = fields.Char(string="การติดตามความสอดคล้อง", tracking=True)
+    location = fields.Char(string="Usage Location", tracking=True)
+    department_id = fields.Many2one("hr.department", string="Department", tracking=True)
+    owner_id = fields.Many2one("hr.employee", string="Responsible", tracking=True)
+    accuracy_range = fields.Char(string="Accuracy Range", tracking=True)
+    resolution = fields.Char(string="Resolution", tracking=True)
+    traceability = fields.Char(string="Compliance Monitoring", tracking=True)
 
     # Calibration schedule
-    calibration_interval = fields.Integer(string="ช่วงสอบเทียบ (วัน)", default=365, tracking=True)
-    last_calibration_date = fields.Date(string="สอบเทียบล่าสุด", tracking=True)
+    calibration_interval = fields.Integer(string="Calibration Interval (days)", default=365, tracking=True)
+    last_calibration_date = fields.Date(string="Last Calibration", tracking=True)
     next_calibration_date = fields.Date(
-        string="ครั้งต่อไป", compute="_compute_next_calibration", store=True, tracking=True,
+        string="Next", compute="_compute_next_calibration", store=True, tracking=True,
     )
     calibration_status = fields.Selection(
-        EQUIPMENT_STATUS, string="สถานะ", compute="_compute_calibration_status",
+        EQUIPMENT_STATUS, string="Status", compute="_compute_calibration_status",
         store=True, default="active", tracking=True,
     )
     is_overdue = fields.Boolean(
-        string="หมดอายุ", compute="_compute_calibration_status", store=True,
-        help="เครื่องมือหมดอายุสอบเทียบแล้ว",
+        string="Expired", compute="_compute_calibration_status", store=True,
+        help="Equipment Calibration Expired",
     )
     reminder_sent = fields.Boolean(
-        string="ส่งเตือนแล้ว", default=False, copy=False,
-        help="แจ้งเตือนครั้งนี้ส่งออกไปแล้ว",
+        string="Reminder Sent", default=False, copy=False,
+        help="This notification has already been sent",
     )
 
     # Equipment state
     state = fields.Selection(
         [("active", "ใช้งาน"), ("out_of_service", "พักใช้"), ("decommissioned", "เลิกใช้")],
-        string="สถานะการใช้งาน", default="active", required=True, tracking=True,
+        string="Usage Status", default="active", required=True, tracking=True,
     )
 
     calibration_ids = fields.One2many(
-        "od19.iso.calibration.record", "equipment_id", string="ประวัติการสอบเทียบ",
+        "od19.iso.calibration.record", "equipment_id", string="Calibration History",
     )
-    attachment_ids = fields.Many2many("ir.attachment", string="ไฟล์แนบ")
-    note = fields.Text(string="หมายเหตุ")
+    attachment_ids = fields.Many2many("ir.attachment", string="Attachment")
+    note = fields.Text(string="Note")
 
     @api.depends("last_calibration_date", "calibration_interval")
     def _compute_next_calibration(self):
@@ -260,29 +260,29 @@ class IsoCalibrationRecord(models.Model):
     _order = "date desc"
 
     name = fields.Char(
-        string="เลขที่", required=True, tracking=True,
+        string="Number", required=True, tracking=True,
         default=lambda self: self.env["ir.sequence"].next_by_code("od19.iso.cal") or "/",
     )
     equipment_id = fields.Many2one(
-        "od19.iso.calibration.equipment", string="เครื่องมือ", required=True, ondelete="restrict", tracking=True,
+        "od19.iso.calibration.equipment", string="Equipment", required=True, ondelete="restrict", tracking=True,
     )
-    date = fields.Date(string="วันที่สอบเทียบ", required=True, tracking=True)
-    calibration_type = fields.Selection(CALIBRATION_TYPE, string="ประเภท", required=True, default="external", tracking=True)
-    lab_id = fields.Many2one("res.partner", string="ห้องสอบเทียบ", tracking=True)
-    technician_id = fields.Many2one("hr.employee", string="ช่างสอบเทียบ", tracking=True)
+    date = fields.Date(string="Calibration Date", required=True, tracking=True)
+    calibration_type = fields.Selection(CALIBRATION_TYPE, string="Type", required=True, default="external", tracking=True)
+    lab_id = fields.Many2one("res.partner", string="Calibration Room", tracking=True)
+    technician_id = fields.Many2one("hr.employee", string="Calibration Technician", tracking=True)
     status = fields.Selection(
-        CALIBRATION_STATUS, string="สถานะ", default="draft", required=True, tracking=True, copy=False,
+        CALIBRATION_STATUS, string="Status", default="draft", required=True, tracking=True, copy=False,
     )
-    accuracy_result = fields.Selection(ACCURACY_RESULT, string="ผลความถูกต้อง", tracking=True)
-    before_value = fields.Char(string="ค่าก่อนสอบเทียบ", tracking=True)
-    after_value = fields.Char(string="ค่าหลังสอบเทียบ", tracking=True)
-    uncertainty = fields.Char(string="ความไม่แน่นอน", tracking=True)
-    passed = fields.Boolean(string="ผ่านการสอบเทียบ", tracking=True)
-    certificate_no = fields.Char(string="เลขที่ใบรับรอง", tracking=True)
-    certificate_date = fields.Date(string="วันที่ใบรับรอง", tracking=True)
-    next_due_date = fields.Date(string="ครั้งต่อไป", tracking=True)
-    comment = fields.Text(string="ความคิดเห็น", tracking=True)
-    attachment_ids = fields.Many2many("ir.attachment", string="ไฟล์แนบ")
+    accuracy_result = fields.Selection(ACCURACY_RESULT, string="Accuracy Result", tracking=True)
+    before_value = fields.Char(string="Value Before Calibration", tracking=True)
+    after_value = fields.Char(string="Value After Calibration", tracking=True)
+    uncertainty = fields.Char(string="Uncertainty", tracking=True)
+    passed = fields.Boolean(string="Calibration Passed", tracking=True)
+    certificate_no = fields.Char(string="Certificate No.", tracking=True)
+    certificate_date = fields.Date(string="Certificate Date", tracking=True)
+    next_due_date = fields.Date(string="Next", tracking=True)
+    comment = fields.Text(string="Comment", tracking=True)
+    attachment_ids = fields.Many2many("ir.attachment", string="Attachment")
 
     # ------------------------------------------------------------------
     # OD19 validation gates (server-side; cannot be bypassed via RPC/import)

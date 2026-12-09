@@ -71,38 +71,38 @@ class Od19IsoDar(models.Model):
     # Identification
     # ------------------------------------------------------------------
     name = fields.Char(
-        string="เลขที่ DAR",
+        string="DAR Number",
         readonly=True,
         copy=False,
         default="/",
         tracking=True,
-        help="รูปแบบ DC{ปี ค.ศ. 2 หลัก}-{ลำดับ 3 หลัก} เช่น DC26-001",
+        help="Format DC{2-digit AD year}-{3-digit sequence} e.g. DC26-001",
     )
     request_type = fields.Selection(
         REQUEST_TYPE,
-        string="ประเภทคำขอ",
+        string="Request Type",
         required=True,
         default="new",
         tracking=True,
     )
     document_id = fields.Many2one(
-        "od19.iso.document", string="เอกสารอ้างอิง", tracking=True
+        "od19.iso.document", string="Source Reference", tracking=True
     )
     category_id = fields.Many2one(
-        "od19.iso.document.category", string="ประเภทเอกสาร", tracking=True
+        "od19.iso.document.category", string="Document Type", tracking=True
     )
-    department_id = fields.Many2one("hr.department", string="แผนก", tracking=True)
-    standard_ids = fields.Many2many("od19.iso.standard", string="มาตรฐาน ISO")
-    iso_clause = fields.Char(string="ข้อ ISO")
+    department_id = fields.Many2one("hr.department", string="Department", tracking=True)
+    standard_ids = fields.Many2many("od19.iso.standard", string="ISO Standard")
+    iso_clause = fields.Char(string="ISO Clause")
     reason = fields.Text(string="Reason & Justification")
-    description = fields.Html(string="รายละเอียดคำขอ")
+    description = fields.Html(string="Request Details")
 
     # ------------------------------------------------------------------
     # Workflow
     # ------------------------------------------------------------------
     status = fields.Selection(
         DAR_STATUS,
-        string="สถานะ",
+        string="Status",
         default=DRAFT,
         required=True,
         tracking=True,
@@ -110,37 +110,37 @@ class Od19IsoDar(models.Model):
     )
     requester_id = fields.Many2one(
         "res.users",
-        string="ผู้ขอ",
+        string="Requester",
         default=lambda self: self.env.user,
         tracking=True,
     )
-    reviewer_id = fields.Many2one("res.users", string="ผู้ตรวจทาน", tracking=True)
-    approver_id = fields.Many2one("res.users", string="ผู้อนุมัติ", tracking=True)
+    reviewer_id = fields.Many2one("res.users", string="Reviewer", tracking=True)
+    approver_id = fields.Many2one("res.users", string="Approver", tracking=True)
     final_approver_id = fields.Many2one(
-        "res.users", string="ผู้อนุมัติสุดท้าย", tracking=True
+        "res.users", string="Final Approver", tracking=True
     )
-    effective_date = fields.Date(string="วันที่มีผล", tracking=True)
-    reject_reason = fields.Text(string="เหตุผลที่ถูกตีกลับ")
+    effective_date = fields.Date(string="Effective Date", tracking=True)
+    reject_reason = fields.Text(string="Rejection Reason")
     effect_applied = fields.Boolean(
-        string="ทำผลอัตโนมัติแล้ว",
+        string="Result Auto-Generated",
         default=False,
         copy=False,
         readonly=True,
-        help="กันการทำผลหลังอนุมัติซ้ำ (idempotent guard)",
+        help="Prevent duplicate post-approval effects (idempotent guard)",
     )
 
     # ------------------------------------------------------------------
     # Relations
     # ------------------------------------------------------------------
     change_line_ids = fields.One2many(
-        "od19.iso.dar.change.line", "dar_id", string="รายการเปลี่ยนแปลง"
+        "od19.iso.dar.change.line", "dar_id", string="Change Line"
     )
     copy_record_ids = fields.One2many(
-        "od19.iso.dar.copy.record", "dar_id", string="ทะเบียนสำเนา"
+        "od19.iso.dar.copy.record", "dar_id", string="Copy Register"
     )
-    attachment_ids = fields.Many2many("ir.attachment", string="เอกสารแนบ")
+    attachment_ids = fields.Many2many("ir.attachment", string="Attached Document")
     company_id = fields.Many2one(
-        "res.company", string="บริษัท", default=lambda self: self.env.company
+        "res.company", string="Company", default=lambda self: self.env.company
     )
 
     # ------------------------------------------------------------------
@@ -148,31 +148,31 @@ class Od19IsoDar(models.Model):
     # ------------------------------------------------------------------
     print_request_id = fields.Many2one(
         "od19.iso.print.request",
-        string="ใบขอพิมพ์ที่สร้าง",
+        string="Print Request Created",
         readonly=True,
         copy=False,
-        help="ใบขอพิมพ์ที่สร้างอัตโนมัติจากคำขอนี้ (print/new_with_print/revise_with_print/broad_distribution)",
+        help="Print requests auto-created from this request (print/new_with_print/revise_with_print/broad_distribution)",
     )
     distribution_list_id = fields.Many2one(
         "od19.iso.distribution.list",
-        string="ทะเบียนแจกจ่ายอ้างอิง",
-        help="ทะเบียนแจกจ่ายที่เลือก/อ้างอิงสำหรับคำขอเปลี่ยนหรือแจกจ่าย",
+        string="Reference Distribution Register",
+        help="Distribution register selected/referenced for a change or distribution request",
     )
     target_holder_ids = fields.Many2many(
         "res.users",
-        string="ผู้รับเป้าหมาย",
-        help="ผู้รับปลายทางสำหรับการแจกจ่ายวงกว้าง (BDR)",
+        string="Target Recipient",
+        help="Destination Recipient for Wide Distribution (BDR)",
     )
     copies_count = fields.Integer(
-        string="จำนวนสำเนาที่ขอพิมพ์",
+        string="Number of Copies Requested",
         default=1,
-        help="จำนวนสำเนาที่ต้องพิมพ์ (บังคับเมื่อ type ∈ print/new_with_print/revise_with_print)",
+        help="Number of copies to print (required when type in print/new_with_print/revise_with_print)",
     )
     print_scope = fields.Selection(
         PRINT_SCOPE,
-        string="ขอบเขตการพิมพ์",
+        string="Print Scope",
         default="controlled",
-        help="ขอบเขตสำเนาที่พิมพ์ (controlled/uncontrolled)",
+        help="Scope of printed copies (controlled/uncontrolled)",
     )
 
     # ------------------------------------------------------------------

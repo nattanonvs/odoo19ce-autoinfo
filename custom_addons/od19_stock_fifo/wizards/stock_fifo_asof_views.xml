@@ -7,7 +7,7 @@
         <field name="name">od19.stock.fifo.asof.form</field>
         <field name="model">od19.stock.fifo.asof</field>
         <field name="arch" type="xml">
-            <form string="FIFO Valuation As-Of / ประเมินมูลค่า FIFO ณ วันที่">
+            <form string="FIFO Valuation As-Of">
                 <sheet>
                     <group>
                         <group>
@@ -26,9 +26,9 @@
                 <footer>
                     <button name="action_compute_fifo"
                             type="object"
-                            string="Compute FIFO Valuation / คำนวณมูลค่า FIFO"
+                            string="Compute FIFO Valuation"
                             class="btn-primary"/>
-                    <button string="Cancel / ยกเลิก" class="btn-secondary" special="cancel"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>

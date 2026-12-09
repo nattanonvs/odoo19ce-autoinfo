@@ -173,9 +173,7 @@ class AccountPayment(models.Model):
         string="Job No.",
         compute="_compute_od19_job_no",
         store=True,
-        help="เลขที่งานที่ดึงจากเอกสารต้นทางผ่านบัญชีวิเคราะห์ของโปรเจกต์ — "
-        "เก็บค่าไว้เพื่อให้ค้นหาและจัดกลุ่มรายการจ่ายตามเลขที่งานได้ "
-        "(ถ้าฐานข้อมูลไม่มีโมดูล project ค่าจะว่าง)",
+        help="Job number pulled from the source document via the project analytic account - stored so payment lines can be searched and grouped by job number (empty if the database has no project module)",
     )
     # Cheque details are surfaced through guarded fields so the report does
     # not need a hard dependency on the cheque module.

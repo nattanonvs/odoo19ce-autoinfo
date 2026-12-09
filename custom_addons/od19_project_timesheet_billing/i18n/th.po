@@ -1,0 +1,86 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_project_timesheet_billing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_project_timesheet_billing
+#: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
+msgid "Cannot create the invoice (no billable lines found)"
+msgstr "ไม่สามารถสร้างใบแจ้งหนี้ได้ (ไม่พบรายการที่เรียกเก็บได้)"
+
+#. module: od19_project_timesheet_billing
+#: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
+msgid "Invoice Timesheets"
+msgstr "เรียกเก็บจาก Timesheet"
+
+#. module: od19_project_timesheet_billing
+#: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
+#: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
+msgid "Invoices"
+msgstr "ใบแจ้งหนี้"
+
+#. module: od19_project_timesheet_billing
+#: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
+msgid "No time-and-materials (timesheet) sales lines found in the selected sales orders"
+msgstr "ไม่พบรายการขายที่เรียกเก็บตามเวลาที่ใช้ (Timesheet) ในใบสั่งขายที่เลือก"
+
+#. module: od19_project_timesheet_billing
+#: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
+msgid "No uninvoiced timesheets found for %s"
+msgstr "ไม่พบ Timesheet ที่ยังไม่เรียกเก็บสำหรับ %s"
+
+#. module: od19_project_timesheet_billing
+#: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
+msgid "No uninvoiced timesheets found in the selected period"
+msgstr "ไม่พบ Timesheet ที่ยังไม่ถูกเรียกเก็บในช่วงที่เลือก"
+
+#. module: od19_project_timesheet_billing
+#: code:addons/od19_project_timesheet_billing/models/account_analytic_line.py:0
+msgid "Search conditions are not supported for the 'Billable (Unbilled)' filter"
+msgstr "ไม่รองรับเงื่อนไขการค้นหาสำหรับตัวกรอง 'Billable (Unbilled)'"
+
+#. module: od19_project_timesheet_billing
+#: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
+msgid "Select at least one confirmed sales order"
+msgstr "เลือกใบสั่งขายที่ยืนยันแล้วอย่างน้อยหนึ่งรายการ"
+
+#. module: od19_project_timesheet_billing
+#: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
+msgid "The sales order must be confirmed before it can be billed"
+msgstr "ต้องยืนยันใบสั่งขายก่อนจึงจะเรียกเก็บเงินได้"
+
+#. module: od19_project_timesheet_billing
+#: code:addons/od19_project_timesheet_billing/models/account_analytic_line.py:0
+msgid "This timesheet is not yet linked to a sales line"
+msgstr "Timesheet นี้ยังไม่ได้ผูกกับรายการขาย"
+
+#. module: od19_project_timesheet_billing
+#: code:addons/od19_project_timesheet_billing/models/project_project.py:0
+#: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
+msgid "Unbilled Timesheets"
+msgstr "Timesheet รอเรียกเก็บ"
+
+#. module: od19_project_timesheet_billing
+#: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
+msgid "Invoice only Timesheets not yet invoiced within this date range (blank = all)"
+msgstr "เรียกเก็บเฉพาะ Timesheet ที่ยังไม่ถูกเรียกเก็บภายในช่วงวันที่นี้ (เว้นว่าง = ทั้งหมด)"
+#. module: od19_project_timesheet_billing
+#: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
+msgid "Select the confirmed sales order to invoice from Timesheet"
+msgstr "เลือกใบสั่งขายที่ยืนยันแล้วซึ่งต้องการเรียกเก็บจาก Timesheet"
+#. module: od19_project_timesheet_billing
+#: code:addons/od19_project_timesheet_billing/models/account_analytic_line.py:0
+msgid "Timesheets linked to sales order lines that are billed on time spent and not yet invoiced"
+msgstr "Timesheet ที่ผูกกับรายการขายซึ่งเรียกเก็บตามเวลาที่ใช้ และยังไม่ได้ออกใบแจ้งหนี้"

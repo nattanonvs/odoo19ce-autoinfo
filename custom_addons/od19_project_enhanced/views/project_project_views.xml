@@ -72,7 +72,7 @@
                             <i class="fa fa-exclamation-triangle me-1"/>ยังไม่มีเลข Analytic
                         </span>
                         <button name="action_od19_create_analytic" type="object"
-                                class="od19-chip-btn" string="+ สร้าง Analytic"/>
+                                class="od19-chip-btn" string="+ Create Analytic"/>
                     </div>
                 </div>
             </xpath>

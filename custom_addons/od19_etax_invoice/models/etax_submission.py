@@ -21,7 +21,7 @@ Two channels are offered:
 import base64
 import re
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 from ..lib.batch_export import build_batch_zip
@@ -149,7 +149,7 @@ class Od19EtaxSubmission(models.Model):
             )
         if not self.document_ids:
             raise UserError(
-                self.env._("กรุณาเลือกเอกสาร e-Tax ที่ต้องการนำส่งก่อน")
+                self.env._("Please select the e-Tax documents to submit first")
             )
         gateway = get_gateway(self.company_id)
         references = []
@@ -191,7 +191,7 @@ class Od19EtaxSubmission(models.Model):
         })
         self.message_post(
             body=self.env._(
-                "นำส่งเอกสาร %(count)s รายการผ่านช่องทาง %(channel)s — ผลลัพธ์: %(state)s",
+                "Submitted %(count)s document(s) via %(channel)s — result: %(state)s",
                 count=len(self.document_ids),
                 channel=gateway.mode,
                 state=dict(self._fields["state"].selection).get(state, state),
@@ -215,13 +215,13 @@ class Od19EtaxSubmission(models.Model):
         self.company_id._od19_etax_check_enabled()
         if not self.document_ids:
             raise UserError(
-                self.env._("กรุณาเลือกเอกสาร e-Tax ที่ต้องการส่งออกก่อน")
+                self.env._("Please select the e-Tax documents to export first")
             )
         try:
             content = build_batch_zip(self.document_ids)
         except ValueError as error:
             raise UserError(
-                self.env._("ไม่สามารถสร้างชุดไฟล์นำส่งได้: %s", error)
+                self.env._("Cannot create the submission bundle: %s", error)
             ) from error
         self.write({
             "batch_file": base64.b64encode(content),
@@ -230,7 +230,8 @@ class Od19EtaxSubmission(models.Model):
         })
         self.message_post(
             body=self.env._(
-                "สร้างชุดไฟล์สำรอง (batch export) สำหรับนำส่งด้วยช่องทางสำรองแล้ว"
+                "A fallback submission bundle (batch export) has been "
+                "created for the backup channel"
             )
         )
         return True

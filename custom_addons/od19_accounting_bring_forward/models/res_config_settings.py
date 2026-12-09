@@ -8,7 +8,7 @@ class ResCompany(models.Model):
         "account.journal",
         string="Bring Forward Journal",
         domain="[('type', '=', 'general')]",
-        help="สมุดรายวันเริ่มต้นที่ใช้บันทึกรายการยกยอดปิดงวด",
+        help="Opening journal used to record the period-close bring-forward entries",
     )
 
 

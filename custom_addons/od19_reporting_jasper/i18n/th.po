@@ -1,0 +1,90 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_reporting_jasper
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/billing_form.py:0
+msgid "Print the preparer, reviewer and approver names in the signature block"
+msgstr "พิมพ์ชื่อผู้จัดทำ / ผู้ตรวจสอบ / ผู้อนุมัติ ในช่องลงนาม"
+
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/asset_card_report_views.xml:0
+msgid "(J-Report OD15) Asset Register"
+msgstr "(J-Report OD15) ทะเบียนทรัพย์สิน"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/asset_card_barcode_report_views.xml:0
+msgid "(J-Report OD15) Asset Register (Barcode)"
+msgstr "(J-Report OD15) ทะเบียนทรัพย์สิน (บาร์โค้ด)"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/asset_card_form_views.xml:0
+msgid "(J-Report OD15) Asset Register (Form)"
+msgstr "(J-Report OD15) ทะเบียนทรัพย์สิน (ฟอร์ม)"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/asset_card_qrcode_report_views.xml:0
+msgid "(J-Report OD15) Asset Register (QR)"
+msgstr "(J-Report OD15) ทะเบียนทรัพย์สิน (QR)"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/book_value_report_views.xml:0
+msgid "(J-Report OD15) Carrying Amount"
+msgstr "(J-Report OD15) มูลค่าตามบัญชี"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/asset_depreciation_report_views.xml:0
+msgid "(J-Report OD15) Depreciation"
+msgstr "(J-Report OD15) ค่าเสื่อมราคา"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/asset_depreciation_line_report_views.xml:0
+msgid "(J-Report OD15) Depreciation (per line)"
+msgstr "(J-Report OD15) ค่าเสื่อมราคา (รายบรรทัด)"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/pl_bs_views.xml:0
+msgid "(J-Report OD15) Financial Statement (Account Heading)"
+msgstr "(J-Report OD15) งบการเงิน (หัวข้อบัญชี)"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/pl_bs_views.xml:0
+msgid "(J-Report OD15) Financial Statement (Level 3)"
+msgstr "(J-Report OD15) งบการเงิน (ระดับ 3)"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/pl_bs_views.xml:0
+msgid "(J-Report OD15) Financial Statement (Level 4)"
+msgstr "(J-Report OD15) งบการเงิน (ระดับ 4)"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/ar_ap_aging.py:0
+msgid "AD = Christian Era\nBE = Buddhist Era"
+msgstr "AD = คริสตศักราช\nBE = พุทธศักราช"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/asset_depreciation_report.py:0
+msgid "Asset category names (comma-separated)"
+msgstr "ชื่อหมวดหมู่ทรัพย์สิน (คั่นหลายรายการด้วยเครื่องหมายจุลภาค)"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/asset_card_barcode_report.py:0
+msgid "Asset codes (comma-separated) used when the report is opened from the menu without a selected asset"
+msgstr "รหัสทรัพย์สิน (คั่นหลายรายการด้วยเครื่องหมายจุลภาค) ใช้เมื่อเปิดรายงานจากเมนูโดยไม่มีทรัพย์สินที่เลือกไว้"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/asset_depreciation_line_report.py:0
+msgid "Asset database ID (uses the selected asset if the report is opened from the asset screen)"
+msgstr "รหัสฐานข้อมูลของทรัพย์สิน (จะใช้ทรัพย์สินที่เลือกไว้ หากเปิดรายงานจากหน้าจอทรัพย์สิน)"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/models/jasper_report_base.py:0
+msgid "ISO register number pulled from the selected ISO controlled document"
+msgstr "เลขทะเบียน ISO ที่ดึงจากเอกสารควบคุม ISO ที่เลือกไว้"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/wizard/billing_form.py:0
+msgid "Print the employee signature image in the signature field"
+msgstr "พิมพ์รูปลายเซ็นพนักงานในช่องลงนาม"
+#. module: od19_reporting_jasper
+#: code:addons/od19_reporting_jasper/models/jasper_report_base.py:0
+msgid "Select an ISO controlled document to append its register number (code) after the file name and print it in the report; if not selected, the register number will not be shown"
+msgstr "เลือกเอกสารควบคุม ISO เพื่อนำเลขทะเบียน (code) มาต่อท้ายชื่อไฟล์ และพิมพ์ลงในรายงาน; ถ้าไม่เลือกจะไม่แสดงเลขทะเบียน"

@@ -444,8 +444,8 @@ class Od19HrExpensePortal(CustomerPortal):
         account = self._od19_default_advance_account(employee)
         if not account:
             error = _(
-                "ยังไม่ได้ตั้งค่าบัญชีเงินทดรอง/ลูกหนี้พนักงาน "
-                "กรุณาติดต่อฝ่ายบัญชี")
+                "No advance/employee receivable account is configured. "
+                "Please contact the accounting team.")
         claim = None
         if not error:
             try:

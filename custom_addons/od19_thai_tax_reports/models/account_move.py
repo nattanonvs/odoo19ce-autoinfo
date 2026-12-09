@@ -20,7 +20,7 @@ class AccountMove(models.Model):
 
     od19_tax_invoice_doc_type = fields.Selection(
         selection=OD19_TAX_DOC_TYPE_SELECTION,
-        string="ประเภทเอกสารทางภาษี",
+        string="Tax Document Type",
         compute="_compute_od19_tax_invoice_doc_type",
     )
 
@@ -137,8 +137,8 @@ class AccountMove(models.Model):
             if missing:
                 raise UserError(
                     self.env._(
-                        "ไม่สามารถออกใบกำกับภาษีเต็มรูป %(name)s ได้ "
-                        "เนื่องจากขาดรายการตามมาตรา 86/4:\n- %(items)s",
+                        "Cannot issue the full tax invoice %(name)s because "
+                        "items required by Section 86/4 are missing:\n- %(items)s",
                         name=move.name,
                         items="\n- ".join(missing),
                     )

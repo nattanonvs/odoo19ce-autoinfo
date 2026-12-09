@@ -6,7 +6,7 @@
         <field name="name">od19.iso.calibration.equipment.tree</field>
         <field name="model">od19.iso.calibration.equipment</field>
         <field name="arch" type="xml">
-            <list string="เครื่องมือวัดและสอบเทียบ" decoration-danger="calibration_status == 'overdue'" decoration-warning="calibration_status in ('due','out_of_service')">
+            <list string="Measuring &amp; Calibration Equipment" decoration-danger="calibration_status == 'overdue'" decoration-warning="calibration_status in ('due','out_of_service')">
                 <field name="code"/>
                 <field name="name"/>
                 <field name="category"/>
@@ -24,11 +24,11 @@
         <field name="name">od19.iso.calibration.equipment.form</field>
         <field name="model">od19.iso.calibration.equipment</field>
         <field name="arch" type="xml">
-            <form string="เครื่องมือวัดและสอบเทียบ">
+            <form string="Measuring &amp; Calibration Equipment">
                 <header>
-                    <button name="action_out_of_service" type="object" string="พักใช้งาน" invisible="state != 'active'"/>
-                    <button name="action_decommission" type="object" string="เลิกใช้" invisible="state == 'decommissioned'"/>
-                    <button name="action_reactivate" type="object" string="เริ่มใช้งาน" invisible="state == 'active'"/>
+                    <button name="action_out_of_service" type="object" string="Suspend" invisible="state != 'active'"/>
+                    <button name="action_decommission" type="object" string="Retire" invisible="state == 'decommissioned'"/>
+                    <button name="action_reactivate" type="object" string="Start Using" invisible="state == 'active'"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -50,14 +50,14 @@
                             <field name="traceability"/>
                         </group>
                     </group>
-                    <group string="ตารางสอบเทียบ">
+                    <group string="Calibration Table">
                         <field name="calibration_interval"/>
                         <field name="last_calibration_date"/>
                         <field name="next_calibration_date" readonly="1"/>
                         <field name="calibration_status" readonly="1"/>
                     </group>
                     <notebook>
-                        <page string="ประวัติการสอบเทียบ">
+                        <page string="Calibration History">
                             <field name="calibration_ids">
                                 <list>
                                     <field name="name"/>
@@ -71,7 +71,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="หมายเหตุ">
+                        <page string="Note">
                             <field name="note"/>
                         </page>
                     </notebook>
@@ -92,7 +92,7 @@
         <field name="name">od19.iso.calibration.record.tree</field>
         <field name="model">od19.iso.calibration.record</field>
         <field name="arch" type="xml">
-            <list string="บันทึกการสอบเทียบ">
+            <list string="Calibration Record">
                 <field name="name"/>
                 <field name="equipment_id"/>
                 <field name="date"/>
@@ -109,14 +109,14 @@
         <field name="name">od19.iso.calibration.record.form</field>
         <field name="model">od19.iso.calibration.record</field>
         <field name="arch" type="xml">
-            <form string="บันทึกการสอบเทียบ">
+            <form string="Calibration Record">
                 <header>
-                    <button name="action_schedule" type="object" string="จัดตาราง" invisible="status != 'draft'"/>
-                    <button name="action_start" type="object" string="เริ่มสอบเทียบ" invisible="status not in ('draft','scheduled')"/>
-                    <button name="action_pass" type="object" string="ผ่าน" invisible="status not in ('draft','scheduled','in_progress')"/>
-                    <button name="action_fail" type="object" string="ไม่ผ่าน" invisible="status not in ('draft','scheduled','in_progress')"/>
-                    <button name="action_cancel" type="object" string="ยกเลิก" invisible="status in ('passed','failed','cancelled')"/>
-                    <button name="action_reset_to_draft" type="object" string="กลับเป็นร่าง" invisible="status not in ('cancelled','scheduled')"/>
+                    <button name="action_schedule" type="object" string="Schedule" invisible="status != 'draft'"/>
+                    <button name="action_start" type="object" string="Start Calibration" invisible="status not in ('draft','scheduled')"/>
+                    <button name="action_pass" type="object" string="Pass" invisible="status not in ('draft','scheduled','in_progress')"/>
+                    <button name="action_fail" type="object" string="Failed" invisible="status not in ('draft','scheduled','in_progress')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="status in ('passed','failed','cancelled')"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="status not in ('cancelled','scheduled')"/>
                     <field name="status" widget="statusbar"/>
                 </header>
                 <sheet>

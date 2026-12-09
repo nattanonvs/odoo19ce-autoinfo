@@ -26,7 +26,7 @@
                 <block title="e-Withholding Tax (e-WHT)"
                        id="od19_ewht_settings">
                     <setting string="e-Withholding Tax (e-WHT)"
-                             help="File withholding tax (ภาษีหัก ณ ที่จ่าย) electronically through the bank, which relays it to the Revenue Department.">
+                             help="File withholding tax electronically through the bank, which relays it to the Revenue Department.">
                         <field name="od19_ewht_enabled"/>
                         <div class="content-group mt16"
                              invisible="not od19_ewht_enabled">
@@ -59,7 +59,7 @@
                 <block title="Deferred Tax (TAS 12 — ภาษีเงินได้รอตัดบัญชี)"
                        id="od19_deferred_tax_settings">
                     <setting string="Deferred Tax Rate"
-                             help="อัตราภาษีเงินได้นิติบุคคลที่ใช้คำนวณภาษีเงินได้รอตัดบัญชี (ค่าเริ่มต้น 20%)">
+                             help="Corporate income tax rate used to calculate deferred income tax (default 20%)">
                         <div class="content-group">
                             <div class="row mt16">
                                 <label for="od19_deferred_tax_rate" class="col-lg-3 o_light_label"/>
@@ -68,7 +68,7 @@
                         </div>
                     </setting>
                     <setting string="Deferred Tax Accounts"
-                             help="กำหนดบัญชีและสมุดรายวันสำหรับบันทึกรายการภาษีเงินได้รอตัดบัญชี">
+                             help="Define the accounts and journal for recording deferred tax entries">
                         <div class="content-group">
                             <div class="row mt16">
                                 <label for="od19_deferred_tax_asset_account_id" class="col-lg-3 o_light_label"/>

@@ -47,3 +47,216 @@ msgid ""
 msgstr ""
 "ความสามารถ '%(comp)s' ของ %(emp)s หมดอายุมาแล้ว %(days)s วัน "
 "(วันหมดอายุ: %(due)s)"
+
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Active"
+msgstr "ใช้งาน"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Assessment Passed"
+msgstr "ผ่านการประเมิน"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Attachment"
+msgstr "ไฟล์แนบ"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Attendee"
+msgstr "ผู้เข้าร่วม"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/views/training_views.xml:0
+msgid "Cancel"
+msgstr "ยกเลิก"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Capability"
+msgstr "ความสามารถ"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Certificate Issue Date"
+msgstr "วันที่ออกใบประกาศ"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Certificate Number"
+msgstr "เลขที่ใบประกาศ"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Code"
+msgstr "รหัส"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Competency/Skill"
+msgstr "ความสามารถ/ทักษะ"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Course"
+msgstr "หลักสูตร"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Course Code"
+msgstr "รหัสหลักสูตร"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/views/training_views.xml:0
+msgid "Course Completed"
+msgstr "จบหลักสูตร"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Course Name"
+msgstr "ชื่อหลักสูตร"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Date Prepared"
+msgstr "วันที่จัด"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Department"
+msgstr "แผนก"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Details"
+msgstr "รายละเอียด"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Developed Competency"
+msgstr "ความสามารถที่พัฒนา"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Duration (hrs.)"
+msgstr "ระยะเวลา (ชม.)"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Effective From"
+msgstr "มีผลตั้งแต่"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Employee"
+msgstr "พนักงาน"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/views/training_views.xml:0
+msgid "Employee Competency"
+msgstr "ความสามารถพนักงาน"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/views/menu.xml:0
+msgid "Employee Competency Table"
+msgstr "ตารางความสามารถพนักงาน"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Employees with this competency"
+msgstr "พนักงานที่มีความสามารถนี้"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Evaluation Method"
+msgstr "วิธีประเมินผล"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Evaluator"
+msgstr "ผู้ประเมิน"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Expired"
+msgstr "หมดอายุ"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "From Course"
+msgstr "มาจากหลักสูตร"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Group"
+msgstr "กลุ่ม"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "ISO Clause"
+msgstr "ข้อ ISO"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "ISO Standard"
+msgstr "มาตรฐาน ISO"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Instructor"
+msgstr "ผู้สอน"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Instructor (Internal)"
+msgstr "ผู้สอน (ภายใน)"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Issue Certificate"
+msgstr "ออกใบประกาศ"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Join"
+msgstr "เข้าร่วม"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Join Date"
+msgstr "วันที่เข้าร่วม"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Level"
+msgstr "ระดับ"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Location"
+msgstr "สถานที่"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Maximum Number of Attendees"
+msgstr "จำนวนผู้เข้าร่วมสูงสุด"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Note"
+msgstr "หมายเหตุ"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/views/training_views.xml:0
+msgid "Plan"
+msgstr "วางแผน"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Post-Training Level"
+msgstr "ระดับหลังฝึก"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Post-Training Score"
+msgstr "คะแนนหลังฝึก"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Pre-Training Level"
+msgstr "ระดับก่อนฝึก"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Pre-training Score"
+msgstr "คะแนนก่อนฝึก"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/views/training_views.xml:0
+msgid "Reset to Draft"
+msgstr "กลับเป็นร่าง"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/views/training_views.xml:0
+msgid "Start Training"
+msgstr "เริ่มจัดฝึก"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Status"
+msgstr "สถานะ"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Summary"
+msgstr "สรุปผล"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Teaching Materials"
+msgstr "สื่อการสอน"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/views/menu.xml:0
+msgid "Training Course"
+msgstr "หลักสูตรการฝึกอบรม"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/models/training.py:0
+msgid "Training Type"
+msgstr "ประเภทการฝึก"
+#. module: od19_iso_training
+#: code:addons/od19_iso_training/views/menu.xml:0
+msgid "Training and Competency"
+msgstr "การฝึกอบรมและความสามารถ"

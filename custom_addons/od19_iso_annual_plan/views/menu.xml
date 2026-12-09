@@ -3,25 +3,25 @@
 
     <!-- Annual plan submenu under the ISO Management root -->
     <menuitem id="menu_iso_annual_plan_root"
-              name="แผนงาน ISO ประจำปี"
+              name="Annual ISO Plan"
               parent="od19_iso_document_control.menu_iso_root"
               sequence="20"/>
 
     <menuitem id="menu_iso_annual_plan"
-              name="แผนงานประจำปี"
+              name="Annual Plan"
               parent="menu_iso_annual_plan_root"
               action="action_iso_annual_plan"
               sequence="10"/>
 
     <menuitem id="menu_iso_annual_plan_matrix"
-              name="ตารางแผนงานทั้งปี"
+              name="Annual Plan Table"
               parent="menu_iso_annual_plan_root"
               action="action_iso_annual_plan_line"
               sequence="20"/>
 
     <!-- Configuration -->
     <menuitem id="menu_iso_plan_activity_type"
-              name="ประเภทกิจกรรมแผนงาน ISO"
+              name="ISO Plan Activity Type"
               parent="od19_iso_document_control.menu_iso_configuration"
               action="action_iso_plan_activity_type"
               sequence="30"/>

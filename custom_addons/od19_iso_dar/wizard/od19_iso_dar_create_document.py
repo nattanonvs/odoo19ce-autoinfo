@@ -14,9 +14,9 @@ class Od19IsoDarCreateDocument(models.TransientModel):
         default=lambda self: self.env.context.get("active_id"),
         required=True,
     )
-    document_title = fields.Char(string="ชื่อเอกสาร", required=True)
-    category_id = fields.Many2one("od19.iso.document.category", string="ประเภทเอกสาร")
-    department_id = fields.Many2one("hr.department", string="แผนก")
+    document_title = fields.Char(string="Document Name", required=True)
+    category_id = fields.Many2one("od19.iso.document.category", string="Document Type")
+    department_id = fields.Many2one("hr.department", string="Department")
     revision = fields.Char(string="Revision", default="00")
 
     def action_create_document(self):

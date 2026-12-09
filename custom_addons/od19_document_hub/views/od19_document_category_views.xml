@@ -4,7 +4,7 @@
         <field name="name">od19.document.category.tree</field>
         <field name="model">od19.document.category</field>
         <field name="arch" type="xml">
-            <list string="หมวดหมู่เอกสาร">
+            <list string="Document Category">
                 <field name="complete_name"/>
                 <field name="code"/>
                 <field name="default_retention_policy_id"/>
@@ -18,7 +18,7 @@
         <field name="name">od19.document.category.form</field>
         <field name="model">od19.document.category</field>
         <field name="arch" type="xml">
-            <form string="หมวดหมู่เอกสาร">
+            <form string="Document Category">
                 <sheet>
                     <group>
                         <group>

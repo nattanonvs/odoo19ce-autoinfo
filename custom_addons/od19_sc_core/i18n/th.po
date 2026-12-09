@@ -1,0 +1,98 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_sc_core
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_field_def.py:0
+msgid "Comodel used for many2one and many2many fields"
+msgstr "comodel สำหรับ many2one / many2many"
+
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_design_token.py:0
+msgid "CSS variable name, e.g. --sc-primary"
+msgstr "ชื่อตัวแปร CSS เช่น --sc-primary"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_template.py:0
+msgid "Department/Business Unit e.g. TA, Service"
+msgstr "แผนก/กลุ่มธุรกิจ เช่น TA, Service"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_formula.py:0
+msgid "Destination field to store the computed value"
+msgstr "ฟิลด์ปลายทางที่จะเก็บค่าที่คำนวณได้"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_field_def.py:0
+msgid "Hide field on the form (use for existing fields)"
+msgstr "ซ่อนฟิลด์บนฟอร์ม (ใช้กับฟิลด์ที่มีอยู่แล้ว)"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_integration.py:0
+msgid "JSON object of HTTP headers"
+msgstr "JSON object ของ HTTP headers"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_integration.py:0
+msgid "JSON of the body - if not JSON, it is treated as a Python expression evaluated with safe_eval"
+msgstr "JSON ของ body — ถ้าไม่ใช่ JSON จะถือเป็นนิพจน์ Python ที่ประเมินด้วย safe_eval"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_integration.py:0
+msgid "Model used as context for evaluating the payload"
+msgstr "โมเดลที่ใช้เป็นบริบทในการประเมิน payload"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_formula.py:0
+msgid "Model used for calculation e.g. helpdesk.ticket"
+msgstr "โมเดลที่ใช้คำนวณ เช่น helpdesk.ticket"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/views/od19_sc_views.xml:0
+msgid "Name of the ir.config_parameter storing the token (do not store the token value here)"
+msgstr "ชื่อ ir.config_parameter ที่เก็บ token (ไม่เก็บค่า token ที่นี่)"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_integration.py:0
+msgid "Name of the ir.config_parameter storing the token (the token value is not stored in the template)"
+msgstr "ชื่อ ir.config_parameter ที่เก็บ token (ค่า token ไม่เก็บในเทมเพลต)"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_field_def.py:0
+msgid "One line per value. Format: key|Label"
+msgstr "หนึ่งบรรทัดต่อหนึ่งค่า รูปแบบ: key|Label"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_formula.py:0
+msgid "Python expression - the 'record' variable is the current record, 'env' is the environment"
+msgstr "นิพจน์ Python — ตัวแปร 'record' คือเรคคอร์ดปัจจุบัน, 'env' คือ environment"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_field_def.py:0
+msgid "Technical field name - new fields are automatically prefixed with x_"
+msgstr "ชื่อเทคนิคของฟิลด์ — ฟิลด์ใหม่จะถูกเติม prefix x_ ให้อัตโนมัติ"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_template.py:0
+msgid "Template Code, e.g. TA-01"
+msgstr "รหัสเทมเพลต เช่น TA-01"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_template.py:0
+msgid "The 'Department' menu level under the Service Center root - where all job menus attach"
+msgstr "เมนูชั้น 'แผนก' ใต้ราก Service Center — เป็นที่เกาะของเมนูงานทุกตัว"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_design_token.py:0
+msgid "Variable value, e.g. #7c5cff or 8px"
+msgstr "ค่าของตัวแปร เช่น #7c5cff หรือ 8px"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_field_def.py:0
+msgid "e.g. maintenance.equipment"
+msgstr "เช่น maintenance.equipment"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_menu_node.py:0
+msgid "ir.actions.act_window domain (Python list) - used to filter the window menu data, e.g. [('od19_asset_class', '!=', 'company')]"
+msgstr "ir.actions.act_window domain (Python list) — ใช้กรองข้อมูลของเมนู window เช่น [('od19_asset_class', '!=', 'company')]"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_menu_node.py:0
+msgid "tag of ir.actions.client, e.g. od19_sc.designer"
+msgstr "tag ของ ir.actions.client เช่น od19_sc.designer"

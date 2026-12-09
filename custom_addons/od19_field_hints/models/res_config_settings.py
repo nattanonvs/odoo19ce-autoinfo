@@ -8,18 +8,16 @@ class ResConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
     od19_field_hints_enabled = fields.Boolean(
-        string="ข้อความแนะนำในช่องกรอก",
+        string="Field Hint",
         config_parameter="od19_field_hints.enabled",
         default=True,
-        help="แสดงข้อความตัวอย่าง/คำแนะนำ/คำเตือนสีเทาในช่องที่ยังว่างอยู่ "
-        "เป็นเพียงข้อความแสดงผล ไม่ถูกบันทึกเป็นข้อมูลจริง "
-        "(ต้องรีเฟรชหน้าเว็บหลังเปลี่ยนค่า)",
+        help="Show gray sample/hint/warning text in empty fields; it is display-only and not saved as actual data (refresh the web page after changing the value)",
     )
     od19_field_hints_apply_core = fields.Boolean(
-        string="ใช้กับโมดูลมาตรฐาน (Core/OCA) ด้วย",
+        string="Also applies to standard modules (Core/OCA)",
         config_parameter="od19_field_hints.apply_core",
         default=False,
-        help="ถ้าปิด จะแสดงเฉพาะโมดูล od19_* ของเรา",
+        help="If off, only our od19_* modules are shown",
     )
 
     def set_values(self):

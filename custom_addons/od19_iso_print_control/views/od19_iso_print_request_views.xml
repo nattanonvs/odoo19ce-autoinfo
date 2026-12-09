@@ -6,7 +6,7 @@
         <field name="name">od19.iso.print.request.list</field>
         <field name="model">od19.iso.print.request</field>
         <field name="arch" type="xml">
-            <list string="ใบขอพิมพ์">
+            <list string="Print Request">
                 <field name="name"/>
                 <field name="document_id"/>
                 <field name="revision"/>
@@ -50,19 +50,19 @@
         <field name="name">od19.iso.print.request.form</field>
         <field name="model">od19.iso.print.request</field>
         <field name="arch" type="xml">
-            <form string="ใบขอพิมพ์">
+            <form string="Print Request">
                 <header>
                     <button name="action_submit" type="object"
-                            string="ส่งอนุมัติ" class="btn-primary"
+                            string="Submit for Approval" class="btn-primary"
                             invisible="state != 'draft'"/>
                     <button name="action_approve" type="object"
-                            string="อนุมัติ" class="btn-success"
+                            string="Approve" class="btn-success"
                             invisible="state != 'review'"/>
                     <button name="action_mark_printed" type="object"
-                            string="บันทึกพิมพ์แล้ว" class="btn-primary"
+                            string="Recorded as Printed" class="btn-primary"
                             invisible="state != 'approved'"/>
                     <button name="action_cancel" type="object"
-                            string="ยกเลิก" class="btn-secondary"
+                            string="Cancel" class="btn-secondary"
                             invisible="state in ('printed','cancelled')"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="draft,review,approved,printed"/>
@@ -91,7 +91,7 @@
                         <field name="print_date"/>
                     </group>
                     <notebook>
-                        <page string="สำเนาที่พิมพ์" name="copies">
+                        <page string="Printed Copy" name="copies">
                             <field name="copy_ids" readonly="1">
                                 <list>
                                     <field name="name"/>
@@ -103,7 +103,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="หมายเหตุ" name="note">
+                        <page string="Note" name="note">
                             <field name="note" placeholder="หมายเหตุการขอพิมพ์"/>
                         </page>
                     </notebook>
@@ -122,20 +122,20 @@
                 <field name="name"/>
                 <field name="document_id"/>
                 <field name="requester_id"/>
-                <filter name="filter_draft" string="ร่าง"
+                <filter name="filter_draft" string="Draft"
                         domain="[('state','=','draft')]"/>
-                <filter name="filter_review" string="รออนุมัติ"
+                <filter name="filter_review" string="Waiting for Approval"
                         domain="[('state','=','review')]"/>
-                <filter name="filter_approved" string="อนุมัติแล้ว"
+                <filter name="filter_approved" string="Approved"
                         domain="[('state','in',['approved','printed'])]"/>
-                <filter name="filter_replace" string="พิมพ์แทน (เปลี่ยน revision)"
+                <filter name="filter_replace" string="Print Replacement (change revision)"
                         domain="[('request_type','=','replace_revision')]"/>
                 <group>
-                    <filter name="group_state" string="สถานะ"
+                    <filter name="group_state" string="Status"
                             context="{'group_by':'state'}"/>
-                    <filter name="group_type" string="ประเภท"
+                    <filter name="group_type" string="Type"
                             context="{'group_by':'request_type'}"/>
-                    <filter name="group_document" string="เอกสาร"
+                    <filter name="group_document" string="Document"
                             context="{'group_by':'document_id'}"/>
                 </group>
             </search>
@@ -155,7 +155,7 @@
 
     <!-- ==================== Menu ==================== -->
     <menuitem id="menu_od19_iso_print_request"
-              name="ใบขอพิมพ์"
+              name="Print Request"
               parent="od19_iso_document_control.menu_iso_document_control"
               action="action_od19_iso_print_request"
               sequence="50"/>
