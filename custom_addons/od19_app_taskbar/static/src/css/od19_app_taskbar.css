@@ -154,6 +154,7 @@ body.o_od19_taskbar_present .o_web_client > .o_action_manager {
     background: rgba(17, 19, 24, 0.96);
     color: #f3f5f8;
     font-size: 12px;
+    line-height: 1.4;
     white-space: nowrap;
     opacity: 0;
     visibility: hidden;
@@ -223,6 +224,8 @@ body.o_od19_taskbar_present .o_web_client > .o_action_manager {
     border-radius: 16px;
     background: #ffffff;
     color: #1f2430;
+    /* line-height ที่พอเหมาะกับภาษาไทย (สระ/วรรณยุกต์) — กันตัวอักษรถูกตัด */
+    line-height: 1.5;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
 }
 
@@ -294,6 +297,7 @@ body.o_od19_taskbar_present .o_web_client > .o_action_manager {
 .o_od19_tb_tile {
     position: relative;
     display: flex;
+    min-height: 52px;
     border: 1px solid rgba(0, 0, 0, 0.09);
     border-radius: 12px;
     background: #ffffff;
@@ -392,18 +396,66 @@ body.o_od19_taskbar_present .o_web_client > .o_action_manager {
 
 @media (max-width: 767px) {
     .o_od19_tb {
-        height: 42px;
+        height: 48px;
         border-radius: 12px;
         max-width: calc(100vw - 12px);
+    }
+    /* ปุ่ม/ไอคอนบนแถบให้ใหญ่ขึ้นเพื่อให้แตะด้วยนิ้วได้ง่าย */
+    .o_od19_tb_btn {
+        width: 40px;
+        height: 40px;
+    }
+    .o_od19_tb_app {
+        width: 42px;
+        height: 42px;
     }
     .o_od19_tb_hint {
         display: none;
     }
     body.o_od19_taskbar_present .o_web_client > .o_action_manager {
-        padding-bottom: 54px;
+        padding-bottom: 60px;
     }
     .o_od19_tb_picker {
         width: calc(100vw - 16px);
-        bottom: 56px;
+        bottom: 60px;
+        max-height: 78vh;
+    }
+    /* หัวพาเนล: หัวข้ออยู่แถวบน แล้วเครื่องมือ (สไลเดอร์ + ค้นหา) เต็มความกว้างแถวล่าง */
+    .o_od19_tb_picker_head {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 14px;
+    }
+    .o_od19_tb_picker_title {
+        flex: 1 1 100%;
+    }
+    .o_od19_tb_picker_tools {
+        flex: 1 1 100%;
+        margin-left: 0;
+        gap: 10px;
+    }
+    .o_od19_tb_search {
+        flex: 1 1 auto;
+        max-width: none;
+        height: 38px;
+    }
+    .o_od19_tb_opacity input[type="range"] {
+        width: 84px;
+    }
+    /* ไทล์: ใหญ่ขึ้นให้แตะง่าย และกันตัวอักษรถูกตัด */
+    .o_od19_tb_grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 8px;
+        padding: 12px 12px 16px;
+    }
+    .o_od19_tb_tile {
+        min-height: 56px;
+    }
+    .o_od19_tb_tile_open {
+        padding: 8px 34px 8px 8px;
+    }
+    .o_od19_tb_pin {
+        width: 28px;
+        height: 28px;
     }
 }

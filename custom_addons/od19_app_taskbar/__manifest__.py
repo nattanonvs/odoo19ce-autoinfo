@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "OD19 App Taskbar (แถบแอปแบบ Taskbar)",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "summary": "แถบไอคอนแอปด้านล่างจอ สไตล์ Taskbar ของ Windows — "
     "ผู้ใช้เลือกได้เองว่าจะปักหมุดแอปใดไว้บนแถบ",
     "description": """
