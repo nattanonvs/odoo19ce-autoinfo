@@ -12,3 +12,8 @@ msgstr ""
 #: model:ir.ui.menu,name:hr_expense.menu_hr_expense_account_employee_expenses
 msgid "Employee Expenses (Legacy)"
 msgstr "รายจ่ายพนักงาน (Legacy)"
+
+#. module: od19_hr_expense_claim
+#: model:ir.ui.menu,name:hr_expense.menu_hr_expense_root
+msgid "Expenses"
+msgstr "ค่าใช้จ่าย"

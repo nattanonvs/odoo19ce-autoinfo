@@ -541,8 +541,10 @@
             P4 (ข้อ 3) — ไทล์แอปใช้ชื่อกลาง (ไม่ผูกบทบาท employee/accounting)
             บทบาทจริงกำกับที่ชื่อเมนูย่อยด้านบน: "ใบเบิกของฉัน" (พนักงาน) และ
             "ศูนย์งานฝ่ายบัญชี (Employee Expenses)" (ฝ่ายบัญชี)
+            L2 (English = Source) — msgid เป็นอังกฤษ "Expenses"; คำแปลไทย
+            "ค่าใช้จ่าย" อยู่ใน i18n/th.po
         -->
-        <field name="name">ค่าใช้จ่าย</field>
+        <field name="name">Expenses</field>
         <field name="action" ref="action_od19_expense_claim_my"/>
     </record>
 
