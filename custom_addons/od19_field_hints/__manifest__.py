@@ -3,7 +3,7 @@
 
 {
     "name": "OD19 Field Hints",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "author": "OD19",
     "category": "Productivity",
     "summary": "ข้อความตัวอย่าง/คำแนะนำ/คำเตือนสีเทาในช่องกรอก และสัญญาณภาพเน้นช่องที่ต้องกรอกของ Odoo 19",

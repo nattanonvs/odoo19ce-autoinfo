@@ -117,6 +117,21 @@ class TestFieldHints(TransactionCase):
         # notebook tab count ต้องมี pageCounts
         self.assertIn("pageCounts", source)
 
+    def test_field_ux_scoped_to_form_views(self):
+        """ป้ายบังคับ/ไม่บังคับ + hint ต้องจำกัดเฉพาะ form/wizard และตัดเมนู Settings ออก"""
+        from pathlib import Path
+
+        from odoo.modules.module import get_module_path
+
+        base = Path(get_module_path("od19_field_hints")) / "static/src/js"
+        required_ux = (base / "required_ux.js").read_text(encoding="utf-8")
+        hints = (base / "od19_field_hints.js").read_text(encoding="utf-8")
+        # helper จริงอยู่ที่ od19_field_hints.js และถูก import ไปใช้ใน required_ux.js
+        self.assertIn('viewType === "form"', hints)
+        self.assertIn("res.config", hints)
+        self.assertIn("isScopedFieldUX", hints)
+        self.assertIn("isScopedFieldUX", required_ux)
+
     def test_session_info_contains_field_hints(self):
         """config ต้องถูกส่งไปกับ session_info เพื่อให้ฝั่ง client อ่านได้แบบ synchronous"""
         # core session_info() ต้องมี HTTP request (request.session) จึงต้องจำลอง request

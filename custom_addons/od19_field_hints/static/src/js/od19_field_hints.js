@@ -3,6 +3,24 @@ import { patch } from "@web/core/utils/patch";
 import { Field } from "@web/views/fields/field";
 
 /**
+ * ขอบเขตการแสดงผล: แสดงเฉพาะ "form view" (รวม wizard form) เท่านั้น
+ * — ไม่แสดงใน list / kanban / view อื่น ๆ
+ */
+export function inScopedFormView(env) {
+    return env?.config?.viewType === "form";
+}
+
+/** โมเดลในกลุ่มการตั้งค่า (เมนู Settings = res.config.settings) — ต้องไม่แสดง UX */
+export function isSettingsModel(resModel) {
+    return typeof resModel === "string" && resModel.startsWith("res.config");
+}
+
+/** อยู่ในขอบเขตที่ควรแสดง UX ของโมดูลหรือไม่ (form/wizard และไม่ใช่เมนู Settings) */
+export function isScopedFieldUX(env, resModel) {
+    return inScopedFormView(env) && !isSettingsModel(resModel);
+}
+
+/**
  * คำนวณข้อความ hint ของฟิลด์หนึ่ง ๆ
  * กติกา: ใช้ override ก่อน ถ้าไม่มีให้ใช้ required (สำคัญ:) หรือฟิลด์สำคัญ (auto)
  * หาก allFields = true จะคืนค่า auto hint สำหรับทุกฟิลด์ (ใช้สำหรับ hint ใต้ช่อง)
@@ -31,6 +49,10 @@ export function buildHint(config, model, name, fieldType, required, allFields = 
 patch(Field.prototype, {
     get fieldComponentProps() {
         const props = super.fieldComponentProps;
+        // แสดงเฉพาะใน form/wizard และไม่ใช่เมนู Settings
+        if (!isScopedFieldUX(this.env, this.props.record.resModel)) {
+            return props;
+        }
         // เฉพาะช่องที่แก้ไขได้ และ widget รองรับ placeholder และยังว่างอยู่
         if (!props.readonly && "placeholder" in props && !props.placeholder) {
             const record = this.props.record;
@@ -53,6 +75,9 @@ patch(Field.prototype, {
     get hintText() {
         const config = session.od19_field_hints;
         if (!config || !config.enabled || !config.example_hints) {
+            return null;
+        }
+        if (!isScopedFieldUX(this.env, this.props.record.resModel)) {
             return null;
         }
         const record = this.props.record;

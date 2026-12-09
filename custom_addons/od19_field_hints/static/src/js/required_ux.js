@@ -18,6 +18,7 @@ import { Notebook } from "@web/core/notebook/notebook";
 import { Record } from "@web/model/relational_model/record";
 import { Dialog } from "@web/core/dialog/dialog";
 import { _t } from "@web/core/l10n/translation";
+import { isScopedFieldUX } from "./od19_field_hints";
 
 function isEnabled() {
     const config = session.od19_field_hints;
@@ -41,7 +42,7 @@ function isFieldEmpty(field, record, name) {
 patch(Field.prototype, {
     get classNames() {
         const classNames = super.classNames;
-        if (!isEnabled()) {
+        if (!isEnabled() || !isScopedFieldUX(this.env, this.props.record.resModel)) {
             return classNames;
         }
         // เฉพาะช่องบังคับที่แก้ไขได้ (boolean ไม่ต้องเน้น)
@@ -62,7 +63,7 @@ patch(Field.prototype, {
 patch(FormLabel.prototype, {
     get className() {
         const className = super.className;
-        if (!isEnabled()) {
+        if (!isEnabled() || !isScopedFieldUX(this.env, this.props.record.resModel)) {
             return className;
         }
         const { record, fieldName } = this.props;
@@ -152,7 +153,10 @@ export class RequiredProgress extends Component {
 
     get visible() {
         const record = this.props.model.root;
-        return isEnabled() && Boolean(record && record.isInEdition) && this.state.total > 0;
+        if (!record || !isEnabled() || !isScopedFieldUX(this.env, record.resModel)) {
+            return false;
+        }
+        return Boolean(record.isInEdition) && this.state.total > 0;
     }
 
     container() {
@@ -204,7 +208,7 @@ patch(Notebook.prototype, {
         this.invalidPages = new Set();
         this.pageCounts = {};
         const root = this.env.model?.root;
-        if (!root) {
+        if (!root || !isScopedFieldUX(this.env, root.resModel)) {
             return;
         }
         for (const page of this.navItems) {
@@ -339,7 +343,7 @@ class MissingFieldsDialog extends Component {
 
 patch(Record.prototype, {
     _displayInvalidFieldNotification() {
-        if (!isEnabled()) {
+        if (!isEnabled() || !isScopedFieldUX(this.model?.env, this.resModel)) {
             return super._displayInvalidFieldNotification();
         }
         const groups = buildMissingGroups(this);
