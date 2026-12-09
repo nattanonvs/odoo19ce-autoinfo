@@ -20,6 +20,7 @@
                     string="Create New Project"
                     icon="fa-plus"
                     class="btn-link"
+                    colspan="2"
                     invisible="od19_project_id"
                 />
                 <field
