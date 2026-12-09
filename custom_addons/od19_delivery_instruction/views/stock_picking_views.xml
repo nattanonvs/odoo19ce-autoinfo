@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Trace the transfer back to the Delivery Instruction it executes -->
+    <record id="view_picking_form_inherit_od19_delivery_instruction" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.od19.delivery.instruction</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="od19_instruction_id"
+                       groups="od19_delivery_instruction.group_od19_delivery_instruction_user,od19_delivery_instruction.group_od19_delivery_instruction_admin"
+                       options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
