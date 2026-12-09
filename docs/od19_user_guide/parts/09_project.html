@@ -65,22 +65,22 @@ sub=ตั้งรหัสงานไทย · ประเภทโครง
   <table>
     <thead><tr><th>เมนู</th><th>ใช้ทำอะไร</th><th>กลุ่มสิทธิ์</th></tr></thead>
     <tbody>
-      <tr><td><span class="path">โครงการ › Project Types</span></td><td>กำหนดประเภท/หมวดหมู่โครงการแบบลำดับชั้น (ใช้ทั้งในโครงการและงานย่อย)</td><td>ผู้ใช้โครงการ</td></tr>
-      <tr><td><span class="path">โครงการ › P&amp;L Report</span></td><td>ออกรายงานกำไร-ขาดทุนของโครงการตามช่วงวันที่และบริษัท</td><td>ผู้ใช้โครงการ</td></tr>
-      <tr><td><span class="path">โครงการ › Risk Report</span></td><td>รายงานความเสี่ยงโครงการ (ตาราง/กราฟ/ตารางสรุป)</td><td>ผู้ใช้โครงการ</td></tr>
-      <tr><td><span class="path">โครงการ › Projects without Job Number</span></td><td>ตรวจโครงการที่ยังไม่มีรหัสงาน (คุณภาพข้อมูล)</td><td>ผู้จัดการโครงการ</td></tr>
-      <tr><td><span class="path">โครงการ › Projects without Analytic Account</span></td><td>ตรวจโครงการที่ยังไม่ผูกบัญชีวิเคราะห์</td><td>ผู้จัดการโครงการ</td></tr>
+      <tr><td><span class="path">โครงการ (Project) › ประเภทโครงการ (Project Types)</span></td><td>กำหนดประเภท/หมวดหมู่โครงการแบบลำดับชั้น (ใช้ทั้งในโครงการและงานย่อย)</td><td>ผู้ใช้โครงการ</td></tr>
+      <tr><td><span class="path">โครงการ (Project) › รายงานกำไร-ขาดทุน (P&amp;L Report)</span></td><td>ออกรายงานกำไร-ขาดทุนของโครงการตามช่วงวันที่และบริษัท</td><td>ผู้ใช้โครงการ</td></tr>
+      <tr><td><span class="path">โครงการ (Project) › รายงานความเสี่ยง (Risk Report)</span></td><td>รายงานความเสี่ยงโครงการ (ตาราง/กราฟ/ตารางสรุป)</td><td>ผู้ใช้โครงการ</td></tr>
+      <tr><td><span class="path">โครงการ (Project) › โครงการที่ไม่มีรหัสงาน (Projects without Job Number)</span></td><td>ตรวจโครงการที่ยังไม่มีรหัสงาน (คุณภาพข้อมูล)</td><td>ผู้จัดการโครงการ</td></tr>
+      <tr><td><span class="path">โครงการ (Project) › โครงการที่ไม่มีบัญชีวิเคราะห์ (Projects without Analytic Account)</span></td><td>ตรวจโครงการที่ยังไม่ผูกบัญชีวิเคราะห์</td><td>ผู้จัดการโครงการ</td></tr>
     </tbody>
   </table>
 
   <h4>3) ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">กำหนดประเภทโครงการ</span> ไปที่ <span class="path">โครงการ › Project Types</span> สร้างรายการประเภท (เช่น งานติดตั้ง, งานบำรุงรักษา) เลือก <span class="pill">Parent Type</span> ได้ถ้าต้องการจัดเป็นลำดับชั้น แล้วติ๊ก <span class="pill">Usable on Projects</span> / <span class="pill">Usable on Tasks</span> เพื่อเปิดให้เลือกใช้</li>
-    <li><span class="stitle">ระบุประเภทให้โครงการและงานย่อย</span> เปิดโครงการ → แท็บข้อมูลหลัก เลือก <span class="pill">Project Category</span> (<code>od19_project_type_id</code>) ส่วนงานย่อยเลือก <span class="pill">Project Type</span> ในฟอร์มงาน</li>
-    <li><span class="stitle">กรอกใบมอบหมายงาน</span> ในแท็บ <strong>Job Assignment</strong> ของโครงการ ระบุ <span class="pill">Responsible Persons</span>, <span class="pill">Coordinators</span>, <span class="pill">Scope of Work</span> และ <span class="pill">Document Requirements</span></li>
-    <li><span class="stitle">ออกรายงาน P&amp;L</span> ไปที่ <span class="path">โครงการ › P&amp;L Report</span> เลือกช่วงวันที่/บริษัท/โครงการ (เว้นว่าง = ทุกโครงการ) แล้วกด <span class="badge b-blue">Generate</span></li>
-    <li><span class="stitle">ตรวจรายงานความเสี่ยง</span> ไปที่ <span class="path">โครงการ › Risk Report</span> ดูค่า <span class="pill">Risk Score</span> และ <span class="pill">Risk Level</span> (สีบอกระดับ) พร้อมสลับเป็นมุมมองกราฟ/ตารางสรุป</li>
-    <li><span class="stitle">ตรวจคุณภาพข้อมูล</span> ใช้เมนู <span class="path">Projects without Job Number</span> และ <span class="path">Projects without Analytic Account</span> เพื่อตามหาโครงการที่ตั้งค่าไม่ครบ</li>
+    <li><span class="stitle">กำหนดประเภทโครงการ</span> ไปที่ <span class="path">โครงการ (Project) › ประเภทโครงการ (Project Types)</span> สร้างรายการประเภท (เช่น งานติดตั้ง, งานบำรุงรักษา) เลือก <span class="pill">ประเภทหลัก (Parent Type)</span> ได้ถ้าต้องการจัดเป็นลำดับชั้น แล้วติ๊ก <span class="pill">ใช้ในโครงการได้ (Usable on Projects)</span> / <span class="pill">ใช้ในงานได้ (Usable on Tasks)</span> เพื่อเปิดให้เลือกใช้</li>
+    <li><span class="stitle">ระบุประเภทให้โครงการและงานย่อย</span> เปิดโครงการ → แท็บข้อมูลหลัก เลือก <span class="pill">ประเภทโครงการ (Project Category)</span> (<code>od19_project_type_id</code>) ส่วนงานย่อยเลือก <span class="pill">ประเภทโครงการ (Project Type)</span> ในฟอร์มงาน</li>
+    <li><span class="stitle">กรอกใบมอบหมายงาน</span> ในแท็บ <strong>Job Assignment</strong> ของโครงการ ระบุ <span class="pill">ผู้รับผิดชอบ (Responsible Persons)</span>, <span class="pill">ผู้ประสานงาน (Coordinators)</span>, <span class="pill">ขอบเขตงาน (Scope of Work)</span> และ <span class="pill">เอกสารที่ต้องส่งมอบ (Document Requirements)</span></li>
+    <li><span class="stitle">ออกรายงาน P&amp;L</span> ไปที่ <span class="path">โครงการ (Project) › รายงานกำไร-ขาดทุน (P&amp;L Report)</span> เลือกช่วงวันที่/บริษัท/โครงการ (เว้นว่าง = ทุกโครงการ) แล้วกด <span class="badge b-blue">สร้าง (Generate)</span></li>
+    <li><span class="stitle">ตรวจรายงานความเสี่ยง</span> ไปที่ <span class="path">โครงการ (Project) › รายงานความเสี่ยง (Risk Report)</span> ดูค่า <span class="pill">คะแนนความเสี่ยง (Risk Score)</span> และ <span class="pill">ระดับความเสี่ยง (Risk Level)</span> (สีบอกระดับ) พร้อมสลับเป็นมุมมองกราฟ/ตารางสรุป</li>
+    <li><span class="stitle">ตรวจคุณภาพข้อมูล</span> ใช้เมนู <span class="path">โครงการที่ไม่มีรหัสงาน (Projects without Job Number)</span> และ <span class="path">โครงการที่ไม่มีบัญชีวิเคราะห์ (Projects without Analytic Account)</span> เพื่อตามหาโครงการที่ตั้งค่าไม่ครบ</li>
   </ol>
 
   <h4>4) สถานะและตัวชี้วัด</h4>
@@ -88,8 +88,8 @@ sub=ตั้งรหัสงานไทย · ประเภทโครง
   <table>
     <thead><tr><th>ตัวชี้วัด</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Risk Level</span></td><td><span class="badge b-green">Low</span> ต่ำกว่า 40 · <span class="badge b-amber">Medium</span> 40–69 · <span class="badge b-red">High</span> 70 ขึ้นไป</td></tr>
-      <tr><td><span class="pill">P&amp;L Warning</span></td><td>ไม่ผูกบัญชีวิเคราะห์ / ยังไม่มีรายได้ที่รับรู้ / มียอดที่ยังไม่จัดหมวดหมู่ ต้องตรวจสอบ</td></tr>
+      <tr><td><span class="pill">ระดับความเสี่ยง (Risk Level)</span></td><td><span class="badge b-green">ต่ำ (Low)</span> ต่ำกว่า 40 · <span class="badge b-amber">ปานกลาง (Medium)</span> 40–69 · <span class="badge b-red">สูง (High)</span> 70 ขึ้นไป</td></tr>
+      <tr><td><span class="pill">คำเตือนกำไร-ขาดทุน (P&amp;L Warning)</span></td><td>ไม่ผูกบัญชีวิเคราะห์ / ยังไม่มีรายได้ที่รับรู้ / มียอดที่ยังไม่จัดหมวดหมู่ ต้องตรวจสอบ</td></tr>
     </tbody>
   </table>
   <p>เกณฑ์คิดคะแนนความเสี่ยง (Risk Score) รวมจาก 3 เงื่อนไข: รายได้ &gt; 0 แต่กำไรขั้นต้นต่ำกว่า 15% (+40), มียอดลูกหนี้ค้างชำระ (+30), เลยกำหนดเสร็จของโครงการแล้ว (+30)</p>
@@ -98,11 +98,11 @@ sub=ตั้งรหัสงานไทย · ประเภทโครง
   <table>
     <thead><tr><th>ฟิลด์/ปุ่ม</th><th>อยู่ที่</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Project Category</span></td><td>ฟอร์มโครงการ</td><td>ประเภทธุรกิจของโครงการ ส่วนงานย่อยใช้ <span class="pill">Project Type</span></td></tr>
-      <tr><td><span class="pill">Responsible / Coordinators</span></td><td>แท็บ Job Assignment</td><td>ผู้รับผิดชอบและผู้ประสานงานโครงการ (หลายคน)</td></tr>
-      <tr><td><span class="pill">Scope of Work / Document Requirements</span></td><td>แท็บ Job Assignment</td><td>ขอบเขตงาน และเอกสารที่ต้องส่งมอบ (พิมพ์ในใบมอบหมายงาน)</td></tr>
-      <tr><td><span class="badge b-blue">Generate</span></td><td>วิซาร์ด P&amp;L Report</td><td>สร้างผลลัพธ์รายงาน P&amp;L ตามช่วงวันที่/บริษัท</td></tr>
-      <tr><td><span class="badge b-gray">Job Assignment (PDF)</span></td><td>ปุ่มพิมพ์บนโครงการ</td><td>พิมพ์ “ใบมอบหมายงาน” พร้อมลายเซ็น 3 ฝ่าย</td></tr>
+      <tr><td><span class="pill">ประเภทโครงการ (Project Category)</span></td><td>ฟอร์มโครงการ</td><td>ประเภทธุรกิจของโครงการ ส่วนงานย่อยใช้ <span class="pill">ประเภทโครงการ (Project Type)</span></td></tr>
+      <tr><td><span class="pill">ผู้รับผิดชอบ / ผู้ประสานงาน (Responsible / Coordinators)</span></td><td>แท็บ Job Assignment</td><td>ผู้รับผิดชอบและผู้ประสานงานโครงการ (หลายคน)</td></tr>
+      <tr><td><span class="pill">ขอบเขตงาน / เอกสารที่ต้องส่งมอบ (Scope of Work / Document Requirements)</span></td><td>แท็บ Job Assignment</td><td>ขอบเขตงาน และเอกสารที่ต้องส่งมอบ (พิมพ์ในใบมอบหมายงาน)</td></tr>
+      <tr><td><span class="badge b-blue">สร้าง (Generate)</span></td><td>วิซาร์ด P&amp;L Report</td><td>สร้างผลลัพธ์รายงาน P&amp;L ตามช่วงวันที่/บริษัท</td></tr>
+      <tr><td><span class="badge b-gray">ใบมอบหมายงาน (Job Assignment PDF)</span></td><td>ปุ่มพิมพ์บนโครงการ</td><td>พิมพ์ “ใบมอบหมายงาน” พร้อมลายเซ็น 3 ฝ่าย</td></tr>
     </tbody>
   </table>
 
@@ -134,17 +134,17 @@ sub=ตั้งรหัสงานไทย · ประเภทโครง
   <h4>2) เมนูและตำแหน่งบนหน้าจอ</h4>
   <ul>
     <li>ไม่มีเมนูใหม่ — เพิ่มฟิลด์เข้าไปใน <strong>ฟอร์มโครงการ</strong> โดยตรง</li>
-    <li>ป้ายชื่อเรื่อง (Title Bar) ของโครงการจะแสดง <span class="pill">Job Number</span> เป็นบรรทัดใหญ่ และชื่อโครงการอยู่ถัดลงมา</li>
-    <li>ฟิลด์บัญชีวิเคราะห์เปลี่ยนป้ายเป็น <span class="pill">บัญชีวิเคราะห์</span></li>
+    <li>ป้ายชื่อเรื่อง (Title Bar) ของโครงการจะแสดง <span class="pill">รหัสงาน (Job Number)</span> เป็นบรรทัดใหญ่ และชื่อโครงการอยู่ถัดลงมา</li>
+    <li>ฟิลด์บัญชีวิเคราะห์เปลี่ยนป้ายเป็น <span class="pill">บัญชีวิเคราะห์ (Analytic Account)</span></li>
   </ul>
 
   <h4>3) ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
     <li><span class="stitle">สร้างโครงการใหม่</span> ระบบสร้าง <strong>บัญชีวิเคราะห์</strong> ให้อัตโนมัติ (ใช้รหัสงานหรือชื่อโครงการเป็นชื่อบัญชี)</li>
     <li><span class="stitle">กรอกรหัสงาน</span> ที่หัวฟอร์ม รหัสงานต้อง <strong>ไม่ซ้ำ</strong> กับโครงการอื่น (ระบบตรวจทั้งตอนบันทึกและตอนสร้าง)</li>
-    <li><span class="stitle">ระบุแผนกเจ้าของงาน</span> เลือก <span class="pill">Department</span> เพื่อใช้ในการออกรหัสงานและรายงานระดับแผนก</li>
-    <li><span class="stitle">ระบุเจ้าของและผู้รับเหมา</span> เลือก <span class="pill">Project Owner</span> (ต้องมีบทบาท Project Owner) และ <span class="pill">Contractors</span> (ต้องมีบทบาท Contractor)</li>
-    <li><span class="stitle">ตรวจบัญชีวิเคราะห์</span> ยืนยันว่าช่อง <span class="pill">บัญชีวิเคราะห์</span> มีค่า (ถ้าว่าง ให้ใช้เมนู Projects without Analytic Account ตามหา)</li>
+    <li><span class="stitle">ระบุแผนกเจ้าของงาน</span> เลือก <span class="pill">แผนก (Department)</span> เพื่อใช้ในการออกรหัสงานและรายงานระดับแผนก</li>
+    <li><span class="stitle">ระบุเจ้าของและผู้รับเหมา</span> เลือก <span class="pill">เจ้าของโครงการ (Project Owner)</span> (ต้องมีบทบาท Project Owner) และ <span class="pill">ผู้รับเหมา (Contractors)</span> (ต้องมีบทบาท Contractor)</li>
+    <li><span class="stitle">ตรวจบัญชีวิเคราะห์</span> ยืนยันว่าช่อง <span class="pill">บัญชีวิเคราะห์ (Analytic Account)</span> มีค่า (ถ้าว่าง ให้ใช้เมนู Projects without Analytic Account ตามหา)</li>
   </ol>
 
   <h4>4) สถานะ/เงื่อนไข</h4>
@@ -165,11 +165,11 @@ sub=ตั้งรหัสงานไทย · ประเภทโครง
   <table>
     <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Job Number</span> (<code>job_no</code>)</td><td>รหัสงานของโครงการ — ไม่ซ้ำ, จำเป็นที่หน้าจอ</td></tr>
-      <tr><td><span class="pill">Department</span></td><td>แผนกเจ้าของงาน ใช้กำหนดรหัสงานและรายงานตามแผนก</td></tr>
-      <tr><td><span class="pill">Project Owner</span></td><td>เจ้าของโครงการ (ผู้ติดต่อที่มีบทบาท Project Owner)</td></tr>
-      <tr><td><span class="pill">Contractors</span></td><td>ผู้รับเหมาโครงการ (ผู้ติดต่อที่มีบทบาท Contractor)</td></tr>
-      <tr><td><span class="pill">บัญชีวิเคราะห์</span> (<code>account_id</code>)</td><td>บัญชีวิเคราะห์สำหรับคิดต้นทุน/กำไรของโครงการ</td></tr>
+      <tr><td><span class="pill">รหัสงาน (Job Number)</span> (<code>job_no</code>)</td><td>รหัสงานของโครงการ — ไม่ซ้ำ, จำเป็นที่หน้าจอ</td></tr>
+      <tr><td><span class="pill">แผนก (Department)</span></td><td>แผนกเจ้าของงาน ใช้กำหนดรหัสงานและรายงานตามแผนก</td></tr>
+      <tr><td><span class="pill">เจ้าของโครงการ (Project Owner)</span></td><td>เจ้าของโครงการ (ผู้ติดต่อที่มีบทบาท Project Owner)</td></tr>
+      <tr><td><span class="pill">ผู้รับเหมา (Contractors)</span></td><td>ผู้รับเหมาโครงการ (ผู้ติดต่อที่มีบทบาท Contractor)</td></tr>
+      <tr><td><span class="pill">บัญชีวิเคราะห์ (Analytic Account)</span> (<code>account_id</code>)</td><td>บัญชีวิเคราะห์สำหรับคิดต้นทุน/กำไรของโครงการ</td></tr>
     </tbody>
   </table>
 
@@ -201,18 +201,18 @@ sub=ตั้งรหัสงานไทย · ประเภทโครง
 
   <h4>2) เมนูและปุ่ม</h4>
   <ul>
-    <li>เมนู: <span class="path">การขาย › การออกใบแจ้งหนี้ › Invoice Timesheets</span> (เปิดวิซาร์ดเรียกเก็บ)</li>
-    <li>ปุ่มบนฟอร์มโครงการ: ปุ่มสถิติ <span class="pill">Unbilled Timesheets</span> (แสดงเฉพาะเมื่อมีรายการ)</li>
-    <li>ปุ่มบนฟอร์มใบสั่งขาย: <span class="pill">Unbilled Timesheets</span> และ <span class="badge b-blue">Invoice Timesheets</span></li>
+    <li>เมนู: <span class="path">การขาย (Sales) › การออกใบแจ้งหนี้ (Invoicing) › ออกใบแจ้งหนี้จาก Timesheet (Invoice Timesheets)</span> (เปิดวิซาร์ดเรียกเก็บ)</li>
+    <li>ปุ่มบนฟอร์มโครงการ: ปุ่มสถิติ <span class="pill">Timesheet ค้างเรียกเก็บ (Unbilled Timesheets)</span> (แสดงเฉพาะเมื่อมีรายการ)</li>
+    <li>ปุ่มบนฟอร์มใบสั่งขาย: <span class="pill">Timesheet ค้างเรียกเก็บ (Unbilled Timesheets)</span> และ <span class="badge b-blue">ออกใบแจ้งหนี้จาก Timesheet (Invoice Timesheets)</span></li>
   </ul>
 
   <h4>3) ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
     <li><span class="stitle">ยืนยันใบสั่งขาย</span> ต้องมีใบสั่งขายที่ยืนยันแล้ว (สถานะ “ใบสั่งขาย”) และมีรายการที่เป็นสินค้าบริการแบบ “เรียกเก็บตามเวลาที่ใช้ (Timesheet)”</li>
     <li><span class="stitle">ลงเวลา (Timesheet)</span> พนักงานลงชั่วโมงทำงานผูกกับโครงการ/รายการขายนั้น</li>
-    <li><span class="stitle">ตรวจ Timesheet รอเรียกเก็บ</span> ดูปุ่ม <span class="pill">Unbilled Timesheets</span> บนฟอร์มโครงการหรือใบสั่งขาย เพื่อเปิดดูรายการที่ยังไม่เรียกเก็บ</li>
-    <li><span class="stitle">เปิดวิซาร์ดเรียกเก็บ</span> บนใบสั่งขาย กด <span class="badge b-blue">Invoice Timesheets</span> (หรือเปิดจากเมนู) เลือก <span class="pill">Sales Orders</span> และช่วงวันที่ (เว้นว่าง = ทั้งหมด)</li>
-    <li><span class="stitle">สร้างใบแจ้งหนี้</span> กด <span class="badge b-green">Create Invoices</span> ระบบจะคำนวณจำนวนที่เรียกเก็บได้ใหม่ตามช่วงวันที่แล้วสร้างใบแจ้งหนี้ พร้อมเปิดรายการใบแจ้งหนี้ให้ตรวจต่อ</li>
+    <li><span class="stitle">ตรวจ Timesheet รอเรียกเก็บ</span> ดูปุ่ม <span class="pill">Timesheet ค้างเรียกเก็บ (Unbilled Timesheets)</span> บนฟอร์มโครงการหรือใบสั่งขาย เพื่อเปิดดูรายการที่ยังไม่เรียกเก็บ</li>
+    <li><span class="stitle">เปิดวิซาร์ดเรียกเก็บ</span> บนใบสั่งขาย กด <span class="badge b-blue">ออกใบแจ้งหนี้จาก Timesheet (Invoice Timesheets)</span> (หรือเปิดจากเมนู) เลือก <span class="pill">ใบสั่งขาย (Sales Orders)</span> และช่วงวันที่ (เว้นว่าง = ทั้งหมด)</li>
+    <li><span class="stitle">สร้างใบแจ้งหนี้</span> กด <span class="badge b-green">สร้างใบแจ้งหนี้ (Create Invoices)</span> ระบบจะคำนวณจำนวนที่เรียกเก็บได้ใหม่ตามช่วงวันที่แล้วสร้างใบแจ้งหนี้ พร้อมเปิดรายการใบแจ้งหนี้ให้ตรวจต่อ</li>
   </ol>
 
   <h4>4) สถานะ/เงื่อนไข</h4>
@@ -225,9 +225,9 @@ sub=ตั้งรหัสงานไทย · ประเภทโครง
   <table>
     <thead><tr><th>ฟิลด์/ปุ่ม</th><th>อยู่ที่</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Unbilled Timesheets</span> / <span class="pill">Unbilled Hours</span></td><td>โครงการ และใบสั่งขาย</td><td>จำนวนรายการและชั่วโมงที่รอเรียกเก็บ</td></tr>
-      <tr><td><span class="badge b-blue">Invoice Timesheets</span></td><td>ฟอร์มใบสั่งขาย</td><td>เปิดวิซาร์ดเรียกเก็บจาก Timesheet สำหรับใบสั่งขายนั้น</td></tr>
-      <tr><td><span class="badge b-green">Create Invoices</span></td><td>วิซาร์ด</td><td>สร้างใบแจ้งหนี้จาก Timesheet ที่ยังไม่เรียกเก็บ (คีย์ลัด <span class="kbd">Q</span>)</td></tr>
+      <tr><td><span class="pill">Timesheet ค้างเรียกเก็บ (Unbilled Timesheets)</span> / <span class="pill">ชั่วโมงค้างเรียกเก็บ (Unbilled Hours)</span></td><td>โครงการ และใบสั่งขาย</td><td>จำนวนรายการและชั่วโมงที่รอเรียกเก็บ</td></tr>
+      <tr><td><span class="badge b-blue">ออกใบแจ้งหนี้จาก Timesheet (Invoice Timesheets)</span></td><td>ฟอร์มใบสั่งขาย</td><td>เปิดวิซาร์ดเรียกเก็บจาก Timesheet สำหรับใบสั่งขายนั้น</td></tr>
+      <tr><td><span class="badge b-green">สร้างใบแจ้งหนี้ (Create Invoices)</span></td><td>วิซาร์ด</td><td>สร้างใบแจ้งหนี้จาก Timesheet ที่ยังไม่เรียกเก็บ (คีย์ลัด <span class="kbd">Q</span>)</td></tr>
     </tbody>
   </table>
 
@@ -284,10 +284,10 @@ sub=ตั้งรหัสงานไทย · ประเภทโครง
 
   <h4>3) ขั้นตอนการตั้งค่าและการใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">ตั้งชุดเลขให้แผนก</span> เปิด <span class="path">พนักงาน › แผนก</span> แท็บ <strong>Project Sequences</strong> กำหนด <span class="pill">Project Job No. Sequence</span> / <span class="pill">Project PM No. Sequence</span> / <span class="pill">Project Service No. Sequence</span> ตามประเภทงาน</li>
-    <li><span class="stitle">ตั้งอักษรย่อพนักงานขาย</span> เปิด <span class="path">ตั้งค่า › ผู้ใช้</span> กรอก <span class="pill">Initials</span> (เช่น NV) — ถ้าเว้นว่าง ระบบจะดึงอักษรตัวแรกของชื่อต้นและนามสกุลให้เอง</li>
-    <li><span class="stitle">ตั้งชุดเลขงานขาย (เฉพาะ Sales)</span> ผู้ดูแลระบบ (<code>base.group_erp_manager</code>) กำหนด <span class="pill">Sale Project Job No. Sequence</span> ให้พนักงานขาย (ใช้เลขรันเท่านั้น ส่วนคำนำหน้าถูกกำหนดเป็น S เอง)</li>
-    <li><span class="stitle">สร้างโครงการ</span> เลือก <span class="pill">Project Type</span> (Job/PM/Service/Sales) และ <span class="pill">Salesperson</span> — ระบบออก <strong>รหัสงาน</strong> ให้อัตโนมัติเมื่อบันทึก (ถ้ายังไม่กรอกเอง)</li>
+    <li><span class="stitle">ตั้งชุดเลขให้แผนก</span> เปิด <span class="path">พนักงาน (Employees) › แผนก (Departments)</span> แท็บ <strong>Project Sequences</strong> กำหนด <span class="pill">ชุดเลขรหัสงานโครงการ (Project Job No. Sequence)</span> / <span class="pill">ชุดเลขรหัสงาน PM (Project PM No. Sequence)</span> / <span class="pill">ชุดเลขรหัสงานบริการ (Project Service No. Sequence)</span> ตามประเภทงาน</li>
+    <li><span class="stitle">ตั้งอักษรย่อพนักงานขาย</span> เปิด <span class="path">ตั้งค่า (Settings) › ผู้ใช้ (Users)</span> กรอก <span class="pill">อักษรย่อ (Initials)</span> (เช่น NV) — ถ้าเว้นว่าง ระบบจะดึงอักษรตัวแรกของชื่อต้นและนามสกุลให้เอง</li>
+    <li><span class="stitle">ตั้งชุดเลขงานขาย (เฉพาะ Sales)</span> ผู้ดูแลระบบ (<code>base.group_erp_manager</code>) กำหนด <span class="pill">ชุดเลขรหัสงานโครงการขาย (Sale Project Job No. Sequence)</span> ให้พนักงานขาย (ใช้เลขรันเท่านั้น ส่วนคำนำหน้าถูกกำหนดเป็น S เอง)</li>
+    <li><span class="stitle">สร้างโครงการ</span> เลือก <span class="pill">ประเภทโครงการ (Project Type)</span> (Job/PM/Service/Sales) และ <span class="pill">พนักงานขาย (Salesperson)</span> — ระบบออก <strong>รหัสงาน</strong> ให้อัตโนมัติเมื่อบันทึก (ถ้ายังไม่กรอกเอง)</li>
     <li><span class="stitle">สร้างงานย่อย</span> เมื่อสร้างงานในโครงการ ระบบออก <strong>รหัสงานย่อย</strong> ให้เองจากรหัสแผนกและอักษรย่อของโครงการ</li>
   </ol>
 
@@ -301,18 +301,18 @@ sub=ตั้งรหัสงานไทย · ประเภทโครง
   <table>
     <thead><tr><th>ฟิลด์</th><th>อยู่ที่</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Project Type</span> (<code>od19_project_type</code>)</td><td>ฟอร์มโครงการ</td><td>Job / Preventive Maintenance / Service / Sales — กำหนดคำนำหน้ารหัสงาน (ค่าเริ่มต้น = Job)</td></tr>
-      <tr><td><span class="pill">Salesperson</span></td><td>ฟอร์มโครงการ</td><td>ผู้ให้อักษรย่อในรหัสงาน และเป็นเจ้าของ Sequence สำหรับประเภท Sales</td></tr>
-      <tr><td><span class="pill">Task Code</span> (<code>od19_task_code</code>)</td><td>ฟอร์มงานย่อย</td><td>รหัสงานย่อยที่สร้างอัตโนมัติเมื่อผูกงานกับโครงการ</td></tr>
-      <tr><td><span class="pill">Initials</span> (<code>od19_initials</code>)</td><td>ฟอร์มผู้ใช้</td><td>อักษรย่อพนักงานขายที่ใช้ในรหัสงาน</td></tr>
-      <tr><td><span class="pill">Project … Sequence</span></td><td>ฟอร์มแผนก / ผู้ใช้</td><td>ชุดเลขโครงการตามประเภท และชุดเลขสำหรับพนักงานขาย</td></tr>
+      <tr><td><span class="pill">ประเภทโครงการ (Project Type)</span> (<code>od19_project_type</code>)</td><td>ฟอร์มโครงการ</td><td>Job / Preventive Maintenance / Service / Sales — กำหนดคำนำหน้ารหัสงาน (ค่าเริ่มต้น = Job)</td></tr>
+      <tr><td><span class="pill">พนักงานขาย (Salesperson)</span></td><td>ฟอร์มโครงการ</td><td>ผู้ให้อักษรย่อในรหัสงาน และเป็นเจ้าของ Sequence สำหรับประเภท Sales</td></tr>
+      <tr><td><span class="pill">รหัสงานย่อย (Task Code)</span> (<code>od19_task_code</code>)</td><td>ฟอร์มงานย่อย</td><td>รหัสงานย่อยที่สร้างอัตโนมัติเมื่อผูกงานกับโครงการ</td></tr>
+      <tr><td><span class="pill">อักษรย่อ (Initials)</span> (<code>od19_initials</code>)</td><td>ฟอร์มผู้ใช้</td><td>อักษรย่อพนักงานขายที่ใช้ในรหัสงาน</td></tr>
+      <tr><td><span class="pill">ชุดเลขโครงการ (Project … Sequence)</span></td><td>ฟอร์มแผนก / ผู้ใช้</td><td>ชุดเลขโครงการตามประเภท และชุดเลขสำหรับพนักงานขาย</td></tr>
     </tbody>
   </table>
 
   <h4>6) สิทธิ์การใช้งาน</h4>
   <ul>
     <li>ชุดเลขของแผนกในหน้าฟอร์มแผนก — เป็นการตั้งค่าของฝ่ายบุคคล/ผู้ดูแลระบบ</li>
-    <li>ช่อง <span class="pill">Sale Project Job No. Sequence</span> บนฟอร์มผู้ใช้วางเฉพาะกลุ่ม <strong>ผู้จัดการ ERP</strong> (<code>base.group_erp_manager</code>)</li>
+    <li>ช่อง <span class="pill">ชุดเลขรหัสงานโครงการขาย (Sale Project Job No. Sequence)</span> บนฟอร์มผู้ใช้วางเฉพาะกลุ่ม <strong>ผู้จัดการ ERP</strong> (<code>base.group_erp_manager</code>)</li>
   </ul>
 
   <div class="callout note">

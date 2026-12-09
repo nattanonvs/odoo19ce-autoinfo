@@ -96,37 +96,37 @@ sub=แพลตฟอร์มปรับแต่ง "5 มิติ" แบ�
       <tr>
         <td><code>od19.sc.template</code><br><span class="footnote">Designed Template</span></td>
         <td>หัวเทมเพลตที่รวม 5 มิติไว้ด้วยกัน (โค้ด · แผนก · หัวเรื่อง/คำโปรย)</td>
-        <td><span class="pill">Name</span> · <span class="pill">Code</span> · <span class="pill">Department</span> · <span class="pill">Header Title</span> · ปุ่ม <span class="badge b-blue">Preview</span> <span class="badge b-blue">Apply</span> <span class="badge b-gray">Rollback</span></td>
+        <td><span class="pill">ชื่อ (Name)</span> · <span class="pill">รหัส (Code)</span> · <span class="pill">แผนก (Department)</span> · <span class="pill">หัวเรื่อง (Header Title)</span> · ปุ่ม <span class="badge b-blue">ดูตัวอย่าง (Preview)</span> <span class="badge b-blue">นำไปใช้ (Apply)</span> <span class="badge b-gray">ย้อนกลับ (Rollback)</span></td>
       </tr>
       <tr>
         <td><code>od19.sc.menu.node</code></td>
         <td>โหนดเมนูในโครงสร้าง (กลุ่ม/หน้าต่าง/ลิงก์/ไคลเอนต์) ที่จะกลายเป็นเมนูจริง</td>
-        <td><span class="pill">Name</span> · <span class="pill">Parent</span> · <span class="pill">Menu Type</span> · <span class="pill">Target Model</span> · <span class="pill">Sequence</span></td>
+        <td><span class="pill">ชื่อ (Name)</span> · <span class="pill">เมนูหลัก (Parent)</span> · <span class="pill">ประเภทเมนู (Menu Type)</span> · <span class="pill">โมเดลเป้าหมาย (Target Model)</span> · <span class="pill">ลำดับ (Sequence)</span></td>
       </tr>
       <tr>
         <td><code>od19.sc.field.def</code></td>
         <td>นิยามฟิลด์ — สร้างฟิลด์ใหม่ หรือแก้ป้ายชื่อ (Label) ของฟิลด์เดิม</td>
-        <td><span class="pill">Mode</span> (create/existing) · <span class="pill">Target Model</span> · <span class="pill">Field Description</span> · <span class="pill">Type</span> · <span class="pill">Required</span></td>
+        <td><span class="pill">โหมด (Mode)</span> (create/existing) · <span class="pill">โมเดลเป้าหมาย (Target Model)</span> · <span class="pill">คำอธิบายฟิลด์ (Field Description)</span> · <span class="pill">ประเภท (Type)</span> · <span class="pill">จำเป็น (Required)</span></td>
       </tr>
       <tr>
         <td><code>od19.sc.design.token</code></td>
         <td>ตัวแปร CSS (ดีไซน์) เช่น สีหลัก/สีเน้น ของแต่ละแผนก</td>
-        <td><span class="pill">Key</span> · <span class="pill">Value</span> · <span class="pill">Sequence</span></td>
+        <td><span class="pill">คีย์ (Key)</span> · <span class="pill">ค่า (Value)</span> · <span class="pill">ลำดับ (Sequence)</span></td>
       </tr>
       <tr>
         <td><code>od19.sc.formula</code></td>
         <td>สูตร/กฎคำนวณบนฟิลด์เป้าหมาย</td>
-        <td><span class="pill">Target Model/Field</span> · <span class="pill">Expression</span> · <span class="pill">Trigger</span> (on write / cron) · ปุ่ม <span class="badge b-blue">Test</span></td>
+        <td><span class="pill">โมเดลเป้าหมาย/ฟิลด์ (Target Model/Field)</span> · <span class="pill">นิพจน์ (Expression)</span> · <span class="pill">ทริกเกอร์ (Trigger)</span> (on write / cron) · ปุ่ม <span class="badge b-blue">ทดสอบ (Test)</span></td>
       </tr>
       <tr>
         <td><code>od19.sc.integration.endpoint</code></td>
         <td>จุดเชื่อมต่อระบบภายนอก</td>
-        <td><span class="pill">Direction</span> (outbound/inbound) · <span class="pill">URL</span> · <span class="pill">Method</span> · <span class="pill">Schedule</span> · ปุ่ม <span class="badge b-blue">Test Connection</span> <span class="badge b-blue">Run Now</span></td>
+        <td><span class="pill">ทิศทาง (Direction)</span> (outbound/inbound) · <span class="pill">URL</span> · <span class="pill">วิธีการ (Method)</span> · <span class="pill">กำหนดการ (Schedule)</span> · ปุ่ม <span class="badge b-blue">ทดสอบการเชื่อมต่อ (Test Connection)</span> <span class="badge b-blue">เรียกใช้ทันที (Run Now)</span></td>
       </tr>
       <tr>
         <td><code>od19.sc.revision</code></td>
         <td>สแนปช็อตของระบบ ณ ก่อน Apply เพื่อกู้คืนภายหลัง</td>
-        <td><span class="pill">Name</span> · <span class="pill">Snapshot</span> · <span class="pill">Note</span> · ปุ่ม <span class="badge b-gray">Restore</span></td>
+        <td><span class="pill">ชื่อ (Name)</span> · <span class="pill">สแนปช็อต (Snapshot)</span> · <span class="pill">หมายเหตุ (Note)</span> · ปุ่ม <span class="badge b-gray">กู้คืน (Restore)</span></td>
       </tr>
     </tbody>
   </table>
@@ -135,10 +135,10 @@ sub=แพลตฟอร์มปรับแต่ง "5 มิติ" แบ�
   <table>
     <thead><tr><th>เมนู</th><th>โมเดลที่เปิด</th><th>กลุ่มที่เห็น</th></tr></thead>
     <tbody>
-      <tr><td><span class="path">Service Center › Designed Templates</span></td><td><code>od19.sc.template</code></td><td>Designer</td></tr>
-      <tr><td><span class="path">Service Center › Formulas</span></td><td><code>od19.sc.formula</code></td><td>Designer</td></tr>
-      <tr><td><span class="path">Service Center › Integrations</span></td><td><code>od19.sc.integration.endpoint</code></td><td>Designer</td></tr>
-      <tr><td><span class="path">Service Center › Revisions</span></td><td><code>od19.sc.revision</code></td><td>Designer</td></tr>
+      <tr><td><span class="path">ศูนย์บริการ (Service Center) › เทมเพลตที่ออกแบบ (Designed Templates)</span></td><td><code>od19.sc.template</code></td><td>Designer</td></tr>
+      <tr><td><span class="path">ศูนย์บริการ (Service Center) › สูตร (Formulas)</span></td><td><code>od19.sc.formula</code></td><td>Designer</td></tr>
+      <tr><td><span class="path">ศูนย์บริการ (Service Center) › การเชื่อมต่อ (Integrations)</span></td><td><code>od19.sc.integration.endpoint</code></td><td>Designer</td></tr>
+      <tr><td><span class="path">ศูนย์บริการ (Service Center) › ประวัติเวอร์ชัน (Revisions)</span></td><td><code>od19.sc.revision</code></td><td>Designer</td></tr>
     </tbody>
   </table>
 
@@ -163,7 +163,7 @@ sub=แพลตฟอร์มปรับแต่ง "5 มิติ" แบ�
     โดยทำงานผ่านตัวเชื่อม RPC (<code>od19.sc.designer</code>) ที่คุยกับโมเดลเอนจิน 5 มิติของ <code>od19_sc_core</code>
   </p>
   <h4>เมนู</h4>
-  <p><span class="path">Service Center › Designer</span> (เห็นเฉพาะกลุ่ม <b>Designer</b>)</p>
+  <p><span class="path">ศูนย์บริการ (Service Center) › ดีไซเนอร์ (Designer)</span> (เห็นเฉพาะกลุ่ม <b>Designer</b>)</p>
   <table>
     <thead><tr><th>ความสามารถ</th><th>รายละเอียด</th></tr></thead>
     <tbody>
@@ -238,23 +238,23 @@ sub=แพลตฟอร์มปรับแต่ง "5 มิติ" แบ�
       <tr>
         <td><code>od19.sc.portal.page</code></td>
         <td>หน้าพอร์ทัลที่ผูกกับเทมเพลต และผู้ที่เข้าได้</td>
-        <td><span class="pill">Name</span> · <span class="pill">Template</span> · <span class="pill">Intro</span> · <span class="pill">Published</span> · <span class="pill">Allowed Groups</span></td>
+        <td><span class="pill">ชื่อ (Name)</span> · <span class="pill">เทมเพลต (Template)</span> · <span class="pill">คำเกริ่นนำ (Intro)</span> · <span class="pill">เผยแพร่ (Published)</span> · <span class="pill">กลุ่มที่อนุญาต (Allowed Groups)</span></td>
       </tr>
       <tr>
         <td><code>od19.sc.portal.kpi</code></td>
         <td>การ์ด KPI ที่สรุปตัวเลขจากโมเดลเป้าหมาย</td>
-        <td><span class="pill">Target Model</span> · <span class="pill">Filter (Domain)</span> · <span class="pill">Aggregate</span> (count/sum/avg/min/max) · <span class="pill">Measure Field</span> · <span class="pill">Unit</span></td>
+        <td><span class="pill">โมเดลเป้าหมาย (Target Model)</span> · <span class="pill">ตัวกรอง (Filter (Domain))</span> · <span class="pill">การรวมค่า (Aggregate)</span> (count/sum/avg/min/max) · <span class="pill">ฟิลด์ที่ใช้วัด (Measure Field)</span> · <span class="pill">หน่วย (Unit)</span></td>
       </tr>
     </tbody>
   </table>
   <h4>เมนูและเส้นทาง</h4>
   <ul>
-    <li><span class="path">Service Center › Portal Pages</span> — จัดการหน้าพอร์ทัล (กลุ่ม Designer)</li>
-    <li><span class="path">Service Center › KPI Cards</span> — จัดการการ์ด KPI (กลุ่ม Designer)</li>
+    <li><span class="path">ศูนย์บริการ (Service Center) › หน้าพอร์ทัล (Portal Pages)</span> — จัดการหน้าพอร์ทัล (กลุ่ม Designer)</li>
+    <li><span class="path">ศูนย์บริการ (Service Center) › การ์ด KPI (KPI Cards)</span> — จัดการการ์ด KPI (กลุ่ม Designer)</li>
     <li>พอร์ทัลที่ผู้ใช้เข้าดู: <code>/my/service-center</code> (รายการหน้า) และ <code>/my/service-center/&lt;id&gt;</code> (หน้ารายละเอียด)</li>
   </ul>
   <div class="callout note">
-    การมองเห็นหน้าพอร์ทัลถูกคุมด้วย <span class="pill">Allowed Groups</span> — ถ้าเว้นว่างไว้ ผู้ใช้ทุกคนจะเห็นหน้านั้นได้
+    การมองเห็นหน้าพอร์ทัลถูกคุมด้วย <span class="pill">กลุ่มที่อนุญาต (Allowed Groups)</span> — ถ้าเว้นว่างไว้ ผู้ใช้ทุกคนจะเห็นหน้านั้นได้
   </div>
 
   <!-- ============================================================= -->
@@ -268,10 +268,10 @@ sub=แพลตฟอร์มปรับแต่ง "5 มิติ" แบ�
   <table>
     <thead><tr><th>เมนู</th><th>ใช้ทำอะไร</th></tr></thead>
     <tbody>
-      <tr><td><span class="path">TA Asset Register › Plants &amp; Tanks</span></td><td>ทะเบียนไซต์/คลังของลูกค้า และถังภายในไซต์</td></tr>
-      <tr><td><span class="path">TA Asset Register › ATG Equipment</span></td><td>ทะเบียนอุปกรณ์ ATG (ต่อยอดจากอุปกรณ์มาตรฐาน)</td></tr>
-      <tr><td><span class="path">TA Asset Register › TA Companies</span></td><td>ทะเบียนบริษัทลูกค้า TA (พร้อมบทบาท/อุตสาหกรรม)</td></tr>
-      <tr><td><span class="path">TA Asset Register › Service</span></td><td>ตั๋วงานบริการ ATG (Service Tickets) และ “งานของฉัน”</td></tr>
+      <tr><td><span class="path">ทะเบียนสินทรัพย์ ATG (TA Asset Register) › ไซต์และถัง (Plants &amp; Tanks)</span></td><td>ทะเบียนไซต์/คลังของลูกค้า และถังภายในไซต์</td></tr>
+      <tr><td><span class="path">ทะเบียนสินทรัพย์ ATG (TA Asset Register) › อุปกรณ์ ATG (ATG Equipment)</span></td><td>ทะเบียนอุปกรณ์ ATG (ต่อยอดจากอุปกรณ์มาตรฐาน)</td></tr>
+      <tr><td><span class="path">ทะเบียนสินทรัพย์ ATG (TA Asset Register) › บริษัท TA (TA Companies)</span></td><td>ทะเบียนบริษัทลูกค้า TA (พร้อมบทบาท/อุตสาหกรรม)</td></tr>
+      <tr><td><span class="path">ทะเบียนสินทรัพย์ ATG (TA Asset Register) › บริการ (Service)</span></td><td>ตั๋วงานบริการ ATG (Service Tickets) และ “งานของฉัน”</td></tr>
     </tbody>
   </table>
 
@@ -296,10 +296,10 @@ sub=แพลตฟอร์มปรับแต่ง "5 มิติ" แบ�
   <table>
     <thead><tr><th>โมดูล</th><th>กลุ่ม</th><th>ทำอะไรได้</th></tr></thead>
     <tbody>
-      <tr><td><code>od19_sc_core</code></td><td><span class="badge b-blue">Designer</span> (<code>group_sc_designer</code>)</td><td>สร้าง/แก้ไข/ลบ เทมเพลต เมนู ฟิลด์ ดีไซน์ สูตร และการเชื่อมต่อ</td></tr>
-      <tr><td><code>od19_ta_asset</code></td><td><span class="badge b-blue">TA User</span> (<code>group_od19_ta_user</code>)</td><td>ดู/เพิ่ม/แก้ไข ไซต์ · ถัง · อุปกรณ์ (ลบไม่ได้)</td></tr>
-      <tr><td><code>od19_ta_asset</code></td><td><span class="badge b-green">TA Manager</span> (<code>group_od19_ta_manager</code>)</td><td>ทำได้ทั้งหมด รวมถึงลบข้อมูล</td></tr>
-      <tr><td><code>od19_ta_service</code></td><td><span class="badge b-blue">TA Service User</span> (<code>group_od19_ta_service</code>)</td><td>บันทึก/ติดตามงานบริการ ATG (รวมสิทธิ์ TA User + Helpdesk User)</td></tr>
+      <tr><td><code>od19_sc_core</code></td><td><span class="badge b-blue">ดีไซเนอร์ (Designer)</span> (<code>group_sc_designer</code>)</td><td>สร้าง/แก้ไข/ลบ เทมเพลต เมนู ฟิลด์ ดีไซน์ สูตร และการเชื่อมต่อ</td></tr>
+      <tr><td><code>od19_ta_asset</code></td><td><span class="badge b-blue">ผู้ใช้ TA (TA User)</span> (<code>group_od19_ta_user</code>)</td><td>ดู/เพิ่ม/แก้ไข ไซต์ · ถัง · อุปกรณ์ (ลบไม่ได้)</td></tr>
+      <tr><td><code>od19_ta_asset</code></td><td><span class="badge b-green">ผู้จัดการ TA (TA Manager)</span> (<code>group_od19_ta_manager</code>)</td><td>ทำได้ทั้งหมด รวมถึงลบข้อมูล</td></tr>
+      <tr><td><code>od19_ta_service</code></td><td><span class="badge b-blue">ผู้ใช้บริการ TA (TA Service User)</span> (<code>group_od19_ta_service</code>)</td><td>บันทึก/ติดตามงานบริการ ATG (รวมสิทธิ์ TA User + Helpdesk User)</td></tr>
     </tbody>
   </table>
   <p class="footnote">ผู้ใช้ทั่วไป (<code>base.group_user</code>) จะ<b>อ่านได้อย่างเดียว</b>ในโมเดลของ Service Center — การแก้ไขต้องอยู่ในกลุ่ม Designer</p>
@@ -309,18 +309,18 @@ sub=แพลตฟอร์มปรับแต่ง "5 มิติ" แบ�
     <li><span class="stitle">เข้าแอป Service Center</span>
       กดไอคอนแอป <b>Service Center</b> จาก App Switcher (มุมซ้ายบน)</li>
     <li><span class="stitle">เปิดหน้าจอ Designer</span>
-      ไปที่ <span class="path">Service Center › Designer</span> (ต้องมีสิทธิ์กลุ่ม Designer)</li>
+      ไปที่ <span class="path">ศูนย์บริการ (Service Center) › ดีไซเนอร์ (Designer)</span> (ต้องมีสิทธิ์กลุ่ม Designer)</li>
     <li><span class="stitle">เลือก/ปรับเทมเพลตแผนก</span>
       เลือกเทมเพลตของแผนกที่ต้องการ (TA/SD/ISO/HR/Finance) แล้วปรับเมนู ฟิลด์ สี และสูตรตามต้องการ</li>
     <li><span class="stitle">กด Preview แล้วกด Apply</span>
       ตรวจตัวอย่างก่อน — เมื่อพอใจจึงกด <b>Apply</b> ระบบจะสร้างเมนูและฟิลด์จริง และเก็บ <b>Revision</b> ให้อัตโนมัติ</li>
     <li><span class="stitle">กำหนดสิทธิ์และเปิดพอร์ทัล (ถ้าต้องการ)</span>
-      มอบหมายผู้ใช้เข้ากลุ่มที่เกี่ยวข้อง (ส่วนที่ 17) และตั้ง <span class="path">Portal Pages</span> + <span class="path">KPI Cards</span> เพื่อเปิดพอร์ทัลบริการ</li>
+      มอบหมายผู้ใช้เข้ากลุ่มที่เกี่ยวข้อง (ส่วนที่ 17) และตั้ง <span class="path">หน้าพอร์ทัล (Portal Pages)</span> + <span class="path">การ์ด KPI (KPI Cards)</span> เพื่อเปิดพอร์ทัลบริการ</li>
   </ol>
 
   <div class="callout warn">
     <strong>ข้อควรระวัง:</strong> เทมเพลตแผนกจะสร้าง<b>เมนูจริง</b>ในระบบเมื่อกด Apply เท่านั้น (ก่อน Apply จะเป็นเพียงข้อมูล)
-    — และหากต้องการย้อนกลับ ให้ใช้ <b>Rollback</b> จากเมนู <span class="path">Revisions</span>
+    — และหากต้องการย้อนกลับ ให้ใช้ <b>Rollback</b> จากเมนู <span class="path">ประวัติเวอร์ชัน (Revisions)</span>
   </div>
   <div class="callout note">
     หากไม่เห็นเมนู Service Center หรือเมนูแผนก ให้ตรวจว่า (1) ได้<b>ติดตั้งโมดูล</b>ที่เกี่ยวข้องแล้ว และ (2) บัญชีผู้ใช้อยู่<b>กลุ่ม Designer</b> (สำหรับเมนูผู้ดูแล) หรือได้ Apply เทมเพลตแผนกนั้นแล้ว (สำหรับเมนูแผนก)
