@@ -21,13 +21,26 @@ class ResConfigSettings(models.TransientModel):
         default=False,
         help="ถ้าปิด จะแสดงเฉพาะโมดูล od19_* ของเรา",
     )
+    od19_field_hints_required_ux = fields.Boolean(
+        string="เน้นช่องที่ต้องกรอก (Required)",
+        config_parameter="od19_field_hints.required_ux",
+        default=True,
+        help="เพิ่มสัญญาณภาพให้ช่องที่ต้องกรอก: จุดแดงหน้าป้ายชื่อ, พื้นเหลืองอำพันเมื่อยังว่าง, "
+        "แถบสีเขียวเมื่อกรอกแล้ว และชิปความคืบหน้า 'จำเป็น n/N' "
+        "(ต้องรีเฟรชหน้าเว็บหลังเปลี่ยนค่า)",
+    )
 
     def set_values(self):
         super().set_values()
         # `ir.config_parameter.set_param(key, False)` ลบ parameter ทิ้ง และ
         # `_get_client_config` จะอ่านค่า default "True" เมื่อ parameter หายไป
         # จึงต้องเก็บค่าเป็นสตริง "True"/"False" เพื่อให้การปิดสวิตช์ติดจริง
-        self.env["ir.config_parameter"].sudo().set_param(
+        params = self.env["ir.config_parameter"].sudo()
+        params.set_param(
             "od19_field_hints.enabled",
             "True" if self.od19_field_hints_enabled else "False",
+        )
+        params.set_param(
+            "od19_field_hints.required_ux",
+            "True" if self.od19_field_hints_required_ux else "False",
         )

@@ -1,5 +1,153 @@
+// OD19 Field Hints — placeholder สีเทาในช่องกรอก
 .o_field_widget input::placeholder,
 .o_field_widget textarea::placeholder {
     color: #9ca3af;
     opacity: 1;
+}
+
+// ==========================================================================
+// Required field UX — สัญญาณภาพสำหรับ "ช่องที่ต้องกรอก"
+// ==========================================================================
+$od19-fh-brand: #9e2424; // จุดแดงหน้าป้ายช่องบังคับ
+$od19-fh-req: #b45309; // แถบ/โทนช่องบังคับที่ยังว่าง (เหลืองอำพัน)
+$od19-fh-req-soft: #fef6e7;
+$od19-fh-req-line: #f0d4a6;
+$od19-fh-ok: #15803d; // ช่องบังคับที่กรอกแล้ว (เขียว)
+$od19-fh-muted: #9ca3af;
+
+// ---- ป้ายชื่อช่อง ----------------------------------------------------------
+.o_form_label.o_od19_fh_lbl_req::before {
+    content: "\2022"; // •
+    color: $od19-fh-brand;
+    font-weight: 900;
+    font-size: 1.05em;
+    line-height: 1;
+    margin-right: 3px;
+    vertical-align: middle;
+}
+
+.o_form_label.o_od19_fh_lbl_done::after {
+    content: "\2713"; // ✓
+    color: $od19-fh-ok;
+    font-weight: 700;
+    font-size: 0.85em;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+.o_form_label.o_od19_fh_lbl_opt::after {
+    content: "ไม่บังคับ";
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 6px;
+    font-size: 0.72em;
+    font-weight: 400;
+    line-height: 1.5;
+    color: $od19-fh-muted;
+    background: #f3f4f6;
+    border-radius: 5px;
+    vertical-align: middle;
+}
+
+// ---- สถานะของช่องบังคับ --------------------------------------------------
+.o_field_widget.o_od19_fh_req_empty,
+.o_field_widget.o_od19_fh_req_filled {
+    position: relative;
+    border-radius: 4px;
+}
+
+.o_field_widget.o_od19_fh_req_empty::before,
+.o_field_widget.o_od19_fh_req_filled::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    bottom: 3px;
+    width: 3px;
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+.o_field_widget.o_od19_fh_req_empty {
+    background-color: $od19-fh-req-soft;
+}
+
+.o_field_widget.o_od19_fh_req_empty::before {
+    background: $od19-fh-req;
+}
+
+// ทำให้ input/select/textarea โปร่งใส เพื่อให้พื้นเหลืองอำพันของช่องแสดงออกมา
+.o_field_widget.o_od19_fh_req_empty input,
+.o_field_widget.o_od19_fh_req_empty select,
+.o_field_widget.o_od19_fh_req_empty textarea,
+.o_field_widget.o_od19_fh_req_empty .o_input {
+    background-color: transparent;
+}
+
+.o_field_widget.o_od19_fh_req_filled::before {
+    background: $od19-fh-ok;
+}
+
+.o_field_widget.o_od19_fh_req_filled input,
+.o_field_widget.o_od19_fh_req_filled select,
+.o_field_widget.o_od19_fh_req_filled textarea,
+.o_field_widget.o_od19_fh_req_filled .o_input {
+    border-color: #cfead9;
+}
+
+// ---- ชิปความคืบหน้า "จำเป็น n/N" -------------------------------------------
+.o_od19_fh_progress {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-inline-start: 12px;
+    padding: 5px 14px 5px 12px;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #4b5563;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
+    white-space: nowrap;
+}
+
+.o_od19_fh_progress b {
+    color: inherit;
+}
+
+.o_od19_fh_progress_ring {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex: none;
+    background: conic-gradient($od19-fh-brand 0 60%, #e5e7eb 60% 100%);
+    display: grid;
+    place-items: center;
+}
+
+.o_od19_fh_progress_ring::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.o_od19_fh_progress_badge {
+    background: $od19-fh-req;
+    color: #fff;
+    border-radius: 999px;
+    font-size: 11px;
+    padding: 1px 8px;
+}
+
+.o_od19_fh_progress_ok {
+    color: $od19-fh-ok;
+    border-color: #bbe7cb;
+    background: #eafaf0;
+}
+
+.o_od19_fh_progress_ok .o_od19_fh_progress_ring {
+    background: conic-gradient($od19-fh-ok 0 100%, $od19-fh-ok 100% 100%);
 }

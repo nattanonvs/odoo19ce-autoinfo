@@ -20,6 +20,12 @@
                                 <label for="od19_field_hints_apply_core"/>
                             </div>
                         </div>
+                        <div class="row mt-2">
+                            <field name="od19_field_hints_required_ux" class="col flex-grow-0 ml16 mr0 pe-2"/>
+                            <div class="col ps-0">
+                                <label for="od19_field_hints_required_ux"/>
+                            </div>
+                        </div>
                     </setting>
                 </block>
             </xpath>
