@@ -19,19 +19,19 @@ registry.category("web_tour.tours").add("od19_role_catalog_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "base.menu_administration",
-            markup(_t("มาดู <b>คลังบทบาทธุรกิจ (Role Catalog)</b> ที่ OD19 จัดเตรียมไว้กัน"))
+            markup(_t("Let's look at the <b>Role Catalog</b> that OD19 provides."))
         ),
 
         // --- Settings > Users & Companies > User Roles ---
         {
             trigger: navSection("Users & Companies"),
-            content: markup(_t("เปิดเมนู <b>Users & Companies</b>")),
+            content: markup(_t("Open the <b>Users & Companies</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("User Roles"),
-            content: markup(_t("เปิด <b>User Roles</b> เพื่อดูคลังบทบาทธุรกิจทั้งหมด")),
+            content: markup(_t("Open <b>User Roles</b> to see the full role catalog.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -41,9 +41,9 @@ registry.category("web_tour.tours").add("od19_role_catalog_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "นี่คือ <b>คลังบทบาทธุรกิจของ OD19</b> (ประมาณ 44 บทบาท) ที่จัดกลุ่มตามครอบครัวงาน: " +
-                "<b>Governance/IT, Sales, Purchase, คลังสินค้า, บัญชี/การเงิน, บริการหลังการขาย, " +
-                "บุคคล, ISO/คุณภาพ/ความเสี่ยง, รายงาน และสนับสนุน</b>"
+                "This is the <b>OD19 Role Catalog</b> (about 44 roles) grouped by job family: " +
+                "<b>Governance/IT, Sales, Purchase, Inventory, Accounting/Finance, After-sales Service, " +
+                "HR, ISO/Quality/Risk, Reporting and Support</b>"
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -51,8 +51,8 @@ registry.category("web_tour.tours").add("od19_role_catalog_tour", {
         {
             trigger: ".o_list_renderer .o_data_row:first td.o_data_cell[name='name']",
             content: markup(_t(
-                "ตัวอย่างบทบาท เช่น <b>ผู้จัดการระบบ</b>, <b>พนักงานขาย</b>, <b>เจ้าหน้าที่คลัง</b>, " +
-                "<b>นักบัญชี</b>, <b>เจ้าหน้าที่บุคคล</b> — เปิดบทบาทแรกเพื่อดูรายละเอียด"
+                "Example roles include <b>System Manager</b>, <b>Salesperson</b>, <b>Warehouse Staff</b>, " +
+                "<b>Accountant</b>, <b>HR Officer</b> — open the first role to see its details."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -62,8 +62,8 @@ registry.category("web_tour.tours").add("od19_role_catalog_tour", {
         {
             trigger: ".o_field_widget[name='name']",
             content: markup(_t(
-                "แต่ละบทบาทมี <b>ชื่อ</b> และตั้งค่า <b>is_default</b> ได้ — บทบาทที่ตั้งเป็นค่าเริ่มต้น " +
-                "(เช่น <b>พนักงานทั่วไป</b>) จะถูกมอบให้ผู้ใช้ใหม่โดยอัตโนมัติ"
+                "Each role has a <b>name</b> and an <b>is_default</b> flag — roles marked as default " +
+                "(e.g. <b>Standard Employee</b>) are assigned automatically to new users."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -71,8 +71,8 @@ registry.category("web_tour.tours").add("od19_role_catalog_tour", {
         {
             trigger: ".o_field_widget[name='implied_ids']",
             content: markup(_t(
-                "แท็บ <b>Groups</b> แสดงกลุ่มความปลอดภัยที่บทบาทนี้ <b>imply</b> ให้อัตโนมัติ " +
-                "เมื่อมอบบทบาทให้ผู้ใช้ ระบบจะให้สิทธิ์ตามกลุ่มเหล่านี้ทันที"
+                "The <b>Groups</b> tab shows the security groups this role <b>implies</b> automatically — " +
+                "when the role is assigned to a user, those group rights are granted immediately."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -81,8 +81,8 @@ registry.category("web_tour.tours").add("od19_role_catalog_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "จบการแนะนำ <b>คลังบทบาทธุรกิจ</b> แล้ว! บริหารบทบาททั้งหมดได้ที่ " +
-                "Users & Companies → User Roles โดยแต่ละบทบาทผูกกลุ่มความปลอดภัยไว้ให้แล้ว"
+                "Role Catalog tour complete! Manage all roles under " +
+                "Users & Companies → User Roles; each role already has its security groups wired up."
             )),
             run: "click",
         },

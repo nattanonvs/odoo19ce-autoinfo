@@ -10,10 +10,10 @@ import { markup } from "@odoo/owl";
  * that live in od19_sales_services_jasper. Each form is bound to one record
  * model with `binding_type = "report"`, so it is reached from the record's
  * <b>Print</b> menu:
- *  - (J-Report OD15) Sales Services Form   ใบรับงานบริการ   (Service Card)
- *  - (J-Report OD15) Claim Form            ใบเคลม          (Warranty Claim)
- *  - (J-Report OD15) Product Return Form   ใบรับคืนสินค้า   (Product Return)
- *  - (J-Report OD15) Distribute Order Form ใบส่งของ        (Transport Order)
+ *  - (J-Report OD15) Sales Services Form   (Service Card)
+ *  - (J-Report OD15) Claim Form            (Warranty Claim)
+ *  - (J-Report OD15) Product Return Form   (Product Return)
+ *  - (J-Report OD15) Distribute Order Form (Transport Order)
  *
  * The tour starts in Sales (Product Return is a Sales menu) and then switches
  * to Inventory for the flagship Sales Services Form on the Service Card. Every
@@ -25,32 +25,32 @@ registry.category("web_tour.tours").add("od19_sales_services_jasper_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "sale.sale_menu_root",
-            markup(_t("มาเริ่มพิมพ์เอกสารงานบริการด้วยชุดรายงาน <b>(J-Report OD15)</b> กัน"))
+            markup(_t("Let's start printing service documents with the <b>(J-Report OD15)</b> report set."))
         ),
 
         // --- (J-Report OD15) Product Return Form ---
         {
             trigger: navSection("Product Returns"),
-            content: markup(_t("จากแอป Sales เปิดเมนู <b>Product Returns</b> (ใบรับคืนสินค้า)")),
+            content: markup(_t("From the Sales app, open the <b>Product Returns</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         waitForAction("Product Returns"),
         {
             trigger: ".o_list_renderer .o_data_row:first .o_data_cell:first",
-            content: markup(_t("คลิกเปิดรายการรับคืนสินค้าหนึ่งรายการ")),
+            content: markup(_t("Click to open one product return record.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_cp_action_menus .o_dropdown_title:text('Print')",
-            content: markup(_t("เปิดเมนู <b>Print</b> ของเอกสาร")),
+            content: markup(_t("Open the document's <b>Print</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".dropdown-menu .dropdown-item:text('(J-Report OD15) Product Return Form')",
-            content: markup(_t("เลือก <b>(J-Report OD15) Product Return Form</b> = ใบรับคืนสินค้า")),
+            content: markup(_t("Select <b>(J-Report OD15) Product Return Form</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -58,15 +58,15 @@ registry.category("web_tour.tours").add("od19_sales_services_jasper_tour", {
             trigger: ".o_dialog .modal-title",
             timeout: 20000,
             content: markup(_t(
-                "วิซาร์ดพิมพ์เปิดเป็นหน้าต่าง เลือก <b>ภาษา</b>, <b>ประเภทวันที่</b>, " +
-                "<b>รูปแบบวันที่</b> แล้วกด <b>Generate</b>"
+                "The print wizard opens as a dialog; choose the <b>language</b>, <b>date type</b>, " +
+                "<b>date format</b> and then click <b>Generate</b>."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_dialog footer button[special='cancel']",
-            content: markup(_t("กด <b>Close</b> เพื่อปิดวิซาร์ด (ยังไม่พิมพ์จริง)")),
+            content: markup(_t("Click <b>Close</b> to close the wizard (without printing).")),
             tooltipPosition: "top",
             run: "click",
         },
@@ -74,48 +74,48 @@ registry.category("web_tour.tours").add("od19_sales_services_jasper_tour", {
         // --- (J-Report OD15) Sales Services Form on the Service Card ---
         ...stepUtils.goToAppSteps(
             "stock.menu_stock_root",
-            markup(_t("สลับไปแอป <b>Inventory</b> เพื่อดูฟอร์มบัตรบริการ <b>Sales Services Form</b>"))
+            markup(_t("Switch to the <b>Inventory</b> app to see the service-card form <b>Sales Services Form</b>."))
         ),
         {
             trigger: navSection("Products"),
-            content: markup(_t("เปิดเมนู <b>Products</b>")),
+            content: markup(_t("Open the <b>Products</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Service Cards"),
-            content: markup(_t("เปิด <b>Service Cards</b> (บัตรบริการ)")),
+            content: markup(_t("Open <b>Service Cards</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_list_renderer .o_data_row:first .o_data_cell:first",
-            content: markup(_t("คลิกเปิดบัตรบริการหนึ่งใบ")),
+            content: markup(_t("Click to open one service card.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_cp_action_menus .o_dropdown_title:text('Print')",
-            content: markup(_t("เปิดเมนู <b>Print</b>")),
+            content: markup(_t("Open the <b>Print</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".dropdown-menu .dropdown-item:text('(J-Report OD15) Sales Services Form')",
-            content: markup(_t("เลือก <b>(J-Report OD15) Sales Services Form</b> = ใบรับงานบริการ")),
+            content: markup(_t("Select <b>(J-Report OD15) Sales Services Form</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_dialog .modal-title",
             timeout: 20000,
-            content: markup(_t("ตั้งค่าพารามิเตอร์ของรายงานแล้วกด <b>Generate</b> เพื่อสร้างเอกสาร")),
+            content: markup(_t("Set the report parameters and click <b>Generate</b> to produce the document.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_dialog footer button[special='cancel']",
-            content: markup(_t("ปิดวิซาร์ดได้เลย")),
+            content: markup(_t("Close the wizard.")),
             tooltipPosition: "top",
             run: "click",
         },
@@ -125,9 +125,9 @@ registry.category("web_tour.tours").add("od19_sales_services_jasper_tour", {
         {
             trigger: ".o_list_renderer, .o_kanban_view, .o_form_view",
             content: markup(_t(
-                "ทัวร์ Sales Services Jasper เสร็จสิ้น! รายงาน <b>(J-Report OD15)</b> ทุกใบเข้าถึงได้จากเมนู " +
-                "<b>Print</b> ของเอกสารต้นทาง: Product Return Form, Sales Services Form (บัตรบริการ), " +
-                "Claim Form (ใบเคลม) และ Distribute Order Form (ใบส่งของ)"
+                "Sales Services Jasper tour complete! Every <b>(J-Report OD15)</b> report is reachable from " +
+                "the source document's <b>Print</b> menu: Product Return Form, Sales Services Form, " +
+                "Claim Form and Distribute Order Form."
             )),
             run: "click",
         },

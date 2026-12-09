@@ -20,20 +20,20 @@ registry.category("web_tour.tours").add("od19_iso_calibration_tour", {
         ),
 
         {
-            trigger: navSection('การจัดการ ISO'),
-            content: markup(_t("Open the <b>การจัดการ ISO</b> menu.")),
+            trigger: navSection("ISO Management"),
+            content: markup(_t("Open the <b>ISO Management</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-header:text('การสอบเทียบเครื่องมือ')",
-            content: markup(_t("Open the <b>การสอบเทียบเครื่องมือ (Calibration)</b> menu.")),
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Calibration")}')`,
+            content: markup(_t("Open the <b>Calibration</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('เครื่องมือวัดและสอบเทียบ'),
-            content: markup(_t("Open <b>เครื่องมือวัดและสอบเทียบ (Measuring Equipment)</b>.")),
+            trigger: navItem("Measuring Equipment"),
+            content: markup(_t("Open <b>Measuring Equipment</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -71,20 +71,20 @@ registry.category("web_tour.tours").add("od19_iso_calibration_tour", {
 
         // --- Calibration Records ---
         {
-            trigger: navSection('การจัดการ ISO'),
-            content: markup(_t("Open the <b>การจัดการ ISO</b> menu.")),
+            trigger: navSection("ISO Management"),
+            content: markup(_t("Open the <b>ISO Management</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-header:text('การสอบเทียบเครื่องมือ')",
-            content: markup(_t("Open the <b>การสอบเทียบเครื่องมือ (Calibration)</b> menu.")),
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Calibration")}')`,
+            content: markup(_t("Open the <b>Calibration</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('บันทึกการสอบเทียบ'),
-            content: markup(_t("Open <b>บันทึกการสอบเทียบ (Calibration Records)</b>.")),
+            trigger: navItem("Calibration Records"),
+            content: markup(_t("Open <b>Calibration Records</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -116,21 +116,21 @@ registry.category("web_tour.tours").add("od19_iso_calibration_tour", {
         // --- Calibration Workflow ---
         {
             trigger: "button[name='action_schedule']",
-            content: markup(_t("Click <b>จัดตาราง</b> (Schedule) to confirm the calibration schedule.")),
+            content: markup(_t("Click <b>Schedule</b> to confirm the calibration schedule.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_start']",
-            content: markup(_t("Click <b>เริ่มสอบเทียบ</b> (Start) when calibration begins.")),
+            content: markup(_t("Click <b>Start</b> when calibration begins.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_pass']",
             content: markup(_t(
-                "If calibration passes, click <b>ผ่าน</b> (Pass). " +
-                "If it fails, click <b>ไม่ผ่าน</b> (Fail)."
+                "If calibration passes, click <b>Pass</b>. " +
+                "If it fails, click <b>Fail</b>."
             )),
             tooltipPosition: "left",
             run: "click",

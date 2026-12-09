@@ -11,7 +11,7 @@ import { markup } from "@odoo/owl";
  *  2. Payer / Payee partner fields on prepayments
  *  3. BOT (Revenue Department) smart button, Actual Due Date and
  *     cancel reason on invoices
- *  4. Thai WHT PDF reports: ภงด.1 / ภงด.3 / ภงด.53 / ภงด.53 ทริส
+ *  4. Thai WHT certificate reports: P.N.D.1 / P.N.D.3 / P.N.D.53 / P.N.D.53 (TRIS)
  */
 registry.category("web_tour.tours").add("od19_accounting_features_tour", {
     url: "/odoo",
@@ -76,7 +76,7 @@ registry.category("web_tour.tours").add("od19_accounting_features_tour", {
         {
             trigger: ".o_field_widget[name='od19_payer_id'] input",
             content: markup(_t(
-                "Optionally set the <b>ผู้จ่ายเงิน / Payer</b> and <b>ผู้รับเงิน / Payee</b> partners."
+                "Optionally set the <b>Payer</b> and <b>Payee</b> partners."
             )),
             run: "click",
         },
@@ -114,8 +114,8 @@ registry.category("web_tour.tours").add("od19_accounting_features_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "Thai WHT certificate reports (ภงด.1 / ภงด.3 / ภงด.53 / ภงด.53 ทริส) are available " +
-                "from the <b>Print</b> menu on any payment."
+                "Thai WHT certificate reports (P.N.D.1 / P.N.D.3 / P.N.D.53 / P.N.D.53 TRIS) are " +
+                "available from the <b>Print</b> menu on any payment."
             )),
             run: "click",
         },

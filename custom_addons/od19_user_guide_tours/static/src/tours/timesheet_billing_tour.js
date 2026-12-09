@@ -24,20 +24,20 @@ registry.category("web_tour.tours").add("od19_timesheet_billing_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "sale.sale_menu_root",
-            markup(_t("มาเรียนรู้การ <b>เรียกเก็บเงินจาก Timesheet</b> กัน"))
+            markup(_t("Let's learn to <b>bill Timesheets</b>."))
         ),
 
         // --- Sales → To Invoice → Invoice Timesheets wizard ---
         {
             trigger: navSection("To Invoice"),
-            content: markup(_t("เปิดเมนู <b>To Invoice</b> (ออกใบแจ้งหนี้) ในแอป Sales")),
+            content: markup(_t("Open the <b>To Invoice</b> menu in the Sales app.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Invoice Timesheets"),
             content: markup(_t(
-                "เปิด <b>Invoice Timesheets</b> เพื่อเรียกเก็บ Timesheet ที่ยังไม่ถูกออกใบแจ้งหนี้"
+                "Open <b>Invoice Timesheets</b> to bill Timesheets that have not been invoiced yet."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -45,9 +45,9 @@ registry.category("web_tour.tours").add("od19_timesheet_billing_tour", {
         {
             trigger: ".modal .o_field_widget[name='sale_order_ids']",
             content: markup(_t(
-                "นี่คือวิซาร์ด <b>Invoice Timesheets</b> — เลือก <b>ใบสั่งขาย (Sales Orders)</b> ที่ยืนยันแล้ว " +
-                "ที่ต้องการเรียกเก็บ ระบบจะดึงเฉพาะ Timesheet ที่ผูกกับรายการขายแบบ " +
-                "&quot;เรียกเก็บตามเวลาที่ใช้&quot; และยังไม่ออกใบแจ้งหนี้"
+                "This is the <b>Invoice Timesheets</b> wizard — select the confirmed <b>Sales Orders</b> to bill; " +
+                "only Timesheets linked to sales lines billed &quot;on timesheets&quot; and not yet invoiced " +
+                "are pulled in."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -55,29 +55,29 @@ registry.category("web_tour.tours").add("od19_timesheet_billing_tour", {
         {
             trigger: ".modal .o_field_widget[name='date_start']",
             content: markup(_t(
-                "กำหนด <b>วันเริ่มต้น (Start Date)</b> เพื่อจำกัดเฉพาะ Timesheet ในช่วงที่ต้องการ (เว้นว่าง = ทั้งหมด)"
+                "Set the <b>Start Date</b> to restrict to Timesheets in the desired period (leave empty = all)."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".modal .o_field_widget[name='date_end']",
-            content: markup(_t("กำหนด <b>วันสิ้นสุด (End Date)</b> ให้ครบช่วงวันที่ที่ต้องการเรียกเก็บ")),
+            content: markup(_t("Set the <b>End Date</b> to cover the full date range to bill.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".modal button[name='action_create_invoices']",
             content: markup(_t(
-                "กด <b>Create Invoices</b> เพื่อสร้างใบแจ้งหนี้จาก Timesheet ที่เลือกโดยอัตโนมัติ " +
-                "(หรือกด <b>Cancel</b> เพื่อปิดโดยไม่ทำอะไร)"
+                "Click <b>Create Invoices</b> to generate invoices from the selected Timesheets automatically " +
+                "(or click <b>Cancel</b> to close without doing anything)."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".modal-footer .btn-secondary",
-            content: markup(_t("ปิดวิซาร์ดด้วยปุ่ม <b>Cancel</b>")),
+            content: markup(_t("Close the wizard with the <b>Cancel</b> button.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -85,24 +85,24 @@ registry.category("web_tour.tours").add("od19_timesheet_billing_tour", {
         // --- Project form: "Unbilled Timesheets" stat button ---
         ...stepUtils.goToAppSteps(
             "project.menu_main_pm",
-            markup(_t("ต่อไปไปดู <b>ปุ่มสถิติ</b> ที่อยู่บนฟอร์มโครงการ"))
+            markup(_t("Next, let's look at the <b>stat button</b> on the project form."))
         ),
         {
             trigger: navSection("Projects"),
-            content: markup(_t("เปิดเมนู <b>Projects</b>")),
+            content: markup(_t("Open the <b>Projects</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         waitForAction("Projects"),
         {
             trigger: ".o_switch_view.o_list",
-            content: markup(_t("สลับไปมุมมอง <b>List</b> แล้วเปิดโครงการที่ต้องการ")),
+            content: markup(_t("Switch to the <b>List</b> view and open the desired project.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_list_renderer .o_data_row:first td.o_data_cell[name='name']",
-            content: markup(_t("เปิดโครงการแรก")),
+            content: markup(_t("Open the first project.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -110,9 +110,10 @@ registry.category("web_tour.tours").add("od19_timesheet_billing_tour", {
             isActive: ["button[name='action_od19_view_unbilled_timesheets']"],
             trigger: "button[name='action_od19_view_unbilled_timesheets']",
             content: markup(_t(
-                "ปุ่มสถิติ <b>Unbilled Timesheets</b> บนฟอร์มโครงการจะแสดงเมื่อมี Timesheet ที่ยังไม่ถูกเรียกเก็บ " +
-                "กดเพื่อดูรายการเหล่านั้น (และบน <b>ใบสั่งขาย</b> ที่ยืนยันแล้ว จะมีปุ่ม <b>Unbilled Timesheets</b> " +
-                "คู่กับปุ่ม <b>Invoice Timesheets</b> สำหรับเปิดวิซาร์ดในหน้าเดียว)"
+                "The <b>Unbilled Timesheets</b> stat button on the project form appears when there are " +
+                "Timesheets not yet billed; click it to view them (and on a confirmed <b>Sale Order</b>, " +
+                "an <b>Unbilled Timesheets</b> button sits next to <b>Invoice Timesheets</b> to open the " +
+                "wizard in one page)."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -122,8 +123,8 @@ registry.category("web_tour.tours").add("od19_timesheet_billing_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "จบการแนะนำ <b>การเรียกเก็บเงินจาก Timesheet</b> แล้ว! ใช้ <b>To Invoice → Invoice Timesheets</b> " +
-                "เพื่อรวม Timesheet เป็นใบแจ้งหนี้ หรือดูจำนวนที่ยังไม่เรียกเก็บจากปุ่มสถิติ <b>Unbilled Timesheets</b>"
+                "Timesheet billing tour complete! Use <b>To Invoice → Invoice Timesheets</b> to turn Timesheets " +
+                "into an invoice, or check the unbilled count from the <b>Unbilled Timesheets</b> stat button."
             )),
             run: "click",
         },
