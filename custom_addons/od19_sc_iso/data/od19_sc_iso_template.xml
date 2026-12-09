@@ -17,6 +17,8 @@
             <field name="header_subtitle">ควบคุมเอกสารคุณภาพและติดตามความสอดคล้องมาตรฐาน ISO (แผนก ISO)</field>
             <field name="sequence">30</field>
             <field name="note">เทมเพลต 03 ของ AutoInfo Service Center (ASC) สำหรับแผนก ISO — ควบคุมเอกสารคุณภาพ (Document Control) และติดตามความสอดคล้องมาตรฐาน โดยใช้โมเดล od19.iso.document (ISO Document Control) ปรับแต่งเพิ่มได้จากหน้าจอ Designer</field>
+            <!-- กั้นเมนูทั้งแผนก: เห็นเฉพาะกลุ่มสิทธิ ISO User/Manager (+ Administrator ที่ imply ไว้) -->
+            <field name="menu_group_ids" eval="[(6, 0, [ref('od19_sc_core.group_od19_sc_iso_user'), ref('od19_sc_core.group_od19_sc_iso_manager')])]"/>
         </record>
 
         <!-- ============================================================ -->

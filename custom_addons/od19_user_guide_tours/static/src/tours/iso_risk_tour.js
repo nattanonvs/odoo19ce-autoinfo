@@ -18,27 +18,27 @@ registry.category("web_tour.tours").add("od19_iso_risk_tour", {
         ),
 
         {
-            trigger: navSection('การจัดการ ISO'),
-            content: markup(_t("Open the <b>การจัดการ ISO</b> menu.")),
+            trigger: navSection("ISO Management"),
+            content: markup(_t("Open the <b>ISO Management</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-header:text('ความเสี่ยงและโอกาส')",
-            content: markup(_t("Open the <b>ความเสี่ยงและโอกาส (Risk &amp; Opportunity)</b> menu.")),
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Risk &amp; Opportunity")}')`,
+            content: markup(_t("Open the <b>Risk &amp; Opportunity</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('รายการความเสี่ยง/โอกาส'),
-            content: markup(_t("Open the <b>รายการความเสี่ยง/โอกาส</b> list.")),
+            trigger: navItem("Risks &amp; Opportunities"),
+            content: markup(_t("Open the <b>Risks &amp; Opportunities</b> list.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         // The previous action's list stays mounted for a few frames while the
         // new one loads; wait for the target action's breadcrumb before
         // clicking "New" so the record is created in the right model.
-        waitForAction('ความเสี่ยงและโอกาส'),
+        waitForAction("Risk & Opportunity"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new risk/opportunity record."),
@@ -79,8 +79,8 @@ registry.category("web_tour.tours").add("od19_iso_risk_tour", {
             run: "click",
         },
         {
-            trigger: "a.nav-link:contains('รายละเอียด')",
-            content: markup(_t("Open the <b>รายละเอียด (Details)</b> tab.")),
+            trigger: `a.nav-link:contains('${_t("Details")}')`,
+            content: markup(_t("Open the <b>Details</b> tab.")),
             run: "click",
         },
         {
@@ -103,13 +103,13 @@ registry.category("web_tour.tours").add("od19_iso_risk_tour", {
         // --- Risk Workflow ---
         {
             trigger: "button[name='action_identified']",
-            content: markup(_t("Click <b>ระบุ</b> (Identify) to confirm the risk.")),
+            content: markup(_t("Click <b>Identify</b> to confirm the risk.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
-            trigger: "a.nav-link:contains('วิเคราะห์และประเมิน')",
-            content: markup(_t("Open the <b>วิเคราะห์และประเมิน (Analysis &amp; Evaluation)</b> tab.")),
+            trigger: `a.nav-link:contains('${_t("Analysis &amp; Evaluation")}')`,
+            content: markup(_t("Open the <b>Analysis &amp; Evaluation</b> tab.")),
             run: "click",
         },
         {
@@ -133,19 +133,19 @@ registry.category("web_tour.tours").add("od19_iso_risk_tour", {
         ...stepUtils.saveForm(),
         {
             trigger: "button[name='action_analyzed']",
-            content: markup(_t("Click <b>วิเคราะห์</b> (Analyze).")),
+            content: markup(_t("Click <b>Analyze</b>.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_evaluated']",
-            content: markup(_t("Click <b>ประเมิน</b> (Evaluate).")),
+            content: markup(_t("Click <b>Evaluate</b>.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
-            trigger: "a.nav-link:contains('การดำเนินการ')",
-            content: markup(_t("Open the <b>การดำเนินการ (Treatment)</b> tab.")),
+            trigger: `a.nav-link:contains('${_t("Treatment")}')`,
+            content: markup(_t("Open the <b>Treatment</b> tab.")),
             run: "click",
         },
         {
@@ -165,19 +165,19 @@ registry.category("web_tour.tours").add("od19_iso_risk_tour", {
         ...stepUtils.saveForm(),
         {
             trigger: "button[name='action_treated']",
-            content: markup(_t("Click <b>ดำเนินการ</b> (Treat).")),
+            content: markup(_t("Click <b>Treat</b>.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_monitored']",
-            content: markup(_t("Click <b>เฝ้าดู</b> (Monitor) to put the risk under monitoring.")),
+            content: markup(_t("Click <b>Monitor</b> to put the risk under monitoring.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_close']",
-            content: markup(_t("Click <b>ปิด</b> (Close) when the risk is resolved.")),
+            content: markup(_t("Click <b>Close</b> when the risk is resolved.")),
             tooltipPosition: "left",
             run: "click",
         },

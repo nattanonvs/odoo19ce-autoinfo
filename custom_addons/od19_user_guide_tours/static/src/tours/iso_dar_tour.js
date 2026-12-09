@@ -6,12 +6,12 @@ import { markup } from "@odoo/owl";
 /**
  * OD19 ISO DAR Tour
  *
- * The Document Action Request (ใบคำขอ DAR) drives every change to a controlled
+ * The Document Action Request (DAR) drives every change to a controlled
  * document through the same 4-level approval used by ISO Document Control:
- *  ร่าง → รอตรวจทาน → รออนุมัติ → รออนุมัติสุดท้าย → อนุมัติแล้ว → ปิด.
+ *  Draft → To Review → To Approve → To Final Approve → Approved → Closed.
  *
- * The DAR menus live under ISO Management > ควบคุมเอกสาร, next to the
- * "ทะเบียนสำเนา" (copy register) and "รายงานสรุป DAR" reports.
+ * The DAR menus live under ISO Management > Document Control, next to the
+ * "Copy Register" and "DAR Summary Report" reports.
  *
  * Each approval step is guarded server-side by `_check_approval_role`: the
  * acting user must be the configured reviewer / approver / final approver (an
@@ -29,33 +29,33 @@ registry.category("web_tour.tours").add("od19_iso_dar_tour", {
             ))
         ),
 
-        // --- เปิดเมนู ใบคำขอ DAR ---
+        // --- Open the DAR Requests menu ---
         {
-            trigger: navSection("ควบคุมเอกสาร"),
-            content: markup(_t("Open the <b>ควบคุมเอกสาร</b> menu.")),
+            trigger: navSection("Document Control"),
+            content: markup(_t("Open the <b>Document Control</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("ใบคำขอ DAR"),
+            trigger: navItem("DAR Requests"),
             content: markup(_t(
-                "Open <b>ใบคำขอ DAR</b>: one request per change to a controlled document."
+                "Open <b>DAR Requests</b>: one request per change to a controlled document."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("ใบคำขอ DAR"),
+        waitForAction("DAR Requests"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "The list shows the <b>เลขที่ DAR</b>, <b>ประเภทคำขอ</b> " +
-                "(ออกใหม่ / แก้ไข / เลิกใช้ / ขอสำเนา), the referenced document, " +
-                "the department and the coloured <b>สถานะ</b>."
+                "The list shows the <b>DAR Number</b>, <b>Request Type</b> " +
+                "(New / Revision / Obsolete / Copy), the referenced document, " +
+                "the department and the coloured <b>Status</b>."
             )),
             run: "click",
         },
 
-        // --- สร้างใบคำขอใหม่ ---
+        // --- Create a new request ---
         {
             trigger: ".o_list_button_add",
             content: markup(_t("Click <b>New</b> to create a request.")),
@@ -65,15 +65,15 @@ registry.category("web_tour.tours").add("od19_iso_dar_tour", {
         {
             trigger: ".o_field_widget[name='reason'] textarea",
             content: markup(_t(
-                "Explain the <b>เหตุผล / ความจำเป็น</b> of the request."
+                "Explain the <b>Reason &amp; Justification</b> of the request."
             )),
-            run: "edit ขอเอกสารควบคุมใหม่สำหรับขั้นตอนจัดซื้อ",
+            run: "edit " + _t("Request a new controlled document for the procurement process"),
         },
         // Approval roles: an empty Many2one input shows no usable suggestion, so
         // each role is typed first and then picked from the suggestion list.
         {
             trigger: ".o_field_widget[name='reviewer_id'] input",
-            content: markup(_t("Set the <b>ผู้ตรวจทาน</b> (Reviewer).")),
+            content: markup(_t("Set the <b>Reviewer</b>.")),
             run: "edit Administrator",
         },
         {
@@ -82,7 +82,7 @@ registry.category("web_tour.tours").add("od19_iso_dar_tour", {
         },
         {
             trigger: ".o_field_widget[name='approver_id'] input",
-            content: markup(_t("Set the <b>ผู้อนุมัติ</b> (Approver).")),
+            content: markup(_t("Set the <b>Approver</b>.")),
             run: "edit Administrator",
         },
         {
@@ -91,7 +91,7 @@ registry.category("web_tour.tours").add("od19_iso_dar_tour", {
         },
         {
             trigger: ".o_field_widget[name='final_approver_id'] input",
-            content: markup(_t("Set the <b>ผู้อนุมัติสุดท้าย</b> (Final Approver).")),
+            content: markup(_t("Set the <b>Final Approver</b>.")),
             run: "edit Administrator",
         },
         {
@@ -100,7 +100,7 @@ registry.category("web_tour.tours").add("od19_iso_dar_tour", {
         },
         {
             trigger: ".o_field_widget[name='effective_date'] .o_input",
-            content: markup(_t("Set the <b>วันที่มีผล</b> (effective date).")),
+            content: markup(_t("Set the <b>Effective Date</b>.")),
             run: "edit 2026-10-01",
         },
         ...stepUtils.saveForm(),
@@ -108,81 +108,81 @@ registry.category("web_tour.tours").add("od19_iso_dar_tour", {
         // --- 4-level approval workflow ---
         {
             trigger: "button[name='action_submit_for_review']",
-            content: markup(_t("Click <b>ส่งตรวจทาน</b> (Submit for Review).")),
+            content: markup(_t("Click <b>Submit for Review</b>.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_review_approve']",
-            content: markup(_t("The Reviewer clicks <b>ตรวจทานผ่าน</b> (Review Approve).")),
+            content: markup(_t("The Reviewer clicks <b>Review Approve</b>.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_approve']",
-            content: markup(_t("The Approver clicks <b>อนุมัติ</b> (Approve).")),
+            content: markup(_t("The Approver clicks <b>Approve</b>.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_final_approve']",
-            content: markup(_t("The Final Approver clicks <b>อนุมัติสุดท้าย</b> (Final Approve).")),
+            content: markup(_t("The Final Approver clicks <b>Final Approve</b>.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_close']",
             content: markup(_t(
-                "Once approved, click <b>ปิดใบ</b> (Close) to archive the request."
+                "Once approved, click <b>Close</b> to archive the request."
             )),
             tooltipPosition: "left",
             run: "click",
         },
         ...stepUtils.discardForm(),
 
-        // --- ทะเบียนสำเนา (copy register) ---
+        // --- Copy Register ---
         {
-            trigger: navSection("ควบคุมเอกสาร"),
-            content: markup(_t("Re-open the <b>ควบคุมเอกสาร</b> menu.")),
+            trigger: navSection("Document Control"),
+            content: markup(_t("Re-open the <b>Document Control</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("ทะเบียนสำเนา"),
+            trigger: navItem("Copy Register"),
             content: markup(_t(
-                "Open <b>ทะเบียนสำเนา</b>: the register of controlled and uncontrolled " +
+                "Open <b>Copy Register</b>: the register of controlled and uncontrolled " +
                 "copies issued for each document."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("ทะเบียนสำเนา"),
+        waitForAction("Copy Register"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "Each row records the <b>ประเภทสำเนา</b>, the <b>ผู้รับ</b>, the " +
-                "<b>เลขที่สำเนา</b> and the <b>วันที่ออก</b>."
+                "Each row records the <b>Copy Type</b>, the <b>Recipient</b>, the " +
+                "<b>Copy Number</b> and the <b>Issue Date</b>."
             )),
             run: "click",
         },
 
-        // --- รายงานสรุป DAR (summary report) ---
+        // --- DAR Summary Report ---
         {
-            trigger: navSection("ควบคุมเอกสาร"),
-            content: markup(_t("Re-open the <b>ควบคุมเอกสาร</b> menu.")),
+            trigger: navSection("Document Control"),
+            content: markup(_t("Re-open the <b>Document Control</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("รายงานสรุป DAR"),
+            trigger: navItem("DAR Summary Report"),
             content: markup(_t(
-                "Open <b>รายงานสรุป DAR</b>: a pivot/graph view of all requests grouped by " +
-                "<b>สถานะ</b> and <b>ประเภท</b>."
+                "Open <b>DAR Summary Report</b>: a pivot/graph view of all requests grouped by " +
+                "<b>Status</b> and <b>Type</b>."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("รายงานสรุป DAR"),
+        waitForAction("DAR Summary Report"),
         {
             trigger: ".o_pivot_view, .o_graph_renderer, .o_list_renderer",
             content: markup(_t(

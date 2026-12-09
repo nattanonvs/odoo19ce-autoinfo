@@ -7,9 +7,9 @@ import { markup } from "@odoo/owl";
  * OD19 Thai Tax Reports Tour
  *
  * Walks the user through generating Thai statutory tax reports:
- *  - VAT Sales Register (สมุดรายการภาษีขาย)
- *  - VAT Purchase Register (สมุดรายการภาษีซื้อ)
- *  - WHT Register (สมุดภาษีหัก ณ ที่จ่าย)
+ *  - VAT Sales Register
+ *  - VAT Purchase Register
+ *  - WHT Register
  */
 registry.category("web_tour.tours").add("od19_thai_tax_reports_tour", {
     url: "/odoo",
@@ -34,9 +34,9 @@ registry.category("web_tour.tours").add("od19_thai_tax_reports_tour", {
 
         // --- VAT Sales Register ---
         {
-            trigger: navItem("VAT Sales Register (สมุดรายการภาษีขาย)"),
+            trigger: navItem("VAT Sales Register"),
             content: markup(_t(
-                "Open <b>VAT Sales Register (สมุดรายการภาษีขาย)</b> for output VAT."
+                "Open <b>VAT Sales Register</b> for output VAT."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -99,9 +99,9 @@ registry.category("web_tour.tours").add("od19_thai_tax_reports_tour", {
             run: "click",
         },
         {
-            trigger: navItem("VAT Purchase Register (สมุดรายการภาษีซื้อ)"),
+            trigger: navItem("VAT Purchase Register"),
             content: markup(_t(
-                "Open <b>VAT Purchase Register (สมุดรายการภาษีซื้อ)</b> for input VAT."
+                "Open <b>VAT Purchase Register</b> for input VAT."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -156,9 +156,9 @@ registry.category("web_tour.tours").add("od19_thai_tax_reports_tour", {
             run: "click",
         },
         {
-            trigger: navItem("WHT Register (สมุดภาษีหัก ณ ที่จ่าย)"),
+            trigger: navItem("WHT Register"),
             content: markup(_t(
-                "Open <b>WHT Register (สมุดภาษีหัก ณ ที่จ่าย)</b> for withholding tax records."
+                "Open <b>WHT Register</b> for withholding tax records."
             )),
             tooltipPosition: "bottom",
             run: "click",

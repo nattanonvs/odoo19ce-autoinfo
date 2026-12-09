@@ -67,7 +67,8 @@
         <field name="tag">od19_ai_assistant.chat</field>
     </record>
 
-    <menuitem id="menu_od19_ai_root" name="AI Assistant" sequence="95"/>
+    <menuitem id="menu_od19_ai_root" name="AI Assistant"
+              web_icon="od19_ai_assistant,static/description/icon.svg" sequence="95"/>
     <menuitem id="menu_od19_ai_chat_ui" name="AI Assistant Chat"
               parent="menu_od19_ai_root" action="action_od19_ai_chat_ui" sequence="5"/>
     <menuitem id="menu_od19_ai_chat" name="Conversation History"

@@ -96,3 +96,11 @@ msgstr "ir.actions.act_window domain (Python list) — ใช้กรองข�
 #: code:addons/od19_sc_core/models/od19_sc_menu_node.py:0
 msgid "tag of ir.actions.client, e.g. od19_sc.designer"
 msgstr "tag ของ ir.actions.client เช่น od19_sc.designer"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_template.py:0
+msgid "Menu Access Groups"
+msgstr "กลุ่มผู้มีสิทธิ์เข้าถึงเมนู"
+#. module: od19_sc_core
+#: code:addons/od19_sc_core/models/od19_sc_template.py:0
+msgid "Groups allowed to see all menus of this department-level template (written to ir.ui.menu.group_ids of the department-level menu on materialize) — leave empty = everyone with Service Center access"
+msgstr "กลุ่มสิทธิที่เห็นเมนูทั้งแผนกของเทมเพลตนี้ (เขียนลง ir.ui.menu.group_ids ของเมนูชั้นแผนกตอน materialize) — เว้นว่าง = ทุกคนที่เข้าถึง Service Center เห็น"

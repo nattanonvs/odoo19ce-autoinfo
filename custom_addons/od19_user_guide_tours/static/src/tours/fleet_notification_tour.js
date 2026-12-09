@@ -53,7 +53,7 @@ registry.category("web_tour.tours").add("od19_fleet_notification_tour", {
         {
             trigger: ".o_field_widget[name='od19_insurance_expire_date'] input",
             content: markup(_t(
-                "Set the <b>Insurance Expire Date</b> (ประกัน). A reminder is scheduled before it expires."
+                "Set the <b>Insurance Expire Date</b>. A reminder is scheduled before it expires."
             )),
             run: "click",
         },
@@ -66,7 +66,7 @@ registry.category("web_tour.tours").add("od19_fleet_notification_tour", {
         },
         {
             trigger: ".o_field_widget[name='od19_act_expire_date'] input",
-            content: markup(_t("Set the <b>Act (Tax) Expire Date</b> (ภาษี).")),
+            content: markup(_t("Set the <b>Act (Tax) Expire Date</b>.")),
             run: "click",
         },
         {

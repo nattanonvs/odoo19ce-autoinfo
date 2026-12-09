@@ -32,8 +32,8 @@ lot.name AS lot_name,
 pn.display_name AS customer_name,
 pn.street as partner_address,
 pn.street2 as partner_address2,
-'' AS customer_contact,
-COALESCE(pn.phone,'') AS customer_phone,
+COALESCE(NULLIF(cp.name,''), pn.name,'') AS customer_contact,
+COALESCE(NULLIF(cp.phone,''), pn.phone,'') AS customer_phone,
 COALESCE(pn.fax,'') AS customer_fax,
 COALESCE(c.company_name_thai,'') AS company_name_thai
 ,COALESCE(c.company_name_en,'') AS company_name_en
@@ -52,6 +52,7 @@ ss.name AS ss_name
 FROM od19_service_card ss
 LEFT JOIN company_address_header_report c ON c.id = ss.company_id
 LEFT JOIN res_partner pn ON pn.id = ss.partner_id
+LEFT JOIN res_partner cp ON cp.id = ss.od19_contact_person_id
 LEFT JOIN product_product p ON p.id = ss.product_id
 LEFT JOIN product_template t ON t.id = p.product_tmpl_id
 LEFT JOIN stock_lot lot ON lot.id = ss.lot_id
@@ -293,10 +294,9 @@ LEFT JOIN stock_lot lot ON lot.id = ss.lot_id
 						<font fontName="TH Sarabun New" size="12"/>
 						<paragraph leftIndent="7"/>
 					</textElement>
-					<textFieldExpression><![CDATA[/*IF($P{p_language}.toString().equals("thai"),"เบอร์โทร  : ","Tel :  " ) + $F{customer_phone}+ 
-IF($P{p_language}.toString().equals("thai"),"   เบอร์โทรสาร  : ","   Fax :  " )  + $F{customer_fax}+
-IF($P{p_language}.toString().equals("thai"),"   ผู้ติดต่อ : ","   Contact :  " )  +$F{customer_contact}*/
-$F{partner_address2}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{partner_address2}
++ "\n" + IF($P{p_language}.toString().equals("thai"),"ผู้ติดต่อ : ","Contact : ") + $F{customer_contact}
++ "\n" + IF($P{p_language}.toString().equals("thai"),"เบอร์โทร  : ","Tel :  ") + $F{customer_phone}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="100" y="85" width="320" height="20" uuid="9d78d5de-0b91-4849-af4a-071acb110906"/>

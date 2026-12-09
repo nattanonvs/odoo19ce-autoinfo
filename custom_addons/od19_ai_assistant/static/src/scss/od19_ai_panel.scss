@@ -1,3 +1,6 @@
+// สีเน้นของระบบ (ชุดเดียวกับ od19_dashboard / od19_app_taskbar)
+$od19-accent: #9e2424;
+
 .o_od19_ai_panel {
     position: fixed;
     right: 16px;
@@ -8,7 +11,7 @@
     flex-direction: column;
     z-index: 1050;
     background: #fff;
-    border: 1px solid #dee2e6;
+    border: 1px solid rgba(158, 36, 36, 0.25);
     border-radius: 8px;
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
     overflow: hidden;
@@ -18,7 +21,7 @@
         align-items: center;
         justify-content: space-between;
         padding: 8px 12px;
-        background: #9e2424;
+        background: $od19-accent;
         color: #fff;
         font-weight: 600;
     }
@@ -37,8 +40,8 @@
         border-bottom: 1px solid #f0f0f0;
 
         .o_od19_ai_chip {
-            border: 1px solid #9e2424;
-            color: #9e2424;
+            border: 1px solid $od19-accent;
+            color: $od19-accent;
             background: #fff;
             border-radius: 999px;
             padding: 2px 10px;
@@ -63,6 +66,22 @@
             flex: 1 1 auto;
             resize: none;
             min-height: 44px;
+
+            &:focus {
+                border-color: $od19-accent;
+                box-shadow: 0 0 0 3px rgba(158, 36, 36, 0.16);
+            }
+        }
+
+        .btn-primary {
+            background-color: $od19-accent;
+            border-color: $od19-accent;
+
+            &:hover,
+            &:focus {
+                background-color: darken($od19-accent, 8%);
+                border-color: darken($od19-accent, 8%);
+            }
         }
     }
 }

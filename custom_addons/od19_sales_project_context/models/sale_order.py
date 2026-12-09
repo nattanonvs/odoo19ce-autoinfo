@@ -46,8 +46,13 @@ class SaleOrder(models.Model):
                 order.od19_project_owner_id = (
                     order.od19_project_id.project_owner_id
                 )
+                # Carry the selected Linked Project into the core billable
+                # project field shown in the "Other Info" tab, so the order
+                # exposes the same project in both places.
+                order.project_id = order.od19_project_id
             else:
                 order.od19_project_owner_id = False
+                order.project_id = False
 
     @api.constrains("od19_project_id", "od19_project_owner_id")
     def _check_project_owner_consistency(self):
@@ -81,6 +86,19 @@ class SaleOrder(models.Model):
         self.ensure_one()
         action = self.env["ir.actions.act_window"]._for_xml_id(
             "od19_sales_project_context.action_od19_sale_order_pnl_analysis"
+        )
+        action["context"] = {"default_sale_order_id": self.id}
+        return action
+
+    def action_open_project_quick_create(self):
+        """Open the quick-create wizard for a customer project.
+
+        Kept as an object button (like the P&L analysis) so the sale order is
+        saved first: the wizard can then link the new project back to it.
+        """
+        self.ensure_one()
+        action = self.env["ir.actions.act_window"]._for_xml_id(
+            "od19_sales_project_context.action_od19_sale_project_quick_create"
         )
         action["context"] = {"default_sale_order_id": self.id}
         return action

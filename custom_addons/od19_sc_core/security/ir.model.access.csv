@@ -13,3 +13,5 @@ access_sc_integration_user,od19.sc.integration.endpoint user,model_od19_sc_integ
 access_sc_integration_designer,od19.sc.integration.endpoint designer,model_od19_sc_integration_endpoint,group_sc_designer,1,1,1,1
 access_sc_revision_user,od19.sc.revision user,model_od19_sc_revision,base.group_user,1,0,0,0
 access_sc_revision_designer,od19.sc.revision designer,model_od19_sc_revision,group_sc_designer,1,1,1,1
+access_sc_right_rule_user,od19.sc.right.rule user,model_od19_sc_right_rule,base.group_user,1,0,0,0
+access_sc_right_rule_designer,od19.sc.right.rule designer,model_od19_sc_right_rule,group_sc_designer,1,1,1,1

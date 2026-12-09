@@ -20,20 +20,20 @@ registry.category("web_tour.tours").add("od19_iso_supplier_quality_tour", {
         ),
 
         {
-            trigger: navSection('การจัดการ ISO'),
-            content: markup(_t("Open the <b>การจัดการ ISO</b> menu.")),
+            trigger: navSection("ISO Management"),
+            content: markup(_t("Open the <b>ISO Management</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-header:text('คุณภาพผู้จำหน่าย')",
-            content: markup(_t("Open the <b>คุณภาพผู้จำหน่าย (Supplier Quality)</b> menu.")),
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Supplier Quality")}')`,
+            content: markup(_t("Open the <b>Supplier Quality</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('การประเมินผู้จำหน่าย'),
-            content: markup(_t("Open <b>การประเมินผู้จำหน่าย (Supplier Evaluations)</b>.")),
+            trigger: navItem("Supplier Evaluations"),
+            content: markup(_t("Open <b>Supplier Evaluations</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -41,7 +41,7 @@ registry.category("web_tour.tours").add("od19_iso_supplier_quality_tour", {
         // a few frames, so `.o_list_button_add` would click the *previous*
         // list's "New" button (creating a document-control record instead).
         // Wait for the target action to be on screen first.
-        waitForAction('การประเมินผู้จำหน่าย'),
+        waitForAction("Supplier Evaluations"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new supplier evaluation."),
@@ -66,7 +66,7 @@ registry.category("web_tour.tours").add("od19_iso_supplier_quality_tour", {
         // --- Evaluation Workflow ---
         {
             trigger: "button[name='action_start']",
-            content: markup(_t("Click <b>เริ่มประเมิน</b> (Start) to begin the evaluation.")),
+            content: markup(_t("Click <b>Start</b> to begin the evaluation.")),
             tooltipPosition: "left",
             run: "click",
         },
@@ -74,7 +74,7 @@ registry.category("web_tour.tours").add("od19_iso_supplier_quality_tour", {
             trigger: "button[name='action_done']",
             content: markup(_t(
                 "After scoring the supplier on quality, delivery, and service, " +
-                "click <b>เสร็จสิ้น</b> (Done) to finalize the evaluation."
+                "click <b>Done</b> to finalize the evaluation."
             )),
             tooltipPosition: "left",
             run: "click",
@@ -83,21 +83,21 @@ registry.category("web_tour.tours").add("od19_iso_supplier_quality_tour", {
 
         // --- Approved Supplier List ---
         {
-            trigger: navSection('การจัดการ ISO'),
-            content: markup(_t("Open the <b>การจัดการ ISO</b> menu.")),
+            trigger: navSection("ISO Management"),
+            content: markup(_t("Open the <b>ISO Management</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-header:text('คุณภาพผู้จำหน่าย')",
-            content: markup(_t("Open the <b>คุณภาพผู้จำหน่าย (Supplier Quality)</b> menu.")),
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Supplier Quality")}')`,
+            content: markup(_t("Open the <b>Supplier Quality</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('รายชื่อผู้จำหน่ายที่อนุมัติ (ASL)'),
+            trigger: navItem("Approved Supplier List (ASL)"),
             content: markup(_t(
-                "Open <b>รายชื่อผู้จำหน่ายที่อนุมัติ (ASL)</b> to manage the list of approved suppliers. " +
+                "Open <b>Approved Supplier List (ASL)</b> to manage the list of approved suppliers. " +
                 "Only suppliers with passing evaluations should be on this list."
             )),
             tooltipPosition: "bottom",

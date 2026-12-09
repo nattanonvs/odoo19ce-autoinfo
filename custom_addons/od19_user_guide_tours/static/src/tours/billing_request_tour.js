@@ -7,7 +7,7 @@ import { markup } from "@odoo/owl";
  * OD19 Billing Request Tour
  *
  * Walks the user through the central AR/AP billing request application
- * (od19_billing_request — "Billing Requests / คำขอเปิดบิล"):
+ * (od19_billing_request — "Billing Requests"):
  *  1. Open the "Billing Requests" app (All Requests register)
  *  2. Raise a request and review the header, the Lines / Evidence tabs and the actions
  *  3. Follow it in the Billing Queue where Accounting raises the invoice / vendor bill
@@ -74,8 +74,8 @@ registry.category("web_tour.tours").add("od19_billing_request_tour", {
 
         // --- Billing Queue (accounting role only) ---
         {
-            isActive: [navSection("Billing Queue / คิวรอออกบิล")],
-            trigger: navSection("Billing Queue / คิวรอออกบิล"),
+            isActive: [navSection("Billing Queue")],
+            trigger: navSection("Billing Queue"),
             content: markup(_t(
                 "Open the <b>Billing Queue</b>: the requests already submitted and waiting for " +
                 "Accounting to raise the invoice or vendor bill."
@@ -84,11 +84,11 @@ registry.category("web_tour.tours").add("od19_billing_request_tour", {
             run: "click",
         },
         {
-            ...waitForAction("Billing Queue / คิวรอออกบิล"),
-            isActive: [navSection("Billing Queue / คิวรอออกบิล")],
+            ...waitForAction("Billing Queue"),
+            isActive: [navSection("Billing Queue")],
         },
         {
-            isActive: [navSection("Billing Queue / คิวรอออกบิล")],
+            isActive: [navSection("Billing Queue")],
             trigger: ".o_list_renderer",
             content: markup(_t(
                 "Accounting reviews each request and clicks <b>Create Invoice/Bill</b> — or " +

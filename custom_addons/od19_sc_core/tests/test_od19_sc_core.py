@@ -166,3 +166,107 @@ class TestOd19ScCore(TransactionCase):
         values = field_def.ir_field_id.selection_ids.mapped("value")
         self.assertIn("draft", values)
         self.assertIn("done", values)
+
+    # ------------------------------------------------------------------
+    # Rights Engine — od19.sc.right.rule → ir.model.access
+    # ------------------------------------------------------------------
+    def _make_right_rule(self, template, **extra):
+        vals = {
+            "template_id": template.id,
+            "model_id": self.env["ir.model"]._get("res.partner").id,
+            "group_ids": [(6, 0, [self.env.ref("od19_sc_core.group_od19_sc_ta").id])],
+            "perm_read": True,
+            "perm_write": True,
+        }
+        vals.update(extra)
+        return self.env["od19.sc.right.rule"].create(vals)
+
+    def _acls_of(self, rule):
+        return self.env["ir.model.access"].search([("od19_sc_right_rule_id", "=", rule.id)])
+
+    def test_right_rule_materializes_acl(self):
+        template = self._make_template()
+        rule = self._make_right_rule(template)
+        template._materialize_rights()
+        acls = self._acls_of(rule)
+        self.assertEqual(len(acls), 1)
+        acl = acls[0]
+        self.assertEqual(acl.model_id.model, "res.partner")
+        self.assertEqual(acl.group_id, self.env.ref("od19_sc_core.group_od19_sc_ta"))
+        self.assertTrue(acl.perm_read)
+        self.assertTrue(acl.perm_write)
+        self.assertFalse(acl.perm_create)
+        self.assertFalse(acl.perm_unlink)
+        self.assertEqual(rule.ir_access_ids, acls)
+
+    def test_right_rule_idempotent_and_updates(self):
+        template = self._make_template()
+        rule = self._make_right_rule(template)
+        template._materialize_rights()
+        first_id = self._acls_of(rule).id
+        # apply ซ้ำ → ต้องไม่สร้าง ACL ซ้อน
+        template._materialize_rights()
+        acls = self._acls_of(rule)
+        self.assertEqual(len(acls), 1)
+        # เปลี่ยนขอบเขต → ACL เดิมถูกอัปเดต (ไม่สร้างใหม่)
+        rule.write({"perm_create": True, "perm_write": False})
+        template._materialize_rights()
+        acls = self._acls_of(rule)
+        self.assertEqual(len(acls), 1)
+        self.assertEqual(acls.id, first_id)
+        self.assertTrue(acls.perm_create)
+        self.assertFalse(acls.perm_write)
+
+    def test_right_rule_multiple_groups(self):
+        template = self._make_template()
+        ta = self.env.ref("od19_sc_core.group_od19_sc_ta")
+        sd = self.env.ref("od19_sc_core.group_od19_sc_sd")
+        rule = self._make_right_rule(template, group_ids=[(6, 0, [ta.id, sd.id])])
+        template._materialize_rights()
+        acls = self._acls_of(rule)
+        self.assertEqual(len(acls), 2)
+        self.assertEqual(set(acls.mapped("group_id")), {ta, sd})
+
+    def test_right_rule_removing_group_cleans_acl(self):
+        template = self._make_template()
+        ta = self.env.ref("od19_sc_core.group_od19_sc_ta")
+        sd = self.env.ref("od19_sc_core.group_od19_sc_sd")
+        rule = self._make_right_rule(template, group_ids=[(6, 0, [ta.id, sd.id])])
+        template._materialize_rights()
+        self.assertEqual(len(self._acls_of(rule)), 2)
+        rule.write({"group_ids": [(6, 0, [ta.id])]})
+        template._materialize_rights()
+        acls = self._acls_of(rule)
+        self.assertEqual(len(acls), 1)
+        self.assertEqual(acls.group_id, ta)
+
+    def test_right_rule_inactive_removes_acl(self):
+        template = self._make_template()
+        rule = self._make_right_rule(template)
+        template._materialize_rights()
+        self.assertEqual(len(self._acls_of(rule)), 1)
+        rule.write({"active": False})
+        template._materialize_rights()
+        self.assertFalse(self._acls_of(rule))
+
+    def test_right_rule_without_groups_creates_no_acl(self):
+        template = self._make_template()
+        rule = self._make_right_rule(template, group_ids=[(5, 0, 0)])
+        template._materialize_rights()
+        self.assertFalse(self._acls_of(rule))
+
+    def test_right_rule_unlink_cascades_acl(self):
+        template = self._make_template()
+        rule = self._make_right_rule(template)
+        template._materialize_rights()
+        acl = self._acls_of(rule)
+        self.assertTrue(acl.exists())
+        rule.unlink()
+        self.assertFalse(acl.exists())
+
+    def test_snapshot_includes_right_rule(self):
+        template = self._make_template()
+        self._make_right_rule(template)
+        data = template._snapshot()
+        self.assertIn("od19.sc.right.rule", data)
+        self.assertEqual(len(data["od19.sc.right.rule"]), 1)
