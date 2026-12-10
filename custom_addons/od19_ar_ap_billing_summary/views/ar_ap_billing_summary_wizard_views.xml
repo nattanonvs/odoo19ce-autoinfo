@@ -28,6 +28,8 @@
                         <field name="document_count" sum="Documents"/>
                         <field name="amount_total" sum="Order Total"/>
                         <field name="amount_invoiced" sum="Invoiced / Billed"/>
+                        <field name="amount_paid" sum="Paid"/>
+                        <field name="amount_unpaid" sum="Unpaid"/>
                         <field name="amount_to_invoice" sum="Un-invoiced / Un-billed"/>
                     </list>
                 </field>

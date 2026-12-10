@@ -1,3 +1,4 @@
+from odoo import fields
 from odoo.tests.common import TransactionCase
 
 
@@ -46,6 +47,17 @@ class TestArApBillingSummary(TransactionCase):
         })
         order.button_confirm()
         return order
+
+    def _register_payment(self, invoice, amount):
+        wizard = self.env["account.payment.register"].with_context(
+            active_model="account.move",
+            active_ids=invoice.ids,
+            active_id=invoice.id,
+        ).create({
+            "amount": amount,
+            "payment_date": fields.Date.today(),
+        })
+        wizard._create_payments()
 
     def test_sale_order_appears_in_summary(self):
         order = self._create_confirmed_sale()
@@ -104,3 +116,65 @@ class TestArApBillingSummary(TransactionCase):
         wizard.action_generate()
         self.assertTrue(wizard.line_ids)
         self.assertTrue(all(line.document_count > 0 for line in wizard.line_ids))
+
+    def test_sale_invoice_without_payment_is_fully_unpaid(self):
+        order = self._create_confirmed_sale()
+        invoice = order._create_invoices()
+        invoice.invoice_date = fields.Date.today()
+        invoice.action_post()
+        invoice.invalidate_recordset()
+
+        row = self.Summary.search([
+            ("document_type", "=", "sale"),
+            ("order_id", "=", order.id),
+        ])
+        self.assertEqual(len(row), 1)
+        self.assertAlmostEqual(row.amount_paid, 0.0, places=2)
+        self.assertAlmostEqual(row.amount_unpaid, invoice.amount_total, places=2)
+
+    def test_sale_invoice_settlement_splits_paid_and_unpaid(self):
+        order = self._create_confirmed_sale()
+        invoice = order._create_invoices()
+        invoice.invoice_date = fields.Date.today()
+        invoice.action_post()
+        invoice.invalidate_recordset()
+        total = invoice.amount_total
+        self._register_payment(invoice, total / 2.0)
+        invoice.invalidate_recordset()
+
+        row = self.Summary.search([
+            ("document_type", "=", "sale"),
+            ("order_id", "=", order.id),
+        ])
+        self.assertEqual(len(row), 1)
+        self.assertAlmostEqual(row.amount_paid, total / 2.0, places=2)
+        self.assertAlmostEqual(row.amount_unpaid, total / 2.0, places=2)
+        self.assertAlmostEqual(
+            row.amount_paid,
+            invoice.amount_total - invoice.amount_residual,
+            places=2,
+        )
+        self.assertAlmostEqual(row.amount_unpaid, invoice.amount_residual, places=2)
+
+    def test_purchase_bill_settlement_splits_paid_and_unpaid(self):
+        order = self._create_confirmed_purchase()
+        order.action_create_invoice()
+        bill = self.env["account.move"].search([
+            ("invoice_origin", "=", order.name),
+            ("move_type", "=", "in_invoice"),
+        ], limit=1)
+        self.assertTrue(bill, "The purchase order should have generated a vendor bill")
+        bill.invoice_date = fields.Date.today()
+        bill.action_post()
+        bill.invalidate_recordset()
+        total = bill.amount_total
+        self._register_payment(bill, total / 2.0)
+        bill.invalidate_recordset()
+
+        row = self.Summary.search([
+            ("document_type", "=", "purchase"),
+            ("order_id", "=", order.id),
+        ])
+        self.assertEqual(len(row), 1)
+        self.assertAlmostEqual(row.amount_paid, total / 2.0, places=2)
+        self.assertAlmostEqual(row.amount_unpaid, total / 2.0, places=2)
