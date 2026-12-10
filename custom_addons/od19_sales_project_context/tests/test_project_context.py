@@ -58,7 +58,9 @@ class TestProjectContext(TransactionCase):
 
     def test_project_owner_mismatch_is_blocked(self):
         project = self._create_project("Hospital Retrofit", owner=self.owner)
-        another_owner = self.env["res.partner"].create({"name": "Another Owner"})
+        another_owner = self.env["res.partner"].create(
+            {"name": "Another Owner"}
+        )
 
         with self.assertRaises(ValidationError):
             self.env["sale.order"].create(
@@ -159,11 +161,17 @@ class TestProjectContext(TransactionCase):
     def _setup_analytic_accounts(self):
         company = self.env.company
         income = self.env["account.account"].search(
-            [("account_type", "=", "income"), ("company_ids", "in", company.id)],
+            [
+                ("account_type", "=", "income"),
+                ("company_ids", "in", company.id),
+            ],
             limit=1,
         )
         expense = self.env["account.account"].search(
-            [("account_type", "=", "expense"), ("company_ids", "in", company.id)],
+            [
+                ("account_type", "=", "expense"),
+                ("company_ids", "in", company.id),
+            ],
             limit=1,
         )
         counter = self.env["account.account"].search(
@@ -376,7 +384,10 @@ class TestProjectContext(TransactionCase):
         project = self._create_project("Overwrite Analytic", owner=self.owner)
         product = self._create_product()
         other_analytic = self.env["account.analytic.account"].create(
-            {"name": "Other Analytic", "plan_id": project.account_id.plan_id.id}
+            {
+                "name": "Other Analytic",
+                "plan_id": project.account_id.plan_id.id,
+            }
         )
         order = self._create_order_with_line(
             product, {str(other_analytic.id): 100}
