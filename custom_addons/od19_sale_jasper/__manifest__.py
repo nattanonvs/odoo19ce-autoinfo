@@ -9,6 +9,8 @@
         "sales_team",
         "od19_reporting_jasper",
         "od19_service_warranty",
+        "od19_sales_confirm_stamp",
+        "od19_sales_project_context",
     ],
     "data": [
         "security/ir.model.access.csv",
