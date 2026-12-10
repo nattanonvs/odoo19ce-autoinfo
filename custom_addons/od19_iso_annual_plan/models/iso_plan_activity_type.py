@@ -25,14 +25,14 @@ class IsoPlanActivityType(models.Model):
     _description = "ISO Plan Activity Type"
     _order = "sequence, name"
 
-    name = fields.Char(string="ชื่อกิจกรรม", required=True, translate=True)
-    code = fields.Char(string="รหัส")
+    name = fields.Char(string="Activity Name", required=True, translate=True)
+    code = fields.Char(string="Code")
     default_frequency = fields.Selection(
-        FREQUENCY, string="ความถี่เริ่มต้น", default="annual"
+        FREQUENCY, string="Default Frequency", default="annual"
     )
-    description = fields.Text(string="คำอธิบาย")
-    sequence = fields.Integer(string="ลำดับ", default=10)
-    active = fields.Boolean(string="ใช้งาน", default=True)
+    description = fields.Text(string="Description")
+    sequence = fields.Integer(string="Sequence", default=10)
+    active = fields.Boolean(string="Active", default=True)
 
     _name_uniq = models.Constraint(
         "unique(name)",

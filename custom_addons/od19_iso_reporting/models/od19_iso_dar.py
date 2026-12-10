@@ -11,7 +11,7 @@ class Od19IsoDar(models.Model):
         compute="_compute_sla_due_date",
         store=True,
         readonly=True,
-        help="วันที่ครบกำหนด SLA ของใบ DAR (วันที่สร้าง + จำนวนวัน SLA)",
+        help="SLA Due Date of the DAR (creation date + number of SLA days)",
     )
 
     @api.depends("create_date")

@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <menuitem id="menu_od19_document_root"
-              name="ศูนย์เอกสาร"
+              name="Document Hub"
               web_icon="od19_document_hub,static/description/icon.svg"
               groups="group_document_user"
               sequence="60"/>
 
     <menuitem id="menu_od19_document_hub"
-              name="คลังเอกสารกลาง"
+              name="Central Document Hub"
               parent="menu_od19_document_root"
               action="action_od19_document_hub"
               sequence="10"/>
 
     <menuitem id="menu_od19_document_category"
-              name="หมวดหมู่เอกสาร"
+              name="Document Category"
               parent="menu_od19_document_root"
               action="action_od19_document_category"
               groups="group_document_manager"
               sequence="20"/>
 
     <menuitem id="menu_od19_retention_policy"
-              name="นโยบายการเก็บรักษา"
+              name="Retention Policy"
               parent="menu_od19_document_root"
               action="action_od19_retention_policy"
               groups="group_document_manager"

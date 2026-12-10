@@ -25,13 +25,13 @@
         <field name="arch" type="xml">
             <form string="Nonconformity &amp; CAPA">
                 <header>
-                    <button name="action_open" type="object" string="เปิด" invisible="state != 'draft'"/>
-                    <button name="action_analysis" type="object" string="วิเคราะห์สาเหตุ" invisible="state != 'open'"/>
-                    <button name="action_action" type="object" string="ดำเนินการ" invisible="state != 'analysis'"/>
-                    <button name="action_verification" type="object" string="ตรวจสอบผล" invisible="state != 'action'"/>
-                    <button name="action_close" type="object" string="ปิด" class="btn-primary" invisible="state not in ('verification','action')"/>
-                    <button name="action_cancel" type="object" string="ยกเลิก" invisible="state in ('closed','cancel')"/>
-                    <button name="action_reset_to_draft" type="object" string="กลับเป็นร่าง" invisible="state not in ('cancel','open')"/>
+                    <button name="action_open" type="object" string="On" invisible="state != 'draft'"/>
+                    <button name="action_analysis" type="object" string="Root Cause Analysis" invisible="state != 'open'"/>
+                    <button name="action_action" type="object" string="Process" invisible="state != 'analysis'"/>
+                    <button name="action_verification" type="object" string="Check Result" invisible="state != 'action'"/>
+                    <button name="action_close" type="object" string="Close" class="btn-primary" invisible="state not in ('verification','action')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('closed','cancel')"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state not in ('cancel','open')"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -56,20 +56,20 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="รายละเอียด">
+                        <page string="Details">
                             <group>
                                 <field name="description" colspan="2"/>
                                 <field name="immediate_action" colspan="2"/>
                                 <field name="containment_action" colspan="2"/>
                             </group>
                         </page>
-                        <page string="วิเคราะห์สาเหตุ">
+                        <page string="Root Cause Analysis">
                             <group>
                                 <field name="root_cause_method"/>
                                 <field name="root_cause" colspan="2"/>
                             </group>
                         </page>
-                        <page string="การดำเนินการ">
+                        <page string="Action">
                             <group>
                                 <field name="corrective_action" colspan="2"/>
                                 <field name="preventive_action" colspan="2"/>
@@ -86,7 +86,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="ตรวจสอบและปิด">
+                        <page string="Check and Close">
                             <group>
                                 <field name="verification_method" colspan="2"/>
                                 <field name="verification_result" colspan="2"/>

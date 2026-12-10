@@ -10,7 +10,7 @@ carries the input VAT (ภาษีซื้อ) so the purchase can be reported
 
 import base64
 
-from odoo import Command, fields, models
+from odoo import Command, _, fields, models
 from odoo.exceptions import UserError
 
 from ..lib import namespaces, xml_parser
@@ -79,15 +79,17 @@ class Od19EtaxImport(models.TransientModel):
         """Read, validate and expand the received XML onto the wizard."""
         self.ensure_one()
         if not self.xml_file:
-            raise UserError(self.env._("กรุณาแนบไฟล์ XML e-Tax Invoice ก่อน"))
+            raise UserError(
+                self.env._("Please attach the e-Tax Invoice XML file first")
+            )
         try:
             data = xml_parser.parse(self._decode_xml(), validate=True)
         except xml_parser.ParseError as error:
-            raise UserError(self.env._("ไฟล์ XML ไม่ถูกต้อง\n%s", error)) from error
+            raise UserError(self.env._("The XML file is invalid\n%s", error)) from error
         if data["errors"]:
             raise UserError(
-                self.env._(
-                    "ไฟล์ XML ไม่ผ่านการตรวจสอบตาม Schema ของ ETDA (ขมธอ.3-2560)\n%s",
+                self.env._(  # od19-i18n-allow: E1 official ETDA schema code (ขมธอ.3-2560)
+                    "The XML file failed ETDA schema validation (ขมธอ.3-2560)\n%s",
                     "\n".join(data["errors"]),
                 )
             )
@@ -134,18 +136,20 @@ class Od19EtaxImport(models.TransientModel):
         self.ensure_one()
         if self.state != "parsed":
             raise UserError(
-                self.env._("กรุณาตรวจสอบไฟล์ XML ก่อนสร้างใบกำกับภาษีซื้อ")
+                self.env._("Please review the XML file before creating the purchase tax invoice")
             )
         if self.move_id:
-            raise UserError(self.env._("เอกสารนี้ถูกนำเข้าไปแล้ว"))
+            raise UserError(self.env._("This document has already been imported"))
         if not self.line_ids:
-            raise UserError(self.env._("ไม่พบรายการสินค้า/บริการในไฟล์ XML"))
+            raise UserError(
+                self.env._("No product/service lines found in the XML file")
+            )
         partner = self.partner_id or self._resolve_vendor({
             "name": self.seller_name,
             "tax_id": self.partner_vat,
         }, create=True)
         if not partner:
-            raise UserError(self.env._("ไม่พบผู้ขาย (Vendor) กรุณาเลือกผู้ขาย"))
+            raise UserError(self.env._("Vendor not found. Please select a vendor"))
         lines = []
         for line in self.line_ids:
             tax = self._purchase_tax(line.tax_rate)

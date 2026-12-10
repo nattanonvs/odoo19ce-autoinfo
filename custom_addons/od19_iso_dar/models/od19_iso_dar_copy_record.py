@@ -10,15 +10,15 @@ class Od19IsoDarCopyRecord(models.Model):
     _order = "id desc"
 
     dar_id = fields.Many2one(
-        "od19.iso.dar", string="ใบคำขอ DAR", required=True, ondelete="cascade"
+        "od19.iso.dar", string="DAR Request", required=True, ondelete="cascade"
     )
     copy_type = fields.Selection(
         [("controlled", "สำเนาควบคุม"), ("uncontrolled", "สำเนาไม่ควบคุม")],
-        string="ประเภทสำเนา",
+        string="Copy Type",
         default="controlled",
         required=True,
     )
-    recipient_id = fields.Many2one("res.users", string="ผู้รับสำเนา")
-    copy_number = fields.Char(string="เลขที่สำเนา")
-    issued_date = fields.Date(string="วันที่จ่ายสำเนา", default=fields.Date.today)
-    note = fields.Char(string="หมายเหตุ")
+    recipient_id = fields.Many2one("res.users", string="Copy Recipient")
+    copy_number = fields.Char(string="Copy Number")
+    issued_date = fields.Date(string="Copy Issue Date", default=fields.Date.today)
+    note = fields.Char(string="Note")

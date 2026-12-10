@@ -1,23 +1,20 @@
 /**
- * OD19 Field Hints — Required field UX (v4)
- * ตาม mockup od19_form_ux_mockup_v4.html:
- *  - ป้าย "บังคับ" ใต้ Field Label 3 สถานะ (เทาแดง / เทาเข้มพื้นเทา / เขียว)
- *  - ป้าย "ไม่บังคับ" สำหรับช่องไม่บังคับ
- *  - ช่องบังคับที่ยังว่าง = เส้นใต้สีแบรนด์ (ไม่มีพื้นเหลือง)
- *  - ตัวบ่งชี้แท็บ = พื้นเทาแดง + ตัวเลขเทาแดง (หายเมื่อกรอกครบ)
- *  - ชิป "จำเป็น n/N" มุมขวาบน
+ * OD19 Field Hints — Required field UX (minimal)
+ * หลักการ: silence = ไม่บังคับ · เฉพาะช่องบังคับที่ยังว่างเท่านั้นที่ได้สัญญาณภาพ
+ *  - ป้าย "บังคับ" ใต้ Field Label เฉพาะช่องบังคับ 2 สถานะ (ยังว่าง=แดง / กรอกแล้ว=จาง)
+ *  - ช่องบังคับที่ยังว่าง = เส้นใต้สีแบรนด์
+ *  - ตัวบ่งชี้จำนวนช่องว่างบนแท็บ notebook (จาง ๆ)
  *  - Save-validation dialog ระบุช่องที่ยังว่าง + คลิก jump + flash
+ * ไม่มี: ป้าย "ไม่บังคับ", chip "จำเป็น n/N", สีเขียว "ถูกต้อง"
  */
-import { Component, onMounted, onWillUnmount, useState, xml } from "@odoo/owl";
+import { Component, xml } from "@odoo/owl";
 import { session } from "@web/session";
 import { patch } from "@web/core/utils/patch";
 import { Field, fieldVisualFeedback } from "@web/views/fields/field";
-import { FormController } from "@web/views/form/form_controller";
 import { FormLabel } from "@web/views/form/form_label";
 import { Notebook } from "@web/core/notebook/notebook";
 import { Record } from "@web/model/relational_model/record";
 import { Dialog } from "@web/core/dialog/dialog";
-import { _t } from "@web/core/l10n/translation";
 import { isScopedFieldUX } from "./od19_field_hints";
 
 function isEnabled() {
@@ -59,7 +56,8 @@ patch(Field.prototype, {
     },
 });
 
-// ---- สถานะของป้ายชื่อ (บน .o_form_label) 3 สถานะ ---------------------------
+// ---- สถานะของป้ายชื่อ (บน .o_form_label) ------------------------------
+// เฉพาะช่องบังคับเท่านั้นที่ได้ป้าย "บังคับ" — ช่องไม่บังคับไม่มีป้ายอะไร (silence)
 patch(FormLabel.prototype, {
     get className() {
         const className = super.className;
@@ -68,136 +66,25 @@ patch(FormLabel.prototype, {
         }
         const { record, fieldName } = this.props;
         const fieldInfo = this.props.fieldInfo || {};
-        const field = fieldInfo.field;
-        const { required, readonly, invalid } = fieldVisualFeedback(
+        const field = fieldInfo.field || {};
+        const { required, readonly } = fieldVisualFeedback(
             field,
             record,
             fieldName,
             fieldInfo
         );
-        if (readonly) {
+        if (!required || readonly) {
             return className;
         }
         const classes = className ? className.split(" ") : [];
-        if (required) {
-            classes.push("o_od19_fh_lbl_req");
-            const empty = isFieldEmpty(field, record, fieldName);
-            if (empty) {
-                classes.push("o_od19_fh_lbl_empty");
-            } else if (invalid) {
-                classes.push("o_od19_fh_lbl_data");
-            } else {
-                classes.push("o_od19_fh_lbl_ok");
-            }
-        } else {
-            classes.push("o_od19_fh_lbl_opt");
-        }
+        classes.push("o_od19_fh_lbl_req");
+        const empty = isFieldEmpty(field, record, fieldName);
+        classes.push(empty ? "o_od19_fh_lbl_empty" : "o_od19_fh_lbl_filled");
         return classes.join(" ");
     },
 });
 
-// ---- ชิปความคืบหน้า "จำเป็น n/N" -------------------------------------------
-export class RequiredProgress extends Component {
-    static template = xml`
-        <div class="o_od19_fh_progress" t-att-class="{ 'o_od19_fh_progress_ok': isComplete, 'd-none': !visible }">
-            <span class="o_od19_fh_progress_ring"/>
-            <span>จำเป็น <b><t t-esc="state.filled"/>/<t t-esc="state.total"/></b></span>
-            <span t-if="state.total > state.filled" class="o_od19_fh_progress_badge">เหลือ <t t-esc="state.total - state.filled"/></span>
-        </div>
-    `;
-    static props = {
-        model: Object,
-    };
-
-    setup() {
-        this.state = useState({ total: 0, filled: 0 });
-        this._raf = null;
-        this._observer = null;
-        this._schedule = () => {
-            if (this._raf) {
-                return;
-            }
-            this._raf = requestAnimationFrame(() => {
-                this._raf = null;
-                this.recount();
-            });
-        };
-        onMounted(() => {
-            this.recount();
-            const root = this.container();
-            if (root) {
-                this._observer = new MutationObserver(this._schedule);
-                this._observer.observe(root, {
-                    subtree: true,
-                    childList: true,
-                    attributes: true,
-                    attributeFilter: ["class", "style"],
-                });
-            }
-        });
-        onWillUnmount(() => {
-            if (this._observer) {
-                this._observer.disconnect();
-                this._observer = null;
-            }
-            if (this._raf) {
-                cancelAnimationFrame(this._raf);
-                this._raf = null;
-            }
-        });
-    }
-
-    get isComplete() {
-        return this.state.total > 0 && this.state.filled >= this.state.total;
-    }
-
-    get visible() {
-        const record = this.props.model.root;
-        if (!record || !isEnabled() || !isScopedFieldUX(this.env, record.resModel)) {
-            return false;
-        }
-        return Boolean(record.isInEdition) && this.state.total > 0;
-    }
-
-    container() {
-        return this.el ? this.el.closest(".o_form_view_container") : null;
-    }
-
-    recount() {
-        const root = this.container();
-        if (!root) {
-            return;
-        }
-        const widgets = root.querySelectorAll(
-            ".o_field_widget.o_required_modifier:not(.o_readonly_modifier)"
-        );
-        let total = 0;
-        let filled = 0;
-        for (const widget of widgets) {
-            // ข้ามฟิลด์ที่ซ้อนอยู่ใน field widget อื่น (เช่น เซลล์ใน o2m/m2m)
-            const parent = widget.parentElement;
-            if (parent && parent.closest(".o_field_widget")) {
-                continue;
-            }
-            total += 1;
-            if (!widget.classList.contains("o_od19_fh_req_empty")) {
-                filled += 1;
-            }
-        }
-        this.state.total = total;
-        this.state.filled = filled;
-    }
-}
-
-// ลงทะเบียน component ให้ template web.FormView เรียกใช้ได้
-patch(FormController, {
-    components: {
-        ...FormController.components,
-        RequiredProgress,
-    },
-});
-
-// ---- Notebook tab count (พื้นเทาแดง + ตัวเลข) ------------------------------
+// ---- Notebook tab count (ตัวเลขจาง ๆ บนแท็บที่มีช่องบังคับว่าง) ------------
 patch(Notebook.prototype, {
     setup() {
         super.setup();
@@ -218,7 +105,8 @@ patch(Notebook.prototype, {
                 if (!fieldInfo) {
                     continue;
                 }
-                const field = fieldInfo.field;
+                // activeFields[name] เป็น active field descriptor ที่ไม่มี .field (widget descriptor)
+                const field = fieldInfo.field || {};
                 const { required, readonly } = fieldVisualFeedback(field, root, fieldName, fieldInfo);
                 if (!required || readonly) {
                     continue;
@@ -307,7 +195,7 @@ class MissingFieldsDialog extends Component {
                 </t>
             </t>
             <t t-set-slot="footer">
-                <button class="btn btn-secondary" t-on-click="() => this.close()">ปิด</button>
+                <button class="btn btn-secondary" t-on-click="() => this.props.close()">ปิด</button>
                 <button class="btn btn-primary" t-on-click="() => this.jumpFirst()">ไปที่ช่องแรกที่ว่าง</button>
             </t>
         </Dialog>
@@ -320,7 +208,7 @@ class MissingFieldsDialog extends Component {
     };
 
     jump(fieldName) {
-        this.close();
+        this.props.close();
         const el = document.querySelector(`.o_field_widget[name="${fieldName}"]`);
         if (el) {
             el.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -336,7 +224,7 @@ class MissingFieldsDialog extends Component {
         if (first) {
             this.jump(first.name);
         } else {
-            this.close();
+            this.props.close();
         }
     }
 }

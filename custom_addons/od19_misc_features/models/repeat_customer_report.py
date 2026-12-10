@@ -27,7 +27,7 @@ class Od19RepeatCustomerEnhanced(models.Model):
     )
     actual_partner_id = fields.Many2one(
         "res.partner",
-        string="Actual Partner (Thai: คู่ค้าที่ใช้จริง)",
+        string="Actual Partner",
         readonly=True,
     )
     last_order_date = fields.Datetime(

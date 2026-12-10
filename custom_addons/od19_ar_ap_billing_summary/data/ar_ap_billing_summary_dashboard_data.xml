@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        AR / AP Billing Board.
+
+        Surfaces, on a single dashboard, how much has been invoiced / billed
+        and how much is still waiting to be billed on confirmed sales and
+        purchase orders. The summary view is registered against the
+        od19_dashboard whitelist so the builder can read it safely.
+    -->
+
+    <!-- ===================== Data source ===================== -->
+
+    <record id="source_od19_ar_ap_billing_summary" model="od19.dashboard.source">
+        <field name="name">AR / AP Billing Summary</field>
+        <field name="model_name">od19.ar.ap.billing.summary</field>
+        <field name="description">Confirmed sale and purchase orders with their invoiced / billed and remaining amounts.</field>
+        <field name="sequence">230</field>
+    </record>
+
+    <record id="source_od19_ar_ap_billing_total" model="od19.dashboard.source.field">
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="label">Order Total</field>
+        <field name="field_name">amount_total</field>
+        <field name="kind">measure</field>
+        <field name="agg">sum</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="source_od19_ar_ap_billing_invoiced" model="od19.dashboard.source.field">
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="label">Invoiced / Billed</field>
+        <field name="field_name">amount_invoiced</field>
+        <field name="kind">measure</field>
+        <field name="agg">sum</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="source_od19_ar_ap_billing_to_invoice" model="od19.dashboard.source.field">
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="label">Un-invoiced / Un-billed</field>
+        <field name="field_name">amount_to_invoice</field>
+        <field name="kind">measure</field>
+        <field name="agg">sum</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="source_od19_ar_ap_billing_document_type" model="od19.dashboard.source.field">
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="label">Document Type</field>
+        <field name="field_name">document_type</field>
+        <field name="kind">groupby</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="source_od19_ar_ap_billing_partner" model="od19.dashboard.source.field">
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="label">Partner</field>
+        <field name="field_name">partner_id</field>
+        <field name="kind">groupby</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="source_od19_ar_ap_billing_company" model="od19.dashboard.source.field">
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="label">Company</field>
+        <field name="field_name">company_id</field>
+        <field name="kind">groupby</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="source_od19_ar_ap_billing_date" model="od19.dashboard.source.field">
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="label">Order Date</field>
+        <field name="field_name">date_order</field>
+        <field name="kind">date</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="source_od19_ar_ap_billing_month" model="od19.dashboard.source.field">
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="label">Order Month</field>
+        <field name="field_name">date_order</field>
+        <field name="kind">groupby</field>
+        <field name="granularity">month</field>
+        <field name="sequence">90</field>
+    </record>
+
+    <!-- ===================== Dashboard ===================== -->
+
+    <record id="dashboard_ar_ap_billing" model="od19.dashboard">
+        <field name="name">AR / AP Billing Board</field>
+        <field name="audience">management</field>
+        <field name="description">Invoiced vs un-invoiced on sales, billed vs un-billed on purchases.</field>
+        <field name="sequence">40</field>
+        <field name="is_default" eval="False"/>
+        <field name="default_date_range">all_time</field>
+        <field name="color">#1E5F8C</field>
+    </record>
+
+    <!-- Summary zone -->
+    <record id="dashboard_ar_ap_billing_sale_unbilled" model="od19.dashboard.widget">
+        <field name="dashboard_id" ref="dashboard_ar_ap_billing"/>
+        <field name="name">Sale: Un-invoiced</field>
+        <field name="subtitle">Confirmed sales orders still to invoice</field>
+        <field name="widget_type">kpi</field>
+        <field name="value_format">currency</field>
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="measure_key">amount_to_invoice</field>
+        <field name="date_range">all_time</field>
+        <field name="domain">[('document_type', '=', 'sale')]</field>
+        <field name="show_delta" eval="False"/>
+        <field name="grid_w" eval="3"/>
+        <field name="grid_h" eval="2"/>
+        <field name="sequence" eval="10"/>
+    </record>
+    <record id="dashboard_ar_ap_billing_purchase_unbilled" model="od19.dashboard.widget">
+        <field name="dashboard_id" ref="dashboard_ar_ap_billing"/>
+        <field name="name">Purchase: Un-billed</field>
+        <field name="subtitle">Confirmed purchase orders still to bill</field>
+        <field name="widget_type">kpi</field>
+        <field name="value_format">currency</field>
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="measure_key">amount_to_invoice</field>
+        <field name="date_range">all_time</field>
+        <field name="domain">[('document_type', '=', 'purchase')]</field>
+        <field name="show_delta" eval="False"/>
+        <field name="grid_w" eval="3"/>
+        <field name="grid_h" eval="2"/>
+        <field name="sequence" eval="20"/>
+    </record>
+    <record id="dashboard_ar_ap_billing_sale_total" model="od19.dashboard.widget">
+        <field name="dashboard_id" ref="dashboard_ar_ap_billing"/>
+        <field name="name">Sale: Order Value</field>
+        <field name="subtitle">Untaxed total of confirmed sales orders</field>
+        <field name="widget_type">kpi</field>
+        <field name="value_format">currency</field>
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="measure_key">amount_total</field>
+        <field name="date_range">all_time</field>
+        <field name="domain">[('document_type', '=', 'sale')]</field>
+        <field name="show_delta" eval="False"/>
+        <field name="grid_w" eval="3"/>
+        <field name="grid_h" eval="2"/>
+        <field name="sequence" eval="30"/>
+    </record>
+    <record id="dashboard_ar_ap_billing_purchase_total" model="od19.dashboard.widget">
+        <field name="dashboard_id" ref="dashboard_ar_ap_billing"/>
+        <field name="name">Purchase: Order Value</field>
+        <field name="subtitle">Untaxed total of confirmed purchase orders</field>
+        <field name="widget_type">kpi</field>
+        <field name="value_format">currency</field>
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="measure_key">amount_total</field>
+        <field name="date_range">all_time</field>
+        <field name="domain">[('document_type', '=', 'purchase')]</field>
+        <field name="show_delta" eval="False"/>
+        <field name="grid_w" eval="3"/>
+        <field name="grid_h" eval="2"/>
+        <field name="sequence" eval="40"/>
+    </record>
+
+    <!-- Detail zone -->
+    <record id="dashboard_ar_ap_billing_by_type" model="od19.dashboard.widget">
+        <field name="dashboard_id" ref="dashboard_ar_ap_billing"/>
+        <field name="name">Un-billed by Document Type</field>
+        <field name="widget_type">pie</field>
+        <field name="value_format">currency</field>
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="measure_key">amount_to_invoice</field>
+        <field name="groupby_key">document_type</field>
+        <field name="date_range">all_time</field>
+        <field name="limit" eval="12"/>
+        <field name="grid_w" eval="6"/>
+        <field name="grid_h" eval="3"/>
+        <field name="sequence" eval="50"/>
+    </record>
+    <record id="dashboard_ar_ap_billing_by_partner" model="od19.dashboard.widget">
+        <field name="dashboard_id" ref="dashboard_ar_ap_billing"/>
+        <field name="name">Un-billed by Partner</field>
+        <field name="widget_type">bar</field>
+        <field name="value_format">currency</field>
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="measure_key">amount_to_invoice</field>
+        <field name="groupby_key">partner_id</field>
+        <field name="date_range">all_time</field>
+        <field name="domain">[('amount_to_invoice', '&gt;', 0)]</field>
+        <field name="limit" eval="15"/>
+        <field name="grid_w" eval="6"/>
+        <field name="grid_h" eval="3"/>
+        <field name="sequence" eval="60"/>
+    </record>
+    <record id="dashboard_ar_ap_billing_trend" model="od19.dashboard.widget">
+        <field name="dashboard_id" ref="dashboard_ar_ap_billing"/>
+        <field name="name">Un-billed by Month</field>
+        <field name="widget_type">line</field>
+        <field name="value_format">currency</field>
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="measure_key">amount_to_invoice</field>
+        <field name="groupby_key">date_order</field>
+        <field name="date_range">all_time</field>
+        <field name="domain">[('amount_to_invoice', '&gt;', 0)]</field>
+        <field name="limit" eval="24"/>
+        <field name="grid_w" eval="6"/>
+        <field name="grid_h" eval="3"/>
+        <field name="sequence" eval="70"/>
+    </record>
+    <record id="dashboard_ar_ap_billing_open_documents" model="od19.dashboard.widget">
+        <field name="dashboard_id" ref="dashboard_ar_ap_billing"/>
+        <field name="name">Documents Still To Bill</field>
+        <field name="subtitle">Confirmed orders with a remaining amount</field>
+        <field name="widget_type">kpi</field>
+        <field name="value_format">number</field>
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="measure_key">__count</field>
+        <field name="date_range">all_time</field>
+        <field name="domain">[('amount_to_invoice', '&gt;', 0)]</field>
+        <field name="show_delta" eval="False"/>
+        <field name="grid_w" eval="6"/>
+        <field name="grid_h" eval="3"/>
+        <field name="sequence" eval="80"/>
+    </record>
+
+    <!-- ===================== Direct access ===================== -->
+
+    <record id="action_od19_ar_ap_billing_dashboard" model="ir.actions.client">
+        <field name="name">AR / AP Billing Board</field>
+        <field name="tag">od19_dashboard.builder</field>
+        <field name="target">current</field>
+        <field name="params" eval="{'dashboard_id': ref('dashboard_ar_ap_billing')}"/>
+    </record>
+
+    <menuitem
+        id="menu_od19_ar_ap_billing_dashboard"
+        name="AR / AP Billing Board"
+        parent="account.menu_finance_reports"
+        action="action_od19_ar_ap_billing_dashboard"
+        groups="account.group_account_user,account.group_account_manager"
+        sequence="9"
+    />
+
+</odoo>

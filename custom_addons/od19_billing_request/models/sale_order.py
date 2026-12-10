@@ -26,6 +26,21 @@ class SaleOrder(models.Model):
         "are excluded so the bill is created from the delivery instead.",
     )
 
+    od19_billing_request_count = fields.Integer(
+        string="Billing Requests",
+        compute="_compute_od19_billing_summary",
+    )
+    od19_billing_summary_state = fields.Selection(
+        [
+            ("none", "Not Requested"),
+            ("draft", "Draft"),
+            ("submitted", "Awaiting Billing"),
+            ("invoiced", "Invoiced"),
+        ],
+        string="Billing Status",
+        compute="_compute_od19_billing_summary",
+    )
+
     @api.depends(
         "state",
         "order_line.product_id",
@@ -37,6 +52,33 @@ class SaleOrder(models.Model):
                 line.product_id.invoice_policy == "order" and line.qty_to_invoice > 0
                 for line in order.order_line
             )
+
+    @api.depends("state")
+    def _compute_od19_billing_summary(self):
+        """Summarise the active billing requests opened from this order.
+
+        Requests are linked back through ``origin_ref`` (a Reference field
+        storing ``"sale.order,<id>"``); rejected/cancelled requests are
+        excluded so the button only reflects what is still in flight.
+        """
+        Request = self.env["od19.billing.request"].sudo()
+        for order in self:
+            requests = Request.search(
+                [
+                    ("origin_ref", "=", "%s,%s" % (order._name, order.id)),
+                    ("state", "in", ("draft", "submitted", "invoiced")),
+                ]
+            )
+            order.od19_billing_request_count = len(requests)
+            states = set(requests.mapped("state"))
+            if "invoiced" in states:
+                order.od19_billing_summary_state = "invoiced"
+            elif "submitted" in states:
+                order.od19_billing_summary_state = "submitted"
+            elif "draft" in states:
+                order.od19_billing_summary_state = "draft"
+            else:
+                order.od19_billing_summary_state = "none"
 
     def action_od19_create_billing_request(self):
         """เปิดคำขอเปิดบิล (AR) จากใบสั่งขาย (เรียกจากปุ่มบนฟอร์ม Sale Order).

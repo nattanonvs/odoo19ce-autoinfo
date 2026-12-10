@@ -16,7 +16,7 @@
                     class="oe_stat_button"
                     icon="fa-briefcase"
                     invisible="not od19_ta_job_id"
-                    help="เปิดโปรเจกต์ (Source Job) ที่อุปกรณ์นี้ผูกอยู่"
+                    help="Open the project (Source Job) this equipment is linked to"
                 >
                     <div class="o_stat_info">
                         <span class="o_stat_value">

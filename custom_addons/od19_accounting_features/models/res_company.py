@@ -59,7 +59,7 @@ class ResCompany(models.Model):
         comodel_name="account.account",
         string="WHT to Remit Account",
         help="Account receiving the consolidated WHT payable before remitting "
-        "to the Revenue Department (ภ.ง.ด.3 / ภ.ง.ด.53).",
+        "to the Revenue Department (ภ.ง.ด.3 or ภ.ง.ด.53).",
     )
     od19_suspense_account_ids = fields.Many2many(
         comodel_name="account.account",

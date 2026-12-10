@@ -13,16 +13,12 @@ class AccountMoveLine(models.Model):
     # _data.xml) the input VAT cannot be claimed against output VAT and
     # must be included in the expense/cost instead.
     od19_vat_deductible = fields.Boolean(
-        string="ภาษีซื้อหักได้ / VAT Deductible",
+        string="VAT Deductible",
         compute="_compute_od19_vat_deductible",
         store=True,
         readonly=False,
         tracking=True,
-        help="Untick when the input VAT on this line is not deductible "
-        "(Section 82/5 of the Thai Revenue Code), e.g. entertainment, "
-        "passenger cars with fewer than 10 seats, or private expenses.\n"
-        "ภาษีซื้อต้องห้ามไม่สามารถขอคืน/หักลบกับภาษีขายได้ ต้องบันทึกเป็น "
-        "ต้นทุน/ค่าใช้จ่ายของกิจการ",
+        help="Untick when the input VAT on this line is not deductible (Section 82/5 of the Thai Revenue Code), e.g. entertainment, passenger cars with fewer than 10 seats, or private expenses.\nNon-creditable input VAT cannot be refunded/offset against output VAT and must be recorded as a cost/expense of the business",
     )
 
     @api.depends("tax_ids", "tax_line_id")

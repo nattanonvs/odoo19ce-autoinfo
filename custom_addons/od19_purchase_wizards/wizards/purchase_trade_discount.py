@@ -11,7 +11,7 @@ class Od19PurchaseTradeDiscount(models.TransientModel):
 
     purchase_order_id = fields.Many2one(
         comodel_name="purchase.order",
-        string="Purchase Order / ใบสั่งซื้อ",
+        string="Purchase Order",
         required=True,
         readonly=True,
     )
@@ -20,12 +20,12 @@ class Od19PurchaseTradeDiscount(models.TransientModel):
             ("percent", "Percent / เปอร์เซ็นต์"),
             ("fixed", "Fixed Amount / จำนวนเงิน"),
         ],
-        string="Discount Type / ประเภทส่วนลด",
+        string="Discount Type",
         default="percent",
         required=True,
     )
     discount_value = fields.Float(
-        string="Discount Value / มูลค่าส่วนลด",
+        string="Discount Value",
         required=True,
         default=0.0,
     )

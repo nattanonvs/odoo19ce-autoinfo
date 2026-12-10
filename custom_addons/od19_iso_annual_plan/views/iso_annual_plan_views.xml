@@ -6,7 +6,7 @@
         <field name="name">od19.iso.annual.plan.tree</field>
         <field name="model">od19.iso.annual.plan</field>
         <field name="arch" type="xml">
-            <list string="แผนงาน ISO ประจำปี">
+            <list string="Annual ISO Plan">
                 <field name="name"/>
                 <field name="year"/>
                 <field name="responsible_id"/>
@@ -45,12 +45,12 @@
         <field name="name">od19.iso.annual.plan.form</field>
         <field name="model">od19.iso.annual.plan</field>
         <field name="arch" type="xml">
-            <form string="แผนงาน ISO ประจำปี">
+            <form string="Annual ISO Plan">
                 <header>
-                    <button name="action_approve" type="object" string="อนุมัติ" class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_close" type="object" string="ปิด" invisible="state != 'approved'"/>
-                    <button name="action_reset_to_draft" type="object" string="กลับเป็นร่าง" invisible="state == 'draft'"/>
-                    <button name="action_open_matrix" type="object" string="ดูตารางทั้งปี"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_close" type="object" string="Close" invisible="state != 'approved'"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state == 'draft'"/>
+                    <button name="action_open_matrix" type="object" string="View Annual Table"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -69,7 +69,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="ตารางแผนงานทั้งปี">
+                        <page string="Annual Plan Table">
                             <field name="line_ids" context="{'default_plan_id': id}">
                                 <list editable="bottom">
                                     <field name="sequence" widget="handle"/>
@@ -93,7 +93,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="กำหนดการรายเดือน">
+                        <page string="Monthly Schedule">
                             <field name="schedule_ids" readonly="1">
                                 <list>
                                     <field name="line_id"/>
@@ -105,7 +105,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="หมายเหตุ">
+                        <page string="Note">
                             <field name="note"/>
                         </page>
                     </notebook>
@@ -131,7 +131,7 @@
         <field name="name">od19.iso.annual.plan.line.tree</field>
         <field name="model">od19.iso.annual.plan.line</field>
         <field name="arch" type="xml">
-            <list string="ตารางแผนงาน ISO ทั้งปี">
+            <list string="Annual ISO Plan Table">
                 <field name="activity_type_id"/>
                 <field name="name"/>
                 <field name="responsible_id"/>
@@ -158,7 +158,7 @@
         <field name="name">od19.iso.annual.plan.line.form</field>
         <field name="model">od19.iso.annual.plan.line</field>
         <field name="arch" type="xml">
-            <form string="กิจกรรมตามแผนงาน">
+            <form string="Planned Activity">
                 <sheet>
                     <group>
                         <group>
@@ -174,7 +174,7 @@
                             <field name="company_id" groups="base.group_multi_company"/>
                         </group>
                     </group>
-                    <group string="ภาพรวมรายเดือน">
+                    <group string="Monthly Overview">
                         <group>
                             <field name="month_01"/><field name="month_04"/>
                             <field name="month_07"/><field name="month_10"/>
@@ -189,7 +189,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="กำหนดการรายเดือน">
+                        <page string="Monthly Schedule">
                             <field name="schedule_ids">
                                 <list editable="bottom">
                                     <field name="month"/>
@@ -202,7 +202,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="หมายเหตุ">
+                        <page string="Note">
                             <field name="note"/>
                         </page>
                     </notebook>
@@ -215,17 +215,17 @@
         <field name="name">od19.iso.annual.plan.line.search</field>
         <field name="model">od19.iso.annual.plan.line</field>
         <field name="arch" type="xml">
-            <search string="ตารางแผนงาน ISO ทั้งปี">
+            <search string="Annual ISO Plan Table">
                 <field name="name"/>
                 <field name="activity_type_id"/>
                 <field name="responsible_id"/>
                 <field name="department_id"/>
                 <field name="plan_id"/>
-                <filter name="filter_overdue" string="เลยกำหนด" domain="[('schedule_ids.is_overdue', '=', True)]"/>
+                <filter name="filter_overdue" string="Overdue" domain="[('schedule_ids.is_overdue', '=', True)]"/>
                 <group>
-                    <filter name="group_plan" string="แผนงาน" context="{'group_by': 'plan_id'}"/>
-                    <filter name="group_year" string="ปี" context="{'group_by': 'year'}"/>
-                    <filter name="group_department" string="แผนก" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_plan" string="Plan" context="{'group_by': 'plan_id'}"/>
+                    <filter name="group_year" string="Year" context="{'group_by': 'year'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
                 </group>
             </search>
         </field>

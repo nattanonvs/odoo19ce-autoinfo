@@ -50,7 +50,7 @@ sub=ทะเบียนทรัพย์สิน · การยืม-ค�
     โมดูล <code>od19_asset_disposal</code> เพิ่ม <strong>ขั้นตอนการจำหน่ายทรัพย์สิน</strong> ให้กับทรัพย์สินที่ดูแลด้วย
     OCA <code>account_asset_management</code> เมื่อจำหน่าย ระบบจะ (1) ยกเลิกรายการค่าเสื่อมที่ยังเป็นแบบร่าง
     (2) สร้าง<strong>รายการบัญชีจำหน่าย</strong> (เดบิตค่าเสื่อมสะสม / เครดิตต้นทุนทรัพย์สิน / เดบิตบัญชีมูลค่าคงเหลือเพื่อปรับยอดให้สมดุล)
-    และ (3) เปลี่ยนสถานะทรัพย์สินเป็น <span class="badge b-red">Disposed</span> พร้อมบันทึกวันที่จำหน่าย
+    และ (3) เปลี่ยนสถานะทรัพย์สินเป็น <span class="badge b-red">จำหน่ายแล้ว (Disposed)</span> พร้อมบันทึกวันที่จำหน่าย
     ทั้งยังมีปุ่ม <strong>Revert Disposal</strong> ย้อนการจำหน่าย และงานตั้งเวลา (Cron) คำนวณค่าเสื่อมแบบปลอดภัย
   </p>
 
@@ -61,14 +61,14 @@ sub=ทะเบียนทรัพย์สิน · การยืม-ค�
   </p>
   <ul>
     <li><span class="path">บัญชี (Accounting) › ทรัพย์สิน (Assets)</span> — เปิดการ์ดทรัพย์สินที่ต้องการจำหน่าย</li>
-    <li>ปุ่มบนแถบสถานะ (Header): <span class="pill">Dispose</span> และ <span class="pill">Revert Disposal</span></li>
-    <li>แท็บ <span class="pill">Disposal</span> ในฟอร์ม เก็บข้อมูลวันที่จำหน่าย เหตุผล รายการบัญชี และเอกสารเชื่อมโยง</li>
+    <li>ปุ่มบนแถบสถานะ (Header): <span class="pill">จำหน่าย (Dispose)</span> และ <span class="pill">ย้อนการจำหน่าย (Revert Disposal)</span></li>
+    <li>แท็บ <span class="pill">การจำหน่าย (Disposal)</span> ในฟอร์ม เก็บข้อมูลวันที่จำหน่าย เหตุผล รายการบัญชี และเอกสารเชื่อมโยง</li>
   </ul>
 
   <h4>ขั้นตอนการจำหน่ายทรัพย์สิน</h4>
   <ol class="steps">
     <li><span class="stitle">เตรียมข้อมูลบัญชีให้ครบ</span> — ตรวจว่าโปรไฟล์ทรัพย์สิน (<span class="pill">profile_id</span>) กำหนด <strong>บัญชีมูลค่าคงเหลือ (Residual Value Account)</strong> ไว้แล้ว มิฉะนั้นระบบจะไม่ยอมให้จำหน่าย</li>
-    <li><span class="stitle">เปิดการ์ดทรัพย์สินที่ต้องการจำหน่าย</span> — ทรัพย์สินต้องอยู่ในสถานะ <span class="badge b-green">Running</span> หรือ <span class="badge b-gray">Close</span> เท่านั้น</li>
+    <li><span class="stitle">เปิดการ์ดทรัพย์สินที่ต้องการจำหน่าย</span> — ทรัพย์สินต้องอยู่ในสถานะ <span class="badge b-green">ใช้งาน (Running)</span> หรือ <span class="badge b-gray">ปิด (Close)</span> เท่านั้น</li>
     <li><span class="stitle">กดปุ่ม Dispose</span> — ปรากฏเฉพาะผู้ใช้กลุ่มผู้จัดการบัญชี และจะซ่อนเมื่อสถานะไม่ใช่ Running/Close</li>
     <li><span class="stitle">ระบบยกเลิกรายการค่าเสื่อมร่าง</span> — รายการค่าเสื่อม (<code>depreciation_line_ids</code> ประเภท depreciate) ที่ยังเป็น Draft จะถูกยกเลิกให้ก่อน</li>
     <li><span class="stitle">ระบบสร้างรายการบัญชีจำหน่ายและลงบัญชีทันที</span> — เดบิตค่าเสื่อมสะสม (มูลค่าที่ตัดแล้ว) / เครดิตบัญชีต้นทุนทรัพย์สิน / เดบิตบัญชีมูลค่าคงเหลือ (ปรับให้ยอดเดบิต = เครดิต)</li>
@@ -91,18 +91,18 @@ sub=ทะเบียนทรัพย์สิน · การยืม-ค�
   <ol class="steps">
     <li><span class="stitle">เปิดการ์ดทรัพย์สินที่สถานะ Disposed</span> — ปุ่มนี้จะปรากฏเฉพาะเมื่อสถานะเป็น Disposed</li>
     <li><span class="stitle">กดปุ่ม Revert Disposal</span> — ระบบกลับรายการบัญชีจำหน่าย (พร้อมยกเลิกรายการเดิม) และล้างวันที่จำหน่าย</li>
-    <li><span class="stitle">ทรัพย์สินกลับสู่สถานะ Running</span> — สถานะเปลี่ยนเป็น <span class="badge b-green">Running</span> และระบบเปิดหน้ารายการกลับรายการให้ตรวจสอบ</li>
+    <li><span class="stitle">ทรัพย์สินกลับสู่สถานะ Running</span> — สถานะเปลี่ยนเป็น <span class="badge b-green">ใช้งาน (Running)</span> และระบบเปิดหน้ารายการกลับรายการให้ตรวจสอบ</li>
   </ol>
 
   <h4>สถานะของทรัพย์สิน (State)</h4>
   <table>
     <thead><tr><th>สถานะ</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="badge b-gray">Draft</span> / ฉบับร่าง</td><td>ทรัพย์สินที่ยังไม่เริ่มคิดค่าเสื่อม</td></tr>
-      <tr><td><span class="badge b-green">Running</span> / ใช้งาน</td><td>กำลังคิดค่าเสื่อม — <strong>จำหน่ายได้</strong></td></tr>
-      <tr><td><span class="badge b-blue">Close</span> / ปิด</td><td>คิดค่าเสื่อมครบแล้ว — <strong>จำหน่ายได้</strong></td></tr>
-      <tr><td><span class="badge b-gray">Removed</span> / นำออก</td><td>นำออกจากทะเบียนตามกลไกเดิมของโมดูลมาตรฐาน</td></tr>
-      <tr><td><span class="badge b-red">Disposed</span> / จำหน่ายแล้ว</td><td>มีรายการบัญชีจำหน่ายแล้ว, ย้อนกลับได้ด้วย Revert Disposal</td></tr>
+      <tr><td><span class="badge b-gray">ฉบับร่าง (Draft)</span></td><td>ทรัพย์สินที่ยังไม่เริ่มคิดค่าเสื่อม</td></tr>
+      <tr><td><span class="badge b-green">ใช้งาน (Running)</span></td><td>กำลังคิดค่าเสื่อม — <strong>จำหน่ายได้</strong></td></tr>
+      <tr><td><span class="badge b-blue">ปิด (Close)</span></td><td>คิดค่าเสื่อมครบแล้ว — <strong>จำหน่ายได้</strong></td></tr>
+      <tr><td><span class="badge b-gray">นำออก (Removed)</span></td><td>นำออกจากทะเบียนตามกลไกเดิมของโมดูลมาตรฐาน</td></tr>
+      <tr><td><span class="badge b-red">จำหน่ายแล้ว (Disposed)</span></td><td>มีรายการบัญชีจำหน่ายแล้ว, ย้อนกลับได้ด้วย Revert Disposal</td></tr>
     </tbody>
   </table>
 
@@ -115,8 +115,8 @@ sub=ทะเบียนทรัพย์สิน · การยืม-ค�
       <tr><td><span class="pill">od19_disposal_move_id</span></td><td>Many2one → account.move</td><td>รายการบัญชีจำหน่ายที่สร้างขึ้น (ลิงก์ตรวจสอบ)</td></tr>
       <tr><td><span class="pill">od19_additional_bill_ids</span></td><td>Many2many → account.move</td><td>เอกสารเพิ่มเติมที่เกี่ยวข้อง</td></tr>
       <tr><td><span class="pill">od19_supporting_move_ids</span></td><td>Many2many → account.move</td><td>เอกสารสนับสนุน</td></tr>
-      <tr><td><span class="badge b-amber">Dispose</span></td><td>ปุ่ม action_dispose</td><td>จำหน่ายทรัพย์สินและสร้างรายการบัญชี</td></tr>
-      <tr><td><span class="badge b-blue">Revert Disposal</span></td><td>ปุ่ม action_revert_disposal</td><td>ย้อนการจำหน่ายและเปิดทรัพย์สินคืน</td></tr>
+      <tr><td><span class="badge b-amber">จำหน่าย (Dispose)</span></td><td>ปุ่ม action_dispose</td><td>จำหน่ายทรัพย์สินและสร้างรายการบัญชี</td></tr>
+      <tr><td><span class="badge b-blue">ย้อนการจำหน่าย (Revert Disposal)</span></td><td>ปุ่ม action_revert_disposal</td><td>ย้อนการจำหน่ายและเปิดทรัพย์สินคืน</td></tr>
     </tbody>
   </table>
   <p class="footnote">มุมมองรายการ (List) แสดงแถวที่ถูกจำหน่ายด้วยการเน้นสีแดง และมุมมองค้นหามีตัวกรอง “Disposed” เพิ่มให้</p>
@@ -148,7 +148,7 @@ sub=ทะเบียนทรัพย์สิน · การยืม-ค�
   <h4>เมนูและตำแหน่งใช้งาน</h4>
   <ul>
     <li><span class="path">การบำรุงรักษา (Maintenance) › การตั้งค่า (Configuration) › Asset Loan › Loans</span> — จัดการใบยืม-คืนทั้งหมด</li>
-    <li>ในหน้าจออุปกรณ์ (Equipment) มีปุ่มสถิติ <span class="pill">Loans</span> เปิดดูใบยืมของอุปกรณ์ชิ้นนั้น และฟิลด์ยืมถูกเพิ่มในฟอร์มอุปกรณ์</li>
+    <li>ในหน้าจออุปกรณ์ (Equipment) มีปุ่มสถิติ <span class="pill">การยืม (Loans)</span> เปิดดูใบยืมของอุปกรณ์ชิ้นนั้น และฟิลด์ยืมถูกเพิ่มในฟอร์มอุปกรณ์</li>
   </ul>
 
   <h4>ขั้นตอนการยืม-คืน</h4>
@@ -172,7 +172,7 @@ sub=ทะเบียนทรัพย์สิน · การยืม-ค�
     <span class="stp">Returned</span>
   </div>
   <p class="footnote">
-    สายอื่นจาก Borrowed: <span class="badge b-red">Lost</span> (ของหาย) · จากทุกสถานะที่ยังไม่คืน/หาย: <span class="badge b-gray">Cancelled</span> (ยกเลิก) ·
+    สายอื่นจาก Borrowed: <span class="badge b-red">ของหาย (Lost)</span> · จากทุกสถานะที่ยังไม่คืน/หาย: <span class="badge b-gray">ยกเลิก (Cancelled)</span> ·
     และจาก Cancelled กลับเป็น Draft ได้ด้วยปุ่ม Reset to Draft
   </p>
 
@@ -180,11 +180,11 @@ sub=ทะเบียนทรัพย์สิน · การยืม-ค�
   <table>
     <thead><tr><th>สถานะ</th><th>ความหมาย</th><th>ปุ่มที่ใช้ได้</th></tr></thead>
     <tbody>
-      <tr><td><span class="badge b-blue">Draft</span></td><td>ใบยืมฉบับร่าง ยังไม่ยืนยัน</td><td>Confirm, Cancel</td></tr>
-      <tr><td><span class="badge b-blue">Borrowed</span></td><td>ยืมอยู่ (ของอยู่กับผู้ยืม)</td><td>Return, Mark Lost, Cancel</td></tr>
-      <tr><td><span class="badge b-green">Returned</span></td><td>คืนแล้ว</td><td>—</td></tr>
-      <tr><td><span class="badge b-red">Lost</span></td><td>ของหาย</td><td>—</td></tr>
-      <tr><td><span class="badge b-gray">Cancelled</span></td><td>ยกเลิก</td><td>Reset to Draft</td></tr>
+      <tr><td><span class="badge b-blue">ฉบับร่าง (Draft)</span></td><td>ใบยืมฉบับร่าง ยังไม่ยืนยัน</td><td>Confirm, Cancel</td></tr>
+      <tr><td><span class="badge b-blue">ยืมอยู่ (Borrowed)</span></td><td>ยืมอยู่ (ของอยู่กับผู้ยืม)</td><td>Return, Mark Lost, Cancel</td></tr>
+      <tr><td><span class="badge b-green">คืนแล้ว (Returned)</span></td><td>คืนแล้ว</td><td>—</td></tr>
+      <tr><td><span class="badge b-red">ของหาย (Lost)</span></td><td>ของหาย</td><td>—</td></tr>
+      <tr><td><span class="badge b-gray">ยกเลิก (Cancelled)</span></td><td>ยกเลิก</td><td>Reset to Draft</td></tr>
     </tbody>
   </table>
   <p>
@@ -203,10 +203,10 @@ sub=ทะเบียนทรัพย์สิน · การยืม-ค�
       <tr><td><span class="pill">actual_return_date</span></td><td>Date (อ่านเท่านั้น)</td><td>วันคืนจริง ตั้งเมื่อกด Return</td></tr>
       <tr><td><span class="pill">line_ids</span></td><td>One2many</td><td>รายการอุปกรณ์ที่ยืม</td></tr>
       <tr><td><span class="pill">purpose</span> / <span class="pill">note</span></td><td>Text / HTML</td><td>เหตุผลการยืม และบันทึกเพิ่มเติม</td></tr>
-      <tr><td><span class="badge b-blue">Confirm</span></td><td>ปุ่ม action_confirm</td><td>ยืนยันการยืม (ต้องมีรายการอุปกรณ์)</td></tr>
-      <tr><td><span class="badge b-green">Return</span></td><td>ปุ่ม action_return</td><td>บันทึกการคืน</td></tr>
-      <tr><td><span class="badge b-red">Mark Lost</span></td><td>ปุ่ม action_lost</td><td>ทำเครื่องหมายว่าของหาย</td></tr>
-      <tr><td><span class="badge b-gray">Cancel</span> / <span class="badge b-blue">Reset to Draft</span></td><td>ปุ่ม action_cancel / action_draft</td><td>ยกเลิก และย้อนกลับเป็นฉบับร่าง</td></tr>
+      <tr><td><span class="badge b-blue">ยืนยัน (Confirm)</span></td><td>ปุ่ม action_confirm</td><td>ยืนยันการยืม (ต้องมีรายการอุปกรณ์)</td></tr>
+      <tr><td><span class="badge b-green">คืน (Return)</span></td><td>ปุ่ม action_return</td><td>บันทึกการคืน</td></tr>
+      <tr><td><span class="badge b-red">ทำเครื่องหมายว่าของหาย (Mark Lost)</span></td><td>ปุ่ม action_lost</td><td>ทำเครื่องหมายว่าของหาย</td></tr>
+      <tr><td><span class="badge b-gray">ยกเลิก (Cancel)</span> / <span class="badge b-blue">รีเซ็ตเป็นฉบับร่าง (Reset to Draft)</span></td><td>ปุ่ม action_cancel / action_draft</td><td>ยกเลิก และย้อนกลับเป็นฉบับร่าง</td></tr>
     </tbody>
   </table>
 
@@ -242,7 +242,7 @@ sub=ทะเบียนทรัพย์สิน · การยืม-ค�
     พิมพ์จากปุ่ม Print ในใบยืมได้โดยตรง
   </div>
   <div class="callout tip">
-    <strong>เคล็ดลับ:</strong> ถ้าต้องการดูว่าอุปกรณ์ชิ้นไหนถูกยืมอยู่ ให้เปิดหน้าจออุปกรณ์แล้วดูปุ่ม <span class="pill">Loans</span>
+    <strong>เคล็ดลับ:</strong> ถ้าต้องการดูว่าอุปกรณ์ชิ้นไหนถูกยืมอยู่ ให้เปิดหน้าจออุปกรณ์แล้วดูปุ่ม <span class="pill">การยืม (Loans)</span>
     หรือใช้ตัวกรอง “Overdue” ในหน้าจอใบยืมเพื่อไล่ตามของที่เลยกำหนดคืน
   </div>
 

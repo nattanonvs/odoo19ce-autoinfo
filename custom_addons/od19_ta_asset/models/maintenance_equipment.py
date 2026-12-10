@@ -16,7 +16,7 @@ class MaintenanceEquipment(models.Model):
     od19_ta_is_ta = fields.Boolean(
         string="TA / ATG Equipment",
         tracking=True,
-        help="ทำเครื่องหมายว่าอุปกรณ์นี้อยู่ในทะเบียน ATG ของแผนก TA",
+        help="Mark this equipment as being in the ATG register of the TA department",
     )
     od19_ta_plant_id = fields.Many2one(
         "od19.ta.plant", string="Plant", tracking=True, index=True
@@ -48,26 +48,24 @@ class MaintenanceEquipment(models.Model):
     od19_ta_install_date = fields.Date(string="Install Date", tracking=True)
     od19_ta_removal_date = fields.Date(string="Removal Date")
     od19_ta_replaces_id = fields.Many2one(
-        "maintenance.equipment", string="Replaces", help="อุปกรณ์ที่ถูกแทนที่ด้วยชิ้นนี้"
+        "maintenance.equipment", string="Replaces", help="Equipment Replaced by This Item"
     )
     od19_ta_replaced_by_ids = fields.One2many(
         "maintenance.equipment",
         "od19_ta_replaces_id",
         string="Replaced By",
-        help="อุปกรณ์ที่มาแทนที่ชิ้นนี้",
+        help="Replacement Equipment for This Item",
     )
     od19_ta_job_id = fields.Many2one(
         "project.project",
         string="Source Job",
-        help="งานต้นทาง (project.project) ที่อุปกรณ์นี้ผูกอยู่ — "
-        "พิมพ์เลขที่งานหรือชื่อโปรเจกต์เพื่อค้นหา และเลือกจากรายการที่มีอยู่ "
-        "(ไม่สร้างโปรเจกต์ใหม่จากช่องนี้)",
+        help="Source job (project.project) that this equipment is linked to - type the job number or project name to search, and select from the existing list (does not create a new project from this field)",
     )
     od19_ta_job_no = fields.Char(
         related="od19_ta_job_id.job_no",
         string="Job No.",
         store=False,
-        help="เลขที่งานที่ดึงมาจาก Source Job โดยตรง — แสดงเท่านั้น ไม่เก็บซ้ำ",
+        help="Job number pulled directly from the Source Job - display only, not stored again",
     )
     od19_ta_model_code = fields.Char(string="Model Code")
     od19_ta_test_date = fields.Date(string="Factory Test Date")

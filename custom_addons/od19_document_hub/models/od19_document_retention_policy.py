@@ -23,7 +23,7 @@ class Od19DocumentRetentionPolicy(models.Model):
     )
     basis = fields.Char(
         "อ้างอิงกฎหมาย/เหตุผล",
-        help="เช่น พระราชบัญญัติการบัญชี พ.ศ. 2543 มาตรา 14",
+        help="e.g. Accounting Act B.E. 2543, Section 14",
     )
     category_ids = fields.One2many(
         "od19.document.category", "default_retention_policy_id", "หมวดที่ใช้",

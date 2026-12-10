@@ -9,7 +9,7 @@
             <xpath expr="//block[@name='companies_setting_container']" position="inside">
                 <setting id="od19_logo_iso_setting"
                          string="ISO Logo"
-                         help="ISO certification logo (โลโก้ ISO) displayed on reports and documents."
+                         help="ISO certification logo displayed on reports and documents."
                          company_dependent="1">
                     <div class="content-group">
                         <div class="mt16">

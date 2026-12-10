@@ -42,3 +42,204 @@ msgid ""
 msgstr ""
 "เครื่องมือ '%(name)s' (รหัส %(code)s) ต้องสอบเทียบภายใน %(days)s วัน "
 "(วันครบกำหนด: %(due)s)"
+
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Accuracy Range"
+msgstr "ช่วงความถูกต้อง"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Accuracy Result"
+msgstr "ผลความถูกต้อง"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Attachment"
+msgstr "ไฟล์แนบ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Brand/Manufacturer"
+msgstr "ยี่ห้อ/ผู้ผลิต"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Calibration Date"
+msgstr "วันที่สอบเทียบ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Calibration History"
+msgstr "ประวัติการสอบเทียบ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Calibration Interval (days)"
+msgstr "ช่วงสอบเทียบ (วัน)"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Calibration Passed"
+msgstr "ผ่านการสอบเทียบ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/views/calibration_views.xml:0
+msgid "Calibration Record"
+msgstr "บันทึกการสอบเทียบ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Calibration Room"
+msgstr "ห้องสอบเทียบ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/views/calibration_views.xml:0
+msgid "Calibration Table"
+msgstr "ตารางสอบเทียบ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Calibration Technician"
+msgstr "ช่างสอบเทียบ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/views/calibration_views.xml:0
+msgid "Cancel"
+msgstr "ยกเลิก"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Certificate Date"
+msgstr "วันที่ใบรับรอง"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Certificate No."
+msgstr "เลขที่ใบรับรอง"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Comment"
+msgstr "ความคิดเห็น"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Compliance Monitoring"
+msgstr "การติดตามความสอดคล้อง"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Department"
+msgstr "แผนก"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Equipment"
+msgstr "เครื่องมือ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/views/menu.xml:0
+msgid "Equipment Calibration"
+msgstr "การสอบเทียบเครื่องมือ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Equipment Calibration Expired"
+msgstr "เครื่องมือหมดอายุสอบเทียบแล้ว"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Expired"
+msgstr "หมดอายุ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/views/calibration_views.xml:0
+msgid "Failed"
+msgstr "ไม่ผ่าน"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Last Calibration"
+msgstr "สอบเทียบล่าสุด"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/views/calibration_views.xml:0
+msgid "Measuring & Calibration Equipment"
+msgstr "เครื่องมือวัดและสอบเทียบ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Model"
+msgstr "รุ่น"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Next"
+msgstr "ครั้งต่อไป"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Note"
+msgstr "หมายเหตุ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Number"
+msgstr "เลขที่"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/views/calibration_views.xml:0
+msgid "Pass"
+msgstr "ผ่าน"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Reminder Sent"
+msgstr "ส่งเตือนแล้ว"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/views/calibration_views.xml:0
+msgid "Reset to Draft"
+msgstr "กลับเป็นร่าง"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Resolution"
+msgstr "ความละเอียด"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Responsible"
+msgstr "ผู้รับผิดชอบ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/views/calibration_views.xml:0
+msgid "Retire"
+msgstr "เลิกใช้"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/views/calibration_views.xml:0
+msgid "Schedule"
+msgstr "จัดตาราง"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Serial Number"
+msgstr "หมายเลขซีเรียล"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/views/calibration_views.xml:0
+msgid "Start Calibration"
+msgstr "เริ่มสอบเทียบ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/views/calibration_views.xml:0
+msgid "Start Using"
+msgstr "เริ่มใช้งาน"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Status"
+msgstr "สถานะ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/views/calibration_views.xml:0
+msgid "Suspend"
+msgstr "พักใช้งาน"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "This notification has already been sent"
+msgstr "แจ้งเตือนครั้งนี้ส่งออกไปแล้ว"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Tool Code"
+msgstr "รหัสเครื่องมือ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Tool Name"
+msgstr "ชื่อเครื่องมือ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Type"
+msgstr "ประเภท"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Uncertainty"
+msgstr "ความไม่แน่นอน"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Usage Location"
+msgstr "ตำแหน่งการใช้งาน"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Usage Status"
+msgstr "สถานะการใช้งาน"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Value After Calibration"
+msgstr "ค่าหลังสอบเทียบ"
+#. module: od19_iso_calibration
+#: code:addons/od19_iso_calibration/models/calibration.py:0
+msgid "Value Before Calibration"
+msgstr "ค่าก่อนสอบเทียบ"

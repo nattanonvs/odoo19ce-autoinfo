@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Inner content of the smart "Delivery" stat button on the Sales Order.
+         The surrounding <button> (type="object" name="action_od19_delivery_smart")
+         owns the click; this template only paints the icon, status label and the
+         delivered/ordered progress (e.g. "7/18"). -->
+    <t t-name="od19_delivery_instruction.DeliveryButton">
+        <i t-attf-class="o_button_icon fa fa-fw {{ config.icon }}"
+           t-attf-style="color: {{ config.color }};"/>
+        <span class="o_stat_info">
+            <span class="o_stat_text" t-esc="config.label"/>
+            <span class="o_stat_value" t-esc="progressText"/>
+        </span>
+    </t>
+
+</templates>

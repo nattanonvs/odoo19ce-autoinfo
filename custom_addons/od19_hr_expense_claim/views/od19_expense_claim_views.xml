@@ -34,7 +34,7 @@
                             class="btn-primary" invisible="state != 'draft'"/>
                     <!-- รอยต่อ: พนักงานยืนยันส่งใบเบิกให้ฝ่ายบัญชี (approved -> sent) -->
                     <button name="action_send_to_accounting" type="object"
-                            string="ยืนยันส่งบัญชี"
+                            string="Send for Accounting"
                             class="btn-primary"
                             invisible="state != 'approved'"/>
                     <!-- บันทึกบัญชีเป็นหน้าที่ของฝ่ายบัญชีเท่านั้น (เห็นเฉพาะกลุ่มบัญชี) -->
@@ -43,11 +43,11 @@
                             groups="account.group_account_manager"
                             invisible="state != 'sent'"/>
                     <!-- จ่ายเงินทดรอง/เงินสดย่อยให้พนักงาน (approved -> paid) -->
-                    <button name="action_pay" type="object" string="จ่ายเงิน"
+                    <button name="action_pay" type="object" string="Pay"
                             class="btn-primary"
                             invisible="claim_type not in ('advance', 'petty_cash') or state != 'approved'"/>
                     <!-- เคลียร์เงินทดรอง/เงินสดย่อย (paid -> cleared) -->
-                    <button name="action_open_clear_wizard" type="object" string="เคลียร์/คืนเงิน"
+                    <button name="action_open_clear_wizard" type="object" string="Clear/Return"
                             class="btn-primary"
                             invisible="claim_type not in ('advance', 'petty_cash') or state != 'paid'"/>
                     <button name="action_refuse" type="object" string="Refuse"
@@ -56,7 +56,7 @@
                             invisible="state != 'refused'"/>
                     <!-- เอกสารเบิกที่พิมพ์ได้ (มีรายการเบิก + ผู้อนุมัติครบ + ช่องลงนาม) -->
                     <button name="%(action_report_od19_expense_claim)d" type="action"
-                            string="พิมพ์เอกสารเบิก" class="btn-secondary"/>
+                            string="Print Claim" class="btn-secondary"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="draft,submitted,approved,sent,posted,paid,cleared,refused"/>
                 </header>
@@ -97,7 +97,7 @@
                         </group>
                     </group>
                     <!-- สรุปยอดเบิกแยกตามประเภท (ให้สอดคล้องกับ 4 แท็บด้านล่าง) -->
-                    <group string="สรุปยอดเบิก / Breakdown"
+                    <group string="Breakdown"
                            invisible="claim_type != 'reimbursement'">
                         <group>
                             <field name="general_total"/>
@@ -129,7 +129,7 @@
                     </group>
                     <notebook>
                         <!-- แท็บ 1: รายการเบิกทั่วไป (ดึงชุดฟิลด์เดียวกับหน้าค่าใช้จ่ายอื่น) -->
-                        <page string="รายการเบิกทั่วไป" name="general_lines"
+                        <page string="General Claim Lines" name="general_lines"
                               invisible="claim_type != 'reimbursement'">
                             <field name="general_line_ids"
                                    context="{'default_employee_id': employee_id,
@@ -160,7 +160,7 @@
                             </field>
                         </page>
                         <!-- แท็บ 2: ค่าเบี้ยเลี้ยง ม.42(3) -->
-                        <page string="ค่าเบี้ยเลี้ยง" name="per_diem_lines"
+                        <page string="Per Diem" name="per_diem_lines"
                               invisible="claim_type != 'reimbursement'">
                             <field name="per_diem_line_ids"
                                    context="{'default_employee_id': employee_id,
@@ -192,7 +192,7 @@
                             </field>
                         </page>
                         <!-- แท็บ 3: ค่าเดินทาง (ไมเลจ) -->
-                        <page string="ค่าเดินทาง (ไมเลจ)" name="mileage_lines"
+                        <page string="Mileage" name="mileage_lines"
                               invisible="claim_type != 'reimbursement'">
                             <field name="mileage_line_ids"
                                    context="{'default_employee_id': employee_id,
@@ -223,7 +223,7 @@
                             </field>
                         </page>
                         <!-- แท็บ 4: ค่าผ่านทาง — ระบุแต่ละช่วงตามใบเสร็จในมือ -->
-                        <page string="ค่าผ่านทาง" name="toll_lines"
+                        <page string="Toll" name="toll_lines"
                               invisible="claim_type != 'reimbursement'">
                             <field name="toll_line_ids"
                                    context="{'default_employee_id': employee_id,
@@ -254,7 +254,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="หมายเหตุ" name="notes">
+                        <page string="Note" name="notes">
                             <field name="note" placeholder="Internal notes..."/>
                         </page>
                     </notebook>
@@ -338,32 +338,32 @@
                 <field name="name"/>
                 <field name="employee_id"/>
                 <field name="submitted_for_id"/>
-                <filter string="งานฝ่ายบัญชีที่ต้องทำ" name="accounting_todo"
+                <filter string="Accounting Tasks to Do" name="accounting_todo"
                         domain="['|', ('state', 'in', ('approved', 'posted')),
                                         ('cash_state', 'in', ('issued', 'partially_used'))]"/>
-                <filter string="รออนุมัติฝ่ายบัญชี" name="waiting_accounting"
+                <filter string="Waiting for Accounting Approval" name="waiting_accounting"
                         domain="[('od19_waiting_accounting_approval', '=', True)]"/>
                 <separator/>
-                <filter string="อนุมัติครบ รอลงบัญชี" name="acct_to_post"
+                <filter string="Fully Approved, Waiting to Post" name="acct_to_post"
                         domain="[('state', '=', 'approved')]"/>
-                <filter string="รอจ่ายคืน" name="acct_to_pay"
+                <filter string="Waiting to Reimburse" name="acct_to_pay"
                         domain="[('state', '=', 'posted'), ('claim_type', '=', 'reimbursement')]"/>
-                <filter string="รอเคลียร์ทดรอง/เงินสดย่อย" name="acct_to_clear"
+                <filter string="Waiting to Clear Advance/Petty Cash" name="acct_to_clear"
                         domain="[('cash_state', 'in', ('issued', 'partially_used'))]"/>
                 <separator/>
-                <filter string="เงินสดย่อย" name="acct_petty_cash"
+                <filter string="Petty Cash" name="acct_petty_cash"
                         domain="[('claim_type', '=', 'petty_cash')]"/>
-                <filter string="เงินทดรอง" name="acct_advance"
+                <filter string="Advance" name="acct_advance"
                         domain="[('claim_type', '=', 'advance')]"/>
-                <filter string="ฝ่ายบัญชีทำแทน" name="acct_on_behalf"
+                <filter string="Handled by Accounting on Behalf" name="acct_on_behalf"
                         domain="[('claim_source', '=', 'on_behalf')]"/>
                 <separator/>
                 <group>
-                    <filter string="พนักงาน" name="acct_group_employee" context="{'group_by': 'employee_id'}"/>
-                    <filter string="แผนก" name="acct_group_department" context="{'group_by': 'department_id'}"/>
-                    <filter string="ประเภท" name="acct_group_claim_type" context="{'group_by': 'claim_type'}"/>
-                    <filter string="แหล่งที่มา" name="acct_group_claim_source" context="{'group_by': 'claim_source'}"/>
-                    <filter string="สถานะ" name="acct_group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Employee" name="acct_group_employee" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Department" name="acct_group_department" context="{'group_by': 'department_id'}"/>
+                    <filter string="Type" name="acct_group_claim_type" context="{'group_by': 'claim_type'}"/>
+                    <filter string="Source" name="acct_group_claim_source" context="{'group_by': 'claim_source'}"/>
+                    <filter string="Status" name="acct_group_state" context="{'group_by': 'state'}"/>
                 </group>
             </search>
         </field>
@@ -417,14 +417,14 @@
 
     <menuitem
         id="menu_od19_expense_claim_my"
-        name="ใบเบิกของฉัน"
+        name="My Claims"
         parent="hr_expense.menu_hr_expense_root"
         action="action_od19_expense_claim_my"
         sequence="2"
     />
     <menuitem
         id="menu_od19_expense_claim_all"
-        name="ใบเบิกทั้งหมด"
+        name="All Claims"
         parent="hr_expense.menu_hr_expense_root"
         action="action_od19_expense_claim_all"
         sequence="3"
@@ -483,14 +483,14 @@
 
     <menuitem
         id="menu_od19_expense_claim_advance"
-        name="ใบขอเงินทดรอง"
+        name="Advance Request"
         parent="hr_expense.menu_hr_expense_root"
         action="action_od19_expense_claim_advance"
         sequence="4"
     />
     <menuitem
         id="menu_od19_expense_claim_petty_cash"
-        name="เงินสดย่อย (ฝ่ายบัญชี)"
+        name="Petty Cash (Accounting)"
         parent="hr_expense.menu_hr_expense_root"
         action="action_od19_expense_claim_petty_cash"
         sequence="5"
@@ -504,7 +504,7 @@
     -->
     <menuitem
         id="menu_od19_expense_claim_accounting"
-        name="ศูนย์งานฝ่ายบัญชี (Employee Expenses)"
+        name="Accounting Cost Center (Employee Expenses)"
         parent="hr_expense.menu_hr_expense_root"
         action="action_od19_expense_claim_accounting"
         sequence="6"

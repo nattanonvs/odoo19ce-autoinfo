@@ -37,7 +37,7 @@
 
     <menuitem
         id="menu_asset_depreciation_line_report"
-        name="(J-Report OD15) ค่าเสื่อมราคา (รายบรรทัด)"
+        name="(J-Report OD15) Depreciation (per line)"
         parent="account.menu_finance_reports"
         action="action_asset_depreciation_line_report"
         groups="account.group_account_user,account.group_account_manager"

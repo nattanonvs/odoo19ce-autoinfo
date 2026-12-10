@@ -5078,3 +5078,8 @@ msgstr "⇒ สร้างหนังสือรับรองภาษี�
 #: model_terms:ir.ui.view,arch_db:l10n_th_account_tax.view_move_form
 msgid "⇒ Show withholding tax certs"
 msgstr "⇒ แสดงหนังสือรับรองภาษีหัก ณ ที่จ่าย"
+
+#. module: od19_thai_localization_base
+#: code:addons/od19_thai_localization_base/models/res_company.py:0
+msgid "Use Buddhist Year (B.E.)"
+msgstr "Use Buddhist Year (พ.ศ.)"

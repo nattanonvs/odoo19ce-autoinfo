@@ -8,16 +8,16 @@ class HelpdeskTicketTeam(models.Model):
 
     issue_stream = fields.Selection(
         ISSUE_STREAM_SELECTION,
-        string="ประเภทเรื่องที่รับ",
-        help="ใช้ route เรื่องอัตโนมัติเมื่อผู้แจ้งเลือก issue_stream นี้",
+        string="Accepted Issue Type",
+        help="Auto-route the issue when the reporter selects this issue_stream",
     )
     is_triage_team = fields.Boolean(
-        string="กล่องกลาง (Triage)",
+        string="Triage",
         default=False,
-        help="รับเรื่องที่ผู้แจ้งเลือก 'ไม่แน่ใจ' เพื่อให้ agent จัดต่อ",
+        help="Accept issues where the reporter chose 'Not sure' so the agent can route them",
     )
     weekly_priority_quota = fields.Integer(
-        string="โควตางานด่วน/สัปดาห์",
+        string="Urgent Job Quota/Week",
         default=5,
-        help="เพดานจำนวนงาน priority สูงต่อสัปดาห์; เกินโควต้าต้องขออนุมัติแซงคิว",
+        help="Weekly cap on high-priority jobs; exceeding the quota requires queue jump approval",
     )

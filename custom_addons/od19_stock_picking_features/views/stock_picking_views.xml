@@ -26,7 +26,7 @@
 
             <!-- Additional Lines notebook page -->
             <xpath expr="//notebook" position="inside">
-                <page string="Additional Lines / บรรทัดเพิ่มเติม"
+                <page string="Additional Lines"
                       name="od19_additional_lines">
                     <field name="od19_additional_line_ids"
                            nolabel="1"

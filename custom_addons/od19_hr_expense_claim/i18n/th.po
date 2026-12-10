@@ -17,3 +17,297 @@ msgstr "รายจ่ายพนักงาน (Legacy)"
 #: model:ir.ui.menu,name:hr_expense.menu_hr_expense_root
 msgid "Expenses"
 msgstr "ค่าใช้จ่าย"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "An advance/employee receivable account is required"
+msgstr "ต้องระบุบัญชีเงินทดรอง/ลูกหนี้พนักงาน"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "A payment amount is required"
+msgstr "ต้องระบุจำนวนเงินที่จ่าย"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Cannot refuse a claim that is already posted or paid"
+msgstr "ไม่สามารถปฏิเสธใบเบิกที่โพสต์/จ่ายแล้ว"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Only claims sent to accounting by the employee can be posted"
+msgstr "บันทึกบัญชีได้เฉพาะใบเบิกที่พนักงานยืนยันส่งบัญชีแล้ว (สถานะ ส่งบัญชีแล้ว)"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Only fully approved claims can be paid"
+msgstr "จ่ายได้เฉพาะใบที่อนุมัติครบแล้ว"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Only fully approved claims can be sent to accounting"
+msgstr "ยืนยันส่งบัญชีได้เฉพาะใบเบิกที่อนุมัติครบแล้ว"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Only refused claims can be reset to draft"
+msgstr "ดึงกลับได้เฉพาะใบเบิกที่ถูกปฏิเสธ"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Payment from the header is only allowed for advances/petty cash (reimbursement claims use the standard reimbursement flow)"
+msgstr "จ่ายเงินจากหัวใบได้เฉพาะเงินทดรอง/เงินสดย่อย (ใบเบิกคืนใช้กลไกจ่ายคืนปกติ)"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Posting is restricted to the accounting team"
+msgstr "การบันทึกบัญชี (Post) เป็นหน้าที่ของฝ่ายบัญชีเท่านั้น"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "The employee confirmed sending this claim to accounting — waiting for accounting to post and reimburse"
+msgstr "พนักงานยืนยันส่งใบเบิกให้ฝ่ายบัญชีแล้ว — รอฝ่ายบัญชีบันทึกบัญชีและจ่ายคืน"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/hr_expense.py:0
+msgid "Amount/Receipt"
+msgstr "ค่าผ่านทางต่อใบ"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Breakdown"
+msgstr "สรุปยอดเบิก"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/hr_expense.py:0
+msgid "Cleared Against Advance"
+msgstr "ใบทดรองที่เคลียร์"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/hr_expense.py:0
+msgid "Expense Claim"
+msgstr "ใบเบิกค่าใช้จ่าย"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/hr_expense.py:0
+msgid "From"
+msgstr "จาก"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/hr_expense.py:0
+msgid "Net Amount"
+msgstr "ยอดสุทธิ"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Net Total"
+msgstr "ยอดเบิกรวมสุทธิ"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/hr_expense.py:0
+msgid "Receipt No"
+msgstr "เลขที่ใบเสร็จ"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/hr_expense.py:0
+msgid "Receipts"
+msgstr "จำนวนใบ"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/hr_expense.py:0
+msgid "To"
+msgstr "ถึง"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/hr_expense.py:0
+msgid "Toll"
+msgstr "ค่าผ่านทาง"
+
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Accounting Cost Center (Employee Expenses)"
+msgstr "ศูนย์งานฝ่ายบัญชี"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Accounting Tasks to Do"
+msgstr "งานฝ่ายบัญชีที่ต้องทำ"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Advance"
+msgstr "เงินทดรอง"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Advance Request"
+msgstr "ใบขอเงินทดรอง"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Advance voucher this reimbursement claim is cleared against"
+msgstr "ใบทดรองที่ใบเบิกคืนนี้นำมาเคลียร์"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/hr_expense.py:0
+msgid "Advance/petty cash voucher this expense was cleared against"
+msgstr "ใบทดรอง/เงินสดย่อยที่ค่าใช้จ่ายนี้ถูกนำไปเคลียร์"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "All Claims"
+msgstr "ใบเบิกทั้งหมด"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Amount requested (advance/petty cash) - for reimbursement, use the line total"
+msgstr "จำนวนเงินที่ขอ (เงินทดรอง/เงินสดย่อย) — สำหรับเบิกคืนใช้ยอดรวมบรรทัด"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/wizards/clear_claim.py:0
+msgid "Amount returned by the employee to the company"
+msgstr "จำนวนเงินที่พนักงานคืนให้บริษัท"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/wizards/clear_claim.py:0
+msgid "Cash/bank journal receiving the employee refund (if any)"
+msgstr "สมุดเงินสด/ธนาคารที่รับเงินคืนจากพนักงาน (ถ้ามีการคืนเงิน)"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Clear/Return"
+msgstr "เคลียร์/คืนเงิน"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Department"
+msgstr "แผนก"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Document pending approval at the Accounting level (level 2)"
+msgstr "ใบที่ค้างอนุมัติอยู่ที่ชั้นฝ่ายบัญชี (ชั้นที่ 2)"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Employee"
+msgstr "พนักงาน"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Employee receivable/advance account used to track the outstanding balance until fully cleared"
+msgstr "บัญชีลูกหนี้พนักงาน/เงินทดรองจ่าย ที่ใช้ติดตามยอดคงค้างจนกว่าจะเคลียร์ครบ"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Employee the claim is made on behalf of (when Accounting creates the document on their behalf)"
+msgstr "พนักงานที่เบิกแทน (เมื่อฝ่ายบัญชีทำใบแทนให้)"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/hr_expense.py:0
+msgid "Expense Claim this line belongs to"
+msgstr "หัวใบเบิกค่าใช้จ่ายที่บรรทัดนี้สังกัด"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/wizards/clear_claim.py:0
+msgid "Expense cleared by the employee against the drawn advance"
+msgstr "ค่าใช้จ่ายที่พนักงานนำมาเคลียร์กับเงินทดรองที่เบิกไป"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Fully Approved, Waiting to Post"
+msgstr "อนุมัติครบ รอลงบัญชี"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "General Claim Lines"
+msgstr "รายการเบิกทั่วไป"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "General claim lines (not per diem/mileage/toll fees)"
+msgstr "รายการเบิกทั่วไป (ไม่ใช่เบี้ยเลี้ยง/ไมเลจ/ค่าผ่านทาง)"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Handled by Accounting on Behalf"
+msgstr "ฝ่ายบัญชีทำแทน"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/hr_expense.py:0
+msgid "Mark when this line is a toll fee (expressway/motorway) claimed with the receipt in hand"
+msgstr "ทำเครื่องหมายเมื่อรายการนี้เป็นค่าผ่านทาง (ทางด่วน/ทางพิเศษ) ที่เบิกตามใบเสร็จในมือ"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Mileage"
+msgstr "ค่าเดินทาง (ไมเลจ)"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Mileage Lines"
+msgstr "รายการค่าเดินทางตามระยะทาง (ไมเลจ)"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "My Claims"
+msgstr "ใบเบิกของฉัน"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/hr_expense.py:0
+msgid "Net amount = number of documents x toll fee per document"
+msgstr "ยอดสุทธิ = จำนวนใบ × ค่าผ่านทางต่อใบ"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Net claim total of this claim document = general lines + per diem + mileage + toll fees"
+msgstr "ยอดเบิกรวมสุทธิของเอกสารเบิกนี้ = รายการทั่วไป + เบี้ยเลี้ยง + ไมเลจ + ค่าผ่านทาง"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Note"
+msgstr "หมายเหตุ"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Pay"
+msgstr "จ่ายเงิน"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Per Diem"
+msgstr "ค่าเบี้ยเลี้ยง"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Per Diem Lines (Section 42(3))"
+msgstr "รายการเบี้ยเลี้ยง ม.42(3)"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Petty Cash"
+msgstr "เงินสดย่อย"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Petty Cash (Accounting)"
+msgstr "เงินสดย่อย (ฝ่ายบัญชี)"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Petty cash fund that pays out (when claim_type=petty_cash)"
+msgstr "กองทุนเงินสดย่อยที่จ่ายเงิน (เมื่อ claim_type=petty_cash)"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Print Claim"
+msgstr "พิมพ์เอกสารเบิก"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Purpose of the advance request (required when claim_type=advance)"
+msgstr "วัตถุประสงค์ของการขอเงินทดรอง (จำเป็นเมื่อ claim_type=advance)"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Send for Accounting"
+msgstr "ยืนยันส่งบัญชี"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Source"
+msgstr "แหล่งที่มา"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Status"
+msgstr "สถานะ"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Status of cash held by the employee (advance/petty cash): not paid -> paid -> partially used -> fully cleared"
+msgstr "สถานะเงินที่พนักงานถืออยู่ (เงินทดรอง/เงินสดย่อย): ยังไม่จ่าย -> จ่ายแล้ว -> ใช้ไปบางส่วน -> เคลียร์ครบ"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Time the employee confirms sending the claim to Accounting (transition approved -> sent)"
+msgstr "เวลาที่พนักงานยืนยันส่งใบเบิกให้ฝ่ายบัญชี (รอยต่อ approved -> sent)"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
+msgid "Toll fee lines (expressway/motorway) per the receipt in hand"
+msgstr "รายการค่าผ่านทาง (ทางด่วน/ทางพิเศษ) ตามใบเสร็จในมือ"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Type"
+msgstr "ประเภท"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Waiting for Accounting Approval"
+msgstr "รออนุมัติฝ่ายบัญชี"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Waiting to Clear Advance/Petty Cash"
+msgstr "รอเคลียร์ทดรอง/เงินสดย่อย"
+#. module: od19_hr_expense_claim
+#: code:addons/od19_hr_expense_claim/views/od19_expense_claim_views.xml:0
+msgid "Waiting to Reimburse"
+msgstr "รอจ่ายคืน"

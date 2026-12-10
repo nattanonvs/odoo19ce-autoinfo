@@ -34,7 +34,7 @@ class ProjectProject(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Unbilled Timesheets / Timesheet รอเรียกเก็บ"),
+            "name": _("Unbilled Timesheets"),
             "res_model": "account.analytic.line",
             "view_mode": "list,form",
             "domain": [

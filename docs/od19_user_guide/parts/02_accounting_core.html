@@ -70,11 +70,11 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
 
   <h4>เมนูการใช้งาน</h4>
   <ul>
-    <li><strong>Period Clearing</strong> — <span class="path">การบัญชี › รายการบันทึกบัญชี (Journal Entries) › Period Clearing</span></li>
-    <li><strong>VAT Clearing (ภ.พ.30)</strong> — <span class="path">การบัญชี › รายการบันทึกบัญชี › VAT Clearing (ภ.พ.30)</span></li>
-    <li><strong>WHT Clearing</strong> — <span class="path">การบัญชี › รายการบันทึกบัญชี › WHT Clearing (ภาษีหัก ณ ที่จ่าย)</span></li>
-    <li><strong>Suspense / Intercompany Clearing</strong> — <span class="path">การบัญชี › รายการบันทึกบัญชี › Suspense / Intercompany Clearing (บัญชีพัก)</span></li>
-    <li><strong>การตั้งค่า</strong> — <span class="path">การบัญชี › การตั้งค่า (Configuration) › Settings</span> (กลุ่ม “Accounts Payable (ทำจ่าย)”, “Revenue Department (BOT)”, “Period Clearing Default Accounts”)</li>
+    <li><strong>Period Clearing</strong> — <span class="path">การบัญชี (Accounting) › รายการบันทึกบัญชี (Journal Entries) › กระทบยอดปิดงวด (Period Clearing)</span></li>
+    <li><strong>VAT Clearing (ภ.พ.30)</strong> — <span class="path">การบัญชี (Accounting) › รายการบันทึกบัญชี (Journal Entries) › กระทบยอด VAT (ภ.พ.30) (VAT Clearing)</span></li>
+    <li><strong>WHT Clearing</strong> — <span class="path">การบัญชี (Accounting) › รายการบันทึกบัญชี (Journal Entries) › ภาษีหัก ณ ที่จ่าย (WHT Clearing)</span></li>
+    <li><strong>Suspense / Intercompany Clearing</strong> — <span class="path">การบัญชี (Accounting) › รายการบันทึกบัญชี (Journal Entries) › บัญชีพัก (Suspense / Intercompany Clearing)</span></li>
+    <li><strong>การตั้งค่า</strong> — <span class="path">การบัญชี (Accounting) › การตั้งค่า (Configuration) › การตั้งค่า (Settings)</span> (กลุ่ม “Accounts Payable (ทำจ่าย)”, “Revenue Department (BOT)”, “Period Clearing Default Accounts”)</li>
     <li><strong>ใบวางบิล</strong> — เปิดใบแจ้งหนี้ลูกค้า แล้วพิมพ์รายงาน <em>Billing Note</em> ผ่านเมนูพิมพ์</li>
   </ul>
 
@@ -82,7 +82,7 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
   <ol class="steps">
     <li><span class="stitle">เปิดเอกสาร</span> เปิดใบกำกับ/รายการบัญชีที่ต้องการยกเลิก (ต้องอยู่สถานะ ร่าง หรือ ลงบัญชีแล้ว)</li>
     <li><span class="stitle">กดปุ่ม Cancel</span> ระบบจะเปิดหน้าต่าง “Cancel Reason” ให้กรอกเหตุผลแทนการยกเลิกทันที</li>
-    <li><span class="stitle">กรอกเหตุผลและยืนยัน</span> พิมพ์เหตุผล แล้วกด <span class="pill">Confirm Cancel</span> ระบบจะยกเลิกทุกรายการที่เลือกและบันทึกเหตุผลไว้</li>
+    <li><span class="stitle">กรอกเหตุผลและยืนยัน</span> พิมพ์เหตุผล แล้วกด <span class="pill">ยืนยันการยกเลิก (Confirm Cancel)</span> ระบบจะยกเลิกทุกรายการที่เลือกและบันทึกเหตุผลไว้</li>
     <li><span class="stitle">ตรวจสอบย้อนหลัง</span> เหตุผลจะแสดงที่ส่วนบนของฟอร์ม (ฟิลด์ <span class="pill">od19_cancel_reason</span>) แบบอ่านอย่างเดียว</li>
   </ol>
   <div class="callout note">
@@ -91,10 +91,10 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
 
   <h4>ขั้นตอนการใช้งาน — กระทบยอดปิดงวด (Period Clearing)</h4>
   <ol class="steps">
-    <li><span class="stitle">เลือกช่วงวันที่และบัญชีคุม</span> กรอก <span class="pill">Date From</span> / <span class="pill">Date To</span> และเลือกบัญชีคุมที่ต้องการล้าง (เว้นว่าง = สแกนทุกบัญชีที่กระทบยอดได้)</li>
-    <li><span class="stitle">โหลดรายการค้าง</span> กด <span class="pill">Load Open Items</span> ระบบจัดกลุ่มรายการที่ลงบัญชีแล้วแต่ยังไม่กระทบยอด ตามบัญชีและคู่ค้า</li>
+    <li><span class="stitle">เลือกช่วงวันที่และบัญชีคุม</span> กรอก <span class="pill">วันที่เริ่ม (Date From)</span> / <span class="pill">วันที่สิ้นสุด (Date To)</span> และเลือกบัญชีคุมที่ต้องการล้าง (เว้นว่าง = สแกนทุกบัญชีที่กระทบยอดได้)</li>
+    <li><span class="stitle">โหลดรายการค้าง</span> กด <span class="pill">โหลดรายการค้าง (Load Open Items)</span> ระบบจัดกลุ่มรายการที่ลงบัญชีแล้วแต่ยังไม่กระทบยอด ตามบัญชีและคู่ค้า</li>
     <li><span class="stitle">ตรวจสอบยอด</span> ดูตาราง Debit / Credit / Balance ของแต่ละกลุ่มก่อนล้าง</li>
-    <li><span class="stitle">กระทบยอด</span> กด <span class="pill">Reconcile</span> ระบบจะตัดรายการค้างทั้งหมดในงวดให้อัตโนมัติ แล้วโหลดผลลัพธ์ใหม่</li>
+    <li><span class="stitle">กระทบยอด</span> กด <span class="pill">กระทบยอด (Reconcile)</span> ระบบจะตัดรายการค้างทั้งหมดในงวดให้อัตโนมัติ แล้วโหลดผลลัพธ์ใหม่</li>
   </ol>
   <div class="callout tip">
     Period Clearing ใช้ตัวช่วยกลาง <code>_od19_reconcile_move_lines</code> ตัวเดียวกับที่ใช้ในงาน other flows (เช็ค/เงินสดย่อย/เงินล่วงหน้า) จึงทำให้วิธีตัดบัญชีสอดคล้องกันทั้งระบบ
@@ -102,10 +102,10 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
 
   <h4>ขั้นตอนการใช้งาน — ล้างบัญชีภาษีมูลค่าเพิ่ม ภ.พ.30</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิด wizard</span> <span class="path">การบัญชี › รายการบันทึกบัญชี › VAT Clearing (ภ.พ.30)</span></li>
-    <li><span class="stitle">เลือกวันที่และบัญชี</span> กำหนด <span class="pill">As of Date</span>, บัญชีภาษีขาย, บัญชีภาษีซื้อ, บัญชีค้างจ่าย และบัญชีรอขอคืน (ดึงค่าจากการตั้งค่าให้อัตโนมัติ)</li>
-    <li><span class="stitle">ตรวจยอดสุทธิ</span> ระบบคำนวณยอดภาษีขาย–ภาษีซื้อ และแสดง <span class="pill">Net VAT</span> พร้อมประเภท (ค้างจ่าย / รอขอคืน / สุทธิเป็นศูนย์)</li>
-    <li><span class="stitle">โหลดและล้างยอด</span> กด <span class="pill">Load Open Items</span> แล้วกด <span class="pill">Clear &amp; Reconcile</span> ระบบตั้งรายการปิดงวดเพื่อโอนยอดสุทธิและกระทบยอดบัญชีคุมทั้งหมด</li>
+    <li><span class="stitle">เปิด wizard</span> <span class="path">การบัญชี (Accounting) › รายการบันทึกบัญชี (Journal Entries) › กระทบยอด VAT (ภ.พ.30) (VAT Clearing)</span></li>
+    <li><span class="stitle">เลือกวันที่และบัญชี</span> กำหนด <span class="pill">ณ วันที่ (As of Date)</span>, บัญชีภาษีขาย, บัญชีภาษีซื้อ, บัญชีค้างจ่าย และบัญชีรอขอคืน (ดึงค่าจากการตั้งค่าให้อัตโนมัติ)</li>
+    <li><span class="stitle">ตรวจยอดสุทธิ</span> ระบบคำนวณยอดภาษีขาย–ภาษีซื้อ และแสดง <span class="pill">ภาษีมูลค่าเพิ่มสุทธิ (Net VAT)</span> พร้อมประเภท (ค้างจ่าย / รอขอคืน / สุทธิเป็นศูนย์)</li>
+    <li><span class="stitle">โหลดและล้างยอด</span> กด <span class="pill">โหลดรายการค้าง (Load Open Items)</span> แล้วกด <span class="pill">ล้างและกระทบยอด (Clear &amp; Reconcile)</span> ระบบตั้งรายการปิดงวดเพื่อโอนยอดสุทธิและกระทบยอดบัญชีคุมทั้งหมด</li>
   </ol>
   <p>
     หลักการเดียวกันนี้ใช้กับ <strong>WHT Clearing</strong> (รวมภาษีหัก ณ ที่จ่ายค้างจ่ายไปยังบัญชีนำส่ง — เลือกได้ว่าจะลงรายการปิดงวดหรือไม่)
@@ -135,7 +135,7 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
       <tr><td><span class="pill">od19_payment_number</span></td><td>บิลซื้อ (vendor bill)</td><td>เลขที่ใบสำคัญจ่าย/ใบลดหนี้ที่ตัดกับบิลนี้</td></tr>
       <tr><td><span class="pill">od19_wht_type_id</span> / <span class="pill">od19_wht_rate</span> / <span class="pill">od19_wht_invoice_amount</span></td><td>ใบสำคัญจ่าย (ขาออก)</td><td>ประเภท/อัตราภาษีหัก ณ ที่จ่าย และยอดที่คำนวณจากยอดก่อนภาษีของบิลที่กระทบยอด</td></tr>
       <tr><td><span class="pill">บังคับตั้งหนี้ก่อนจ่าย (AP)</span></td><td>การตั้งค่า</td><td>เปิด/ปิดการบังคับว่าการจ่ายชำระเจ้าหนี้ต้องผูกบิลซื้อ</td></tr>
-      <tr><td><span class="pill">BOT URL (รายการภาษี)</span></td><td>การตั้งค่า</td><td>URL ฐานของระบบตรวจสอบภาษี (ค่าเริ่มต้น <code>https://www.rd.go.th/</code>)</td></tr>
+      <tr><td><span class="pill">รายการภาษี (BOT URL)</span></td><td>การตั้งค่า</td><td>URL ฐานของระบบตรวจสอบภาษี (ค่าเริ่มต้น <code>https://www.rd.go.th/</code>)</td></tr>
     </tbody>
   </table>
 
@@ -161,9 +161,9 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
 
   <h4>เมนูการใช้งาน</h4>
   <ul>
-    <li><strong>Cheques</strong> — <span class="path">การบัญชี › Cheques</span></li>
-    <li><strong>Cheque Books</strong> — <span class="path">การบัญชี › การตั้งค่า (Configuration) › Cheque Books</span></li>
-    <li><strong>บัญชีเช็คของบริษัท</strong> — <span class="path">การตั้งค่า › บริษัท › แท็บ General Information</span> (กลุ่ม “Cheque Management”)</li>
+    <li><strong>Cheques</strong> — <span class="path">การบัญชี (Accounting) › เช็ค (Cheques)</span></li>
+    <li><strong>Cheque Books</strong> — <span class="path">การบัญชี (Accounting) › การตั้งค่า (Configuration) › สมุดเช็ค (Cheque Books)</span></li>
+    <li><strong>บัญชีเช็คของบริษัท</strong> — <span class="path">การตั้งค่า (Settings) › บริษัท (Company) › แท็บ ข้อมูลทั่วไป (General Information)</span> (กลุ่ม “Cheque Management”)</li>
   </ul>
 
   <h4>สถานะเช็ค (State flow)</h4>
@@ -181,34 +181,34 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
     <span class="stp">Paid</span>
   </div>
   <p>
-    สถานะที่เบี่ยงออกได้แก่ <span class="badge b-red">Bounced</span> (เช็คเด้ง — ระบบกลับรายการรับ/นำฝากทั้งหมด) และ
-    <span class="badge b-gray">Cancelled</span> (ยกเลิก — กลับรายการทุกใบที่สร้างไว้)
+    สถานะที่เบี่ยงออกได้แก่ <span class="badge b-red">เด้ง (Bounced)</span> (เช็คเด้ง — ระบบกลับรายการรับ/นำฝากทั้งหมด) และ
+    <span class="badge b-gray">ยกเลิกแล้ว (Cancelled)</span> (ยกเลิก — กลับรายการทุกใบที่สร้างไว้)
   </p>
 
   <h4>ขั้นตอนการใช้งาน — สมุดเช็คและออกเลขเช็ค</h4>
   <ol class="steps">
-    <li><span class="stitle">สร้างสมุดเช็ค</span> ไปที่ Cheque Books กดสร้าง เลือก <span class="pill">Bank Account</span> (journal), <span class="pill">First Cheque No</span> และ <span class="pill">Quantity</span></li>
-    <li><span class="stitle">ออกรายการเช็ค</span> กด <span class="pill">Generate Cheques</span> ระบบสร้างใบเช็คย่อยตามจำนวน (สถานะ Available) — กด <span class="pill">Clear Cheques</span> เพื่อล้างใบที่ออกผิด</li>
-    <li><span class="stitle">ยืนยันสมุดเช็ค</span> กด <span class="pill">Confirm</span> ระบบออกรหัสสมุด (รูปแบบ <code>CB/ปี/รัน 5 หลัก</code>)</li>
-    <li><span class="stitle">ปิดสมุด</span> เมื่อใช้หมด กด <span class="pill">Done</span></li>
+    <li><span class="stitle">สร้างสมุดเช็ค</span> ไปที่ Cheque Books กดสร้าง เลือก <span class="pill">บัญชีธนาคาร (Bank Account)</span> (journal), <span class="pill">เลขที่เช็คแรก (First Cheque No)</span> และ <span class="pill">จำนวน (Quantity)</span></li>
+    <li><span class="stitle">ออกรายการเช็ค</span> กด <span class="pill">สร้างเช็ค (Generate Cheques)</span> ระบบสร้างใบเช็คย่อยตามจำนวน (สถานะ Available) — กด <span class="pill">ล้างเช็ค (Clear Cheques)</span> เพื่อล้างใบที่ออกผิด</li>
+    <li><span class="stitle">ยืนยันสมุดเช็ค</span> กด <span class="pill">ยืนยัน (Confirm)</span> ระบบออกรหัสสมุด (รูปแบบ <code>CB/ปี/รัน 5 หลัก</code>)</li>
+    <li><span class="stitle">ปิดสมุด</span> เมื่อใช้หมด กด <span class="pill">เสร็จสิ้น (Done)</span></li>
   </ol>
 
   <h4>ขั้นตอนการใช้งาน — เช็ครับจากลูกค้า</h4>
   <ol class="steps">
-    <li><span class="stitle">สร้าง/เปิดเช็ค</span> เลือก <span class="pill">Cheque Type = Customer (Received)</span> กรอกคู่ค้า จำนวน วันเช็ค ครบกำหนด และธนาคาร</li>
-    <li><span class="stitle">ยืนยันรับเช็ค</span> กด <span class="pill">Confirm</span> → ระบบลงบันทึก <em>Dr บัญชีเช็ครับ / Cr ลูกหนี้</em></li>
-    <li><span class="stitle">นำฝากเช็ค</span> เมื่อถึงกำหนด กด <span class="pill">Deposit</span> → ระบบลงบันทึก <em>Dr ธนาคาร / Cr บัญชีเช็ครับ</em></li>
-    <li><span class="stitle">เคลียร์เช็ค</span> กด <span class="pill">Clear</span> เมื่อธนาคารเรียกเก็บสำเร็จ</li>
-    <li><span class="stitle">ตัดบัญชีลูกหนี้ (ถ้าต้องการ)</span> กด <span class="pill">Reconcile</span> เพื่อตัดรายการรับเช็คกับใบแจ้งหนี้เดิม</li>
+    <li><span class="stitle">สร้าง/เปิดเช็ค</span> เลือก <span class="pill">ประเภทเช็ค (Cheque Type) = Customer (Received)</span> กรอกคู่ค้า จำนวน วันเช็ค ครบกำหนด และธนาคาร</li>
+    <li><span class="stitle">ยืนยันรับเช็ค</span> กด <span class="pill">ยืนยัน (Confirm)</span> → ระบบลงบันทึก <em>Dr บัญชีเช็ครับ / Cr ลูกหนี้</em></li>
+    <li><span class="stitle">นำฝากเช็ค</span> เมื่อถึงกำหนด กด <span class="pill">นำฝาก (Deposit)</span> → ระบบลงบันทึก <em>Dr ธนาคาร / Cr บัญชีเช็ครับ</em></li>
+    <li><span class="stitle">เคลียร์เช็ค</span> กด <span class="pill">เคลียร์ (Clear)</span> เมื่อธนาคารเรียกเก็บสำเร็จ</li>
+    <li><span class="stitle">ตัดบัญชีลูกหนี้ (ถ้าต้องการ)</span> กด <span class="pill">กระทบยอด (Reconcile)</span> เพื่อตัดรายการรับเช็คกับใบแจ้งหนี้เดิม</li>
   </ol>
 
   <h4>ขั้นตอนการใช้งาน — เช็คจ่ายให้ผู้ขาย</h4>
   <ol class="steps">
-    <li><span class="stitle">เลือกเช็คจากสมุด</span> เปิดใบสำคัญจ่าย (ขาออก) แล้วเลือก <span class="pill">Paid Cheque</span> จากรายการเช็คสถานะ Available พร้อมกรอก <span class="pill">Pay To</span></li>
+    <li><span class="stitle">เลือกเช็คจากสมุด</span> เปิดใบสำคัญจ่าย (ขาออก) แล้วเลือก <span class="pill">เช็คจ่าย (Paid Cheque)</span> จากรายการเช็คสถานะ Available พร้อมกรอก <span class="pill">จ่ายให้ (Pay To)</span></li>
     <li><span class="stitle">ลงบันทึกการจ่าย</span> เมื่อ post ใบสำคัญจ่าย ระบบดึงข้อมูลเข้าสู่ใบเช็ค (ผู้รับ, จำนวน, วัน) อัตโนมัติ</li>
-    <li><span class="stitle">ออกรายการวางจ่าย</span> ที่ใบเช็ค กด <span class="pill">To Pay</span> → ระบบลงบันทึก <em>Dr เจ้าหนี้ / Cr บัญชีเช็คจ่าย</em></li>
-    <li><span class="stitle">จ่ายจริง</span> กด <span class="pill">Mark Paid</span> → ระบบลงบันทึก <em>Dr บัญชีเช็คจ่าย / Cr ธนาคาร</em></li>
-    <li><span class="stitle">พิมพ์เช็ค</span> กดปุ่ม <span class="pill">Print Cheque</span> เพื่อพิมพ์ตามฟอร์ม</li>
+    <li><span class="stitle">ออกรายการวางจ่าย</span> ที่ใบเช็ค กด <span class="pill">วางจ่าย (To Pay)</span> → ระบบลงบันทึก <em>Dr เจ้าหนี้ / Cr บัญชีเช็คจ่าย</em></li>
+    <li><span class="stitle">จ่ายจริง</span> กด <span class="pill">ทำเครื่องหมายจ่ายแล้ว (Mark Paid)</span> → ระบบลงบันทึก <em>Dr บัญชีเช็คจ่าย / Cr ธนาคาร</em></li>
+    <li><span class="stitle">พิมพ์เช็ค</span> กดปุ่ม <span class="pill">พิมพ์เช็ค (Print Cheque)</span> เพื่อพิมพ์ตามฟอร์ม</li>
   </ol>
 
   <div class="flow">
@@ -232,18 +232,18 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
       <tr><td><span class="pill">cheque_type</span></td><td>Customer (เช็ครับ) หรือ Supplier (เช็คจ่าย)</td></tr>
       <tr><td><span class="pill">amount</span> / <span class="pill">cheque_date</span> / <span class="pill">due_date</span></td><td>จำนวนเงิน, วันที่เช็ค, วันครบกำหนด</td></tr>
       <tr><td><span class="pill">ac_payee</span></td><td>พิมพ์ “A/C PAYEE ONLY” บนเช็ค</td></tr>
-      <tr><td><span class="pill">Deposit</span> / <span class="pill">To Pay</span></td><td>ดำเนินการนำฝาก (เช็ครับ) / วางจ่าย (เช็คจ่าย)</td></tr>
-      <tr><td><span class="pill">Mark Paid</span></td><td>ปิดงานเมื่อจ่ายจริง</td></tr>
-      <tr><td><span class="pill">Bounce</span></td><td>ตั้งสถานะเช็คเด้ง และกลับรายการบัญชีที่สร้างไว้</td></tr>
-      <tr><td><span class="pill">Back to Available</span></td><td>คืนใบเช็คกลับสู่สถานะว่าง (กลับรายการก่อน)</td></tr>
+      <tr><td><span class="pill">นำฝาก (Deposit)</span> / <span class="pill">วางจ่าย (To Pay)</span></td><td>ดำเนินการนำฝาก (เช็ครับ) / วางจ่าย (เช็คจ่าย)</td></tr>
+      <tr><td><span class="pill">ทำเครื่องหมายจ่ายแล้ว (Mark Paid)</span></td><td>ปิดงานเมื่อจ่ายจริง</td></tr>
+      <tr><td><span class="pill">เด้ง (Bounce)</span></td><td>ตั้งสถานะเช็คเด้ง และกลับรายการบัญชีที่สร้างไว้</td></tr>
+      <tr><td><span class="pill">กลับสู่สถานะว่าง (Back to Available)</span></td><td>คืนใบเช็คกลับสู่สถานะว่าง (กลับรายการก่อน)</td></tr>
     </tbody>
   </table>
 
   <h4>การตั้งค่าและสิทธิ์</h4>
   <p>
-    ต้องกำหนดในหน้าบริษัท (แท็บ General Information) ได้แก่ <span class="pill">Cheque Received Account</span>,
-    <span class="pill">Cheque Paid Account</span>, <span class="pill">Cheque Return Account</span> และ
-    <span class="pill">Default A/C Payee</span> จึงจะยืนยันเช็คได้
+    ต้องกำหนดในหน้าบริษัท (แท็บ General Information) ได้แก่ <span class="pill">บัญชีเช็ครับ (Cheque Received Account)</span>,
+    <span class="pill">บัญชีเช็คจ่าย (Cheque Paid Account)</span>, <span class="pill">บัญชีเช็คคืน (Cheque Return Account)</span> และ
+    <span class="pill">ค่าเริ่มต้นผู้รับเงิน (Default A/C Payee)</span> จึงจะยืนยันเช็คได้
   </p>
   <div class="callout warn">
     ระบบตรวจสอบความถูกต้องอัตโนมัติ: จำนวนเช็คต้อง <strong>มากกว่าศูนย์</strong> (ยกเว้นใบที่ยังว่าง), วันครบกำหนดต้อง
@@ -260,17 +260,17 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
 
   <h4>เมนูการใช้งาน</h4>
   <ul>
-    <li><strong>สร้างเอกสาร</strong> — เปิดใบแจ้งหนี้ที่ <span class="badge b-green">ลงบัญชีแล้ว</span> แล้วใช้ปุ่มบนหัวฟอร์ม (Debit Note / Credit Note / Remaster)</li>
-    <li><strong>DN/CN Reasons</strong> — <span class="path">การบัญชี › การตั้งค่า (Configuration) › DN/CN Reasons</span> (จัดการรายการเหตุผล)</li>
+    <li><strong>สร้างเอกสาร</strong> — เปิดใบแจ้งหนี้ที่ <span class="badge b-green">ลงบัญชีแล้ว (Posted)</span> แล้วใช้ปุ่มบนหัวฟอร์ม (Debit Note / Credit Note / Remaster)</li>
+    <li><strong>DN/CN Reasons</strong> — <span class="path">การบัญชี (Accounting) › การตั้งค่า (Configuration) › เหตุผล DN/CN (DN/CN Reasons)</span> (จัดการรายการเหตุผล)</li>
   </ul>
 
   <h4>ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
     <li><span class="stitle">เปิดใบแจ้งหนี้ต้นทาง</span> เปิดใบแจ้งหนี้/ใบกำกับที่ลงบัญชีแล้ว (ทั้งฝั่งขายและซื้อ)</li>
-    <li><span class="stitle">เลือกสร้างเอกสาร</span> กด <span class="pill">Debit Note</span> (ใบเพิ่มหนี้), <span class="pill">Credit Note</span> (ใบลดหนี้) หรือ <span class="pill">Remaster</span> (ออกใบแจ้งหนี้ใหม่)</li>
+    <li><span class="stitle">เลือกสร้างเอกสาร</span> กด <span class="pill">ใบเพิ่มหนี้ (Debit Note)</span> (ใบเพิ่มหนี้), <span class="pill">ใบลดหนี้ (Credit Note)</span> (ใบลดหนี้) หรือ <span class="pill">ออกใบแจ้งหนี้ใหม่ (Remaster)</span> (ออกใบแจ้งหนี้ใหม่)</li>
     <li><span class="stitle">กรอกรายละเอียด</span> ระบบคัดลอกรายการจากต้นทาง: Debit Note คัดลอกบรรทัดที่ราคาเป็นศูนย์ (ไว้เพิ่มค่าบริการ/ภาษี), Remaster คัดลอกทั้งจำนวน ส่วน <strong>Credit Note คัดลอกรายการเดิมและ “กลับรายการบัญชี” ให้อัตโนมัติ</strong> (<code>_reverse_moves()</code>) พร้อมผูกกลับไปยังใบต้นทาง</li>
-    <li><span class="stitle">ระบุเหตุผล</span> เลือก <span class="pill">Reason</span> และกรอก <span class="pill">Remark</span> (จำเป็นก่อนลงบัญชี)</li>
-    <li><span class="stitle">ลงบัญชี</span> กด <span class="pill">Confirm/Post</span> เอกสารถึงจะเปลี่ยนเป็นสถานะลงบัญชี</li>
+    <li><span class="stitle">ระบุเหตุผล</span> เลือก <span class="pill">เหตุผล (Reason)</span> และกรอก <span class="pill">หมายเหตุ (Remark)</span> (จำเป็นก่อนลงบัญชี)</li>
+    <li><span class="stitle">ลงบัญชี</span> กด <span class="pill">ยืนยัน/ลงบัญชี (Confirm/Post)</span> เอกสารถึงจะเปลี่ยนเป็นสถานะลงบัญชี</li>
   </ol>
 
   <div class="flow">
@@ -290,14 +290,14 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
     <thead><tr><th>ฟิลด์/ปุ่ม</th><th>ความหมาย</th></tr></thead>
     <tbody>
       <tr><td><span class="pill">dncn</span></td><td>ประเภท: Debit Note (ใบเพิ่มหนี้) / Credit Note (ใบลดหนี้) / Remaster</td></tr>
-      <tr><td><span class="pill">parent_id</span> + ปุ่ม <span class="pill">Parent Invoice</span></td><td>ใบแจ้งหนี้ต้นทาง และปุ่มกระโดดไปดูต้นทาง</td></tr>
+      <tr><td><span class="pill">parent_id</span> + ปุ่ม <span class="pill">ใบแจ้งหนี้ต้นทาง (Parent Invoice)</span></td><td>ใบแจ้งหนี้ต้นทาง และปุ่มกระโดดไปดูต้นทาง</td></tr>
       <tr><td><span class="pill">reason_id</span> / <span class="pill">remark</span></td><td>เหตุผล (จากรายการ DN/CN Reasons) และคำอธิบายเพิ่มเติม</td></tr>
       <tr><td><span class="pill">partner_tax_name</span> / <span class="pill">partner_branch_code</span></td><td>ข้อมูลภาษีของคู่ค้า (ชื่อในใบกำกับ, รหัสสาขา) สำหรับพิมพ์ใบกำกับ</td></tr>
     </tbody>
   </table>
   <div class="callout note">
     <strong>เหลือปุ่ม Credit Note เพียงปุ่มเดียว</strong> — ปุ่ม Credit Note แบบ native ของ Odoo ถูกซ่อนไว้
-    ปุ่ม <span class="pill">Credit Note</span> ของโมดูลนี้จึงคัดลอกรายการเดิม <strong>กลับรายการบัญชีให้อัตโนมัติ</strong>
+    ปุ่ม <span class="pill">ใบลดหนี้ (Credit Note)</span> ของโมดูลนี้จึงคัดลอกรายการเดิม <strong>กลับรายการบัญชีให้อัตโนมัติ</strong>
     (<code>_reverse_moves()</code>) และผูก <code>parent_id</code>/<code>reversed_entry_id</code> กลับไปยังใบต้นทางให้ในครั้งเดียว
     รองรับทั้งฝั่งลูกค้า (<code>out_refund</code>) และผู้ขาย (<code>in_refund</code>) จากปุ่มเดียว
   </div>
@@ -323,13 +323,13 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
 
   <h4>เมนูการใช้งาน</h4>
   <ul>
-    <li><strong>Prepare Payments</strong> — <span class="path">การบัญชี › เจ้าหนี้ (Payables) › Prepare Payments</span></li>
+    <li><strong>Prepare Payments</strong> — <span class="path">การบัญชี (Accounting) › เจ้าหนี้ (Payables) › เตรียมจ่าย (Prepare Payments)</span></li>
   </ul>
 
   <h4>ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
     <li><span class="stitle">รวมบิลเพื่อเตรียมจ่าย</span> ไปที่เมนู Prepare Payments สร้างเอกสารใหม่ เลือกบิลซื้อ (vendor bills) ที่จะจ่ายรวมกันในชุดเดียว</li>
-    <li><span class="stitle">ตรวจสอบจากฝั่งบิล</span> เปิดบิลซื้อ จะเห็นปุ่ม <span class="pill">Prepare Payments</span> นับจำนวนชุดที่บิลนี้ถูกจัดอยู่</li>
+    <li><span class="stitle">ตรวจสอบจากฝั่งบิล</span> เปิดบิลซื้อ จะเห็นปุ่ม <span class="pill">เตรียมจ่าย (Prepare Payments)</span> นับจำนวนชุดที่บิลนี้ถูกจัดอยู่</li>
     <li><span class="stitle">ตรวจสอบจากฝั่งใบสั่งซื้อ</span> เปิดใบสั่งซื้อ (Purchase Order) จะเห็นปุ่มเดียวกันสำหรับชุดที่รวมบิลของออเดอร์นั้น</li>
     <li><span class="stitle">ตรวจสอบจากฝั่งใบสำคัญจ่าย</span> เปิดใบสำคัญจ่าย จะเห็นปุ่มนับชุดที่จ่ายชุดนั้น</li>
     <li><span class="stitle">จ่ายชำระ</span> ดำเนินการจ่ายตามขั้นตอนของใบสำคัญจ่าย (Payment Vouchers) ตามปกติ</li>
@@ -339,7 +339,7 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
   <table>
     <thead><tr><th>รายการ</th><th>อยู่ที่ไหน</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td>ปุ่ม <span class="pill">Prepare Payments</span></td><td>บิลซื้อ / ใบสั่งซื้อ / ใบสำคัญจ่าย</td><td>เปิดชุดเตรียมจ่ายที่เอกสารนั้นสังกัดอยู่</td></tr>
+      <tr><td>ปุ่ม <span class="pill">เตรียมจ่าย (Prepare Payments)</span></td><td>บิลซื้อ / ใบสั่งซื้อ / ใบสำคัญจ่าย</td><td>เปิดชุดเตรียมจ่ายที่เอกสารนั้นสังกัดอยู่</td></tr>
       <tr><td><span class="pill">bill_type = in_invoice</span></td><td>เอกสาร account.billing</td><td>แสดงเฉพาะฝั่งเจ้าหนี้เท่านั้น</td></tr>
     </tbody>
   </table>
@@ -373,8 +373,8 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
 
   <h4>เมนูการใช้งาน</h4>
   <ul>
-    <li><strong>Funds</strong> — <span class="path">การบัญชี › Petty Cash › Funds</span></li>
-    <li><strong>Transactions</strong> — <span class="path">การบัญชี › Petty Cash › Transactions</span></li>
+    <li><strong>Funds</strong> — <span class="path">การบัญชี (Accounting) › เงินสดย่อย (Petty Cash) › กองทุน (Funds)</span></li>
+    <li><strong>Transactions</strong> — <span class="path">การบัญชี (Accounting) › เงินสดย่อย (Petty Cash) › รายการ (Transactions)</span></li>
   </ul>
 
   <h4>สถานะ</h4>
@@ -385,17 +385,17 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
     <span class="arrow">→</span>
     <span class="stp">Cancelled</span>
   </div>
-  <p>กองทุนเงินสดย่อยมีสถานะ <span class="badge b-green">Active</span> / <span class="badge b-gray">Inactive</span></p>
+  <p>กองทุนเงินสดย่อยมีสถานะ <span class="badge b-green">ใช้งาน (Active)</span> / <span class="badge b-gray">ไม่ใช้งาน (Inactive)</span></p>
 
   <h4>ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">ตั้งกองทุน</span> ไปที่ Funds กดสร้าง กรอกชื่อ เลือก <span class="pill">Petty Cash Account</span> (บัญชีประเภทเงินสด) และ <span class="pill">Initial Amount</span></li>
-    <li><span class="stitle">สร้างรายการ</span> ไปที่ Transactions กดสร้าง เลือกกองทุน เลือก <span class="pill">Type</span> = Expense (เบิกจ่าย) หรือ Replenishment (เติมเงิน)</li>
-    <li><span class="stitle">ระบุบัญชีค่าใช้จ่าย</span> กรณี Expense ต้องเลือก <span class="pill">Expense Account</span> และ <span class="pill">Journal</span></li>
-    <li><span class="stitle">ระบุประเภทเอกสาร</span> เลือก <span class="pill">Document Type</span>: ใบกำกับภาษี / ใบเสร็จรับเงิน / ใบรับรองแทนใบเสร็จรับเงิน</li>
-    <li><span class="stitle">ลงบัญชี</span> กด <span class="pill">Post</span> → ระบบสร้างและลงบันทึกรายการบัญชีอัตโนมัติ</li>
-    <li><span class="stitle">ตัดบัญชี / ยกเลิก</span> กด <span class="pill">Reconcile</span> เพื่อกระทบยอด หรือ <span class="pill">Cancel</span> / <span class="pill">Reset to Draft</span></li>
-    <li><span class="stitle">พิมพ์ใบรับรอง</span> ถ้าเป็น “ใบรับรองแทนใบเสร็จ” กดปุ่ม <span class="pill">พิมพ์ใบรับรองแทนใบเสร็จ</span></li>
+    <li><span class="stitle">ตั้งกองทุน</span> ไปที่ Funds กดสร้าง กรอกชื่อ เลือก <span class="pill">บัญชีเงินสดย่อย (Petty Cash Account)</span> (บัญชีประเภทเงินสด) และ <span class="pill">ยอดตั้งต้น (Initial Amount)</span></li>
+    <li><span class="stitle">สร้างรายการ</span> ไปที่ Transactions กดสร้าง เลือกกองทุน เลือก <span class="pill">ประเภท (Type)</span> = Expense (เบิกจ่าย) หรือ Replenishment (เติมเงิน)</li>
+    <li><span class="stitle">ระบุบัญชีค่าใช้จ่าย</span> กรณี Expense ต้องเลือก <span class="pill">บัญชีค่าใช้จ่าย (Expense Account)</span> และ <span class="pill">สมุดบัญชี (Journal)</span></li>
+    <li><span class="stitle">ระบุประเภทเอกสาร</span> เลือก <span class="pill">ประเภทเอกสาร (Document Type)</span>: ใบกำกับภาษี / ใบเสร็จรับเงิน / ใบรับรองแทนใบเสร็จรับเงิน</li>
+    <li><span class="stitle">ลงบัญชี</span> กด <span class="pill">ลงบัญชี (Post)</span> → ระบบสร้างและลงบันทึกรายการบัญชีอัตโนมัติ</li>
+    <li><span class="stitle">ตัดบัญชี / ยกเลิก</span> กด <span class="pill">กระทบยอด (Reconcile)</span> เพื่อกระทบยอด หรือ <span class="pill">ยกเลิก (Cancel)</span> / <span class="pill">กลับเป็นฉบับร่าง (Reset to Draft)</span></li>
+    <li><span class="stitle">พิมพ์ใบรับรอง</span> ถ้าเป็น “ใบรับรองแทนใบเสร็จ” กดปุ่ม <span class="pill">พิมพ์ใบรับรองแทนใบเสร็จ (Print Certificate)</span></li>
   </ol>
 
   <h4>ฟิลด์และปุ่มสำคัญ</h4>
@@ -412,7 +412,7 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
 
   <h4>การตั้งค่า</h4>
   <div class="callout warn">
-    ต้องมี <span class="pill">Expense Account</span> และ <span class="pill">Journal</span> ก่อนลงบัญชีรายการเบิกจ่าย และระบบจะ
+    ต้องมี <span class="pill">บัญชีค่าใช้จ่าย (Expense Account)</span> และ <span class="pill">สมุดบัญชี (Journal)</span> ก่อนลงบัญชีรายการเบิกจ่าย และระบบจะ
     <strong>ห้ามเบิกเกินยอดคงเหลือ</strong>ของกองทุน จำนวนเงินต้องมากกว่าศูนย์เสมอ
   </div>
   <div class="callout note">
@@ -428,7 +428,7 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
 
   <h4>เมนูการใช้งาน</h4>
   <ul>
-    <li>เปิดใบสำคัญจ่าย — <span class="path">การบัญชี › เจ้าหนี้/ลูกหนี้ › Payments</span> ฟิลด์จะอยู่หลังช่อง <span class="pill">Amount</span></li>
+    <li>เปิดใบสำคัญจ่าย — <span class="path">การบัญชี (Accounting) › เจ้าหนี้/ลูกหนี้ (Payables/Receivables) › การจ่ายเงิน (Payments)</span> ฟิลด์จะอยู่หลังช่อง <span class="pill">จำนวนเงิน (Amount)</span></li>
   </ul>
 
   <h4>ขั้นตอนการใช้งาน</h4>
@@ -436,7 +436,7 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
     <li><span class="stitle">เปิดใบสำคัญจ่าย</span> สร้างหรือเปิดใบสำคัญจ่ายตามปกติ</li>
     <li><span class="stitle">กรอกค่าธรรมเนียม</span> ใส่ยอดใน <span class="pill">fee_amount</span> (Payment Fee)</li>
     <li><span class="stitle">เลือกบัญชีค่าธรรมเนียม</span> ระบบจะแสดงช่อง <span class="pill">fee_account_id</span> (บังคับเมื่อมียอดค่าธรรมเนียม) เลือกบัญชีค่าใช้จ่าย เช่น ค่าธรรมเนียมธนาคาร</li>
-    <li><span class="stitle">ลงบัญชี</span> กด <span class="pill">Post</span> → ระบบปรับยอดบัญชีเงินสด/ธนาคารและเพิ่มบรรทัดค่าใช้จ่ายให้อัตโนมัติ</li>
+    <li><span class="stitle">ลงบัญชี</span> กด <span class="pill">ลงบัญชี (Post)</span> → ระบบปรับยอดบัญชีเงินสด/ธนาคารและเพิ่มบรรทัดค่าใช้จ่ายให้อัตโนมัติ</li>
   </ol>
 
   <h4>หลักการลงบัญชี</h4>
@@ -461,7 +461,7 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
 
   <h4>เมนูการใช้งาน</h4>
   <ul>
-    <li><strong>Reconcile</strong> — <span class="path">การบัญชี › การบัญชี (Accounting) › Reconcile</span></li>
+    <li><strong>Reconcile</strong> — <span class="path">การบัญชี (Accounting) › การบัญชี (Accounting) › กระทบยอด (Reconcile)</span></li>
     <li>เมนูบริบท <strong>Reconcile</strong> บนหน้าบัญชีและหน้าคู่ค้า</li>
   </ul>
 
@@ -489,7 +489,7 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
 
   <h4>เมนูการใช้งาน</h4>
   <ul>
-    <li><strong>Advance Payments</strong> — <span class="path">การบัญชี › Advance Payments</span></li>
+    <li><strong>Advance Payments</strong> — <span class="path">การบัญชี (Accounting) › เงินล่วงหน้า (Advance Payments)</span></li>
   </ul>
 
   <h4>สถานะ</h4>
@@ -506,12 +506,12 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
   <h4>ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
     <li><span class="stitle">สร้างเอกสาร</span> กดสร้าง ระบบออกรหัส (รูปแบบ <code>ADV/ปี/รัน 5 หลัก</code>) อัตโนมัติ</li>
-    <li><span class="stitle">เลือกประเภท</span> ระบุ <span class="pill">Type</span> = Customer (รับล่วงหน้า) / Supplier (จ่ายล่วงหน้า)</li>
-    <li><span class="stitle">เลือกชนิดเงินล่วงหน้า</span> เลือก <span class="pill">Advance Kind</span>: Deposit (มัดจำ, คิด VAT) / Security (เงินประกัน) / Prepayment (ล่วงหน้าทั่วไป)</li>
-    <li><span class="stitle">กรอกข้อมูลและบัญชี</span> กรอกคู่ค้า จำนวน วันที่ เลือก <span class="pill">Advance Account</span> และ <span class="pill">Journal</span></li>
-    <li><span class="stitle">ตั้งค่าภาษี (ตามกรณี)</span> ถ้าเป็น Deposit เลือก <span class="pill">VAT</span>; ถ้าเป็น Supplier เลือก <span class="pill">WHT</span> (ระบบคำนวณยอดสุทธิให้)</li>
-    <li><span class="stitle">ลงบัญชี</span> กด <span class="pill">Post</span> → ระบบสร้างรายการบัญชี (รวมบรรทัด VAT/WHT)</li>
-    <li><span class="stitle">ตัดยอดเมื่อใช้</span> กด <span class="pill">Reconcile</span> เพื่อตัดกับใบแจ้งหนี้ที่เกี่ยวข้อง จนยอดคงเหลือเป็นศูนย์จึงเป็นสถานะ Reconciled</li>
+    <li><span class="stitle">เลือกประเภท</span> ระบุ <span class="pill">ประเภท (Type)</span> = Customer (รับล่วงหน้า) / Supplier (จ่ายล่วงหน้า)</li>
+    <li><span class="stitle">เลือกชนิดเงินล่วงหน้า</span> เลือก <span class="pill">ชนิดเงินล่วงหน้า (Advance Kind)</span>: Deposit (มัดจำ, คิด VAT) / Security (เงินประกัน) / Prepayment (ล่วงหน้าทั่วไป)</li>
+    <li><span class="stitle">กรอกข้อมูลและบัญชี</span> กรอกคู่ค้า จำนวน วันที่ เลือก <span class="pill">บัญชีเงินล่วงหน้า (Advance Account)</span> และ <span class="pill">สมุดบัญชี (Journal)</span></li>
+    <li><span class="stitle">ตั้งค่าภาษี (ตามกรณี)</span> ถ้าเป็น Deposit เลือก <span class="pill">ภาษีมูลค่าเพิ่ม (VAT)</span>; ถ้าเป็น Supplier เลือก <span class="pill">ภาษีหัก ณ ที่จ่าย (WHT)</span> (ระบบคำนวณยอดสุทธิให้)</li>
+    <li><span class="stitle">ลงบัญชี</span> กด <span class="pill">ลงบัญชี (Post)</span> → ระบบสร้างรายการบัญชี (รวมบรรทัด VAT/WHT)</li>
+    <li><span class="stitle">ตัดยอดเมื่อใช้</span> กด <span class="pill">กระทบยอด (Reconcile)</span> เพื่อตัดกับใบแจ้งหนี้ที่เกี่ยวข้อง จนยอดคงเหลือเป็นศูนย์จึงเป็นสถานะ Reconciled</li>
   </ol>
 
   <h4>ฟิลด์และปุ่มสำคัญ</h4>
@@ -530,7 +530,7 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
     (ยอดสุทธิ = ยอดรวมรวม VAT − WHT)
   </div>
   <div class="callout warn">
-    จำนวนเงินต้อง <strong>มากกว่าศูนย์</strong> และต้องเลือก <span class="pill">Journal</span> ก่อนลงบัญชี
+    จำนวนเงินต้อง <strong>มากกว่าศูนย์</strong> และต้องเลือก <span class="pill">สมุดบัญชี (Journal)</span> ก่อนลงบัญชี
     การยกเลิกทำได้เฉพาะเอกสารที่ Posted หรือ Reconciled แล้ว
   </div>
   <p class="footnote">
@@ -546,15 +546,15 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
 
   <h4>เมนูการใช้งาน</h4>
   <ul>
-    <li><strong>การตั้งค่า</strong> — <span class="path">การตั้งค่า › บริษัท › แท็บ Accounting › กลุ่ม Analytic Requirement</span></li>
-    <li><strong>แจ้งเตือนบนฟอร์มรายการบัญชี</strong> — <span class="path">การบัญชี › รายการบันทึกบัญชี</span> (มีกล่องข้อความเตือนด้านบน)</li>
+    <li><strong>การตั้งค่า</strong> — <span class="path">การตั้งค่า (Settings) › บริษัท (Company) › แท็บ การบัญชี (Accounting) › กลุ่ม บังคับบัญชีวิเคราะห์ (Analytic Requirement)</span></li>
+    <li><strong>แจ้งเตือนบนฟอร์มรายการบัญชี</strong> — <span class="path">การบัญชี (Accounting) › รายการบันทึกบัญชี (Journal Entries)</span> (มีกล่องข้อความเตือนด้านบน)</li>
   </ul>
 
   <h4>ขั้นตอนการตั้งค่าและการใช้งาน</h4>
   <ol class="steps">
     <li><span class="stitle">ตั้งเงื่อนไขการบังคับ</span> ไปที่หน้าบริษัท แท็บ Accounting กรอก <span class="pill">od19_analytic_required_account_ids</span> (บัญชีที่ต้องมีวิเคราะห์) และ/หรือ <span class="pill">od19_analytic_require_journal_ids</span> (สมุดบัญชีที่ต้องมีวิเคราะห์)</li>
-    <li><span class="stitle">กรอกบัญชีวิเคราะห์ในรายการ</span> เมื่อสร้างรายการบัญชีที่เข้าเงื่อนไข ต้องระบุ <span class="pill">Analytic Distribution</span> (หรือบัญชีวิเคราะห์) ในบรรทัดที่เข้าเงื่อนไข</li>
-    <li><span class="stitle">ลงบัญชี</span> กด <span class="pill">Post</span> ระบบตรวจสอบทุกบรรทัด — ถ้าขาดบัญชีวิเคราะห์จะแจ้งข้อผิดพลาดและไม่ยอมให้ลง</li>
+    <li><span class="stitle">กรอกบัญชีวิเคราะห์ในรายการ</span> เมื่อสร้างรายการบัญชีที่เข้าเงื่อนไข ต้องระบุ <span class="pill">การกระจายบัญชีวิเคราะห์ (Analytic Distribution)</span> (หรือบัญชีวิเคราะห์) ในบรรทัดที่เข้าเงื่อนไข</li>
+    <li><span class="stitle">ลงบัญชี</span> กด <span class="pill">ลงบัญชี (Post)</span> ระบบตรวจสอบทุกบรรทัด — ถ้าขาดบัญชีวิเคราะห์จะแจ้งข้อผิดพลาดและไม่ยอมให้ลง</li>
   </ol>
 
   <h4>หลักการตรวจสอบ</h4>
@@ -582,16 +582,16 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">การบัญชี › Periodical Processing › Bring Forward</span> — ทะเบียนเอกสารยกยอดปิดงวด (ต้องมีกลุ่มผู้ใช้บัญชี)</li>
+    <li><span class="path">การบัญชี (Accounting) › ประมวลผลตามงวด (Periodical Processing) › ยกยอดปิดงวด (Bring Forward)</span> — ทะเบียนเอกสารยกยอดปิดงวด (ต้องมีกลุ่มผู้ใช้บัญชี)</li>
   </ul>
 
   <h4>ขั้นตอนปิดงวดยกยอด</h4>
   <ol class="steps">
-    <li><span class="stitle">สร้างเอกสารยกยอด</span> กด <span class="pill">สร้าง</span> ระบุ <span class="pill">วันที่เอกสาร</span>, <span class="pill">สมุดบัญชี (Journal)</span>, <span class="pill">โหมด (Manual / Automatic)</span> และช่วงวันที่ <span class="pill">ตั้งแต่–ถึง</span></li>
-    <li><span class="stitle">รวมเอกสารต้นทาง</span> กด <span class="badge b-blue">Gather Documents</span> — ระบบรวบรวมเอกสารที่เกี่ยวข้อง (ใบสำคัญจ่าย/รับ, สินทรัพย์, สต็อก) เข้ามาเป็นบรรทัดเป้าหมาย</li>
-    <li><span class="stitle">คำนวณยอดยกมา</span> กด <span class="badge b-blue">Compute</span> — ระบบคำนวณยอดเดบิต/เครดิตเป้าหมายของแต่ละบรรทัด และแสดงผลต่าง (Difference)</li>
-    <li><span class="stitle">ตรวจความสมดุล</span> ตรวจว่ายอด <span class="pill">Difference</span> เป็นศูนย์ (เดบิต = เครดิต) ก่อนไปขั้นถัดไป</li>
-    <li><span class="stitle">ลงบัญชี</span> กด <span class="badge b-green">Post</span> — ระบบสร้างรายการบัญชีเปิดงวดตามยอดยกมา (สถานะเปลี่ยนเป็น Posted)</li>
+    <li><span class="stitle">สร้างเอกสารยกยอด</span> กด <span class="pill">สร้าง (Create)</span> ระบุ <span class="pill">วันที่เอกสาร (Document Date)</span>, <span class="pill">สมุดบัญชี (Journal)</span>, <span class="pill">โหมด (Manual / Automatic)</span> และช่วงวันที่ <span class="pill">ตั้งแต่–ถึง (From/To)</span></li>
+    <li><span class="stitle">รวมเอกสารต้นทาง</span> กด <span class="badge b-blue">รวบรวมเอกสาร (Gather Documents)</span> — ระบบรวบรวมเอกสารที่เกี่ยวข้อง (ใบสำคัญจ่าย/รับ, สินทรัพย์, สต็อก) เข้ามาเป็นบรรทัดเป้าหมาย</li>
+    <li><span class="stitle">คำนวณยอดยกมา</span> กด <span class="badge b-blue">คำนวณ (Compute)</span> — ระบบคำนวณยอดเดบิต/เครดิตเป้าหมายของแต่ละบรรทัด และแสดงผลต่าง (Difference)</li>
+    <li><span class="stitle">ตรวจความสมดุล</span> ตรวจว่ายอด <span class="pill">ผลต่าง (Difference)</span> เป็นศูนย์ (เดบิต = เครดิต) ก่อนไปขั้นถัดไป</li>
+    <li><span class="stitle">ลงบัญชี</span> กด <span class="badge b-green">ลงบัญชี (Post)</span> — ระบบสร้างรายการบัญชีเปิดงวดตามยอดยกมา (สถานะเปลี่ยนเป็น Posted)</li>
   </ol>
 
   <h4>สถานะเอกสาร</h4>
@@ -599,14 +599,14 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
     <span class="badge b-gray">ร่าง (draft)</span> →
     <span class="badge b-blue">คำนวณแล้ว (computed)</span> →
     <span class="badge b-green">ลงบัญชีแล้ว (posted)</span>
-    · ยกเลิกได้เป็น <span class="badge b-red">cancelled</span>
+    · ยกเลิกได้เป็น <span class="badge b-red">ยกเลิกแล้ว (cancelled)</span>
   </p>
 
   <h4>ฟิลด์สำคัญ</h4>
   <table>
     <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">เลขที่เอกสาร</span> / <span class="pill">ชื่อเอกสาร</span></td><td>รหัสและชื่อของเอกสารยกยอด</td></tr>
+      <tr><td><span class="pill">เลขที่เอกสาร (Document Number)</span> / <span class="pill">ชื่อเอกสาร (Document Name)</span></td><td>รหัสและชื่อของเอกสารยกยอด</td></tr>
       <tr><td><span class="pill">วันที่ (Date)</span></td><td>วันที่ของเอกสารยกยอด (วันที่เปิดงวดใหม่)</td></tr>
       <tr><td><span class="pill">สมุดบัญชี (Journal)</span></td><td>สมุดบัญชีที่ใช้ลงรายการยกมา</td></tr>
       <tr><td><span class="pill">โหมด (Mode)</span></td><td>Manual (กรอกเอง) / Automatic (คำนวณอัตโนมัติ)</td></tr>
@@ -620,7 +620,7 @@ sub=คุณสมบัติบัญชีไทย · เช็ค · DN/CN
     <strong>มุมมองหลายบริษัท:</strong> เอกสารยกยอดมีกฎความปลอดภัยแยกตามบริษัท (Multi-company) — เห็นเฉพาะเอกสารของบริษัทที่ตัวเองมีสิทธิ์
   </div>
   <div class="callout warn">
-    <strong>ข้อควรระวัง:</strong> ต้องมียอด “เดบิต = เครดิต” ในทุกบรรทัดเป้าหมายก่อนกด <span class="badge b-green">Post</span>
+    <strong>ข้อควรระวัง:</strong> ต้องมียอด “เดบิต = เครดิต” ในทุกบรรทัดเป้าหมายก่อนกด <span class="badge b-green">ลงบัญชี (Post)</span>
     มิฉะนั้นระบบจะไม่ยอมให้ลงบัญชี — ให้กลับไปตรวจหรือแก้ยอดบรรทัดที่ผลต่างไม่เป็นศูนย์
   </div>
 

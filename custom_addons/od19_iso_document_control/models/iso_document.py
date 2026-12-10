@@ -52,47 +52,44 @@ class IsoDocument(models.Model):
     # Identification
     # ------------------------------------------------------------------
     code = fields.Char(
-        string="รหัสเอกสาร",
+        string="Document Code",
         required=False,
         readonly=True,
         copy=False,
         tracking=True,
-        help="รูปแบบ เช่น FM-PU-12, PM-QA-01, WI-PU-03 "
-        "(สร้างอัตโนมัติเมื่อบันทึกเอกสาร)",
+        help="Format e.g. FM-PU-12, PM-QA-01, WI-PU-03 (auto-generated when the document is saved)",
     )
     document_title = fields.Char(
-        string="ชื่อเอกสาร", required=True, tracking=True
+        string="Document Name", required=True, tracking=True
     )
     category_id = fields.Many2one(
         "od19.iso.document.category",
-        string="ประเภทเอกสาร",
+        string="Document Type",
         required=True,
         tracking=True,
     )
     department_id = fields.Many2one(
         "hr.department",
-        string="แผนก",
+        string="Department",
         tracking=True,
-        help="แผนกที่รับผิดชอบเอกสารนี้ "
-        "ใช้กำหนดรหัสแผนกในรหัสเอกสาร",
+        help="Department responsible for this document; used to determine the department code in the document code",
     )
     department_code = fields.Char(
-        string="รหัสแผนก",
+        string="Department Code",
         related="department_id.code",
         store=True,
         readonly=True,
-        help="รหัสแผนกในรหัสเอกสาร เช่น PU, SA, QA, IA "
-        "(อ้างอิงจากรหัสแผนก)",
+        help="Department code in the document code, e.g. PU, SA, QA, IA (referenced from the department code)",
     )
     standard_ids = fields.Many2many(
         "od19.iso.standard",
-        string="มาตรฐาน ISO",
+        string="ISO Standard",
         tracking=True,
-        help="เลือกมาตรฐานที่เอกสารนี้สอดคล้อง (ISO 9001, ISO 14001)",
+        help="Select the standard this document conforms to (ISO 9001, ISO 14001)",
     )
     iso_clause = fields.Char(
-        string="ข้อ ISO",
-        help="ข้อ/อนุประโยคของมาตรฐาน ISO ที่เกี่ยวข้อง เช่น 7.5, 8.6",
+        string="ISO Clause",
+        help="Clause/sub-clause of the applicable ISO standard, e.g. 7.5, 8.6",
     )
 
     # ------------------------------------------------------------------
@@ -103,15 +100,15 @@ class IsoDocument(models.Model):
         default="00",
         required=True,
         tracking=True,
-        help="เลขที่แก้ไข เช่น 00, 01, 02",
+        help="Revision Number e.g. 00, 01, 02",
     )
-    effective_date = fields.Date(string="วันที่มีผล", tracking=True)
+    effective_date = fields.Date(string="Effective Date", tracking=True)
     review_date = fields.Date(
-        string="วันที่ตรวจทานครั้งถัดไป", tracking=True
+        string="Next Review Date", tracking=True
     )
     status = fields.Selection(
         DOCUMENT_STATUS,
-        string="สถานะ",
+        string="Status",
         default=DRAFT,
         required=True,
         tracking=True,
@@ -122,38 +119,38 @@ class IsoDocument(models.Model):
     # Roles / 4-level approval
     # ------------------------------------------------------------------
     owner_id = fields.Many2one(
-        "res.users", string="ผู้รับผิดชอบ", tracking=True
+        "res.users", string="Responsible", tracking=True
     )
     drafter_id = fields.Many2one(
         "res.users",
-        string="ผู้จัดทำ",
+        string="Prepared by",
         default=lambda self: self.env.user,
         tracking=True,
     )
     reviewer_id = fields.Many2one(
-        "res.users", string="ผู้ตรวจทาน", tracking=True
+        "res.users", string="Reviewer", tracking=True
     )
     approver_id = fields.Many2one(
-        "res.users", string="ผู้อนุมัติ", tracking=True
+        "res.users", string="Approver", tracking=True
     )
     final_approver_id = fields.Many2one(
-        "res.users", string="ผู้อนุมัติสุดท้าย", tracking=True
+        "res.users", string="Final Approver", tracking=True
     )
 
     # ------------------------------------------------------------------
     # Formatting / display options (carried over from dtr.report.base)
     # ------------------------------------------------------------------
     date_type = fields.Selection(
-        DATE_TYPE, string="ระบบวันที่", default="AD", tracking=True
+        DATE_TYPE, string="Date System", default="AD", tracking=True
     )
     date_format = fields.Selection(
-        DATE_FORMAT, string="รูปแบบวันที่", default="dd/MM/yyyy", tracking=True
+        DATE_FORMAT, string="Date Format", default="dd/MM/yyyy", tracking=True
     )
     allow_e_name = fields.Boolean(
-        string="อนุญาตชื่ออิเล็กทรอนิกส์", default=True, tracking=True
+        string="Allow Electronic Name", default=True, tracking=True
     )
     allow_e_signature = fields.Boolean(
-        string="อนุญาตลายมือชื่ออิเล็กทรอนิกส์", default=True, tracking=True
+        string="Allow Electronic Signature", default=True, tracking=True
     )
 
     # ------------------------------------------------------------------
@@ -161,35 +158,35 @@ class IsoDocument(models.Model):
     # ------------------------------------------------------------------
     document_attachment_ids = fields.Many2many(
         "ir.attachment",
-        string="ไฟล์เอกสาร",
-        help="ไฟล์เอกสารที่ควบคุม",
+        string="Document File",
+        help="Controlled Document File",
     )
     revision_history_ids = fields.One2many(
         "od19.iso.document.revision",
         "document_id",
-        string="ประวัติการแก้ไข",
+        string="Revision History",
     )
-    active = fields.Boolean(string="ใช้งาน", default=True)
+    active = fields.Boolean(string="Active", default=True)
 
     # ------------------------------------------------------------------
     # Auto document generation (WP3)
     # ------------------------------------------------------------------
     print_cover_page = fields.Boolean(
-        string="พิมพ์หน้าปกเอกสาร",
+        string="Print Document Cover Page",
         default=True,
-        help="แสดงหน้าปก (Cover Page) เมื่อพิมพ์เอกสารควบคุม",
+        help="Show cover page when printing a controlled document",
     )
 
     # ------------------------------------------------------------------
     # Computed helpers
     # ------------------------------------------------------------------
     display_name = fields.Char(
-        compute="_compute_display_name", store=True, string="ชื่อแสดงผล"
+        compute="_compute_display_name", store=True, string="Display Name"
     )
     filename_pattern = fields.Char(
         compute="_compute_filename_pattern",
-        string="รูปแบบชื่อไฟล์",
-        help="ชื่อไฟล์ที่จะใช้เมื่อดาวน์โหลดเอกสาร",
+        string="File Name Format",
+        help="File name to use when downloading the document",
     )
 
     @api.depends("code", "document_title", "revision")
@@ -647,9 +644,9 @@ class IsoDocumentRevision(models.Model):
     _order = "effective_date desc, id desc"
 
     document_id = fields.Many2one(
-        "od19.iso.document", string="เอกสาร", required=True, ondelete="cascade"
+        "od19.iso.document", string="Document", required=True, ondelete="cascade"
     )
     revision = fields.Char(string="Revision", required=True)
-    effective_date = fields.Date(string="วันที่มีผล")
-    approved_by = fields.Many2one("res.users", string="ผู้อนุมัติ")
-    note = fields.Char(string="หมายเหตุ")
+    effective_date = fields.Date(string="Effective Date")
+    approved_by = fields.Many2one("res.users", string="Approver")
+    note = fields.Char(string="Note")
