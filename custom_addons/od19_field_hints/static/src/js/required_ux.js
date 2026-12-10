@@ -309,7 +309,7 @@ class MissingFieldsDialog extends Component {
                 </t>
             </t>
             <t t-set-slot="footer">
-                <button class="btn btn-secondary" t-on-click="() => this.close()">ปิด</button>
+                <button class="btn btn-secondary" t-on-click="() => this.props.close()">ปิด</button>
                 <button class="btn btn-primary" t-on-click="() => this.jumpFirst()">ไปที่ช่องแรกที่ว่าง</button>
             </t>
         </Dialog>
@@ -322,7 +322,7 @@ class MissingFieldsDialog extends Component {
     };
 
     jump(fieldName) {
-        this.close();
+        this.props.close();
         const el = document.querySelector(`.o_field_widget[name="${fieldName}"]`);
         if (el) {
             el.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -338,7 +338,7 @@ class MissingFieldsDialog extends Component {
         if (first) {
             this.jump(first.name);
         } else {
-            this.close();
+            this.props.close();
         }
     }
 }
