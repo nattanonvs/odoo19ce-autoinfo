@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OD19 — Form UX: Required Field Enhancement (Mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --od-brand:#9E2424;
+    --od-brand-soft:#fdecec;
+    --od-req:#B45309;          /* empty required = amber-brown */
+    --od-req-soft:#fef6e7;
+    --od-ok:#15803D;           /* filled required = green */
+    --od-ok-soft:#eafaf0;
+    --od-muted:#9CA3AF;
+    --od-ink:#111827;
+    --od-ink-soft:#4B5563;
+    --od-line:#E5E7EB;
+    --od-line-strong:#D1D5DB;
+    --od-nav:#5b3a52;
+    --od-panel:#F9FAFB;
+    --od-purple:#714b67;
+    --shadow-1:0 1px 2px rgba(17,24,39,.06);
+    --shadow-2:0 6px 22px rgba(17,24,39,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Sarabun","Tahoma",-apple-system,"Segoe UI",sans-serif;
+    background:#eef0f3;
+    color:var(--od-ink);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  a{color:inherit}
+
+  /* ---------- Page header ---------- */
+  .page-head{
+    background:linear-gradient(135deg,#3d2735 0%,#5b3a52 55%,#714b67 100%);
+    color:#fff;
+    padding:22px 28px 20px;
+  }
+  .page-head h1{margin:0 0 4px;font-size:21px;font-weight:600;letter-spacing:.2px}
+  .page-head p{margin:0;font-size:13.5px;color:#e6d9e2;max-width:920px}
+  .page-head .krit{color:#ffc9c9;font-weight:600}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 60px}
+
+  /* ---------- Segmented toggle ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:40;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    background:rgba(238,240,243,.86);
+    backdrop-filter:blur(8px);
+    padding:12px 0;margin-bottom:14px;
+    border-bottom:1px solid var(--od-line-strong);
+  }
+  .seg{display:inline-flex;background:#fff;border:1px solid var(--od-line-strong);border-radius:10px;padding:3px;box-shadow:var(--shadow-1)}
+  .seg button{
+    border:0;background:transparent;cursor:pointer;
+    font-family:inherit;font-size:13.5px;font-weight:600;color:var(--od-ink-soft);
+    padding:7px 18px;border-radius:7px;transition:.18s;
+  }
+  .seg button.active{background:var(--od-purple);color:#fff;box-shadow:var(--shadow-1)}
+  .toolbar .hint{font-size:12.5px;color:var(--od-ink-soft)}
+  .toolbar .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+
+  /* ---------- Legend ---------- */
+  .legend{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 22px;
+    background:#fff;border:1px solid var(--od-line);border-radius:12px;
+    padding:14px 18px;margin-bottom:16px;box-shadow:var(--shadow-1);
+  }
+  .legend h4{margin:0 0 8px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--od-muted);font-weight:700;grid-column:1/-1}
+  .lg{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--od-ink-soft)}
+  .lg .sw{flex:none;width:22px;height:22px;border-radius:6px;margin-top:1px}
+  .lg b{color:var(--od-ink);font-weight:600}
+
+  /* ---------- Odoo chrome ---------- */
+  .app{
+    background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-2);border:1px solid #dfe3e8;
+  }
+  .navbar{
+    background:linear-gradient(180deg,#5b3a52,#4d3145);color:#fff;
+    display:flex;align-items:center;gap:16px;padding:9px 16px;font-size:14px;
+  }
+  .navbar .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.3px}
+  .navbar .brand .logo{
+    width:24px;height:24px;border-radius:7px;background:var(--od-brand);
+    display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)
+  }
+  .navbar .app-name{opacity:.92;font-weight:500}
+  .navbar .right{margin-left:auto;display:flex;align-items:center;gap:16px;opacity:.9;font-size:13px}
+  .navbar .ic{width:18px;height:18px;display:inline-block;opacity:.85}
+
+  .breadcrumb{
+    display:flex;align-items:center;gap:8px;padding:9px 18px;font-size:12.5px;color:var(--od-ink-soft);
+    background:#fff;border-bottom:1px solid var(--od-line)
+  }
+  .breadcrumb .crumb-sep{color:#c3c8d0}
+
+  .controlpanel{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:10px 18px;background:var(--od-panel);border-bottom:1px solid var(--od-line);
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:13px;font-weight:600;
+    padding:6px 14px;border-radius:7px;border:1px solid var(--od-line-strong);
+    background:#fff;color:var(--od-ink-soft);cursor:pointer;transition:.15s;
+  }
+  .btn:hover{border-color:#b8bdc6;box-shadow:var(--shadow-1)}
+  .btn-primary{background:var(--od-purple);border-color:var(--od-purple);color:#fff}
+  .btn-primary:hover{background:#5f3f57;border-color:#5f3f57}
+  .btn .ic{width:15px;height:15px}
+
+  /* completion chip */
+  .progress-chip{
+    margin-left:auto;display:inline-flex;align-items:center;gap:9px;
+    background:#fff;border:1px solid var(--od-line-strong);border-radius:999px;
+    padding:5px 14px 5px 12px;font-size:12.5px;font-weight:600;color:var(--od-ink-soft);
+    box-shadow:var(--shadow-1);transition:.2s
+  }
+  .progress-chip .ring{
+    width:16px;height:16px;border-radius:50%;
+    background:conic-gradient(var(--od-purple) 0 78%, #e5e7eb 78% 100%);
+    display:grid;place-items:center;flex:none
+  }
+  .progress-chip .ring::after{content:"";width:9px;height:9px;border-radius:50%;background:#fff}
+  .progress-chip.ok{color:var(--od-ok);border-color:#bbe7cb;background:var(--od-ok-soft)}
+  .progress-chip.ok .ring{background:conic-gradient(var(--od-ok) 0 100%,var(--od-ok) 100% 100%)}
+  .progress-chip .warn-badge{background:var(--od-req);color:#fff;border-radius:999px;font-size:11px;padding:1px 8px}
+
+  /* ---------- Form sheet ---------- */
+  .sheet{padding:20px 26px 30px}
+  .form-title-row{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .form-title-row .avatar{
+    width:42px;height:42px;border-radius:10px;background:var(--od-purple);color:#fff;
+    display:grid;place-items:center;font-weight:700;font-size:17px;flex:none
+  }
+  .form-title{font-size:20px;font-weight:600;margin:0}
+  .form-sub{font-size:12.5px;color:var(--od-muted);margin:1px 0 0}
+
+  .group-title{
+    font-size:12px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:var(--od-purple);
+    margin:4px 0 12px;display:flex;align-items:center;gap:8px
+  }
+  .group-title::after{content:"";flex:1;height:1px;background:var(--od-line)}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:11px 22px}
+  .field{display:grid;grid-template-columns:170px 1fr;align-items:start;gap:10px;min-height:30px}
+  .field.full{grid-column:1/-1}
+
+  .control-label{
+    font-size:13.5px;color:var(--od-ink-soft);font-weight:600;padding-top:6px;
+    display:flex;align-items:flex-start;gap:5px;line-height:1.35
+  }
+  .control-label .req-mark{display:none}
+
+  .cell{position:relative}
+  .o_input{
+    width:100%;font-family:inherit;font-size:13.5px;color:var(--od-ink);
+    padding:7px 11px;border:1px solid var(--od-line-strong);border-radius:7px;background:#fff;
+    transition:.16s;outline:none
+  }
+  .o_input::placeholder{color:var(--od-muted)}
+  .o_input:focus{border-color:var(--od-purple);box-shadow:0 0 0 3px rgba(113,75,103,.14)}
+
+  /* inline helper + required accent bar */
+  .helper{font-size:11.5px;color:var(--od-muted);margin:5px 0 0;display:flex;align-items:center;gap:6px}
+  .helper .fmt{
+    background:#f3f4f6;border:1px solid var(--od-line);color:var(--od-ink-soft);
+    border-radius:5px;padding:0 6px;font-size:11px;font-weight:600
+  }
+  .cell .bar{position:absolute;left:-11px;top:4px;bottom:4px;width:3px;border-radius:3px;display:none}
+
+  .status-ic{
+    position:absolute;right:9px;top:7px;width:16px;height:16px;display:none
+  }
+
+  /* ============ MODE: BEFORE (current) ============ */
+  .app.mode-before .field.is-req .control-label{font-weight:700;color:var(--od-ink)}
+  .app.mode-before .helper{display:none}
+  .app.mode-before .cell .bar{display:none}
+  .app.mode-before .status-ic{display:none}
+  .app.mode-before .progress-chip{display:none}
+  .app.mode-before .opt-tag{display:none}
+  .app.mode-before .tab-dot{display:none}
+
+  /* ============ MODE: AFTER (proposed) ============ */
+  .app.mode-after .field.is-req .control-label .req-mark{
+    display:inline;color:var(--od-brand);font-weight:900;font-size:15px;line-height:1
+  }
+  .app.mode-after .opt-tag{
+    font-size:11px;color:var(--od-muted);font-weight:400;background:#f3f4f6;
+    border-radius:5px;padding:0 6px;margin-left:2px
+  }
+  .app.mode-after .cell .bar{display:block}
+
+  .app.mode-after .field.empty.is-req .bar{background:var(--od-req)}
+  .app.mode-after .field.empty.is-req .o_input{background:var(--od-req-soft);border-color:#f0d4a6}
+  .app.mode-after .field.empty.is-req .o_input:focus{border-color:var(--od-req);box-shadow:0 0 0 3px rgba(180,83,9,.14)}
+
+  .app.mode-after .field.filled.is-req .bar{background:var(--od-ok)}
+  .app.mode-after .field.filled.is-req .status-ic{display:block}
+  .app.mode-after .field.filled.is-req .o_input{border-color:#cfead9}
+
+  .app.mode-after .field.is-opt .bar{background:transparent}
+
+  .app.mode-after .helper{display:flex}
+
+  /* notebook */
+  .notebook{margin-top:22px;border-top:1px solid var(--od-line)}
+  .tabs{display:flex;gap:2px;padding-top:10px;flex-wrap:wrap}
+  .tab{
+    font-size:13.5px;font-weight:600;color:var(--od-ink-soft);padding:8px 14px;border-radius:8px 8px 0 0;
+    cursor:pointer;position:relative;display:flex;align-items:center;gap:7px
+  }
+  .tab.active{color:var(--od-purple);background:#faf7f9;box-shadow:inset 0 -2px 0 var(--od-purple)}
+  .tab-dot{
+    width:8px;height:8px;border-radius:50%;background:var(--od-req);flex:none;
+    box-shadow:0 0 0 3px var(--od-req-soft)
+  }
+  .tab-pane{padding:16px 2px 4px}
+
+  /* chatter */
+  .chatter{
+    margin-top:20px;background:#f7f6f8;border:1px solid var(--od-line);border-radius:10px;overflow:hidden
+  }
+  .chatter .ch-head{
+    background:#71639e;color:#fff;font-size:13px;font-weight:600;padding:8px 14px;
+    display:flex;align-items:center;gap:8px;height:40px
+  }
+  .chatter .ch-body{padding:12px 14px;font-size:12.5px;color:var(--od-ink-soft)}
+
+  /* alert (actionable validation) */
+  .alert{
+    display:none;gap:10px;align-items:flex-start;
+    background:var(--od-brand-soft);border:1px solid #f3c9c9;border-left:4px solid var(--od-brand);
+    border-radius:8px;padding:10px 14px;margin:0 0 16px
+  }
+  .app.mode-after .alert{display:flex}
+  .alert .a-ic{flex:none;color:var(--od-brand);font-weight:800;font-size:15px;line-height:1.3}
+  .alert b{color:var(--od-brand)}
+  .alert .a-body{font-size:12.5px;color:#7a2b2b}
+  .alert .a-body .q{color:#8a6a6a}
+
+  /* footnote columns */
+  .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:22px}
+  .note{background:#fff;border:1px solid var(--od-line);border-left:4px solid var(--od-purple);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow-1)}
+  .note h5{margin:0 0 6px;font-size:13.5px;color:var(--od-ink)}
+  .note p{margin:0;font-size:12.5px;color:var(--od-ink-soft)}
+  .note.brand{border-left-color:var(--od-brand)}
+  .note.ok{border-left-color:var(--od-ok)}
+
+  .footer{text-align:center;color:#8a8f98;font-size:12px;margin-top:34px}
+  @media(max-width:820px){
+    .grid-2{grid-template-columns:1fr}
+    .field{grid-template-columns:130px 1fr}
+    .field.full{grid-column:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <h1>OD19 · ฟอร์มกรอกข้อมูล — การแสดงผล / ความเด่นชัด / ช่วยการกรอก</h1>
+  <p>ข้อเสนอปรับปรุงประสบการณ์ฟอร์ม โดยเน้น <span class="krit">ช่องที่ต้องกรอก (Required)</span> ให้เห็นชัดตั้งแต่แรก เห็นว่าอะไรว่าง และมีคำใบ้บอกวิธีการกรอก — กดสวิตช์ “ก่อน / หลัง” เพื่อเทียบของจริงบนฟอร์มเดียวกัน</p>
+</header>
+
+<div class="wrap">
+
+  <div class="toolbar">
+    <div class="seg" role="tablist">
+      <button id="btnBefore" class="active" onclick="setMode('before')">ก่อน (ปัจจุบัน)</button>
+      <button id="btnAfter" onclick="setMode('after')">หลัง (เสนอ)</button>
+    </div>
+    <span class="hint"><span class="dot" style="background:#B45309"></span>ต้องกรอก–ยังว่าง
+      <span class="dot" style="background:#15803D;margin-left:12px"></span>ต้องกรอก–กรอกแล้ว
+      <span class="dot" style="background:#9CA3AF;margin-left:12px"></span>ไม่บังคับ</span>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <h4>สัญลักษณ์ที่ใช้</h4>
+    <div class="lg"><span class="sw" style="background:var(--od-brand)"></span><div><b>จุดสีแดง</b> นำหน้าป้ายชื่อช่องที่ต้องกรอก</div></div>
+    <div class="lg"><span class="sw" style="background:var(--od-req-soft);border:1px solid #f0d4a6"></span><div><b>พื้น/แถบสีเหลืองอำพัน</b> ช่องบังคับที่ยังว่าง</div></div>
+    <div class="lg"><span class="sw" style="background:var(--od-ok-soft);border:1px solid #bbe7cb"></span><div><b>เครื่องหมายถูกสีเขียว</b> ช่องบังคับที่กรอกครบ</div></div>
+    <div class="lg"><span class="sw" style="background:#f3f4f6;border:1px solid var(--od-line)"></span><div><b>ป้าย “ไม่บังคับ”</b> บอกช่องที่ข้ามได้</div></div>
+    <div class="lg"><span class="sw" style="background:#fff;border:1px solid var(--od-line-strong)"></span><div><b>ข้อความตัวอย่าง/รูปแบบ</b> ใต้ช่องกรอก</div></div>
+    <div class="lg"><span class="sw" style="background:var(--od-ok)"></span><div><b>แถบความคืบหน้า</b> “จำเป็น n/N” ที่แถบเครื่องมือ</div></div>
+  </div>
+
+  <!-- ================= ODOO APP ================= -->
+  <div class="app mode-before" id="app">
+    <div class="navbar">
+      <span class="brand"><span class="logo">A</span> AutoInfo</span>
+      <span class="app-name">Sales</span>
+      <span class="right">
+        <span>＋</span><span>☰</span><span>🔔</span><span>❔</span>
+      </span>
+    </div>
+
+    <div class="breadcrumb">
+      <span>Sales</span><span class="crumb-sep">/</span><span>Customers</span><span class="crumb-sep">/</span><span style="color:var(--od-ink);font-weight:600">ข้อมูลคู่ค้า</span>
+    </div>
+
+    <div class="controlpanel">
+      <button class="btn btn-primary"><span class="ic">💾</span> บันทึก</button>
+      <button class="btn">ยกเลิก</button>
+      <button class="btn">การดำเนินการ</button>
+
+      <span class="progress-chip" id="prog">
+        <span class="ring"></span>
+        <span>จำเป็น <b id="prog-count">5/7</b></span>
+        <span class="warn-badge">เหลือ 2</span>
+      </span>
+    </div>
+
+    <div class="sheet">
+
+      <!-- actionable alert (after only) -->
+      <div class="alert">
+        <span class="a-ic">⚠</span>
+        <div class="a-body">
+          <b>ยังกรอกไม่ครบ 2 ช่องที่ต้องระบุ</b> — เลขประจำตัวผู้เสียภาษี, เงื่อนไขการชำระเงิน<br />
+          <span class="q">กรอกให้ครบแล้วกด “บันทึก” อีกครั้ง · ช่องที่ต้องกรอกทำเครื่องหมาย “•” สีแดงไว้</span>
+        </div>
+      </div>
+
+      <div class="form-title-row">
+        <div class="avatar">บ</div>
+        <div>
+          <p class="form-title">บริษัท ออโต้ อินโฟ จำกัด</p>
+          <p class="form-sub">คู่ค้า · VIP · ยังไม่บันทึก</p>
+        </div>
+      </div>
+
+      <div class="group-title">ข้อมูลทั่วไป</div>
+      <div class="grid-2">
+
+        <div class="field is-req empty">
+          <label class="control-label"><span class="req-mark">•</span> ชื่อ <span class="opt-tag"></span></label>
+          <div class="cell">
+            <span class="bar"></span>
+            <input class="o_input" placeholder="แนะนำ: ระบุชื่อบริษัทหรือบุคคล" />
+            <svg class="status-ic" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#15803D"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p class="helper">ชื่อที่จะแสดงทั้งระบบ <span class="fmt">เช่น: บริษัท Auto Info จำกัด</span></p>
+          </div>
+        </div>
+
+        <div class="field is-req filled">
+          <label class="control-label"><span class="req-mark">•</span> ประเภทคู่ค้า</label>
+          <div class="cell">
+            <span class="bar"></span>
+            <select class="o_input"><option>นิติบุคคล (บริษัท)</option><option>บุคคลธรรมดา</option></select>
+            <svg class="status-ic" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#15803D"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <div class="field is-req empty">
+          <label class="control-label"><span class="req-mark">•</span> เลขประจำตัวผู้เสียภาษี</label>
+          <div class="cell">
+            <span class="bar"></span>
+            <input class="o_input" placeholder="ตัวอย่าง: 0105551234567" />
+            <svg class="status-ic" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#15803D"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p class="helper">ตัวเลข 13 หลัก ไม่มีขีด <span class="fmt">0X-XXX-XXXXX-XX-X</span></p>
+          </div>
+        </div>
+
+        <div class="field is-req filled">
+          <label class="control-label"><span class="req-mark">•</span> สกุลเงิน</label>
+          <div class="cell">
+            <span class="bar"></span>
+            <select class="o_input"><option>THB — บาทไทย</option><option>USD — ดอลลาร์สหรัฐ</option></select>
+            <svg class="status-ic" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="#15803D"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <div class="field is-opt">
+          <label class="control-label">อีเมล <span class="opt-tag">ไม่บังคับ</span></label>
+          <div class="cell">
+            <span class="bar"></span>
+            <input class="o_input" placeholder="แนะนำ: contact@auto-info.co.th" />
+            <p class="helper">ใช้ส่งเอกสาร/ใบกำกับ <span class="fmt">name@domain.com</span></p>
+          </div>
+        </div>
+
+        <div class="field is-opt">
+          <label class="control-label">เบอร์โทรศัพท์ <span class="opt-tag">ไม่บังคับ</span></label>
+          <div class="cell">
+            <span class="bar"></span>
+            <input class="o_input" placeholder="ตัวอย่าง: 02-123-4567" />
+            <p class="helper">รองรับเบอร์ภายใน/ต่อ <span class="fmt">0X-XXX-XXXX</span></p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Notebook -->
+      <div class="notebook">
+        <div class="tabs">
+          <span class="tab active">การเงินและภาษี <span class="tab-dot" title="มีช่องบังคับที่ยังว่าง"></span></span>
+          <span class="tab">ที่อยู่</span>
+          <span class="tab">การขายและผู้ดูแล</span>
+          <span class="tab">หมายเหตุ</span>
+        </div>
+        <div class="tab-pane">
+          <div class="grid-2">
+            <div class="field is-req empty">
+              <label class="control-label"><span class="req-mark">•</span> เงื่อนไขการชำระเงิน</label>
+              <div class="cell">
+                <span class="bar"></span>
+                <select class="o_input"><option value="">— เลือกจากรายการ —</option><option>ชำระทันที</option><option>เครดิต 30 วัน</option></select>
+                <p class="helper">ดึงมาในใบแจ้งหนี้อัตโนมัติ <span class="fmt">เลือกจากรายการ</span></p>
+              </div>
+            </div>
+            <div class="field is-opt">
+              <label class="control-label">เลขผู้เสียภาษีสาขา <span class="opt-tag">ไม่บังคับ</span></label>
+              <div class="cell">
+                <span class="bar"></span>
+                <input class="o_input" placeholder="แนะนำ: 00000 (สำนักงานใหญ่)" />
+                <p class="helper">5 หลัก · 00000 = สำนักงานใหญ่</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chatter -->
+      <div class="chatter">
+        <div class="ch-head"><span>💬</span> บันทึก/กิจกรรม</div>
+        <div class="ch-body">พิมพ์บันทึกความเคลื่อนไหว หรือวางไฟล์แนบได้ที่นี่…</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <div class="notes">
+    <div class="note brand">
+      <h5>1) การแสดงผล — บอกให้รู้ว่าอะไร “ต้อง” กรอก</h5>
+      <p>ช่องบังคับมีจุดแดง “•” นำหน้าป้ายชื่อ และช่องที่ไม่บังคับติดป้าย “ไม่บังคับ” จบปัญหาเดิมที่ป้ายทุกช่องหน้าตาเหมือนกันแยกไม่ออก</p>
+    </div>
+    <div class="note">
+      <h5>2) ความเด่นชัด — เห็นทันทีว่าอะไรยังว่าง</h5>
+      <p>ช่องบังคับที่ว่างเป็นสีเหลืองอำพัน มีแถบด้านซ้าย, กรอกแล้วเปลี่ยนเป็นเขียวพร้อมเครื่องหมายถูก และมีชิป “จำเป็น 5/7” บอกความคืบหน้าบนแถบเครื่องมือ</p>
+    </div>
+    <div class="note ok">
+      <h5>3) ช่วยการกรอก — บอกวิธีกรอกล่วงหน้า</h5>
+      <p>คำใบ้ในช่อง + บรรทัดช่วยใต้ช่องพร้อม “รูปแบบที่ถูกต้อง” และเมื่อกดบันทึกจะขึ้นกล่องเตือนที่บอกว่า ขาดช่องอะไร–ที่ไหน–ต้องทำอย่างไร แล้วเลื่อนไปช่องนั้น</p>
+    </div>
+  </div>
+
+  <p class="footer">OD19 Form UX Mockup · ตัวอย่างบนฟอร์มคู่ค้า (res.partner) · เทียบเฉพาะพฤติกรรม “ช่องที่ต้องกรอก”</p>
+</div>
+
+<script>
+  function setMode(mode){
+    const app = document.getElementById('app');
+    app.classList.toggle('mode-before', mode==='before');
+    app.classList.toggle('mode-after',  mode==='after');
+    document.getElementById('btnBefore').classList.toggle('active', mode==='before');
+    document.getElementById('btnAfter').classList.toggle('active',  mode==='after');
+  }
+</script>
+</body>
+</html>
