@@ -92,6 +92,7 @@
                                    options="{'no_create': True}"
                                    groups="account.group_delivery_invoice_address"/>
                             <field name="project_id"/>
+                            <field name="department_id"/>
                         </group>
                         <group>
                             <field name="instruction_date"/>

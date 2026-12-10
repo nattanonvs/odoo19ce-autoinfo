@@ -3,7 +3,7 @@
 
 {
     "name": "OD19 Delivery Instruction (คำสั่งส่งของ)",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Sales",
     "summary": "Sales delivery instruction (คำสั่งส่งของ) linking sale orders to "
                "inventory execution and billing.",
@@ -21,6 +21,7 @@
         "security/od19_delivery_instruction_security.xml",
         "security/ir.model.access.csv",
         "data/od19_delivery_instruction_data.xml",
+        "views/hr_department_views.xml",
         "views/delivery_instruction_views.xml",
         "views/delivery_instruction_reason_views.xml",
         "views/sale_order_views.xml",

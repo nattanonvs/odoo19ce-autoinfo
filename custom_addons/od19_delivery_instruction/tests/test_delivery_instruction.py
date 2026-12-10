@@ -99,9 +99,36 @@ class TestDeliveryInstruction(TransactionCase):
         self.assertEqual(di.sale_order_id, self.so)
         self.assertEqual(len(di.line_ids), 2)
         self.assertTrue(all(line.qty_instructed > 0 for line in di.line_ids))
-        self.assertTrue(di.name.startswith("DI/"))
+        # The sales order has no project and its salesperson has no employee,
+        # so the shared "GEN" sequence numbers it (DI/GEN/<YY>/#####).
+        self.assertTrue(di.name.startswith("DI/GEN/"))
         self.assertEqual(di.partner_id, self.partner)
         self.assertEqual(di.salesperson_id, self.so.user_id)
+
+    # ------------------------------------------------------------------
+    # 1b. The document number carries the department code
+    # ------------------------------------------------------------------
+    def test_number_uses_department_code(self):
+        department = self.env["hr.department"].create(
+            {"name": "DI Department", "code": "IAT"}
+        )
+        salesperson = self.env["res.users"].create(
+            {
+                "name": "DI Salesperson",
+                "login": "od19_di_salesperson",
+                "email": "od19_di_salesperson@example.com",
+            }
+        )
+        self.env["hr.employee"].create(
+            {
+                "name": "DI Salesperson Employee",
+                "user_id": salesperson.id,
+                "department_id": department.id,
+            }
+        )
+        self.so.user_id = salesperson
+        di = self._new_di(qty_a=1.0)
+        self.assertTrue(di.name.startswith("DI/IAT/"))
 
     # ------------------------------------------------------------------
     # 2. Multiple instructions trace back to the same SO
