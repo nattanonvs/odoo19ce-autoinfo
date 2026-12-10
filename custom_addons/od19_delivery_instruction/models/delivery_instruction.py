@@ -89,6 +89,18 @@ class Od19DeliveryInstruction(models.Model):
         related="sale_order_id.od19_project_id",
         store=True,
     )
+    department_id = fields.Many2one(
+        "hr.department",
+        string="Department",
+        compute="_compute_department_id",
+        store=True,
+        readonly=False,
+        tracking=True,
+        index=True,
+        help="Owning department, taken from the sales order project (falling "
+        "back to the salesperson's department). Drives the department-based "
+        "document number (DI/<DEPT>/<YY>/#####).",
+    )
 
     # ------------------------------------------------------------------
     # Responsibility
@@ -113,8 +125,8 @@ class Od19DeliveryInstruction(models.Model):
     # Delivery / billing instructions
     # ------------------------------------------------------------------
     delivery_contact = fields.Char(string="Delivery Contact")
-    delivery_note = fields.Text(string="Delivery Instruction")
-    billing_note = fields.Text(string="Billing Instruction")
+    delivery_note = fields.Text(string="Delivery Note")
+    billing_note = fields.Text(string="Billing Note")
     remark = fields.Text(string="Remark")
 
     # ------------------------------------------------------------------
@@ -169,6 +181,11 @@ class Od19DeliveryInstruction(models.Model):
         for rec in self:
             rec.partner_shipping_id = rec.sale_order_id.partner_shipping_id
 
+    @api.depends("sale_order_id")
+    def _compute_department_id(self):
+        for rec in self:
+            rec.department_id = rec._od19_sale_order_department(rec.sale_order_id)
+
     @api.depends("line_ids.move_id.picking_id")
     def _compute_picking_ids(self):
         for rec in self:
@@ -193,12 +210,9 @@ class Od19DeliveryInstruction(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             if not vals.get("name") or vals.get("name") == "/":
-                vals["name"] = (
-                    self.env["ir.sequence"].next_by_code(
-                        "od19.delivery.instruction"
-                    )
-                    or "/"
-                )
+                department = self._od19_department_from_vals(vals)
+                sequence = self._od19_get_instruction_sequence(department)
+                vals["name"] = (sequence.next_by_id() if sequence else False) or "/"
         return super().create(vals_list)
 
     def write(self, vals):
@@ -230,6 +244,69 @@ class Od19DeliveryInstruction(models.Model):
     # ------------------------------------------------------------------
     # Helpers
     # ------------------------------------------------------------------
+    @api.model
+    def _od19_sale_order_department(self, sale_order):
+        """Owning department of a sales order (project first, then salesperson)."""
+        department = self.env["hr.department"]
+        if not sale_order:
+            return department
+        project = sale_order.od19_project_id
+        if project and project.od19_department_id:
+            return project.od19_department_id
+        employee = sale_order.user_id.employee_id
+        return employee.department_id if employee else department
+
+    @api.model
+    def _od19_department_from_vals(self, vals):
+        """Resolve the department that should number a new instruction."""
+        if vals.get("department_id"):
+            return self.env["hr.department"].browse(vals["department_id"]).exists()
+        sale_order = self.env["sale.order"]
+        if vals.get("sale_order_id"):
+            sale_order = self.env["sale.order"].browse(vals["sale_order_id"]).exists()
+        return self._od19_sale_order_department(sale_order)
+
+    @api.model
+    def _od19_get_instruction_sequence(self, department):
+        """Return the sequence that numbers a Delivery Instruction.
+
+        Preference order: the department's configured sequence, then a
+        department-code sequence (``DI/<CODE>/%(y)s/``), then the shared
+        general sequence (``DI/GEN/%(y)s/``). A department-code sequence is
+        created and linked on first use.
+        """
+        if department and department.od19_di_sequence_id:
+            return department.od19_di_sequence_id
+        sequence_model = self.env["ir.sequence"].sudo()
+        code = "od19.delivery.instruction"
+        prefix = "DI/GEN/%(y)s/"
+        name = "Delivery Instruction (General)"
+        if department and department.code:
+            dept_code = department.code.strip().upper()
+            code = "od19.delivery.instruction.%s" % dept_code
+            prefix = "DI/%s/%%(y)s/" % dept_code
+            name = "Delivery Instruction %s" % dept_code
+        sequence = sequence_model.search([("code", "=", code)], limit=1)
+        if sequence:
+            # The general sequence ships in a ``noupdate`` data file, so an
+            # already-installed database keeps the old prefix unless we realign
+            # it here.
+            if sequence.prefix != prefix:
+                sequence.write({"prefix": prefix, "name": name})
+        else:
+            sequence = sequence_model.create(
+                {
+                    "name": name,
+                    "code": code,
+                    "prefix": prefix,
+                    "padding": 5,
+                    "company_id": False,
+                }
+            )
+        if department and not department.od19_di_sequence_id:
+            department.sudo().write({"od19_di_sequence_id": sequence.id})
+        return sequence
+
     def _od19_active_lines(self):
         self.ensure_one()
         return self.line_ids.filtered(lambda l: l.qty_instructed > 0)

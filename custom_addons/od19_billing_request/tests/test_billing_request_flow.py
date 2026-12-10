@@ -70,7 +70,7 @@ class TestBillingRequestFlow(TransactionCase):
             request.action_submit()
         message = str(ctx.exception)
         self.assertIn("Cannot submit this request", message)
-        self.assertIn("Lines / รายการ is missing", message)
+        self.assertIn("Lines is missing", message)
         self.assertIn("Billing Request", message)
         self.assertIn("try again", message)
 
@@ -92,7 +92,7 @@ class TestBillingRequestFlow(TransactionCase):
             request.action_create_invoice()
         message = str(ctx.exception)
         self.assertIn("Cannot create the document", message)
-        self.assertIn("Partner / คู่ค้า is missing", message)
+        self.assertIn("Partner is missing", message)
         self.assertIn("Billing Request", message)
         self.assertIn("try again", message)
 
@@ -107,6 +107,6 @@ class TestBillingRequestFlow(TransactionCase):
         message = str(ctx.exception)
         self.assertIn("Cannot create the document", message)
         self.assertIn("required fields are missing", message)
-        self.assertIn("Lines / รายการ is missing", message)
-        self.assertIn("Partner / คู่ค้า is missing", message)
+        self.assertIn("Lines is missing", message)
+        self.assertIn("Partner is missing", message)
         self.assertIn("go to", message)
