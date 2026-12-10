@@ -3,7 +3,7 @@
 ## Control Metadata
 - Child spec ID: W6-DASH-PHASE3
 - Wave: Cross-cutting reporting track (labeled Wave 6 — Internal Operations; outside the Wave 0–5 domain roadmap) — เฟส 3 ต่อจาก W6-DASH-PHASE2
-- Status: Draft — authored 2026-10-22; ยังไม่ implement
+- Status: Implemented — authored 2026-10-22; implemented (ตรวจสอบซอร์สโค้ดบนดิสก์ยืนยัน 2026-12-08)
 - Owner: Business owner (reporting consumer)
 - Reviewer: Technical supervisor
 - Approvers: Business owner; Technical supervisor
@@ -43,6 +43,22 @@ Seed ที่ตรวจจาก DB จริง:
 
 พร้อม data source `od19.report.after.sales.*` ครบ 6 ตัว (ticket / warranty claim / service card / product return / qc inspection / csat period)
 
+### สถานะการ implement (ตรวจสอบซอร์สโค้ดบนดิสก์ 2026-12-08)
+
+| ขอบเขต | สถานะ | หลักฐานบนดิสก์ |
+|---|---|---|
+| §2.1 `check_access()` cleanup | **Implemented** | `od19_dashboard/models/dashboard.py` + `dashboard_rule.py` — ทั้งโมดูลใช้ `Model.check_access(operation)` (11 จุด) ไม่มี `check_access_rights()`/`check_access_rule()` เหลือ |
+| §2.2 ปิด verify After-Sales | **Implemented** | เทสต์ผ่านบน `odoo19_pdev` (2026-10-22, clean load); re-run 2026-12-07 พบ 2 data-dependent failures (test isolation) → harden 2026-12-08 (scope ตาม company ที่สร้าง) → **0 failed** — ดู §7 |
+| §3 บอร์ด D1 Finance | **Implemented** | `od19_accounting_reporting/data/finance_control_dashboard_data.xml` — 3 sources (account.move.line / account.cheque / petty.cash.transaction) + 12 widgets + action + menu |
+| §3 บอร์ด D2 Logistics | **Implemented** | `od19_inventory_reporting/data/logistics_dashboard_data.xml` — 2 sources (stock.request.order / stock.landed.cost) + reuse `stock.picking` + 12 widgets + action + menu |
+| §3 บอร์ด D3 HR Attendance | **Implemented** | `od19_hr_attendance_zkteco/data/hr_attendance_dashboard_data.xml` — 2 sources (hr.attendance / hr.leave) + 12 widgets + action + menu |
+| §4 P1/P2 presentation polish | Implemented | grid_w/grid_h + chart type คงที่ต่อ KPI (trend → line, composition → pie, comparison → bar) ทุกบอร์ด |
+| §4 P3 real-time streaming | Deferred | คงเป็น deferred ตาม §4 |
+| §5 doc sync | Implemented | blueprint + kpi baseline Deferred Topics ระบุ W6-DASH-PHASE3; matrix + spec-index อัปเดตสถานะ |
+| §8 version | ไม่ต้อง bump `od19_dashboard` | บอร์ด D1–D3 เป็น data records ในโมดูลรายโดเมน (คนละเวอร์ชัน) ไม่ได้อยู่ใน `od19_dashboard` ⇒ ไม่มี schema/record change ใน `od19_dashboard` |
+
+> **หมายเหตุ:** ชื่อโมเดลในตาราง §3 (ด้านล่าง) บางชื่อไม่ตรงกับของจริงบนดิสก์ — ใช้ `account.cheque` (ไม่ใช่ `od19.cheque`) และ `petty.cash.transaction` สำหรับ petty cash
+
 ## 1. ขอบเขต
 
 ### ในขอบเขต (เฟส 3)
@@ -80,7 +96,8 @@ Odoo 19 รวม `check_access_rights(operation)` และ `check_access_rule(
 
 ### 2.2 ปิดงาน verify After-Sales Dashboard
 
-- เทสต์ 8 ตัวของ `od19_after_sales_reporting` ผ่านบน `odoo19_pdev` (2026-10-22)
+- เทสต์ของ `od19_after_sales_reporting` ผ่านบน `odoo19_pdev` (2026-10-22, clean load)
+- re-run 2026-12-07 บน `odoo19_pdev` ที่มีข้อมูลจริง พบ **2 failed** (test isolation — เทสต์นับ record แบบ global แต่ DB มีข้อมูลเดิม) — ไม่ใช่ regression ของโค้ด; **harden 2026-12-08** ให้ 2 เทสต์ scope ด้วย `company_id` ของ company ที่สร้างในเทสต์ แล้ว re-run **0 failed**; รายละเอียดใน §7
 - ตรวจ seed จาก DB จริง: After-Sales Service Dashboard (17 widgets) + 6 sources ครบ
 - อัปเดต [wave-3 spec L52](../specs/2026-10-21-odoo19-enterprise-wave-3-sales-services-after-sales.md#L52) และ L241 จาก "ยังต้อง verify บน `odoo19_pdev`" เป็น "verified 2026-10-22"
 - **ยังเหลือ (ต้องตัดสินใจ §6):** visual/browser check จริง — ผูกกับข้อ O1
@@ -105,25 +122,25 @@ Odoo 19 รวม `check_access_rights(operation)` และ `check_access_rule(
 
 | # | รายการ | แนวทางในเฟส 3 |
 |---|---|---|
-| P1 | Final screen layout / wireframe polish | จัด grid/ขนาด widget ให้ตรงลำดับความสำคัญของแต่ละ role; จำกัดจำนวน signal ต่อบอร์ด |
-| P2 | Exact chart selection | กำหนด chart type คงที่ต่อชนิด KPI (trend → line, composition → pie, comparison → bar) |
+| P1 | Final screen layout / wireframe polish | **Implemented** — จัด grid/ขนาด widget ต่อบอร์ดแล้ว (D1/D2/D3 ใช้ grid_w/grid_h ตามลำดับความสำคัญ) |
+| P2 | Exact chart selection | **Implemented** — chart type คงที่ต่อชนิด KPI (trend → line, composition → pie, comparison → bar) ทุกบอร์ด |
 | P3 | Real-time streaming behavior | **คงเป็น deferred** — บอร์ดปัจจุบัน refresh ตามการเปิดหน้า; real-time streaming ต้องมี websocket/bus เพิ่ม ซึ่งขัดหลัก Low-resource ⇒ ไม่ทำในเฟส 3 |
 | P4 | Permission model ของ dashboard access | **ปิดแล้ว** — เฟส 2 เพิ่ม record rules ใน `security/dashboard_security.xml` ⇒ ปรับเอกสาร (§5) |
 
 ## 5. Doc sync
 
-- `role-based-dashboard-blueprint.md` — Deferred Topics: ตัด "Permission model implementation for dashboard access" ออก (implemented ในเฟส 2); ระบุ P3 (real-time) คงเป็น deferred
-- `kpi-reporting-baseline.md` — Deferred Topics: "Final dashboard UI implementation" ให้ชี้มาที่เฟส 3; "Full metric dictionary" เปลี่ยนเป็นรายโดเมน (§3)
-- `domain-wave-matrix.md` / `domain-spec-index.md` — เพิ่มแถว `W6-DASH-PHASE3` สถานะ Draft
-- `wave-3 spec` — ปิด L52/L241 ตาม §2.2
+- `role-based-dashboard-blueprint.md` — Deferred Topics: ตัด "Permission model implementation for dashboard access" ออก (implemented ในเฟส 2); ระบุ P3 (real-time) คงเป็น deferred — **ทำแล้ว**
+- `kpi-reporting-baseline.md` — Deferred Topics: "Final dashboard UI implementation" ให้ชี้มาที่เฟส 3; "Full metric dictionary" เปลี่ยนเป็นรายโดเมน (§3) — **ทำแล้ว**
+- `domain-wave-matrix.md` / `domain-spec-index.md` — แถว `W6-DASH-PHASE3` สถานะ **Implemented** — **ทำแล้ว**
+- `wave-3 spec` — ปิด L52/L241 ตาม §2.2 — **ทำแล้ว**
 
 ## 6. Open Decisions (ต้องให้เจ้าของงานตัดสิน)
 
-| # | คำถาม | ทางเลือก |
-|---|---|---|
-| O1 | visual/browser check ของ After-Sales Dashboard | (ก) ตรวจผ่าน DB + เทสต์เท่านั้น (ทำแล้ว) / (ข) เปิด server แล้วตรวจผ่านเบราว์เซอร์จริงด้วย Chrome DevTools |
-| O2 | ขอบเขตบอร์ดรายโดเมน | (ก) ทำทั้ง D1–D3 ในเฟส 3 / (ข) ทำ D1 (finance) ก่อน แล้วค่อย D2/D3 ตาม wave |
-| O3 | Circular dependency warning (dashboard ถาวร) | (ก) คง fail-soft + เขียน log ระดับ debug แทน warning เพื่อลด noise / (ข) คง warning ไว้ |
+| # | คำถาม | ทางเลือก | ผลตัดสิน |
+|---|---|---|---|
+| O1 | visual/browser check ของ After-Sales Dashboard | (ก) ตรวจผ่าน DB + เทสต์เท่านั้น (ทำแล้ว) / (ข) เปิด server แล้วตรวจผ่านเบราว์เซอร์จริงด้วย Chrome DevTools | **(ก)** — ตรวจผ่าน DB + เทสต์ (8 tests ผ่าน 2026-10-22); browser check ยังเป็น optional |
+| O2 | ขอบเขตบอร์ดรายโดเมน | (ก) ทำทั้ง D1–D3 ในเฟส 3 / (ข) ทำ D1 (finance) ก่อน แล้วค่อย D2/D3 ตาม wave | **(ก)** — ทำครบทั้ง D1/D2/D3 (มีอยู่จริงบนดิสก์ทั้งสามบอร์ด) |
+| O3 | Circular dependency warning (dashboard ถาวร) | (ก) คง fail-soft + เขียน log ระดับ debug แทน warning เพื่อลด noise / (ข) คง warning ไว้ | คง fail-soft ตามเดิม (ไม่เปลี่ยนในเฟสนี้) |
 
 ## 7. การทดสอบ (Verification plan)
 
@@ -140,7 +157,39 @@ Odoo 19 รวม `check_access_rights(operation)` และ `check_access_rule(
 3. ตรวจ seed ของบอร์ดใหม่ (D1–D3) ด้วย query `od19_dashboard` + `od19_dashboard_source` ให้ widget/source ครบ
 4. ตรวจว่า widget ทุกตัวบนบอร์ดใหม่ประเมินค่าได้จริง (ไม่ขึ้น "no access" / "source not installed")
 
+### ผลรันจริง — ปิด §7
+
+**รอบที่ 1 (2026-12-07, `odoo19_pdev` — DB มีข้อมูลจริง):**
+
+```
+odoo.tests.stats: od19_after_sales_reporting: 8 tests 1.30s
+odoo.tests.stats: od19_dashboard: 159 tests 7.02s
+odoo.tests.result: 2 failed, 0 error(s) of 141 tests when loading database 'odoo19_pdev'
+```
+
+**รอบที่ 2 (2026-12-08, หลัง harden 2 เทสต์ — รัน gate เดิมจาก §7.1 บน `odoo19_pdev`):**
+
+```
+odoo.tests.stats: od19_after_sales_reporting: 8 tests 4.59s 4966 queries
+odoo.tests.stats: od19_dashboard: 159 tests 5.81s 2304 queries
+odoo.tests.result: 0 failed, 0 error(s) of 141 tests when loading database 'odoo19_pdev'
+```
+
+| เกณฑ์ | ผล | หมายเหตุ |
+|---|---|---|
+| §2.1 — ไม่มี `DeprecationWarning` ของ `check_access_rights/check_access_rule` | **ผ่าน** | grep ทั้ง log ไม่พบทั้งสองคำ |
+| `od19_dashboard` เทสต์ | **159 tests, 0 failed** | ผ่านทั้งหมด |
+| `od19_after_sales_reporting` เทสต์ | **0 failed (2026-12-08)** | 2026-12-07 พบ 2 failed จาก **test isolation**: เทสต์นับ record แบบ global แต่ DB มีข้อมูลเดิม (13 warranty claims `state=done`; 14 QC inspections `incoming`) ⇒ เทสต์ที่คาด `== 1` ได้ `14`/`15` (`test_warranty_kpi_counts_claims_and_turnaround`, `test_qc_kpi_reports_pass_rate_and_nonconformities`); harden 2026-12-08 ให้ 2 เทสต์ scope ด้วย `company_id` ของ company ที่สร้างในเทสต์ → `0 failed` (ไม่ใช่ regression) |
+| §7.3 seed บอร์ด D1–D3 | **ผ่าน** | DB มี Finance Control Board (#104) / Logistics Board (#105) / HR Attendance Board (#93) ละ 12 widgets; source 15–21 ลงทะเบียนครบ (hr.attendance, hr.leave, account.move.line, account.cheque, petty.cash.transaction, stock.request.order, stock.landed.cost) |
+| §7.4 widget ประเมินค่าได้ | ผ่านเชิงโครงสร้าง | widget ทุกตัวอ้าง source ที่ลงทะเบียนแล้ว (ไม่เกิด "source not installed") |
+
+> **ข้อสังเกต (env) — แก้แล้ว 2026-12-08:** 2 เทสต์ที่ fail ผ่านบน clean load (2026-10-22) และพังเฉพาะบน DB ที่มีข้อมูลจริง — เป็นปัญหาที่ตัวเทสต์ (ไม่ scope ตาม record ที่สร้าง) ไม่ใช่ตัว engine ของ dashboard; harden โดยเพิ่ม `company_id` ของ company ที่สร้างในเทสต์เข้าใน search domain (report views จัดกลุ่มตาม `company_id` อยู่แล้ว จึงใช้แยก scope ได้) → เทสต์ผ่านบน DB ที่มีข้อมูล
+
 ## 8. Version / Migration
 
 - งาน §2.1 เป็น code-only ⇒ **ไม่ต้อง** bump version เฉพาะกรณีนี้
-- ถ้ามี §3 (บอร์ดใหม่เป็น data records) ⇒ bump `19.0.3.0.0` → `19.0.4.0.0` และเพิ่ม `migrations/19.0.4.0.0/post-migrate.py` เฉพาะเมื่อมีการย้าย/rename record
+- บอร์ด §3 ถูกส่งมอบเป็น data records ใน **โมดูลรายโดเมน** ไม่ใช่ใน `od19_dashboard`:
+  - `od19_accounting_reporting` (v`19.0.2.3.0`) — Finance Control Board
+  - `od19_inventory_reporting` (v`19.0.2.0.0`) — Logistics Board
+  - `od19_hr_attendance_zkteco` (v`19.0.2.0.0`) — HR Attendance Board
+  ⇒ **ไม่ต้อง bump `od19_dashboard`** (`19.0.3.0.0` คงเดิม) และ **ไม่ต้องมี migration script** เพราะไม่มี schema change และไม่มีการย้าย/rename record ใน `od19_dashboard` (บอร์ดใหม่ทั้งหมดถูกสร้างผ่านไฟล์ data ของโมดูลตัวเอง)

@@ -198,6 +198,7 @@
       - **deploy (byte-identical):** fix `od19_reporting_jasper` 4 ไฟล์ SHA256 ตรง dev↔release — `jrxml/ar_ap_aging_report.jrxml` · `jrxml/ar_ap_card_report.jrxml` · `wizard/ar_ap_aging.py` · `wizard/ar_ap_card_report.py` (manifest `19.0.1.5.0`)
       - **restart/verify `8070`:** addons โหลดจาก release เท่านั้น · release fix (2026-11-30) ใหม่กว่า process (start 2026-12-01 17:26) ⇒ โหลด fix แล้ว · port `LISTENING` · `/web/login`=303 · `/web/database/selector`=200 · log 400 บรรทัดล่าสุด ERROR/CRITICAL/Traceback = 0 · `od19_reporting_jasper` state=installed
       - **commit:** `ed9d53f4f15` (fix jasper: ใช้ boolean `rp.customer`/`rp.supplier` แทน rank) — อยู่บน HEAD + origin · working tree clean (ไม่มีไฟล์ค้าง commit)
+      - **commit (release worktree · A1 · 2026-12-02):** `d2e700af709` บน `feature/od19_reporting_jasper-report-fixes` @ `C:\odoo-dev\od19_release` — 10 ไฟล์ (+533/−14 · 8 M + 2 A) `git add` เจาะจงราย path (ห้าม `-A`) · `git diff --cached 020bfc7a2db` = ว่าง ⇒ ไบต์ตรง dev-HEAD · jasper tree clean · 8070 LISTENING/`/web/login`=200 · ledger + entry ใหม่ domain `od19_reporting_jasper`
 - [x] 6.3 รวบรวม **โค้ด** (สคริปต์ pipeline ที่แก้/เพิ่ม) + **รายงาน** (parity xlsx + สรุป)
       - **โค้ด (committed · `migration/` tracked 111 ไฟล์ · `git status migration` clean):**
         - replicate หลัก (`migration/simulate/`): `sim_replicate_gl15.py` · `sim_replicate_recon15.py` · `sim_replicate_sale_purchase15.py` · `sim_replicate_stock_asset15.py` · `sim_report_parity.py` · `sim_daily_sales.py` · `sim_diag_diff.py`
