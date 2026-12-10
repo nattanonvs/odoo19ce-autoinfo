@@ -14,6 +14,11 @@ msgid "Employee Expenses (Legacy)"
 msgstr "รายจ่ายพนักงาน (Legacy)"
 
 #. module: od19_hr_expense_claim
+#: model:ir.ui.menu,name:hr_expense.menu_hr_expense_root
+msgid "Expenses"
+msgstr "ค่าใช้จ่าย"
+
+#. module: od19_hr_expense_claim
 #: code:addons/od19_hr_expense_claim/models/od19_expense_claim.py:0
 msgid "An advance/employee receivable account is required"
 msgstr "ต้องระบุบัญชีเงินทดรอง/ลูกหนี้พนักงาน"
