@@ -77,12 +77,26 @@ class ArApBillingSummaryWizard(models.TransientModel):
         groups = self.env["od19.ar.ap.billing.summary"]._read_group(
             self._prepare_domain(),
             GROUPBY_BY_GRANULARITY[self.granularity],
-            ["amount_total:sum", "amount_invoiced:sum", "amount_to_invoice:sum", "__count"],
+            [
+                "amount_total:sum",
+                "amount_invoiced:sum",
+                "amount_paid:sum",
+                "amount_unpaid:sum",
+                "amount_to_invoice:sum",
+                "__count",
+            ],
         )
         Line = self.env["od19.ar.ap.billing.summary.wizard.line"]
         for sequence, group in enumerate(groups, start=1):
             document_type, key = group[0], group[1]
-            amount_total, amount_invoiced, amount_to_invoice, count = group[2:]
+            (
+                amount_total,
+                amount_invoiced,
+                amount_paid,
+                amount_unpaid,
+                amount_to_invoice,
+                count,
+            ) = group[2:]
             partner = key if self.granularity == "partner" and key else False
             Line.create({
                 "wizard_id": self.id,
@@ -92,6 +106,8 @@ class ArApBillingSummaryWizard(models.TransientModel):
                 "partner_id": partner.id if partner else False,
                 "amount_total": amount_total,
                 "amount_invoiced": amount_invoiced,
+                "amount_paid": amount_paid,
+                "amount_unpaid": amount_unpaid,
                 "amount_to_invoice": amount_to_invoice,
                 "document_count": count,
             })
@@ -117,5 +133,7 @@ class ArApBillingSummaryWizardLine(models.TransientModel):
     partner_id = fields.Many2one("res.partner", readonly=True)
     amount_total = fields.Float(string="Order Total", readonly=True)
     amount_invoiced = fields.Float(string="Invoiced / Billed", readonly=True)
+    amount_paid = fields.Float(string="Paid", readonly=True)
+    amount_unpaid = fields.Float(string="Unpaid", readonly=True)
     amount_to_invoice = fields.Float(string="Un-invoiced / Un-billed", readonly=True)
     document_count = fields.Integer(string="Documents", readonly=True)

@@ -1,6 +1,6 @@
 {
     "name": "OD19 AR / AP Billing Summary",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "author": "TRAE",
     "summary": "Compare billable sale and purchase amounts in one place",
     "depends": [
