@@ -12,7 +12,7 @@
             <div class="od19-cn-wrap" t-if="od19_customer_notices">
                 <h5 class="od19-cn-title">
                     <i class="fa fa-bullhorn me-2" aria-hidden="true"/>
-                    <span>ประกาศสำหรับลูกค้า</span>
+                    <span>Notices for Customers</span>
                     <span class="od19-cn-title-en">Customer Notices</span>
                 </h5>
                 <div class="row g-3">
@@ -29,7 +29,7 @@
                                 <div class="od19-cn-body mt-2" t-out="notice.body"/>
                                 <t t-if="notice.website_url">
                                     <a class="od19-cn-link" t-att-href="notice.website_url"
-                                       t-att-title="notice.name">รายละเอียดเพิ่มเติม →</a>
+                                       t-att-title="notice.name">More details →</a>
                                 </t>
                             </div>
                         </div>
