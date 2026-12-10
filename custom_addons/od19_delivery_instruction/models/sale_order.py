@@ -30,6 +30,16 @@ class SaleOrder(models.Model):
         string="Delivery Status",
         compute="_compute_od19_delivery_summary",
     )
+    od19_delivery_ordered_qty = fields.Float(
+        string="Ordered to Deliver",
+        compute="_compute_od19_delivery_qty",
+        digits="Product Unit of Measure",
+    )
+    od19_delivery_done_qty = fields.Float(
+        string="Delivered",
+        compute="_compute_od19_delivery_qty",
+        digits="Product Unit of Measure",
+    )
 
     @api.depends(
         "od19_delivery_instruction_ids",
@@ -52,6 +62,29 @@ class SaleOrder(models.Model):
                 order.od19_delivery_summary_state = "draft"
             else:
                 order.od19_delivery_summary_state = "in_progress"
+
+    @api.depends(
+        "order_line.product_uom_qty",
+        "order_line.qty_delivered",
+        "order_line.is_storable",
+        "order_line.display_type",
+    )
+    def _compute_od19_delivery_qty(self):
+        for order in self:
+            lines = order.order_line.filtered(
+                lambda line: not line.display_type and line.is_storable
+            )
+            order.od19_delivery_ordered_qty = sum(lines.mapped("product_uom_qty"))
+            order.od19_delivery_done_qty = sum(lines.mapped("qty_delivered"))
+
+    def action_od19_delivery_smart(self):
+        """ปุ่มฉลาด: เปิดคำสั่งส่งของตามสถานะปัจจุบัน (เรียกจากปุ่มบนฟอร์ม SO)."""
+        self.ensure_one()
+        if self.od19_delivery_instruction_count:
+            return self.action_od19_view_delivery_instructions()
+        if self.state == "sale":
+            return self.action_od19_create_delivery_instruction()
+        return self.action_od19_view_delivery_instructions()
 
     def action_od19_create_delivery_instruction(self):
         """Create a draft Delivery Instruction pre-filled with the remaining lines."""

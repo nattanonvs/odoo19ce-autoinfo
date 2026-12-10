@@ -27,6 +27,13 @@
         "views/stock_picking_views.xml",
         "views/delivery_instruction_menus.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "od19_delivery_instruction/static/src/js/od19_delivery_button.js",
+            "od19_delivery_instruction/static/src/xml/od19_delivery_button.xml",
+            "od19_delivery_instruction/static/src/scss/od19_delivery_button.scss",
+        ],
+    },
     "installable": True,
     "application": False,
     "auto_install": False,

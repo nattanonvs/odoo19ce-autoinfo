@@ -9,11 +9,10 @@
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button class="oe_stat_button" type="object"
-                        name="action_od19_view_delivery_instructions"
-                        icon="fa-truck"
-                        invisible="od19_delivery_instruction_count == 0">
-                    <field name="od19_delivery_instruction_count"
-                           widget="statinfo" string="Delivery"/>
+                        name="action_od19_delivery_smart"
+                        invisible="od19_delivery_instruction_count == 0 and state != 'sale'">
+                    <field name="od19_delivery_summary_state"
+                           widget="od19_delivery_button"/>
                 </button>
             </xpath>
             <xpath expr="//notebook" position="inside">

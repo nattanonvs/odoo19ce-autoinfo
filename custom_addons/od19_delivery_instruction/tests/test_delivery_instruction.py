@@ -277,3 +277,32 @@ class TestDeliveryInstruction(TransactionCase):
         di.action_reset_draft()
         self.assertEqual(di.state, "draft")
         self.assertFalse(di.cancel_reason)
+
+    # ------------------------------------------------------------------
+    # 12. Smart button: progress quantities
+    # ------------------------------------------------------------------
+    def test_delivery_progress_qty(self):
+        self.assertEqual(self.so.od19_delivery_ordered_qty, 15.0)
+        self.assertEqual(self.so.od19_delivery_done_qty, 0.0)
+
+    # ------------------------------------------------------------------
+    # 13. Smart button: dispatches to create when nothing instructed yet
+    # ------------------------------------------------------------------
+    def test_smart_action_creates_when_no_instruction(self):
+        self.assertEqual(self.so.od19_delivery_instruction_count, 0)
+        action = self.so.action_od19_delivery_smart()
+        self.assertEqual(action["res_model"], "od19.delivery.instruction")
+        self.assertTrue(action.get("res_id"))
+        di = self.env["od19.delivery.instruction"].browse(action["res_id"])
+        self.assertEqual(di.sale_order_id, self.so)
+
+    # ------------------------------------------------------------------
+    # 14. Smart button: dispatches to the list once an instruction exists
+    # ------------------------------------------------------------------
+    def test_smart_action_views_when_instruction_exists(self):
+        self._new_di(qty_a=3.0)
+        action = self.so.action_od19_delivery_smart()
+        self.assertEqual(action["res_model"], "od19.delivery.instruction")
+        self.assertEqual(action["view_mode"], "list,form")
+        self.assertFalse(action.get("res_id"))
+        self.assertEqual(action["domain"], [("sale_order_id", "=", self.so.id)])
