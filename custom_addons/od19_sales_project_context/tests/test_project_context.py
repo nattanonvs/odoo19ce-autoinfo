@@ -116,6 +116,8 @@ class TestProjectContext(TransactionCase):
         self.assertEqual(order.od19_project_owner_id, self.owner)
 
     def test_onchange_project_fills_core_project_field(self):
+        """Selecting a Linked Project must carry the same project into the core
+        billable project_id field shown in the "Other Info" tab."""
         project = self._create_project("Other Info Project", owner=self.owner)
         order = self.env["sale.order"].new(
             {
@@ -270,6 +272,15 @@ class TestProjectContext(TransactionCase):
         self.assertIn('name="od19_project_id"', arch)
         self.assertIn('name="od19_job_no"', arch)
         self.assertNotIn('name="project_id"', arch)
+
+    def test_form_header_shows_name_and_job_no_apart(self):
+        """The header "Customer Project" shows the project name only (via the
+        od19_project_name_only context key) while the job number is a separate
+        read-only field, so "(Job No) Name" is not duplicated across the form.
+        """
+        arch = self.env.ref("sale.view_order_form").get_combined_arch()
+        self.assertIn("od19_project_name_only", arch)
+        self.assertIn('name="od19_job_no"', arch)
 
     def test_order_found_by_project_job_number(self):
         """Regression for the empty-list bug: filtering the "Project" card
