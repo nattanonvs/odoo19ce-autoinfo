@@ -142,7 +142,7 @@ class Od19AccountVatClearWizard(models.TransientModel):
     def _od19_create_settlement_move(self):
         """Clear output/input VAT and transfer the net to payable/refundable."""
         self.ensure_one()
-        reference = self.env._("VAT Clearing (ภ.พ.30)")
+        reference = self.env._("VAT Clearing (ภ.พ.30)")  # od19-i18n-allow: E1 official form code (ภ.พ.30)
         line_commands = []
         for account in self.output_vat_account_ids:
             amount = -self._od19_account_open_balance(account)

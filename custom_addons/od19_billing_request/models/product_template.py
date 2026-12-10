@@ -24,7 +24,7 @@ class ProductTemplate(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Billing Requests / คำขอเปิดบิล"),
+            "name": _("Billing Requests"),
             "res_model": "od19.billing.request",
             "view_mode": "list,kanban,form",
             "domain": [("line_ids.product_id", "in", self.product_variant_ids.ids)],

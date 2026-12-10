@@ -22,19 +22,19 @@ class Od19IsoPrintIssueWizard(models.TransientModel):
     _description = "ISO Print Copy Issue Wizard"
 
     action_type = fields.Selection(
-        ACTION_TYPE, string="การดำเนินการ", default=ACTION_ISSUE, required=True
+        ACTION_TYPE, string="Action", default=ACTION_ISSUE, required=True
     )
     copy_ids = fields.Many2many(
         "od19.iso.print.copy",
-        string="สำเนา",
+        string="Copy",
         default=lambda self: self._default_copy_ids(),
     )
-    holder_id = fields.Many2one("res.users", string="ผู้ถือครอง (ภายใน)")
-    holder_name = fields.Char(string="ชื่อผู้ถือครอง (ภายนอก)")
-    holder_dept_id = fields.Many2one("hr.department", string="แผนกผู้ถือครอง")
-    issue_date = fields.Date(string="วันจ่ายสำเนา", default=fields.Date.today)
-    return_due_date = fields.Date(string="กำหนดคืน")
-    reason = fields.Text(string="เหตุผล (เปลี่ยนฉบับ)")
+    holder_id = fields.Many2one("res.users", string="Holder (Internal)")
+    holder_name = fields.Char(string="Holder Name (External)")
+    holder_dept_id = fields.Many2one("hr.department", string="Owning Department")
+    issue_date = fields.Date(string="Copy Issue Date", default=fields.Date.today)
+    return_due_date = fields.Date(string="Return Due Date")
+    reason = fields.Text(string="Reason (Version Change)")
 
     def _default_copy_ids(self):
         active_ids = self.env.context.get("active_ids")

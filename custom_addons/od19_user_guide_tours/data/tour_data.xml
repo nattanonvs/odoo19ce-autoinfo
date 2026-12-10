@@ -769,7 +769,7 @@
 
     <!--
         Remaining OD19 applications / sub-menus that had no guide yet:
-        the Document Hub application (ศูนย์เอกสาร) and two sub-menus living
+        the Document Hub application and two sub-menus living
         inside other applications (ISO DAR under ISO Management, Recognition
         under Employees). Sub-menu guides stay reachable from the User Guide
         menu or /odoo?tour=<name>.

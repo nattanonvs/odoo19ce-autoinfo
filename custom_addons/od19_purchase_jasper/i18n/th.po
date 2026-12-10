@@ -1,0 +1,34 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_purchase_jasper
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_purchase_jasper
+#: code:addons/od19_purchase_jasper/wizard/po_purchase_request_form.py:0
+msgid "Print the preparer, reviewer and approver names in the signature block"
+msgstr "พิมพ์ชื่อผู้จัดทำ / ผู้ตรวจสอบ / ผู้อนุมัติ ในช่องลงนาม"
+
+#. module: od19_purchase_jasper
+#: code:addons/od19_purchase_jasper/wizard/po_purchase_request_form.py:0
+msgid "AD = Christian Era\nBE = Buddhist Era"
+msgstr "AD = คริสตศักราช\nBE = พุทธศักราช"
+#. module: od19_purchase_jasper
+#: code:addons/od19_purchase_jasper/wizard/purchase_order_outstanding_report.py:0
+msgid "Print product image on each line"
+msgstr "พิมพ์รูปสินค้าในแต่ละบรรทัด"
+#. module: od19_purchase_jasper
+#: code:addons/od19_purchase_jasper/wizard/po_purchase_request_form.py:0
+msgid "Print the employee signature image in the signature field"
+msgstr "พิมพ์รูปลายเซ็นพนักงานในช่องลงนาม"

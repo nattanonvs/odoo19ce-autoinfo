@@ -36,7 +36,7 @@
                             404
                         </h1>
                         <h2 class="od19-404-title h3 mb-3" style="color: #374151;">
-                            หน้าที่คุณค้นหาไม่พบ
+                            Page Not Found
                         </h2>
                         <p class="od19-404-subtitle mb-4" style="color: #6b7280; font-size: 1.05rem;">
                             The page you are looking for might have been removed, had its name
@@ -44,10 +44,10 @@
                         </p>
                         <div class="od19-404-actions d-flex justify-content-center gap-3 flex-wrap">
                             <a href="/" class="btn btn-primary" style="background-color: #9E2424; border-color: #9E2424;">
-                                <i class="fa fa-home me-1"/> กลับหน้าแรก / Go Home
+                                <i class="fa fa-home me-1"/> Go Home
                             </a>
                             <a href="/contactus" class="btn btn-outline-secondary">
-                                <i class="fa fa-envelope me-1"/> ติดต่อเรา / Contact Us
+                                <i class="fa fa-envelope me-1"/> Contact Us
                             </a>
                         </div>
                         <hr class="my-5" style="border-top-color: #e5e7eb;"/>

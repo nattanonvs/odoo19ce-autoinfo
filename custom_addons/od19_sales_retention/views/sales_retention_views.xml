@@ -160,7 +160,7 @@
 
     <menuitem
         id="menu_od19_sales_retention"
-        name="Retentions (เงินประกันผลงาน)"
+        name="Retentions"
         parent="sale.sale_menu_root"
         action="action_od19_sales_retention"
         sequence="33"
@@ -168,7 +168,7 @@
 
     <menuitem
         id="menu_od19_sales_retention_outstanding"
-        name="Retention Outstanding (ค้างคืน)"
+        name="Retention Outstanding"
         parent="menu_od19_sales_retention"
         action="action_od19_sales_retention_outstanding"
         sequence="10"
@@ -182,7 +182,7 @@
         <field name="inherit_id" ref="od19_sales_contract_core.view_od19_sales_contract_form"/>
         <field name="arch" type="xml">
             <xpath expr="//group[field[@name='revenue_journal_id']]" position="after">
-                <group string="Retention (เงินประกันผลงาน)">
+                <group string="Retention">
                     <field name="od19_default_retention_rate"/>
                     <field name="od19_default_retention_days"/>
                     <field name="od19_retention_account_id"/>

@@ -168,7 +168,10 @@ class Od19BillingRequest(models.Model):
         for request in self:
             employee = request._od19_employee_for_user(request.requested_by_id)
             request.requested_employee_id = employee
-            request.department_id = employee.department_id if employee else False
+            # Keep an explicitly chosen department (it also drives the
+            # document number); only derive it when still empty.
+            if not request.department_id:
+                request.department_id = employee.department_id if employee else False
 
     @api.depends("origin_ref")
     def _compute_origin_model(self):
@@ -215,22 +218,71 @@ class Od19BillingRequest(models.Model):
     # Sequence
     # ------------------------------------------------------------------
     @api.model
-    def _od19_get_billing_request_sequence(self, direction):
-        """Return (creating on demand) the sequence for the given direction."""
+    def _od19_department_code(self, department):
+        """Department code used as the document-number segment (``GEN`` if none)."""
+        if department and department.code:
+            return department.code.strip().upper()
+        return "GEN"
+
+    @api.model
+    def _od19_billing_request_department(self, vals):
+        """Resolve the department that should number a new billing request."""
+        if vals.get("department_id"):
+            return self.env["hr.department"].browse(vals["department_id"]).exists()
+        user = self.env.user
+        if vals.get("requested_by_id"):
+            user = (
+                self.env["res.users"].browse(vals["requested_by_id"]).exists() or user
+            )
+        employee = self._od19_employee_for_user(user)
+        return employee.department_id if employee else self.env["hr.department"]
+
+    @api.model
+    def _od19_get_billing_request_sequence(self, direction, department=None):
+        """Return (creating on demand) the sequence for the given direction.
+
+        The sequence is scoped to ``department`` so its prefix carries the
+        department code (``BRI/<DEPT>/<AR|AP>/``) and every request stays
+        traceable to the department that raised it. A sequence created here is
+        linked back on the department for reuse; without a department the
+        shared ``GEN`` sequence is used.
+        """
+        direction = direction or "ar"
         sequence_model = self.env["ir.sequence"].sudo()
-        code = "od19.billing.request.%s" % (direction or "ar")
-        prefix = "BRI/%s/" % (direction or "ar").upper()
+        if department:
+            linked = (
+                department.od19_bri_ar_sequence_id
+                if direction == "ar"
+                else department.od19_bri_ap_sequence_id
+            )
+            if linked:
+                return linked
+        dept_code = self._od19_department_code(department)
+        code = "od19.billing.request.%s.%s" % (dept_code.lower(), direction)
+        prefix = "BRI/%s/%s/" % (dept_code, direction.upper())
+        name = "Billing Request %s %s" % (dept_code, direction.upper())
         sequence = sequence_model.search([("code", "=", code)], limit=1)
-        if not sequence:
+        if sequence:
+            if sequence.prefix != prefix:
+                sequence.write({"prefix": prefix, "name": name})
+        else:
             sequence = sequence_model.create(
                 {
-                    "name": "Billing Request %s" % (direction or "ar").upper(),
+                    "name": name,
                     "code": code,
                     "prefix": prefix,
                     "padding": 5,
                     "company_id": False,
                 }
             )
+        if department:
+            field_name = (
+                "od19_bri_ar_sequence_id"
+                if direction == "ar"
+                else "od19_bri_ap_sequence_id"
+            )
+            if not department[field_name]:
+                department.sudo().write({field_name: sequence.id})
         return sequence
 
     @api.model_create_multi
@@ -248,12 +300,17 @@ class Od19BillingRequest(models.Model):
         documents stay aligned; every other origin keeps the running sequence.
         """
         direction = vals.get("direction") or "ar"
+        department = self._od19_billing_request_department(vals)
         reference = self._od19_origin_transfer_reference(vals.get("origin_ref"))
         if reference:
-            name = self._od19_format_transfer_name(reference, direction.upper())
+            name = self._od19_format_transfer_name(
+                reference, direction.upper(), self._od19_department_code(department)
+            )
             if name:
                 return self._od19_unique_name(name)
-        return self._od19_get_billing_request_sequence(direction).next_by_id()
+        return self._od19_get_billing_request_sequence(
+            direction, department
+        ).next_by_id()
 
     @api.model
     def _od19_origin_transfer_reference(self, origin_ref):
@@ -269,17 +326,16 @@ class Od19BillingRequest(models.Model):
         return picking.name
 
     @api.model
-    def _od19_format_transfer_name(self, reference, direction):
+    def _od19_format_transfer_name(self, reference, direction, dept_code):
         """Format a transfer reference as a billing-request number.
 
-        ``WH/IA/IN/00008`` -> ``BRI/AP/WII/00008``: the direction, the first
-        letter of every reference segment, then the transfer's own number.
+        ``WH/IA/OUT/00008`` -> ``BRI/IA/AP/00008``: the department code, the
+        direction, then the transfer's own number.
         """
         parts = [part for part in reference.split("/") if part]
         if len(parts) < 2:
             return False
-        initials = "".join(part[0] for part in parts[:-1]).upper()
-        return "BRI/%s/%s/%s" % (direction, initials, parts[-1])
+        return "BRI/%s/%s/%s" % (dept_code, direction, parts[-1])
 
     @api.model
     def _od19_unique_name(self, name):

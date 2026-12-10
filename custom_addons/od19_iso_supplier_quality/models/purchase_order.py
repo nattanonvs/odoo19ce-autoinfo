@@ -11,15 +11,15 @@ class PurchaseOrder(models.Model):
     _inherit = "purchase.order"
 
     override_supplier_block = fields.Boolean(
-        string="ยืนยัน override การซื้อจากผู้จำหน่ายที่ถูกบล็อก",
+        string="Confirm override for purchasing from a blocked vendor",
         default=False,
         copy=False,
-        help="ติ๊กเพื่อยืนยันว่าผู้จัดการอนุญาตให้ซื้อจากผู้จำหน่ายที่ถูกระงับ/ตัดสิทธิ์",
+        help="Check to confirm that the manager allows purchasing from a suspended/disqualified vendor",
     )
     override_supplier_block_reason = fields.Text(
-        string="เหตุผลการ override",
+        string="Override Reason",
         copy=False,
-        help="เหตุผลที่ผู้จัดการอนุญาตให้ซื้อจากผู้จำหน่ายที่ถูกบล็อก",
+        help="Reason the manager allowed purchasing from a blocked supplier",
     )
 
     def _get_blocked_supplier_message(self, partner):

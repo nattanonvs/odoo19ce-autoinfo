@@ -30,7 +30,7 @@ class Od19DocumentCategory(models.Model):
     auto_classify = fields.Boolean("จัดหมวดอัตโนมัติ", default=True)
     allowed_models = fields.Char(
         "โมเดลที่ผูกได้",
-        help="รายชื่อ res_model คั่นด้วยจุลภาค ถ้าว่าง = ผูกได้ทุกโมเดล",
+        help="List of res_model separated by commas; if empty = can attach to any model",
     )
     active = fields.Boolean(default=True)
 

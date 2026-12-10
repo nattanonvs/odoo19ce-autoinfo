@@ -9,7 +9,7 @@ class ResPartner(models.Model):
 
     od19_ta_is_company = fields.Boolean(
         string="TA Company",
-        help="ทำเครื่องหมายว่า partner นี้เป็นบริษัทลูกค้า/เจ้าของไซต์ในทะเบียน TA",
+        help="Mark this partner as a customer company/site owner in the TA register",
     )
     od19_ta_company_type = fields.Selection(
         [
@@ -38,7 +38,7 @@ class ResPartner(models.Model):
     )
     od19_ta_odoo_ref = fields.Char(
         string="Legacy Odoo Ref",
-        help="รหัสลูกค้าที่ระบบ TA เดิมอ้างอิง (เก็บเพื่อ audit / reconcile)",
+        help="Legacy customer code referenced by the old TA system (kept for audit and reconciliation)",
     )
     od19_ta_merged_into_id = fields.Many2one(
         "res.partner", string="Merged Into", copy=False

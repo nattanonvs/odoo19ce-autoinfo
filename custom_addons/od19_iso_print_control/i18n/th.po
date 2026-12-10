@@ -138,3 +138,320 @@ msgstr "เปลี่ยนฉบับสำเนา %s — %s"
 #. module: od19_iso_print_control
 msgid "Stamp & QR"
 msgstr "ตราประทับ / QR"
+
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Acknowledged/Signed"
+msgstr "รับทราบ/ลงนามรับแล้ว"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/wizard/od19_iso_print_issue_wizard.py:0
+msgid "Action"
+msgstr "การดำเนินการ"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_distribution_views.xml:0
+msgid "Activate"
+msgstr "ประกาศใช้"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
+msgid "Actual Print Time"
+msgstr "เวลาพิมพ์จริง"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "Actual Return Date"
+msgstr "วันที่คืนจริง"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
+msgid "Approval Processed"
+msgstr "ประมวลผลการอนุมัติแล้ว"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+msgid "Approve"
+msgstr "อนุมัติ"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+msgid "Approved"
+msgstr "อนุมัติแล้ว"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+msgid "Cancel"
+msgstr "ยกเลิก"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Company"
+msgstr "บริษัท"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/wizard/od19_iso_print_issue_wizard_views.xml:0
+msgid "Confirm"
+msgstr "ยืนยัน"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_document.py:0
+msgid "Controlled Copy"
+msgstr "สำเนาควบคุม"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+msgid "Controlled Copy Register"
+msgstr "ทะเบียนสำเนาควบคุม"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/wizard/od19_iso_print_issue_wizard.py:0
+msgid "Copy"
+msgstr "สำเนา"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "Copy Issue Date"
+msgstr "วันจ่ายสำเนา"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "Copy Number"
+msgstr "เลขสำเนา"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "Copy Sequence"
+msgstr "ลำดับสำเนา"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Copy Type"
+msgstr "ประเภทสำเนา"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "Department"
+msgstr "แผนก"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+msgid "Destroy"
+msgstr "ทำลาย"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Distribution Register"
+msgstr "ทะเบียนแจกจ่าย"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Document"
+msgstr "เอกสาร"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_distribution_views.xml:0
+msgid "Draft"
+msgstr "ร่าง"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Effective Date"
+msgstr "วันที่มีผล"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Format DL{yy}-{NNN} e.g. DL26-001"
+msgstr "รูปแบบ DL{yy}-{NNN} เช่น DL26-001"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
+msgid "Format PRN{yy}-{NNN} e.g. PRN26-001"
+msgstr "รูปแบบ PRN{yy}-{NNN} เช่น PRN26-001"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "Format {document code}/P{3-digit sequence} e.g. FM-PU-12/P001"
+msgstr "รูปแบบ {รหัสเอกสาร}/P{ลำดับ 3 หลัก} เช่น FM-PU-12/P001"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+msgid "Holder"
+msgstr "ผู้ถือครอง"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "Holder (Internal)"
+msgstr "ผู้ถือครอง (ภายใน)"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/wizard/od19_iso_print_issue_wizard_views.xml:0
+msgid "Holder Information (Copy Issue)"
+msgstr "ข้อมูลผู้ถือครอง (จ่ายสำเนา)"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "Holder Name (External)"
+msgstr "ชื่อผู้ถือครอง (ภายนอก)"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/menu.xml:0
+msgid "ISO Print Settings"
+msgstr "ตั้งค่า ISO Print"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+msgid "Issue Copy"
+msgstr "จ่ายสำเนา"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/wizard/od19_iso_print_issue_wizard_views.xml:0
+msgid "Issue/Return/Replace Copy"
+msgstr "จ่าย/คืน/เปลี่ยนสำเนา"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_document.py:0
+msgid "Issued Copy"
+msgstr "สำเนาที่จ่ายแล้ว"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Note"
+msgstr "หมายเหตุ"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_document.py:0
+msgid "Number of Copies"
+msgstr "จำนวนสำเนา"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
+msgid "Number of Copies Created"
+msgstr "จำนวนสำเนาที่สร้าง"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Number of Copies to Receive"
+msgstr "จำนวนสำเนาที่ต้องได้"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_document.py:0
+msgid "Number of Distribution Registers"
+msgstr "จำนวนทะเบียนแจกจ่าย"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_document.py:0
+msgid "Number of Print Requests"
+msgstr "จำนวนใบขอพิมพ์"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Number of Recipients"
+msgstr "จำนวนผู้รับ"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/menu.xml:0
+msgid "Outstanding Copy"
+msgstr "สำเนาค้างคืน"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "Owning Department"
+msgstr "แผนกผู้ถือครอง"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+msgid "Paid"
+msgstr "จ่ายแล้ว"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/menu.xml:0
+msgid "Print Register"
+msgstr "ทะเบียนพิมพ์"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+msgid "Print Replacement (change revision)"
+msgstr "พิมพ์แทน (เปลี่ยน revision)"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/menu.xml:0
+msgid "Print Report"
+msgstr "รายงานการพิมพ์"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_document.py:0
+msgid "Print Request"
+msgstr "ใบขอพิมพ์"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
+msgid "Print Request Number"
+msgstr "เลขที่ใบขอพิมพ์"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
+msgid "Printed By (DCC)"
+msgstr "ผู้พิมพ์"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
+msgid "Printed Copy"
+msgstr "สำเนาที่พิมพ์"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "QR Data"
+msgstr "ข้อมูล QR"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "Reason (Destroy/Lost)"
+msgstr "เหตุผล (ทำลาย/สูญหาย)"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/wizard/od19_iso_print_issue_wizard.py:0
+msgid "Reason (Version Change)"
+msgstr "เหตุผล (เปลี่ยนฉบับ)"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Receiving Department"
+msgstr "แผนกผู้รับ"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Recipient"
+msgstr "ผู้รับ"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Recipient (Internal)"
+msgstr "ผู้รับ (ภายใน)"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Recipient Name (External)"
+msgstr "ชื่อผู้รับ (ภายนอก)"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+msgid "Recorded as Lost"
+msgstr "บันทึกสูญหาย"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+msgid "Recorded as Printed"
+msgstr "บันทึกพิมพ์แล้ว"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Register Number"
+msgstr "เลขที่ทะเบียน"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "Replaced By"
+msgstr "แทนที่ด้วย"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
+msgid "Request Type"
+msgstr "ประเภทคำขอ"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
+msgid "Requester"
+msgstr "ผู้ขอ"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+msgid "Reserved"
+msgstr "สำรองไว้"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_distribution_views.xml:0
+msgid "Reset to Draft"
+msgstr "ย้อนเป็นร่าง"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "Return Due Date"
+msgstr "กำหนดคืน"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+msgid "Return Received"
+msgstr "รับคืน"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_distribution_views.xml:0
+msgid "Set as Superseded"
+msgstr "ตั้งเป็น superseded"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "Stamp Text"
+msgstr "ข้อความตราประทับ"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "Status"
+msgstr "สถานะ"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+msgid "Submit for Approval"
+msgstr "ส่งอนุมัติ"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
+msgid "Supersede Version"
+msgstr "แทนที่ฉบับ"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+msgid "Superseded"
+msgstr "ถูกแทนที่"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+msgid "Type"
+msgstr "ประเภท"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+msgid "Waiting for Approval"
+msgstr "รออนุมัติ"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
+msgid "revision of the document at activation"
+msgstr "revision ของเอกสาร ณ ตอนประกาศใช้"
+#. module: od19_iso_print_control
+#: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
+msgid "revision of the document requested for printing"
+msgstr "revision ของเอกสารที่ขอพิมพ์"

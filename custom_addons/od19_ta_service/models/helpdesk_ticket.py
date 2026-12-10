@@ -31,7 +31,7 @@ class HelpdeskTicket(models.Model):
         compute="_compute_od19_ta_is_ta",
         store=True,
         index=True,
-        help="ตั๋วนี้ผูกกับไซต์ (Plant) ของทะเบียน ATG",
+        help="This ticket is linked to the Plant of the ATG register",
     )
     od19_ta_job_type = fields.Selection(
         [

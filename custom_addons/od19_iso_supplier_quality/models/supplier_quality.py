@@ -43,35 +43,35 @@ class IsoSupplierEvaluation(models.Model):
     _order = "date desc"
 
     name = fields.Char(
-        string="เลขที่", required=True, tracking=True,
+        string="Number", required=True, tracking=True,
         default=lambda self: self.env["ir.sequence"].next_by_code("od19.iso.supplier.eval") or "/",
     )
     partner_id = fields.Many2one(
-        "res.partner", string="ผู้จำหน่าย", required=True, tracking=True, domain="[('is_company','=',True)]",
+        "res.partner", string="Vendor", required=True, tracking=True, domain="[('is_company','=',True)]",
     )
-    eval_type = fields.Selection(EVAL_TYPE, string="ประเภทการประเมิน", required=True, default="initial", tracking=True)
-    date = fields.Date(string="วันที่ประเมิน", required=True, default=fields.Date.today, tracking=True)
-    evaluator_id = fields.Many2one("res.users", string="ผู้ประเมิน", default=lambda self: self.env.user, tracking=True)
+    eval_type = fields.Selection(EVAL_TYPE, string="Assessment Type", required=True, default="initial", tracking=True)
+    date = fields.Date(string="Assessment Date", required=True, default=fields.Date.today, tracking=True)
+    evaluator_id = fields.Many2one("res.users", string="Evaluator", default=lambda self: self.env.user, tracking=True)
     status = fields.Selection(
-        EVAL_STATUS, string="สถานะ", default="draft", required=True, tracking=True, copy=False,
+        EVAL_STATUS, string="Status", default="draft", required=True, tracking=True, copy=False,
     )
     result = fields.Selection(
-        SUPPLIER_STATUS, string="ผลการประเมิน", tracking=True,
+        SUPPLIER_STATUS, string="Assessment Result", tracking=True,
     )
     total_score = fields.Float(
-        string="คะแนนรวม", compute="_compute_total_score", store=True, tracking=True,
+        string="Total Score", compute="_compute_total_score", store=True, tracking=True,
     )
-    max_score = fields.Float(string="คะแนนเต็ม", compute="_compute_max_score", store=True)
+    max_score = fields.Float(string="Max Score", compute="_compute_max_score", store=True)
     percentage = fields.Float(
-        string="เปอร์เซ็นต์", compute="_compute_percentage", store=True, tracking=True,
+        string="Percent", compute="_compute_percentage", store=True, tracking=True,
     )
-    grade = fields.Char(string="เกรด", compute="_compute_grade", store=True, tracking=True)
+    grade = fields.Char(string="Grade", compute="_compute_grade", store=True, tracking=True)
     criteria_ids = fields.One2many(
-        "od19.iso.supplier.eval.criteria", "evaluation_id", string="เกณฑ์การประเมิน",
+        "od19.iso.supplier.eval.criteria", "evaluation_id", string="Assessment Criteria",
     )
-    comment = fields.Text(string="ความคิดเห็น", tracking=True)
-    improvement_plan = fields.Text(string="แผนปรับปรุง", tracking=True)
-    review_date = fields.Date(string="วันที่ตรวจทานครั้งถัดไป", tracking=True)
+    comment = fields.Text(string="Comment", tracking=True)
+    improvement_plan = fields.Text(string="Improvement Plan", tracking=True)
+    review_date = fields.Date(string="Next Review Date", tracking=True)
 
     @api.depends("criteria_ids.score")
     def _compute_total_score(self):
@@ -174,11 +174,11 @@ class IsoSupplierEvalCriteria(models.Model):
     _description = "ISO Supplier Evaluation Criteria"
     _order = "sequence, id"
 
-    sequence = fields.Integer(string="ลำดับ", default=10)
+    sequence = fields.Integer(string="Sequence", default=10)
     evaluation_id = fields.Many2one(
-        "od19.iso.supplier.evaluation", string="การประเมิน", required=True, ondelete="cascade",
+        "od19.iso.supplier.evaluation", string="Assessment", required=True, ondelete="cascade",
     )
-    name = fields.Char(string="เกณฑ์", required=True)
+    name = fields.Char(string="Criteria", required=True)
     category = fields.Selection(
         [
             ("quality", "คุณภาพ"),
@@ -191,12 +191,12 @@ class IsoSupplierEvalCriteria(models.Model):
             ("financial", "การเงิน"),
             ("other", "อื่นๆ"),
         ],
-        string="กลุ่ม", required=True, default="quality",
+        string="Group", required=True, default="quality",
     )
-    weight = fields.Float(string="น้ำหนัก (%)", default=100)
-    max_score = fields.Float(string="คะแนนเต็ม", default=10, required=True)
-    score = fields.Float(string="คะแนนที่ได้", default=0)
-    comment = fields.Text(string="หมายเหตุ")
+    weight = fields.Float(string="Weight (%)", default=100)
+    max_score = fields.Float(string="Max Score", default=10, required=True)
+    score = fields.Float(string="Achieved Score", default=0)
+    comment = fields.Text(string="Note")
 
     @api.constrains("score", "max_score")
     def _check_score(self):
@@ -211,12 +211,12 @@ class ResPartner(models.Model):
     _inherit = "res.partner"
 
     od19_iso_supplier_status = fields.Selection(
-        SUPPLIER_STATUS, string="สถานะผู้จำหน่าย (ISO)", default="prospective",
+        SUPPLIER_STATUS, string="Supplier Status (ISO)", default="prospective",
         tracking=True, copy=False,
     )
     od19_iso_next_evaluation_date = fields.Date(
-        string="วันที่ประเมินครั้งถัดไป (ISO)", tracking=True, copy=False,
+        string="Next Assessment Date (ISO)", tracking=True, copy=False,
     )
     od19_iso_evaluation_ids = fields.One2many(
-        "od19.iso.supplier.evaluation", "partner_id", string="ประวัติการประเมิน (ISO)",
+        "od19.iso.supplier.evaluation", "partner_id", string="Assessment History (ISO)",
     )

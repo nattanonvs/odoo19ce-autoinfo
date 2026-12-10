@@ -10,7 +10,7 @@ legacy entry points, so behaviour of the existing UI is unchanged.
 
 import logging
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
@@ -29,16 +29,16 @@ class Od19AiChat(models.Model):
     )
     user_id = fields.Many2one(
         "res.users",
-        string="ผู้ถาม",
+        string="Questioner",
         default=lambda self: self.env.user,
         readonly=True,
     )
-    model_used = fields.Char(string="โมเดลที่ใช้", readonly=True)
-    message_ids = fields.One2many("od19.ai.message", "chat_id", string="ข้อความ")
+    model_used = fields.Char(string="Model Used", readonly=True)
+    message_ids = fields.One2many("od19.ai.message", "chat_id", string="Message")
     message_count = fields.Integer(
-        string="จำนวนข้อความ", compute="_compute_message_count"
+        string="Number of Messages", compute="_compute_message_count"
     )
-    prompt = fields.Text(string="คำถามถัดไป")
+    prompt = fields.Text(string="Next Question")
 
     @api.depends("message_ids.role", "message_ids.content")
     def _compute_name(self):
@@ -94,7 +94,7 @@ class Od19AiChat(models.Model):
         self.ensure_one()
         question = (self.prompt or "").strip()
         if not question:
-            raise UserError("กรุณากรอกคำถามก่อน")
+            raise UserError(_("Please enter a question first"))
         self.write({"prompt": False})
         result = self._brain().ask(question, chat=self)
         if result.get("error"):

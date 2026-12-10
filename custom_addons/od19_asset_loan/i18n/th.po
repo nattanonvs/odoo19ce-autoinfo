@@ -1,0 +1,27 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_asset_loan
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_asset_loan
+#: code:addons/od19_asset_loan/models/asset_loan_line.py:0
+msgid "Equipment '%(equipment)s' is already on loan (loan: %(loan)s); it cannot be borrowed again"
+msgstr "อุปกรณ์ '%(equipment)s' กำลังถูกยืมอยู่แล้ว (ใบยืม: %(loan)s) ไม่สามารถยืมซ้ำได้"
+
+#. module: od19_asset_loan
+#: code:addons/od19_asset_loan/models/maintenance_equipment.py:0
+msgid "Equipment '%(name)s' is classified as '%(asset_class)s' and cannot be linked to an accounting fixed asset (account.asset) — please set Asset Class to 'Company Asset' first"
+msgstr "อุปกรณ์ '%(name)s' ถูกจัดชั้นเป็น '%(asset_class)s' จึงเชื่อมกับสินทรัพย์ถาวรทางบัญชี (account.asset) ไม่ได้ — กรุณาตั้งค่า Asset Class เป็น 'Company Asset' ก่อน"
+

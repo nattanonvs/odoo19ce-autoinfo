@@ -53,11 +53,11 @@
                 <field name="department_id"/>
                 <field name="od19_budget_year"/>
                 <separator/>
-                <filter string="ด่วนพิเศษ / Emergency" name="filter_emergency"
+                <filter string="Emergency" name="filter_emergency"
                         domain="[('od19_priority','=','emergency')]"/>
-                <filter string="ด่วน / Urgent" name="filter_urgent"
+                <filter string="Urgent" name="filter_urgent"
                         domain="[('od19_priority','=','urgent')]"/>
-                <filter string="ปกติ / Normal" name="filter_normal"
+                <filter string="Normal" name="filter_normal"
                         domain="[('od19_priority','=','normal')]"/>
             </xpath>
             <xpath expr="//group[last()]" position="inside">

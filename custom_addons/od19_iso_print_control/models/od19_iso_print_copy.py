@@ -36,23 +36,23 @@ class Od19IsoPrintCopy(models.Model):
     # Identification
     # ------------------------------------------------------------------
     name = fields.Char(
-        string="เลขสำเนา",
+        string="Copy Number",
         compute="_compute_name",
         store=True,
-        help="รูปแบบ {รหัสเอกสาร}/P{ลำดับ 3 หลัก} เช่น FM-PU-12/P001",
+        help="Format {document code}/P{3-digit sequence} e.g. FM-PU-12/P001",
     )
     print_request_id = fields.Many2one(
         "od19.iso.print.request",
-        string="ใบขอพิมพ์",
+        string="Print Request",
         required=True,
         ondelete="cascade",
     )
     document_id = fields.Many2one(
-        "od19.iso.document", string="เอกสาร", required=True, ondelete="cascade"
+        "od19.iso.document", string="Document", required=True, ondelete="cascade"
     )
     department_id = fields.Many2one(
         "hr.department",
-        string="แผนก",
+        string="Department",
         related="document_id.department_id",
         store=True,
         readonly=True,
@@ -60,34 +60,34 @@ class Od19IsoPrintCopy(models.Model):
     revision = fields.Char(
         string="Revision", related="print_request_id.revision", store=True
     )
-    copy_number = fields.Integer(string="ลำดับสำเนา", required=True)
+    copy_number = fields.Integer(string="Copy Sequence", required=True)
     copy_type = fields.Selection(
-        COPY_TYPE, string="ประเภทสำเนา", default="controlled", required=True
+        COPY_TYPE, string="Copy Type", default="controlled", required=True
     )
 
     # ------------------------------------------------------------------
     # Holder / lifecycle dates
     # ------------------------------------------------------------------
-    holder_id = fields.Many2one("res.users", string="ผู้ถือครอง (ภายใน)")
-    holder_name = fields.Char(string="ชื่อผู้ถือครอง (ภายนอก)")
-    holder_dept_id = fields.Many2one("hr.department", string="แผนกผู้ถือครอง")
-    issue_date = fields.Date(string="วันจ่ายสำเนา")
-    return_due_date = fields.Date(string="กำหนดคืน")
-    return_date = fields.Date(string="วันที่คืนจริง")
+    holder_id = fields.Many2one("res.users", string="Holder (Internal)")
+    holder_name = fields.Char(string="Holder Name (External)")
+    holder_dept_id = fields.Many2one("hr.department", string="Owning Department")
+    issue_date = fields.Date(string="Copy Issue Date")
+    return_due_date = fields.Date(string="Return Due Date")
+    return_date = fields.Date(string="Actual Return Date")
     state = fields.Selection(
-        COPY_STATE, string="สถานะ", default=RESERVED, required=True, tracking=True
+        COPY_STATE, string="Status", default=RESERVED, required=True, tracking=True
     )
     replaced_by_id = fields.Many2one(
-        "od19.iso.print.copy", string="แทนที่ด้วย"
+        "od19.iso.print.copy", string="Replaced By"
     )
     replaced_from_id = fields.Many2one(
-        "od19.iso.print.copy", string="แทนที่ฉบับ"
+        "od19.iso.print.copy", string="Supersede Version"
     )
-    reason = fields.Text(string="เหตุผล (ทำลาย/สูญหาย)")
-    stamp_text = fields.Char(string="ข้อความตราประทับ", compute="_compute_stamp_text")
-    qr_payload = fields.Char(string="ข้อมูล QR", compute="_compute_qr_payload")
+    reason = fields.Text(string="Reason (Destroy/Lost)")
+    stamp_text = fields.Char(string="Stamp Text", compute="_compute_stamp_text")
+    qr_payload = fields.Char(string="QR Data", compute="_compute_qr_payload")
     company_id = fields.Many2one(
-        "res.company", string="บริษัท", default=lambda self: self.env.company
+        "res.company", string="Company", default=lambda self: self.env.company
     )
 
     # ------------------------------------------------------------------

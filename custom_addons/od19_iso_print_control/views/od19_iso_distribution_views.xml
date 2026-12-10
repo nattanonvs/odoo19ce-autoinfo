@@ -6,7 +6,7 @@
         <field name="name">od19.iso.distribution.list.list</field>
         <field name="model">od19.iso.distribution.list</field>
         <field name="arch" type="xml">
-            <list string="ทะเบียนแจกจ่าย">
+            <list string="Distribution Register">
                 <field name="name"/>
                 <field name="document_id"/>
                 <field name="revision"/>
@@ -25,16 +25,16 @@
         <field name="name">od19.iso.distribution.list.form</field>
         <field name="model">od19.iso.distribution.list</field>
         <field name="arch" type="xml">
-            <form string="ทะเบียนแจกจ่าย">
+            <form string="Distribution Register">
                 <header>
                     <button name="action_activate" type="object"
-                            string="ประกาศใช้" class="btn-primary"
+                            string="Activate" class="btn-primary"
                             invisible="state != 'draft'"/>
                     <button name="action_supersede" type="object"
-                            string="ตั้งเป็น superseded" class="btn-secondary"
+                            string="Set as Superseded" class="btn-secondary"
                             invisible="state != 'active'"/>
                     <button name="action_reset_draft" type="object"
-                            string="ย้อนเป็นร่าง" class="btn-secondary"
+                            string="Reset to Draft" class="btn-secondary"
                             invisible="state != 'active'"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="draft,active,superseded"/>
@@ -54,7 +54,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="ผู้รับ" name="recipients">
+                        <page string="Recipient" name="recipients">
                             <field name="line_ids">
                                 <list editable="bottom">
                                     <field name="recipient_id"/>
@@ -67,7 +67,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="หมายเหตุ" name="note">
+                        <page string="Note" name="note">
                             <field name="note" placeholder="หมายเหตุการแจกจ่าย"/>
                         </page>
                     </notebook>
@@ -85,14 +85,14 @@
             <search>
                 <field name="name"/>
                 <field name="document_id"/>
-                <filter name="filter_active" string="ประกาศใช้"
+                <filter name="filter_active" string="Activate"
                         domain="[('state','=','active')]"/>
-                <filter name="filter_draft" string="ร่าง"
+                <filter name="filter_draft" string="Draft"
                         domain="[('state','=','draft')]"/>
                 <group>
-                    <filter name="group_document" string="เอกสาร"
+                    <filter name="group_document" string="Document"
                             context="{'group_by':'document_id'}"/>
-                    <filter name="group_state" string="สถานะ"
+                    <filter name="group_state" string="Status"
                             context="{'group_by':'state'}"/>
                 </group>
             </search>
@@ -112,7 +112,7 @@
 
     <!-- ==================== Menu ==================== -->
     <menuitem id="menu_od19_iso_distribution_list"
-              name="ทะเบียนแจกจ่าย"
+              name="Distribution Register"
               parent="od19_iso_document_control.menu_iso_document_control"
               action="action_od19_iso_distribution_list"
               sequence="40"/>

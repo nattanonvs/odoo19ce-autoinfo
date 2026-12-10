@@ -48,8 +48,8 @@ registry.category("web_tour.tours").add("od19_recognition_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "Each row shows the <b>ผู้ให้ (From)</b>, <b>ผู้รับ (To)</b>, the optional " +
-                "<b>Badge</b>, the <b>ข้อความ</b> and whether it is <b>เผยแพร่สาธารณะ</b>."
+                "Each row shows the <b>From</b>, <b>To</b>, the optional " +
+                "<b>Badge</b>, the <b>Message</b> and whether it is <b>Public</b>."
             )),
             run: "click",
         },
@@ -70,7 +70,7 @@ registry.category("web_tour.tours").add("od19_recognition_tour", {
         {
             trigger: ".o_field_widget[name='message'] textarea, .o_field_widget[name='message']",
             content: markup(_t(
-                "Write the <b>ข้อความ</b> (500 characters max), optionally attach a <b>Badge</b>, " +
+                "Write the <b>Message</b> (500 characters max), optionally attach a <b>Badge</b>, " +
                 "then <b>Save</b>."
             )),
             run: "click",
@@ -87,7 +87,7 @@ registry.category("web_tour.tours").add("od19_recognition_tour", {
         {
             trigger: navItem("Badges"),
             content: markup(_t(
-                "Open <b>Badges</b>: the reusable tags (ชื่อ / ไอคอน / สี) that Kudos can reference."
+                "Open <b>Badges</b>: the reusable tags (name / icon / color) that Kudos can reference."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -96,8 +96,8 @@ registry.category("web_tour.tours").add("od19_recognition_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "The badge list is editable inline: add a <b>ชื่อ</b>, pick a Font Awesome " +
-                "<b>ไอคอน</b> and a <b>สี</b>, and drag the handle to reorder them."
+                "The badge list is editable inline: add a <b>Name</b>, pick a Font Awesome " +
+                "<b>Icon</b> and a <b>Color</b>, and drag the handle to reorder them."
             )),
             run: "click",
         },

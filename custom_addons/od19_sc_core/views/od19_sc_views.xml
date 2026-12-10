@@ -440,7 +440,7 @@
                         </group>
                         <group>
                             <field name="auth_token_param"
-                                   help="ชื่อ ir.config_parameter ที่เก็บ token (ไม่เก็บค่า token ที่นี่)"/>
+                                   help="Name of the ir.config_parameter storing the token (do not store the token value here)"/>
                             <field name="mapping_model"/>
                             <field name="schedule" invisible="direction != 'outbound'"/>
                             <field name="sequence"/>

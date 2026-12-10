@@ -10,22 +10,22 @@ class Od19GoodsIssueType(models.Model):
     _order = "name"
 
     name = fields.Char(
-        string="ชื่อประเภท / Type Name",
+        string="Type Name",
         required=True,
     )
     code = fields.Char(
-        string="รหัส / Code",
+        string="Code",
         copy=False,
     )
     active = fields.Boolean(
-        string="ใช้งาน / Active",
+        string="Active",
         default=True,
     )
     company_id = fields.Many2one(
         comodel_name="res.company",
-        string="บริษัท / Company",
+        string="Company",
         default=lambda self: self.env.company,
     )
     description = fields.Text(
-        string="รายละเอียด / Description",
+        string="Description",
     )

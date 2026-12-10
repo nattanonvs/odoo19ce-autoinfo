@@ -566,7 +566,7 @@ class TestContactRFQSP6(HttpCase):
         self.assertIn('name="Enquiry Type"', html)
         self.assertIn('name="Product of Interest"', html)
         for etype in self.env["website"].od19_enquiry_types():
-            self.assertIn(etype["label"], html)
+            self.assertIn(str(etype["label"]), html)
         for product in self.env["website"].od19_products():
             self.assertIn(product["name"], html)
 

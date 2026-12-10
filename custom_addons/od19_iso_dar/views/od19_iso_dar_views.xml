@@ -14,7 +14,7 @@
         <field name="name">od19.iso.dar.list</field>
         <field name="model">od19.iso.dar</field>
         <field name="arch" type="xml">
-            <list string="ใบคำขอ DAR">
+            <list string="DAR Request">
                 <field name="name"/>
                 <field name="request_type"/>
                 <field name="document_id"/>
@@ -58,43 +58,43 @@
         <field name="name">od19.iso.dar.form</field>
         <field name="model">od19.iso.dar</field>
         <field name="arch" type="xml">
-            <form string="ใบคำขอ DAR">
+            <form string="DAR Request">
                 <header>
                     <button name="action_submit_for_review" type="object"
-                            string="ส่งตรวจทาน" class="btn-primary"
+                            string="Send for Review" class="btn-primary"
                             invisible="status != 'draft'"/>
                     <button name="action_review_approve" type="object"
-                            string="ตรวจทานผ่าน" class="btn-success"
+                            string="Review Passed" class="btn-success"
                             invisible="status != 'review'"/>
                     <button name="action_review_reject" type="object"
-                            string="ตรวจทานไม่ผ่าน" class="btn-danger"
+                            string="Review Failed" class="btn-danger"
                             invisible="status != 'review'"/>
                     <button name="action_approve" type="object"
-                            string="อนุมัติ" class="btn-success"
+                            string="Approve" class="btn-success"
                             invisible="status != 'approval'"/>
                     <button name="action_approve_reject" type="object"
-                            string="ไม่อนุมัติ" class="btn-danger"
+                            string="Not Approved" class="btn-danger"
                             invisible="status != 'approval'"/>
                     <button name="action_final_approve" type="object"
-                            string="อนุมัติสุดท้าย" class="btn-success"
+                            string="Final Approval" class="btn-success"
                             invisible="status != 'final_approval'"/>
                     <button name="action_final_reject" type="object"
-                            string="ไม่อนุมัติสุดท้าย" class="btn-danger"
+                            string="Final Rejection" class="btn-danger"
                             invisible="status != 'final_approval'"/>
                     <button name="action_close" type="object"
-                            string="ปิดใบ" class="btn-primary"
+                            string="Close Document" class="btn-primary"
                             invisible="status != 'approved'"/>
                     <button name="%(action_od19_iso_dar_create_document)d"
                             type="action"
-                            string="สร้างเอกสารใหม่"
+                            string="Create New Document"
                             class="btn-primary"
                             context="{'active_id': id, 'active_model': 'od19.iso.dar'}"
                             invisible="status != 'approved' or request_type not in ('new','new_with_print')"/>
                     <button name="action_view_print_request" type="object"
-                            string="ดูใบขอพิมพ์" class="btn-primary"
+                            string="View Print Request" class="btn-primary"
                             invisible="not print_request_id"/>
                     <button name="action_cancel" type="object"
-                            string="ยกเลิก" class="btn-secondary"
+                            string="Cancel" class="btn-secondary"
                             invisible="status in ('approved','cancelled','closed')"/>
                     <field name="status" widget="statusbar"
                            statusbar_visible="draft,review,approval,final_approval,approved"/>
@@ -120,12 +120,12 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="รายละเอียด">
+                        <page string="Details">
                             <field name="reason" placeholder="เหตุผล / ความจำเป็น"/>
                             <field name="description" placeholder="รายละเอียดคำขอ"/>
                             <field name="reject_reason" readonly="1"/>
                         </page>
-                        <page string="รายการเปลี่ยนแปลง">
+                        <page string="Change Line">
                             <field name="change_line_ids">
                                 <list editable="bottom">
                                     <field name="field_changed"/>
@@ -135,7 +135,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="ทะเบียนสำเนา">
+                        <page string="Copy Register">
                             <field name="copy_record_ids">
                                 <list editable="bottom">
                                     <field name="copy_type"/>
@@ -158,14 +158,14 @@
                                 <field name="print_request_id" readonly="1"/>
                             </group>
                         </page>
-                        <page string="การอนุมัติ">
+                        <page string="Approval">
                             <group>
                                 <field name="reviewer_id"/>
                                 <field name="approver_id"/>
                                 <field name="final_approver_id"/>
                             </group>
                         </page>
-                        <page string="เอกสารแนบ">
+                        <page string="Attached Document">
                             <field name="attachment_ids" widget="many2many_binary"/>
                         </page>
                     </notebook>
@@ -185,18 +185,18 @@
                 <field name="document_id"/>
                 <field name="department_id"/>
                 <field name="requester_id"/>
-                <filter name="filter_draft" string="ร่าง"
+                <filter name="filter_draft" string="Draft"
                         domain="[('status','=','draft')]"/>
-                <filter name="filter_pending" string="รออนุมัติ"
+                <filter name="filter_pending" string="Waiting for Approval"
                         domain="[('status','in',['review','approval','final_approval'])]"/>
-                <filter name="filter_approved" string="อนุมัติแล้ว"
+                <filter name="filter_approved" string="Approved"
                         domain="[('status','in',['approved','closed'])]"/>
                 <group>
-                    <filter name="group_status" string="สถานะ"
+                    <filter name="group_status" string="Status"
                             context="{'group_by':'status'}"/>
-                    <filter name="group_type" string="ประเภท"
+                    <filter name="group_type" string="Type"
                             context="{'group_by':'request_type'}"/>
-                    <filter name="group_department" string="แผนก"
+                    <filter name="group_department" string="Department"
                             context="{'group_by':'department_id'}"/>
                 </group>
             </search>
@@ -216,7 +216,7 @@
 
     <!-- ==================== Menu (ใต้ ISO Management > ควบคุมเอกสาร) ==================== -->
     <menuitem id="menu_od19_iso_dar"
-              name="ใบคำขอ DAR"
+              name="DAR Request"
               parent="od19_iso_document_control.menu_iso_document_control"
               action="action_od19_iso_dar"
               sequence="20"/>

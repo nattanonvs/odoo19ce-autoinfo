@@ -5,7 +5,7 @@
         <field name="name">od19.iso.plan.activity.type.tree</field>
         <field name="model">od19.iso.plan.activity.type</field>
         <field name="arch" type="xml">
-            <list string="ประเภทกิจกรรมแผนงาน ISO" editable="bottom">
+            <list string="ISO Plan Activity Type" editable="bottom">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="code"/>
@@ -19,7 +19,7 @@
         <field name="name">od19.iso.plan.activity.type.form</field>
         <field name="model">od19.iso.plan.activity.type</field>
         <field name="arch" type="xml">
-            <form string="ประเภทกิจกรรมแผนงาน ISO">
+            <form string="ISO Plan Activity Type">
                 <sheet>
                     <group>
                         <group>

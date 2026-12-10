@@ -14,12 +14,12 @@ class Od19SaleChangeDeliveryDate(models.TransientModel):
 
     sale_order_id = fields.Many2one(
         comodel_name="sale.order",
-        string="Sale Order / ใบสั่งขาย",
+        string="Sale Order",
         required=True,
         readonly=True,
     )
     new_delivery_date = fields.Date(
-        string="New Delivery Date / วันที่จัดส่งใหม่",
+        string="New Delivery Date",
         required=True,
         help="The new commitment/delivery date applied to all order lines.",
     )

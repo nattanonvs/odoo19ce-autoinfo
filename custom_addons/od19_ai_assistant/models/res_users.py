@@ -12,10 +12,9 @@ class ResUsers(models.Model):
             ("read_only", "อ่านเท่านั้น (A)"),
             ("read_draft", "อ่าน + ร่างเอกสาร (B)"),
         ],
-        string="โหมดผู้ช่วย AI",
+        string="AI Assistant Mode",
         default=lambda self: self._od19_ai_default_mode(),
-        help="โหมดการทำงานของผู้ช่วย AI สำหรับผู้ใช้รายนี้ "
-        "ค่าเริ่มต้นอ้างอิงจากดีฟอลต์ของระบบในหน้าตั้งค่า",
+        help="AI Assistant working mode for this user; the default references the system default in the settings page",
     )
 
     # SELF_READABLE_FIELDS / SELF_WRITEABLE_FIELDS are @property on the base

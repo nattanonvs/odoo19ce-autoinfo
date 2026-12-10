@@ -25,14 +25,14 @@ registry.category("web_tour.tours").add("od19_hr_expense_tour", {
 
         // --- Single entry point: the expense claim ---
         {
-            trigger: navSection("ใบเบิกของฉัน"),
+            trigger: navSection("My Expense Claims"),
             content: markup(_t(
-                "Open <b>ใบเบิกของฉัน</b> — the single place to file and follow an expense claim."
+                "Open <b>My Expense Claims</b> — the single place to file and follow an expense claim."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("ใบเบิกของฉัน"),
+        waitForAction("My Expense Claims"),
         {
             trigger: ".o-kanban-button-new",
             content: _t("Create a new expense claim."),
@@ -131,7 +131,7 @@ registry.category("web_tour.tours").add("od19_hr_expense_tour", {
         ),
 
         // --- Tier Validation ---
-        // อนุมัติ 3 ชั้นที่หัวใบ: หัวหน้าแผนก → บัญชี → CEO
+        // 3-level approval on the claim header: Department Manager → Accounting → CEO
         {
             isActive: ["button[name='validate_tier']"],
             trigger: "button[name='validate_tier']",
@@ -143,13 +143,13 @@ registry.category("web_tour.tours").add("od19_hr_expense_tour", {
             run: "click",
         },
 
-        // --- Employee confirms the hand-off to accounting (the "รอยต่อ") ---
+        // --- Employee confirms the hand-off to accounting (the handover point) ---
         {
             isActive: ["button[name='action_send_to_accounting']"],
             trigger: "button[name='action_send_to_accounting']",
             content: markup(_t(
-                "Once fully approved, the employee clicks <b>ยืนยันส่งบัญชี</b> " +
-                "(Send to Accounting) to hand the claim over. The employee never " +
+                "Once fully approved, the employee clicks <b>Send for Accounting</b> " +
+                "to hand the claim over. The employee never " +
                 "posts the journal entries."
             )),
             tooltipPosition: "left",

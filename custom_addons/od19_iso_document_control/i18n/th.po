@@ -129,3 +129,292 @@ msgstr "เฉพาะผู้จัดทำหรือผู้รับผ
 #: code:addons/od19_iso_document_control/models/iso_document.py:0
 msgid "Document reset to draft by %s"
 msgstr "ดึงกลับเป็นร่างโดย %s"
+
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Active"
+msgstr "ใช้งาน"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Allow Electronic Name"
+msgstr "อนุญาตชื่ออิเล็กทรอนิกส์"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Allow Electronic Signature"
+msgstr "อนุญาตลายมือชื่ออิเล็กทรอนิกส์"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Approve"
+msgstr "อนุมัติ"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Approved"
+msgstr "อนุมัติแล้ว"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Approver"
+msgstr "ผู้อนุมัติ"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Clause/sub-clause of the applicable ISO standard, e.g. 7.5, 8.6"
+msgstr "ข้อ/อนุประโยคของมาตรฐาน ISO ที่เกี่ยวข้อง เช่น 7.5, 8.6"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_standard.py:0
+msgid "Code"
+msgstr "รหัส"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Control"
+msgstr "การควบคุม"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Controlled Document"
+msgstr "เอกสารควบคุม"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Controlled Document File"
+msgstr "ไฟล์เอกสารที่ควบคุม"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Create New Revision"
+msgstr "สร้าง Revision ใหม่"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Date Format"
+msgstr "รูปแบบวันที่"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Date System"
+msgstr "ระบบวันที่"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Department"
+msgstr "แผนก"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Department Code"
+msgstr "รหัสแผนก"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Department code in the document code, e.g. PU, SA, QA, IA (referenced from the department code)"
+msgstr "รหัสแผนกในรหัสเอกสาร เช่น PU, SA, QA, IA (อ้างอิงจากรหัสแผนก)"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Department responsible for this document; used to determine the department code in the document code"
+msgstr "แผนกที่รับผิดชอบเอกสารนี้ ใช้กำหนดรหัสแผนกในรหัสเอกสาร"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document_category.py:0
+msgid "Description"
+msgstr "คำอธิบาย"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Display Format"
+msgstr "รูปแบบการแสดงผล"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Display Name"
+msgstr "ชื่อแสดงผล"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Document"
+msgstr "เอกสาร"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Document Code"
+msgstr "รหัสเอกสาร"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document_category.py:0
+msgid "Document Code Prefix, e.g. FM, PM, WI, REC, MANUAL"
+msgstr "คำนำหน้ารหัสเอกสาร เช่น FM, PM, WI, REC, MANUAL"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/menu.xml:0
+msgid "Document Control"
+msgstr "ควบคุมเอกสาร"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Document File"
+msgstr "ไฟล์เอกสาร"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Document Name"
+msgstr "ชื่อเอกสาร"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Document Type"
+msgstr "ประเภทเอกสาร"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Draft"
+msgstr "ร่าง"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Effective Date"
+msgstr "วันที่มีผล"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "File Name Format"
+msgstr "รูปแบบชื่อไฟล์"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "File name to use when downloading the document"
+msgstr "ชื่อไฟล์ที่จะใช้เมื่อดาวน์โหลดเอกสาร"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Final Approval"
+msgstr "อนุมัติสุดท้าย"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Final Approver"
+msgstr "ผู้อนุมัติสุดท้าย"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Final Rejection"
+msgstr "ไม่อนุมัติสุดท้าย"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Format e.g. FM-PU-12, PM-QA-01, WI-PU-03 (auto-generated when the document is saved)"
+msgstr "รูปแบบ เช่น FM-PU-12, PM-QA-01, WI-PU-03 (สร้างอัตโนมัติเมื่อบันทึกเอกสาร)"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "General Information"
+msgstr "ข้อมูลทั่วไป"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "ISO Clause"
+msgstr "ข้อ ISO"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/ir_actions_report.py:0
+msgid "ISO Document"
+msgstr "ISO Document (เลขที่กำกับ)"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/menu.xml:0
+msgid "ISO Management"
+msgstr "การจัดการ ISO"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "ISO Standard"
+msgstr "มาตรฐาน ISO"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/ir_actions_report.py:0
+msgid "If enabled, show the ISO document control number at the bottom-left and bottom-right corners of the report"
+msgstr "ถ้าเปิดใช้งาน จะแสดงเลขที่กำกับเอกสาร ISO ที่มุมซ้ายล่างและมุมขวาล่างของรายงาน"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Message"
+msgstr "ข้อความ"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Next Review Date"
+msgstr "วันที่ตรวจทานครั้งถัดไป"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Not Approved"
+msgstr "ไม่อนุมัติ"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Note"
+msgstr "หมายเหตุ"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document_category.py:0
+msgid "On = auto-generate code (prefix-department-sequence); Off = do not auto-generate code (e.g. memo/system manual/policy), but the prefix can still be used later if turned back on"
+msgstr "เปิด = สร้างรหัสอัตโนมัติ (คำนำหน้า-แผนก-ลำดับ) ปิด = ไม่สร้างรหัสอัตโนมัติ (เช่น บันทึก/คู่มือระบบ/นโยบาย) โดยยังใช้คำนำหน้าได้ในภายหลังหากเปิดกลับ"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document_category.py:0
+msgid "Prefix"
+msgstr "คำนำหน้า"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Prepared by"
+msgstr "ผู้จัดทำ"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Print Controlled Document"
+msgstr "พิมพ์เอกสารควบคุม"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Print Document Cover Page"
+msgstr "พิมพ์หน้าปกเอกสาร"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Reset to Draft"
+msgstr "ดึงกลับเป็นร่าง"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Responsible"
+msgstr "ผู้รับผิดชอบ"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Retire"
+msgstr "เลิกใช้"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Review Failed"
+msgstr "ตรวจทานไม่ผ่าน"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Review Passed"
+msgstr "ตรวจทานผ่าน"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Reviewer"
+msgstr "ผู้ตรวจทาน"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Revision History"
+msgstr "ประวัติการแก้ไข"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Revision Number e.g. 00, 01, 02"
+msgstr "เลขที่แก้ไข เช่น 00, 01, 02"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Select the standard this document conforms to (ISO 9001, ISO 14001)"
+msgstr "เลือกมาตรฐานที่เอกสารนี้สอดคล้อง"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Send for Review"
+msgstr "ส่งตรวจทาน"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/menu.xml:0
+msgid "Settings"
+msgstr "ตั้งค่า"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Show cover page when printing a controlled document"
+msgstr "แสดงหน้าปก (Cover Page) เมื่อพิมพ์เอกสารควบคุม"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/ir_actions_report.py:0
+msgid "Show the ISO reference number at the end of the report"
+msgstr "แสดงเลขที่กำกับ ISO ที่ท้ายรายงาน"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Stakeholders (4-level approval cycle)"
+msgstr "ผู้เกี่ยวข้อง (วงจรอนุมัติ 4 ชั้น)"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_standard.py:0
+msgid "Standard Name"
+msgstr "ชื่อมาตรฐาน"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document.py:0
+msgid "Status"
+msgstr "สถานะ"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/ir_actions_report.py:0
+msgid "The ISO controlled document related to this report; its reference number (e.g. FM-PU-12) is shown at the bottom corner of the report"
+msgstr "เอกสารควบคุม ISO ที่เกี่ยวข้องกับรายงานนี้ จะแสดงเลขที่กำกับ (เช่น FM-PU-12) ที่มุมล่างของรายงาน"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_document_category.py:0
+msgid "Use Control Number"
+msgstr "ใช้เลขคุม"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Waiting for Approval"
+msgstr "รออนุมัติ"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/views/iso_document_views.xml:0
+msgid "Waiting for Review"
+msgstr "รอตรวจทาน"
+#. module: od19_iso_document_control
+#: code:addons/od19_iso_document_control/models/iso_standard.py:0
+msgid "e.g. ISO 9001:2015"
+msgstr "เช่น ISO 9001:2015"

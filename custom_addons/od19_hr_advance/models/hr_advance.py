@@ -81,8 +81,7 @@ class Od19HrAdvance(models.Model):
         "account.account",
         string="Employee Advance Account",
         tracking=True,
-        help="บัญชีลูกหนี้พนักงาน/เงินทดรองจ่าย ที่ใช้ติดตามยอดคงค้างจนกว่าจะเคลียร์ครบ "
-             "(กำหนดโดยฝ่ายบัญชีก่อนจ่ายเงิน — ไม่บังคับตอนสร้างใบ)",
+        help="Employee receivable/advance account used to track the outstanding balance until fully cleared (set by Accounting before payment - optional when creating the document)",
     )
     journal_id = fields.Many2one(
         "account.journal",

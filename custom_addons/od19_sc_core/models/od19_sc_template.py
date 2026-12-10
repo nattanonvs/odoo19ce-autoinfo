@@ -19,8 +19,8 @@ class Od19ScTemplate(models.Model):
     _order = "sequence, id"
 
     name = fields.Char(required=True, translate=True)
-    code = fields.Char(help="รหัสเทมเพลต เช่น TA-01")
-    department = fields.Char(help="แผนก/กลุ่มธุรกิจ เช่น TA, Service")
+    code = fields.Char(help="Template Code, e.g. TA-01")
+    department = fields.Char(help="Department/Business Unit e.g. TA, Service")
     header_title = fields.Char(string="Design Header Name")
     header_subtitle = fields.Char()
     sequence = fields.Integer(default=10)
@@ -37,14 +37,14 @@ class Od19ScTemplate(models.Model):
 
     department_menu_id = fields.Many2one(
         "ir.ui.menu", string="Department Menu", readonly=True, ondelete="set null",
-        help="เมนูชั้น 'แผนก' ใต้ราก Service Center — เป็นที่เกาะของเมนูงานทุกตัว")
+        help="The 'Department' menu level under the Service Center root - where all job menus attach")
     menu_group_ids = fields.Many2many(
         "res.groups", "od19_sc_template_menu_group_rel",
         "template_id", "group_id",
         string="Menu Access Groups",
-        help="กลุ่มสิทธิที่เห็นเมนูทั้งแผนกของเทมเพลตนี้ "
-        "(เขียนลง ir.ui.menu.group_ids ของเมนูชั้นแผนกตอน materialize) — "
-        "เว้นว่าง = ทุกคนที่เข้าถึง Service Center เห็น")
+        help="Groups allowed to see all menus of this department-level template "
+        "(written to ir.ui.menu.group_ids of the department-level menu on materialize) — "
+        "leave empty = everyone with Service Center access")
 
     menu_node_count = fields.Integer(compute="_compute_counts")
     field_def_count = fields.Integer(compute="_compute_counts")

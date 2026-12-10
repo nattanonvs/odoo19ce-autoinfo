@@ -16,7 +16,7 @@ class Od19ExpenseClaimClear(models.TransientModel):
 
     claim_id = fields.Many2one(
         "od19.expense.claim",
-        string="Expense Claim / ใบทดรอง",
+        string="Expense Claim",
         required=True,
         readonly=True,
     )
@@ -53,18 +53,18 @@ class Od19ExpenseClaimClear(models.TransientModel):
         "account.journal",
         string="Journal",
         domain="[('type', 'in', ('bank', 'cash'))]",
-        help="สมุดเงินสด/ธนาคารที่รับเงินคืนจากพนักงาน (ถ้ามีการคืนเงิน)",
+        help="Cash/bank journal receiving the employee refund (if any)",
     )
     expense_ids = fields.Many2many(
         "hr.expense",
         string="Cleared Expenses",
-        help="ค่าใช้จ่ายที่พนักงานนำมาเคลียร์กับเงินทดรองที่เบิกไป",
+        help="Expense cleared by the employee against the drawn advance",
     )
     returned_amount = fields.Monetary(
         string="Returned Amount",
         currency_field="currency_id",
         default=0.0,
-        help="จำนวนเงินที่พนักงานคืนให้บริษัท",
+        help="Amount returned by the employee to the company",
     )
 
     @api.model

@@ -10,20 +10,20 @@
         <field name="arch" type="xml">
             <xpath expr="//app[@name='account']" position="inside">
                 <block title="Doubtful Debt (หนี้สงสัยจะสูญ)" id="od19_doubtful_debt">
-                    <setting string="Doubtful Debt Expense Account (ค่าใช้จ่ายหนี้สงสัยจะสูญ)"
-                             help="เดบิตเมื่อตั้งค่าเผื่อและเมื่อตัดหนี้สูญ">
+                    <setting string="Doubtful Debt Expense Account"
+                             help="Debit when making the allowance and writing off bad debts">
                         <field name="od19_doubtful_debt_expense_account_id" options="{'no_create': True}"/>
                     </setting>
-                    <setting string="Doubtful Debt Allowance Account (ค่าเผื่อหนี้สงสัยจะสูญ)"
-                             help="เครดิต — บัญชีปรับมูลค่าลูกหนี้การค้า">
+                    <setting string="Doubtful Debt Allowance Account"
+                             help="Credit - Trade Receivable Valuation Account">
                         <field name="od19_doubtful_debt_allowance_account_id" options="{'no_create': True}"/>
                     </setting>
-                    <setting string="Doubtful Debt Journal (สมุดรายวัน)"
-                             help="สมุดรายวันทั่วไปที่ใช้บันทึกค่าเผื่อและตัดหนี้สูญ">
+                    <setting string="Doubtful Debt Journal"
+                             help="General journal used to record the allowance and write-off">
                         <field name="od19_doubtful_debt_journal_id" options="{'no_create': True}"/>
                     </setting>
-                    <setting string="Aging Buckets (ช่วงอายุหนี้)"
-                             help="กำหนดช่วงอายุหนี้และอัตราการตั้งค่าเผื่อหนี้สงสัยจะสูญ">
+                    <setting string="Aging Buckets"
+                             help="Define the aging buckets and the doubtful debt allowance rate">
                         <button name="%(action_od19_doubtful_debt_aging)d"
                                 type="action"
                                 icon="fa-arrow-right"

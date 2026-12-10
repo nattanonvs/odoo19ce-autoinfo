@@ -203,7 +203,7 @@ registry.category("web_tour.tours").add("od19_hr_expense_enhanced_tour", {
         {
             trigger: ".o_field_widget[name='od19_is_mileage'] input",
             content: markup(_t(
-                "Tick <b>Mileage / ค่าเดินทางตามระยะทาง</b>. The mileage fields appear and your " +
+                "Tick <b>Mileage</b>. The mileage fields appear and your " +
                 "vehicle is looked up automatically."
             )),
             tooltipPosition: "bottom",

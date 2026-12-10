@@ -7,12 +7,11 @@
         <field name="arch" type="xml">
             <div name="button_box" position="inside">
                 <button name="action_od19_create_billing_request" type="object"
-                        class="oe_stat_button" icon="fa-file-text-o"
+                        class="oe_stat_button"
                         invisible="not od19_billing_request_available"
                         groups="od19_billing_request.group_od19_billing_requester,od19_billing_request.group_od19_billing_accounting">
-                    <div class="o_stat_info">
-                        <span class="o_stat_text">Billing Request</span>
-                    </div>
+                    <field name="od19_billing_summary_state"
+                           widget="od19_billing_button"/>
                 </button>
             </div>
         </field>

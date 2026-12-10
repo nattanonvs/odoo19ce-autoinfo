@@ -19,9 +19,9 @@
             </xpath>
             <!-- Add a notebook page for delivery label info -->
             <xpath expr="//notebook" position="inside">
-                <page string="ใบปะหน้าสินค้า" name="od19_delivery_label_page">
+                <page string="Product Label" name="od19_delivery_label_page">
                     <group>
-                        <group string="เหตุผลการส่ง">
+                        <group string="Submission Reason">
                             <field name="od19_reason_claim"/>
                             <field name="od19_reason_return"/>
                             <field name="od19_reason_damaged"/>
@@ -30,7 +30,7 @@
                             <field name="od19_reason_important_document"/>
                             <field name="od19_delivery_reason_display" readonly="1"/>
                         </group>
-                        <group string="ผู้ติดต่อสำหรับจัดส่ง">
+                        <group string="Delivery Contact">
                             <field name="od19_contact_name"/>
                             <field name="od19_contact_phone"/>
                         </group>

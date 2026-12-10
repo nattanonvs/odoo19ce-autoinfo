@@ -52,9 +52,10 @@ class MaintenanceEquipment(models.Model):
             if equipment.asset_id and equipment.od19_asset_class != "company":
                 raise ValidationError(
                     _(
-                        "อุปกรณ์ '%(name)s' ถูกจัดชั้นเป็น '%(asset_class)s' "
-                        "จึงเชื่อมกับสินทรัพย์ถาวรทางบัญชี (account.asset) ไม่ได้ — "
-                        "กรุณาตั้งค่า Asset Class เป็น 'Company Asset' ก่อน"
+                        "Equipment '%(name)s' is classified as '%(asset_class)s' "
+                        "and cannot be linked to an accounting fixed asset "
+                        "(account.asset) — please set Asset Class to "
+                        "'Company Asset' first"
                     )
                     % {
                         "name": equipment.display_name,

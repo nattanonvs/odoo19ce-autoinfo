@@ -657,3 +657,8 @@ msgstr "ใบมอบหมายงาน"
 #: model_terms:ir.ui.view,arch_db:od19_project_enhanced.job_assignment_document
 msgid "ใบสั่งขาย / Sales Order"
 msgstr "ใบสั่งขาย"
+
+#. module: od19_project_enhanced
+#: code:addons/od19_project_enhanced/views/project_project_views.xml:0
+msgid "+ Create Analytic"
+msgstr "+ สร้าง Analytic"

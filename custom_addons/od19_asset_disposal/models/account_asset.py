@@ -25,7 +25,7 @@ class AccountAsset(models.Model):
         column1="asset_id",
         column2="move_id",
         string="Additional Documents",
-        help="เอกสารเพิ่มเติม",
+        help="Additional Document",
         check_company=True,
     )
     od19_supporting_move_ids = fields.Many2many(
@@ -34,18 +34,18 @@ class AccountAsset(models.Model):
         column1="asset_id",
         column2="move_id",
         string="Supporting Documents",
-        help="เอกสารสนับสนุน",
+        help="Supporting Document",
         check_company=True,
     )
     od19_disposal_date = fields.Date(
         string="Disposal Date",
-        help="วันที่จำหน่าย",
+        help="Disposal Date",
         readonly=True,
         copy=False,
     )
     od19_disposal_reason = fields.Text(
         string="Disposal Reason",
-        help="เหตุผลการจำหน่าย",
+        help="Disposal Reason",
         copy=False,
     )
     od19_disposal_move_id = fields.Many2one(

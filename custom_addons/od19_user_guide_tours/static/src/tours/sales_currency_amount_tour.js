@@ -9,8 +9,8 @@ import { markup } from "@odoo/owl";
  * Walks the user through the extra currency column added by
  * od19_sales_currency_amount on the sale order list (sale.sale_order_tree,
  * shared by Quotations and Orders):
- *  - amount_untaxed      : ยอดรวมก่อนภาษีในสกุลของเอกสาร (document currency)
- *  - amount_untaxed_curr : ยอดเดียวกันแปลงเป็นสกุลของบริษัท (company currency)
+ *  - amount_untaxed      : untaxed total in the document currency (document currency)
+ *  - amount_untaxed_curr : the same total converted to the company currency (company currency)
  *
  * The company-currency amount is converted with the order exchange rate, so it
  * matters whenever the order currency differs from the company currency.
@@ -20,18 +20,18 @@ registry.category("web_tour.tours").add("od19_sales_currency_amount_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "sale.sale_menu_root",
-            markup(_t("มาดู <b>ยอดเงินสองสกุล</b> ในรายการใบเสนอราคากัน"))
+            markup(_t("Let's look at the <b>dual-currency amounts</b> in the quotation list."))
         ),
 
         {
             trigger: navSection("Orders"),
-            content: markup(_t("เปิดเมนู <b>Orders</b>")),
+            content: markup(_t("Open the <b>Orders</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Quotations"),
-            content: markup(_t("เปิดรายการ <b>Quotations</b>")),
+            content: markup(_t("Open the <b>Quotations</b> list.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -39,8 +39,8 @@ registry.category("web_tour.tours").add("od19_sales_currency_amount_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "ในมุมมองรายการ ระบบแสดงยอดเงินก่อนภาษีทั้ง <b>สกุลของเอกสาร</b> และ " +
-                "<b>สกุลของบริษัท</b> ควบคู่กัน"
+                "In the list view, the system shows the untaxed amount in both the " +
+                "<b>document currency</b> and the <b>company currency</b>."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -48,8 +48,8 @@ registry.category("web_tour.tours").add("od19_sales_currency_amount_tour", {
         {
             trigger: ".o_list_renderer .o_data_cell[name='amount_untaxed']",
             content: markup(_t(
-                "คอลัมน์ <b>Untaxed Amount</b> คือยอดก่อนภาษีใน <b>สกุลของเอกสาร</b> " +
-                "(สกุลที่ออกใบเสนอราคา)"
+                "The <b>Untaxed Amount</b> column is the untaxed total in the " +
+                "<b>document currency</b> (the currency the quotation was issued in)."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -57,9 +57,9 @@ registry.category("web_tour.tours").add("od19_sales_currency_amount_tour", {
         {
             trigger: ".o_list_renderer .o_data_cell[name='amount_untaxed_curr']",
             content: markup(_t(
-                "คอลัมน์ <b>Untaxed Amount (Company Currency)</b> คือยอดเดียวกันที่แปลงเป็น " +
-                "<b>สกุลของบริษัท</b> ด้วยอัตราแลกเปลี่ยนของเอกสาร — เมื่อสกุลเอกสารต่างจากสกุลบริษัท " +
-                "ตัวเลขสองคอลัมน์นี้จะไม่เท่ากัน"
+                "The <b>Untaxed Amount (Company Currency)</b> column is the same total converted to " +
+                "the <b>company currency</b> at the document exchange rate — when the document currency " +
+                "differs from the company currency, the two columns will not match."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -68,8 +68,8 @@ registry.category("web_tour.tours").add("od19_sales_currency_amount_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "ทัวร์ Sales Currency Amount เสร็จสิ้น! ดูยอดก่อนภาษีได้ทั้งในสกุลเอกสาร " +
-                "และสกุลบริษัทพร้อมกันในคอลัมน์เดียวของรายการใบเสนอราคา"
+                "Sales Currency Amount tour complete! See the untaxed total in both the document currency " +
+                "and the company currency together in the quotation list."
             )),
             run: "click",
         },

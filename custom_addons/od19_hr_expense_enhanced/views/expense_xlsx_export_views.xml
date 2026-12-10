@@ -53,7 +53,7 @@
         <field name="name">od19.expense.return.cash.form</field>
         <field name="model">od19.expense.return.cash</field>
         <field name="arch" type="xml">
-            <form string="Return Cash / คืนเงิน">
+            <form string="Return Cash">
                 <sheet>
                     <group>
                         <group>
@@ -86,7 +86,7 @@
         <field name="name">od19.expense.reset.form</field>
         <field name="model">od19.expense.reset</field>
         <field name="arch" type="xml">
-            <form string="Reset Cash State / รีเซ็ตสถานะเงินสด">
+            <form string="Reset Cash State">
                 <sheet>
                     <group>
                         <field name="expense_id"/>
@@ -115,7 +115,7 @@
         <field name="name">od19.expense.delegate.form</field>
         <field name="model">od19.expense.delegate</field>
         <field name="arch" type="xml">
-            <form string="Delegate Approval / มอบหมายการอนุมัติ">
+            <form string="Delegate Approval">
                 <sheet>
                     <group>
                         <field name="expense_id"/>

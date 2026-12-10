@@ -18,43 +18,44 @@ registry.category("web_tour.tours").add("od19_web_navigation_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "contacts.menu_contacts",
-            markup(_t("เริ่มจากเปิดแอป <b>Contacts</b> กันก่อน"))
+            markup(_t("Let's start by opening the <b>Contacts</b> app."))
         ),
         {
             trigger: ".od19-nav-segmented",
             content: markup(_t(
-                "นี่คือ <b>ปุ่มประวัติการนำทาง</b> (Unified Segment) ที่วางไว้ก่อนเมนู Home " +
-                "ประกอบด้วยปุ่มย้อนกลับและไปข้างหน้า ใช้ได้จากทุกหน้าจอของระบบ"
+                "This is the <b>navigation history</b> control (a unified segment) placed " +
+                "just before the Home Menu. It contains the Back and Forward buttons and is " +
+                "available from every screen."
             )),
             tooltipPosition: "bottom",
         },
         {
-            trigger: "button[aria-label='ย้อนกลับ']",
+            trigger: "button[data-od19-nav='back']",
             content: markup(_t(
-                "กด <b>ย้อนกลับ</b> เพื่อย้อนไปหน้าก่อนหน้า (หรือใช้คีย์ลัด <b>Alt + ←</b>)"
+                "Click <b>Back</b> to return to the previous page (or use the shortcut <b>Alt + ←</b>)."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: "button[aria-label='ไปข้างหน้า']:not([disabled])",
+            trigger: "button[data-od19-nav='forward']:not([disabled])",
             content: markup(_t(
-                "ตอนนี้ <b>ไปข้างหน้า</b> เปิดใช้งานแล้ว กดเพื่อกลับไปหน้าเดิม " +
-                "(หรือใช้คีย์ลัด <b>Alt + →</b>)"
+                "<b>Forward</b> is now enabled — click it to go back to the page you came from " +
+                "(or use the shortcut <b>Alt + →</b>)."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_menu_brand[data-menu-xmlid='contacts.menu_contacts']",
-            content: markup(_t("เรากลับมาอยู่ที่แอป <b>Contacts</b> เหมือนเดิมแล้ว")),
+            content: markup(_t("We are back on the <b>Contacts</b> app.")),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_content",
             content: markup(_t(
-                "จบการแนะนำ <b>ปุ่มนำทาง</b> แล้ว! ใช้ย้อนกลับ/ไปข้างหน้าเพื่อสลับหน้า " +
-                "ได้อย่างรวดเร็วจากทุกที่ในระบบ"
+                "That's the end of the <b>navigation buttons</b> tour! Use Back/Forward to " +
+                "switch pages quickly from anywhere in the system."
             )),
             run: "click",
         },

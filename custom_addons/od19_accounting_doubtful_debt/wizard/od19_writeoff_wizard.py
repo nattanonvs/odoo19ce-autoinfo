@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -81,7 +81,7 @@ class Od19DoubtfulDebtWriteoffWizard(models.TransientModel):
         self.ensure_one()
         lines = self.line_ids.filtered(lambda line: line.move_line_id)
         if not lines:
-            raise UserError("ไม่มีรายการลูกหนี้ที่จะตัดหนี้สูญ")
+            raise UserError(_("No receivable lines to write off"))
         writeoff = self.env["od19.doubtful.debt.writeoff"].create(
             {
                 "partner_id": self.partner_id.id,

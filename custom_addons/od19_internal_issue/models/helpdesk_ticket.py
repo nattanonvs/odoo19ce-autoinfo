@@ -19,25 +19,25 @@ class HelpdeskTicket(models.Model):
     # --- การจัดประเภท (ผู้แจ้งเลือก) ---
     issue_stream = fields.Selection(
         ISSUE_STREAM_SELECTION,
-        string="ประเภทเรื่อง",
+        string="Issue Type",
         default="unsure",
         required=True,
         tracking=True,
         index=True,
-        help="หมวดใหญ่ที่ผู้แจ้งเลือก ใช้ route เรื่องเข้าทีมที่ถูกต้อง",
+        help="Main category selected by the reporter; used to route the issue to the correct team",
     )
 
     # --- Fair priority: Impact x Urgency ---
     impact = fields.Selection(
         IMPACT_SELECTION,
-        string="ผลกระทบ",
+        string="Impact",
         default="I1",
         required=True,
         tracking=True,
     )
     urgency = fields.Selection(
         URGENCY_SELECTION,
-        string="ความเร่งด่วน",
+        string="Urgency",
         default="U1",
         required=True,
         tracking=True,
@@ -50,20 +50,20 @@ class HelpdeskTicket(models.Model):
         # (default ที่สืบทอดมาจะถูก protect กันไม่ให้ compute เขียนทับ ทำให้ค่าเป็น "1" เสมอ)
         default=None,
         tracking=True,
-        help="คำนวณอัตโนมัติจาก Impact x Urgency (ผู้จัดการปรับได้ มี audit)",
+        help="Auto-calculated from Impact x Urgency (manager can adjust, with audit)",
     )
     emergency = fields.Boolean(
-        string="ฉุกเฉิน",
+        string="Urgent",
         default=False,
         tracking=True,
         index=True,
-        help="แจ้งเตือนทุกช่องทางทันที แต่การแทรกคิวยังต้องอนุมัติแซงคิว",
+        help="Notify all channels immediately, but inserting into the queue still requires queue jump approval",
     )
 
     # --- ความเป็นส่วนตัว ---
     visibility = fields.Selection(
         VISIBILITY_SELECTION,
-        string="การมองเห็น",
+        string="Visibility",
         default="public",
         required=True,
         tracking=True,
@@ -71,13 +71,13 @@ class HelpdeskTicket(models.Model):
     )
     visibility_department_id = fields.Many2one(
         comodel_name="hr.department",
-        string="แผนกที่มองเห็น",
+        string="Visible Departments",
         tracking=True,
         index=True,
     )
     reported_by_id = fields.Many2one(
         comodel_name="res.users",
-        string="ผู้แจ้ง",
+        string="Reporter",
         default=lambda self: self.env.user,
         tracking=True,
         index=True,
@@ -85,49 +85,49 @@ class HelpdeskTicket(models.Model):
 
     # --- คิว ---
     queue_sequence = fields.Integer(
-        string="ลำดับคิว",
+        string="Queue Sequence",
         default=10,
         copy=False,
         index=True,
-        help="ใช้เป็นตัวตัดสิน FIFO ภายใน priority เดียวกัน (ค่าน้อย = ก่อน)",
+        help="Used as the FIFO tie-breaker within the same priority (lower value = earlier)",
     )
     queue_position = fields.Integer(
         compute="_compute_queue_position",
-        string="ตำแหน่งในคิว",
+        string="Queue Position",
     )
     queue_ahead_count = fields.Integer(
         compute="_compute_queue_position",
-        string="งานก่อนหน้า",
+        string="Previous Job",
     )
     is_priority_inserted = fields.Boolean(
-        string="ถูกแทรกคิว",
+        string="Queue Inserted",
         default=False,
         copy=False,
         tracking=True,
     )
     insert_before_id = fields.Many2one(
         comodel_name="helpdesk.ticket",
-        string="แทรกก่อนเรื่อง",
+        string="Insert Before Issue",
         copy=False,
     )
 
     # --- การยินยอม / หน้าต่างขอแซงคิว ---
     consent_state = fields.Selection(
         CONSENT_SELECTION,
-        string="สถานะการยินยอม",
+        string="Consent Status",
         default="accepted",
         tracking=True,
-        help="ค่าเริ่มต้น = ยินยอมเข้าคิวอัตโนมัติ",
+        help="Default = automatically consent to enter the queue",
     )
     jump_window_deadline = fields.Datetime(
-        string="เปิดให้ขอแซงคิวถึง",
+        string="Queue Jump Request Open Until",
         copy=False,
-        help="หลังเวลานี้ ปุ่ม 'ขอแซงคิว' ปิด",
+        help="After this time, the 'Queue Jump Request' button is disabled",
     )
 
     # --- Handoff -> Knowledge Base (Phase 2) ---
-    kb_converted = fields.Boolean(string="แปลงเป็น KB แล้ว", default=False, copy=False)
-    kb_article_ref = fields.Char(string="อ้างอิงบทความ KB", copy=False)
+    kb_converted = fields.Boolean(string="Converted to KB", default=False, copy=False)
+    kb_article_ref = fields.Char(string="KB Article Reference", copy=False)
 
     # ------------------------------------------------------------------
     # Compute
@@ -273,13 +273,13 @@ class HelpdeskTicket(models.Model):
         if not partners:
             return
         subject = (
-            _("เรื่องฉุกเฉิน: %s") % self.name
+            _("Urgent ticket: %s") % self.name
             if self.emergency
-            else _("สร้างเรื่องใหม่: %s") % self.name
+            else _("New ticket created: %s") % self.name
         )
         self.env["notification.service"].notify(
             partners,
-            _("เรื่อง %(number)s ถูกสร้างแล้ว") % {"number": self.number},
+            _("Ticket %(number)s has been created") % {"number": self.number},
             event="issue_updated",
             subject=subject,
         )
@@ -291,10 +291,10 @@ class HelpdeskTicket(models.Model):
             return
         self.env["notification.service"].notify(
             partners,
-            _("เรื่อง %(number)s ได้รับมอบหมายแล้ว: %(title)s")
+            _("Ticket %(number)s has been assigned: %(title)s")
             % {"number": self.number, "title": self.name},
             event="issue_assigned",
-            subject=_("มอบหมายเรื่องใหม่"),
+            subject=_("New ticket assigned"),
         )
 
     def _notify_stage_changed(self):
@@ -304,10 +304,10 @@ class HelpdeskTicket(models.Model):
             return
         self.env["notification.service"].notify(
             partners,
-            _("เรื่อง %(number)s เปลี่ยนสถานะเป็น %(stage)s")
+            _("Ticket %(number)s changed to stage %(stage)s")
             % {"number": self.number, "stage": self.stage_id.name or ""},
             event="issue_updated",
-            subject=_("อัปเดตสถานะเรื่อง"),
+            subject=_("Ticket stage updated"),
         )
 
     def write(self, vals):
@@ -327,7 +327,7 @@ class HelpdeskTicket(models.Model):
         if "priority" in vals or "impact" in vals or "urgency" in vals:
             for record in self:
                 record.message_post(
-                    body=_("ปรับความสำคัญเป็น %s") % record._priority_label()
+                    body=_("Priority changed to %s") % record._priority_label()
                 )
         return res
 

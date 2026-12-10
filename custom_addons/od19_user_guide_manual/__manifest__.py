@@ -8,7 +8,7 @@
 OD19 User Guide Manual
 ======================
 Serves the full AutoInfo Odoo 19 user handbook (all business domains,
-17 parts, 127 modules) as a single searchable HTML page inside the system.
+19 parts, 152 modules) as a single searchable HTML page inside the system.
 
 The handbook is built offline from the modular sources under
 ``docs/od19_user_guide/`` (shell_head.html + parts/*.html + shell_foot.html)
