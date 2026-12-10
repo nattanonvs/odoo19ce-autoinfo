@@ -11,6 +11,7 @@
             <xpath expr="//form" position="inside">
                 <app data-string="System Health Monitor" string="System Health Monitor"
                      name="od19_system_monitor"
+                     logo="/od19_system_monitor/static/description/icon.svg"
                      groups="od19_system_monitor.group_od19_health_manager">
 
                     <block title="การเฝ้าระวังสุขภาพระบบ" id="od19_health_watch_settings">
