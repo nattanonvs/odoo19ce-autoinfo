@@ -27,13 +27,12 @@ class Od19ScMenuNode(models.Model):
             ("client", "Client action"),
         ],
         string="Type", default="group", required=True)
-    target_model = fields.Char(string="Model", help="เช่น maintenance.equipment")
+    target_model = fields.Char(string="Model", help="e.g. maintenance.equipment")
     view_mode = fields.Char(default="list,form")
     domain = fields.Char(
-        help="ir.actions.act_window domain (Python list) — ใช้กรองข้อมูลของเมนู window "
-        "เช่น [('od19_asset_class', '!=', 'company')]")
+        help="ir.actions.act_window domain (Python list) - used to filter the window menu data, e.g. [('od19_asset_class', '!=', 'company')]")
     target_url = fields.Char()
-    client_tag = fields.Char(help="tag ของ ir.actions.client เช่น od19_sc.designer")
+    client_tag = fields.Char(help="tag of ir.actions.client, e.g. od19_sc.designer")
     group_ids = fields.Many2many("res.groups", string="Visible to groups")
     active = fields.Boolean(default=True)
 

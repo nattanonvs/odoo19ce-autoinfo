@@ -1,0 +1,46 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_accounting_petty_cash
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_accounting_petty_cash
+#: code:addons/od19_accounting_petty_cash/models/petty_cash_transaction.py:0
+msgid "Certificate No"
+msgstr "เลขที่ใบรับรอง"
+
+#. module: od19_accounting_petty_cash
+#: code:addons/od19_accounting_petty_cash/views/petty_cash_transaction_views.xml:0
+msgid "Document"
+msgstr "เอกสารประกอบ"
+
+#. module: od19_accounting_petty_cash
+#: code:addons/od19_accounting_petty_cash/models/petty_cash_transaction.py:0
+msgid "Document Type"
+msgstr "ประเภทเอกสาร"
+
+#. module: od19_accounting_petty_cash
+#: code:addons/od19_accounting_petty_cash/models/petty_cash_transaction.py:0
+msgid "Input VAT Creditable"
+msgstr "ภาษีซื้อหักได้"
+
+#. module: od19_accounting_petty_cash
+#: code:addons/od19_accounting_petty_cash/models/petty_cash_transaction.py:0
+msgid "Payee"
+msgstr "ผู้รับเงิน"
+
+#. module: od19_accounting_petty_cash
+#: code:addons/od19_accounting_petty_cash/views/petty_cash_transaction_views.xml:0
+msgid "Print Payment Certificate"
+msgstr "พิมพ์ใบรับรองแทนใบเสร็จ"

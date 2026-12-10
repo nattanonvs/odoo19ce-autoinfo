@@ -22,7 +22,7 @@ class Od19TaPlant(models.Model):
         required=True,
         tracking=True,
         domain="[('is_company', '=', True), ('od19_ta_is_company', '=', True)]",
-        help="เจ้าของไซต์ (ใช้ res.partner มาตรฐาน) — ต้องเป็นบริษัทในทะเบียน TA",
+        help="Site Owner (standard res.partner) - must be a company in the TA register",
     )
     province = fields.Char(string="Province")
     street = fields.Text(string="Site Address")

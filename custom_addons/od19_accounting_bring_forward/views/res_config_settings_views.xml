@@ -8,8 +8,8 @@
         <field name="arch" type="xml">
             <xpath expr="//app[@name='account']" position="inside">
                 <block title="Bring Forward (ยกยอดปิดงวด)" id="od19_bring_forward">
-                    <setting string="Bring Forward Journal (สมุดรายวัน)"
-                             help="สมุดรายวันเริ่มต้นที่ใช้บันทึกรายการยกยอดปิดงวด">
+                    <setting string="Bring Forward Journal"
+                             help="Opening journal used to record the period-close bring-forward entries">
                         <field name="bring_forward_journal_id" options="{'no_create': True}"/>
                     </setting>
                 </block>

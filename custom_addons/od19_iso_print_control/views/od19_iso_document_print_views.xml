@@ -12,19 +12,19 @@
                             type="object"
                             class="oe_stat_button"
                             icon="fa-print">
-                        <field name="print_request_count" widget="statinfo" string="ใบขอพิมพ์"/>
+                        <field name="print_request_count" widget="statinfo" string="Print Request"/>
                     </button>
                     <button name="action_view_print_copies"
                             type="object"
                             class="oe_stat_button"
                             icon="fa-copy">
-                        <field name="print_copy_count" widget="statinfo" string="สำเนาควบคุม"/>
+                        <field name="print_copy_count" widget="statinfo" string="Controlled Copy"/>
                     </button>
                     <button name="action_view_distribution_lists"
                             type="object"
                             class="oe_stat_button"
                             icon="fa-share-alt">
-                        <field name="distribution_list_count" widget="statinfo" string="ทะเบียนแจกจ่าย"/>
+                        <field name="distribution_list_count" widget="statinfo" string="Distribution Register"/>
                     </button>
                 </div>
             </xpath>

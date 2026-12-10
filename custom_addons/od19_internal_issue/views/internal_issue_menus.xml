@@ -33,7 +33,7 @@
 
     <!-- Submenu ใต้ Helpdesk (ขยายเมนูเดิม ไม่สร้างเมนูหลักซ้ำ) -->
     <menuitem id="menu_internal_issue_my"
-              name="เรื่องของฉัน"
+              name="My Issues"
               parent="helpdesk_mgmt.helpdesk_ticket_main_menu"
               action="action_internal_issue_my"
               sequence="10"/>
@@ -43,7 +43,7 @@
               action="action_internal_issue_it_support"
               sequence="20"/>
     <menuitem id="menu_internal_issue_improvement_iso"
-              name="ปรับปรุง-ISO"
+              name="Improvement-ISO"
               parent="helpdesk_mgmt.helpdesk_ticket_main_menu"
               action="action_internal_issue_improvement_iso"
               sequence="30"/>
@@ -53,14 +53,14 @@
               action="action_internal_issue_triage"
               sequence="40"/>
     <menuitem id="menu_internal_issue_queue_request"
-              name="คำขอแซงคิว"
+              name="Queue Jump Request"
               parent="helpdesk_mgmt.helpdesk_ticket_main_menu"
               action="action_helpdesk_queue_request"
               sequence="50"/>
 
     <!-- Settings -->
     <menuitem id="menu_internal_issue_routing_rule"
-              name="กฎการส่งเรื่องอัตโนมัติ"
+              name="Automatic Routing Rule"
               parent="helpdesk_mgmt.helpdesk_ticket_config_main_menu"
               action="action_helpdesk_routing_rule"
               sequence="50"/>

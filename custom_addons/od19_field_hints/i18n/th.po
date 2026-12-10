@@ -1,0 +1,37 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_field_hints
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/models/res_config_settings.py:0
+msgid "Also applies to standard modules (Core/OCA)"
+msgstr "ใช้กับโมดูลมาตรฐาน (Core/OCA) ด้วย"
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/models/res_config_settings.py:0
+msgid "Field Hint"
+msgstr "ข้อความแนะนำในช่องกรอก"
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/models/res_config_settings.py:0
+msgid "If off, only our od19_* modules are shown"
+msgstr "ถ้าปิด จะแสดงเฉพาะโมดูล od19_* ของเรา"
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/models/res_config_settings.py:0
+msgid "Show gray sample/hint/warning text in empty fields; it is display-only and not saved as actual data (refresh the web page after changing the value)"
+msgstr "แสดงข้อความตัวอย่าง/คำแนะนำ/คำเตือนสีเทาในช่องที่ยังว่างอยู่ เป็นเพียงข้อความแสดงผล ไม่ถูกบันทึกเป็นข้อมูลจริง (ต้องรีเฟรชหน้าเว็บหลังเปลี่ยนค่า)"
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/views/res_config_settings_views.xml:0
+msgid "Show sample/hint/warning text in gray in empty fields; not saved as actual data"
+msgstr "แสดงข้อความตัวอย่าง/คำแนะนำ/คำเตือนเป็นสีเทาในช่องที่ยังว่างอยู่ ไม่บันทึกเป็นข้อมูลจริง"

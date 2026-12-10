@@ -14,16 +14,16 @@ class Od19AiToolLog(models.Model):
     name = fields.Char(compute="_compute_name", store=True)
     user_id = fields.Many2one(
         "res.users",
-        string="ผู้ใช้",
+        string="User",
         required=True,
         index=True,
         ondelete="cascade",
         default=lambda self: self.env.user,
     )
     chat_id = fields.Many2one(
-        "od19.ai.chat", string="บทสนทนา", index=True, ondelete="set null"
+        "od19.ai.chat", string="Chat", index=True, ondelete="set null"
     )
-    tool_name = fields.Char(string="เครื่องมือ", index=True)
+    tool_name = fields.Char(string="Equipment", index=True)
     tool_kind = fields.Selection(
         [
             ("read", "อ่าน"),
@@ -31,14 +31,14 @@ class Od19AiToolLog(models.Model):
             ("external", "ภายนอก"),
             ("meta", "เมตา"),
         ],
-        string="ประเภท",
+        string="Type",
         default="read",
     )
-    arguments = fields.Json(string="พารามิเตอร์")
-    result_summary = fields.Char(string="สรุปผล")
-    success = fields.Boolean(string="สำเร็จ", default=True)
-    error_message = fields.Char(string="ข้อผิดพลาด")
-    duration_ms = fields.Integer(string="เวลา (มิลลิวินาที)")
+    arguments = fields.Json(string="Parameter")
+    result_summary = fields.Char(string="Summary")
+    success = fields.Boolean(string="Success", default=True)
+    error_message = fields.Char(string="Error")
+    duration_ms = fields.Integer(string="Time (milliseconds)")
 
     @api.depends("tool_name", "tool_kind")
     def _compute_name(self):

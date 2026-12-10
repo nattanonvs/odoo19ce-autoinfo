@@ -14,7 +14,7 @@ class Od19TaPlant(models.Model):
     od19_ta_coverage_pct = fields.Float(
         string="ATG Coverage %",
         compute="_compute_od19_ta_coverage_pct",
-        help="สัดส่วนถังที่มีอุปกรณ์ ATG ต่อจำนวนถังทั้งหมดในไซต์ (0-100)",
+        help="Proportion of tanks with ATG equipment to total tanks at the site (0-100)",
     )
 
     @api.depends("tank_count", "atg_tank_count")

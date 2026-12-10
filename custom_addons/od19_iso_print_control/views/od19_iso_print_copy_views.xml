@@ -6,7 +6,7 @@
         <field name="name">od19.iso.print.copy.list</field>
         <field name="model">od19.iso.print.copy</field>
         <field name="arch" type="xml">
-            <list string="ทะเบียนสำเนาควบคุม">
+            <list string="Controlled Copy Register">
                 <field name="name"/>
                 <field name="document_id"/>
                 <field name="revision"/>
@@ -54,21 +54,21 @@
         <field name="name">od19.iso.print.copy.form</field>
         <field name="model">od19.iso.print.copy</field>
         <field name="arch" type="xml">
-            <form string="สำเนาควบคุม">
+            <form string="Controlled Copy">
                 <header>
                     <button name="%(action_od19_iso_print_issue_wizard)d"
                             type="action"
-                            string="จ่ายสำเนา" class="btn-primary"
+                            string="Issue Copy" class="btn-primary"
                             context="{'default_copy_ids': [(6, 0, [id])]}"
                             invisible="state != 'reserved'"/>
                     <button name="action_return" type="object"
-                            string="รับคืน" class="btn-success"
+                            string="Return Received" class="btn-success"
                             invisible="state != 'issued'"/>
                     <button name="action_destroy" type="object"
-                            string="ทำลาย" class="btn-secondary"
+                            string="Destroy" class="btn-secondary"
                             invisible="state not in ('reserved','issued')"/>
                     <button name="action_mark_lost" type="object"
-                            string="บันทึกสูญหาย" class="btn-danger"
+                            string="Recorded as Lost" class="btn-danger"
                             invisible="state not in ('reserved','issued')"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="reserved,issued,returned,replaced"/>
@@ -119,20 +119,20 @@
                 <field name="document_id"/>
                 <field name="print_request_id"/>
                 <field name="holder_id"/>
-                <filter name="filter_issued" string="จ่ายแล้ว"
+                <filter name="filter_issued" string="Paid"
                         domain="[('state','=','issued')]"/>
-                <filter name="filter_reserved" string="สำรองไว้"
+                <filter name="filter_reserved" string="Reserved"
                         domain="[('state','=','reserved')]"/>
-                <filter name="filter_replaced" string="ถูกแทนที่"
+                <filter name="filter_replaced" string="Superseded"
                         domain="[('state','=','replaced')]"/>
-                <filter name="filter_controlled" string="สำเนาควบคุม"
+                <filter name="filter_controlled" string="Controlled Copy"
                         domain="[('copy_type','=','controlled')]"/>
                 <group>
-                    <filter name="group_state" string="สถานะ"
+                    <filter name="group_state" string="Status"
                             context="{'group_by':'state'}"/>
-                    <filter name="group_document" string="เอกสาร"
+                    <filter name="group_document" string="Document"
                             context="{'group_by':'document_id'}"/>
-                    <filter name="group_holder" string="ผู้ถือครอง"
+                    <filter name="group_holder" string="Holder"
                             context="{'group_by':'holder_id'}"/>
                 </group>
             </search>
@@ -152,7 +152,7 @@
 
     <!-- ==================== Menu ==================== -->
     <menuitem id="menu_od19_iso_print_copy"
-              name="ทะเบียนสำเนาควบคุม"
+              name="Controlled Copy Register"
               parent="od19_iso_document_control.menu_iso_document_control"
               action="action_od19_iso_print_copy"
               sequence="60"/>

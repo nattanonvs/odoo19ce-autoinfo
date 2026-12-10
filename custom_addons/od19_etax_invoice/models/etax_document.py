@@ -366,7 +366,7 @@ class Od19EtaxDocument(models.Model):
             validator.assert_valid(tree, self.document_type)
         except validator.ValidationError as error:
             raise UserError(
-                self.env._(
+                self.env._(  # od19-i18n-allow: E1 official ETDA schema code (ขมธอ.3-2560)
                     "Cannot generate the e-Tax XML because it does not "
                     "conform to the ETDA schema (ขมธอ.3-2560): %s. Complete "
                     "the missing elements and try again.",

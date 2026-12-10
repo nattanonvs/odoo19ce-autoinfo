@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 
@@ -34,10 +34,10 @@ class Od19DoubtfulDebtWriteoff(models.Model):
     partner_id = fields.Many2one("res.partner", required=True, tracking=True)
     reason = fields.Text(
         required=True,
-        help="เหตุผลการตัดหนี้สูญ (เช่น ลูกหนี้เลิกกิจการ, ค้นหาตัวไม่พบ)",
+        help="Bad Debt Write-off Reason (e.g. debtor out of business, cannot locate)",
     )
     reference = fields.Char(
-        help="เอกสารอ้างอิง/หลักฐานประกอบ (เช่น ฎ.186 (2534), ม.65 ทวิ (9))",
+        help="Reference document/supporting evidence (e.g. Supreme Court Decision 186 (2534), Section 65 bis (9))",
     )
     state = fields.Selection(
         [
@@ -105,7 +105,7 @@ class Od19DoubtfulDebtWriteoff(models.Model):
             )
             if wrong:
                 raise ValidationError(
-                    "รายการตัดหนี้สูญต้องเป็นลูกหนี้ของ %s เท่านั้น"
+                    _("Write-off lines must belong to the receivable of %s only")
                     % writeoff.partner_id.display_name
                 )
 
@@ -115,9 +115,9 @@ class Od19DoubtfulDebtWriteoff(models.Model):
     def action_approve(self):
         self.ensure_one()
         if self.state != "draft":
-            raise UserError("อนุมัติได้เฉพาะเอกสารสถานะร่างเท่านั้น")
+            raise UserError(_("Only draft documents can be approved"))
         if not self.env.user.has_group("account.group_account_manager"):
-            raise UserError("เฉพาะผู้จัดการบัญชี (Account Manager) เท่านั้นที่อนุมัติได้")
+            raise UserError(_("Only an Accounting Manager can approve this write-off"))
         self.write(
             {
                 "state": "approved",
@@ -130,14 +130,18 @@ class Od19DoubtfulDebtWriteoff(models.Model):
     def action_post(self):
         for writeoff in self:
             if writeoff.state != "approved":
-                raise UserError("ต้องได้รับการอนุมัติก่อนจึงจะตัดหนี้สูญได้")
+                raise UserError(
+                    _("The write-off must be approved before it can be posted")
+                )
             if not writeoff.line_ids:
-                raise UserError("ไม่มีรายการลูกหนี้ที่จะตัดหนี้สูญ")
+                raise UserError(_("No receivable lines to write off"))
             if writeoff.evidence_count <= 0:
-                raise UserError("ต้องแนบหลักฐานประกอบการตัดหนี้สูญก่อนลงบัญชี")
+                raise UserError(
+                    _("Evidence must be attached before posting the write-off")
+                )
             total = writeoff.total_amount
             if writeoff.currency_id.is_zero(total):
-                raise UserError("ยอดตัดหนี้สูญเป็นศูนย์ ไม่สามารถลงบัญชีได้")
+                raise UserError(_("Write-off amount is zero; cannot post"))
             move = writeoff._od19_create_move(total)
             ar_lines = writeoff.line_ids.move_line_id
             writeoff._od19_reconcile(move, ar_lines)
@@ -193,14 +197,18 @@ class Od19DoubtfulDebtWriteoff(models.Model):
     def action_cancel(self):
         for writeoff in self:
             if writeoff.state not in ("draft", "approved"):
-                raise UserError("ยกเลิกได้เฉพาะเอกสารที่ยังไม่ลงบัญชีเท่านั้น")
+                raise UserError(
+                    _("Only documents that are not yet posted can be cancelled")
+                )
             writeoff.state = "cancelled"
         return True
 
     def action_draft(self):
         for writeoff in self:
             if writeoff.state != "cancelled":
-                raise UserError("ตั้งกลับเป็นร่างได้เฉพาะเอกสารที่ยกเลิกแล้วเท่านั้น")
+                raise UserError(
+                    _("Only cancelled documents can be reset to draft")
+                )
             writeoff.write(
                 {
                     "state": "draft",

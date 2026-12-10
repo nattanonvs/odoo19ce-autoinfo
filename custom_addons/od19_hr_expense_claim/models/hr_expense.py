@@ -7,18 +7,18 @@ class HrExpense(models.Model):
 
     od19_claim_id = fields.Many2one(
         "od19.expense.claim",
-        string="Expense Claim / ใบเบิก",
+        string="Expense Claim",
         copy=False,
         index="btree_not_null",
         ondelete="cascade",
-        help="หัวใบเบิกค่าใช้จ่ายที่บรรทัดนี้สังกัด",
+        help="Expense Claim this line belongs to",
     )
     od19_hr_advance_id = fields.Many2one(
         "od19.expense.claim",
-        string="Cleared Against Advance / ใบทดรองที่เคลียร์",
+        string="Cleared Against Advance",
         copy=False,
         index="btree_not_null",
-        help="ใบทดรอง/เงินสดย่อยที่ค่าใช้จ่ายนี้ถูกนำไปเคลียร์",
+        help="Advance/petty cash voucher this expense was cleared against",
     )
 
     # ------------------------------------------------------------------
@@ -31,26 +31,25 @@ class HrExpense(models.Model):
     # hand; the net amount is the number of receipts times the amount per
     # receipt.
     od19_is_toll = fields.Boolean(
-        string="Toll / ค่าผ่านทาง",
+        string="Toll",
         tracking=True,
-        help="ทำเครื่องหมายเมื่อรายการนี้เป็นค่าผ่านทาง (ทางด่วน/ทางพิเศษ) "
-             "ที่เบิกตามใบเสร็จในมือ",
+        help="Mark when this line is a toll fee (expressway/motorway) claimed with the receipt in hand",
     )
-    od19_toll_segment_from = fields.Char(string="From / จาก")
-    od19_toll_segment_to = fields.Char(string="To / ถึง")
-    od19_toll_receipt_no = fields.Char(string="Receipt No / เลขที่ใบเสร็จ")
+    od19_toll_segment_from = fields.Char(string="From")
+    od19_toll_segment_to = fields.Char(string="To")
+    od19_toll_receipt_no = fields.Char(string="Receipt No")
     od19_toll_receipt_count = fields.Integer(
-        string="Receipts / จำนวนใบ", default=1,
+        string="Receipts", default=1,
     )
     od19_toll_unit_amount = fields.Monetary(
-        string="Amount/Receipt / ค่าผ่านทางต่อใบ",
+        string="Amount/Receipt",
         currency_field="currency_id",
     )
     od19_toll_net_amount = fields.Monetary(
-        string="Net Amount / ยอดสุทธิ",
+        string="Net Amount",
         currency_field="currency_id",
         compute="_compute_od19_toll_net_amount", store=True,
-        help="ยอดสุทธิ = จำนวนใบ × ค่าผ่านทางต่อใบ",
+        help="Net amount = number of documents x toll fee per document",
     )
 
     @api.depends("od19_is_toll", "od19_toll_receipt_count",

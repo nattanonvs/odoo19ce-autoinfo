@@ -48,43 +48,43 @@ class IsoManagementReview(models.Model):
     _order = "date desc"
 
     name = fields.Char(
-        string="เลขที่", required=True, tracking=True,
+        string="Number", required=True, tracking=True,
         default=lambda self: self.env["ir.sequence"].next_by_code("od19.iso.mr") or "/",
     )
-    title = fields.Char(string="หัวข้อการทบทวน", required=True, tracking=True)
+    title = fields.Char(string="Review Topic", required=True, tracking=True)
     state = fields.Selection(
-        MR_STATUS, string="สถานะ", default="draft", required=True, tracking=True, copy=False,
+        MR_STATUS, string="Status", default="draft", required=True, tracking=True, copy=False,
     )
-    standard_ids = fields.Many2many("od19.iso.standard", string="มาตรฐาน ISO", tracking=True)
-    date = fields.Date(string="วันที่ทบทวน", required=True, tracking=True)
-    location = fields.Char(string="สถานที่", tracking=True)
+    standard_ids = fields.Many2many("od19.iso.standard", string="ISO Standard", tracking=True)
+    date = fields.Date(string="Review Date", required=True, tracking=True)
+    location = fields.Char(string="Location", tracking=True)
     chairman_id = fields.Many2one(
-        "res.users", string="ประธานการประชุม", required=True, tracking=True,
+        "res.users", string="Meeting Chair", required=True, tracking=True,
     )
     attendee_ids = fields.Many2many(
-        "res.users", string="ผู้เข้าร่วมการประชุม", tracking=True,
+        "res.users", string="Meeting Attendee", tracking=True,
     )
 
     # Inputs to review (ISO 9001 9.3.2)
     input_ids = fields.One2many(
-        "od19.iso.mr.input", "review_id", string="ข้อมูลนำเข้าสู่การทบทวน",
+        "od19.iso.mr.input", "review_id", string="Review Input",
     )
     audit_ids = fields.Many2many(
-        "od19.iso.audit", string="การตรวจสอบที่เกี่ยวข้อง", tracking=True,
+        "od19.iso.audit", string="Related Audit", tracking=True,
     )
     nc_ids = fields.Many2many(
-        "od19.iso.nonconformity", string="ไม่สอดคล้องที่เกี่ยวข้อง", tracking=True,
+        "od19.iso.nonconformity", string="Related Nonconformity", tracking=True,
     )
 
     # Review output (ISO 9001 9.3.3)
-    output_summary = fields.Text(string="สรุปผลการทบทวน", tracking=True)
+    output_summary = fields.Text(string="Review Result Summary", tracking=True)
     decision_ids = fields.One2many(
-        "od19.iso.mr.decision", "review_id", string="การตัดสินใจและการดำเนินการ",
+        "od19.iso.mr.decision", "review_id", string="Decision and Action",
     )
-    minutes = fields.Text(string="รายงานการประชุม (Minutes)", tracking=True)
-    follow_up_date = fields.Date(string="วันติดตามผล", tracking=True)
-    close_date = fields.Date(string="วันที่ปิด", tracking=True)
-    attachment_ids = fields.Many2many("ir.attachment", string="ไฟล์แนบ")
+    minutes = fields.Text(string="Meeting Minutes", tracking=True)
+    follow_up_date = fields.Date(string="Follow-up Date", tracking=True)
+    close_date = fields.Date(string="Close Date", tracking=True)
+    attachment_ids = fields.Many2many("ir.attachment", string="Attachment")
 
     def _od19_gate_specs(self):
         """Required data per workflow stage with Where / How-to-fix.
@@ -166,15 +166,15 @@ class IsoMrInput(models.Model):
     _description = "ISO Management Review Input"
     _order = "review_id, sequence, id"
 
-    sequence = fields.Integer(string="ลำดับ", default=10)
+    sequence = fields.Integer(string="Sequence", default=10)
     review_id = fields.Many2one(
-        "od19.iso.management.review", string="การทบทวน", required=True, ondelete="cascade",
+        "od19.iso.management.review", string="Review", required=True, ondelete="cascade",
     )
-    topic = fields.Selection(INPUT_TOPIC, string="หัวข้อ", required=True)
-    topic_other = fields.Char(string="หัวข้ออื่นๆ")
-    summary = fields.Text(string="สรุป", required=True)
-    responsible_id = fields.Many2one("res.users", string="ผู้นำเสนอ")
-    conclusion = fields.Text(string="ข้อเสนอแนะ")
+    topic = fields.Selection(INPUT_TOPIC, string="Subject", required=True)
+    topic_other = fields.Char(string="Other Topics")
+    summary = fields.Text(string="Summary", required=True)
+    responsible_id = fields.Many2one("res.users", string="Presenter")
+    conclusion = fields.Text(string="Suggestion")
 
     def name_get(self):
         result = []
@@ -194,21 +194,21 @@ class IsoMrDecision(models.Model):
     _description = "ISO Management Review Decision"
     _order = "review_id, sequence, id"
 
-    sequence = fields.Integer(string="ลำดับ", default=10)
+    sequence = fields.Integer(string="Sequence", default=10)
     review_id = fields.Many2one(
-        "od19.iso.management.review", string="การทบทวน", required=True, ondelete="cascade",
+        "od19.iso.management.review", string="Review", required=True, ondelete="cascade",
     )
-    decision_type = fields.Selection(DECISION_TYPE, string="ประเภทการตัดสินใจ", required=True)
-    decision = fields.Text(string="การตัดสินใจ", required=True)
-    action = fields.Text(string="การดำเนินการที่ต้องทำ")
-    responsible_id = fields.Many2one("res.users", string="ผู้รับผิดชอบ")
-    due_date = fields.Date(string="วันกำหนด")
+    decision_type = fields.Selection(DECISION_TYPE, string="Decision Type", required=True)
+    decision = fields.Text(string="Decision", required=True)
+    action = fields.Text(string="Required Action")
+    responsible_id = fields.Many2one("res.users", string="Responsible")
+    due_date = fields.Date(string="Due Date")
     status = fields.Selection(
         [("open", "เปิด"), ("in_progress", "กำลังดำเนินการ"), ("done", "เสร็จสิ้น"), ("closed", "ปิด")],
-        string="สถานะ", default="open",
+        string="Status", default="open",
     )
-    close_date = fields.Date(string="วันที่ปิด")
-    note = fields.Text(string="หมายเหตุ")
+    close_date = fields.Date(string="Close Date")
+    note = fields.Text(string="Note")
 
     def action_in_progress(self):
         self.write({"status": "in_progress"})

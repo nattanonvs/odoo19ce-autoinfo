@@ -1,0 +1,29 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_security_roles
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_security_roles
+#: code:addons/od19_security_roles/models/hr_department.py:0
+msgid "Department short code, shown on the user page and used to reference data scope"
+msgstr "รหัสย่อของแผนก ใช้แสดงบนหน้าผู้ใช้และอ้างอิงขอบเขตข้อมูล"
+#. module: od19_security_roles
+#: code:addons/od19_security_roles/models/res_users.py:0
+msgid "Department used to define this user's data access scope (mirrored from the department of the employee linked to the user)"
+msgstr "แผนกที่ใช้กำหนดขอบเขตการเข้าถึงข้อมูลของผู้ใช้นี้ (mirror มาจากแผนกของพนักงานที่ผูกกับผู้ใช้)"
+#. module: od19_security_roles
+#: code:addons/od19_security_roles/models/hr_department.py:0
+msgid "Users whose data scope is restricted by this department"
+msgstr "ผู้ใช้ที่ถูกกำหนดขอบเขตข้อมูลตามแผนกนี้"

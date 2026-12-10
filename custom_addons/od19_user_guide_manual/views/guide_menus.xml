@@ -11,7 +11,7 @@
     </record>
 
     <menuitem id="menu_od19_user_guide_manual"
-              name="คู่มือการใช้งาน (ฉบับเต็ม)"
+              name="User Manual (Full Version)"
               parent="od19_user_guide_tours.menu_od19_user_guide_root"
               action="action_od19_user_guide_manual"
               sequence="20"/>

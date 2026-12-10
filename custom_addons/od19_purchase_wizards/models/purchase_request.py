@@ -8,10 +8,10 @@ class PurchaseRequest(models.Model):
     _inherit = "purchase.request"
 
     od19_vendor_ref = fields.Char(
-        string="Vendor Reference / เลขที่อ้างอิงผู้ขาย",
+        string="Vendor Reference",
         help="Reference number provided by the vendor for this purchase request.",
     )
     od19_your_ref = fields.Char(
-        string="Your Reference / เลขที่อ้างอิงของคุณ",
+        string="Your Reference",
         help="Your reference number for this purchase request.",
     )

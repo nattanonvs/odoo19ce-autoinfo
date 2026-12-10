@@ -968,3 +968,8 @@ msgid ""
 "—\n"
 "                            เหตุผล:"
 msgstr ""
+
+#. module: od19_accounting_payment_voucher_reports
+#: code:addons/od19_accounting_payment_voucher_reports/models/account_payment.py:0
+msgid "Job number pulled from the source document via the project analytic account - stored so payment lines can be searched and grouped by job number (empty if the database has no project module)"
+msgstr "เลขที่งานที่ดึงจากเอกสารต้นทางผ่านบัญชีวิเคราะห์ของโปรเจกต์ — เก็บค่าไว้เพื่อให้ค้นหาและจัดกลุ่มรายการจ่ายตามเลขที่งานได้ (ถ้าฐานข้อมูลไม่มีโมดูล project ค่าจะว่าง)"

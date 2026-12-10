@@ -8,25 +8,25 @@ class IsoDocument(models.Model):
     _inherit = "od19.iso.document"
 
     print_request_ids = fields.One2many(
-        "od19.iso.print.request", "document_id", string="ใบขอพิมพ์"
+        "od19.iso.print.request", "document_id", string="Print Request"
     )
     print_request_count = fields.Integer(
-        string="จำนวนใบขอพิมพ์", compute="_compute_print_control_counts"
+        string="Number of Print Requests", compute="_compute_print_control_counts"
     )
     print_copy_ids = fields.One2many(
-        "od19.iso.print.copy", "document_id", string="สำเนาควบคุม"
+        "od19.iso.print.copy", "document_id", string="Controlled Copy"
     )
     print_copy_count = fields.Integer(
-        string="จำนวนสำเนา", compute="_compute_print_control_counts"
+        string="Number of Copies", compute="_compute_print_control_counts"
     )
     issued_copy_count = fields.Integer(
-        string="สำเนาที่จ่ายแล้ว", compute="_compute_print_control_counts"
+        string="Issued Copy", compute="_compute_print_control_counts"
     )
     distribution_list_ids = fields.One2many(
-        "od19.iso.distribution.list", "document_id", string="ทะเบียนแจกจ่าย"
+        "od19.iso.distribution.list", "document_id", string="Distribution Register"
     )
     distribution_list_count = fields.Integer(
-        string="จำนวนทะเบียนแจกจ่าย", compute="_compute_print_control_counts"
+        string="Number of Distribution Registers", compute="_compute_print_control_counts"
     )
 
     @api.depends(

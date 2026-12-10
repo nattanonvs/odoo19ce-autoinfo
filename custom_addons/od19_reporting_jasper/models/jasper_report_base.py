@@ -40,14 +40,13 @@ class JasperReportEngine(models.TransientModel):
     iso_document_id = fields.Many2one(
         "od19.iso.document",
         string="ISO Document",
-        help="เลือกเอกสารควบคุม ISO เพื่อนำเลขทะเบียน (code) มาต่อท้ายชื่อไฟล์ "
-        "และพิมพ์ลงในรายงาน; ถ้าไม่เลือกจะไม่แสดงเลขทะเบียน",
+        help="Select an ISO controlled document to append its register number (code) after the file name and print it in the report; if not selected, the register number will not be shown",
     )
     iso_no = fields.Char(
         string="ISO No.",
         compute="_compute_iso_no",
         store=True,
-        help="เลขทะเบียน ISO ที่ดึงจากเอกสารควบคุม ISO ที่เลือกไว้",
+        help="ISO register number pulled from the selected ISO controlled document",
     )
     name_pdf = fields.Char(string="PDF File Name", compute="_compute_file_name", store=True)
     name_xlsx = fields.Char(string="XLSX File Name", compute="_compute_file_name", store=True)

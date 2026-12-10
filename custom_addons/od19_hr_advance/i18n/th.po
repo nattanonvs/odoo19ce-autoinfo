@@ -1,0 +1,33 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_hr_advance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_hr_advance
+#: code:addons/od19_hr_advance/wizards/clear_advance.py:0
+msgid "Amount returned by the employee to the company"
+msgstr "จำนวนเงินที่พนักงานคืนให้บริษัท"
+#. module: od19_hr_advance
+#: code:addons/od19_hr_advance/wizards/clear_advance.py:0
+msgid "Cash/bank journal receiving the employee refund (if any)"
+msgstr "สมุดเงินสด/ธนาคารที่รับเงินคืนจากพนักงาน (ถ้ามีการคืนเงิน)"
+#. module: od19_hr_advance
+#: code:addons/od19_hr_advance/models/hr_advance.py:0
+msgid "Employee receivable/advance account used to track the outstanding balance until fully cleared (set by Accounting before payment - optional when creating the document)"
+msgstr "บัญชีลูกหนี้พนักงาน/เงินทดรองจ่าย ที่ใช้ติดตามยอดคงค้างจนกว่าจะเคลียร์ครบ (กำหนดโดยฝ่ายบัญชีก่อนจ่ายเงิน — ไม่บังคับตอนสร้างใบ)"
+#. module: od19_hr_advance
+#: code:addons/od19_hr_advance/wizards/clear_advance.py:0
+msgid "Expense cleared by the employee against the drawn advance"
+msgstr "ค่าใช้จ่ายที่พนักงานนำมาเคลียร์กับเงินทดรองที่เบิกไป"

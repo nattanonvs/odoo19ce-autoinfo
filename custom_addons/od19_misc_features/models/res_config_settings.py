@@ -8,15 +8,15 @@ class ResConfigSettings(models.TransientModel):
     od19_logo_iso = fields.Binary(
         related="company_id.od19_logo_iso",
         readonly=False,
-        string="ISO Logo (โลโก้ ISO)",
+        string="ISO Logo",
     )
     od19_email_sales = fields.Char(
         related="company_id.od19_email_sales",
         readonly=False,
-        string="Document E-mail: Sales (อีเมลเอกสารฝ่ายขาย)",
+        string="Document E-mail: Sales",
     )
     od19_email_accounts = fields.Char(
         related="company_id.od19_email_accounts",
         readonly=False,
-        string="Document E-mail: Accounting (อีเมลเอกสารฝ่ายบัญชี)",
+        string="Document E-mail: Accounting",
     )

@@ -30,10 +30,5 @@ class MaintenanceEquipment(models.Model):
         default="customer",
         index=True,
         tracking=True,
-        help="จำแนกชั้นความเป็นเจ้าของ:\n"
-        "- Company Asset = ทรัพย์สินของบริษัท (เชื่อมบัญชีสินทรัพย์ได้)\n"
-        "- Customer Equipment = อุปกรณ์ของลูกค้า/ในความดูแล\n"
-        "- Third-Party Equipment = ของผู้ขาย/บุคคลที่สาม\n"
-        "ค่าเริ่มต้นเป็น Customer Equipment เพื่อความปลอดภัย "
-        "(ไม่ถูกตีความเป็นสินทรัพย์ของบริษัทโดยพลการ)",
+        help="Classify ownership tier:\n- Company Asset = company asset (can be linked to an asset account)\n- Customer Equipment = customer/custodial equipment\n- Third-Party Equipment = vendor/third-party property\nDefault is Customer Equipment for safety (not arbitrarily treated as a company asset)",
     )

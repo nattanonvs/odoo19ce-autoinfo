@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -12,16 +12,16 @@ class Od19DoubtfulDebtAgingLine(models.Model):
     from_days = fields.Integer(
         default=0,
         required=True,
-        help="อายุหนี้ขั้นต่ำของช่วงนี้ (วัน)",
+        help="Minimum aging for this bucket (days)",
     )
     to_days = fields.Integer(
         default=0,
-        help="อายุหนี้ขั้นสูงของช่วงนี้ (วัน) — 0 = ไม่จำกัด (ช่วงสุดท้าย)",
+        help="Maximum aging for this bucket (days) - 0 = unlimited (last bucket)",
     )
     provision_rate = fields.Float(
         string="Provision Rate (%)",
         digits=(5, 2),
-        help="อัตราการตั้งค่าเผื่อหนี้สงสัยจะสูญของช่วงอายุหนี้นี้",
+        help="Doubtful debt allowance rate for this aging bucket",
     )
     company_id = fields.Many2one(
         "res.company",
@@ -34,14 +34,16 @@ class Od19DoubtfulDebtAgingLine(models.Model):
     def _check_bucket(self):
         for line in self:
             if line.from_days < 0:
-                raise ValidationError("อายุหนี้ขั้นต่ำต้องไม่ติดลบ")
+                raise ValidationError(_("Minimum outstanding days cannot be negative"))
             if line.to_days and line.to_days < line.from_days:
                 raise ValidationError(
-                    "อายุหนี้ขั้นสูง (%s) ต้องไม่น้อยกว่าขั้นต่ำ (%s)"
+                    _("Maximum outstanding days (%s) cannot be less than the minimum (%s)")
                     % (line.to_days, line.from_days)
                 )
             if line.provision_rate < 0 or line.provision_rate > 100:
-                raise ValidationError("อัตราการตั้งเผื่อต้องอยู่ระหว่าง 0 ถึง 100 เปอร์เซ็นต์")
+                raise ValidationError(
+                    _("Provision rate must be between 0 and 100 percent")
+                )
 
     def _od19_match(self, days):
         """Return True when ``days`` (age of the debt) falls in this bucket."""

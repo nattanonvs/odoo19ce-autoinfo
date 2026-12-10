@@ -1,0 +1,52 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_sale_wizards
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_sale_wizards
+#: code:addons/od19_sale_wizards/models/sale_order.py:0
+msgid "Change Delivery Date"
+msgstr "เปลี่ยนวันที่จัดส่ง"
+
+#. module: od19_sale_wizards
+#: code:addons/od19_sale_wizards/views/account_move_views.xml:0
+msgid "Downpayment Info"
+msgstr "ข้อมูลเงินมัดจำ"
+
+#. module: od19_sale_wizards
+#: code:addons/od19_sale_wizards/models/account_move.py:0
+msgid "Downpayment Origin"
+msgstr "ต้นทางเงินมัดจำ"
+
+#. module: od19_sale_wizards
+#: code:addons/od19_sale_wizards/models/account_move.py:0
+msgid "Downpayment Source"
+msgstr "แหล่งเงินมัดจำ"
+
+#. module: od19_sale_wizards
+#: code:addons/od19_sale_wizards/wizards/sale_change_delivery_date.py:0
+msgid "New Delivery Date"
+msgstr "วันที่จัดส่งใหม่"
+
+#. module: od19_sale_wizards
+#: code:addons/od19_sale_wizards/wizards/sale_change_delivery_date.py:0
+msgid "Sale Order"
+msgstr "ใบสั่งขาย"
+
+#. module: od19_sale_wizards
+#: code:addons/od19_sale_wizards/models/account_move.py:0
+msgid "Source PO Name"
+msgstr "เลขที่ใบสั่งซื้อ"
+

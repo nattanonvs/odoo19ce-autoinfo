@@ -5,7 +5,7 @@
         <field name="name">helpdesk.routing.rule.list</field>
         <field name="model">helpdesk.routing.rule</field>
         <field name="arch" type="xml">
-            <list string="กฎการส่งเรื่อง" editable="bottom">
+            <list string="Routing Rule" editable="bottom">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="keyword"/>
@@ -21,7 +21,7 @@
         <field name="name">helpdesk.routing.rule.form</field>
         <field name="model">helpdesk.routing.rule</field>
         <field name="arch" type="xml">
-            <form string="กฎการส่งเรื่อง">
+            <form string="Routing Rule">
                 <sheet>
                     <group>
                         <field name="name"/>
