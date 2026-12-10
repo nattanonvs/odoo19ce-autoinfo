@@ -49,6 +49,7 @@ OD19_GUIDE_APP_TOURS = [
     ("base.menu_administration", "od19_misc_features_tour"),
     ("od19_ai_assistant.menu_od19_ai_root", "od19_ai_assistant_tour"),
     ("od19_user_guide_tours.menu_od19_user_guide_root", "od19_user_guide_tour"),
+    ("od19_delivery_instruction.menu_od19_delivery_instruction_root", "od19_delivery_instruction_tour"),
 ]
 
 

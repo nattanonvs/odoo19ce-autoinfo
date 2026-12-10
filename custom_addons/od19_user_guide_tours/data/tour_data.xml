@@ -792,4 +792,10 @@
         <field name="url">/odoo</field>
         <field name="custom">True</field>
     </record>
+    <record id="tour_od19_delivery_instruction" model="web_tour.tour">
+        <field name="name">od19_delivery_instruction_tour</field>
+        <field name="sequence">269</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
 </odoo>
