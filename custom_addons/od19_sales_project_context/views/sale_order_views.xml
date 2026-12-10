@@ -8,9 +8,42 @@
             <xpath expr="//field[@name='partner_id']" position="attributes">
                 <attribute name="domain">[('od19_is_commercial_customer', '=', True)]</attribute>
             </xpath>
+            <!-- The core billable field project_id lives in the "Other Info"
+                 tab. It is kept in sync with the Linked Project (od19_project_id)
+                 by the onchange purely for downstream logic, but hidden: the
+                 project is shown once, at the header, so it is not duplicated
+                 here as a second (read-only) link. -->
+            <xpath expr="//field[@name='project_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+                <attribute name="invisible">1</attribute>
+            </xpath>
             <xpath expr="//field[@name='partner_id']" position="after">
                 <field name="od19_sale_mode"/>
-                <field name="od19_project_id" domain="[('active', '=', True)]"/>
+                <!-- Customer Project shows the project name only: the
+                     od19_project_name_only context key switches the linked
+                     project's display_name to the bare name. The job number
+                     is surfaced as its own read-only field right below, so
+                     the two halves of "(Job No) Name" live in one place each
+                     instead of being duplicated. -->
+                <field
+                    name="od19_project_id"
+                    domain="[('active', '=', True)]"
+                    context="{'od19_project_name_only': True}"
+                />
+                <field
+                    name="od19_job_no"
+                    readonly="1"
+                    invisible="not od19_project_id"
+                />
+                <button
+                    name="action_open_project_quick_create"
+                    type="object"
+                    string="Create New Project"
+                    icon="fa-plus"
+                    class="btn-link"
+                    colspan="2"
+                    invisible="od19_project_id"
+                />
                 <field
                     name="od19_analytic_account_id"
                     readonly="1"
@@ -35,13 +68,6 @@
                         <span class="o_stat_text">Analysis</span>
                     </div>
                 </button>
-            </xpath>
-            <!-- The billable core field project_id is empty on every order in
-                 this deployment; the real project link is od19_project_id
-                 (shown above as "Linked Project"). Hide the empty core field
-                 so the order carries a single, unambiguous project link. -->
-            <xpath expr="//field[@name='project_id']" position="attributes">
-                <attribute name="invisible">1</attribute>
             </xpath>
         </field>
     </record>
