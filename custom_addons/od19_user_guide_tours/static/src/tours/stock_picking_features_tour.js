@@ -50,7 +50,7 @@ registry.category("web_tour.tours").add("od19_stock_picking_features_tour", {
         {
             trigger: "a.nav-link:contains('Additional Lines')",
             content: markup(_t(
-                "Open the <b>Additional Lines / บรรทัดเพิ่มเติม</b> tab to add free-text print lines " +
+                "Open the <b>Additional Lines</b> tab to add free-text print lines " +
                 "(name, quantity, unit) that appear on the printed document."
             )),
             run: "click",

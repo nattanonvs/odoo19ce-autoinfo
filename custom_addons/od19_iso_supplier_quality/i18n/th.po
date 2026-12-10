@@ -1,0 +1,207 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_iso_supplier_quality
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/purchase_order.py:0
+msgid ""
+"\n(Please confirm the override and provide a reason)"
+msgstr ""
+"\n(กรุณาติ๊กยืนยัน override และระบุเหตุผล)"
+
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Score must be between 0 and %.2f for '%s'"
+msgstr "คะแนนต้องอยู่ระหว่าง 0 ถึง %.2f สำหรับ '%s'"
+
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/purchase_order.py:0
+msgid ""
+"Cannot create/edit purchase order for vendor '%(name)s' "
+"because the vendor status is '%(status)s'. "
+"To continue, please ask a manager to confirm the override "
+"and provide a reason."
+msgstr ""
+"ไม่สามารถสร้าง/แก้ไขใบสั่งซื้อกับผู้จำหน่าย '%(name)s' "
+"ได้ เนื่องจากสถานะผู้จำหน่ายเป็น '%(status)s' "
+"หากต้องการดำเนินการต่อ โปรดให้ผู้จัดการยืนยัน override "
+"และระบุเหตุผล"
+
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/purchase_order.py:0
+msgid ""
+"\n(The current user is not allowed to override; "
+"must be Purchase Manager or System Administrator)"
+msgstr ""
+"\n(ผู้ใช้ปัจจุบันไม่มีสิทธิ์ override "
+"ต้องเป็น Purchase Manager หรือ System Administrator)"
+
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Achieved Score"
+msgstr "คะแนนที่ได้"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/views/menu.xml:0
+msgid "Approved Supplier List (ASL)"
+msgstr "รายชื่อผู้จำหน่ายที่อนุมัติ"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Assessment"
+msgstr "การประเมิน"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Assessment Criteria"
+msgstr "เกณฑ์การประเมิน"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Assessment Date"
+msgstr "วันที่ประเมิน"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Assessment History (ISO)"
+msgstr "ประวัติการประเมิน"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Assessment Result"
+msgstr "ผลการประเมิน"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Assessment Type"
+msgstr "ประเภทการประเมิน"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/res_company.py:0
+msgid "Block PO from non-qualified vendors"
+msgstr "บล็อก PO จากผู้จำหน่ายที่ไม่ผ่านเกณฑ์"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/views/supplier_quality_views.xml:0
+msgid "Cancel"
+msgstr "ยกเลิก"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/purchase_order.py:0
+msgid "Check to confirm that the manager allows purchasing from a suspended/disqualified vendor"
+msgstr "ติ๊กเพื่อยืนยันว่าผู้จัดการอนุญาตให้ซื้อจากผู้จำหน่ายที่ถูกระงับ/ตัดสิทธิ์"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Comment"
+msgstr "ความคิดเห็น"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/views/supplier_quality_views.xml:0
+msgid "Completed"
+msgstr "เสร็จสิ้น"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/purchase_order.py:0
+msgid "Confirm override for purchasing from a blocked vendor"
+msgstr "ยืนยัน override การซื้อจากผู้จำหน่ายที่ถูกบล็อก"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Criteria"
+msgstr "เกณฑ์"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Evaluator"
+msgstr "ผู้ประเมิน"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Grade"
+msgstr "เกรด"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Group"
+msgstr "กลุ่ม"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/res_company.py:0
+msgid "If enabled, the system will not allow creating POs with vendors whose status is disqualified, suspended, or rejected unless the manager confirms an override with a reason"
+msgstr "ถ้าเปิดใช้งาน ระบบจะไม่อนุญาตให้สร้าง PO กับผู้จำหน่ายที่สถานะเป็น disqualified, suspended หรือ rejected เว้นแต่ผู้จัดการจะยืนยัน override พร้อมเหตุผล"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Improvement Plan"
+msgstr "แผนปรับปรุง"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Max Score"
+msgstr "คะแนนเต็ม"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Next Assessment Date (ISO)"
+msgstr "วันที่ประเมินครั้งถัดไป"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Next Review Date"
+msgstr "วันที่ตรวจทานครั้งถัดไป"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Note"
+msgstr "หมายเหตุ"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Number"
+msgstr "เลขที่"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/purchase_order.py:0
+msgid "Override Reason"
+msgstr "เหตุผลการ override"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Percent"
+msgstr "เปอร์เซ็นต์"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/purchase_order.py:0
+msgid "Reason the manager allowed purchasing from a blocked supplier"
+msgstr "เหตุผลที่ผู้จัดการอนุญาตให้ซื้อจากผู้จำหน่ายที่ถูกบล็อก"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/views/supplier_quality_views.xml:0
+msgid "Reset to Draft"
+msgstr "กลับเป็นร่าง"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Sequence"
+msgstr "ลำดับ"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/views/supplier_quality_views.xml:0
+msgid "Start Assessment"
+msgstr "เริ่มประเมิน"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Status"
+msgstr "สถานะ"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/views/supplier_quality_views.xml:0
+msgid "Summary"
+msgstr "สรุปผล"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/views/menu.xml:0
+msgid "Supplier Assessment"
+msgstr "การประเมินผู้จำหน่าย"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/views/menu.xml:0
+msgid "Supplier Quality"
+msgstr "คุณภาพผู้จำหน่าย"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Supplier Status (ISO)"
+msgstr "สถานะผู้จำหน่าย"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Total Score"
+msgstr "คะแนนรวม"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Vendor"
+msgstr "ผู้จำหน่าย"
+#. module: od19_iso_supplier_quality
+#: code:addons/od19_iso_supplier_quality/models/supplier_quality.py:0
+msgid "Weight (%)"
+msgstr "น้ำหนัก (%)"

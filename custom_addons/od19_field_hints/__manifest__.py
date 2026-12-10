@@ -3,10 +3,10 @@
 
 {
     "name": "OD19 Field Hints",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.4.0",
     "author": "OD19",
     "category": "Productivity",
-    "summary": "ข้อความตัวอย่าง/คำแนะนำ/คำเตือนสีเทาในช่องกรอกของ Odoo 19",
+    "summary": "ข้อความตัวอย่าง/คำแนะนำ/คำเตือนสีเทาในช่องกรอก และสัญญาณภาพเน้นช่องที่ต้องกรอกของ Odoo 19",
     "license": "LGPL-3",
     "depends": ["base_setup", "web"],
     "data": [
@@ -16,8 +16,11 @@
         "web.assets_backend": [
             "od19_field_hints/static/src/scss/od19_field_hints.scss",
             "od19_field_hints/static/src/js/od19_field_hints.js",
+            "od19_field_hints/static/src/js/required_ux.js",
+            "od19_field_hints/static/src/xml/required_ux.xml",
         ],
     },
+    "icon": "/od19_field_hints/static/description/icon.svg",
     "installable": True,
     "application": False,
     "auto_install": False,

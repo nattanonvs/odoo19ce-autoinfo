@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -36,7 +36,7 @@ class Od19DoubtfulDebtProvision(models.Model):
         string="Doubtful Debt Allowance",
         required=True,
         domain="[('account_type', 'in', ('asset_current', 'asset_non_current'))]",
-        help="บัญชีปรับมูลค่าลูกหนี้ (ค่าเผื่อหนี้สงสัยจะสูญ)",
+        help="Receivables Valuation Account (doubtful debt allowance)",
     )
     state = fields.Selection(
         [
@@ -115,11 +115,13 @@ class Od19DoubtfulDebtProvision(models.Model):
         """(Re)build the provision lines from the current open receivables."""
         for provision in self:
             if provision.state != "draft":
-                raise UserError("คำนวณได้เฉพาะเอกสารสถานะร่างเท่านั้น")
+                raise UserError(
+                    _("Computation is only allowed for documents in draft state")
+                )
             buckets = provision.company_id.od19_doubtful_debt_aging_line_ids
             if not buckets:
                 raise UserError(
-                    "ยังไม่ได้ตั้งค่าช่วงอายุหนี้ (aging bucket) สำหรับบริษัทนี้"
+                    _("No doubtful debt aging buckets configured for this company")
                 )
             provision.line_ids.unlink()
             grouped = {}
@@ -159,12 +161,14 @@ class Od19DoubtfulDebtProvision(models.Model):
     def action_post(self):
         for provision in self:
             if provision.state != "draft":
-                raise UserError("ลงบัญชีได้เฉพาะเอกสารสถานะร่างเท่านั้น")
+                raise UserError(
+                    _("Posting is only allowed for documents in draft state")
+                )
             if not provision.line_ids:
-                raise UserError("ไม่มีรายการตั้งค่าเผื่อ กรุณาคำนวณก่อนลงบัญชี")
+                raise UserError(_("No provision lines. Please compute before posting"))
             total = provision.total_provision_amount
             if provision.currency_id.is_zero(total):
-                raise UserError("ยอดตั้งค่าเผื่อเป็นศูนย์ ไม่สามารถลงบัญชีได้")
+                raise UserError(_("Provision amount is zero; cannot post"))
             move = provision._od19_create_move(total)
             provision.write({"move_id": move.id, "state": "posted"})
         return True
@@ -207,14 +211,16 @@ class Od19DoubtfulDebtProvision(models.Model):
     def action_cancel(self):
         for provision in self:
             if provision.state != "draft":
-                raise UserError("ยกเลิกได้เฉพาะเอกสารสถานะร่างเท่านั้น")
+                raise UserError(_("Only draft documents can be cancelled"))
             provision.state = "cancelled"
         return True
 
     def action_draft(self):
         for provision in self:
             if provision.state != "cancelled":
-                raise UserError("ตั้งกลับเป็นร่างได้เฉพาะเอกสารที่ยกเลิกแล้วเท่านั้น")
+                raise UserError(
+                    _("Only cancelled documents can be reset to draft")
+                )
             provision.state = "draft"
         return True
 

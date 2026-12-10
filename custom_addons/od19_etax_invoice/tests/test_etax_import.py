@@ -20,6 +20,8 @@ from odoo.tests import tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
+from .test_etax_document import _disable_external_86_4
+
 
 @tagged("post_install", "-at_install")
 class TestOd19EtaxImport(AccountTestInvoicingCommon):
@@ -31,6 +33,7 @@ class TestOd19EtaxImport(AccountTestInvoicingCommon):
         cls.company.od19_etax_enabled = True
         cls.company.vat = "0105558000014"
         cls.buyer_vat = "0105551000001"
+        _disable_external_86_4(cls.company)
         cls.output_tax = cls.env["account.tax"].create({
             "name": "OD19 Test VAT Sale 7%",
             "amount": 7.0,

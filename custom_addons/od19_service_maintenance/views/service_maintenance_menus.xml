@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==============================================================
+         Menus ภายใต้ root menu ของ od19_service_site (menu_od19_service_root)
+         เพื่อไม่สร้าง root menu ซ้ำ/ซ้อนใน Service Center
+         ============================================================== -->
+    <record id="action_od19_service_request" model="ir.actions.act_window">
+        <field name="name">Service Requests</field>
+        <field name="res_model">maintenance.request</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first service request</p>
+            <p>Service requests track diagnosis, root cause, testing and service history for customer equipment.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_od19_service_request"
+              name="Service Requests"
+              parent="od19_service_site.menu_od19_service_root"
+              action="action_od19_service_request"
+              sequence="20"/>
+
+</odoo>

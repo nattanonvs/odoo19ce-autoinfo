@@ -5,7 +5,7 @@
     "summary": "ISO 9001 Customer Satisfaction Measurement and Surveys",
     "author": "TRAE",
     "license": "LGPL-3",
-    "depends": ["od19_iso_document_control", "hr"],
+    "depends": ["od19_iso_document_control", "hr", "od19_validation"],
     "data": [
         "security/ir.model.access.csv",
         "data/customer_satisfaction_data.xml",

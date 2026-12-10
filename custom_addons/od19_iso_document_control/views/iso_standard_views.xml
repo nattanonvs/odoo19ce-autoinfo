@@ -5,7 +5,7 @@
         <field name="name">od19.iso.standard.tree</field>
         <field name="model">od19.iso.standard</field>
         <field name="arch" type="xml">
-            <list string="มาตรฐาน ISO">
+            <list string="ISO Standard">
                 <field name="code"/>
                 <field name="name"/>
                 <field name="description"/>
@@ -18,7 +18,7 @@
         <field name="name">od19.iso.standard.form</field>
         <field name="model">od19.iso.standard</field>
         <field name="arch" type="xml">
-            <form string="มาตรฐาน ISO">
+            <form string="ISO Standard">
                 <sheet>
                     <group>
                         <field name="code"/>

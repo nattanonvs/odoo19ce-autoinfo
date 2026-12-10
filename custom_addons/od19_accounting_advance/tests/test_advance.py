@@ -1,4 +1,4 @@
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests.common import TransactionCase
 
 
@@ -360,3 +360,30 @@ class TestAdvance(TransactionCase):
             "prepayment", od19_wht_tax_id=self.wht_tax.id
         )
         self.assertEqual(advance.od19_wht_amount, 0.0)
+
+    def test_post_without_journal_is_blocked_with_actionable_message(self):
+        """The Post gate lives on the server and answers What / Where / To do.
+
+        This also covers the bypass case (T12): the method is called directly,
+        with no front-end involved, and must still block.
+        """
+        advance = self.env["account.advance"].create(
+            {
+                "advance_type": "customer",
+                "partner_id": self.customer.id,
+                "amount": 50000.0,
+                "date": "2024-01-15",
+                "advance_account_id": self.customer_advance_account.id,
+            }
+        )
+        with self.assertRaises(UserError) as ctx:
+            advance.action_post()
+
+        message = str(ctx.exception)
+        self.assertIn(
+            "Cannot post this advance because Journal is missing", message
+        )
+        self.assertIn("Go to Accounting", message)
+        self.assertIn("try again", message)
+        self.assertEqual(advance.state, "draft")
+        self.assertFalse(advance.move_id)

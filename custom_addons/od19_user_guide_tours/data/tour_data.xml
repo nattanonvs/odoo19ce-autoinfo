@@ -153,6 +153,12 @@
         <field name="url">/odoo</field>
         <field name="custom">True</field>
     </record>
+    <record id="tour_od19_mis_reports" model="web_tour.tour">
+        <field name="name">od19_mis_reports_tour</field>
+        <field name="sequence">260</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
 
     <!-- HR Expense -->
     <record id="tour_od19_hr_expense" model="web_tour.tour">
@@ -763,7 +769,7 @@
 
     <!--
         Remaining OD19 applications / sub-menus that had no guide yet:
-        the Document Hub application (ศูนย์เอกสาร) and two sub-menus living
+        the Document Hub application and two sub-menus living
         inside other applications (ISO DAR under ISO Management, Recognition
         under Employees). Sub-menu guides stay reachable from the User Guide
         menu or /odoo?tour=<name>.

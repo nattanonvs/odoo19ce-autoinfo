@@ -8,7 +8,7 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
 <section class="part" id="ai">
 
   <div class="part-head">
-    <h2 class="part-title"><span class="part-icon">🤖</span> ส่วนที่ 15 · ผู้ช่วย AI และแดชบอร์ด</h2>
+    <h2 class="part-title"><span class="part-icon">🤖</span> ส่วนที่ 16 · ผู้ช่วย AI และแดชบอร์ด</h2>
     <p class="part-sub">
       ส่วนนี้รวมเครื่องมือช่วยตัดสินใจและช่วยทำงานที่อยู่ปลายทางของข้อมูลทั้งระบบ ได้แก่
       <strong>ผู้ช่วย AI</strong> ที่ถามข้อมูลจริงจาก Odoo ผ่านแชท, <strong>แดชบอร์ดผู้บริหาร</strong>
@@ -26,6 +26,26 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
       <li><a href="#ai-4">ทัวร์แนะนำการใช้งาน (User Guide)</a></li>
     </ol>
   </nav>
+
+  <div class="handoff in">
+    <p class="hd-head">⬅️ ส่วนนี้รับต่อมาจาก <span class="hd-tag">handoff · in</span></p>
+    <div class="hd-flow">
+      <a href="#flow-9">ส่วนที่ 2 · เส้นทาง G · KPI</a><span class="hd-arrow">→</span>
+      <a href="#ai-2">แดชบอร์ดผู้บริหาร</a><span class="hd-arrow">→</span>
+      <strong>ส่วนนี้ (ส่วนที่ 16)</strong>
+    </div>
+    <p class="hd-note">รับข้อมูลจากทุกเส้นทาง A–F (ยอดขาย, กำไรโครงการ, กระแสเงินสด, สถานะงาน) มารวมเป็นแดชบอร์ด/KPI</p>
+  </div>
+
+  <div class="handoff out">
+    <p class="hd-head">➡️ ส่วนนี้ส่งต่อไปยัง <span class="hd-tag">handoff · out</span></p>
+    <div class="hd-flow">
+      <strong>ส่วนนี้ (ส่วนที่ 16)</strong><span class="hd-arrow">→</span>
+      <a href="#iso-9">ส่วนที่ 9 · ทบทวนระบบจัดการ</a><span class="hd-arrow">→</span>
+      <a href="#iso-3">CAPA</a>
+    </div>
+    <p class="hd-note">ผล KPI ใช้ทบทวนผู้บริหารและกำหนดการปรับปรุง (เส้นทาง G)</p>
+  </div>
 
   <h3 class="mod" id="ai-1"><span class="mtag">od19_ai_assistant</span> ผู้ช่วย AI (แชทและเครื่องมืออ่านข้อมูล)</h3>
   <p>
@@ -51,20 +71,20 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
 
   <h4>จุดเข้าใช้งาน (เมนู)</h4>
   <ul>
-    <li><span class="path">ผู้ช่วย AI › แชทผู้ช่วย AI</span> — หน้าจอแชทแบบสนทนา (ไคลเอนต์)</li>
-    <li><span class="path">ผู้ช่วย AI › ประวัติการสนทนา</span> — รายการบทสนทนาทั้งหมด (แบบฟอร์มและลิสต์)</li>
-    <li>การตั้งค่าปลายทาง AI: <span class="path">การตั้งค่า › ทั่วไป › ผู้ช่วย AI</span></li>
-    <li>โหมดความสามารถต่อผู้ใช้: <span class="path">การตั้งค่า › ผู้ใช้ › แท็บค่ากำหนดส่วนตัว › ผู้ช่วย AI</span></li>
+    <li><span class="path">ผู้ช่วย AI (AI Assistant) › แชทผู้ช่วย AI (AI Assistant Chat)</span> — หน้าจอแชทแบบสนทนา (ไคลเอนต์)</li>
+    <li><span class="path">ผู้ช่วย AI (AI Assistant) › ประวัติการสนทนา (Conversation History)</span> — รายการบทสนทนาทั้งหมด (แบบฟอร์มและลิสต์)</li>
+    <li>การตั้งค่าปลายทาง AI: <span class="path">การตั้งค่า (Settings) › ทั่วไป (General Settings) › ผู้ช่วย AI (AI Assistant)</span></li>
+    <li>โหมดความสามารถต่อผู้ใช้: <span class="path">การตั้งค่า (Settings) › ผู้ใช้ (Users) › แท็บค่ากำหนดส่วนตัว (Preferences) › ผู้ช่วย AI (AI Assistant)</span></li>
   </ul>
 
   <h4>ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดแชท</span> เข้าเมนู <span class="path">ผู้ช่วย AI › แชทผู้ช่วย AI</span></li>
-    <li><span class="stitle">เริ่มบทสนทนาใหม่</span> กด “สร้าง” จะได้บทสนทนาสถานะ <span class="badge b-gray">ฉบับร่าง</span> เจ้าของคือผู้ใช้ปัจจุบัน</li>
-    <li><span class="stitle">พิมพ์คำถาม</span> ในช่อง <span class="pill">คำถามถัดไป</span> (เช่น “สรุปยอดค้างชำระของลูกค้ารายใหญ่ให้หน่อย”)</li>
+    <li><span class="stitle">เปิดแชท</span> เข้าเมนู <span class="path">ผู้ช่วย AI (AI Assistant) › แชทผู้ช่วย AI (AI Assistant Chat)</span></li>
+    <li><span class="stitle">เริ่มบทสนทนาใหม่</span> กด “สร้าง” จะได้บทสนทนาสถานะ <span class="badge b-gray">ฉบับร่าง (Draft)</span> เจ้าของคือผู้ใช้ปัจจุบัน</li>
+    <li><span class="stitle">พิมพ์คำถาม</span> ในช่อง <span class="pill">คำถามถัดไป (Next Prompt)</span> (เช่น “สรุปยอดค้างชำระของลูกค้ารายใหญ่ให้หน่อย”)</li>
     <li><span class="stitle">กดปุ่ม “ส่ง”</span> ระบบจะส่งคำถามพร้อมประวัติทั้งหมดไปยังปลายทาง AI</li>
-    <li><span class="stitle">อ่านคำตอบ</span> บทสนทนาจะแสดงข้อความทีละรายการ แต่ละรายการมีป้ายบทบาท <span class="badge b-blue">ผู้ใช้</span> <span class="badge b-green">ผู้ช่วย</span> <span class="badge b-amber">ระบบ</span> <span class="badge b-gray">เครื่องมือ</span></li>
-    <li><span class="stitle">ตรวจสถานะ</span> เมื่อได้คำตอบสถานะจะเป็น <span class="badge b-green">สำเร็จ</span> และบันทึก “โมเดลที่ใช้” ไว้ให้</li>
+    <li><span class="stitle">อ่านคำตอบ</span> บทสนทนาจะแสดงข้อความทีละรายการ แต่ละรายการมีป้ายบทบาท <span class="badge b-blue">ผู้ใช้ (User)</span> <span class="badge b-green">ผู้ช่วย (Assistant)</span> <span class="badge b-amber">ระบบ (System)</span> <span class="badge b-gray">เครื่องมือ (Tool)</span></li>
+    <li><span class="stitle">ตรวจสถานะ</span> เมื่อได้คำตอบสถานะจะเป็น <span class="badge b-green">สำเร็จ (Done)</span> และบันทึก “โมเดลที่ใช้” ไว้ให้</li>
   </ol>
 
   <h4>สถานะของบทสนทนา</h4>
@@ -80,9 +100,9 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
   <table>
     <thead><tr><th>สถานะ</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="badge b-gray">ฉบับร่าง</span></td><td>ยังไม่มีการถามคำถาม หรือเพิ่งสร้างบทสนทนา</td></tr>
-      <tr><td><span class="badge b-green">สำเร็จ</span></td><td>ได้คำตอบจากโมเดลเรียบร้อยแล้ว</td></tr>
-      <tr><td><span class="badge b-red">ผิดพลาด</span></td><td>เชื่อมต่อปลายทาง AI ไม่ได้ — จะมีข้อความแจ้งเตือนและบันทึกข้อผิดพลาดไว้ในบทสนทนา</td></tr>
+      <tr><td><span class="badge b-gray">ฉบับร่าง (Draft)</span></td><td>ยังไม่มีการถามคำถาม หรือเพิ่งสร้างบทสนทนา</td></tr>
+      <tr><td><span class="badge b-green">สำเร็จ (Done)</span></td><td>ได้คำตอบจากโมเดลเรียบร้อยแล้ว</td></tr>
+      <tr><td><span class="badge b-red">ผิดพลาด (Error)</span></td><td>เชื่อมต่อปลายทาง AI ไม่ได้ — จะมีข้อความแจ้งเตือนและบันทึกข้อผิดพลาดไว้ในบทสนทนา</td></tr>
     </tbody>
   </table>
 
@@ -90,12 +110,12 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
   <table>
     <thead><tr><th>รายการ</th><th>คำอธิบาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">ผู้ถาม</span> (user_id)</td><td>ผู้ใช้เจ้าของบทสนทนา (กำหนดอัตโนมัติ เป็นแบบอ่านอย่างเดียว)</td></tr>
-      <tr><td><span class="pill">โมเดลที่ใช้</span> (model_used)</td><td>ชื่อโมเดล AI ที่ตอบคำถามนั้น</td></tr>
-      <tr><td><span class="pill">จำนวนข้อความ</span> (message_count)</td><td>จำนวนข้อความทั้งหมดในบทสนทนา</td></tr>
-      <tr><td><span class="pill">บทสนทนา</span> (message_ids)</td><td>รายการข้อความ (บทบาท, ผู้ส่ง, เวลา, เนื้อหา) แสดงแบบอ่านอย่างเดียว</td></tr>
-      <tr><td><span class="pill">คำถามถัดไป</span> (prompt)</td><td>ช่องกรอกคำถามที่จะส่งรอบถัดไป</td></tr>
-      <tr><td><span class="badge b-blue">ส่ง</span> (action_ask)</td><td>ปุ่มหลักในฟอร์ม — ส่งคำถามและรับคำตอบ</td></tr>
+      <tr><td><span class="pill">ผู้ถาม (Asked by)</span> (user_id)</td><td>ผู้ใช้เจ้าของบทสนทนา (กำหนดอัตโนมัติ เป็นแบบอ่านอย่างเดียว)</td></tr>
+      <tr><td><span class="pill">โมเดลที่ใช้ (Model Used)</span> (model_used)</td><td>ชื่อโมเดล AI ที่ตอบคำถามนั้น</td></tr>
+      <tr><td><span class="pill">จำนวนข้อความ (Message Count)</span> (message_count)</td><td>จำนวนข้อความทั้งหมดในบทสนทนา</td></tr>
+      <tr><td><span class="pill">บทสนทนา (Chat)</span> (message_ids)</td><td>รายการข้อความ (บทบาท, ผู้ส่ง, เวลา, เนื้อหา) แสดงแบบอ่านอย่างเดียว</td></tr>
+      <tr><td><span class="pill">คำถามถัดไป (Next Prompt)</span> (prompt)</td><td>ช่องกรอกคำถามที่จะส่งรอบถัดไป</td></tr>
+      <tr><td><span class="badge b-blue">ส่ง (Send)</span> (action_ask)</td><td>ปุ่มหลักในฟอร์ม — ส่งคำถามและรับคำตอบ</td></tr>
     </tbody>
   </table>
 
@@ -140,8 +160,8 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
     จึงไม่ต้องฝังรหัสลับในหน้าจอ ในกรณี deploy ที่เข้มงวด
   </div>
   <div class="callout warn">
-    หากสถานะขึ้น <span class="badge b-red">ผิดพลาด</span> ให้ตรวจว่าเปิดปลายทาง AI ไว้จริง (เช่น บริการ Ollama กำลังทำงาน)
-    และค่า Base URL / โมเดล ถูกต้อง — แก้ไขได้ที่ <span class="path">การตั้งค่า › ทั่วไป › ผู้ช่วย AI</span>
+    หากสถานะขึ้น <span class="badge b-red">ผิดพลาด (Error)</span> ให้ตรวจว่าเปิดปลายทาง AI ไว้จริง (เช่น บริการ Ollama กำลังทำงาน)
+    และค่า Base URL / โมเดล ถูกต้อง — แก้ไขได้ที่ <span class="path">การตั้งค่า (Settings) › ทั่วไป (General Settings) › ผู้ช่วย AI (AI Assistant)</span>
   </div>
   <div class="callout note">
     ผู้ช่วยถูกกำกับให้ <strong>ตอบตามข้อมูลที่พบจริงเท่านั้น</strong> (ห้ามสมมติเอง) หากคำถามกว้างเกินจนต้องเรียกเครื่องมือเกิน 5 รอบ
@@ -162,9 +182,9 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
 
   <h4>จุดเข้าใช้งาน (เมนู)</h4>
   <ul>
-    <li><span class="path">แดชบอร์ด (Dashboards) › Custom Dashboards › My Dashboards</span> — หน้าจอแดชบอร์ด/ตัวออกแบบ</li>
-    <li><span class="path">แดชบอร์ด › Custom Dashboards › Configuration › Dashboards</span> — จัดการแดชบอร์ดทั้งหมด (ผู้จัดการ)</li>
-    <li><span class="path">แดชบอร์ด › Custom Dashboards › Configuration › Data Sources</span> — จัดการรายการต้นทางข้อมูล</li>
+    <li><span class="path">แดชบอร์ด (Dashboards) › แดชบอร์ดแบบกำหนดเอง (Custom Dashboards) › แดชบอร์ดของฉัน (My Dashboards)</span> — หน้าจอแดชบอร์ด/ตัวออกแบบ</li>
+    <li><span class="path">แดชบอร์ด (Dashboards) › แดชบอร์ดแบบกำหนดเอง (Custom Dashboards) › การตั้งค่า (Configuration) › แดชบอร์ด (Dashboards)</span> — จัดการแดชบอร์ดทั้งหมด (ผู้จัดการ)</li>
+    <li><span class="path">แดชบอร์ด (Dashboards) › แดชบอร์ดแบบกำหนดเอง (Custom Dashboards) › การตั้งค่า (Configuration) › แหล่งข้อมูล (Data Sources)</span> — จัดการรายการต้นทางข้อมูล</li>
   </ul>
   <div class="callout note">
     ตัวออกแบบถูกวางไว้ <strong>ภายในแอป “แดชบอร์ด” (Dashboards) มาตรฐาน</strong> ไม่ได้สร้างแอปใหม่ซ้ำซ้อน
@@ -172,8 +192,8 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
 
   <h4>ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">เตรียม Data Source</span> เปิด <span class="path">Configuration › Data Sources</span> แล้วสร้างรายการใหม่ ระบุ <span class="pill">ชื่อ</span>, <span class="pill">โมเดล</span> (เช่น <code>sale.order</code>) และเพิ่ม <span class="pill">Available Fields</span> พร้อมกำหนดชนิดเป็น measure / group by / date</li>
-    <li><span class="stitle">เปิดตัวดูแดชบอร์ด</span> เข้า <span class="path">Custom Dashboards › My Dashboards</span></li>
+    <li><span class="stitle">เตรียม Data Source</span> เปิด <span class="path">การตั้งค่า (Configuration) › แหล่งข้อมูล (Data Sources)</span> แล้วสร้างรายการใหม่ ระบุ <span class="pill">ชื่อ (Name)</span>, <span class="pill">โมเดล (Model)</span> (เช่น <code>sale.order</code>) และเพิ่ม <span class="pill">ฟิลด์ที่ใช้ได้ (Available Fields)</span> พร้อมกำหนดชนิดเป็น measure / group by / date</li>
+    <li><span class="stitle">เปิดตัวดูแดชบอร์ด</span> เข้า <span class="path">แดชบอร์ดแบบกำหนดเอง (Custom Dashboards) › แดชบอร์ดของฉัน (My Dashboards)</span></li>
     <li><span class="stitle">เลือกแดชบอร์ดและช่วงเวลา</span> เลือกจากแถบเครื่องมือ แล้วกด “Refresh data” เพื่อโหลดค่าใหม่</li>
     <li><span class="stitle">สร้างแดชบอร์ดใหม่</span> กด “สร้าง” ตั้งชื่อ แล้วกด “Create”</li>
     <li><span class="stitle">เข้าสู่โหมดออกแบบ</span> สลับเป็น “Customize” แล้วเพิ่มวิดเจ็ตจาก Data Source เลือกประเภท (KPI/Bar/Line/Pie/List) และหน่วยแสดงผล</li>
@@ -185,23 +205,23 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
   <table>
     <thead><tr><th>ฟิลด์</th><th>คำอธิบาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Audience</span> (audience)</td><td>บทบาทเป้าหมาย: Owner / Executive, Management, Operational Lead</td></tr>
-      <tr><td><span class="pill">เจ้าของ</span> (owner_id)</td><td>ผู้ที่ออกแบบแดชบอร์ดและแก้ไขได้</td></tr>
-      <tr><td><span class="pill">Visible to Groups / Users</span></td><td>กำหนดผู้ที่มองเห็น (เว้นว่าง = ผู้ใช้ภายในทุกคน)</td></tr>
-      <tr><td><span class="pill">Shared</span> (shared)</td><td>เปิดให้ใช้ร่วม หรือเก็บเป็นส่วนตัวกับเจ้าของ</td></tr>
-      <tr><td><span class="pill">Is Default</span> (is_default)</td><td>แดชบอร์ดเริ่มต้นของบทบาทนั้น</td></tr>
-      <tr><td><span class="pill">ช่วงเวลาเริ่มต้น</span> (default_date_range)</td><td>ค่าเริ่มต้น เช่น 30 วันล่าสุด, เดือนนี้, ปีนี้</td></tr>
-      <tr><td><span class="pill">สี</span> (color)</td><td>สีเน้นของหัวแดชบอร์ด</td></tr>
+      <tr><td><span class="pill">กลุ่มเป้าหมาย (Audience)</span> (audience)</td><td>บทบาทเป้าหมาย: Owner / Executive, Management, Operational Lead</td></tr>
+      <tr><td><span class="pill">เจ้าของ (Owner)</span> (owner_id)</td><td>ผู้ที่ออกแบบแดชบอร์ดและแก้ไขได้</td></tr>
+      <tr><td><span class="pill">มองเห็นโดยกลุ่มและผู้ใช้ (Visible to Groups / Users)</span></td><td>กำหนดผู้ที่มองเห็น (เว้นว่าง = ผู้ใช้ภายในทุกคน)</td></tr>
+      <tr><td><span class="pill">แชร์ (Shared)</span> (shared)</td><td>เปิดให้ใช้ร่วม หรือเก็บเป็นส่วนตัวกับเจ้าของ</td></tr>
+      <tr><td><span class="pill">เป็นค่าเริ่มต้น (Is Default)</span> (is_default)</td><td>แดชบอร์ดเริ่มต้นของบทบาทนั้น</td></tr>
+      <tr><td><span class="pill">ช่วงเวลาเริ่มต้น (Default Date Range)</span> (default_date_range)</td><td>ค่าเริ่มต้น เช่น 30 วันล่าสุด, เดือนนี้, ปีนี้</td></tr>
+      <tr><td><span class="pill">สี (Color)</span> (color)</td><td>สีเน้นของหัวแดชบอร์ด</td></tr>
     </tbody>
   </table>
 
   <h4>วิดเจ็ต (ฟิลด์สำคัญ)</h4>
-  <p>แต่ละวิดเจ็ตอ้าง <span class="pill">Data Source</span> แล้วกำหนด measure (ค่า), group by (แกน), date field + date range (ช่วงเวลา) และเขียนเงื่อนไขกรอง (domain) เพิ่มได้</p>
+  <p>แต่ละวิดเจ็ตอ้าง <span class="pill">แหล่งข้อมูล (Data Source)</span> แล้วกำหนด measure (ค่า), group by (แกน), date field + date range (ช่วงเวลา) และเขียนเงื่อนไขกรอง (domain) เพิ่มได้</p>
   <table>
     <thead><tr><th>องค์ประกอบ</th><th>ตัวเลือก/หน้าที่</th></tr></thead>
     <tbody>
-      <tr><td>ประเภทวิดเจ็ต</td><td><span class="pill">KPI Value</span> · <span class="pill">Bar Chart</span> · <span class="pill">Line Chart</span> · <span class="pill">Pie Chart</span> · <span class="pill">List</span></td></tr>
-      <tr><td>รูปแบบค่า</td><td><span class="pill">Number</span> · <span class="pill">Currency</span> · <span class="pill">Percent</span> · <span class="pill">Hours</span></td></tr>
+      <tr><td>ประเภทวิดเจ็ต</td><td><span class="pill">ค่า KPI (KPI Value)</span> · <span class="pill">แผนภูมิแท่ง (Bar Chart)</span> · <span class="pill">แผนภูมิเส้น (Line Chart)</span> · <span class="pill">แผนภูมิวงกลม (Pie Chart)</span> · <span class="pill">รายการ (List)</span></td></tr>
+      <tr><td>รูปแบบค่า</td><td><span class="pill">ตัวเลข (Number)</span> · <span class="pill">สกุลเงิน (Currency)</span> · <span class="pill">เปอร์เซ็นต์ (Percent)</span> · <span class="pill">ชั่วโมง (Hours)</span></td></tr>
       <tr><td>ช่วงเวลา</td><td>All Time · Today · Yesterday · Last 7/30/90 Days · This Month/Quarter/Year · Next 7 Days · Overdue</td></tr>
       <tr><td>เป้าหมาย (goal_value)</td><td>ใช้เทียบกับค่าเป้าหมายและในสูตร % of Goal</td></tr>
       <tr><td>Show Period Comparison</td><td>แสดงส่วนต่างเทียบช่วงก่อนหน้า</td></tr>
@@ -262,7 +282,17 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
   </table>
   <div class="callout warn">
     วิดเจ็ตอ่านได้เฉพาะโมเดล/ฟิลด์ที่ประกาศไว้ใน <strong>Data Sources</strong> เท่านั้น จึงไม่สามารถสุ่มดึงตารางใดก็ได้จากหน้าจอ
-    หากต้องการแหล่งข้อมูลใหม่ ให้เพิ่มที่ <span class="path">Configuration › Data Sources</span> โดยผู้จัดการก่อน
+    หากต้องการแหล่งข้อมูลใหม่ ให้เพิ่มที่ <span class="path">การตั้งค่า (Configuration) › แหล่งข้อมูล (Data Sources)</span> โดยผู้จัดการก่อน
+  </div>
+
+  <div class="handoff out">
+    <p class="hd-head">➡️ ส่งต่อ: ผลการวัด KPI → ทบทวนผู้บริหาร <span class="hd-tag">handoff · out</span></p>
+    <div class="hd-flow">
+      <a href="#ai-2">แดชบอร์ด/KPI (ที่นี่)</a><span class="hd-arrow">→</span>
+      <a href="#iso-9">ทบทวนระบบจัดการ</a><span class="hd-arrow">→</span>
+      <a href="#iso-3">CAPA</a>
+    </div>
+    <p class="hd-note">ผลการวัด KPI จากแดชบอร์ดจะถูกนำไปทบทวนในระบบจัดการ ISO และใช้กำหนดมาตรการปรับปรุง (CAPA)</p>
   </div>
 
   <h3 class="mod" id="ai-3"><span class="mtag">od19_reporting_jasper</span> ระบบรายงาน JasperReports</h3>
@@ -279,18 +309,18 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
 
   <h4>จุดเข้าใช้งาน (เมนู)</h4>
   <ul>
-    <li><span class="path">บัญชี › การตั้งค่า › Reports › Report Templates</span> — ทะเบียนเทมเพลต (QWeb / JasperServer)</li>
-    <li><span class="path">บัญชี › การตั้งค่า › Reports › Report Actions</span> — ผูกเทมเพลตกับปุ่มพิมพ์ของโมเดล</li>
-    <li><span class="path">บัญชี › การตั้งค่า › Reports › Jasper Database Connection</span> — การเชื่อมต่อฐานข้อมูลที่ JasperStarter ใช้</li>
+    <li><span class="path">บัญชี (Accounting) › การตั้งค่า (Configuration) › รายงาน (Reports) › เทมเพลตการรายงาน (Report Templates)</span> — ทะเบียนเทมเพลต (QWeb / JasperServer)</li>
+    <li><span class="path">บัญชี (Accounting) › การตั้งค่า (Configuration) › รายงาน (Reports) › การดำเนินการรายงาน (Report Actions)</span> — ผูกเทมเพลตกับปุ่มพิมพ์ของโมเดล</li>
+    <li><span class="path">บัญชี (Accounting) › การตั้งค่า (Configuration) › รายงาน (Reports) › การเชื่อมต่อฐานข้อมูล Jasper (Jasper Database Connection)</span> — การเชื่อมต่อฐานข้อมูลที่ JasperStarter ใช้</li>
     <li>ตัววิซาร์ดพิมพ์จะปรากฏในเมนูพิมพ์ (Print) ของเอกสารที่ผูกไว้ เช่น “(J-Report OD15) Customer Invoice Form”</li>
   </ul>
 
   <h4>ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">ตรวจการเชื่อมต่อฐานข้อมูล</span> ที่ <span class="path">Configuration › Reports › Jasper Database Connection</span> — ค่าเริ่มต้นดึงจาก <code>odoo.conf</code> ปกติมีเรคคอร์ดเดียวก็เพียงพอ</li>
+    <li><span class="stitle">ตรวจการเชื่อมต่อฐานข้อมูล</span> ที่ <span class="path">การตั้งค่า (Configuration) › รายงาน (Reports) › การเชื่อมต่อฐานข้อมูล Jasper (Jasper Database Connection)</span> — ค่าเริ่มต้นดึงจาก <code>odoo.conf</code> ปกติมีเรคคอร์ดเดียวก็เพียงพอ</li>
     <li><span class="stitle">เปิดเอกสารและเลือกพิมพ์</span> บนฟอร์มเอกสาร เปิดเมนู Print แล้วเลือกฟอร์มที่ต้องการ</li>
     <li><span class="stitle">เลือกเอกสาร ISO (ถ้ามี)</span> เลือก “ISO Document” เพื่อนำเลขทะเบียนISO มาต่อท้ายชื่อไฟล์และพิมพ์ลงรายงาน (ไม่เลือกก็ได้)</li>
-    <li><span class="stitle">กำหนดพารามิเตอร์</span> เลือก <span class="pill">ภาษา</span>, <span class="pill">ปีคริสตศักราช/พุทธศักราช (AD/BE)</span> และ <span class="pill">รูปแบบวันที่</span></li>
+    <li><span class="stitle">กำหนดพารามิเตอร์</span> เลือก <span class="pill">ภาษา (Language)</span>, <span class="pill">ปีคริสตศักราช/พุทธศักราช (AD/BE)</span> และ <span class="pill">รูปแบบวันที่ (Date Format)</span></li>
     <li><span class="stitle">กด “Generate”</span> ระบบจะคอมไพล์เทมเพลต (ถ้าจำเป็น) แล้วสร้างไฟล์</li>
     <li><span class="stitle">ดาวน์โหลดผลลัพธ์</span> หน้าจอจะเปลี่ยนเป็นโหมดผลลัพธ์ แสดงไฟล์ PDF และ XLSX</li>
     <li><span class="stitle">Re-Print หรือส่งอีเมล</span> กด “Re-Print” เพื่อกลับไปแก้พารามิเตอร์ (ค่าที่กรอกคงอยู่) หรือ “Send by Email” เพื่อส่งให้ผู้รับ</li>
@@ -310,14 +340,14 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
   <table>
     <thead><tr><th>รายการ</th><th>คำอธิบาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">ISO Document</span> / <span class="pill">ISO No.</span></td><td>เลขทะเบียนจากเอกสารควบคุม ISO ที่ดึงมาแสดงในรายงาน</td></tr>
-      <tr><td><span class="pill">ภาษา</span> (p_language)</td><td>Thai / English</td></tr>
-      <tr><td><span class="pill">ปีที่แสดง</span> (date_type)</td><td>AD = คริสตศักราช · BE = พุทธศักราช</td></tr>
-      <tr><td><span class="pill">รูปแบบวันที่</span> (date_format)</td><td>เลือกได้มากกว่า 30 รูปแบบ เช่น dd-MM-yyyy</td></tr>
+      <tr><td><span class="pill">เอกสาร ISO (ISO Document)</span> / <span class="pill">เลขที่ ISO (ISO No.)</span></td><td>เลขทะเบียนจากเอกสารควบคุม ISO ที่ดึงมาแสดงในรายงาน</td></tr>
+      <tr><td><span class="pill">ภาษา (Language)</span> (p_language)</td><td>Thai / English</td></tr>
+      <tr><td><span class="pill">ปีที่แสดง (Date Type)</span> (date_type)</td><td>AD = คริสตศักราช · BE = พุทธศักราช</td></tr>
+      <tr><td><span class="pill">รูปแบบวันที่ (Date Format)</span> (date_format)</td><td>เลือกได้มากกว่า 30 รูปแบบ เช่น dd-MM-yyyy</td></tr>
       <tr><td><span class="pill">PDF / XLSX</span></td><td>ไฟล์ผลลัพธ์หลังสร้าง (ดาวน์โหลดได้)</td></tr>
-      <tr><td><span class="badge b-green">Generate</span></td><td>สร้างรายงาน (สถานะ input)</td></tr>
-      <tr><td><span class="badge b-gray">Re-Print</span></td><td>กลับไปแก้พารามิเตอร์ (สถานะ output)</td></tr>
-      <tr><td><span class="badge b-blue">Send by Email</span></td><td>เปิดหน้าต่างส่งอีเมลพร้อมไฟล์แนบ (แสดงเมื่อมีผู้รับ)</td></tr>
+      <tr><td><span class="badge b-green">สร้าง (Generate)</span></td><td>สร้างรายงาน (สถานะ input)</td></tr>
+      <tr><td><span class="badge b-gray">พิมพ์ซ้ำ (Re-Print)</span></td><td>กลับไปแก้พารามิเตอร์ (สถานะ output)</td></tr>
+      <tr><td><span class="badge b-blue">ส่งอีเมล (Send by Email)</span></td><td>เปิดหน้าต่างส่งอีเมลพร้อมไฟล์แนบ (แสดงเมื่อมีผู้รับ)</td></tr>
     </tbody>
   </table>
 
@@ -365,8 +395,8 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
 
   <h4>จุดเข้าใช้งาน (เมนู)</h4>
   <ul>
-    <li><span class="path">User Guide › Interactive Tours</span> — รายการทัวร์ทั้งหมด (ผู้ใช้ภายในทุกคน)</li>
-    <li><span class="path">การตั้งค่า › เทคนิค › Tours</span> — จัดการทัวร์ (ผู้ดูแลระบบ)</li>
+    <li><span class="path">คู่มือผู้ใช้ (User Guide) › ทัวร์แนะนำการใช้งาน (Interactive Tours)</span> — รายการทัวร์ทั้งหมด (ผู้ใช้ภายในทุกคน)</li>
+    <li><span class="path">การตั้งค่า (Settings) › เทคนิค (Technical) › ทัวร์ (Tours)</span> — จัดการทัวร์ (ผู้ดูแลระบบ)</li>
     <li>ลิงก์โดยตรง: <code>/odoo?tour=&lt;ชื่อทัวร์&gt;</code></li>
   </ul>
 
@@ -375,7 +405,7 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
     <li><span class="stitle">เปิดแอปที่ต้องการ</span> เมื่อเปิดแอปครั้งแรก ทัวร์ที่ผูกกับแอปนั้นจะเริ่มขึ้นเองโดยอัตโนมัติ</li>
     <li><span class="stitle">ทำตามขั้นตอน</span> แต่ละขั้นมีคำอธิบายพร้อมตำแหน่งชี้ไปที่เมนู/ปุ่มที่ถูกต้อง</li>
     <li><span class="stitle">ทำจนจบ</span> เมื่อถึงขั้นตอนสุดท้าย ระบบจะบันทึกว่าผู้ใช้ “ดูทัวร์นี้แล้ว”</li>
-    <li><span class="stitle">เปิดทบทวนเอง (ถ้าต้องการ)</span> เข้า <span class="path">User Guide › Interactive Tours</span> เลือกทัวร์แล้วกดปุ่ม Onboarding</li>
+    <li><span class="stitle">เปิดทบทวนเอง (ถ้าต้องการ)</span> เข้า <span class="path">คู่มือผู้ใช้ (User Guide) › ทัวร์แนะนำการใช้งาน (Interactive Tours)</span> เลือกทัวร์แล้วกดปุ่ม Onboarding</li>
     <li><span class="stitle">เปิดผ่านลิงก์</span> ใช้ที่อยู่รูปแบบ <code>/odoo?tour=&lt;ชื่อทัวร์&gt;</code> ได้เช่นกัน</li>
   </ol>
 
@@ -390,7 +420,7 @@ sub=แชทผู้ช่วย AI · แดชบอร์ดผู้บร
   <h4>สิทธิ์การเข้าถึง</h4>
   <ul>
     <li>เมนู <strong>User Guide</strong> และรายการทัวร์ เปิดให้ <strong>ผู้ใช้ภายในทุกคน</strong></li>
-    <li>การจัดการ/แก้ไขทัวร์อยู่ในพื้นที่ผู้ดูแลระบบ (<span class="path">การตั้งค่า › เทคนิค › Tours</span>)</li>
+    <li>การจัดการ/แก้ไขทัวร์อยู่ในพื้นที่ผู้ดูแลระบบ (<span class="path">การตั้งค่า (Settings) › เทคนิค (Technical) › ทัวร์ (Tours)</span>)</li>
     <li>ทัวร์จะเริ่มอัตโนมัติเฉพาะผู้ใช้ที่เปิดตัวเลือกการแนะนำ (tour) ไว้</li>
   </ul>
   <div class="callout tip">

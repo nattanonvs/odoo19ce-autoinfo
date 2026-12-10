@@ -70,3 +70,55 @@ class TestSupplierQualityBlock(TransactionCase):
         self.env.company.enable_supplier_quality_block = False
         order = self.PO.create({"partner_id": self.suspended_supplier.id})
         self.assertTrue(order.id)
+
+
+class TestSupplierEvaluationGate(TransactionCase):
+    """OD19 gates on the supplier evaluation workflow."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.partner = cls.env["res.partner"].create(
+            {"name": "Eval Supplier", "company_type": "company"}
+        )
+
+    def _create_evaluation(self, **overrides):
+        vals = {"partner_id": self.partner.id, "eval_type": "initial"}
+        vals.update(overrides)
+        return self.env["od19.iso.supplier.evaluation"].create(vals)
+
+    def _add_criteria(self, evaluation, score=8):
+        return self.env["od19.iso.supplier.eval.criteria"].create({
+            "evaluation_id": evaluation.id,
+            "name": "Quality",
+            "category": "quality",
+            "weight": 100,
+            "max_score": 10,
+            "score": score,
+        })
+
+    def test_done_blocked_without_criteria_and_result(self):
+        evaluation = self._create_evaluation()
+        evaluation.action_start()
+        with self.assertRaises(UserError) as ctx:
+            evaluation.action_done()
+        self.assertEqual(evaluation.status, "in_progress")
+        message = str(ctx.exception)
+        self.assertIn("Evaluation Criteria", message)
+        self.assertIn("Evaluation Result", message)
+
+    def test_done_allowed_with_criteria_and_result(self):
+        evaluation = self._create_evaluation()
+        evaluation.action_start()
+        self._add_criteria(evaluation)
+        evaluation.result = "approved"
+        evaluation.action_done()
+        self.assertEqual(evaluation.status, "done")
+        self.assertEqual(self.partner.od19_iso_supplier_status, "approved")
+
+    def test_done_gate_is_server_side(self):
+        evaluation = self._create_evaluation()
+        evaluation.action_start()
+        with self.assertRaises(UserError):
+            evaluation.sudo().action_done()
+        self.assertEqual(evaluation.status, "in_progress")

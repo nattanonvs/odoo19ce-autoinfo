@@ -9,15 +9,23 @@ VOUCHER_SEQUENCE_BY_PAYMENT_TYPE = {
     "inbound": "account.voucher.customer.payment",
 }
 
+# Inbound receipts draw from a series per document type (K8). When the user
+# has not picked a type yet the legacy inbound series (RV) is used so the
+# number is never left blank.
+RECEIPT_SEQUENCE_BY_DOC_TYPE = {
+    "receipt": "account.voucher.receipt",
+    "tax_invoice": "account.voucher.tax.invoice",
+}
+
 # Move types that a payment can settle and that carry untaxed / VAT totals.
 SOURCE_BILL_MOVE_TYPES = ("in_invoice", "in_refund", "out_invoice", "out_refund")
 
 # Prepare -> Approve -> Pay. The number is drawn once at the "prepare" step so
 # the voucher printed in draft already carries the final document number.
 PREPARE_STATE_SELECTION = [
-    ("draft", "ร่าง / Draft"),
-    ("prepared", "เตรียมจ่าย / Prepared"),
-    ("approved", "อนุมัติแล้ว / Approved"),
+    ("draft", "Draft"),
+    ("prepared", "Prepared"),
+    ("approved", "Approved"),
 ]
 
 
@@ -25,42 +33,43 @@ class AccountPayment(models.Model):
     _inherit = "account.payment"
 
     od19_voucher_no = fields.Char(
-        string="เลขที่ใบสำคัญ / Voucher No.",
+        string="Voucher No.",
         copy=False,
         readonly=True,
-        help="เลขที่ใบสำคัญจ่าย (PV) หรือใบสำคัญรับเงิน (RV) ที่รันจาก ir.sequence",
+        help="Payment voucher (PV) or payment receipt (RV) number drawn from "
+        "ir.sequence.",
     )
     od19_prepare_state = fields.Selection(
         selection=PREPARE_STATE_SELECTION,
-        string="ขั้นเตรียมจ่าย / Prepare Step",
+        string="Prepare Step",
         default="draft",
         copy=False,
         readonly=True,
         tracking=True,
-        help="สถานะการเตรียมจ่าย: ร่าง -> เตรียมจ่าย -> อนุมัติแล้ว",
+        help="Prepare step: Draft -> Prepared -> Approved.",
     )
     od19_prepared_by = fields.Many2one(
         comodel_name="res.users",
-        string="ผู้จัดทำ / Prepared by",
+        string="Prepared by",
         copy=False,
         readonly=True,
         tracking=True,
     )
     od19_prepared_date = fields.Datetime(
-        string="วันที่จัดทำ / Prepared on",
+        string="Prepared on",
         copy=False,
         readonly=True,
         tracking=True,
     )
     od19_approved_by = fields.Many2one(
         comodel_name="res.users",
-        string="ผู้อนุมัติ / Approved by",
+        string="Approved by",
         copy=False,
         readonly=True,
         tracking=True,
     )
     od19_approved_date = fields.Datetime(
-        string="วันที่อนุมัติ / Approved on",
+        string="Approved on",
         copy=False,
         readonly=True,
         tracking=True,
@@ -70,29 +79,30 @@ class AccountPayment(models.Model):
         relation="od19_payment_pending_reconcile_rel",
         column1="payment_id",
         column2="line_id",
-        string="รายการตั้งหนี้ที่รอตัดจ่าย / Source lines to settle",
+        string="Source lines to settle",
         copy=False,
         readonly=True,
-        help="รายการของใบแจ้งหนี้/ใบตั้งหนี้ที่ถูกเก็บไว้ตอนสร้างรายการจ่ายแบบ "
-        "เตรียมจ่าย จะถูกตัดจ่าย (reconcile) ให้อัตโนมัติเมื่อ Post",
+        help="Invoice / bill lines staged when the payment was created in "
+        "Prepare mode; they are reconciled automatically on Post.",
     )
     od19_approval_override = fields.Boolean(
-        string="ข้ามการอนุมัติ / Approval Override",
+        string="Approval Override",
         copy=False,
         readonly=True,
         tracking=True,
-        help="ตั้งค่าเมื่อผู้อนุมัติสั่งข้ามขั้นอนุมัติ (กรณีเร่งด่วน) "
-        "เพื่อให้ Post ได้โดยไม่ต้องผ่านการอนุมัติ",
+        help="Set when an approver overrides the approval step (urgent case) "
+        "so the payment can be posted without approval.",
     )
     od19_override_reason = fields.Text(
-        string="เหตุผลการข้ามการอนุมัติ / Override reason",
+        string="Override reason",
         copy=False,
         tracking=True,
-        help="เหตุผลบังคับที่ต้องกรอกก่อนกด \"ข้ามการอนุมัติ\" เพื่อเป็นหลักฐานตรวจสอบ",
+        help="Mandatory reason that must be entered before using "
+        "\"Override\" as an audit trail.",
     )
     od19_override_by = fields.Many2one(
         comodel_name="res.users",
-        string="ผู้สั่งข้ามการอนุมัติ / Overridden by",
+        string="Overridden by",
         copy=False,
         readonly=True,
         tracking=True,
@@ -100,79 +110,87 @@ class AccountPayment(models.Model):
 
     # ------------------------------------------------------------------
     # Retrospective look-up helpers (register, back-link and reports).
-    # Everything below is derived, never stored, so no ledger data is
-    # duplicated on the payment.
+    # Below is derived, never stored, so no ledger data is duplicated on
+    # the payment — except ``od19_job_no``, which is kept in a column so
+    # the register can search and group payments by Job No.
     # ------------------------------------------------------------------
     od19_source_move_ids = fields.Many2many(
         comodel_name="account.move",
         relation="od19_payment_source_move_rel",
         column1="payment_id",
         column2="move_id",
-        string="เอกสารต้นทาง / Source documents",
+        string="Source documents",
         compute="_compute_od19_source_move_ids",
-        help="ใบแจ้งหนี้/ใบตั้งหนี้ที่รายการจ่ายนี้ชำระ รวมรายการที่พักไว้ "
-        "ตอนเตรียมจ่ายซึ่งยังไม่ถูกตัดจ่ายจนกว่าจะ Post",
+        store=True,
+        readonly=False,
+        precompute=True,
+        help="Documents this payment settles — freely selectable per K7/R9 "
+        "(the document type is only an initial filter, never rigid). "
+        "Defaults to the lines staged at prepare time and the already "
+        "reconciled ones; the user may add or remove the partner's documents.",
     )
     od19_payee_display = fields.Char(
-        string="จ่ายให้/รับจาก / Paid to",
+        string="Paid to",
         compute="_compute_od19_payee_display",
     )
     od19_direction_label = fields.Char(
-        string="ทิศทาง / Direction",
+        string="Direction",
         compute="_compute_od19_direction_label",
     )
     od19_bill_untaxed_amount = fields.Monetary(
-        string="ยอดก่อนภาษี / Untaxed",
+        string="Untaxed",
         currency_field="currency_id",
         compute="_compute_od19_bill_amounts",
     )
     od19_bill_tax_amount = fields.Monetary(
-        string="ภาษีมูลค่าเพิ่ม / VAT",
+        string="VAT",
         currency_field="currency_id",
         compute="_compute_od19_bill_amounts",
     )
     od19_bill_total_amount = fields.Monetary(
-        string="ยอดรวมเอกสารต้นทาง / Source total",
+        string="Source total",
         currency_field="currency_id",
         compute="_compute_od19_bill_amounts",
     )
     od19_due_date = fields.Date(
-        string="วันครบกำหนด / Due date",
+        string="Due date",
         compute="_compute_od19_source_info",
     )
     od19_source_reference = fields.Char(
-        string="เอกสารอ้างอิง / Source reference",
+        string="Source reference",
         compute="_compute_od19_source_info",
     )
     od19_payment_term_name = fields.Char(
-        string="เงื่อนไขชำระ / Payment terms",
+        string="Payment terms",
         compute="_compute_od19_source_info",
     )
     od19_salesperson_id = fields.Many2one(
         comodel_name="res.users",
-        string="พนักงานขาย / Salesperson",
+        string="Salesperson",
         compute="_compute_od19_source_info",
     )
     od19_job_no = fields.Char(
-        string="เลขที่งาน / Job No.",
+        string="Job No.",
         compute="_compute_od19_job_no",
+        store=True,
+        help="Job number pulled from the source document via the project analytic account - stored so payment lines can be searched and grouped by job number (empty if the database has no project module)",
     )
     # Cheque details are surfaced through guarded fields so the report does
     # not need a hard dependency on the cheque module.
     od19_cheque_number = fields.Char(
-        string="เลขที่เช็ค / Cheque No.",
+        string="Cheque No.",
         compute="_compute_od19_cheque_info",
     )
     od19_cheque_bank = fields.Char(
-        string="ธนาคาร / Bank",
+        string="Bank",
         compute="_compute_od19_cheque_info",
     )
     od19_cheque_bank_branch = fields.Char(
-        string="สาขา / Branch",
+        string="Branch",
         compute="_compute_od19_cheque_info",
     )
     od19_cheque_date = fields.Date(
-        string="วันที่เช็ค / Cheque date",
+        string="Cheque date",
         compute="_compute_od19_cheque_info",
     )
 
@@ -186,7 +204,14 @@ class AccountPayment(models.Model):
         "reconciled_bill_ids",
     )
     def _compute_od19_source_move_ids(self):
+        # The field is a ready-to-edit *default*, not a derivation: it seeds
+        # itself from the documents staged at "prepare" time and the ones
+        # already reconciled, but never overwrites a selection the clerk made
+        # on the "Invoices" tab (K7/R9). This keeps the amounts
+        # and the settlement in step with whatever the user actually picked.
         for payment in self:
+            if payment.od19_source_move_ids:
+                continue
             payment.od19_source_move_ids = (
                 payment.od19_pending_reconcile_line_ids.move_id
                 | payment.invoice_ids
@@ -204,16 +229,11 @@ class AccountPayment(models.Model):
     def _compute_od19_direction_label(self):
         for payment in self:
             if payment.payment_type == "outbound":
-                payment.od19_direction_label = _("จ่ายให้ / Paid to")
+                payment.od19_direction_label = _("Paid to")
             else:
-                payment.od19_direction_label = _("รับชำระจาก / Received from")
+                payment.od19_direction_label = _("Received from")
 
-    @api.depends(
-        "od19_pending_reconcile_line_ids",
-        "invoice_ids",
-        "reconciled_invoice_ids",
-        "reconciled_bill_ids",
-    )
+    @api.depends("od19_source_move_ids")
     def _compute_od19_bill_amounts(self):
         for payment in self:
             bills = payment.od19_source_move_ids.filtered(
@@ -225,12 +245,7 @@ class AccountPayment(models.Model):
             payment.od19_bill_tax_amount = sum(bills.mapped("amount_tax"))
             payment.od19_bill_total_amount = sum(bills.mapped("amount_total"))
 
-    @api.depends(
-        "od19_pending_reconcile_line_ids",
-        "invoice_ids",
-        "reconciled_invoice_ids",
-        "reconciled_bill_ids",
-    )
+    @api.depends("od19_source_move_ids")
     def _compute_od19_source_info(self):
         for payment in self:
             moves = payment.od19_source_move_ids
@@ -243,12 +258,7 @@ class AccountPayment(models.Model):
             )
             payment.od19_salesperson_id = first_move.invoice_user_id or False
 
-    @api.depends(
-        "od19_pending_reconcile_line_ids",
-        "invoice_ids",
-        "reconciled_invoice_ids",
-        "reconciled_bill_ids",
-    )
+    @api.depends("od19_source_move_ids")
     def _compute_od19_job_no(self):
         for payment in self:
             payment.od19_job_no = payment._od19_find_job_no()
@@ -307,6 +317,11 @@ class AccountPayment(models.Model):
 
     def _od19_voucher_sequence_code(self):
         self.ensure_one()
+        if self.payment_type == "inbound":
+            return RECEIPT_SEQUENCE_BY_DOC_TYPE.get(
+                self.od19_receipt_doc_type,
+                VOUCHER_SEQUENCE_BY_PAYMENT_TYPE["inbound"],
+            )
         return VOUCHER_SEQUENCE_BY_PAYMENT_TYPE.get(self.payment_type)
 
     def _od19_assign_voucher_number(self):
@@ -331,7 +346,7 @@ class AccountPayment(models.Model):
         for payment in self:
             if payment.state != "draft":
                 raise UserError(
-                    _("เตรียมจ่ายได้เฉพาะรายการที่เป็นร่าง (Draft) เท่านั้น")
+                    _("Only draft payments can be prepared.")
                 )
             payment._od19_assign_voucher_number()
             payment.write(
@@ -368,14 +383,16 @@ class AccountPayment(models.Model):
         """Approve step: record who approved the payment before it is paid."""
         for payment in self:
             if payment.od19_prepare_state != "prepared":
-                raise UserError(_("ต้องเตรียมจ่ายก่อนจึงจะอนุมัติได้"))
+                raise UserError(
+                    _("The payment must be prepared before it can be approved.")
+                )
             if payment._od19_sod_blocks_approval():
                 raise UserError(
                     _(
-                        "แยกหน้าที่ (Segregation of Duties): ผู้จัดทำไม่สามารถอนุมัติ "
-                        "รายการที่ตนเองจัดทำได้\n\n"
-                        "กรุณาให้ผู้อนุมัติท่านอื่นเป็นผู้กด \"อนุมัติ\" "
-                        "(หรือผู้ดูแลระบบใช้ \"ข้ามการอนุมัติ\" พร้อมเหตุผล)"
+                        "Segregation of Duties: the preparer cannot approve a "
+                        "payment they created themselves.\n\n"
+                        "Please ask another approver to click \"Approve\" "
+                        "(or have an administrator use \"Override\" with a reason)."
                     )
                 )
             payment.write(
@@ -396,15 +413,15 @@ class AccountPayment(models.Model):
         if not self._od19_is_payment_approver():
             raise UserError(
                 _(
-                    "เฉพาะผู้อนุมัติหรือผู้ดูแลระบบเท่านั้นที่ใช้ "
-                    "\"ข้ามการอนุมัติ\" ได้"
+                    "Only payment approvers or administrators may use "
+                    "\"Override\"."
                 )
             )
         for payment in self:
             reason = (payment.od19_override_reason or "").strip()
             if not reason:
                 raise UserError(
-                    _("ต้องระบุเหตุผลการข้ามการอนุมัติก่อนจึงจะดำเนินการได้")
+                    _("An override reason must be entered before proceeding.")
                 )
             payment.write(
                 {
@@ -414,8 +431,8 @@ class AccountPayment(models.Model):
             )
             payment.message_post(
                 body=_(
-                    "ข้ามการอนุมัติการจ่าย (Approval Override) โดย %(user)s — "
-                    "เหตุผล: %(reason)s",
+                    "Payment approval override by %(user)s — "
+                    "reason: %(reason)s",
                     user=self.env.user.display_name,
                     reason=reason,
                 )
@@ -425,13 +442,25 @@ class AccountPayment(models.Model):
     def _od19_reconcile_staged_lines(self):
         """Settle the source invoice/bill lines once the payment is posted.
 
-        Payments created through the "Prepare payment" option of the Register
-        Payment wizard are kept in draft, so the standard wizard reconciliation
-        cannot run at creation time. It is replayed here instead.
+        Two sources feed the settlement:
+
+        * ``od19_pending_reconcile_line_ids`` — lines staged by the "Prepare
+          payment" option of the Register Payment wizard. That flow keeps the
+          payment in draft, so the standard wizard reconciliation cannot run at
+          creation time and is replayed here instead.
+        * ``od19_source_move_ids`` — the documents the clerk picked on the
+          "Invoices" tab (K7/R9/T9). Their open receivable /
+          payable lines are settled too, so a manually chosen set really gets
+          paid off, not just displayed.
         """
         helper = self.env["account.move"]._od19_reconcile_move_lines
-        for payment in self.filtered("od19_pending_reconcile_line_ids"):
+        for payment in self:
             if not payment.move_id:
+                continue
+            target_lines = payment.od19_pending_reconcile_line_ids
+            if payment.od19_source_move_ids:
+                target_lines |= payment.od19_source_move_ids.line_ids
+            if not target_lines:
                 continue
             domain = [
                 ("parent_state", "=", "posted"),
@@ -439,14 +468,17 @@ class AccountPayment(models.Model):
                 ("reconciled", "=", False),
             ]
             payment_lines = payment.move_id.line_ids.filtered_domain(domain)
-            staged_lines = payment.od19_pending_reconcile_line_ids.filtered_domain(domain)
+            staged_lines = target_lines.filtered_domain(domain)
             for account in payment_lines.account_id:
                 helper(
                     (payment_lines + staged_lines).filtered_domain(
                         [("account_id", "=", account.id), ("reconciled", "=", False)]
                     )
                 )
-            staged_lines.move_id.matched_payment_ids = [Command.link(payment.id)]
+            if staged_lines:
+                staged_lines.move_id.matched_payment_ids = [
+                    Command.link(payment.id)
+                ]
         return True
 
     def _od19_requires_prepare_approval(self):
@@ -479,11 +511,12 @@ class AccountPayment(models.Model):
                 continue
             raise UserError(
                 _(
-                    "ยังไม่สามารถยืนยันรายการจ่ายได้ เนื่องจากยังไม่ผ่านการอนุมัติ\n\n"
-                    "ขั้นตอนบังคับ: กด \"เตรียมจ่าย\" (Prepare) แล้ว "
-                    "\"อนุมัติ\" (Approve) ก่อนจึงจะ Post ได้ "
-                    "— หรือใช้ \"ข้ามการอนุมัติ\" พร้อมระบุเหตุผล (กรณีเร่งด่วน)\n\n"
-                    "Payment %(name)s (คู่ค้า: %(partner)s) อยู่ในขั้น "
+                    "This payment cannot be posted because it has not been "
+                    "approved yet.\n\n"
+                    "Required steps: click \"Prepare\" then "
+                    "\"Approve\" before posting "
+                    "— or use \"Override\" with a reason (urgent case).\n\n"
+                    "Payment %(name)s (partner: %(partner)s) is in step "
                     "\"%(state)s\"",
                     name=payment.name or payment.display_name,
                     partner=payment.partner_id.display_name or "-",

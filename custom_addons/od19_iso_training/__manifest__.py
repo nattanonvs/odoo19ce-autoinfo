@@ -5,7 +5,12 @@
     "summary": "ISO 9001 / ISO 14001 Training, Awareness and Competence",
     "author": "TRAE",
     "license": "LGPL-3",
-    "depends": ["od19_iso_document_control", "hr", "od19_security_roles"],
+    "depends": [
+        "od19_iso_document_control",
+        "hr",
+        "od19_security_roles",
+        "od19_validation",
+    ],
     "data": [
         "security/ir.model.access.csv",
         "security/od19_department_rule.xml",

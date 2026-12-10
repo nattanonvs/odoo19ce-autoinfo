@@ -5,15 +5,21 @@ from odoo.exceptions import ValidationError
 class ProjectProject(models.Model):
     _inherit = "project.project"
 
+    # Let the many2one autocomplete match a project by its job number as well
+    # as its name (searching display_name goes through these fields).
+    _rec_names_search = ["job_no", "name"]
+
     job_no = fields.Char(
-        string="Job Number",
+        string="Project Job No",
         copy=False,
         tracking=True,
         index=True,
-        help="Job number generated from department + project type + sales "
-             "initials + year + running number. Required at the UI level but "
-             "optional at the model level so core modules (e.g. sale_project) "
-             "can still create projects.",
+        help="Project Job No is generated automatically from the project "
+             "sequence (department + project type + sales initials + year + "
+             "running number). It can be edited manually, but must stay unique "
+             "across all projects. Required at the UI level but optional at the "
+             "model level so core modules (e.g. sale_project) can still create "
+             "projects.",
     )
     od19_department_id = fields.Many2one(
         "hr.department",
@@ -26,7 +32,7 @@ class ProjectProject(models.Model):
     )
     project_owner_id = fields.Many2one(
         "res.partner",
-        string="Project Owner",
+        string="Project (end-user)",
         tracking=True,
         domain="[('od19_is_project_owner', '=', True)]",
     )
@@ -43,6 +49,24 @@ class ProjectProject(models.Model):
         "unique(job_no)",
         "Job Number must be unique.",
     )
+
+    @api.depends("job_no", "name")
+    def _compute_display_name(self):
+        """Render every project reference as '(Job No) Project Name'.
+
+        The web client renders and searches relational fields through
+        display_name, so overriding it here updates every many2one dropdown
+        that links to project.project (sale, purchase, analytic, delivery,
+        ...) at once. Combined with ``_rec_names_search`` it also lets users
+        find a project by its job number, not only by its name.
+        """
+        for project in self:
+            if project.job_no:
+                project.display_name = (
+                    f"({project.job_no}) {project.name or ''}".rstrip()
+                )
+            else:
+                project.display_name = project.name or ""
 
     @api.constrains("job_no")
     def _check_job_no_uniqueness(self):
@@ -97,23 +121,38 @@ class ProjectProject(models.Model):
         # caller passes explicit vals (see create() below).
         if vals is None:
             return super()._create_analytic_account()
-        analytic_name = vals.get("job_no") or vals.get("name") or "Project"
+        # The analytic name mirrors the project name (core keeps the two in
+        # sync on rename), while the job number becomes the analytic code so
+        # it shows up as the "[code]" prefix in the analytic display name.
         analytic = self.env["account.analytic.account"].create(
             {
-                "name": analytic_name,
+                "name": vals.get("name") or vals.get("job_no") or "Project",
+                "code": vals.get("job_no") or False,
                 "plan_id": self._get_default_analytic_plan_id(),
             }
         )
         return analytic
 
+    def action_od19_create_analytic(self):
+        """Create and link an analytic account for projects missing one.
+
+        Used by the "+ สร้าง Analytic" chip shown under the project name so a
+        user can fix a project that has no analytic without leaving the form.
+        """
+        for project in self:
+            if project.account_id:
+                continue
+            project.account_id = project._create_analytic_account(
+                {"name": project.name, "job_no": project.job_no}
+            )
+        return True
+
     @api.model
     def _get_default_analytic_plan_id(self):
-        plan = self.env["account.analytic.plan"].search(
-            [("name", "=", "Projects")], limit=1
-        )
-        if not plan:
-            plan = self.env["account.analytic.plan"].search([], limit=1)
-        return plan.id if plan else False
+        # Use the same contract as core (_get_values_analytic_account_batch)
+        # so a project analytic lands in the configured "Projects" plan.
+        plan, _other_plans = self.env["account.analytic.plan"]._get_all_plans()
+        return plan.id
 
     def _od19_get_pnl_values(self, date_from=None, date_to=None, company_ids=None):
         """Return project P&L values read from posted analytic lines.

@@ -7,7 +7,7 @@ sub=บทบาทธุรกิจ · แคตตาล็อกบทบา
 
 <section class="part" id="security">
   <div class="part-head">
-    <h2 class="part-title"><span class="part-icon">🔐</span> ส่วนที่ 16 · สิทธิ์และการอนุมัติ</h2>
+    <h2 class="part-title"><span class="part-icon">🔐</span> ส่วนที่ 17 · สิทธิ์และการอนุมัติ</h2>
     <p class="part-sub">
       ส่วนนี้ว่าด้วยการควบคุม “ใครเห็นอะไร และใครอนุมัติอะไร” ของทั้งระบบ ตั้งแต่ชั้นสิทธิ์กลาง (บทบาท + ขอบเขตแผนก),
       แคตตาล็อกบทบาทธุรกิจที่กำหนดไว้ล่วงหน้าประมาณ 44 บทบาท, ศูนย์อนุมัติกลางที่รวมงานค้างอนุมัติจากทุกโมดูลไว้ที่เดียว
@@ -25,6 +25,26 @@ sub=บทบาทธุรกิจ · แคตตาล็อกบทบา
     </ol>
   </nav>
 
+  <div class="handoff in">
+    <p class="hd-head">⬅️ ส่วนนี้รับต่อมาจาก <span class="hd-tag">handoff · in</span></p>
+    <div class="hd-flow">
+      <a href="#hr">ส่วนที่ 8 · บุคคลฯ (พนักงานใหม่)</a><span class="hd-arrow">→</span>
+      <a href="#sec-2">แคตตาล็อกบทบาทธุรกิจ</a><span class="hd-arrow">→</span>
+      <strong>ส่วนนี้ (ส่วนที่ 17)</strong>
+    </div>
+    <p class="hd-note">รับพนักงานใหม่/ผู้ใช้ แล้วกำหนดบทบาทและชั้นควบคุมสิทธิ์ก่อนใช้งานทุกโมดูล</p>
+  </div>
+
+  <div class="handoff out">
+    <p class="hd-head">➡️ ส่วนนี้ส่งต่อไปยัง <span class="hd-tag">handoff · out</span></p>
+    <div class="hd-flow">
+      <strong>ส่วนนี้ (ส่วนที่ 17)</strong><span class="hd-arrow">→</span>
+      <a href="#sec-3">ศูนย์อนุมัติกลาง</a><span class="hd-arrow">→</span>
+      <a href="#flow-10">Handoff Matrix</a>
+    </div>
+    <p class="hd-note">บทบาทที่ตั้งไว้ควบคุมว่าผู้ใช้เห็น/ทำอะไรได้ในทุกส่วน และเอกสารที่ต้องอนุมัติจะเข้าศูนย์อนุมัติกลาง</p>
+  </div>
+
   <!-- ============================================================= -->
   <!-- 1. od19_security_roles                                        -->
   <!-- ============================================================= -->
@@ -37,7 +57,7 @@ sub=บทบาทธุรกิจ · แคตตาล็อกบทบา
 
   <h4>วัตถุประสงค์</h4>
   <ul>
-    <li>สร้าง Privilege ชื่อ <span class="pill">OD19 Roles</span> ไว้จัดกลุ่มบทบาทและกลุ่มสิทธิ์กลางทั้งหมด</li>
+    <li>สร้าง Privilege ชื่อ <span class="pill">บทบาท OD19 (OD19 Roles)</span> ไว้จัดกลุ่มบทบาทและกลุ่มสิทธิ์กลางทั้งหมด</li>
     <li>มีกลุ่มกลาง 4 กลุ่ม ที่ใช้ร่วมกันทุกโมดูล (รายละเอียดด้านล่าง)</li>
     <li>เก็บ <strong>แผนกของผู้ใช้</strong> (<code>od19_department_id</code>) แบบ mirror มาจากแผนกของพนักงาน เพื่อให้เขียน record rule ตามแผนกได้อย่างปลอดภัย</li>
     <li>มี cron รายวันคอยซ่อมค่าที่นั่ง (mirror) ให้ตรงกับพนักงาน</li>
@@ -46,7 +66,7 @@ sub=บทบาทธุรกิจ · แคตตาล็อกบทบา
   <h4>เมนู</h4>
   <p>
     มอดูลนี้ <strong>ไม่มีเมนูของตัวเอง</strong> — ผลลัพธ์ของมันไปปรากฏในหน้าผู้ใช้ที่
-    <span class="path">การตั้งค่า › ผู้ใช้และบริษัท › ผู้ใช้</span> ในแท็บ <span class="pill">Access Rights</span>
+    <span class="path">การตั้งค่า (Settings) › ผู้ใช้และบริษัท (Users &amp; Companies) › ผู้ใช้ (Users)</span> ในแท็บ <span class="pill">สิทธิ์การเข้าใช้งาน (Access Rights)</span>
     ซึ่งจะเห็น Privilege “OD19 Roles” พร้อมกลุ่มกลาง และบทบาทต่าง ๆ ที่ติดตั้งจาก <code>od19_role_catalog</code>
   </p>
 
@@ -54,10 +74,10 @@ sub=บทบาทธุรกิจ · แคตตาล็อกบทบา
   <table>
     <thead><tr><th>กลุ่ม</th><th>ความหมาย</th><th>imply กลุ่ม</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">OD19 Department Scope</span></td><td>ถูกจำกัดการมองเห็นข้อมูลตามแผนกของตนเอง (ทุกบทบาทธุรกิจต้อง imply กลุ่มนี้)</td><td><code>base.group_user</code></td></tr>
-      <tr><td><span class="pill">OD19 All Departments</span></td><td>เห็นข้อมูลของทุกแผนก ไม่ถูกจำกัดด้วยขอบเขตแผนก (บัญชี / คลัง / ผู้บริหาร)</td><td><code>base.group_user</code></td></tr>
-      <tr><td><span class="pill">OD19 Role Manager</span></td><td>จัดการบทบาท (<code>res.users.role</code>) และมอบหมายบทบาทให้ผู้ใช้</td><td><code>base.group_erp_manager</code></td></tr>
-      <tr><td><span class="pill">OD19 Credit Approver</span></td><td>อนุมัติวงเงินเครดิตของลูกค้า (ใช้ร่วมกับ <code>od19_sales_customer_risk_gate</code>)</td><td><code>base.group_user</code></td></tr>
+      <tr><td><span class="pill">ขอบเขตแผนก OD19 (OD19 Department Scope)</span></td><td>ถูกจำกัดการมองเห็นข้อมูลตามแผนกของตนเอง (ทุกบทบาทธุรกิจต้อง imply กลุ่มนี้)</td><td><code>base.group_user</code></td></tr>
+      <tr><td><span class="pill">ทุกแผนก OD19 (OD19 All Departments)</span></td><td>เห็นข้อมูลของทุกแผนก ไม่ถูกจำกัดด้วยขอบเขตแผนก (บัญชี / คลัง / ผู้บริหาร)</td><td><code>base.group_user</code></td></tr>
+      <tr><td><span class="pill">ผู้จัดการบทบาท OD19 (OD19 Role Manager)</span></td><td>จัดการบทบาท (<code>res.users.role</code>) และมอบหมายบทบาทให้ผู้ใช้</td><td><code>base.group_erp_manager</code></td></tr>
+      <tr><td><span class="pill">ผู้อนุมัติเครดิต OD19 (OD19 Credit Approver)</span></td><td>อนุมัติวงเงินเครดิตของลูกค้า (ใช้ร่วมกับ <code>od19_sales_customer_risk_gate</code>)</td><td><code>base.group_user</code></td></tr>
     </tbody>
   </table>
   <div class="callout note">
@@ -118,8 +138,8 @@ sub=บทบาทธุรกิจ · แคตตาล็อกบทบา
 
   <h4>เมนู</h4>
   <p>
-    ไม่มีเมนูของตัวเอง — บทบาททั้งหมดแสดงอยู่ใต้ Privilege <span class="pill">OD19 Roles</span> ใน
-    <span class="path">การตั้งค่า › ผู้ใช้และบริษัท › ผู้ใช้</span> (แท็บ Access Rights) โดยผู้ที่มีสิทธิ์ <strong>Role Manager</strong> จึงจะมอบหมายได้
+    ไม่มีเมนูของตัวเอง — บทบาททั้งหมดแสดงอยู่ใต้ Privilege <span class="pill">บทบาท OD19 (OD19 Roles)</span> ใน
+    <span class="path">การตั้งค่า (Settings) › ผู้ใช้และบริษัท (Users &amp; Companies) › ผู้ใช้ (Users)</span> (แท็บ Access Rights) โดยผู้ที่มีสิทธิ์ <strong>Role Manager</strong> จึงจะมอบหมายได้
   </p>
 
   <h4>โครงสร้างบทบาท (10 ครอบครัว A–J)</h4>
@@ -151,8 +171,8 @@ sub=บทบาทธุรกิจ · แคตตาล็อกบทบา
 
   <h4>ขั้นตอน: มอบบทบาทให้พนักงาน</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดหน้าผู้ใช้</span> — ไปที่ <span class="path">การตั้งค่า › ผู้ใช้และบริษัท › ผู้ใช้</span> แล้วเปิดบัญชีผู้ใช้ที่ต้องการ</li>
-    <li><span class="stitle">เปิดแท็บ Access Rights</span> — หา Privilege <span class="pill">OD19 Roles</span></li>
+    <li><span class="stitle">เปิดหน้าผู้ใช้</span> — ไปที่ <span class="path">การตั้งค่า (Settings) › ผู้ใช้และบริษัท (Users &amp; Companies) › ผู้ใช้ (Users)</span> แล้วเปิดบัญชีผู้ใช้ที่ต้องการ</li>
+    <li><span class="stitle">เปิดแท็บ Access Rights</span> — หา Privilege <span class="pill">บทบาท OD19 (OD19 Roles)</span></li>
     <li><span class="stitle">เลือกบทบาท</span> — ติ๊กบทบาทที่ต้องการ ระบบจะดึงกลุ่มสิทธิ์ที่บทบาท imply มาทั้งชุดให้เอง</li>
     <li><span class="stitle">บันทึกและตรวจผล</span> — บันทึกแล้วให้ผู้ใช้รีเฟรชหน้า ระบบจะแสดงเมนู/ปุ่มตามสิทธิ์ใหม่</li>
   </ol>
@@ -188,12 +208,12 @@ sub=บทบาทธุรกิจ · แคตตาล็อกบทบา
   <h4>วัตถุประสงค์</h4>
   <ul>
     <li>รวมศูนย์งานรออนุมัติจากทุกโมดูล (ค่าใช้จ่าย, ใบขอซื้อ, ISO, ใบสั่งขาย, ขนส่ง, ใบสำคัญจ่าย ฯลฯ)</li>
-    <li>จัดกลุ่มเอกสารให้ผู้อนุมัติ/ผู้ยื่นเห็นเป็น 4 กลุ่ม: <span class="badge b-amber">รอฉันอนุมัติ</span> <span class="badge b-blue">กำลังจะมาถึง</span> <span class="badge b-green">เสร็จแล้ว</span> <span class="badge b-red">ถูกปฏิเสธ</span></li>
+    <li>จัดกลุ่มเอกสารให้ผู้อนุมัติ/ผู้ยื่นเห็นเป็น 4 กลุ่ม: <span class="badge b-amber">รอฉันอนุมัติ (Pending)</span> <span class="badge b-blue">กำลังจะมาถึง (Incoming)</span> <span class="badge b-green">เสร็จแล้ว (Done)</span> <span class="badge b-red">ถูกปฏิเสธ (Rejected)</span></li>
     <li>เตือนงานค้างเกินกำหนดเวลามาตรฐาน (SLA) เพื่อไม่ให้เอกสารค้างนาน</li>
   </ul>
 
   <h4>เมนู</h4>
-  <p><span class="path">การตั้งค่า › Approval Center › Approval Sources</span></p>
+  <p><span class="path">การตั้งค่า (Settings) › ศูนย์อนุมัติกลาง (Approval Center) › แหล่งอนุมัติ (Approval Sources)</span></p>
   <div class="callout note">
     เมนู “Approval Center” อยู่ในโซน <strong>การตั้งค่า (Settings)</strong> และมองเห็นเฉพาะผู้ที่อยู่ในกลุ่ม
     <strong>Approval Center Administrator</strong> เพราะเป็นหน้าตั้งค่าแหล่งอนุมัติ
@@ -260,9 +280,9 @@ sub=บทบาทธุรกิจ · แคตตาล็อกบทบา
   <table>
     <thead><tr><th>สถานะ SLA</th><th>เงื่อนไข</th></tr></thead>
     <tbody>
-      <tr><td><span class="badge b-gray">ปกติ</span></td><td>อายุงานค้างน้อยกว่า SLA</td></tr>
-      <tr><td><span class="badge b-amber">เตือน</span></td><td>อายุครบหรือเกิน SLA ที่กำหนด</td></tr>
-      <tr><td><span class="badge b-red">เกินกำหนด</span></td><td>อายุตั้งแต่ 2 เท่าของ SLA ขึ้นไป</td></tr>
+      <tr><td><span class="badge b-gray">ปกติ (Normal)</span></td><td>อายุงานค้างน้อยกว่า SLA</td></tr>
+      <tr><td><span class="badge b-amber">เตือน (Warning)</span></td><td>อายุครบหรือเกิน SLA ที่กำหนด</td></tr>
+      <tr><td><span class="badge b-red">เกินกำหนด (Over SLA)</span></td><td>อายุตั้งแต่ 2 เท่าของ SLA ขึ้นไป</td></tr>
     </tbody>
   </table>
   <div class="callout note">
@@ -271,19 +291,29 @@ sub=บทบาทธุรกิจ · แคตตาล็อกบทบา
 
   <h4>ขั้นตอน: เพิ่ม/แก้แหล่งอนุมัติ</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดเมนู</span> — ไปที่ <span class="path">การตั้งค่า › Approval Center › Approval Sources</span></li>
-    <li><span class="stitle">สร้างแหล่งใหม่</span> — ตั้งชื่อ เลือก <span class="pill">Model</span> เป้าหมาย เลือกไอคอน และตั้ง <span class="pill">Strategy</span> (Field หรือ Tier Validation)</li>
-    <li><span class="stitle">กำหนดผู้ยื่นเอกสาร</span> — ตั้ง <span class="pill">Requester Field</span> และ <span class="pill">Requester Kind</span> (User/Employee) พร้อมวันที่ยื่น</li>
-    <li><span class="stitle">กำหนดสถานะสำเร็จ/ปฏิเสธ</span> — กรอก <span class="pill">Success States</span> และ <span class="pill">Rejected States</span> คั่นด้วยเครื่องหมายจุลภาค</li>
+    <li><span class="stitle">เปิดเมนู</span> — ไปที่ <span class="path">การตั้งค่า (Settings) › ศูนย์อนุมัติกลาง (Approval Center) › แหล่งอนุมัติ (Approval Sources)</span></li>
+    <li><span class="stitle">สร้างแหล่งใหม่</span> — ตั้งชื่อ เลือก <span class="pill">โมเดล (Model)</span> เป้าหมาย เลือกไอคอน และตั้ง <span class="pill">กลยุทธ์ (Strategy)</span> (Field หรือ Tier Validation)</li>
+    <li><span class="stitle">กำหนดผู้ยื่นเอกสาร</span> — ตั้ง <span class="pill">ฟิลด์ผู้ยื่น (Requester Field)</span> และ <span class="pill">ประเภทผู้ยื่น (Requester Kind)</span> (User/Employee) พร้อมวันที่ยื่น</li>
+    <li><span class="stitle">กำหนดสถานะสำเร็จ/ปฏิเสธ</span> — กรอก <span class="pill">สถานะสำเร็จ (Success States)</span> และ <span class="pill">สถานะถูกปฏิเสธ (Rejected States)</span> คั่นด้วยเครื่องหมายจุลภาค</li>
     <li><span class="stitle">เพิ่มขั้นอนุมัติ (Steps)</span> — ในแท็บ Steps ระบุชื่อขั้น, ฟิลด์สถานะ, ค่าที่รออยู่ และฟิลด์ผู้อนุมัติของขั้นนั้น</li>
     <li><span class="stitle">ตั้ง SLA และลำดับ</span> — กำหนดจำนวนวัน SLA และลำดับการแสดง แล้วบันทึก</li>
   </ol>
   <div class="callout tip">
-    ขั้นที่เว้น <span class="pill">Approver Field</span> ว่างไว้จะกลายเป็นขั้นแบบ “คลังรวม” ที่ผู้ใช้ภายในทุกคนเห็นและเข้าถึงได้
+    ขั้นที่เว้น <span class="pill">ฟิลด์ผู้อนุมัติ (Approver Field)</span> ว่างไว้จะกลายเป็นขั้นแบบ “คลังรวม” ที่ผู้ใช้ภายในทุกคนเห็นและเข้าถึงได้
   </div>
   <div class="callout warn">
     ค่าในช่อง Success/Rejected States ต้องตรงกับค่าสถานะจริงของโมเดลนั้น (สะกดตามฟิลด์จริง)
     มิฉะนั้นเอกสารจะไม่ถูกจัดกลุ่มถูกต้อง
+  </div>
+
+  <div class="handoff in">
+    <p class="hd-head">⬅️ รับต่อจาก: เอกสารที่ต้องอนุมัติจากทุกฝ่าย (วงเงิน–ชั้นอนุมัติ) <span class="hd-tag">handoff · in</span></p>
+    <div class="hd-flow">
+      <a href="#sale-6">ส่วนที่ 5 · อนุมัติวงเงินขาย</a><span class="hd-arrow">→</span>
+      <a href="#pur-1">ส่วนที่ 6 · อนุมัติจัดซื้อ</a><span class="hd-arrow">→</span>
+      <a href="#sec-3">ศูนย์อนุมัติกลาง (ที่นี่)</a>
+    </div>
+    <p class="hd-note">เอกสารที่ต้องอนุมัติจากทุกฝ่าย (อนุมัติวงเงินขายและอนุมัติจัดซื้อตามวงเงิน–ชั้นอนุมัติ) จะถูกรวมไว้ที่ศูนย์อนุมัติกลางแห่งนี้</p>
   </div>
 
   <hr>
@@ -306,13 +336,13 @@ sub=บทบาทธุรกิจ · แคตตาล็อกบทบา
   </ul>
 
   <h4>เมนู</h4>
-  <p>อยู่ภายใต้ <span class="path">การตั้งค่า › Notifications</span></p>
+  <p>อยู่ภายใต้ <span class="path">การตั้งค่า (Settings) › การแจ้งเตือน (Notifications)</span></p>
   <table>
     <thead><tr><th>เมนูย่อย</th><th>ใช้ทำอะไร</th></tr></thead>
     <tbody>
-      <tr><td><span class="badge b-gray">Channels</span></td><td>ดูรายการช่องทาง (อีเมล / Odoo Inbox / LINE) — แก้ไขได้เฉพาะผู้ดูแลระบบ</td></tr>
-      <tr><td><span class="badge b-gray">My Preferences</span></td><td>ตั้งความชอบการรับแจ้งเตือนของตนเอง (เห็นเฉพาะรายการของตัวเอง)</td></tr>
-      <tr><td><span class="badge b-gray">Queue</span></td><td>คิวการส่งข้อความ ดูสถานะ pending/sending/sent/failed และสั่งส่งใหม่ได้</td></tr>
+      <tr><td><span class="badge b-gray">ช่องทาง (Channels)</span></td><td>ดูรายการช่องทาง (อีเมล / Odoo Inbox / LINE) — แก้ไขได้เฉพาะผู้ดูแลระบบ</td></tr>
+      <tr><td><span class="badge b-gray">การตั้งค่าของฉัน (My Preferences)</span></td><td>ตั้งความชอบการรับแจ้งเตือนของตนเอง (เห็นเฉพาะรายการของตัวเอง)</td></tr>
+      <tr><td><span class="badge b-gray">คิว (Queue)</span></td><td>คิวการส่งข้อความ ดูสถานะ pending/sending/sent/failed และสั่งส่งใหม่ได้</td></tr>
     </tbody>
   </table>
 
@@ -320,9 +350,9 @@ sub=บทบาทธุรกิจ · แคตตาล็อกบทบา
   <table>
     <thead><tr><th>ช่องทาง</th><th>คำอธิบาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="badge b-blue">Email</span></td><td>ส่งอีเมลผ่านแม่แบบ “Notification Multi-Channel: Email” (ต้องมีอีเมลของผู้รับ)</td></tr>
-      <tr><td><span class="badge b-green">Odoo Inbox</span></td><td>แจ้งเตือนภายใน Odoo (กระดิ่ง/กล่องข้อความ) ให้ผู้รับภายในระบบ</td></tr>
-      <tr><td><span class="badge b-amber">LINE</span></td><td>ส่งข้อความผ่าน LINE Messaging API (ต้องเปิดใช้และตั้งค่าโทเคนที่ระดับบริษัท)</td></tr>
+      <tr><td><span class="badge b-blue">อีเมล (Email)</span></td><td>ส่งอีเมลผ่านแม่แบบ “Notification Multi-Channel: Email” (ต้องมีอีเมลของผู้รับ)</td></tr>
+      <tr><td><span class="badge b-green">กล่องข้อความ Odoo (Odoo Inbox)</span></td><td>แจ้งเตือนภายใน Odoo (กระดิ่ง/กล่องข้อความ) ให้ผู้รับภายในระบบ</td></tr>
+      <tr><td><span class="badge b-amber">ไลน์ (LINE)</span></td><td>ส่งข้อความผ่าน LINE Messaging API (ต้องเปิดใช้และตั้งค่าโทเคนที่ระดับบริษัท)</td></tr>
     </tbody>
   </table>
 
@@ -349,20 +379,20 @@ sub=บทบาทธุรกิจ · แคตตาล็อกบทบา
   <table>
     <thead><tr><th>สถานะ</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="badge b-blue">Pending</span></td><td>รอในคิว ให้ cron ดึงไปส่ง</td></tr>
-      <tr><td><span class="badge b-amber">Sending</span></td><td>กำลังส่ง</td></tr>
-      <tr><td><span class="badge b-green">Sent</span></td><td>ส่งสำเร็จแล้ว</td></tr>
-      <tr><td><span class="badge b-red">Failed</span></td><td>ส่งล้มเหลว พร้อมข้อความข้อผิดพลาด และจะลองซ้ำอัตโนมัติ (ไม่เกิน 3 ครั้ง)</td></tr>
+      <tr><td><span class="badge b-blue">รอดำเนินการ (Pending)</span></td><td>รอในคิว ให้ cron ดึงไปส่ง</td></tr>
+      <tr><td><span class="badge b-amber">กำลังส่ง (Sending)</span></td><td>กำลังส่ง</td></tr>
+      <tr><td><span class="badge b-green">ส่งแล้ว (Sent)</span></td><td>ส่งสำเร็จแล้ว</td></tr>
+      <tr><td><span class="badge b-red">ล้มเหลว (Failed)</span></td><td>ส่งล้มเหลว พร้อมข้อความข้อผิดพลาด และจะลองซ้ำอัตโนมัติ (ไม่เกิน 3 ครั้ง)</td></tr>
     </tbody>
   </table>
 
   <h4>ขั้นตอน: ตั้งค่าช่องทาง LINE</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดใช้ที่ระดับบริษัท</span> — ไปที่หน้าบริษัท (ต้องเป็นผู้ดูแลระบบ) กลุ่ม “LINE Notifications” แล้วติ๊ก <span class="pill">Enable LINE Notifications</span></li>
-    <li><span class="stitle">กรอกโทเคนและซีเคร็ต</span> — กรอก <span class="pill">LINE Channel Access Token</span> และ <span class="pill">LINE Channel Secret</span> (ช่องแบบรหัสผ่าน)</li>
-    <li><span class="stitle">เลือกช่อง LINE เริ่มต้น</span> — เลือก <span class="pill">Default LINE Channel</span></li>
-    <li><span class="stitle">ผูก LINE User ID ให้ผู้รับ</span> — เปิดหน้าผู้ติดต่อ (res.partner) กรอก <span class="pill">LINE User ID</span> ของผู้รับ</li>
-    <li><span class="stitle">ตั้งความชอบของผู้ใช้</span> — ที่ <span class="path">การตั้งค่า › Notifications › My Preferences</span> เลือกเหตุการณ์และติ๊กช่อง LINE</li>
+    <li><span class="stitle">เปิดใช้ที่ระดับบริษัท</span> — ไปที่หน้าบริษัท (ต้องเป็นผู้ดูแลระบบ) กลุ่ม “LINE Notifications” แล้วติ๊ก <span class="pill">เปิดใช้การแจ้งเตือน LINE (Enable LINE Notifications)</span></li>
+    <li><span class="stitle">กรอกโทเคนและซีเคร็ต</span> — กรอก <span class="pill">โทเคนเข้าถึงช่อง LINE (LINE Channel Access Token)</span> และ <span class="pill">ซีเคร็ตของช่อง LINE (LINE Channel Secret)</span> (ช่องแบบรหัสผ่าน)</li>
+    <li><span class="stitle">เลือกช่อง LINE เริ่มต้น</span> — เลือก <span class="pill">ช่อง LINE เริ่มต้น (Default LINE Channel)</span></li>
+    <li><span class="stitle">ผูก LINE User ID ให้ผู้รับ</span> — เปิดหน้าผู้ติดต่อ (res.partner) กรอก <span class="pill">รหัสผู้ใช้ LINE (LINE User ID)</span> ของผู้รับ</li>
+    <li><span class="stitle">ตั้งความชอบของผู้ใช้</span> — ที่ <span class="path">การตั้งค่า (Settings) › การแจ้งเตือน (Notifications) › การตั้งค่าของฉัน (My Preferences)</span> เลือกเหตุการณ์และติ๊กช่อง LINE</li>
   </ol>
 
   <h4>กลไกการทำงาน</h4>
@@ -390,7 +420,7 @@ sub=บทบาทธุรกิจ · แคตตาล็อกบทบา
     (ถ้าเครือข่ายขัดข้อง จะแจ้งข้อความเตือนที่อ่านง่ายและรอส่งซ้ำในรอบถัดไป)
   </div>
   <div class="callout tip">
-    ตรวจสุขภาพการส่งได้ที่เมนู <span class="path">การตั้งค่า › Notifications › Queue</span> โดยกรองดูรายการ Failed
+    ตรวจสุขภาพการส่งได้ที่เมนู <span class="path">การตั้งค่า (Settings) › การแจ้งเตือน (Notifications) › คิว (Queue)</span> โดยกรองดูรายการ Failed
     และแก้ไขข้อมูลผู้รับ (อีเมล/LINE User ID) แล้วกดส่งใหม่
   </div>
 

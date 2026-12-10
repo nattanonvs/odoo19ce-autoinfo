@@ -8,12 +8,12 @@ sub=ประกัน/เคลม · บัตรบริการและ�
 <section class="part" id="service">
 
   <div class="part-head">
-    <h2 class="part-title"><span class="part-icon">🛠️</span> ส่วนที่ 10 · บริการและหลังการขาย</h2>
+    <h2 class="part-title"><span class="part-icon">🛠️</span> ส่วนที่ 11 · บริการและหลังการขาย</h2>
     <p class="part-sub">
       ส่วนนี้รวบรวมงานบริการหลังการขายทั้งวงจร — ตั้งแต่ <strong>ใบรับประกันสินค้าและ Lot/Serial</strong>,
       <strong>การเคลม/RMA</strong>, <strong>บัตรบริการ (บำรุงรักษาเชิงป้องกัน)</strong>, <strong>สัญญาบริการเรียกเก็บรายงวด (PM/AMC)</strong>,
       ไปจนถึง <strong>การควบคุมคุณภาพ QC</strong> ขาเข้า-ขาออก, <strong>ศูนย์ Helpdesk</strong> ทั้งฝั่งลูกค้าและภายในองค์กร,
-      <strong>รายงาน KPI หลังการขาย</strong> และ <strong>ระบบแจ้งปัญหาภายในพร้อมการอนุมัติเป็นชั้น</strong>
+      <strong>รายงาน KPI หลังการขาย</strong> และ <strong>ระบบแจ้งปัญหาภายในพร้อมคิวที่เป็นธรรมและการแซงคิว</strong>
     </p>
   </div>
 
@@ -26,9 +26,30 @@ sub=ประกัน/เคลม · บัตรบริการและ�
       <li><a href="#svc-4">od19_quality_control — ตรวจสอบคุณภาพขาเข้า/ขาออก และ Nonconformity</a></li>
       <li><a href="#svc-5">od19_helpdesk_extension — Helpdesk ภายใน vs บริการลูกค้า</a></li>
       <li><a href="#svc-6">od19_after_sales_reporting — รายงาน KPI และแดชบอร์ดหลังการขาย</a></li>
-      <li><a href="#svc-7">od19_internal_issue — แจ้งปัญหาภายใน ความเป็นส่วนตัว และการอนุมัติ</a></li>
+      <li><a href="#svc-7">od19_internal_issue — แจ้งปัญหาภายใน ความเป็นธรรมของคิว และการแซงคิว</a></li>
     </ol>
   </nav>
+
+  <div class="handoff in">
+    <p class="hd-head">⬅️ ส่วนนี้รับต่อมาจาก <span class="hd-tag">handoff · in</span></p>
+    <div class="hd-flow">
+      <a href="#flow-6">เส้นทาง D · ส่งมอบ</a><span class="hd-arrow">→</span>
+      <a href="#inventory">ส่วนที่ 7 · คลังสินค้า</a><span class="hd-arrow">→</span>
+      <strong>ส่วนนี้ (ส่วนที่ 11)</strong>
+    </div>
+    <p class="hd-note">รับงานที่ส่งมอบแล้วเข้าสู่การดูแลหลังการขาย (ประกัน, บัตรบริการ, สัญญารายงวด) — ตรวจ Lot/Serial และวันส่งมอบก่อนเปิดสถานะประกัน</p>
+  </div>
+
+  <div class="handoff out">
+    <p class="hd-head">➡️ ส่วนนี้ส่งต่อไปยัง <span class="hd-tag">handoff · out</span></p>
+    <div class="hd-flow">
+      <strong>ส่วนนี้ (ส่วนที่ 11)</strong><span class="hd-arrow">→</span>
+      <a href="#inv-8">ส่วนที่ 7 · คืนสินค้า/RMA</a><span class="hd-arrow">→</span>
+      <a href="#iso-8">ส่วนที่ 9 · ความพึงพอใจลูกค้า</a><span class="hd-arrow">→</span>
+      <a href="#iso-3">CAPA</a>
+    </div>
+    <p class="hd-note">ข้อร้องเรียน/เคลมที่เกิดซ้ำส่งต่อเป็น NC ในระบบ ISO เพื่อวิเคราะห์สาเหตุและปรับปรุงคุณภาพ</p>
+  </div>
 
   <!-- ============================================================= -->
   <h3 class="mod" id="svc-1"><span class="mtag">od19_service_warranty</span> ประกันสินค้า และใบเคลม/RMA</h3>
@@ -44,21 +65,21 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   <table>
     <thead><tr><th>เมนู / ตำแหน่ง</th><th>ใช้ทำอะไร</th><th>กลุ่มสิทธิ์</th></tr></thead>
     <tbody>
-      <tr><td><span class="path">Repair (การซ่อม) › Warranty Claims</span></td><td>สร้างและติดตามใบเคลม/ประกัน/RMA</td><td>ผู้ใช้ทั่วไป</td></tr>
-      <tr><td><span class="path">สินค้า › แท็บ Inventory › กลุ่ม Warranty</span></td><td>ตั้งชนิด/ระยะเวลาประกันของสินค้า</td><td>ผู้ใช้ทั่วไป</td></tr>
-      <tr><td><span class="path">คลังสินค้า › Lot/Serial › กลุ่ม Warranty</span></td><td>ตั้งวันเริ่มประกัน และดูวันหมดอายุ/สถานะประกัน</td><td>ผู้ใช้ทั่วไป</td></tr>
-      <tr><td><span class="path">Repair › ใบสั่งซ่อม › ฟิลด์ Warranty Claim</span></td><td>แสดงใบเคลมต้นทางของใบสั่งซ่อม</td><td>ผู้ใช้ทั่วไป</td></tr>
+      <tr><td><span class="path">การซ่อม (Repair) › ใบเคลมประกัน (Warranty Claims)</span></td><td>สร้างและติดตามใบเคลม/ประกัน/RMA</td><td>ผู้ใช้ทั่วไป</td></tr>
+      <tr><td><span class="path">สินค้า (Products) › แท็บคลังสินค้า (Inventory) › กลุ่มการรับประกัน (Warranty)</span></td><td>ตั้งชนิด/ระยะเวลาประกันของสินค้า</td><td>ผู้ใช้ทั่วไป</td></tr>
+      <tr><td><span class="path">คลังสินค้า (Inventory) › ล็อต/ซีเรียล (Lot/Serial) › กลุ่มการรับประกัน (Warranty)</span></td><td>ตั้งวันเริ่มประกัน และดูวันหมดอายุ/สถานะประกัน</td><td>ผู้ใช้ทั่วไป</td></tr>
+      <tr><td><span class="path">การซ่อม (Repair) › ใบสั่งซ่อม (Repair Orders) › ฟิลด์การเคลมประกัน (Warranty Claim)</span></td><td>แสดงใบเคลมต้นทางของใบสั่งซ่อม</td><td>ผู้ใช้ทั่วไป</td></tr>
     </tbody>
   </table>
 
   <h4>3) ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">ตั้งค่าประกันของสินค้า</span> เปิดสินค้า → แท็บ <strong>Inventory</strong> → กลุ่ม <strong>Warranty</strong> เลือก <span class="pill">Warranty Type</span> (<code>none/days/months/years</code>) และกรอก <span class="pill">Warranty Duration (days)</span></li>
-    <li><span class="stitle">ตั้งวันเริ่มประกันที่ Lot/Serial (ถ้ามี)</span> เปิด Lot/Serial → กลุ่ม <strong>Warranty</strong> กรอก <span class="pill">Warranty Start Date</span> ระบบจะคำนวณ <span class="pill">Warranty End Date</span> และ <span class="pill">Warranty Status</span> ให้อัตโนมัติ (ตัวคูณ: วัน = ×1, เดือน = ×30, ปี = ×365)</li>
-    <li><span class="stitle">สร้างใบเคลม</span> ไปที่ <span class="path">Repair › Warranty Claims</span> กด New ระบุลูกค้า, สินค้า, Lot/Serial, ประเภทเคลม, วันที่เคลม และรายละเอียดปัญหา</li>
-    <li><span class="stitle">ตรวจสถานะประกัน</span> ระบบคำนวณ <span class="pill">Under Warranty</span> ให้เอง — ถ้าผูก Lot/Serial จะใช้สถานะของ Lot, ถ้าไม่ผูกจะคำนวณจากระยะประกันสินค้า + วันเริ่มประกัน</li>
-    <li><span class="stitle">ดำเนินการเคลม</span> กด <span class="badge b-blue">Confirm</span> → <span class="badge b-blue">Start</span> → <span class="badge b-green">Done</span> และกรอก <span class="pill">Resolution Notes</span></li>
-    <li><span class="stitle">ส่งซ่อม</span> กด <span class="badge b-gray">Create Repair Order</span> เพื่อสร้างใบสั่งซ่อมที่ผูกกลับมาที่ใบเคลมนี้ (สถานะจะเปลี่ยนเป็น กำลังดำเนินการ)</li>
+    <li><span class="stitle">ตั้งค่าประกันของสินค้า</span> เปิดสินค้า → แท็บ <strong>Inventory</strong> → กลุ่ม <strong>Warranty</strong> เลือก <span class="pill">ประเภทการรับประกัน (Warranty Type)</span> (<code>none/days/months/years</code>) และกรอก <span class="pill">ระยะเวลารับประกัน (วัน) (Warranty Duration)</span></li>
+    <li><span class="stitle">ตั้งวันเริ่มประกันที่ Lot/Serial (ถ้ามี)</span> เปิด Lot/Serial → กลุ่ม <strong>Warranty</strong> กรอก <span class="pill">วันเริ่มประกัน (Warranty Start Date)</span> ระบบจะคำนวณ <span class="pill">วันสิ้นสุดประกัน (Warranty End Date)</span> และ <span class="pill">สถานะประกัน (Warranty Status)</span> ให้อัตโนมัติ (ตัวคูณ: วัน = ×1, เดือน = ×30, ปี = ×365)</li>
+    <li><span class="stitle">สร้างใบเคลม</span> ไปที่ <span class="path">การซ่อม (Repair) › ใบเคลมประกัน (Warranty Claims)</span> กด New ระบุลูกค้า, สินค้า, Lot/Serial, ประเภทเคลม, วันที่เคลม และรายละเอียดปัญหา</li>
+    <li><span class="stitle">ตรวจสถานะประกัน</span> ระบบคำนวณ <span class="pill">อยู่ในประกัน (Under Warranty)</span> ให้เอง — ถ้าผูก Lot/Serial จะใช้สถานะของ Lot, ถ้าไม่ผูกจะคำนวณจากระยะประกันสินค้า + วันเริ่มประกัน</li>
+    <li><span class="stitle">ดำเนินการเคลม</span> กด <span class="badge b-blue">ยืนยัน (Confirm)</span> → <span class="badge b-blue">เริ่ม (Start)</span> → <span class="badge b-green">เสร็จสิ้น (Done)</span> และกรอก <span class="pill">บันทึกการแก้ไข (Resolution Notes)</span></li>
+    <li><span class="stitle">ส่งซ่อม</span> กด <span class="badge b-gray">สร้างใบสั่งซ่อม (Create Repair Order)</span> เพื่อสร้างใบสั่งซ่อมที่ผูกกลับมาที่ใบเคลมนี้ (สถานะจะเปลี่ยนเป็น กำลังดำเนินการ)</li>
   </ol>
 
   <h4>4) สถานะ</h4>
@@ -68,17 +89,17 @@ sub=ประกัน/เคลม · บัตรบริการและ�
     <span class="stp">In Progress</span><span class="arrow">→</span>
     <span class="stp">Done</span>
   </div>
-  <p>นอกเส้นทางหลักมี <span class="badge b-red">Rejected</span> (ไม่รับเคลม) และ <span class="badge b-gray">Cancelled</span> (ยกเลิก) — ใบเคลมที่ Done/Rejected จะถูกยกเลิกหรือปฏิเสธซ้ำไม่ได้</p>
+  <p>นอกเส้นทางหลักมี <span class="badge b-red">ปฏิเสธแล้ว (Rejected)</span> (ไม่รับเคลม) และ <span class="badge b-gray">ยกเลิก (Cancelled)</span> (ยกเลิก) — ใบเคลมที่ Done/Rejected จะถูกยกเลิกหรือปฏิเสธซ้ำไม่ได้</p>
 
   <h4>5) ฟิลด์/ปุ่มสำคัญ</h4>
   <table>
     <thead><tr><th>ฟิลด์/ปุ่ม</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Claim Type</span></td><td>ประเภทเคลม: Warranty / RMA (คืนสินค้า) / Repair (ซ่อม)</td></tr>
-      <tr><td><span class="pill">Under Warranty</span></td><td>สถานะ “อยู่ในประกัน” คำนวณอัตโนมัติ ใช้ตัดสินใจคิดค่าซ่อม</td></tr>
-      <tr><td><span class="pill">Warranty Start Date</span></td><td>วันเริ่มประกัน (ปกติคือวันส่งมอบ) ใช้กับประกันระดับสินค้าเมื่อไม่มี Lot/Serial</td></tr>
-      <tr><td><span class="pill">Repair Order</span></td><td>ใบสั่งซ่อมที่ผูกกับใบเคลม</td></tr>
-      <tr><td><span class="badge b-gray">Create Repair Order</span></td><td>สร้างใบสั่งซ่อมจากใบเคลมโดยดึงข้อมูลลูกค้า/สินค้า/ประกันมาให้</td></tr>
+      <tr><td><span class="pill">ประเภทการเคลม (Claim Type)</span></td><td>ประเภทเคลม: Warranty / RMA (คืนสินค้า) / Repair (ซ่อม)</td></tr>
+      <tr><td><span class="pill">อยู่ในประกัน (Under Warranty)</span></td><td>สถานะ “อยู่ในประกัน” คำนวณอัตโนมัติ ใช้ตัดสินใจคิดค่าซ่อม</td></tr>
+      <tr><td><span class="pill">วันเริ่มประกัน (Warranty Start Date)</span></td><td>วันเริ่มประกัน (ปกติคือวันส่งมอบ) ใช้กับประกันระดับสินค้าเมื่อไม่มี Lot/Serial</td></tr>
+      <tr><td><span class="pill">ใบสั่งซ่อม (Repair Order)</span></td><td>ใบสั่งซ่อมที่ผูกกับใบเคลม</td></tr>
+      <tr><td><span class="badge b-gray">สร้างใบสั่งซ่อม (Create Repair Order)</span></td><td>สร้างใบสั่งซ่อมจากใบเคลมโดยดึงข้อมูลลูกค้า/สินค้า/ประกันมาให้</td></tr>
     </tbody>
   </table>
   <p class="footnote">เลขที่ใบเคลมออกอัตโนมัติรูปแบบ <code>WC/ปี/เลขรัน</code> (5 หลัก ไม่เสนอซ้ำ)</p>
@@ -90,7 +111,7 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   </ul>
 
   <div class="callout tip">
-    <strong>เคล็ดลับ:</strong> ถ้าต้องการให้ระบบรู้จักวันหมดอายุประกันที่แม่นยำ ให้ตั้ง <span class="pill">Warranty Start Date</span> ที่ <strong>Lot/Serial</strong> เสมอ
+    <strong>เคล็ดลับ:</strong> ถ้าต้องการให้ระบบรู้จักวันหมดอายุประกันที่แม่นยำ ให้ตั้ง <span class="pill">วันเริ่มประกัน (Warranty Start Date)</span> ที่ <strong>Lot/Serial</strong> เสมอ
     เพราะระบบจะใช้สถานะประกันของ Lot เป็นหลัก และยังตั้งวันเริ่มให้ใบเคลมอัตโนมัติเมื่อเลือก Lot
   </div>
   <div class="callout warn">
@@ -110,19 +131,19 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   <table>
     <thead><tr><th>เมนู / ตำแหน่ง</th><th>ใช้ทำอะไร</th><th>กลุ่มสิทธิ์</th></tr></thead>
     <tbody>
-      <tr><td><span class="path">คลังสินค้า › Operations › Service Cards</span></td><td>สร้างและติดตามบัตรบริการทั้งหมด</td><td>ผู้ใช้ทั่วไป</td></tr>
-      <tr><td><span class="path">สินค้า › แท็บ Inventory</span></td><td>ตั้งค่า <span class="pill">Default Service Interval (days)</span> ให้สินค้า</td><td>ผู้ใช้ทั่วไป</td></tr>
+      <tr><td><span class="path">คลังสินค้า (Inventory) › การปฏิบัติการ (Operations) › บัตรบริการ (Service Cards)</span></td><td>สร้างและติดตามบัตรบริการทั้งหมด</td><td>ผู้ใช้ทั่วไป</td></tr>
+      <tr><td><span class="path">สินค้า (Products) › แท็บคลังสินค้า (Inventory)</span></td><td>ตั้งค่า <span class="pill">รอบบริการเริ่มต้น (วัน) (Default Service Interval)</span> ให้สินค้า</td><td>ผู้ใช้ทั่วไป</td></tr>
     </tbody>
   </table>
 
   <h4>3) ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">สร้างบัตรบริการ</span> ไปที่ <span class="path">คลังสินค้า › Operations › Service Cards</span> กด New ระบุลูกค้า, สินค้า, Lot/Serial, วันที่ให้บริการ และ <span class="pill">Service Type</span></li>
-    <li><span class="stitle">กำหนดรอบบริการ</span> กรอก <span class="pill">Service Interval (days)</span> ระบบจะคำนวณ <span class="pill">Next Service Date</span> ให้ (หรือดึงค่าตั้งต้นจากสินค้าได้)</li>
-    <li><span class="stitle">กำหนด SLA และทีม</span> กรอก <span class="pill">SLA (hours)</span> เลือก <span class="pill">Service Team</span> (แผนก) และ <span class="pill">Technician</span> ระบบจะคำนวณ <span class="pill">SLA Deadline</span> จากเวลาสร้าง + ชั่วโมง SLA</li>
-    <li><span class="stitle">บันทึกเวลาทำงาน</span> กรอก <span class="pill">Start Time</span> และ <span class="pill">End Time</span> ระบบจะคำนวณ <span class="pill">Duration (hours)</span> ให้</li>
-    <li><span class="stitle">ยืนยันและปิดงาน</span> กด <span class="badge b-blue">Confirm</span> → <span class="badge b-green">Done</span> (ถ้าปิดแล้วจะยกเลิกหรือรีเซ็ตไม่ได้)</li>
-    <li><span class="stitle">ผูกการออกบิล</span> เลือก <span class="pill">Sale Order</span> ที่จะใช้เรียกเก็บค่าบริการนี้</li>
+    <li><span class="stitle">สร้างบัตรบริการ</span> ไปที่ <span class="path">คลังสินค้า (Inventory) › การปฏิบัติการ (Operations) › บัตรบริการ (Service Cards)</span> กด New ระบุลูกค้า, สินค้า, Lot/Serial, วันที่ให้บริการ และ <span class="pill">ประเภทบริการ (Service Type)</span></li>
+    <li><span class="stitle">กำหนดรอบบริการ</span> กรอก <span class="pill">รอบบริการ (วัน) (Service Interval)</span> ระบบจะคำนวณ <span class="pill">วันนัดบริการครั้งถัดไป (Next Service Date)</span> ให้ (หรือดึงค่าตั้งต้นจากสินค้าได้)</li>
+    <li><span class="stitle">กำหนด SLA และทีม</span> กรอก <span class="pill">SLA (ชั่วโมง) (SLA (hours))</span> เลือก <span class="pill">ทีมบริการ (Service Team)</span> (แผนก) และ <span class="pill">ช่างเทคนิค (Technician)</span> ระบบจะคำนวณ <span class="pill">กำหนดส่ง SLA (SLA Deadline)</span> จากเวลาสร้าง + ชั่วโมง SLA</li>
+    <li><span class="stitle">บันทึกเวลาทำงาน</span> กรอก <span class="pill">เวลาเริ่ม (Start Time)</span> และ <span class="pill">เวลาสิ้นสุด (End Time)</span> ระบบจะคำนวณ <span class="pill">ระยะเวลา (ชั่วโมง) (Duration (hours))</span> ให้</li>
+    <li><span class="stitle">ยืนยันและปิดงาน</span> กด <span class="badge b-blue">ยืนยัน (Confirm)</span> → <span class="badge b-green">เสร็จสิ้น (Done)</span> (ถ้าปิดแล้วจะยกเลิกหรือรีเซ็ตไม่ได้)</li>
+    <li><span class="stitle">ผูกการออกบิล</span> เลือก <span class="pill">ใบสั่งขาย (Sale Order)</span> ที่จะใช้เรียกเก็บค่าบริการนี้</li>
   </ol>
 
   <h4>4) สถานะและตัวชี้วัด</h4>
@@ -136,9 +157,9 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   <table>
     <thead><tr><th>ตัวชี้วัด</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Next Service Date</span></td><td>วันนัดบริการครั้งถัดไป = วันให้บริการ + รอบบริการ</td></tr>
-      <tr><td><span class="pill">SLA Deadline</span></td><td>กำหนดเวลาที่ต้องทำให้เสร็จ = เวลาสร้าง + ชั่วโมง SLA</td></tr>
-      <tr><td><span class="pill">SLA Breached</span></td><td><span class="badge b-red">เกิน SLA</span> เมื่อเลยกำหนดและงานยังไม่ Done/Cancelled</td></tr>
+      <tr><td><span class="pill">วันนัดบริการครั้งถัดไป (Next Service Date)</span></td><td>วันนัดบริการครั้งถัดไป = วันให้บริการ + รอบบริการ</td></tr>
+      <tr><td><span class="pill">กำหนดส่ง SLA (SLA Deadline)</span></td><td>กำหนดเวลาที่ต้องทำให้เสร็จ = เวลาสร้าง + ชั่วโมง SLA</td></tr>
+      <tr><td><span class="pill">เกิน SLA (SLA Breached)</span></td><td><span class="badge b-red">เกิน SLA (SLA Breached)</span> เมื่อเลยกำหนดและงานยังไม่ Done/Cancelled</td></tr>
     </tbody>
   </table>
 
@@ -146,13 +167,13 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   <table>
     <thead><tr><th>ฟิลด์/ปุ่ม</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Service Type</span></td><td>Preventive (บำรุงรักษา) / Corrective (ซ่อม) / Inspection (ตรวจสอบ) / Installation (ติดตั้ง) / Other</td></tr>
-      <tr><td><span class="pill">Service Team</span></td><td>แผนกที่รับผิดชอบงานนี้ (อ้างอิงแผนก HR)</td></tr>
-      <tr><td><span class="pill">Sale Order</span></td><td>ใบสั่งขายสำหรับออกบิลค่าบริการ</td></tr>
-      <tr><td><span class="badge b-gray">Reset to Draft</span></td><td>นำบัตรที่ยกเลิกกลับมาเป็นฉบับร่าง</td></tr>
+      <tr><td><span class="pill">ประเภทบริการ (Service Type)</span></td><td>Preventive (บำรุงรักษา) / Corrective (ซ่อม) / Inspection (ตรวจสอบ) / Installation (ติดตั้ง) / Other</td></tr>
+      <tr><td><span class="pill">ทีมบริการ (Service Team)</span></td><td>แผนกที่รับผิดชอบงานนี้ (อ้างอิงแผนก HR)</td></tr>
+      <tr><td><span class="pill">ใบสั่งขาย (Sale Order)</span></td><td>ใบสั่งขายสำหรับออกบิลค่าบริการ</td></tr>
+      <tr><td><span class="badge b-gray">กลับเป็นฉบับร่าง (Reset to Draft)</span></td><td>นำบัตรที่ยกเลิกกลับมาเป็นฉบับร่าง</td></tr>
     </tbody>
   </table>
-  <p class="footnote">เลขที่บัตรบริการออกอัตโนมัติรูปแบบ <code>SC/ปี/เลขรัน</code> (5 หลัก) · ในหน้ารายการมีตัวกรอง <span class="badge b-red">SLA Breached</span> และปุ่มกลุ่มข้อมูลตามลูกค้า/สินค้า/ประเภท/สถานะ</p>
+  <p class="footnote">เลขที่บัตรบริการออกอัตโนมัติรูปแบบ <code>SC/ปี/เลขรัน</code> (5 หลัก) · ในหน้ารายการมีตัวกรอง <span class="badge b-red">เกิน SLA (SLA Breached)</span> และปุ่มกลุ่มข้อมูลตามลูกค้า/สินค้า/ประเภท/สถานะ</p>
 
   <h4>6) สิทธิ์การใช้งาน</h4>
   <ul>
@@ -161,7 +182,7 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   </ul>
 
   <div class="callout tip">
-    <strong>เคล็ดลับ:</strong> ตรวจงานที่กำลังจะถึงกำหนดด้วยตัวกรอง <span class="badge b-red">SLA Breached</span> และคอลัมน์ <span class="pill">Next Service Date</span> เพื่อวางแผนเข้าบริการล่วงหน้า
+    <strong>เคล็ดลับ:</strong> ตรวจงานที่กำลังจะถึงกำหนดด้วยตัวกรอง <span class="badge b-red">เกิน SLA (SLA Breached)</span> และคอลัมน์ <span class="pill">วันนัดบริการครั้งถัดไป (Next Service Date)</span> เพื่อวางแผนเข้าบริการล่วงหน้า
   </div>
 
   <!-- ============================================================= -->
@@ -178,27 +199,27 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   <table>
     <thead><tr><th>เมนู / ตำแหน่ง</th><th>ใช้ทำอะไร</th><th>กลุ่มสิทธิ์</th></tr></thead>
     <tbody>
-      <tr><td><span class="path">บัญชี › ลูกค้า (Customers) › Service Contracts</span></td><td>สร้าง/ดูสัญญาบริการรายงวด (กรองเฉพาะสัญญาที่ติ๊กเป็นสัญญาบริการ)</td><td>ผู้ใช้ใบแจ้งหนี้/บัญชี</td></tr>
-      <tr><td><span class="path">สัญญา › แท็บ Service</span></td><td>ตั้งค่าต่ออายุ + ผูกบัตรบริการ PM + อุปกรณ์ที่รับประกัน</td><td>ผู้ใช้ทั่วไป</td></tr>
+      <tr><td><span class="path">บัญชี (Accounting) › ลูกค้า (Customers) › สัญญาบริการ (Service Contracts)</span></td><td>สร้าง/ดูสัญญาบริการรายงวด (กรองเฉพาะสัญญาที่ติ๊กเป็นสัญญาบริการ)</td><td>ผู้ใช้ใบแจ้งหนี้/บัญชี</td></tr>
+      <tr><td><span class="path">สัญญา (Contracts) › แท็บบริการ (Service)</span></td><td>ตั้งค่าต่ออายุ + ผูกบัตรบริการ PM + อุปกรณ์ที่รับประกัน</td><td>ผู้ใช้ทั่วไป</td></tr>
     </tbody>
   </table>
 
   <h4>3) ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">สร้างสัญญาบริการ</span> ไปที่ <span class="path">บัญชี › ลูกค้า › Service Contracts</span> กด New (ค่าเริ่มต้นจะติ๊ก <span class="pill">Service Contract</span> และตั้งประเภทเป็น “ขาย” ให้แล้ว) แล้วเพิ่มคู่สัญญาและบรรทัดสัญญาที่มีวันสิ้นสุด</li>
-    <li><span class="stitle">ตั้งค่าการต่ออายุ</span> ในแท็บ <strong>Service</strong> ตั้ง <span class="pill">Auto Renew</span>, <span class="pill">Renewal Interval (Months)</span> (ค่าเริ่มต้น 12) และ <span class="pill">Renewal Notice (Days)</span> (ค่าเริ่มต้น 30)</li>
-    <li><span class="stitle">ผูกอุปกรณ์และแผน PM</span> เพิ่ม <span class="pill">Covered Warranty Lots</span> (อุปกรณ์ที่รับประกัน) และสร้างบัตรบริการใน <span class="pill">Service Cards (PM)</span> ได้จากแท็บนี้เลย</li>
+    <li><span class="stitle">สร้างสัญญาบริการ</span> ไปที่ <span class="path">บัญชี (Accounting) › ลูกค้า (Customers) › สัญญาบริการ (Service Contracts)</span> กด New (ค่าเริ่มต้นจะติ๊ก <span class="pill">สัญญาบริการ (Service Contract)</span> และตั้งประเภทเป็น “ขาย” ให้แล้ว) แล้วเพิ่มคู่สัญญาและบรรทัดสัญญาที่มีวันสิ้นสุด</li>
+    <li><span class="stitle">ตั้งค่าการต่ออายุ</span> ในแท็บ <strong>Service</strong> ตั้ง <span class="pill">ต่ออายุอัตโนมัติ (Auto Renew)</span>, <span class="pill">รอบต่ออายุ (เดือน) (Renewal Interval (Months))</span> (ค่าเริ่มต้น 12) และ <span class="pill">แจ้งเตือนล่วงหน้า (วัน) (Renewal Notice (Days))</span> (ค่าเริ่มต้น 30)</li>
+    <li><span class="stitle">ผูกอุปกรณ์และแผน PM</span> เพิ่ม <span class="pill">ล็อตที่รับประกัน (Covered Warranty Lots)</span> (อุปกรณ์ที่รับประกัน) และสร้างบัตรบริการใน <span class="pill">บัตรบริการ (PM) (Service Cards (PM))</span> ได้จากแท็บนี้เลย</li>
     <li><span class="stitle">เรียกเก็บเงินรายงวด</span> ระบบ OCA จะออกใบแจ้งหนี้อัตโนมัติตามรอบ (รายเดือน/รายปี) ให้เอง</li>
-    <li><span class="stitle">ต่ออายุ</span> กด <span class="badge b-gray">Renew Contract</span> เพื่อขยายวันสิ้นสุดของบรรทัดสัญญาออกไปตามจำนวนเดือนที่ตั้งไว้</li>
+    <li><span class="stitle">ต่ออายุ</span> กด <span class="badge b-gray">ต่ออายุสัญญา (Renew Contract)</span> เพื่อขยายวันสิ้นสุดของบรรทัดสัญญาออกไปตามจำนวนเดือนที่ตั้งไว้</li>
   </ol>
 
   <h4>4) สถานะและการแจ้งเตือน</h4>
   <table>
     <thead><tr><th>รายการ</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Expiring Soon</span></td><td>สัญญาใกล้หมดอายุ (เหลือไม่เกินจำนวนวันที่ตั้งแจ้งเตือน)</td></tr>
-      <tr><td><span class="pill">Auto Renew</span></td><td>เปิดไว้ = ระบบต่ออายุอัตโนมัติเมื่อครบกำหนด</td></tr>
-      <tr><td><span class="pill">Renewal Notice Sent</span></td><td>ตั้งค่าแล้วแจ้งเตือนแล้ว (กันแจ้งซ้ำ)</td></tr>
+      <tr><td><span class="pill">ใกล้ครบกำหนด (Expiring Soon)</span></td><td>สัญญาใกล้หมดอายุ (เหลือไม่เกินจำนวนวันที่ตั้งแจ้งเตือน)</td></tr>
+      <tr><td><span class="pill">ต่ออายุอัตโนมัติ (Auto Renew)</span></td><td>เปิดไว้ = ระบบต่ออายุอัตโนมัติเมื่อครบกำหนด</td></tr>
+      <tr><td><span class="pill">ส่งแจ้งเตือนต่ออายุแล้ว (Renewal Notice Sent)</span></td><td>ตั้งค่าแล้วแจ้งเตือนแล้ว (กันแจ้งซ้ำ)</td></tr>
     </tbody>
   </table>
   <p>
@@ -210,9 +231,9 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   <table>
     <thead><tr><th>ฟิลด์/ปุ่ม</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Service Contract</span></td><td>ติ๊กเพื่อจัดการสัญญานี้เป็นสัญญาบริการรายงวด</td></tr>
-      <tr><td><span class="pill">Service Cards</span> (stat button)</td><td>จำนวนบัตรบริการ/แผน PM ภายใต้สัญญา กดเพื่อเปิดรายการ</td></tr>
-      <tr><td><span class="badge b-gray">Renew Contract</span></td><td>ขยายวันสิ้นสุดทุกบรรทัดสัญญาตามจำนวนเดือนต่ออายุ</td></tr>
+      <tr><td><span class="pill">สัญญาบริการ (Service Contract)</span></td><td>ติ๊กเพื่อจัดการสัญญานี้เป็นสัญญาบริการรายงวด</td></tr>
+      <tr><td><span class="pill">บัตรบริการ (Service Cards)</span> (stat button)</td><td>จำนวนบัตรบริการ/แผน PM ภายใต้สัญญา กดเพื่อเปิดรายการ</td></tr>
+      <tr><td><span class="badge b-gray">ต่ออายุสัญญา (Renew Contract)</span></td><td>ขยายวันสิ้นสุดทุกบรรทัดสัญญาตามจำนวนเดือนต่ออายุ</td></tr>
     </tbody>
   </table>
 
@@ -240,18 +261,18 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   <table>
     <thead><tr><th>เมนู / ตำแหน่ง</th><th>ใช้ทำอะไร</th><th>กลุ่มสิทธิ์</th></tr></thead>
     <tbody>
-      <tr><td><span class="path">คลังสินค้า › Operations › QC Inspections</span></td><td>สร้างและติดตามการตรวจสอบคุณภาพ</td><td>ผู้ใช้ทั่วไป</td></tr>
-      <tr><td><span class="path">คลังสินค้า › ใบรับ-ส่งสินค้า › ปุ่ม QC</span></td><td>เปิดรายการ QC ที่ผูกกับใบรับ-ส่งนั้น</td><td>ผู้ใช้ทั่วไป</td></tr>
+      <tr><td><span class="path">คลังสินค้า (Inventory) › การปฏิบัติการ (Operations) › การตรวจสอบคุณภาพ (QC Inspections)</span></td><td>สร้างและติดตามการตรวจสอบคุณภาพ</td><td>ผู้ใช้ทั่วไป</td></tr>
+      <tr><td><span class="path">คลังสินค้า (Inventory) › ใบรับ-ส่งสินค้า (Transfers) › ปุ่ม QC</span></td><td>เปิดรายการ QC ที่ผูกกับใบรับ-ส่งนั้น</td><td>ผู้ใช้ทั่วไป</td></tr>
     </tbody>
   </table>
 
   <h4>3) ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">สร้างใบตรวจ</span> ไปที่ <span class="path">คลังสินค้า › Operations › QC Inspections</span> กด New เลือก <span class="pill">Inspection Type</span> (Incoming/Outgoing/In-Process), คู่ค้า, สินค้า และผูกใบรับ-ส่ง (ถ้ามี)</li>
-    <li><span class="stitle">กรอกจำนวน</span> ระบุ <span class="pill">Quantity Tested</span> และ <span class="pill">Quantity Accepted</span> — ระบบจะคำนวณ <span class="pill">Quantity Rejected</span> ให้ (จำนวนรับต้องไม่เกินจำนวนทดสอบ)</li>
-    <li><span class="stitle">(ตัวเลือก) ตรวจตามเกณฑ์</span> เพิ่มบรรทัด <span class="pill">Inspection Lines</span> ระบุ พารามิเตอร์, ค่าคาดหวัง, ค่าที่วัดได้ — ผลรายบรรทัด <em>ผ่าน/ไม่ผ่าน</em> คำนวณให้อัตโนมัติ (เทียบแบบไม่สนตัวพิมพ์)</li>
-    <li><span class="stitle">ตัดสินผล</span> กด <span class="badge b-blue">Start</span> → <span class="badge b-green">Pass</span> หรือ <span class="badge b-red">Fail</span> (ระบบกันไม่ให้ปิดเป็น Pass ถ้าผลเป็น Fail)</li>
-    <li><span class="stitle">ออก Nonconformity</span> เมื่องานไม่ผ่าน กด <span class="badge b-red">Create Nonconformity</span> เพื่อสร้างใบความไม่สอดคล้องตาม ISO พร้อมดึงข้อมูลสินค้า/จำนวนมาให้</li>
+    <li><span class="stitle">สร้างใบตรวจ</span> ไปที่ <span class="path">คลังสินค้า (Inventory) › การปฏิบัติการ (Operations) › การตรวจสอบคุณภาพ (QC Inspections)</span> กด New เลือก <span class="pill">ประเภทการตรวจ (Inspection Type)</span> (Incoming/Outgoing/In-Process), คู่ค้า, สินค้า และผูกใบรับ-ส่ง (ถ้ามี)</li>
+    <li><span class="stitle">กรอกจำนวน</span> ระบุ <span class="pill">จำนวนที่ทดสอบ (Quantity Tested)</span> และ <span class="pill">จำนวนที่รับได้ (Quantity Accepted)</span> — ระบบจะคำนวณ <span class="pill">จำนวนที่ไม่ผ่าน (Quantity Rejected)</span> ให้ (จำนวนรับต้องไม่เกินจำนวนทดสอบ)</li>
+    <li><span class="stitle">(ตัวเลือก) ตรวจตามเกณฑ์</span> เพิ่มบรรทัด <span class="pill">บรรทัดตรวจ (Inspection Lines)</span> ระบุ พารามิเตอร์, ค่าคาดหวัง, ค่าที่วัดได้ — ผลรายบรรทัด <em>ผ่าน/ไม่ผ่าน</em> คำนวณให้อัตโนมัติ (เทียบแบบไม่สนตัวพิมพ์)</li>
+    <li><span class="stitle">ตัดสินผล</span> กด <span class="badge b-blue">เริ่ม (Start)</span> → <span class="badge b-green">ผ่าน (Pass)</span> หรือ <span class="badge b-red">ไม่ผ่าน (Fail)</span> (ระบบกันไม่ให้ปิดเป็น Pass ถ้าผลเป็น Fail)</li>
+    <li><span class="stitle">ออก Nonconformity</span> เมื่องานไม่ผ่าน กด <span class="badge b-red">สร้างความไม่สอดคล้อง (Create Nonconformity)</span> เพื่อสร้างใบความไม่สอดคล้องตาม ISO พร้อมดึงข้อมูลสินค้า/จำนวนมาให้</li>
   </ol>
 
   <h4>4) สถานะและตัวชี้วัด</h4>
@@ -260,15 +281,15 @@ sub=ประกัน/เคลม · บัตรบริการและ�
     <span class="stp">In Progress</span><span class="arrow">→</span>
     <span class="stp">Passed / Failed</span>
   </div>
-  <p>สถานะ <span class="badge b-gray">Cancelled</span> ใช้ยกเลิกใบตรวจที่ยังไม่เสร็จ · ผลลัพธ์ <span class="pill">Result</span> คำนวณอัตโนมัติ: ถ้ามีบรรทัดตรวจ จะ Fail เมื่อมีบรรทัดใด Fail; ถ้าไม่มี ให้เทียบจำนวนรับกับจำนวนทดสอบ</p>
+  <p>สถานะ <span class="badge b-gray">ยกเลิก (Cancelled)</span> ใช้ยกเลิกใบตรวจที่ยังไม่เสร็จ · ผลลัพธ์ <span class="pill">ผลลัพธ์ (Result)</span> คำนวณอัตโนมัติ: ถ้ามีบรรทัดตรวจ จะ Fail เมื่อมีบรรทัดใด Fail; ถ้าไม่มี ให้เทียบจำนวนรับกับจำนวนทดสอบ</p>
 
   <h4>5) ฟิลด์/ปุ่มสำคัญ</h4>
   <table>
     <thead><tr><th>ฟิลด์/ปุ่ม</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Quantity Tested / Accepted / Rejected</span></td><td>จำนวนที่ทดสอบ, ผ่าน, และไม่ผ่าน (คำนวณให้)</td></tr>
-      <tr><td><span class="pill">Inspection Lines</span></td><td>เกณฑ์ตรวจย่อยรายพารามิเตอร์ พร้อมผลผ่าน/ไม่ผ่านอัตโนมัติ</td></tr>
-      <tr><td><span class="pill">Nonconformity</span></td><td>ใบความไม่สอดคล้องที่สร้างจากใบตรวจที่ไม่ผ่าน (แสดงแบบอ่านเท่านั้น)</td></tr>
+      <tr><td><span class="pill">จำนวนที่ทดสอบ / รับได้ / ไม่ผ่าน (Quantity Tested / Accepted / Rejected)</span></td><td>จำนวนที่ทดสอบ, ผ่าน, และไม่ผ่าน (คำนวณให้)</td></tr>
+      <tr><td><span class="pill">บรรทัดตรวจ (Inspection Lines)</span></td><td>เกณฑ์ตรวจย่อยรายพารามิเตอร์ พร้อมผลผ่าน/ไม่ผ่านอัตโนมัติ</td></tr>
+      <tr><td><span class="pill">ความไม่สอดคล้อง (Nonconformity)</span></td><td>ใบความไม่สอดคล้องที่สร้างจากใบตรวจที่ไม่ผ่าน (แสดงแบบอ่านเท่านั้น)</td></tr>
     </tbody>
   </table>
   <p class="footnote">เลขที่ใบตรวจออกรูปแบบ <code>QC/ปี/เลขรัน</code> (5 หลัก) · ใบรับ-ส่งสินค้ามีปุ่ม <span class="badge b-gray">QC</span> แสดงจำนวนใบตรวจที่ผูกอยู่</p>
@@ -290,34 +311,38 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   <h4>1) วัตถุประสงค์</h4>
   <p>
     แยกศูนย์บริการออกเป็นสองโหมดอย่างชัดเจนบน OCA helpdesk_mgmt — <strong>Internal IT Helpdesk</strong> (คำร้องจากพนักงาน, ไม่มีรายได้)
-    และ <strong>Customer Sales Services</strong> (งานบริการลูกค้าที่มีรายได้ เช่น ซ่อม ติดตั้ง บำรุงรักษา รับประกัน) พร้อมแยกสิทธิ์การมองเห็นตามทีม
+    และ <strong>Customer Sales Services</strong> (งานบริการลูกค้าที่มีรายได้ เช่น ซ่อม ติดตั้ง บำรุงรักษา, รับประกัน) พร้อมแยกสิทธิ์การมองเห็นตามทีม
+    โดยคำร้องภายในถูกจัดเป็น <strong>คิวงานอย่างเป็นธรรม</strong> ผ่านโมดูล <span class="mtag">od19_internal_issue</span> (เกณฑ์ความเป็นธรรมของคิวดูหัวข้อ <a href="#svc-7">svc-7</a>)
   </p>
 
   <h4>2) เมนู</h4>
   <table>
     <thead><tr><th>เมนู</th><th>ใช้ทำอะไร</th><th>กลุ่มสิทธิ์</th></tr></thead>
     <tbody>
-      <tr><td><span class="path">Helpdesk › Internal Helpdesk › Internal Tickets</span></td><td>คำร้อง IT ของพนักงานทั้งหมด</td><td>Internal Helpdesk User</td></tr>
-      <tr><td><span class="path">Helpdesk › Internal Helpdesk › My Internal Tickets</span></td><td>เฉพาะคำร้อง IT ที่มอบหมายให้ฉัน</td><td>Internal Helpdesk User</td></tr>
-      <tr><td><span class="path">การขาย › Sales Services › Service Tickets</span></td><td>งานบริการลูกค้าทั้งหมด (มีค่าบริการ)</td><td>Sales Services User</td></tr>
-      <tr><td><span class="path">การขาย › Sales Services › My Service Tickets</span></td><td>เฉพาะงานบริการลูกค้าของฉัน</td><td>Sales Services User</td></tr>
+      <tr><td><span class="path">Helpdesk › เรื่องของฉัน (My Tickets)</span></td><td>เรื่องภายในทั้งหมดที่ฉันเป็นผู้แจ้ง</td><td>ผู้ใช้ภายใน</td></tr>
+      <tr><td><span class="path">Helpdesk › สนับสนุนไอที (IT Support)</span></td><td>คิวงานไอที/ระบบขององค์กร</td><td>ผู้ใช้ภายใน</td></tr>
+      <tr><td><span class="path">Helpdesk › ปรับปรุง-ISO (Improvement / ISO)</span></td><td>คิวข้อเสนอแนะปรับปรุง และคุณภาพ/ISO (CAPA)</td><td>ผู้ใช้ภายใน</td></tr>
+      <tr><td><span class="path">Helpdesk › คัดแยก (Triage)</span></td><td>กล่องกลางสำหรับเรื่องที่ยังไม่ระบุประเภท</td><td>ผู้ใช้ภายใน</td></tr>
+      <tr><td><span class="path">Helpdesk › คำขอแซงคิว (Queue Requests)</span></td><td>ติดตาม/อนุมัติคำขอแซงคิวของคิวภายใน</td><td>ผู้ใช้ภายใน</td></tr>
+      <tr><td><span class="path">การขาย (Sales) › บริการขาย (Sales Services) › ตั๋วบริการ (Service Tickets)</span></td><td>งานบริการลูกค้าทั้งหมด (มีค่าบริการ)</td><td>Sales Services User</td></tr>
+      <tr><td><span class="path">การขาย (Sales) › บริการขาย (Sales Services) › ตั๋วบริการของฉัน (My Service Tickets)</span></td><td>เฉพาะงานบริการลูกค้าของฉัน</td><td>Sales Services User</td></tr>
     </tbody>
   </table>
 
   <h4>3) ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">สร้างทีมและเลือกชนิดทีม</span> ไปที่หน้าทีม Helpdesk เลือก <span class="pill">Team Type</span> เป็น <em>Internal IT Helpdesk</em> หรือ <em>Customer Sales Services</em> (ค่าเริ่มต้น = Internal)</li>
-    <li><span class="stitle">เปิดตั๋ว</span> สร้างตั๋วในทีมที่ต้องการ — ชนิดทีมจะถูกดึงมาแสดงที่ตั๋วโดยอัตโนมัติ</li>
-    <li><span class="stitle">(งานลูกค้า) กรอกข้อมูลบริการ</span> ในกลุ่ม <strong>Service Information</strong> ของตั๋วลูกค้า ระบุ <span class="pill">Service Type</span>, สินค้า, Lot/Serial, ช่างเทคนิค, ใบสั่งขาย และวันนัด</li>
-    <li><span class="stitle">คิดค่าบริการ</span> กรอก <span class="pill">Service Cost</span> แล้วกด <span class="badge b-blue">Create Invoice</span> เพื่อสร้างใบแจ้งหนี้ให้ลูกค้า (ลิงก์กลับที่ช่อง <span class="pill">Invoice</span>)</li>
-    <li><span class="stitle">ปิดงาน</span> บันทึก <span class="pill">Resolution</span> และเลื่อนขั้นไปจนถึงขั้น Invoiced (ขั้นปิด) ของทีม Sales Services</li>
+    <li><span class="stitle">สร้างทีมและเลือกชนิดทีม</span> ไปที่หน้าทีม Helpdesk เลือก <span class="pill">ชนิดทีม (Team Type)</span> เป็น <em>Internal IT Helpdesk</em> หรือ <em>Customer Sales Services</em> (ค่าเริ่มต้น = Internal)</li>
+    <li><span class="stitle">เปิดตั๋ว</span> สำหรับงานภายใน เปิดคิวที่ต้องการ (เช่น <span class="path">สนับสนุนไอที (IT Support)</span> หรือ <span class="path">เรื่องของฉัน (My Tickets)</span>) แล้วกด <span class="badge b-blue">สร้าง (New)</span>; สำหรับงานลูกค้าเปิดตั๋วในทีม Sales Services — ชนิดทีมจะถูกดึงมาแสดงที่ตั๋วโดยอัตโนมัติ</li>
+    <li><span class="stitle">(งานลูกค้า) กรอกข้อมูลบริการ</span> ในกลุ่ม <strong>Service Information</strong> ของตั๋วลูกค้า ระบุ <span class="pill">ประเภทบริการ (Service Type)</span>, สินค้า, Lot/Serial, ช่างเทคนิค, ใบสั่งขาย และวันนัด</li>
+    <li><span class="stitle">คิดค่าบริการ</span> กรอก <span class="pill">ค่าบริการ (Service Cost)</span> แล้วกด <span class="badge b-blue">สร้างใบแจ้งหนี้ (Create Invoice)</span> เพื่อสร้างใบแจ้งหนี้ให้ลูกค้า (ลิงก์กลับที่ช่อง <span class="pill">ใบแจ้งหนี้ (Invoice)</span>)</li>
+    <li><span class="stitle">ปิดงาน</span> บันทึก <span class="pill">การแก้ไข (Resolution)</span> และเลื่อนขั้นไปจนถึงขั้น Invoiced (ขั้นปิด) ของทีม Sales Services</li>
   </ol>
 
   <h4>4) สถานะ/ขั้นงาน</h4>
   <table>
     <thead><tr><th>ทีม</th><th>ขั้นงาน (Stages)</th></tr></thead>
     <tbody>
-      <tr><td>Internal IT Helpdesk</td><td>New → In Progress → Resolved → Closed</td></tr>
+      <tr><td>Internal IT Helpdesk (คิวภายใน)</td><td>ใหม่ → มอบหมายแล้ว → กำลังดำเนินการ → รอผู้แจ้ง → แก้ไขแล้ว → ปิด</td></tr>
       <tr><td>Sales Services</td><td>New → Confirmed → On Site → Done → Invoiced</td></tr>
     </tbody>
   </table>
@@ -326,10 +351,15 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   <table>
     <thead><tr><th>ฟิลด์/ปุ่ม</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Team Type</span></td><td>ชนิดทีมของตั๋ว (แสดงผลจากทีม) ใช้แยกขอบเขตข้อมูล</td></tr>
-      <tr><td><span class="pill">Service Type</span></td><td>Repair / Installation / Maintenance / Warranty / Inspection / Other</td></tr>
-      <tr><td><span class="pill">Technician</span></td><td>พนักงานช่างเทคนิค (อ้างอิงพนักงาน HR)</td></tr>
-      <tr><td><span class="badge b-blue">Create Invoice</span></td><td>สร้างใบแจ้งหนี้ลูกค้าจากตั๋วบริการ (แสดงเฉพาะตั๋วลูกค้า)</td></tr>
+      <tr><td><span class="pill">ประเภทเรื่อง (Issue Type)</span></td><td>ไอที/ระบบ · ข้อเสนอแนะปรับปรุง · คุณภาพ/ISO (CAPA) · ไม่แน่ใจ (คิวภายใน)</td></tr>
+      <tr><td><span class="pill">ผู้แจ้ง (Reported By)</span></td><td>ผู้แจ้งเรื่อง (ค่าเริ่มต้น = ผู้ใช้ปัจจุบัน) — ใช้กำหนดคิว “เรื่องของฉัน” ของใคร</td></tr>
+      <tr><td><span class="pill">การมองเห็น (Visibility)</span></td><td>สาธารณะ / เฉพาะแผนก / ส่วนตัว (คุมขอบเขตการเห็นเรื่องภายใน)</td></tr>
+      <tr><td><span class="pill">ฉุกเฉิน (Emergency)</span></td><td>แจ้งเตือนทุกช่องทางทันที รวมหัวหน้าทีมเจ้าของเรื่องและหัวหน้าทีม Triage</td></tr>
+      <tr><td><span class="pill">ความสำคัญ / ตำแหน่งในคิว (Priority / Queue Position)</span></td><td>ความสำคัญคำนวณจากผลกระทบ × ความเร่งด่วน พร้อมอันดับคิวภายในทีม (ดู <a href="#svc-7">svc-7</a>)</td></tr>
+      <tr><td><span class="pill">ชนิดทีม (Team Type)</span></td><td>ชนิดทีมของตั๋ว (แสดงผลจากทีม) ใช้แยกขอบเขตข้อมูล</td></tr>
+      <tr><td><span class="pill">ประเภทบริการ (Service Type)</span></td><td>Repair / Installation / Maintenance / Warranty / Inspection / Other</td></tr>
+      <tr><td><span class="pill">ช่างเทคนิค (Technician)</span></td><td>พนักงานช่างเทคนิค (อ้างอิงพนักงาน HR)</td></tr>
+      <tr><td><span class="badge b-blue">สร้างใบแจ้งหนี้ (Create Invoice)</span></td><td>สร้างใบแจ้งหนี้ลูกค้าจากตั๋วบริการ (แสดงเฉพาะตั๋วลูกค้า)</td></tr>
     </tbody>
   </table>
 
@@ -341,8 +371,19 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   </ul>
 
   <div class="callout note">
-    <strong>หมายเหตุ:</strong> เพื่อไม่ให้เมนูซ้ำซ้อน งาน IT ภายในถูกจัดเป็น <em>ส่วนย่อย</em> ภายใต้แอป Helpdesk เดียวกัน
+    <strong>หมายเหตุ:</strong> เพื่อไม่ให้เมนูซ้ำซ้อน งานภายในถูกจัดเป็น <em>ส่วนย่อย</em> (คิวงาน) ภายใต้แอป Helpdesk เดียวกัน
+    และมีความเป็นธรรมของคิวจากโมดูล <span class="mtag">od19_internal_issue</span> (ดู <a href="#svc-7">svc-7</a>)
     ส่วนงานบริการลูกค้าอยู่ใต้แอป <strong>การขาย</strong> และตัวกรอง <span class="badge b-gray">Internal IT</span> / <span class="badge b-gray">Sales Services</span> ช่วยแบ่งมุมมองในหน้าเดียว
+  </div>
+
+  <div class="handoff out">
+    <p class="hd-head">➡️ ส่งต่อ: ข้อร้องเรียน → ปรับปรุงคุณภาพ <span class="hd-tag">handoff · out</span></p>
+    <div class="hd-flow">
+      <a href="#svc-5">Helpdesk (ที่นี่)</a><span class="hd-arrow">→</span>
+      <a href="#iso-8">ความพึงพอใจลูกค้า</a><span class="hd-arrow">→</span>
+      <a href="#iso-3">NC/CAPA</a>
+    </div>
+    <p class="hd-note">ตั๋วที่กลายเป็นข้อร้องเรียนหรือเรื่องซ้ำ ให้เก็บคะแนนความพึงพอใจและออก NC/CAPA เพื่อปิดวงจรการปรับปรุงคุณภาพ</p>
   </div>
 
   <!-- ============================================================= -->
@@ -358,22 +399,22 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   <table>
     <thead><tr><th>เมนู</th><th>ตัวชี้วัดหลัก</th></tr></thead>
     <tbody>
-      <tr><td><span class="path">การขาย › After-Sales Reporting › After-Sales Dashboard</span></td><td>แดชบอร์ดรวมหลังการขาย</td></tr>
-      <tr><td><span class="path">… › Service Tickets</span></td><td>จำนวนตั๋วบริการตามทีม/ชนิดงาน/ขั้น</td></tr>
-      <tr><td><span class="path">… › Warranty Claims</span></td><td>จำนวนเคลม และเวลาดำเนินการเฉลี่ย (วัน)</td></tr>
-      <tr><td><span class="path">… › Service Cards</span></td><td>บัตรบริการ เกิน SLA ครบกำหนด และเลยกำหนด</td></tr>
-      <tr><td><span class="path">… › Product Returns</span></td><td>การคืนสินค้าตามเหตุผล/จำนวน/มูลค่าคืนเงิน</td></tr>
-      <tr><td><span class="path">… › Quality Control</span></td><td>ผลตรวจสอบ ผ่าน/ไม่ผ่าน และอัตราผ่าน</td></tr>
-      <tr><td><span class="path">… › Customer Satisfaction</span></td><td>คะแนนความพึงพอใจเฉลี่ยตามช่วงเวลา</td></tr>
+      <tr><td><span class="path">การขาย (Sales) › รายงานหลังการขาย (After-Sales Reporting) › แดชบอร์ดหลังการขาย (After-Sales Dashboard)</span></td><td>แดชบอร์ดรวมหลังการขาย</td></tr>
+      <tr><td><span class="path">… › ตั๋วบริการ (Service Tickets)</span></td><td>จำนวนตั๋วบริการตามทีม/ชนิดงาน/ขั้น</td></tr>
+      <tr><td><span class="path">… › ใบเคลมประกัน (Warranty Claims)</span></td><td>จำนวนเคลม และเวลาดำเนินการเฉลี่ย (วัน)</td></tr>
+      <tr><td><span class="path">… › บัตรบริการ (Service Cards)</span></td><td>บัตรบริการ เกิน SLA ครบกำหนด และเลยกำหนด</td></tr>
+      <tr><td><span class="path">… › การคืนสินค้า (Product Returns)</span></td><td>การคืนสินค้าตามเหตุผล/จำนวน/มูลค่าคืนเงิน</td></tr>
+      <tr><td><span class="path">… › การควบคุมคุณภาพ (Quality Control)</span></td><td>ผลตรวจสอบ ผ่าน/ไม่ผ่าน และอัตราผ่าน</td></tr>
+      <tr><td><span class="path">… › ความพึงพอใจลูกค้า (Customer Satisfaction)</span></td><td>คะแนนความพึงพอใจเฉลี่ยตามช่วงเวลา</td></tr>
     </tbody>
   </table>
 
   <h4>3) ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดรายงาน</span> เลือกเมนู KPI ที่ต้องการ ใต้ <span class="path">การขาย › After-Sales Reporting</span></li>
+    <li><span class="stitle">เปิดรายงาน</span> เลือกเมนู KPI ที่ต้องการ ใต้ <span class="path">การขาย (Sales) › รายงานหลังการขาย (After-Sales Reporting)</span></li>
     <li><span class="stitle">สลับมุมมอง</span> แต่ละรายงานดูได้ 3 แบบ — <strong>Pivot</strong>, <strong>Graph</strong> และ <strong>List</strong></li>
     <li><span class="stitle">เจาะกลุ่มข้อมูล</span> ลากฟิลด์ (ทีม, ชนิดงาน, สถานะ, บริษัท) เป็นแถว/คอลัมน์ แล้ววัดค่าจากคอลัมน์ผลรวม</li>
-    <li><span class="stitle">ดูแดชบอร์ดรวม</span> เปิด <span class="path">After-Sales Dashboard</span> เพื่อดู KPI สรุป + การแจ้งเตือน (เช่น บัตรเกินกำหนด, เกิน SLA, Nonconformity)</li>
+    <li><span class="stitle">ดูแดชบอร์ดรวม</span> เปิด <span class="path">แดชบอร์ดหลังการขาย (After-Sales Dashboard)</span> เพื่อดู KPI สรุป + การแจ้งเตือน (เช่น บัตรเกินกำหนด, เกิน SLA, Nonconformity)</li>
   </ol>
 
   <h4>4) ตัวชี้วัดเด่น</h4>
@@ -406,69 +447,111 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   </div>
 
   <!-- ============================================================= -->
-  <h3 class="mod" id="svc-7"><span class="mtag">od19_internal_issue</span> แจ้งปัญหาภายใน ความเป็นส่วนตัว และการอนุมัติ</h3>
+  <h3 class="mod" id="svc-7"><span class="mtag">od19_internal_issue</span> แจ้งปัญหาภายใน ความเป็นธรรมของคิว และการแซงคิว</h3>
 
   <h4>1) วัตถุประสงค์</h4>
   <p>
-    ต่อยอดจาก OCA helpdesk_mgmt ให้เป็นระบบ <strong>แจ้งปัญหาภายในองค์กร</strong> พร้อม <strong>การควบคุมความเป็นส่วนตัว</strong>
-    (สาธารณะ/แผนก/ส่วนตัว), <strong>ธงเหตุฉุกเฉิน</strong>, <strong>การอนุมัติเป็นชั้น (Tier Validation)</strong> ก่อนเริ่มดำเนินการ,
-    <strong>การแจ้งเตือนหลายช่องทาง</strong> เมื่อมอบหมาย/อัปเดต และบันทึก <strong>แนวทางแก้ไข</strong> ที่นำไปทำคลังความรู้ต่อได้
+    ต่อยอดจาก OCA helpdesk_mgmt ให้เป็นระบบ <strong>แจ้งปัญหาภายในองค์กร</strong> ที่มี <strong>คิวต่อทีมอย่างเป็นธรรม</strong> —
+    คิดความสำคัญจาก <strong>ผลกระทบ × ความเร่งด่วน (Impact × Urgency)</strong>, เรียงคิวแบบ <strong>FIFO</strong> ภายในความสำคัญเดียวกัน,
+    แยก <strong>ประเภทเรื่อง</strong> และส่งเข้าทีม <strong>อัตโนมัติ</strong> (พร้อมกล่องกลาง Triage), ควบคุม <strong>ความเป็นส่วนตัว</strong>
+    (สาธารณะ/แผนก/ส่วนตัว), มี <strong>ธงเหตุฉุกเฉิน</strong> และเปิด <strong>คำขอแซงคิว</strong> ที่ต้อง <strong>อนุมัติ 2 ชั้น</strong>
+    (หัวหน้าแผนกผู้แจ้ง → หัวหน้าทีมเจ้าของคิว) พร้อม <strong>การแจ้งเตือนหลายช่องทาง</strong> เมื่อมอบหมาย/อัปเดต
   </p>
 
   <h4>2) เมนู</h4>
-  <p>ไม่มีเมนูใหม่ — ระบบต่อยอดจากหน้าตั๋ว Helpdesk เดิม โดยเพิ่มฟิลด์และแท็บ <strong>Internal</strong> ในฟอร์มตั๋ว (รวมถึงหน้าหมวดหมู่ที่มีช่องผู้รับผิดชอบ/ทีมตั้งต้น)</p>
+  <table>
+    <thead><tr><th>เมนู / ตำแหน่ง</th><th>ใช้ทำอะไร</th></tr></thead>
+    <tbody>
+      <tr><td><span class="path">Helpdesk › เรื่องของฉัน (My Tickets)</span></td><td>เรื่องทั้งหมดที่ฉันเป็นผู้แจ้ง</td></tr>
+      <tr><td><span class="path">Helpdesk › สนับสนุนไอที (IT Support)</span></td><td>คิวงานไอที/ระบบ</td></tr>
+      <tr><td><span class="path">Helpdesk › ปรับปรุง-ISO (Improvement / ISO)</span></td><td>คิวข้อเสนอแนะปรับปรุง และคุณภาพ/ISO (CAPA)</td></tr>
+      <tr><td><span class="path">Helpdesk › คัดแยก (Triage)</span></td><td>กล่องกลางสำหรับเรื่องที่ยังไม่ระบุประเภท</td></tr>
+      <tr><td><span class="path">Helpdesk › คำขอแซงคิว (Queue Requests)</span></td><td>ติดตาม/อนุมัติคำขอแซงคิว</td></tr>
+      <tr><td><span class="path">Helpdesk › การตั้งค่า (Configuration) › กฎการส่งเรื่องอัตโนมัติ (Auto Routing Rules)</span></td><td>ตั้งกฎคำค้น (keyword) เพื่อส่งเรื่องเข้าทีม</td></tr>
+    </tbody>
+  </table>
+  <p class="footnote">เมนูทั้งหมดเป็นส่วนย่อยของแอป <strong>Helpdesk</strong> เดียวกัน (ไม่สร้างแอปซ้ำซ้อน)</p>
 
   <h4>3) ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">ตั้งค่าความเป็นส่วนตัว</span> สร้างตั๋ว เลือก <span class="pill">Visibility</span> เป็น <em>Public</em> (ทุกคนเห็น), <em>Department</em> (เฉพาะแผนกเดียวกัน — ต้องระบุแผนก), หรือ <em>Private</em> (เฉพาะผู้แจ้ง/ผู้รับผิดชอบ)</li>
-    <li><span class="stitle">ระบุผู้แจ้งและความเร่งด่วน</span> ตั้ง <span class="pill">Reported By</span> และติ๊ก <span class="pill">Emergency</span> ถ้าเป็นเรื่องฉุกเฉิน</li>
-    <li><span class="stitle">ส่งตรวจสอบ</span> กด <span class="badge b-blue">ส่งตรวจสอบ</span> เอกสารจะเข้าสู่กระบวนการอนุมัติ (สถานะเป็น <em>ส่งตรวจสอบแล้ว</em>)</li>
-    <li><span class="stitle">อนุมัติ/ปฏิเสธ</span> ผู้อนุมัติกด <span class="badge b-green">ตรวจสอบผ่าน</span> (เมื่อครบทุกชั้นจะเปลี่ยนเป็น <em>ตรวจสอบผ่าน</em>) หรือ <span class="badge b-red">ปฏิเสธ</span> (กลับเป็นฉบับร่าง)</li>
-    <li><span class="stitle">ดำเนินการและปิด</span> เมื่อตรวจสอบผ่านแล้วกด <span class="badge b-gray">เริ่มดำเนินการ</span> → กรอก <span class="pill">Resolution</span> → <span class="badge b-green">เสร็จสิ้น</span></li>
+    <li><span class="stitle">แจ้งเรื่อง</span> เปิดคิวที่ต้องการ (เช่น <span class="path">สนับสนุนไอที (IT Support)</span>) กด <span class="badge b-blue">สร้าง (New)</span> กรอก <span class="pill">หัวข้อ (Subject)</span> และ <span class="pill">รายละเอียด (Description)</span> (บังคับ)</li>
+    <li><span class="stitle">จัดประเภท</span> เลือก <span class="pill">ประเภทเรื่อง (Issue Type)</span> — ไอที/ระบบ, ข้อเสนอแนะปรับปรุง, คุณภาพ/ISO (CAPA) หรือ <em>ไม่แน่ใจ</em> (ระบบส่งเข้าทีม <strong>Triage</strong>) แล้วระบบจะส่งเรื่องเข้าทีมให้อัตโนมัติตามประเภท + กฎคำค้น</li>
+    <li><span class="stitle">กำหนดความเป็นส่วนตัวและความฉุกเฉิน</span> เลือก <span class="pill">การมองเห็น (Visibility)</span> — สาธารณะ / เฉพาะแผนก (ต้องระบุแผนก) / ส่วนตัว และติ๊ก <span class="pill">ฉุกเฉิน (Emergency)</span> เพื่อแจ้งเตือนทุกช่องทางทันที</li>
+    <li><span class="stitle">ให้คะแนนความเป็นธรรม</span> เปิดแท็บ <span class="pill">ความเป็นธรรม &amp; คิว (Fairness &amp; Queue)</span> ให้คะแนน <span class="pill">ผลกระทบ (Impact)</span> และ <span class="pill">ความเร่งด่วน (Urgency)</span> — ระบบคำนวณ <span class="pill">ความสำคัญ (Priority)</span> ให้อัตโนมัติ (ผลกระทบ × ความเร่งด่วน) และแสดง <span class="pill">ตำแหน่งในคิว (Queue Position)</span></li>
+    <li><span class="stitle">(ถ้าจำเป็น) ขอแซงคิว</span> กด <span class="badge b-blue">ขอแซงคิว (Queue Jump)</span> กรอกเหตุผลแล้วส่งคำขอ — ต้องอนุมัติ 2 ชั้นตามลำดับ</li>
+    <li><span class="stitle">ดำเนินการและปิด</span> เมื่องานถึงคิว ผู้รับผิดชอบกดรับเรื่องด้วย <span class="badge b-blue">มอบหมายให้ฉัน (Assign to me)</span> ดำเนินการ แล้วเลื่อนขั้นตามสถานะของทีมจนถึง <em>ปิด</em></li>
   </ol>
 
-  <h4>4) สถานะ/การอนุมัติ</h4>
-  <div class="flow">
-    <span class="stp">ร่าง</span><span class="arrow">→</span>
-    <span class="stp">ส่งตรวจสอบแล้ว</span><span class="arrow">→</span>
-    <span class="stp">ตรวจสอบผ่าน</span><span class="arrow">→</span>
-    <span class="stp">กำลังดำเนินการ</span><span class="arrow">→</span>
-    <span class="stp">เสร็จสิ้น</span>
-  </div>
+  <h4>4) เกณฑ์ความเป็นธรรมของคิว และการแซงคิว</h4>
+  <p>ความสำคัญคำนวณจาก <strong>ผลกระทบ × ความเร่งด่วน</strong> (ผลรวม 2–6) แล้วแปลงเป็นระดับความสำคัญของระบบ:</p>
   <table>
-    <thead><tr><th>ชั้นการอนุมัติ</th><th>เงื่อนไข</th><th>ผู้อนุมัติ</th></tr></thead>
+    <thead><tr><th>ผลรวม (Impact + Urgency)</th><th>ความสำคัญที่ได้</th></tr></thead>
     <tbody>
-      <tr><td>Urgent (เหตุฉุกเฉิน)</td><td>ติ๊ก <span class="pill">Emergency</span></td><td>กลุ่มผู้ดูแลระบบ (ปรับได้)</td></tr>
-      <tr><td>Standard (เรื่องทั่วไป)</td><td>ไม่ใช่เหตุฉุกเฉิน</td><td>อย่างน้อย 1 ชั้น</td></tr>
+      <tr><td>6</td><td>ด่วนวิกฤต (P3)</td></tr>
+      <tr><td>5</td><td>สูง (P2)</td></tr>
+      <tr><td>3–4</td><td>กลาง (P1)</td></tr>
+      <tr><td>2</td><td>ต่ำ (P0)</td></tr>
     </tbody>
   </table>
-  <p class="footnote">ระบบกันการเปลี่ยนสถานะ “ร่าง → ตรวจสอบผ่าน” ตรง ๆ หากรอบการอนุมัติยังไม่ผ่าน</p>
+  <p>คิวเรียงต่อทีมตาม <strong>ความสำคัญ (มาก→น้อย)</strong> แล้วจึงตาม <strong>ลำดับคิว</strong> (ค่าน้อยก่อน) และ <strong>รหัสเรื่อง</strong> (FIFO) — ผู้แจ้งเห็นตำแหน่งคิวและจำนวนงานก่อนหน้าได้ทั้งบนหน้าตั๋วและบน Portal</p>
+  <p><strong>คำขอแซงคิว (Queue jump)</strong> ต้องอนุมัติ 2 ชั้น:</p>
+  <div class="flow">
+    <span class="stp">ร่าง</span><span class="arrow">→</span>
+    <span class="stp">รอหัวหน้าแผนกผู้แจ้ง</span><span class="arrow">→</span>
+    <span class="stp">รอหัวหน้าทีมเจ้าของคิว</span><span class="arrow">→</span>
+    <span class="stp">อนุมัติแล้ว</span>
+  </div>
+  <p class="footnote">ผู้อนุมัติเลือกตำแหน่งแทรกได้ (แทรกก่อนเรื่องใดในคิว) — ระบบจะดันลำดับคิวให้เรื่องนั้นอยู่ก่อนตำแหน่งที่เลือก · คำขอที่ไม่ได้รับการอนุมัติภายในเวลาที่กำหนด (ค่าเริ่มต้น 24 ชม.) จะ <em>หมดอายุ</em> อัตโนมัติ</p>
 
   <h4>5) ฟิลด์/ปุ่มสำคัญ</h4>
   <table>
     <thead><tr><th>ฟิลด์/ปุ่ม</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Visibility</span></td><td>ระดับการมองเห็น: Public / Department / Private</td></tr>
-      <tr><td><span class="pill">Department</span></td><td>แผนกที่ผูกกับปัญหา (แสดงเมื่อเลือกแบบแผนก)</td></tr>
-      <tr><td><span class="pill">Reported By</span></td><td>ผู้แจ้งปัญหา (ค่าเริ่มต้น = ผู้ใช้ปัจจุบัน)</td></tr>
-      <tr><td><span class="pill">Emergency</span></td><td>ทำเครื่องหมายว่าเป็นเหตุฉุกเฉิน → เข้ากระบวนการอนุมัติเร่งด่วน</td></tr>
-      <tr><td><span class="pill">Resolution</span></td><td>สาเหตุและแนวทางแก้ไข (แปลงเป็นบทความคลังความรู้ได้)</td></tr>
-      <tr><td><span class="pill">Default Assignee / Default Team</span></td><td>ที่หน้าหมวดหมู่ — มอบหมายผู้รับผิดชอบ/ทีมให้ตั๋วอัตโนมัติเมื่อเลือกหมวดนี้</td></tr>
+      <tr><td><span class="pill">ประเภทเรื่อง (Issue Type)</span></td><td>ไอที/ระบบ · ข้อเสนอแนะปรับปรุง · คุณภาพ/ISO (CAPA) · ไม่แน่ใจ → ใช้ส่งเรื่องเข้าทีมอัตโนมัติ</td></tr>
+      <tr><td><span class="pill">การมองเห็น (Visibility)</span></td><td>สาธารณะ / เฉพาะแผนก / ส่วนตัว (มีกฎบันทึกระดับระบบ)</td></tr>
+      <tr><td><span class="pill">แผนกที่มองเห็น (Visibility Department)</span></td><td>แผนกที่ผูกกับเรื่อง (แสดงเมื่อเลือกแบบ “เฉพาะแผนก”)</td></tr>
+      <tr><td><span class="pill">ผู้แจ้ง (Reported By)</span></td><td>ผู้แจ้งเรื่อง (ค่าเริ่มต้น = ผู้ใช้ปัจจุบัน)</td></tr>
+      <tr><td><span class="pill">ฉุกเฉิน (Emergency)</span></td><td>แจ้งเตือนทุกช่องทางทันทีไปยังหัวหน้าทีมเจ้าของเรื่องและหัวหน้าทีม Triage — การแทรกคิวยังต้องผ่านการอนุมัติแซงคิว</td></tr>
+      <tr><td><span class="pill">ผลกระทบ × ความเร่งด่วน (Impact × Urgency)</span></td><td>เกณฑ์ให้คะแนนความเป็นธรรม</td></tr>
+      <tr><td><span class="pill">ความสำคัญ (Priority)</span></td><td>คำนวณอัตโนมัติจาก Impact × Urgency (ผู้จัดการปรับได้ พร้อมบันทึก audit)</td></tr>
+      <tr><td><span class="pill">ตำแหน่งในคิว / งานก่อนหน้า (Queue Position / Jobs Ahead)</span></td><td>อันดับคิวของเรื่องภายในทีม และจำนวนงานที่อยู่ก่อนหน้า</td></tr>
+      <tr><td><span class="badge b-blue">ขอแซงคิว (Queue Jump)</span></td><td>เปิดคำขอแซงคิว (ปิดเองเมื่อเรื่องอยู่ในสถานะรออนุมัติแซงคิว)</td></tr>
+      <tr><td><span class="pill">สถานะการยินยอม (Consent State)</span></td><td>ยินยอม (เข้าคิว) / ขอแซงคิว (รออนุมัติ)</td></tr>
+      <tr><td><span class="pill">แปลงเป็น KB (Convert to KB)</span></td><td>ทำเครื่องหมายเรื่องที่นำแนวทางแก้ไขไปทำเป็นบทความคลังความรู้</td></tr>
+      <tr><td><span class="pill">อ้างอิงบทความ KB (KB Article Reference)</span></td><td>ลิงก์/รหัสบทความคลังความรู้ที่อ้างอิงจากเรื่องนี้ (แสดงเมื่อติ๊ก “แปลงเป็น KB”)</td></tr>
+      <tr><td><span class="pill">เปิดให้ขอแซงคิวถึง (Jump Request Until)</span></td><td>วันเวลาสิ้นสุดที่ยังกดขอแซงคิวได้ (ค่าเริ่มต้น 24 ชม. นับจากเปิดเรื่อง — พ้นกำหนดแล้วปุ่มจะปิดเอง)</td></tr>
     </tbody>
   </table>
 
   <h4>6) สิทธิ์การใช้งาน</h4>
   <ul>
-    <li><strong>ผู้ใช้ทั่วไป:</strong> เห็นตั๋วแบบ Public ทั้งหมด, แบบ Department เฉพาะแผนกของตัวเอง, และแบบ Private เฉพาะที่ตัวเองเป็นผู้แจ้งหรือผู้รับผิดชอบ</li>
-    <li><strong>ขอบเขตตามแผนก (Department Scope):</strong> ผู้ใช้บางบทบาทเห็นเฉพาะตั๋วของแผนกตัวเองและตั๋วที่ยังไม่ระบุแผนก (กันข้อมูลหลุดแบบ fail-safe)</li>
-    <li><strong>บทบาทระดับบริหาร/บัญชี/คลัง:</strong> เห็นได้ทุกแผนก</li>
+    <li><strong>ผู้ใช้ทั่วไป:</strong> เห็นเรื่องแบบสาธารณะทั้งหมด, แบบเฉพาะแผนกเมื่ออยู่ในแผนกนั้น, และแบบส่วนตัวเฉพาะที่ตัวเองเป็นผู้แจ้งหรือผู้รับผิดชอบ</li>
+    <li><strong>ผู้อนุมัติแซงคิว:</strong> เฉพาะหัวหน้าแผนกผู้แจ้งและหัวหน้าทีมเจ้าของคิว (หรือผู้จัดการ Helpdesk) เท่านั้นที่อนุมัติ/ปฏิเสธคำขอได้</li>
+    <li><strong>ขอบเขตตามแผนก:</strong> ผู้ใช้บางบทบาทเห็นเฉพาะเรื่องของแผนกตัวเองและเรื่องที่ยังไม่ระบุแผนก (กันข้อมูลหลุดแบบ fail-safe)</li>
+  </ul>
+
+  <h4>7) ทีมปลายทาง ช่องทางรับเรื่อง และรอบงานประจำ</h4>
+  <p>ระบบส่งเรื่องเข้าทีมให้อัตโนมัติจาก <span class="pill">ประเภทเรื่อง (Issue Type)</span> (และกฎคำค้น) โดยมีสี่ทีมงานภายใน:</p>
+  <table>
+    <thead><tr><th>ประเภทเรื่อง</th><th>ทีมปลายทาง</th></tr></thead>
+    <tbody>
+      <tr><td>ไอที/ระบบ</td><td>IT Support</td></tr>
+      <tr><td>ข้อเสนอแนะปรับปรุง</td><td>ข้อเสนอแนะปรับปรุง</td></tr>
+      <tr><td>คุณภาพ/ISO (CAPA)</td><td>คุณภาพ / ISO (CAPA)</td></tr>
+      <tr><td>ไม่แน่ใจ</td><td>กล่องกลาง (Triage)</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>รับเรื่องทางอีเมล:</strong> ส่งอีเมลเข้าที่ alias <span class="pill">internal-issue</span> — เรื่องที่เข้ามาจะถูกตั้งประเภทเป็น <em>ไม่แน่ใจ</em> และเข้าคิว <strong>กล่องกลาง (Triage)</strong> เพื่อรอคัดแยก</li>
+    <li><strong>รอบงานประจำ (Scheduled Action):</strong> งานพื้นหลัง <em>Internal Issue: Expire stale queue requests</em> ทำงานทุก 1 ชั่วโมง คอยปิดคำขอแซงคิวที่เลยกำหนดหมดอายุแล้วโดยอัตโนมัติ</li>
+    <li><strong>Portal:</strong> ผู้แจ้งดูสถานะและ <span class="pill">ตำแหน่งในคิว (Queue Position)</span> ของเรื่องตัวเองได้จากหน้า Portal โดยไม่ต้องเข้า backend</li>
   </ul>
 
   <div class="callout tip">
-    <strong>เคล็ดลับ:</strong> กรอก <span class="pill">Resolution</span> ทุกครั้งที่ปิดงาน — ข้อความนี้ใช้เป็นต้นทางของบทความในคลังความรู้ และช่วยให้ปัญหาซ้ำแก้ได้เร็วขึ้น
+    <strong>เคล็ดลับ:</strong> ให้คะแนน <span class="pill">ผลกระทบ (Impact)</span> และ <span class="pill">ความเร่งด่วน (Urgency)</span> ตามจริง — ระบบจะคำนวณความสำคัญและจัดคิวอย่างเป็นธรรมให้เอง ไม่ต้องพึ่งการแซงคิว
   </div>
   <div class="callout warn">
-    <strong>ข้อควรระวัง:</strong> การเลือก <em>Department</em> โดยไม่ระบุแผนก อาจทำให้ผู้แจ้งเห็นข้อมูลผิดขอบเขต — ระบบจึงบังคับให้ระบุ <span class="pill">Department</span> เมื่อเลือกโหมดนี้
+    <strong>ข้อควรระวัง:</strong> การเลือก <em>เฉพาะแผนก</em> โดยไม่ระบุแผนก ทำให้ผู้แจ้งเห็นข้อมูลผิดขอบเขต — ระบบจึงบังคับให้ระบุ <span class="pill">แผนกที่มองเห็น (Visibility Department)</span> เมื่อเลือกโหมดนี้ · ปุ่ม <strong>ขอแซงคิว</strong> จะปิดเองหลังพ้นหน้าต่างเวลาที่เปิดให้ขอ
   </div>
 
 </section>

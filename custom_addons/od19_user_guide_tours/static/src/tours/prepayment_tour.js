@@ -18,21 +18,21 @@ registry.category("web_tour.tours").add("od19_prepayment_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "account.menu_finance",
-            markup(_t("มาเรียนรู้ขั้นตอน <b>เตรียมจ่าย (Prepare Payments)</b> กันเลย"))
+            markup(_t("Let's learn about the <b>Prepare Payments</b> workflow."))
         ),
 
         // --- Prepare Payments register (Vendors) ---
         {
             trigger: navSection("Vendors"),
-            content: markup(_t("เปิดเมนู <b>Vendors / ผู้ขาย</b>")),
+            content: markup(_t("Open the <b>Vendors</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Prepare Payments"),
             content: markup(_t(
-                "เปิด <b>Prepare Payments / เตรียมจ่าย</b> — ทะเบียนที่รวบรวมใบตั้งหนี้ผู้ขาย " +
-                "หลายใบไว้จ่ายรวมกันในรอบเดียว"
+                "Open <b>Prepare Payments</b> — the register that groups several vendor bills " +
+                "to pay them together in a single batch."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -41,9 +41,9 @@ registry.category("web_tour.tours").add("od19_prepayment_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "แต่ละแถวคือชุดเอกสาร <b>เตรียมจ่าย</b>: เลือกผู้ขายและงวดวันที่ครบกำหนด " +
-                "แล้วระบบจะรวบใบตั้งหนี้ที่ค้างจ่ายมาให้ จากนั้นกด <b>Validate</b> เพื่อยืนยัน " +
-                "และ <b>Register Payment</b> เพื่อตั้งจ่ายทั้งชุด"
+                "Each row is a <b>Prepare Payments</b> batch: select the vendor and the due date " +
+                "range, then the system collects the outstanding vendor bills; click <b>Validate</b> " +
+                "to confirm and <b>Register Payment</b> to pay the whole batch."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -52,13 +52,13 @@ registry.category("web_tour.tours").add("od19_prepayment_tour", {
         // --- Back-link smart button on the source documents ---
         {
             trigger: navSection("Vendors"),
-            content: markup(_t("กลับไปที่เมนู <b>Vendors</b> เพื่อดูฝั่งใบตั้งหนี้")),
+            content: markup(_t("Go back to the <b>Vendors</b> menu to see the vendor bill side.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Bills"),
-            content: markup(_t("เปิด <b>Bills / ใบตั้งหนี้ผู้ขาย</b>")),
+            content: markup(_t("Open <b>Bills</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -66,9 +66,9 @@ registry.category("web_tour.tours").add("od19_prepayment_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "เมื่อเปิดใบตั้งหนี้ (Vendor Bill) ใบสั่งซื้อ (Purchase Order) หรือรายการจ่าย " +
-                "(Payment) จะมีปุ่มอัจฉริยะ <b>Prepare Payments</b> แสดงจำนวนรายการเตรียมจ่าย " +
-                "ที่ผูกกับเอกสารนั้น — กดเพื่อเปิดดูย้อนหลังได้ทันที"
+                "When you open a vendor bill, a purchase order or a payment, a " +
+                "<b>Prepare Payments</b> smart button shows the number of prepare-payment entries " +
+                "linked to that document — click it to view them immediately."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -76,9 +76,9 @@ registry.category("web_tour.tours").add("od19_prepayment_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "Prepayment tour complete! รวบใบตั้งหนี้ผู้ขาย → <b>Prepare Payments</b> → " +
-                "<b>Validate</b> → <b>Register Payment</b> แล้วย้อนดูได้จากปุ่ม " +
-                "<b>Prepare Payments</b> บนเอกสารต้นทาง"
+                "Prepayment tour complete! Group vendor bills → <b>Prepare Payments</b> → " +
+                "<b>Validate</b> → <b>Register Payment</b>, then review them from the " +
+                "<b>Prepare Payments</b> button on the source document."
             )),
             run: "click",
         },

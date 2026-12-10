@@ -18,7 +18,12 @@ class Od19ExpenseClaim(models.Model):
 
     _name = "od19.expense.claim"
     _description = "Expense Claim / ใบเบิกค่าใช้จ่าย"
-    _inherit = ["mail.thread", "mail.activity.mixin", "tier.validation"]
+    _inherit = [
+        "mail.thread",
+        "mail.activity.mixin",
+        "tier.validation",
+        "od19.validation.mixin",
+    ]
     _order = "date desc, id desc"
 
     # OCA tier.validation — อนุมัติ 3 ชั้นที่หัวใบ
@@ -61,7 +66,7 @@ class Od19ExpenseClaim(models.Model):
     approval_date = fields.Datetime(string="Approved On", readonly=True, copy=False)
     transfer_date = fields.Datetime(
         string="Sent to Accounting On", readonly=True, copy=False,
-        help="เวลาที่พนักงานยืนยันส่งใบเบิกให้ฝ่ายบัญชี (รอยต่อ approved -> sent)")
+        help="Time the employee confirms sending the claim to Accounting (transition approved -> sent)")
 
     # ------------------------------------------------------------------
     # P2 — ประเภท/แหล่งที่มาของใบ (จุดเดียวของทุกเรื่องเงิน-พนักงาน)
@@ -79,25 +84,25 @@ class Od19ExpenseClaim(models.Model):
     )
     submitted_for_id = fields.Many2one(
         "hr.employee", string="Submitted For",
-        help="พนักงานที่เบิกแทน (เมื่อฝ่ายบัญชีทำใบแทนให้)",
+        help="Employee the claim is made on behalf of (when Accounting creates the document on their behalf)",
     )
     purpose = fields.Char(
         string="Purpose",
-        help="วัตถุประสงค์ของการขอเงินทดรอง (จำเป็นเมื่อ claim_type=advance)",
+        help="Purpose of the advance request (required when claim_type=advance)",
     )
     cash_fund_id = fields.Many2one(
         "account.journal", string="Petty Cash Fund",
         domain="[('type', '=', 'cash')]",
-        help="กองทุนเงินสดย่อยที่จ่ายเงิน (เมื่อ claim_type=petty_cash)",
+        help="Petty cash fund that pays out (when claim_type=petty_cash)",
     )
     advance_account_id = fields.Many2one(
         "account.account", string="Employee Advance Account",
         tracking=True,
-        help="บัญชีลูกหนี้พนักงาน/เงินทดรองจ่าย ที่ใช้ติดตามยอดคงค้างจนกว่าจะเคลียร์ครบ",
+        help="Employee receivable/advance account used to track the outstanding balance until fully cleared",
     )
     amount = fields.Monetary(
         string="Requested Amount", currency_field="currency_id", tracking=True,
-        help="จำนวนเงินที่ขอ (เงินทดรอง/เงินสดย่อย) — สำหรับเบิกคืนใช้ยอดรวมบรรทัด",
+        help="Amount requested (advance/petty cash) - for reimbursement, use the line total",
     )
 
     line_ids = fields.One2many(
@@ -118,25 +123,25 @@ class Od19ExpenseClaim(models.Model):
         domain=[("od19_is_per_diem", "=", False),
                 ("od19_is_mileage", "=", False),
                 ("od19_is_toll", "=", False)],
-        help="รายการเบิกทั่วไป (ไม่ใช่เบี้ยเลี้ยง/ไมเลจ/ค่าผ่านทาง)",
+        help="General claim lines (not per diem/mileage/toll fees)",
     )
     per_diem_line_ids = fields.One2many(
         "hr.expense", "od19_claim_id", string="Per Diem Lines",
         domain=[("od19_is_per_diem", "=", True),
                 ("od19_is_mileage", "=", False),
                 ("od19_is_toll", "=", False)],
-        help="รายการเบี้ยเลี้ยง ม.42(3)",
+        help="Per Diem Lines (Section 42(3))",
     )
     mileage_line_ids = fields.One2many(
         "hr.expense", "od19_claim_id", string="Mileage Lines",
         domain=[("od19_is_mileage", "=", True),
                 ("od19_is_toll", "=", False)],
-        help="รายการค่าเดินทางตามระยะทาง (ไมเลจ)",
+        help="Mileage Lines",
     )
     toll_line_ids = fields.One2many(
         "hr.expense", "od19_claim_id", string="Toll Lines",
         domain=[("od19_is_toll", "=", True)],
-        help="รายการค่าผ่านทาง (ทางด่วน/ทางพิเศษ) ตามใบเสร็จในมือ",
+        help="Toll fee lines (expressway/motorway) per the receipt in hand",
     )
 
     total_amount = fields.Monetary(
@@ -162,10 +167,9 @@ class Od19ExpenseClaim(models.Model):
         compute="_compute_breakdown_totals", store=True,
     )
     net_total = fields.Monetary(
-        string="Net Total / ยอดเบิกรวมสุทธิ", currency_field="currency_id",
+        string="Net Total", currency_field="currency_id",
         compute="_compute_breakdown_totals", store=True,
-        help="ยอดเบิกรวมสุทธิของเอกสารเบิกนี้ "
-             "= รายการทั่วไป + เบี้ยเลี้ยง + ไมเลจ + ค่าผ่านทาง",
+        help="Net claim total of this claim document = general lines + per diem + mileage + toll fees",
     )
 
     payment_mode = fields.Selection(
@@ -201,8 +205,7 @@ class Od19ExpenseClaim(models.Model):
          ("partially_used", "Partially Used"),
          ("settled", "Settled")],
         string="Cash State", default="not_issued", tracking=True, copy=False,
-        help="สถานะเงินที่พนักงานถืออยู่ (เงินทดรอง/เงินสดย่อย): "
-             "ยังไม่จ่าย -> จ่ายแล้ว -> ใช้ไปบางส่วน -> เคลียร์ครบ",
+        help="Status of cash held by the employee (advance/petty cash): not paid -> paid -> partially used -> fully cleared",
     )
     cleared_amount = fields.Monetary(
         string="Cleared Amount", currency_field="currency_id",
@@ -221,7 +224,7 @@ class Od19ExpenseClaim(models.Model):
     advance_id = fields.Many2one(
         "od19.expense.claim", string="Cleared Against Advance",
         index="btree_not_null", copy=False,
-        help="ใบทดรองที่ใบเบิกคืนนี้นำมาเคลียร์",
+        help="Advance voucher this reimbursement claim is cleared against",
     )
     clearing_claim_ids = fields.One2many(
         "od19.expense.claim", "advance_id", string="Clearing Claims",
@@ -233,7 +236,7 @@ class Od19ExpenseClaim(models.Model):
         string="Waiting Accounting Approval",
         compute="_compute_od19_waiting_accounting_approval",
         search="_search_od19_waiting_accounting_approval",
-        help="ใบที่ค้างอนุมัติอยู่ที่ชั้นฝ่ายบัญชี (ชั้นที่ 2)",
+        help="Document pending approval at the Accounting level (level 2)",
     )
 
     state = fields.Selection(
@@ -368,9 +371,10 @@ class Od19ExpenseClaim(models.Model):
                 continue
             modes = set(claim.line_ids.mapped("payment_mode"))
             if len(modes) > 1:
-                raise ValidationError(
-                    _("ทุกบรรทัดในใบเบิกต้องใช้วิธีจ่าย (Paid By) เดียวกัน")
-                )
+                raise ValidationError(_(
+                    "Cannot save this claim because its expense lines use "
+                    "different Paid By methods. Go to Expense Lines, then set "
+                    "the same Paid By on every line and try again."))
 
     @api.constrains("claim_type", "claim_source", "payment_mode", "purpose",
                     "advance_account_id", "cash_fund_id")
@@ -379,46 +383,93 @@ class Od19ExpenseClaim(models.Model):
             if claim.claim_type == "advance":
                 if claim.payment_mode != "company_account":
                     raise ValidationError(_(
-                        "เงินทดรองต้องจ่ายโดยบริษัทก่อน (Paid By = Company)"))
+                        "Cannot save this advance because Paid By is not "
+                        "Company. Go to Claim Details \u203a Paid By, then "
+                        "select \"Company\" and try again."))
                 if not claim.purpose:
                     raise ValidationError(_(
-                        "ต้องระบุวัตถุประสงค์ (Purpose) สำหรับเงินทดรอง"))
+                        "Cannot save this advance because Purpose is missing. "
+                        "Go to Claim Details \u203a Purpose, then describe the "
+                        "purpose of this cash advance and try again."))
                 if not claim.advance_account_id:
                     raise ValidationError(_(
-                        "ต้องระบุบัญชีเงินทดรอง/ลูกหนี้พนักงาน"))
+                        "Cannot save this advance because Employee Advance "
+                        "Account is missing. Go to Claim Details \u203a "
+                        "Employee Advance Account, then select the account "
+                        "and try again."))
             elif claim.claim_type == "petty_cash":
                 if claim.claim_source != "on_behalf":
                     raise ValidationError(_(
-                        "เงินสดย่อยต้องเป็นรายการที่ฝ่ายบัญชีทำแทน (On Behalf)"))
+                        "Cannot save this petty cash claim because Source is "
+                        "not \"Accounting (On Behalf)\". Go to Claim Details "
+                        "\u203a Source, then select \"Accounting (On Behalf)\" "
+                        "and try again."))
                 if not claim.cash_fund_id:
-                    raise ValidationError(_("ต้องระบุกองทุนเงินสดย่อย"))
+                    raise ValidationError(_(
+                        "Cannot save this petty cash claim because Petty Cash "
+                        "Fund is missing. Go to Claim Details \u203a Petty Cash "
+                        "Fund, then select the fund and try again."))
 
     # ------------------------------------------------------------------
     # Workflow
     # ------------------------------------------------------------------
+    def _od19_submit_required(self):
+        """Fields that must be set before submitting, with Where / How-to-fix.
+
+        Relies on the shared ``od19.validation.mixin`` so the blocked action
+        answers *What is wrong? Where? What should the user do?* (OD19
+        Validation & Feedback Standard, \u00a78). The required set depends on
+        the claim type.
+        """
+        self.ensure_one()
+        if self.claim_type == "advance":
+            # เงินทดรองยังไม่มีบรรทัดตอนสร้าง -> บังคับเฉพาะข้อมูลหัวใบ
+            # (บังคับ analytic ตอนเคลียร์ที่มีบรรทัดจริง — §9)
+            return (
+                ["amount", "purpose", "advance_account_id"],
+                {
+                    "amount": _("Claim Details"),
+                    "purpose": _("Claim Details"),
+                    "advance_account_id": _("Claim Details"),
+                },
+                {
+                    "amount": _(
+                        "enter the advance amount (must be greater than zero)"),
+                    "purpose": _("describe the purpose of this cash advance"),
+                    "advance_account_id": _(
+                        "select the employee advance / receivable account"),
+                },
+            )
+        return (
+            ["line_ids"],
+            {},
+            {"line_ids": _("add at least one expense line")},
+        )
+
     def action_submit(self):
         """ส่งใบเบิกเพื่อขออนุมัติ 3 ชั้นที่หัวใบ."""
         for claim in self:
             if claim.state != "draft":
-                raise UserError(_("ส่งได้เฉพาะใบเบิกที่เป็นฉบับร่าง"))
-            if claim.claim_type == "advance":
-                # เงินทดรองยังไม่มีบรรทัดตอนสร้าง -> บังคับเฉพาะข้อมูลหัวใบ
-                # (บังคับ analytic ตอนเคลียร์ที่มีบรรทัดจริง — §9)
-                if not claim.amount or claim.amount <= 0:
-                    raise UserError(_("ต้องระบุจำนวนเงินทดรองที่ต้องการเบิก"))
-                if not claim.purpose:
-                    raise UserError(_("ต้องระบุวัตถุประสงค์ (Purpose) ก่อนส่งอนุมัติ"))
-                if not claim.advance_account_id:
-                    raise UserError(_("ต้องระบุบัญชีเงินทดรอง/ลูกหนี้พนักงานก่อนส่งอนุมัติ"))
-            else:
-                if not claim.line_ids:
-                    raise UserError(_("ใบเบิกต้องมีอย่างน้อย 1 บรรทัด"))
+                raise UserError(_(
+                    "Cannot submit this claim because its status is not "
+                    "Draft. Only draft claims can be submitted."))
+            fields_required, section_map, fix_map = claim._od19_submit_required()
+            claim._od19_require(
+                fields_required,
+                _("submit this claim"),
+                section_map=section_map,
+                fix_map=fix_map,
+            )
+            if claim.claim_type != "advance":
                 missing_analytic = claim.line_ids.filtered(
                     lambda line: not line.analytic_distribution)
                 if missing_analytic:
                     raise UserError(_(
-                        "ต้องระบุ Analytic Account ให้ครบทุกรายการก่อนส่งอนุมัติ "
-                        "(ขาด %s รายการ)", len(missing_analytic)))
+                        "Cannot submit this claim because %(count)s expense "
+                        "line(s) have no Analytic Account. Go to Expense "
+                        "Lines, then set the Analytic Account on every line "
+                        "and try again."
+                    ) % {"count": len(missing_analytic)})
                 claim.line_ids.write({"approval_state": "submitted"})
             claim.write({
                 "state": "submitted",
@@ -433,7 +484,7 @@ class Od19ExpenseClaim(models.Model):
         """ปฏิเสธใบเบิก -> บรรทัดทุกตัวถูกปฏิเสธ (review ล้างอัตโนมัติ)."""
         for claim in self:
             if claim.state in ("posted", "paid", "cleared"):
-                raise UserError(_("ไม่สามารถปฏิเสธใบเบิกที่โพสต์/จ่ายแล้ว"))
+                raise UserError(_("Cannot refuse a claim that is already posted or paid"))
             claim.line_ids.write({"approval_state": "refused"})
             claim.write({"state": "refused"})
         return True
@@ -442,7 +493,7 @@ class Od19ExpenseClaim(models.Model):
         """ดึงใบเบิกที่ถูกปฏิเสธกลับเป็นฉบับร่างเพื่อแก้ไข/ส่งใหม่."""
         for claim in self:
             if claim.state != "refused":
-                raise UserError(_("ดึงกลับได้เฉพาะใบเบิกที่ถูกปฏิเสธ"))
+                raise UserError(_("Only refused claims can be reset to draft"))
             claim.line_ids.write({"approval_state": False})
             claim.write({
                 "state": "draft",
@@ -460,13 +511,14 @@ class Od19ExpenseClaim(models.Model):
         for claim in self:
             if claim.state != "approved":
                 raise UserError(_(
-                    "ยืนยันส่งบัญชีได้เฉพาะใบเบิกที่อนุมัติครบแล้ว"))
+                    "Only fully approved claims can be sent to accounting"))
             claim.write({
                 "state": "sent",
                 "transfer_date": fields.Datetime.now(),
             })
             claim.message_post(body=_(
-                "พนักงานยืนยันส่งใบเบิกให้ฝ่ายบัญชีแล้ว — รอฝ่ายบัญชีบันทึกบัญชีและจ่ายคืน"))
+                "The employee confirmed sending this claim to accounting — "
+                "waiting for accounting to post and reimburse"))
         return True
 
     def action_post(self):
@@ -474,10 +526,10 @@ class Od19ExpenseClaim(models.Model):
         self.ensure_one()
         if not self.env.user.has_group("account.group_account_manager"):
             raise UserError(_(
-                "การบันทึกบัญชี (Post) เป็นหน้าที่ของฝ่ายบัญชีเท่านั้น"))
+                "Posting is restricted to the accounting team"))
         if self.state != "sent":
             raise UserError(_(
-                "บันทึกบัญชีได้เฉพาะใบเบิกที่พนักงานยืนยันส่งบัญชีแล้ว (สถานะ ส่งบัญชีแล้ว)"))
+                "Only claims sent to accounting by the employee can be posted"))
         lines = self.line_ids
         # core action_post() คืน wizard (ไม่โพสต์ทันที) สำหรับบรรทัดที่พนักงานออกเงินเอง
         # จึงเรียก _post_without_wizard() เพื่อโพสต์จากหัวใบแบบ headless
@@ -543,18 +595,18 @@ class Od19ExpenseClaim(models.Model):
         for claim in self:
             if claim.claim_type not in ("advance", "petty_cash"):
                 raise UserError(_(
-                    "จ่ายเงินจากหัวใบได้เฉพาะเงินทดรอง/เงินสดย่อย "
-                    "(ใบเบิกคืนใช้กลไกจ่ายคืนปกติ)"))
+                    "Payment from the header is only allowed for advances/petty cash "
+                    "(reimbursement claims use the standard reimbursement flow)"))
             if claim.state != "approved":
-                raise UserError(_("จ่ายได้เฉพาะใบที่อนุมัติครบแล้ว"))
+                raise UserError(_("Only fully approved claims can be paid"))
             if not claim.partner_id:
                 raise UserError(_(
                     "No contact is linked to the employee %s, please configure one.")
                     % claim.employee_id.name)
             if not claim.advance_account_id:
-                raise UserError(_("ต้องระบุบัญชีเงินทดรอง/ลูกหนี้พนักงาน"))
+                raise UserError(_("An advance/employee receivable account is required"))
             if not claim.amount or claim.amount <= 0:
-                raise UserError(_("ต้องระบุจำนวนเงินที่จ่าย"))
+                raise UserError(_("A payment amount is required"))
             journal = claim._od19_get_payment_journal()
             method_line = claim._od19_get_payment_method_line(journal)
             date = claim.payment_date or fields.Date.context_today(claim)

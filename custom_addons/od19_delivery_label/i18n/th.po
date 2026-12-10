@@ -1,0 +1,61 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_delivery_label
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_delivery_label
+#: code:addons/od19_delivery_label/models/stock_picking.py:0
+msgid "Claimed Goods"
+msgstr "สินค้าเคลม"
+#. module: od19_delivery_label
+#: code:addons/od19_delivery_label/models/stock_picking.py:0
+msgid "Contact"
+msgstr "ผู้ติดต่อ"
+#. module: od19_delivery_label
+#: code:addons/od19_delivery_label/models/stock_picking.py:0
+msgid "Contact Number"
+msgstr "เบอร์ติดต่อ"
+#. module: od19_delivery_label
+#: code:addons/od19_delivery_label/models/stock_picking.py:0
+msgid "Damaged Goods"
+msgstr "สินค้าชำรุด"
+#. module: od19_delivery_label
+#: code:addons/od19_delivery_label/models/stock_picking.py:0
+msgid "Deliver Goods"
+msgstr "ส่งมอบสินค้า"
+#. module: od19_delivery_label
+#: code:addons/od19_delivery_label/views/stock_picking_views.xml:0
+msgid "Delivery Contact"
+msgstr "ผู้ติดต่อสำหรับจัดส่ง"
+#. module: od19_delivery_label
+#: code:addons/od19_delivery_label/models/stock_picking.py:0
+msgid "Goods Under Warranty"
+msgstr "สินค้าอยู่ในประกัน"
+#. module: od19_delivery_label
+#: code:addons/od19_delivery_label/models/stock_picking.py:0
+msgid "Key Document"
+msgstr "เอกสารสำคัญ"
+#. module: od19_delivery_label
+#: code:addons/od19_delivery_label/views/stock_picking_views.xml:0
+msgid "Product Label"
+msgstr "ใบปะหน้าสินค้า"
+#. module: od19_delivery_label
+#: code:addons/od19_delivery_label/models/stock_picking.py:0
+msgid "Returned Goods"
+msgstr "สินค้าส่งคืน"
+#. module: od19_delivery_label
+#: code:addons/od19_delivery_label/models/stock_picking.py:0
+msgid "Submission Reason"
+msgstr "เหตุผลการส่ง"

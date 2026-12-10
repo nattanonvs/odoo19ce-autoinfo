@@ -5,7 +5,7 @@
         <field name="name">od19.iso.dar.create.document.form</field>
         <field name="model">od19.iso.dar.create.document</field>
         <field name="arch" type="xml">
-            <form string="สร้างเอกสารใหม่จาก DAR">
+            <form string="Create New Document from DAR">
                 <group>
                     <field name="document_title"/>
                     <field name="category_id"/>
@@ -15,8 +15,8 @@
                 </group>
                 <footer>
                     <button name="action_create_document" type="object"
-                            string="สร้างเอกสาร" class="btn-primary"/>
-                    <button string="ยกเลิก" class="btn-secondary" special="cancel"/>
+                            string="Create Document" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>

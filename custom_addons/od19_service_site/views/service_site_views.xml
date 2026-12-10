@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================== Service Site ===================== -->
+    <record id="view_service_site_list" model="ir.ui.view">
+        <field name="name">service.site.list</field>
+        <field name="model">service.site</field>
+        <field name="arch" type="xml">
+            <list string="Service Sites">
+                <field name="site_code"/>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="project_id"/>
+                <field name="site_type"/>
+                <field name="city" optional="hide"/>
+                <field name="phone" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="active" invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_service_site_form" model="ir.ui.view">
+        <field name="name">service.site.form</field>
+        <field name="model">service.site</field>
+        <field name="arch" type="xml">
+            <form string="Service Site">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="e.g. Bangna Factory"/>
+                            <field name="site_code"/>
+                            <field name="site_type"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="customer_id"/>
+                            <field name="project_id" domain="[('partner_id', '=', customer_id)]"/>
+                            <field name="contact_id" domain="['|', ('parent_id', '=', customer_id), ('id', '=', customer_id)]"/>
+                            <field name="phone"/>
+                        </group>
+                    </group>
+                    <group string="Address">
+                        <group>
+                            <field name="street" placeholder="Street..."/>
+                            <field name="street2"/>
+                            <field name="city"/>
+                            <field name="zip"/>
+                        </group>
+                        <group>
+                            <field name="state_id"/>
+                            <field name="country_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_service_site_search" model="ir.ui.view">
+        <field name="name">service.site.search</field>
+        <field name="model">service.site</field>
+        <field name="arch" type="xml">
+            <search string="Service Sites">
+                <field name="name"/>
+                <field name="site_code"/>
+                <field name="customer_id"/>
+                <field name="project_id"/>
+                <separator/>
+                <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'customer_id'}"/>
+                    <filter name="group_site_type" string="Site Type" context="{'group_by': 'site_type'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_service_site" model="ir.actions.act_window">
+        <field name="name">Sites</field>
+        <field name="res_model">service.site</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first Service Site</p>
+            <p>Each Site belongs to one Customer and has exactly one Project.</p>
+        </field>
+    </record>
+</odoo>

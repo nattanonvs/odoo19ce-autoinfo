@@ -2,11 +2,11 @@
 id=acc-reports
 title=บัญชีและการเงิน — รายงานและภาษี
 icon=🧾
-sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายงานภาษีไทย, งบการเงิน MIS, รายงานปิดงานบัญชี, เงินเข้า, หนี้สงสัยจะสูญ, ใบสำคัญจ่าย-รับ, อัตราแลกเปลี่ยน BOT, คำขอเปิดบิลกลาง และรหัสเอกสารบัญชี
+sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายงานภาษีไทย, งบการเงิน MIS, รายงานปิดงานบัญชี, เงินเข้า, หนี้สงสัยจะสูญ, ใบสำคัญจ่าย-รับ, อัตราแลกเปลี่ยน BOT, คำขอเปิดบิลกลาง, รหัสเอกสารบัญชี, งบการเงินระดับหัวข้อบัญชี และดึงเอกสารสร้างใบสำคัญ
 -->
 <section class="part" id="acc-reports">
   <div class="part-head">
-    <h2 class="part-title"><span class="part-icon">🧾</span> ส่วนที่ 3 · บัญชีและการเงิน — รายงานและภาษี</h2>
+    <h2 class="part-title"><span class="part-icon">🧾</span> ส่วนที่ 4 · บัญชีและการเงิน — รายงานและภาษี</h2>
     <p class="part-sub">
       ส่วนนี้รวบรวมโมดูลงานบัญชีเชิงลึกของ AutoInfo ตั้งแต่การออก <b>e-Tax Invoice</b> ตามมาตรฐาน ETDA,
       รายงานภาษีไทย (ภ.พ.30/36, ภ.ง.ด.3/53/54/50/51, ภ.ธ.40, อากรแสตมป์), งบการเงิน MIS Balance Sheet,
@@ -29,8 +29,30 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
       <li><a href="#acc2-9">อัตราแลกเปลี่ยน BOT (Currency Rate Bot)</a></li>
       <li><a href="#acc2-10">คำขอเปิดบิลกลาง (Billing Request)</a></li>
       <li><a href="#acc2-11">รหัสเอกสารบัญชี (Document Sequences)</a></li>
+      <li><a href="#acc2-12">งบการเงินระดับหัวข้อบัญชี (MIS Financial Statements)</a></li>
+      <li><a href="#acc2-13">ดึงเอกสารสร้างใบสำคัญ (Payment Pull)</a></li>
     </ol>
   </nav>
+
+  <div class="handoff in">
+    <p class="hd-head">⬅️ ส่วนนี้รับต่อมาจาก <span class="hd-tag">handoff · in</span></p>
+    <div class="hd-flow">
+      <a href="#acc-core">ส่วนที่ 3 · บัญชีแกนหลัก</a><span class="hd-arrow">→</span>
+      <a href="#acc2-10">คำขอเปิดบิลกลาง</a><span class="hd-arrow">→</span>
+      <strong>ส่วนนี้ (ส่วนที่ 4)</strong>
+    </div>
+    <p class="hd-note">รับยอดที่กระทบยอด/ปิดงวดแล้ว และคำขอเปิดบิลจากทุกฝ่าย มาออกรายงาน ใบกำกับภาษี และงบการเงิน</p>
+  </div>
+
+  <div class="handoff out">
+    <p class="hd-head">➡️ ส่วนนี้ส่งต่อไปยัง <span class="hd-tag">handoff · out</span></p>
+    <div class="hd-flow">
+      <strong>ส่วนนี้ (ส่วนที่ 4)</strong><span class="hd-arrow">→</span>
+      <a href="#ai-2">แดชบอร์ด/KPI</a><span class="hd-arrow">→</span>
+      <a href="#iso-9">ทบทวนระบบจัดการ</a>
+    </div>
+    <p class="hd-note">งบการเงินและรายงานภาษีป้อนแดชบอร์ดผู้บริหาร และใช้เป็นข้อมูลทบทวนระบบจัดการ ISO (ส่วนที่ 9)</p>
+  </div>
 
   <!-- ============================================================= -->
   <h3 class="mod" id="acc2-1"><span class="mtag">od19_etax_invoice</span> e-Tax Invoice &amp; e-Receipt (ใบกำกับภาษีอิเล็กทรอนิกส์)</h3>
@@ -43,7 +65,7 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
   </p>
 
   <h4>เมนู</h4>
-  <p><span class="path">การบัญชี (Accounting) › e-Tax Invoice</span> (เฉพาะกลุ่ม <span class="pill">group_account_invoice</span>) ประกอบด้วยเมนูย่อย</p>
+  <p><span class="path">การบัญชี (Accounting) › ใบกำกับภาษีอิเล็กทรอนิกส์ (e-Tax Invoice)</span> (เฉพาะกลุ่ม <span class="pill">group_account_invoice</span>) ประกอบด้วยเมนูย่อย</p>
   <ul>
     <li><b>e-Tax Documents</b> — เอกสาร e-Tax ทั้งหมด (ออก/ลงนาม/พิมพ์/ส่ง RD)</li>
     <li><b>Signing Certificates</b> — ใบรับรองอิเล็กทรอนิกส์สำหรับลงนาม</li>
@@ -54,8 +76,8 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
   <h4>ขั้นตอนการออกเอกสาร</h4>
   <ol class="steps">
     <li><span class="stitle">สร้างเอกสาร e-Tax</span> เลือก <span class="pill">document_type</span> (ค่าเริ่มต้น = ใบกำกับภาษี) และเลือกใบแจ้งหนี้ต้นทางใน <span class="pill">move_id</span> (รับเฉพาะใบกำกับขาย/คืน/ใบเสร็จ)</li>
-    <li><span class="stitle">สร้าง XML</span> กดปุ่ม <span class="kbd">Generate XML</span> (action_generate_xml) ระบบสร้างไฟล์ XML และตรวจ schema — สถานะเปลี่ยนเป็น <span class="badge b-blue">Generated</span></li>
-    <li><span class="stitle">ลงนามดิจิทัล</span> เลือกใบรับรองใน <span class="pill">certificate_id</span> แล้วกด <span class="kbd">Sign</span> ระบบเซ็นด้วย XAdES และบันทึก digest/ผู้ลงนาม — สถานะเป็น <span class="badge b-green">Signed</span></li>
+    <li><span class="stitle">สร้าง XML</span> กดปุ่ม <span class="kbd">Generate XML</span> (action_generate_xml) ระบบสร้างไฟล์ XML และตรวจ schema — สถานะเปลี่ยนเป็น <span class="badge b-blue">สร้างแล้ว (Generated)</span></li>
+    <li><span class="stitle">ลงนามดิจิทัล</span> เลือกใบรับรองใน <span class="pill">certificate_id</span> แล้วกด <span class="kbd">Sign</span> ระบบเซ็นด้วย XAdES และบันทึก digest/ผู้ลงนาม — สถานะเป็น <span class="badge b-green">ลงนามแล้ว (Signed)</span></li>
     <li><span class="stitle">ออก PDF / พิมพ์</span> กด <span class="kbd">Generate PDF</span> แล้ว <span class="kbd">Print</span> เพื่อพิมพ์เอกสาร (มี QR Code)</li>
     <li><span class="stitle">ส่งสรรพากร</span> กด <span class="kbd">Submit to RD</span> ระบบสร้างรายการส่งใน <b>RD Submissions</b> (ช่องทาง <span class="pill">channel</span> = mock / live)</li>
   </ol>
@@ -71,10 +93,10 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
   <table>
     <thead><tr><th>สถานะ</th><th>ปุ่มที่ใช้ได้</th><th>หมายเหตุ</th></tr></thead>
     <tbody>
-      <tr><td><span class="badge b-gray">Draft</span></td><td>Generate XML / Cancel</td><td>แก้ไขได้เต็มที่</td></tr>
-      <tr><td><span class="badge b-blue">Generated</span></td><td>Sign / Cancel / Reset to Draft</td><td>ต้องมีใบรับรองก่อนลงนาม</td></tr>
-      <tr><td><span class="badge b-green">Signed</span></td><td>Generate PDF / Print / Submit to RD</td><td><b>ห้าม</b> regenerate / cancel / reset</td></tr>
-      <tr><td><span class="badge b-red">Cancelled</span></td><td>Reset to Draft</td><td>—</td></tr>
+      <tr><td><span class="badge b-gray">ฉบับร่าง (Draft)</span></td><td>Generate XML / Cancel</td><td>แก้ไขได้เต็มที่</td></tr>
+      <tr><td><span class="badge b-blue">สร้างแล้ว (Generated)</span></td><td>Sign / Cancel / Reset to Draft</td><td>ต้องมีใบรับรองก่อนลงนาม</td></tr>
+      <tr><td><span class="badge b-green">ลงนามแล้ว (Signed)</span></td><td>Generate PDF / Print / Submit to RD</td><td><b>ห้าม</b> regenerate / cancel / reset</td></tr>
+      <tr><td><span class="badge b-red">ยกเลิก (Cancelled)</span></td><td>Reset to Draft</td><td>—</td></tr>
     </tbody>
   </table>
 
@@ -115,7 +137,7 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
   </p>
 
   <h4>เมนู</h4>
-  <p><span class="path">การบัญชี › รายงาน › Thai Tax Reports</span> ประกอบด้วย</p>
+  <p><span class="path">การบัญชี (Accounting) › รายงาน (Reporting) › รายงานภาษีไทย (Thai Tax Reports)</span> ประกอบด้วย</p>
   <div class="grid two">
     <div class="tile"><div class="t">ทะเบียน &amp; หนังสือรับรอง</div><p>ทะเบียนภาษีขาย (VAT Sales Register), ทะเบียนภาษีซื้อ (VAT Purchase Register), ทะเบียนหัก ณ ที่จ่าย (WHT Register)</p></div>
     <div class="tile"><div class="t">แบบแสดงรายการ</div><p>ภ.พ.30, ภ.พ.36, ภ.ธ.40 (SBT), ภ.ง.ด.3, ภ.ง.ด.53, ภ.ง.ด.54, ภ.ง.ด.50, ภ.ง.ด.51</p></div>
@@ -141,22 +163,22 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
 
   <h4>e-Withholding Tax (ยื่นหัก ณ ที่จ่ายอิเล็กทรอนิกส์)</h4>
   <ul>
-    <li>โมเดล <b>od19.ewht.submission</b> — สถานะ <span class="badge b-gray">Draft</span> <span class="badge b-gray">Accepted</span> <span class="badge b-red">Rejected</span> <span class="badge b-red">Failed</span>; ช่องทาง <span class="pill">channel</span> = mock / live</li>
+    <li>โมเดล <b>od19.ewht.submission</b> — สถานะ <span class="badge b-gray">ฉบับร่าง (Draft)</span> <span class="badge b-gray">ตอบรับแล้ว (Accepted)</span> <span class="badge b-red">ถูกปฏิเสธ (Rejected)</span> <span class="badge b-red">ล้มเหลว (Failed)</span>; ช่องทาง <span class="pill">channel</span> = mock / live</li>
     <li>ปุ่ม <span class="kbd">Submit to Bank</span> (action_submit) และ <span class="kbd">Retry</span> (action_retry)</li>
     <li>ดึงรายการหัก ณ ที่จ่ายจาก <span class="pill">move_ids</span> (account.withholding.move); รหัสเอกสาร <code>EWHT/%(year)s/</code></li>
   </ul>
 
   <h4>ภาษีเงินได้รอการตัดบัญชี (Deferred Tax / TAS 12)</h4>
   <ol class="steps">
-    <li><span class="stitle">สร้างใบงาน</span> เปิด <b>od19.deferred.tax.worksheet</b> (สถานะ <span class="badge b-gray">Draft</span>)</li>
+    <li><span class="stitle">สร้างใบงาน</span> เปิด <b>od19.deferred.tax.worksheet</b> (สถานะ <span class="badge b-gray">ฉบับร่าง (Draft)</span>)</li>
     <li><span class="stitle">กรอกรายการ</span> เพิ่มบรรทัด <b>od19.deferred.tax.line</b> โดยเลือกหมวด: สินทรัพย์ถาวร / ประมาณการ / ค่าเผื่อ / สินค้าคงเหลือ / อื่น ๆ พร้อมมูลค่าตามบัญชี, ฐานภาษี และอัตราภาษี</li>
-    <li><span class="stitle">บันทึกบัญชี</span> กด <span class="kbd">Post</span> (action_post_deferred_tax) ระบบคำนวณ DTA/DTL และสร้างรายการบัญชี (ดูได้ผ่าน <span class="kbd">View Journal Entry</span>) — สถานะเป็น <span class="badge b-green">Posted</span></li>
+    <li><span class="stitle">บันทึกบัญชี</span> กด <span class="kbd">Post</span> (action_post_deferred_tax) ระบบคำนวณ DTA/DTL และสร้างรายการบัญชี (ดูได้ผ่าน <span class="kbd">View Journal Entry</span>) — สถานะเป็น <span class="badge b-green">บันทึกบัญชีแล้ว (Posted)</span></li>
   </ol>
 
   <h4>อากรแสตมป์ (Stamp Duty)</h4>
   <div class="grid two">
     <div class="tile"><div class="t">อัตราอากร</div><p><b>od19.stamp.duty.rate</b> รองรับแบบอัตราแบบขั้นบันได (scale) และแบบคงที่ (fixed) พร้อมฐานต่อหน่วยและเพดานสูงสุด</p></div>
-    <div class="tile"><div class="t">บันทึกอากร</div><p><b>od19.stamp.duty</b> สถานะ <span class="badge b-gray">Draft</span> → <span class="badge b-green">Paid</span> (action_mark_paid / action_reset_draft) คำนวณอัตโนมัติ</p></div>
+    <div class="tile"><div class="t">บันทึกอากร</div><p><b>od19.stamp.duty</b> สถานะ <span class="badge b-gray">ฉบับร่าง (Draft)</span> → <span class="badge b-green">จ่ายแล้ว (Paid)</span> (action_mark_paid / action_reset_draft) คำนวณอัตโนมัติ</p></div>
   </div>
 
   <h4>สิทธิ์ &amp; ข้อควรระวัง</h4>
@@ -173,34 +195,127 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
   <p>
     ให้ <b>งบแสดงฐานะทางการเงิน (งบดุล)</b> รูปแบบพร้อมใช้ โดยอิงกับ <b>MIS Builder</b> (OCA <span class="pill">mis_builder</span>)
     มีการเปรียบเทียบหลายงวด และตรวจสอบความสมดุล (Assets = Liabilities + Equity) อัตโนมัติ
+    ออกแบบให้ดูงบได้ ณ วันที่ใด ๆ โดยไม่ต้องปิดงวดก่อน และปรับนิยาม/ตัวชี้วัดได้เองโดยไม่แตะข้อมูลบัญชี
   </p>
 
-  <h4>เมนู</h4>
-  <p><span class="path">การบัญชี › รายงาน › MIS Reports</span> (จาก mis_builder) เลือกงบ <b>งบแสดงฐานะทางการเงิน (Balance Sheet)</b> หรือเรียกใช้ instance ของงบ</p>
-
-  <h4>ขั้นตอนการใช้งาน</h4>
-  <ol class="steps">
-    <li><span class="stitle">เลือกงบ</span> เปิดรายงาน <b>งบแสดงฐานะทางการเงิน (Balance Sheet)</b></li>
-    <li><span class="stitle">กำหนดงวด</span> ระบบมีคอลัมน์เปรียบเทียบ 3 งวด: <b>เดือนปัจจุบัน</b>, <b>เดือนก่อน</b> (หัก 1 เดือน) และ <b>เดือนเดียวกับปีก่อน</b> (หัก 12 เดือน)</li>
-    <li><span class="stitle">เลือกสมุด/สถานะ</span> ค่าเริ่มต้นนับเฉพาะรายการที่ <b>posted</b> (<span class="pill">target_move = posted</span>)</li>
-    <li><span class="stitle">พิมพ์ / ส่งออก</span> รองรับ PDF แนวนอน (<span class="pill">landscape_pdf</span>) และเปรียบเทียบงวด (<span class="pill">comparison_mode</span>)</li>
-  </ol>
-
-  <h4>โครงสร้างตัวชี้วัด (KPIs)</h4>
+  <h4>แนวคิด MIS Builder (โครงสร้าง 3 ชั้น)</h4>
+  <p>MIS Builder แยก <b>“นิยามรายงาน”</b> ออกจาก <b>“รอบการออกรายงาน”</b> จึงแก้สูตร KPI ได้โดยไม่กระทบข้อมูลจริง:</p>
   <table>
-    <thead><tr><th>ลำดับ</th><th>กลุ่ม</th><th>ตัวอย่าง KPI</th></tr></thead>
+    <thead><tr><th>ชั้น</th><th>Model</th><th>หน้าที่</th></tr></thead>
     <tbody>
-      <tr><td>10–70</td><td>สินทรัพย์</td><td>เงินสด, ลูกหนี้, สินทรัพย์หมุนเวียน, ค่าใช้จ่ายล่วงหน้า, สินทรัพย์ไม่หมุนเวียน, สินทรัพย์ถาวร และ<b>รวมสินทรัพย์</b></td></tr>
-      <tr><td>110–150</td><td>หนี้สิน</td><td>เจ้าหนี้, บัตรเครดิต, หนี้สินหมุนเวียน, หนี้สินไม่หมุนเวียน และ<b>รวมหนี้สิน</b></td></tr>
-      <tr><td>210–240</td><td>ส่วนของเจ้าของ</td><td>ทุนเรือนหุ้น, กำไรสะสม, ผลการดำเนินงาน และ<b>รวมส่วนของเจ้าของ</b></td></tr>
-      <tr><td>310</td><td>รวมทั้งสิ้น</td><td>หนี้สิน + ส่วนของเจ้าของ</td></tr>
-      <tr><td>320</td><td>ตรวจสอบ</td><td><b>bs_check</b> — แสดง “BS - Good” เมื่อยอดต่าง &lt; 0.005 มิฉะนั้นเป็น “BS - Bad”</td></tr>
+      <tr><td>แม่แบบรายงาน</td><td><code>mis.report</code></td><td>ชุดตัวชี้วัด (KPI) และสูตรคำนวณ — ในที่นี้คือ <b>งบแสดงฐานะทางการเงิน (Balance Sheet)</b></td></tr>
+      <tr><td>ตัวชี้วัด</td><td><code>mis.report.kpi</code></td><td>แต่ละบรรทัดของงบ เช่น <code>bs_assets_cash</code> พร้อมสูตร <code>bale[][]</code></td></tr>
+      <tr><td>อินสแตนซ์รายงาน</td><td><code>mis.report.instance</code></td><td>“รอบที่ออกรายงาน” — ผูกแม่แบบ + งวดเปรียบเทียบ + ตัวกรอง (target move ฯลฯ)</td></tr>
+      <tr><td>งวดเปรียบเทียบ</td><td><code>mis.report.instance.period</code></td><td>คอลัมน์ของรายงาน (relative/fixed, รายเดือน/ไตรมาส/ปี, offset, duration)</td></tr>
     </tbody>
   </table>
 
+  <h4>เมนู</h4>
+  <p>
+    <span class="path">การบัญชี (Accounting) › รายงาน (Reporting) › รายงาน MIS (MIS Reporting) › รายงาน MIS (MIS Reports)</span>
+    (เมนูจาก mis_builder, ต้องมีสิทธิ์ <span class="pill">group_account_readonly</span>) ประกอบด้วย
+  </p>
+  <ul>
+    <li><b>MIS Reports</b> — รายการอินสแตนซ์ของงบทั้งหมด (มี <b>งบแสดงฐานะทางการเงิน (Balance Sheet)</b> อยู่ในนี้)</li>
+    <li><b>Last Reports Generated</b> — รายงานชั่วคราวที่เพิ่งสั่งออกรายการล่าสุด (temporary instances)</li>
+  </ul>
+
+  <h4>ขั้นตอนการใช้งานอย่างละเอียด</h4>
+  <ol class="steps">
+    <li><span class="stitle">เปิดรายการงบ</span> เข้า <b>การบัญชี › รายงาน › MIS Reporting › MIS Reports</b> — แต่ละแถวมีปุ่มด่วน <b>Preview</b> (แว่นขยาย), <b>Print</b> (เครื่องพิมพ์), <b>Export</b> (ดาวน์โหลด XLSX) และคอลัมน์ <b>Template</b>, <b>Target Moves</b>, <b>Base date</b></li>
+    <li><span class="stitle">เปิดอินสแตนซ์</span> คลิกแถว <b>งบแสดงฐานะทางการเงิน (Balance Sheet)</b> เพื่อดูพารามิเตอร์ หรือกดปุ่ม <b>Preview</b> เพื่อดูผลทันที</li>
+    <li><span class="stitle">กด Preview</span> ระบบคำนวณและแสดงตาราง KPI — แต่ละบรรทัดคือ KPI หนึ่งตัว แต่ละคอลัมน์คือหนึ่งงวดเปรียบเทียบ</li>
+    <li><span class="stitle">เจาะดูรายละเอียด (Drill-down)</span> คลิกตัวเลขที่ขีดเส้นใต้ ระบบเปิด <b>รายการบัญชี (journal items)</b> ที่ประกอบเป็นยอดนั้น</li>
+    <li><span class="stitle">พิมพ์ / ส่งออก</span> ใช้ปุ่ม <b>Print</b> (PDF แนวนอน) หรือ <b>Export</b> (XLSX) บนแถบเครื่องมือ</li>
+    <li><span class="stitle">บันทึก / ปักหมุด</span> กด <b>Save</b> เพื่อเก็บเป็นอินสแตนซ์ถาวร หรือ <b>Add to dashboard</b> เพื่อปักหมุดรายงานไว้บนแดชบอร์ด</li>
+  </ol>
+
+  <h4>พารามิเตอร์ของอินสแตนซ์รายงาน</h4>
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th><th>ค่าในงบนี้</th></tr></thead>
+    <tbody>
+      <tr><td><code>Template</code> (report_id)</td><td>แม่แบบ KPI ที่ใช้ออกงบ</td><td>งบแสดงฐานะทางการเงิน (Balance Sheet)</td></tr>
+      <tr><td><code>Comparison mode</code></td><td>แสดงหลายช่วงเวลียงข้างกัน</td><td>เปิด (เปรียบเทียบ 3 งวด)</td></tr>
+      <tr><td><code>Target Moves</code></td><td>นับเฉพาะรายการที่ <b>post</b> หรือรวมร่าง (all)</td><td><b>Posted</b> เท่านั้น</td></tr>
+      <tr><td><code>Base date</code> (pivot_date)</td><td>วันที่อ้างอิงสำหรับงวดแบบ relative</td><td>วันนี้ (แก้วันที่ได้ที่แถบเครื่องมือ)</td></tr>
+      <tr><td><code>Landscape PDF</code></td><td>พิมพ์ PDF แนวนอน</td><td>เปิด</td></tr>
+      <tr><td><code>Multi-company / Currency</code></td><td>รวมหลายบริษัท / สกุลเงินที่แสดง</td><td>ตามบริษัทที่ล็อกอิน</td></tr>
+    </tbody>
+  </table>
+
+  <h4>งวดเปรียบเทียบ (Periods)</h4>
+  <p>งบนี้ตั้งงวดเปรียบเทียบไว้ 3 คอลัมน์ (แก้/เพิ่มได้ที่แท็บ <b>Periods</b> ของอินสแตนซ์):</p>
+  <table>
+    <thead><tr><th>งวด</th><th>โหมด</th><th>ค่า</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td>เดือนปัจจุบัน</td><td>relative</td><td>month, offset 0</td><td>งวดปัจจุบัน</td></tr>
+      <tr><td>เดือนก่อน</td><td>relative</td><td>month, offset −1</td><td>งวดก่อนหน้า 1 เดือน</td></tr>
+      <tr><td>เดือนเดียวกันปีก่อน</td><td>relative</td><td>month, offset −12</td><td>เทียบปีต่อปี (YoY)</td></tr>
+    </tbody>
+  </table>
+  <div class="callout note">
+    <b>โหมดงวด:</b> <b>relative</b> = คำนวณจาก Base date (offset บวก/ลบ + duration + หน่วย m/q/y) ·
+    <b>fixed</b> = ระบุช่วงวันที่ตายตัว (date_from–date_to) — เหมาะกับงวดที่ปิดแล้ว
+  </div>
+
+  <h4>โครงสร้างตัวชี้วัด (KPIs) ของงบดุล</h4>
+  <table>
+    <thead><tr><th>ลำดับ</th><th>KPI (name)</th><th>รายการ</th><th>ดึงจาก account_type</th></tr></thead>
+    <tbody>
+      <tr><td>10</td><td><code>bs_assets_cash</code></td><td>เงินสดและรายการเทียบเท่าเงินสด</td><td><code>asset_cash</code></td></tr>
+      <tr><td>20</td><td><code>bs_assets_receivable</code></td><td>ลูกหนี้การค้าและลูกหนี้อื่น</td><td><code>asset_receivable</code></td></tr>
+      <tr><td>30</td><td><code>bs_assets_current</code></td><td>สินทรัพย์หมุนเวียนอื่น</td><td><code>asset_current</code></td></tr>
+      <tr><td>40</td><td><code>bs_assets_prepayments</code></td><td>ค่าใช้จ่ายจ่ายล่วงหน้า</td><td><code>asset_prepayments</code></td></tr>
+      <tr><td>50</td><td><code>bs_assets_non_current</code></td><td>สินทรัพย์ไม่หมุนเวียนอื่น</td><td><code>asset_non_current</code></td></tr>
+      <tr><td>60</td><td><code>bs_assets_fixed</code></td><td>ที่ดิน อาคารและอุปกรณ์</td><td><code>asset_fixed</code></td></tr>
+      <tr><td>70</td><td><code>bs_assets_total</code></td><td><b>รวมสินทรัพย์</b></td><td>ผลรวม 10–60</td></tr>
+      <tr><td>110</td><td><code>bs_liab_payable</code></td><td>เจ้าหนี้การค้าและเจ้าหนี้อื่น</td><td><code>liability_payable</code></td></tr>
+      <tr><td>120</td><td><code>bs_liab_credit_card</code></td><td>เจ้าหนี้บัตรเครดิต</td><td><code>liability_credit_card</code></td></tr>
+      <tr><td>130</td><td><code>bs_liab_current</code></td><td>หนี้สินหมุนเวียนอื่น</td><td><code>liability_current</code></td></tr>
+      <tr><td>140</td><td><code>bs_liab_non_current</code></td><td>หนี้สินไม่หมุนเวียน</td><td><code>liability_non_current</code></td></tr>
+      <tr><td>150</td><td><code>bs_liab_total</code></td><td><b>รวมหนี้สิน</b></td><td>ผลรวม 110–140 (กลับเครื่องหมาย)</td></tr>
+      <tr><td>210</td><td><code>bs_equity_share</code></td><td>ทุนและส่วนเกินมูลค่าหุ้น</td><td><code>equity</code></td></tr>
+      <tr><td>220</td><td><code>bs_equity_retained</code></td><td>กำไร(ขาดทุน)สะสมยกมา</td><td><code>equity_unaffected</code></td></tr>
+      <tr><td>230</td><td><code>bs_net_result</code></td><td>กำไร(ขาดทุน)สุทธิสำหรับงวด</td><td><code>income / expense</code></td></tr>
+      <tr><td>240</td><td><code>bs_equity_total</code></td><td><b>รวมส่วนของผู้ถือหุ้น</b></td><td>ผลรวม 210–230</td></tr>
+      <tr><td>310</td><td><code>bs_liab_equity_total</code></td><td><b>รวมหนี้สินและส่วนของผู้ถือหุ้น</b></td><td>= 150 + 240</td></tr>
+      <tr><td>320</td><td><code>bs_check</code></td><td><b>ผลต่าง (สินทรัพย์ − หนี้สินและส่วนของผู้ถือหุ้น)</b></td><td>= 70 − 310</td></tr>
+    </tbody>
+  </table>
+
+  <h4>บรรทัดตรวจสอบความสมดุล (bs_check)</h4>
+  <p>
+    KPI <code>bs_check</code> = <b>รวมสินทรัพย์ − รวมหนี้สินและส่วนของผู้ถือหุ้น</b> ต้องเป็น <b>0</b>
+    และจัดสีบรรทัดอัตโนมัติด้วย <code>style_expression</code>:
+    แสดง <b>“BS - Good”</b> เมื่อผลต่าง &lt; 0.005 มิฉะนั้นเป็น <b>“BS - Bad”</b> (บรรทัดจะเปลี่ยนสีเตือน)
+  </p>
+  <div class="callout warn">
+    <b>ข้อควรระวัง:</b> ถ้าพบ “BS - Bad” ให้ตรวจว่า (1) <b>Target Moves</b> ตั้งเป็น <b>Posted</b> หรือไม่
+    (2) มีรายการที่ยังไม่ลงบัญชี/ลงไม่ครบ (3) งวดของแต่ละคอลัมน์สอดคล้องกัน — งบดุลที่ถูกต้องต้องสมดุลเสมอ
+  </div>
+
+  <h4>แถบเครื่องมือของรายงาน (Report Toolbar)</h4>
+  <ul>
+    <li><b>Base date</b> — เปลี่ยนวันที่อ้างอิงของงวดแบบ relative (ทุกคอลัมน์เลื่อนตาม)</li>
+    <li><b>Refresh</b> — คำนวณใหม่หลังเปลี่ยนวันที่/ตัวกรอง</li>
+    <li><b>Print</b> — ออก PDF (แนวนอน)</li>
+    <li><b>Export</b> — ดาวน์โหลด XLSX</li>
+    <li><b>Settings</b> — เปิดหน้าตั้งค่าอินสแตนซ์ (แม่แบบ/งวด/ตัวกรอง)</li>
+    <li><b>ไอคอนขยาย (resize)</b> — สลับโหมดแสดงเต็มความกว้าง</li>
+  </ul>
+
+  <h4>การเพิ่ม/แก้ตัวชี้วัด (KPI)</h4>
+  <ol class="steps">
+    <li><span class="stitle">เปิดตัวแก้ไข</span> เข้า <b>การตั้งค่า › เทคนิค › MIS Reports</b> (หรือ <b>Settings › Technical › Reporting › MIS Reports</b>) เลือกแม่แบบ <b>งบแสดงฐานะทางการเงิน (Balance Sheet)</b></li>
+    <li><span class="stitle">แก้ KPI</span> เพิ่ม/แก้/ลบตัวชี้วัดในแท็บ <b>KPIs</b> — ตั้ง <b>Sequence</b> เพื่อจัดลำดับบรรทัด, <b>Description</b> เป็นชื่อบรรทัด, <b>Style</b> สำหรับตัวหนา/เส้นคั่น ของยอดรวม</li>
+    <li><span class="stitle">เขียนสูตร</span> ใช้ภาษาสูตรของ MIS Builder เช่น <code>bale[][]</code> (ยอดคงเหลือปลายงวด), <code>balp[][]</code> (ยอดเคลื่อนไหวในงวด) และอ้าง KPI อื่นได้ด้วยชื่อ เช่น <code>bs_assets_cash + bs_assets_receivable</code></li>
+    <li><span class="stitle">บันทึก</span> กด Save แล้วกลับไปกด <b>Preview</b> ที่อินสแตนซ์เพื่อดูผลที่เปลี่ยน</li>
+  </ol>
+
   <div class="callout tip">
-    <b>เคล็ดลับ:</b> สูตร KPI ใช้ฟังก์ชันของ MIS Builder (เช่น <code>bale [ ('account_type','=','asset_cash') ]</code>)
-    หากต้องเพิ่ม/ปรับตัวชี้วัด ให้แก้ที่นิยาม <b>mis.report</b> ของงบ — และปิดงวดบัญชีก่อนออกรายงานเพื่อความแม่นยำ
+    <b>เคล็ดลับ:</b> การเพิ่ม <b>auto_expand_accounts</b> ให้ KPI จะทำให้กางบัญชีลูกที่ประกอบเป็นยอดนั้นออกมาใต้บรรทัดโดยอัตโนมัติ ·
+    หากต้องปรับให้เหมาะกับหลายบริษัท ให้เปิด <b>Multi-company</b> ที่อินสแตนซ์ (ต้องมีสิทธิ์หลายบริษัท) ·
+    และควรปิดงวดบัญชีก่อนออกรายงานทางการเพื่อความแม่นยำ
   </div>
 
   <!-- ============================================================= -->
@@ -214,8 +329,8 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">การบัญชี › รายงาน › Accounting Operational Closure</span></li>
-    <li><span class="path">การบัญชี › Finance Control Board</span> (แดชบอร์ด)</li>
+    <li><span class="path">การบัญชี (Accounting) › รายงาน (Reporting) › รายงานปิดงานบัญชีปฏิบัติการ (Accounting Operational Closure)</span></li>
+    <li><span class="path">การบัญชี (Accounting) › แดชบอร์ดควบคุมการเงิน (Finance Control Board)</span> (แดชบอร์ด)</li>
     <li>เมนูหลักปรับชื่อเป็น <b>การบัญชี (Accounting)</b> และ <b>รายการบัญชี (Accounting Entries)</b></li>
   </ul>
 
@@ -266,7 +381,7 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
   </p>
 
   <h4>เมนู</h4>
-  <p><span class="path">การบัญชี › รายงาน › Money In Analysis</span> ประกอบด้วย</p>
+  <p><span class="path">การบัญชี (Accounting) › รายงาน (Reporting) › วิเคราะห์เงินเข้า (Money In Analysis)</span> ประกอบด้วย</p>
   <ul>
     <li><b>Generate Report</b> — เปิดวิซาร์ดสร้างรายงาน</li>
     <li><b>Report Runs</b> — ชุดผลลัพธ์ที่สร้างไว้</li>
@@ -287,8 +402,8 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
     <span class="stp">Draft</span><span class="arrow">→</span><span class="stp">Done</span>
   </div>
   <ul>
-    <li>สถานะ <span class="badge b-gray">Draft</span> — แก้ไข/สร้างบรรทัดได้</li>
-    <li>สถานะ <span class="badge b-green">Done</span> — <b>ล็อกข้อมูลเป็น snapshot</b> ห้ามแก้ไขและห้ามย้อนสถานะ</li>
+    <li>สถานะ <span class="badge b-gray">ฉบับร่าง (Draft)</span> — แก้ไข/สร้างบรรทัดได้</li>
+    <li>สถานะ <span class="badge b-green">เสร็จสิ้น (Done)</span> — <b>ล็อกข้อมูลเป็น snapshot</b> ห้ามแก้ไขและห้ามย้อนสถานะ</li>
   </ul>
 
   <h4>ปุ่ม &amp; สิทธิ์</h4>
@@ -338,13 +453,13 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">การบัญชี › ลูกหนี้ › หนี้สงสัยจะสูญ (Doubtful Debt)</span>
+    <li><span class="path">การบัญชี (Accounting) › ลูกหนี้ (Receivables) › หนี้สงสัยจะสูญ (Doubtful Debt)</span>
       <ul>
         <li>ตั้งค่าเผื่อหนี้สงสัยจะสูญ</li>
         <li>ตัดหนี้สูญ</li>
       </ul>
     </li>
-    <li><span class="path">การบัญชี › การตั้งค่า › ช่วงอายุหนี้ (Aging Buckets)</span> (เฉพาะผู้จัดการบัญชี)</li>
+    <li><span class="path">การบัญชี (Accounting) › การตั้งค่า (Configuration) › ช่วงอายุหนี้ (Aging Buckets)</span> (เฉพาะผู้จัดการบัญชี)</li>
   </ul>
 
   <h4>การตั้งค่าเผื่อหนี้สงสัยจะสูญ</h4>
@@ -353,7 +468,7 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
     <li><span class="stitle">คำนวณ</span> กด <span class="kbd">Compute</span> (action_compute) ระบบสร้างบรรทัดจากลูกหนี้คงค้างตามช่วงอายุหนี้ แล้วสรุปเป็น <span class="pill">total_balance</span> และ <span class="pill">total_provision_amount</span></li>
     <li><span class="stitle">บันทึกบัญชี</span> กด <span class="kbd">Post</span> (action_post) ระบบสร้างรายการ เดบิตค่าใช้จ่าย / เครดิตค่าเผื่อ (ดูผ่าน <span class="kbd">View Move</span>)</li>
   </ol>
-  <p>สถานะ: <span class="badge b-gray">Draft</span> → <span class="badge b-green">Posted</span> → <span class="badge b-red">Cancelled</span> (ย้อนกลับได้ด้วย Reset to Draft)</p>
+  <p>สถานะ: <span class="badge b-gray">ฉบับร่าง (Draft)</span> → <span class="badge b-green">บันทึกบัญชีแล้ว (Posted)</span> → <span class="badge b-red">ยกเลิก (Cancelled)</span> (ย้อนกลับได้ด้วย Reset to Draft)</p>
 
   <h4>การตัดหนี้สูญ (Write-off)</h4>
   <ol class="steps">
@@ -362,7 +477,7 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
     <li><span class="stitle">อนุมัติ</span> กด <span class="kbd">Approve</span> (action_approve) — ต้องมีสิทธิ์ <span class="pill">account.group_account_manager</span></li>
     <li><span class="stitle">บันทึกบัญชี</span> กด <span class="kbd">Post</span> (action_post) — ต้อง <b>อนุมัติแล้ว</b> และ <b>มีหลักฐานแนบ</b> ระบบสร้างรายการ เดบิตหนี้สูญ / เครดิตลูกหนี้ และกระทบยอดให้</li>
   </ol>
-  <p>สถานะ: <span class="badge b-gray">Draft</span> → <span class="badge b-blue">Approved</span> → <span class="badge b-green">Posted</span> → <span class="badge b-red">Cancelled</span></p>
+  <p>สถานะ: <span class="badge b-gray">ฉบับร่าง (Draft)</span> → <span class="badge b-blue">อนุมัติแล้ว (Approved)</span> → <span class="badge b-green">บันทึกบัญชีแล้ว (Posted)</span> → <span class="badge b-red">ยกเลิก (Cancelled)</span></p>
 
   <h4>ช่วงอายุหนี้ (Aging Buckets)</h4>
   <ul>
@@ -386,13 +501,13 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">การบัญชี › เจ้าหนี้ › ใบสำคัญจ่าย — รออนุมัติ / Payment Vouchers</span></li>
-    <li><span class="path">การบัญชี › ลูกหนี้ › ใบสำคัญรับเงิน — รออนุมัติ / Receipt Vouchers</span></li>
+    <li><span class="path">การบัญชี (Accounting) › เจ้าหนี้ (Payables) › ใบสำคัญจ่าย — รออนุมัติ (Payment Vouchers)</span></li>
+    <li><span class="path">การบัญชี (Accounting) › ลูกหนี้ (Receivables) › ใบสำคัญรับเงิน — รออนุมัติ (Receipt Vouchers)</span></li>
   </ul>
 
   <h4>ขั้นตอน (บนรายการชำระเงิน)</h4>
   <ol class="steps">
-    <li><span class="stitle">เตรียมจ่าย</span> กด <span class="kbd">เตรียมจ่าย / Prepare</span> (action_od19_prepare) — สถานะเตรียมเปลี่ยนเป็น <span class="badge b-amber">Prepared</span> และบันทึกผู้เตรียม/วันที่</li>
+    <li><span class="stitle">เตรียมจ่าย</span> กด <span class="kbd">เตรียมจ่าย / Prepare</span> (action_od19_prepare) — สถานะเตรียมเปลี่ยนเป็น <span class="badge b-amber">เตรียมจ่าย (Prepared)</span> และบันทึกผู้เตรียม/วันที่</li>
     <li><span class="stitle">อนุมัติ</span> กด <span class="kbd">อนุมัติ / Approve</span> (action_od19_approve) — บันทึกผู้อนุมัติ/วันที่</li>
     <li><span class="stitle">ข้ามการอนุมัติ (ถ้าจำเป็น)</span> ผู้มีสิทธิ์อนุมัติกด <span class="kbd">ข้ามการอนุมัติ / Override</span> (action_od19_override) พร้อมระบุเหตุผล (<span class="pill">od19_override_reason</span>)</li>
     <li><span class="stitle">ยืนยันชำระ</span> กดปุ่มยืนยันของ Odoo ตามปกติ (action_post)</li>
@@ -434,7 +549,7 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
 
   <h4>เมนู / การตั้งค่า</h4>
   <ul>
-    <li><span class="path">การตั้งค่า › การบัญชี › สกุลเงิน › BOT Provider</span> — กรอก <span class="pill">BOT Token</span> (แสดงแบบรหัสผ่าน, เฉพาะผู้ดูแลระบบ)</li>
+    <li><span class="path">การตั้งค่า (Configuration) › การบัญชี (Accounting) › สกุลเงิน (Currencies) › ผู้ให้บริการ BOT (BOT Provider)</span> — กรอก <span class="pill">โทเคน BOT (BOT Token)</span> (แสดงแบบรหัสผ่าน, เฉพาะผู้ดูแลระบบ)</li>
     <li>เพิ่มบริการ <b>Bank of Thailand (BOT)</b> ในผู้ให้บริการอัตราแลกเปลี่ยน (res.currency.rate.provider)</li>
     <li>สกุลเงิน (res.currency) เพิ่มฟิลด์ <span class="pill">bot_currency_name</span> และ <span class="pill">bot_currency_rate_type</span></li>
   </ul>
@@ -472,7 +587,7 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
   </p>
 
   <h4>เมนู</h4>
-  <p><span class="path">Billing Requests / คำขอเปิดบิล</span> ประกอบด้วย</p>
+  <p><span class="path">คำขอเปิดบิล (Billing Requests)</span> ประกอบด้วย</p>
   <ul>
     <li><b>All Requests / คำขอทั้งหมด</b> — ดูทุกคำขอ</li>
     <li><b>Billing Queue / คิวรอออกบิล</b> — เฉพาะคำขอที่ส่งรอออกบิล (เฉพาะกลุ่มบัญชีผู้เปิดบิล)</li>
@@ -529,6 +644,16 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
     ตั้งค่าบังคับหลักฐาน/ต้นฉบับได้ที่ระดับบริษัท (AR require evidence และ AP require original)
   </div>
 
+  <div class="handoff in">
+    <p class="hd-head">⬅️ รับต่อจาก: งานส่งมอบที่พร้อมวางบิล <span class="hd-tag">handoff · in</span></p>
+    <div class="hd-flow">
+      <a href="#sale-2">หลักฐานประกอบการวางบิล</a><span class="hd-arrow">→</span>
+      <a href="#proj-3">Timesheet → Invoice</a><span class="hd-arrow">→</span>
+      <a href="#acc2-10">คำขอเปิดบิลกลาง (ที่นี่)</a>
+    </div>
+    <p class="hd-note">รวมคำขอเปิดบิลจากทุกต้นทาง (ใบส่งของ/ใบสั่งขาย/ใบสั่งซื้อ/งานโครงการ) ไว้ที่เดียว บัญชีจึงตรวจหลักฐานและออกบิลได้จากศูนย์กลาง โดยกันดึงซ้ำและกันออกบิลซ้ำ</p>
+  </div>
+
   <!-- ============================================================= -->
   <h3 class="mod" id="acc2-11"><span class="mtag">od19_accounting_document_sequence</span> รหัสเอกสารบัญชี (Accounting Document Sequences)</h3>
 
@@ -538,7 +663,7 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
   </p>
 
   <h4>เมนู / การตั้งค่า</h4>
-  <p><span class="path">การตั้งค่า › เทคนิค › Sequence</span> (ir.sequence) — โมดูลนี้สร้างรหัสไว้ล่วงหน้าแบบ <code>noupdate</code></p>
+  <p><span class="path">การตั้งค่า (Configuration) › เทคนิค (Technical) › รหัสเอกสาร (Sequence)</span> (ir.sequence) — โมดูลนี้สร้างรหัสไว้ล่วงหน้าแบบ <code>noupdate</code></p>
 
   <h4>กลุ่มรหัสเอกสารหลัก</h4>
   <div class="grid two">
@@ -553,7 +678,7 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
 
   <h4>การใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">ตรวจรหัสที่มีอยู่</span> เปิด <span class="path">การตั้งค่า › เทคนิค › Sequence</span> เพื่อดูหรือปรับเลขถัดไป/คำนำหน้า</li>
+    <li><span class="stitle">ตรวจรหัสที่มีอยู่</span> เปิด <span class="path">การตั้งค่า (Configuration) › เทคนิค (Technical) › รหัสเอกสาร (Sequence)</span> เพื่อดูหรือปรับเลขถัดไป/คำนำหน้า</li>
     <li><span class="stitle">ใช้งานอัตโนมัติ</span> เอกสารจะดึงรหัสตาม <code>code</code> ของแต่ละโมดูล (ไม่ต้องกรอกเอง)</li>
     <li><span class="stitle">ปรับรูปแบบ</span> แก้ prefix/padding/ช่วงเวลาได้ตามนโยบายเลขที่ของบริษัท (ทำอย่างระมัดระวัง — กระทบเอกสารเดิม)</li>
   </ol>
@@ -563,9 +688,101 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
     ตัวเลขและคำนำหน้าแสดงได้จริงจะขึ้นกับความละเอียดแต่ละบริษัท (company_id = False หมายถึงใช้ร่วมกันทุกบริษัท)
   </div>
 
+  <!-- ============================================================= -->
+  <h3 class="mod" id="acc2-12"><span class="mtag">od19_mis_financial_statements</span> งบการเงินระดับหัวข้อบัญชี (MIS Financial Statements)</h3>
+
+  <h4>วัตถุประสงค์</h4>
+  <p>
+    โมดูลนี้ต่อยอด <b>MIS Builder</b> ให้พร้อมใช้งานงบการเงินมาตรฐานทันที —
+    โดยไม่สร้างโมเดลหรือเมนูใหม่ แต่ <b>ติดตั้งชุดรายงาน MIS สำเร็จรูป</b> (งบแสดงฐานะทางการเงิน, งบกำไรขาดทุน,
+    งบกระแสเงินสด และงบประมาณ) พร้อมสไตล์การจัดรูปแบบและชุดเปรียบเทียบงวดให้ครบ
+  </p>
+
+  <h4>เมนู / ตำแหน่งใช้งาน</h4>
+  <p>อยู่ภายใต้แอป <b>การบัญชี</b> ในเมนูด้านบนสุดของโมดูล MIS (<span class="path">การบัญชี (Accounting) › รายงาน MIS / งบประมาณ (MIS Reports / Budgets)</span> ตามที่ MIS Builder ติดตั้งไว้)</p>
+
+  <h4>รายงาน MIS ที่ติดตั้งให้</h4>
+  <table>
+    <thead><tr><th>รายงาน</th><th>รหัส</th><th>รายละเอียด</th></tr></thead>
+    <tbody>
+      <tr><td>งบแสดงฐานะทางการเงิน</td><td><code>mis_report_balance_sheet</code></td><td>สินทรัพย์ / หนี้สิน / ส่วนของผู้ถือหุ้น</td></tr>
+      <tr><td>งบกำไรขาดทุน</td><td><code>mis_report_profit_loss</code></td><td>รายได้ − ค่าใช้จ่าย = กำไร/ขาดทุน</td></tr>
+      <tr><td>งบกระแสเงินสด (วิธีทางอ้อม)</td><td><code>mis_report_cash_flow</code></td><td>กระแสเงินสดจากกิจกรรมดำเนินงาน/ลงทุน/จัดหาเงิน</td></tr>
+      <tr><td>งบประมาณประจำปี</td><td><code>mis_budget_annual_pl</code></td><td>งบประมาณกำไรขาดทุนเทียบผลจริง</td></tr>
+    </tbody>
+  </table>
+
+  <h4>ชุดเปรียบเทียบงวด (Instances)</h4>
+  <p>
+    แต่ละรายงานมี Instance ที่ตั้งค่าเปรียบเทียบไว้แล้ว: <b>เดือนปัจจุบัน / เดือนก่อน / เดือนเดียวกันของปีก่อน</b>
+    และตั้งรูปแบบการพิมพ์เป็น <b>แนวนอน (landscape PDF)</b> โดยดึงเฉพาะรายการที่ <b>ลงบัญชีแล้ว (posted)</b>
+  </p>
+
+  <h4>สไตล์การจัดรูปแบบ (Styles)</h4>
+  <p>
+    ติดตั้งสไตล์พร้อมใช้: <span class="pill">บรรทัดทั่วไป (FS - line)</span>, <span class="pill">กลุ่มหัวข้อ (FS - group header)</span>,
+    <span class="pill">ยอดรวมย่อย (FS - sub total)</span>, <span class="pill">ยอดรวม (FS - total)</span>, <span class="pill">ค่าดี (เขียว) (FS - Good)</span>,
+    <span class="pill">ค่าผิดปกติ (แดง) (FS - Bad)</span>
+  </p>
+
+  <h4>การใช้งาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">เปิดรายงาน</span> ไปที่เมนู MIS ของแอปการบัญชี แล้วเลือกรายงานที่ต้องการ</li>
+    <li><span class="stitle">เลือกงวด/บริษัท</span> เลือกช่วงวันที่และบริษัทที่ต้องการดู (รองรับหลายบริษัท)</li>
+    <li><span class="stitle">เทียบงวด</span> เลือกคอลัมน์เปรียบเทียบ (เดือนก่อน/ปีก่อน) ตามที่ตั้งไว้ใน Instance</li>
+    <li><span class="stitle">พิมพ์/ส่งออก</span> พิมพ์เป็น PDF แนวนอนเพื่อส่งผู้บริหารหรือใช้ในรายงานประจำงวด</li>
+  </ol>
+
+  <div class="callout note">
+    <b>หมายเหตุ:</b> ข้อมูลถูกติดตั้งแบบ <code>noupdate="1"</code> — ปรับแก้รายงาน/สไตล์ได้จากหน้าจอ MIS Builder โดยไม่ถูกเขียนทับเมื่ออัปเดตโมดูล
+  </div>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="acc2-13"><span class="mtag">od19_payment_pull</span> ดึงเอกสารสร้างใบสำคัญ (Payment Pull)</h3>
+
+  <h4>วัตถุประสงค์</h4>
+  <p>
+    แทนการสร้างใบสำคัญจ่าย/รับทีละใบ โมดูลนี้เพิ่ม <b>วิซาร์ด “ดึงเอกสาร”</b> —
+    เลือกเอกสารค้างชำระหลายใบพร้อมกัน (ใบแจ้งหนี้/ใบวางบิล) แล้วสร้าง<b>ใบสำคัญจ่าย/รับ (Payment Voucher) เป็นชุด</b>ได้ในครั้งเดียว
+    พร้อมตัวเลือก “รวมตามคู่ค้า”, “เฉพาะที่เกินกำหนด”, “รวมรายการคืนเงิน”
+  </p>
+
+  <h4>จุดเข้าใช้งาน</h4>
+  <ul>
+    <li><span class="path">การบัญชี (Accounting) › ใบสำคัญจ่าย/รับ (Payment/Receipt Vouchers) › ปุ่ม (New)</span> — ถูกแทนที่ด้วยปุ่ม <span class="badge b-blue">สร้างใบสำคัญจ่ายใหม่ (New Payment Voucher (Pull))</span> / <span class="badge b-blue">สร้างใบสำคัญรับเงินใหม่ (New Receipt Voucher (Pull))</span></li>
+  </ul>
+
+  <h4>ขั้นตอนดึงเอกสาร</h4>
+  <ol class="steps">
+    <li><span class="stitle">เปิดวิซาร์ด</span> กด <b>New Payment / Receipt Voucher (Pull)</b> จากเมนูใบสำคัญ</li>
+    <li><span class="stitle">เลือกทิศทางและขอบเขต</span> ระบุ <span class="pill">ประเภท (Payment Type)</span>, บริษัท, <span class="pill">คู่ค้า (Partner)</span> (ถ้าต้องการเจาะจง), ช่วงวันที่ และติ๊ก <span class="pill">เฉพาะที่เกินกำหนด (Only overdue)</span> / <span class="pill">รวมรายการคืนเงิน (Include refunds)</span> ตามต้องการ</li>
+    <li><span class="stitle">ติ๊กรายการ</span> เลือกบรรทัดเอกสารที่ต้องการ (ระบบแสดงยอดรวม / ยอดคงเหลือ / ยอดที่จะจ่าย) และแก้ <span class="pill">ยอดที่จะจ่าย (Amount to pay)</span> รายบรรทัดได้</li>
+    <li><span class="stitle">ตั้งค่าการจ่าย</span> เลือก <span class="pill">สมุดบัญชี (Journal)</span>, <span class="pill">วันที่จ่าย (Payment date)</span> และเปิด <span class="pill">รวมตามคู่ค้า (One voucher per partner)</span> หากต้องการออกใบเดียวต่อคู่ค้า</li>
+    <li><span class="stitle">ดึงข้อมูล</span> กด <span class="badge b-green">ดึง (Pull)</span> — ระบบสร้างใบสำคัญผ่านกลไก <code>account.payment.register</code> โดยใบที่ได้อยู่สถานะ <b>ร่าง (draft)</b></li>
+  </ol>
+
+  <h4>ฟิลด์สำคัญของวิซาร์ด</h4>
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">ประเภท (Payment Type)</span></td><td>Outbound (จ่าย) / Inbound (รับ)</td></tr>
+      <tr><td><span class="pill">คู่ค้า (Partner)</span></td><td>เจาะจงคู่ค้า (เว้นว่าง = ทุกราย)</td></tr>
+      <tr><td><span class="pill">ช่วงวันที่ / เฉพาะเกินกำหนด (Date range / Only overdue)</span></td><td>กรองเอกสารตามวันครบกำหนด</td></tr>
+      <tr><td><span class="pill">รวมรายการคืนเงิน (Include refunds)</span></td><td>รวมใบลดหนี้/รายการคืนเงินที่เกี่ยวข้อง</td></tr>
+      <tr><td><span class="pill">รวมตามคู่ค้า (One voucher per partner)</span></td><td>ออกใบสำคัญเดียวต่อคู่ค้า (แทนใบแยกต่อเอกสาร)</td></tr>
+      <tr><td><span class="pill">ยอดที่จะจ่าย (รายบรรทัด) (Amount to pay)</span></td><td>ปรับยอดจ่ายแบบบางส่วน (partial) ได้ทีละบรรทัด</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <strong>เงื่อนไข:</strong> ต้องเลือกอย่างน้อย <b>1 เอกสาร</b> และยอดที่จะจ่ายต้อง <b>มากกว่าศูนย์และไม่เกินยอดคงเหลือ</b>
+    ของเอกสารนั้น — เอกสารต้นทางต้องอยู่สถานะ <b>ลงบัญชีแล้ว (posted)</b> และยังมียอดคงเหลือ
+    กรณีจ่ายบางส่วน (partial) ระบบจะออกใบแยกให้เสมอ
+  </div>
+
   <hr>
   <p class="footnote">
-    ส่วนที่ 3 (บัญชีและการเงิน — รายงานและภาษี) · ครอบคลุม 11 โมดูล ·
+    ส่วนที่ 4 (บัญชีและการเงิน — รายงานและภาษี) · ครอบคลุม 13 โมดูล ·
     เนื้อหาอ้างอิงจากโค้ดโมดูลจริงใน <code>custom_addons/</code> (manifest, models, views, data, report)
   </p>
 </section>

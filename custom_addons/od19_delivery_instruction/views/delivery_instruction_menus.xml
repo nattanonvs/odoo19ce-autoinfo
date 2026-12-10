@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Admin / inventory workspace root -->
+    <menuitem id="menu_od19_delivery_instruction_root"
+              name="Delivery Instructions"
+              groups="od19_delivery_instruction.group_od19_delivery_instruction_user,od19_delivery_instruction.group_od19_delivery_instruction_admin"
+              sequence="61"/>
+
+    <menuitem id="menu_od19_delivery_instruction_queue"
+              name="To Fulfill"
+              parent="menu_od19_delivery_instruction_root"
+              action="action_od19_delivery_instruction"
+              sequence="10"/>
+
+    <menuitem id="menu_od19_delivery_instruction_all"
+              name="All Instructions"
+              parent="menu_od19_delivery_instruction_root"
+              action="action_od19_delivery_instruction_all"
+              sequence="20"/>
+
+    <menuitem id="menu_od19_delivery_instruction_hold"
+              name="On Hold"
+              parent="menu_od19_delivery_instruction_root"
+              action="action_od19_delivery_instruction_hold"
+              sequence="30"/>
+
+    <!-- Shortcut from Sales ▸ Orders -->
+    <menuitem id="menu_od19_delivery_instruction_sales"
+              name="Delivery Instructions"
+              parent="sale.menu_sale_order"
+              action="action_od19_delivery_instruction_all"
+              groups="od19_delivery_instruction.group_od19_delivery_instruction_user"
+              sequence="25"/>
+
+</odoo>

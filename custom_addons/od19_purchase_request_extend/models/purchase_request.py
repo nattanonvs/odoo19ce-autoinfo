@@ -3,10 +3,10 @@ from odoo.exceptions import UserError
 
 
 class PurchaseRequest(models.Model):
-    _inherit = "purchase.request"
+    _inherit = ["purchase.request", "od19.validation.mixin"]
 
     od19_request_reason = fields.Text(
-        string="เหตุผลในการขอซื้อ / Request Reason",
+        string="Request Reason",
         tracking=True,
     )
     od19_priority = fields.Selection(
@@ -15,14 +15,14 @@ class PurchaseRequest(models.Model):
             ("urgent", "ด่วน / Urgent"),
             ("emergency", "ด่วนพิเศษ / Emergency"),
         ],
-        string="ความเร่งด่วน / Priority",
+        string="Priority",
         default="normal",
         required=True,
         tracking=True,
     )
     department_id = fields.Many2one(
         comodel_name="hr.department",
-        string="หน่วยงานที่ขอ / Requesting Department",
+        string="Requesting Department",
         compute="_compute_department_id",
         store=True,
         readonly=False,
@@ -30,18 +30,18 @@ class PurchaseRequest(models.Model):
         tracking=True,
     )
     od19_budget_year = fields.Char(
-        string="ปีงบประมาณ / Budget Year",
+        string="Budget Year",
         default=lambda self: str(fields.Date.context_today(self).year + 543),
         tracking=True,
     )
     od19_issue_id = fields.Many2one(
         comodel_name="helpdesk.ticket",
-        string="แหล่งที่มาจากแจ้งปัญหา / Source Issue",
+        string="Source Issue",
         ondelete="set null",
         tracking=True,
     )
     od19_justification_required = fields.Boolean(
-        string="ต้องระบุเหตุผล",
+        string="Reason is required",
         compute="_compute_od19_justification_required",
     )
 
@@ -72,6 +72,34 @@ class PurchaseRequest(models.Model):
             else:
                 rec.department_id = False
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        return {
+            "submit": (
+                ["requested_by", "department_id"],
+                {
+                    "requested_by": _("Requester"),
+                    "department_id": _("Requesting Department"),
+                },
+                {
+                    "requested_by": _("select the requester"),
+                    "department_id": _("select the requesting department"),
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def button_to_approve(self):
         for rec in self:
             if (
@@ -80,10 +108,13 @@ class PurchaseRequest(models.Model):
             ):
                 raise UserError(
                     _(
-                        "กรุณาระบุเหตุผลในการขอซื้อ (Request Reason) "
-                        "สำหรับคำขอที่มีความเร่งด่วน Urgent หรือ Emergency"
+                        "Please specify the Request Reason for requests "
+                        "marked Urgent or Emergency"
                     )
                 )
+            rec._od19_gate(
+                "submit", _("submit this purchase request for approval")
+            )
         result = super().button_to_approve()
         self._od19_notify_approver()
         return result
@@ -105,10 +136,10 @@ class PurchaseRequest(models.Model):
             if not approver or not approver.partner_id:
                 continue
             message = _(
-                "มีใบคำขอซื้อรอการอนุมัติ: %s\n"
-                "ผู้ขอ: %s\n"
-                "ความเร่งด่วน: %s\n"
-                "ประมาณการ: %s %s"
+                "Purchase request pending approval: %s\n"
+                "Requested by: %s\n"
+                "Priority: %s\n"
+                "Estimated: %s %s"
             ) % (
                 rec.name,
                 rec.requested_by.name,
@@ -121,7 +152,7 @@ class PurchaseRequest(models.Model):
                 message=message,
                 event="purchase_request_approval",
                 subject=_(
-                    "คำขอซื้อรออนุมัติ / Purchase Request for Approval: %s"
+                    "Purchase Request for Approval: %s"
                 )
                 % rec.name,
             )
@@ -133,13 +164,13 @@ class PurchaseRequest(models.Model):
             if not requester or not requester.partner_id:
                 continue
             if decision == "approved":
-                subject = _("คำขอซื้อได้รับการอนุมัติแล้ว / Approved: %s") % rec.name
+                subject = _("Approved: %s") % rec.name
                 message = _(
-                    "คำขอซื้อ %s ของคุณได้รับการอนุมัติแล้ว"
+                    "Your purchase request %s has been approved"
                 ) % rec.name
             else:
-                subject = _("คำขอซื้อถูกปฏิเสธ / Rejected: %s") % rec.name
-                message = _("คำขอซื้อ %s ของคุณถูกปฏิเสธ") % rec.name
+                subject = _("Rejected: %s") % rec.name
+                message = _("Your purchase request %s has been rejected") % rec.name
             self.env["notification.service"].notify(
                 partners=requester.partner_id,
                 message=message,

@@ -1,0 +1,472 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_iso_dar
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_iso_dar
+#: model:ir.model.fields,field_description:od19_iso_dar.field_od19_iso_dar__reason
+msgid "Reason & Justification"
+msgstr "เหตุผล / ความจำเป็น"
+
+#. module: od19_iso_dar
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_form
+msgid "Printing & Distribution"
+msgstr "การพิมพ์ / แจกจ่าย"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Request type '%s' requires a referenced document before saving"
+msgstr "ประเภทคำขอ '%s' ต้องเลือกเอกสารอ้างอิงก่อนบันทึก"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Request type '%s' requires a number of printed copies greater than 0"
+msgstr "ประเภทคำขอ '%s' ต้องระบุจำนวนสำเนาที่ขอพิมพ์มากกว่า 0"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "%s is not set. Please configure it before proceeding"
+msgstr "ยังไม่ได้กำหนด %s กรุณาตั้งค่าก่อนดำเนินการ"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Only %s can perform this step"
+msgstr "เฉพาะ %s เท่านั้นที่สามารถดำเนินการขั้นตอนนี้ได้"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Only requests in 'Draft' status can be submitted for review"
+msgstr "เฉพาะใบสถานะ 'ร่าง' เท่านั้นที่ส่งตรวจทานได้"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Please set a reviewer before submitting for review"
+msgstr "กรุณากำหนดผู้ตรวจทานก่อนส่งตรวจทาน"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Request submitted for review by %s"
+msgstr "ส่งใบคำขอเพื่อตรวจทานโดย %s"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "This request is not in the pending review status"
+msgstr "ใบนี้ไม่อยู่ในสถานะรอตรวจทาน"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Please set an approver before proceeding"
+msgstr "กรุณากำหนดผู้อนุมัติก่อนดำเนินการ"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Review approved by %s"
+msgstr "ตรวจทานผ่านโดย %s"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Review rejected by %s, returned to draft"
+msgstr "ตรวจทานไม่ผ่าน โดย %s ส่งกลับเป็นร่าง"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "This request is not in the pending approval status"
+msgstr "ใบนี้ไม่อยู่ในสถานะรออนุมัติ"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Please set a final approver before proceeding"
+msgstr "กรุณากำหนดผู้อนุมัติสุดท้ายก่อนดำเนินการ"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Approved by %s"
+msgstr "อนุมัติโดย %s"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Rejected by %s, returned to draft"
+msgstr "ไม่อนุมัติ โดย %s ส่งกลับเป็นร่าง"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "This request is not in the pending final approval status"
+msgstr "ใบนี้ไม่อยู่ในสถานะรออนุมัติสุดท้าย"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Officially approved by %s"
+msgstr "อนุมัติเป็นทางการโดย %s"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Final rejection by %s, returned to draft"
+msgstr "ไม่อนุมัติขั้นสุดท้าย โดย %s ส่งกลับเป็นร่าง"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Cannot cancel a request that is approved, cancelled or closed"
+msgstr "ไม่สามารถยกเลิกใบที่อนุมัติแล้ว/ยกเลิกแล้ว/ปิดแล้ว"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Request cancelled by %s"
+msgstr "ยกเลิกใบคำขอโดย %s"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Only approved requests can be closed"
+msgstr "ปิดใบได้เฉพาะใบที่อนุมัติแล้วเท่านั้น"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Request closed by %s"
+msgstr "ปิดใบคำขอโดย %s"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Cannot reset an approved request to draft"
+msgstr "ไม่สามารถดึงใบที่อนุมัติแล้วกลับเป็นร่างได้"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Only the requester can reset the request to draft"
+msgstr "เฉพาะผู้ขอเท่านั้นที่ดึงกลับเป็นร่างได้"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Reset to draft by %s"
+msgstr "ดึงกลับเป็นร่างโดย %s"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Automatically created from DAR %s"
+msgstr "สร้างอัตโนมัติจากใบ DAR %s"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Print request %s (%s copies) created from this request"
+msgstr "สร้างใบขอพิมพ์ %s (%s สำเนา) จากคำขอนี้"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Created from DAR %s (change distribution list)"
+msgstr "สร้างจากใบ DAR %s (เปลี่ยนทะเบียนแจกจ่าย)"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Distribution list %s (Rev.%s) created from change request"
+msgstr "สร้างทะเบียนแจกจ่าย %s (Rev.%s) จากคำขอเปลี่ยนทะเบียน"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Broad distribution from DAR %s"
+msgstr "แจกจ่ายวงกว้างจากใบ DAR %s"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "DAR pending for more than %s days"
+msgstr "ใบ DAR ค้างเกิน %s วัน"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Request %s pending approval beyond SLA"
+msgstr "ใบ %s รออนุมัติเกินกำหนด SLA"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_document.py:0
+msgid "A new revision can only be added to an approved document"
+msgstr "สามารถเพิ่ม revision ได้เฉพาะเอกสารที่อนุมัติแล้วเท่านั้น"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_document.py:0
+msgid "New revision added (keeps approved status)"
+msgstr "เพิ่ม revision ใหม่ (คงสถานะอนุมัติ)"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_document.py:0
+msgid "New revision Rev.%s added (keeps approved status)"
+msgstr "เพิ่ม revision ใหม่ Rev.%s (คงสถานะอนุมัติ)"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/wizard/od19_iso_dar_create_document.py:0
+msgid "Only a Document Controller can confirm document creation"
+msgstr "เฉพาะ Document Controller เท่านั้นที่ยืนยันสร้างเอกสารได้"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/wizard/od19_iso_dar_create_document.py:0
+msgid "New document %s created from DAR"
+msgstr "สร้างเอกสารใหม่ %s จากใบ DAR"
+
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Approval"
+msgstr "การอนุมัติ"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Approve"
+msgstr "อนุมัติ"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Approved"
+msgstr "อนุมัติแล้ว"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Approver"
+msgstr "ผู้อนุมัติ"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Attached Document"
+msgstr "เอกสารแนบ"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Cancel"
+msgstr "ยกเลิก"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Change Line"
+msgstr "รายการเปลี่ยนแปลง"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Close Document"
+msgstr "ปิดใบ"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Company"
+msgstr "บริษัท"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar_copy_record.py:0
+msgid "Copy Issue Date"
+msgstr "วันที่จ่ายสำเนา"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar_copy_record.py:0
+msgid "Copy Number"
+msgstr "เลขที่สำเนา"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar_copy_record.py:0
+msgid "Copy Recipient"
+msgstr "ผู้รับสำเนา"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Copy Register"
+msgstr "ทะเบียนสำเนา"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar_copy_record.py:0
+msgid "Copy Type"
+msgstr "ประเภทสำเนา"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/wizard/od19_iso_dar_create_document_views.xml:0
+msgid "Create Document"
+msgstr "สร้างเอกสาร"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Create New Document"
+msgstr "สร้างเอกสารใหม่"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/wizard/od19_iso_dar_create_document_views.xml:0
+msgid "Create New Document from DAR"
+msgstr "สร้างเอกสารใหม่จาก DAR"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_document_dar_views.xml:0
+msgid "DAR"
+msgstr "ใบ DAR"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "DAR Number"
+msgstr "เลขที่ DAR"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar_change_line.py:0
+msgid "DAR Request"
+msgstr "ใบคำขอ DAR"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_report_views.xml:0
+msgid "DAR Summary Report"
+msgstr "รายงานสรุป DAR"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Department"
+msgstr "แผนก"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Destination Recipient for Wide Distribution (BDR)"
+msgstr "ผู้รับปลายทางสำหรับการแจกจ่ายวงกว้าง"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Details"
+msgstr "รายละเอียด"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Distribution register selected/referenced for a change or distribution request"
+msgstr "ทะเบียนแจกจ่ายที่เลือก/อ้างอิงสำหรับคำขอเปลี่ยนหรือแจกจ่าย"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/wizard/od19_iso_dar_create_document.py:0
+msgid "Document Name"
+msgstr "ชื่อเอกสาร"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Document Type"
+msgstr "ประเภทเอกสาร"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Draft"
+msgstr "ร่าง"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Effective Date"
+msgstr "วันที่มีผล"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Final Approval"
+msgstr "อนุมัติสุดท้าย"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Final Approver"
+msgstr "ผู้อนุมัติสุดท้าย"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Final Rejection"
+msgstr "ไม่อนุมัติสุดท้าย"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Format DC{2-digit AD year}-{3-digit sequence} e.g. DC26-001"
+msgstr "รูปแบบ DC{ปี ค.ศ. 2 หลัก}-{ลำดับ 3 หลัก} เช่น DC26-001"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "ISO Clause"
+msgstr "ข้อ ISO"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "ISO Standard"
+msgstr "มาตรฐาน ISO"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar_change_line.py:0
+msgid "Impact"
+msgstr "ผลกระทบ"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar_change_line.py:0
+msgid "New Value"
+msgstr "ค่าใหม่"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Not Approved"
+msgstr "ไม่อนุมัติ"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar_change_line.py:0
+msgid "Note"
+msgstr "หมายเหตุ"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Number of Copies Requested"
+msgstr "จำนวนสำเนาที่ขอพิมพ์"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_document.py:0
+msgid "Number of DAR Forms"
+msgstr "จำนวนใบ DAR"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Number of copies to print (required when type in print/new_with_print/revise_with_print)"
+msgstr "จำนวนสำเนาที่ต้องพิมพ์ (บังคับเมื่อ type ∈ print/new_with_print/revise_with_print)"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar_change_line.py:0
+msgid "Old Value"
+msgstr "ค่าเดิม"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Prevent duplicate post-approval effects (idempotent guard)"
+msgstr "กันการทำผลหลังอนุมัติซ้ำ"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Print Request Created"
+msgstr "ใบขอพิมพ์ที่สร้าง"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Print Scope"
+msgstr "ขอบเขตการพิมพ์"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Print requests auto-created from this request (print/new_with_print/revise_with_print/broad_distribution)"
+msgstr "ใบขอพิมพ์ที่สร้างอัตโนมัติจากคำขอนี้"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Reference Distribution Register"
+msgstr "ทะเบียนแจกจ่ายอ้างอิง"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Rejection Reason"
+msgstr "เหตุผลที่ถูกตีกลับ"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Request Details"
+msgstr "รายละเอียดคำขอ"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Request Type"
+msgstr "ประเภทคำขอ"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Requester"
+msgstr "ผู้ขอ"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Result Auto-Generated"
+msgstr "ทำผลอัตโนมัติแล้ว"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Review Failed"
+msgstr "ตรวจทานไม่ผ่าน"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Review Passed"
+msgstr "ตรวจทานผ่าน"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Reviewer"
+msgstr "ผู้ตรวจทาน"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Scope of printed copies (controlled/uncontrolled)"
+msgstr "ขอบเขตสำเนาที่พิมพ์"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Send for Review"
+msgstr "ส่งตรวจทาน"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Source Reference"
+msgstr "เอกสารอ้างอิง"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Status"
+msgstr "สถานะ"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar_change_line.py:0
+msgid "Subject/Topic Changed"
+msgstr "หัวข้อ/ประเด็นที่เปลี่ยน"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
+msgid "Target Recipient"
+msgstr "ผู้รับเป้าหมาย"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Type"
+msgstr "ประเภท"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "View Print Request"
+msgstr "ดูใบขอพิมพ์"
+#. module: od19_iso_dar
+#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+msgid "Waiting for Approval"
+msgstr "รออนุมัติ"

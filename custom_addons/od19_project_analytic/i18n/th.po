@@ -34,19 +34,46 @@ msgstr "เลขที่งานต้องไม่ซ้ำกัน"
 
 #. module: od19_project_analytic
 #: model:ir.model.fields,field_description:od19_project_analytic.field_project_project__job_no
-msgid "Job Number"
-msgstr "เลขที่งาน"
+msgid "Project Job No"
+msgstr "เลขที่งานโครงการ"
 
 #. module: od19_project_analytic
 #: model:ir.model.fields,help:od19_project_analytic.field_project_project__job_no
 msgid ""
-"Job number generated from department + project type + sales initials + year "
-"+ running number. Required at the UI level but optional at the model level "
-"so core modules (e.g. sale_project) can still create projects."
+"Project Job No is generated automatically from the project sequence "
+"(department + project type + sales initials + year + running number). It can "
+"be edited manually, but must stay unique across all projects. Required at the "
+"UI level but optional at the model level so core modules (e.g. sale_project) "
+"can still create projects."
 msgstr ""
-"เลขที่งานสร้างจาก แผนก + ประเภทโครงการ + อักษรย่อพนักงานขาย + ปี + เลขรัน "
+"เลขที่งานโครงการออกให้อัตโนมัติจากชุดเลขของโครงการ "
+"(แผนก + ประเภทโครงการ + อักษรย่อพนักงานขาย + ปี + เลขรัน) "
+"แก้ไขด้วยมือได้ แต่ต้องไม่ซ้ำกับโครงการอื่นในระบบ "
 "กำหนดเป็นฟิลด์บังคับในระดับหน้าจอ แต่ไม่บังคับในระดับโมเดล "
 "เพื่อให้โมดูลหลัก (เช่น sale_project) ยังสร้างโครงการได้"
+
+#. module: od19_project_analytic
+#: model:ir.model.fields,field_description:project.field_project_project__name
+msgid "Project Name"
+msgstr "ชื่อโครงการ"
+
+#. module: od19_project_analytic
+#: model:ir.model.fields,help:project.field_project_project__name
+msgid ""
+"Name used to refer to this project. It becomes the name of the project's "
+"analytic account."
+msgstr ""
+"ชื่อที่ใช้เรียกโครงการนี้ ใช้เป็นชื่อของบัญชีวิเคราะห์ของโครงการ"
+
+#. module: od19_project_analytic
+#: model:ir.model.fields,help:od19_project_analytic.field_account_analytic_account__od19_project_ref
+msgid ""
+"Human-readable reference to the project(s) linked to this analytic account, "
+"shown under the analytic name on the form. Formatted as 'Project Job No : "
+"Project Name'."
+msgstr ""
+"ข้อความอ้างอิงที่อ่านง่ายของโครงการที่ผูกกับบัญชีวิเคราะห์นี้ "
+"แสดงใต้ชื่อบัญชีบนฟอร์ม รูปแบบ 'เลขที่งานโครงการ : ชื่อโครงการ'"
 
 #. module: od19_project_analytic
 #: model:ir.model.fields,help:od19_project_analytic.field_project_project__od19_department_id
@@ -59,8 +86,8 @@ msgstr ""
 
 #. module: od19_project_analytic
 #: model:ir.model.fields,field_description:od19_project_analytic.field_project_project__project_owner_id
-msgid "Project Owner"
-msgstr "เจ้าของโครงการ"
+msgid "Project (end-user)"
+msgstr "โครงการ (ผู้ใช้ปลายทาง)"
 
 #. module: od19_project_analytic
 #: model_terms:ir.ui.view,arch_db:od19_project_analytic.view_project_project_form_inherit_od19

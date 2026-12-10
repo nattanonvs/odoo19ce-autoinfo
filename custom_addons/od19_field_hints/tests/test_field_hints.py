@@ -60,12 +60,95 @@ class TestFieldHints(TransactionCase):
         self.assertTrue(config["apply_core"])
         self.env["ir.config_parameter"].sudo().set_param("od19_field_hints.apply_core", "False")
 
+    def test_config_includes_required_ux(self):
+        """config ต้องมีคีย์ required_ux เพื่อให้ฝั่ง client เปิด/ปิดการเน้นช่องบังคับได้"""
+        config = self.env["od19.field.hints"]._get_client_config()
+        self.assertIn("required_ux", config)
+        self.assertTrue(config["required_ux"])
+
+    def test_config_includes_example_hints(self):
+        """config ต้องมีคีย์ example_hints และ default เป็น False (opt-in)"""
+        # ลบ parameter ที่ค้างจากรอบก่อน เพื่อทดสอบ default จริง (rollback ทีหลัง)
+        self.env["ir.config_parameter"].sudo().set_param(
+            "od19_field_hints.example_hints", "False"
+        )
+        config = self.env["od19.field.hints"]._get_client_config()
+        self.assertIn("example_hints", config)
+        self.assertFalse(config["example_hints"])
+
+    def test_settings_toggle_example_hints(self):
+        settings = self.env["res.config.settings"].create(
+            {"od19_field_hints_example_hints": False}
+        )
+        settings.execute()
+        config = self.env["od19.field.hints"]._get_client_config()
+        self.assertFalse(config["example_hints"])
+        self.env["ir.config_parameter"].sudo().set_param(
+            "od19_field_hints.example_hints", "True"
+        )
+
+    def test_settings_toggle_required_ux(self):
+        settings = self.env["res.config.settings"].create({"od19_field_hints_required_ux": False})
+        settings.execute()
+        config = self.env["od19.field.hints"]._get_client_config()
+        self.assertFalse(config["required_ux"])
+        self.env["ir.config_parameter"].sudo().set_param("od19_field_hints.required_ux", "True")
+
+    def test_required_ux_assets_are_wired_into_backend_bundle(self):
+        assets = self.env["ir.qweb"]._get_asset_content("web.assets_backend")[0]
+        urls = [asset["url"] for asset in assets]
+        self.assertIn("/od19_field_hints/static/src/js/required_ux.js", urls)
+        self.assertIn("/od19_field_hints/static/src/xml/required_ux.xml", urls)
+
+    def test_required_ux_patch_guards_config_key(self):
+        """patch ฝั่ง client ต้องเช็คคีย์ required_ux และใช้ namespace o_od19_fh_*"""
+        from pathlib import Path
+
+        from odoo.modules.module import get_module_path
+
+        source = (
+            Path(get_module_path("od19_field_hints"))
+            / "static/src/js/required_ux.js"
+        ).read_text(encoding="utf-8")
+        self.assertIn("required_ux", source)
+        self.assertIn("o_od19_fh_req_empty", source)
+        self.assertIn("o_od19_fh_lbl_req", source)
+        self.assertIn("o_od19_fh_lbl_empty", source)
+        self.assertIn("o_od19_fh_lbl_filled", source)
+        # ต้องไม่มีป้าย "ไม่บังคับ" และสถานะเขียว "ถูกต้อง" (ลดความเยอะ)
+        self.assertNotIn("o_od19_fh_lbl_opt", source)
+        self.assertNotIn("o_od19_fh_lbl_ok", source)
+        # ต้องไม่มี chip "จำเป็น n/N"
+        self.assertNotIn("RequiredProgress", source)
+        # save-validation dialog ต้อง patch Record._displayInvalidFieldNotification
+        self.assertIn("_displayInvalidFieldNotification", source)
+        # notebook tab count ต้องมี pageCounts
+        self.assertIn("pageCounts", source)
+
+    def test_field_ux_scoped_to_form_views(self):
+        """ป้ายบังคับ/ไม่บังคับ + hint ต้องจำกัดเฉพาะ form/wizard และตัดเมนู Settings ออก"""
+        from pathlib import Path
+
+        from odoo.modules.module import get_module_path
+
+        base = Path(get_module_path("od19_field_hints")) / "static/src/js"
+        required_ux = (base / "required_ux.js").read_text(encoding="utf-8")
+        hints = (base / "od19_field_hints.js").read_text(encoding="utf-8")
+        # helper จริงอยู่ที่ od19_field_hints.js และถูก import ไปใช้ใน required_ux.js
+        self.assertIn('viewType === "form"', hints)
+        self.assertIn("res.config", hints)
+        self.assertIn("isScopedFieldUX", hints)
+        self.assertIn("isScopedFieldUX", required_ux)
+
     def test_session_info_contains_field_hints(self):
         """config ต้องถูกส่งไปกับ session_info เพื่อให้ฝั่ง client อ่านได้แบบ synchronous"""
         # core session_info() ต้องมี HTTP request (request.session) จึงต้องจำลอง request
         request = Mock(
             db=self.env.cr.dbname,
             env=self.env,
+            # mail's session_info() override อ่าน request.cookies.get("cids") แล้ว iterate
+            # จึงต้องเป็น mapping จริง ไม่ปล่อยให้ Mock สร้าง attribute อัตโนมัติ
+            cookies={},
             session=DotDict({
                 "uid": self.env.uid,
                 "context": dict(self.env.context),

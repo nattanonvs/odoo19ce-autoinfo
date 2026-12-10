@@ -20,7 +20,7 @@
                 </group>
                 <group string="Cleared Expenses">
                     <field name="expense_ids" nolabel="1"
-                           domain="[('employee_id', '=', employee_id), ('od19_hr_advance_id', '=', False)]">
+                           domain="[('employee_id', '=', employee_id)]">
                         <list>
                             <field name="name"/>
                             <field name="date"/>

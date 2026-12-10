@@ -1,0 +1,54 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_ta_asset
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_ta_asset
+#: code:addons/od19_ta_asset/models/res_partner.py:0
+msgid "Legacy customer code referenced by the old TA system (kept for audit and reconciliation)"
+msgstr "รหัสลูกค้าที่ระบบ TA เดิมอ้างอิง (เก็บเพื่อ audit / reconcile)"
+
+#. module: od19_ta_asset
+#: code:addons/od19_ta_asset/models/maintenance_equipment.py:0
+msgid "Equipment Replaced by This Item"
+msgstr "อุปกรณ์ที่ถูกแทนที่ด้วยชิ้นนี้"
+#. module: od19_ta_asset
+#: code:addons/od19_ta_asset/models/maintenance_equipment.py:0
+msgid "Job number pulled directly from the Source Job - display only, not stored again"
+msgstr "เลขที่งานที่ดึงมาจาก Source Job โดยตรง — แสดงเท่านั้น ไม่เก็บซ้ำ"
+#. module: od19_ta_asset
+#: code:addons/od19_ta_asset/models/maintenance_equipment.py:0
+msgid "Mark this equipment as being in the ATG register of the TA department"
+msgstr "ทำเครื่องหมายว่าอุปกรณ์นี้อยู่ในทะเบียน ATG ของแผนก TA"
+#. module: od19_ta_asset
+#: code:addons/od19_ta_asset/models/res_partner.py:0
+msgid "Mark this partner as a customer company/site owner in the TA register"
+msgstr "ทำเครื่องหมายว่า partner นี้เป็นบริษัทลูกค้า/เจ้าของไซต์ในทะเบียน TA"
+#. module: od19_ta_asset
+#: code:addons/od19_ta_asset/views/maintenance_equipment_views.xml:0
+msgid "Open the project (Source Job) this equipment is linked to"
+msgstr "เปิดโปรเจกต์ (Source Job) ที่อุปกรณ์นี้ผูกอยู่"
+#. module: od19_ta_asset
+#: code:addons/od19_ta_asset/models/maintenance_equipment.py:0
+msgid "Replacement Equipment for This Item"
+msgstr "อุปกรณ์ที่มาแทนที่ชิ้นนี้"
+#. module: od19_ta_asset
+#: code:addons/od19_ta_asset/models/od19_ta_plant.py:0
+msgid "Site Owner (standard res.partner) - must be a company in the TA register"
+msgstr "เจ้าของไซต์ (ใช้ res.partner มาตรฐาน) — ต้องเป็นบริษัทในทะเบียน TA"
+#. module: od19_ta_asset
+#: code:addons/od19_ta_asset/models/maintenance_equipment.py:0
+msgid "Source job (project.project) that this equipment is linked to - type the job number or project name to search, and select from the existing list (does not create a new project from this field)"
+msgstr "งานต้นทาง (project.project) ที่อุปกรณ์นี้ผูกอยู่ — พิมพ์เลขที่งานหรือชื่อโปรเจกต์เพื่อค้นหา และเลือกจากรายการที่มีอยู่ (ไม่สร้างโปรเจกต์ใหม่จากช่องนี้)"

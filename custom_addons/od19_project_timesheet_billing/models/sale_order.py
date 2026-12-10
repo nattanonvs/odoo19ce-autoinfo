@@ -43,7 +43,7 @@ class SaleOrder(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Unbilled Timesheets / Timesheet รอเรียกเก็บ"),
+            "name": _("Unbilled Timesheets"),
             "res_model": "account.analytic.line",
             "view_mode": "list,form",
             "domain": self._od19_unbilled_timesheet_domain(),
@@ -54,7 +54,7 @@ class SaleOrder(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Invoice Timesheets / เรียกเก็บจาก Timesheet"),
+            "name": _("Invoice Timesheets"),
             "res_model": "od19.timesheet.invoice.wizard",
             "view_mode": "form",
             "target": "new",
@@ -70,20 +70,20 @@ class SaleOrder(models.Model):
         """
         self.ensure_one()
         if self.state != "sale":
-            raise UserError(_("ต้องยืนยันใบสั่งขายก่อนจึงจะเรียกเก็บเงินได้"))
+            raise UserError(_("The sales order must be confirmed before it can be billed"))
         timesheets = self.env["account.analytic.line"].search(
             self._od19_unbilled_timesheet_domain()
         )
         if not timesheets:
             raise UserError(
-                _("ไม่พบ Timesheet ที่ยังไม่เรียกเก็บสำหรับ %s") % self.display_name
+                _("No uninvoiced timesheets found for %s") % self.display_name
             )
         invoices = self._create_invoices()
         if not invoices:
-            raise UserError(_("ไม่สามารถสร้างใบแจ้งหนี้ได้ (ไม่พบรายการที่เรียกเก็บได้)"))
+            raise UserError(_("Cannot create the invoice (no billable lines found)"))
         return {
             "type": "ir.actions.act_window",
-            "name": _("Invoices / ใบแจ้งหนี้"),
+            "name": _("Invoices"),
             "res_model": "account.move",
             "view_mode": "list,form",
             "domain": [("id", "in", invoices.ids)],

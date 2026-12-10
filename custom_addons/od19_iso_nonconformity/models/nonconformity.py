@@ -51,66 +51,123 @@ class IsoNonconformity(models.Model):
 
     _name = "od19.iso.nonconformity"
     _description = "ISO Nonconformity / CAPA"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "create_date desc"
 
     name = fields.Char(
-        string="เลขที่", required=True, tracking=True,
+        string="Number", required=True, tracking=True,
         default=lambda self: self.env["ir.sequence"].next_by_code("od19.iso.nc") or "/",
     )
-    title = fields.Char(string="หัวข้อ", required=True, tracking=True)
+    title = fields.Char(string="Subject", required=True, tracking=True)
     state = fields.Selection(
-        NC_STATUS, string="สถานะ", default="draft", required=True, tracking=True, copy=False,
+        NC_STATUS, string="Status", default="draft", required=True, tracking=True, copy=False,
     )
-    severity = fields.Selection(NC_SEVERITY, string="ระดับ", required=True, tracking=True)
-    source = fields.Selection(NC_SOURCE, string="แหล่งที่มา", required=True, tracking=True)
-    category = fields.Selection(NC_CATEGORY, string="ประเภท", required=True, tracking=True)
-    standard_ids = fields.Many2many("od19.iso.standard", string="มาตรฐาน ISO", tracking=True)
-    iso_clause = fields.Char(string="ข้อ ISO", tracking=True)
+    severity = fields.Selection(NC_SEVERITY, string="Level", required=True, tracking=True)
+    source = fields.Selection(NC_SOURCE, string="Source", required=True, tracking=True)
+    category = fields.Selection(NC_CATEGORY, string="Type", required=True, tracking=True)
+    standard_ids = fields.Many2many("od19.iso.standard", string="ISO Standard", tracking=True)
+    iso_clause = fields.Char(string="ISO Clause", tracking=True)
     department_id = fields.Many2one(
-        "hr.department", string="แผนกที่เกี่ยวข้อง", tracking=True,
+        "hr.department", string="Related Department", tracking=True,
     )
     related_audit_id = fields.Many2one(
-        "od19.iso.audit", string="การตรวจสอบที่เกี่ยวข้อง", tracking=True,
+        "od19.iso.audit", string="Related Audit", tracking=True,
     )
-    partner_id = fields.Many2one("res.partner", string="ลูกค้า/ผู้ผลิต", tracking=True)
+    partner_id = fields.Many2one("res.partner", string="Customer/Manufacturer", tracking=True)
 
     # Description
-    description = fields.Text(string="รายละเอียดความไม่สอดคล้อง", required=True, tracking=True)
-    immediate_action = fields.Text(string="การดำเนินการทันที (Correction)", tracking=True)
-    containment_action = fields.Text(string="การกักกัน (Containment Action)", tracking=True)
+    description = fields.Text(string="Nonconformity Details", required=True, tracking=True)
+    immediate_action = fields.Text(string="Immediate Action (Correction)", tracking=True)
+    containment_action = fields.Text(string="Containment Action", tracking=True)
 
     # Root cause analysis
     root_cause_method = fields.Selection(
         [("5why", "5 Whys"), ("fishbone", "Fishbone / Ishikawa"), ("fmea", "FMEA"), ("other", "อื่นๆ")],
-        string="วิธีวิเคราะห์สาเหตุ", tracking=True,
+        string="Root Cause Analysis Method", tracking=True,
     )
-    root_cause = fields.Text(string="สาเหตุที่แท้จริง (Root Cause)", tracking=True)
+    root_cause = fields.Text(string="Root Cause", tracking=True)
 
     # Corrective action
-    corrective_action = fields.Text(string="การดำเนินการแก้ไข (Corrective Action)", tracking=True)
-    preventive_action = fields.Text(string="การป้องกัน (Preventive Action)", tracking=True)
-    responsible_id = fields.Many2one("res.users", string="ผู้รับผิดชอบ", tracking=True)
-    due_date = fields.Date(string="วันกำหนดเสร็จ", tracking=True)
-    action_date = fields.Date(string="วันดำเนินการ", tracking=True)
+    corrective_action = fields.Text(string="Corrective Action", tracking=True)
+    preventive_action = fields.Text(string="Preventive Action", tracking=True)
+    responsible_id = fields.Many2one("res.users", string="Responsible", tracking=True)
+    due_date = fields.Date(string="Due Date", tracking=True)
+    action_date = fields.Date(string="Processing Date", tracking=True)
 
     # Verification
-    verification_method = fields.Text(string="วิธีตรวจสอบ", tracking=True)
-    verification_result = fields.Text(string="ผลการตรวจสอบ", tracking=True)
-    verification_date = fields.Date(string="วันที่ตรวจสอบ", tracking=True)
-    verified_by_id = fields.Many2one("res.users", string="ผู้ตรวจสอบ", tracking=True)
+    verification_method = fields.Text(string="Verification Method", tracking=True)
+    verification_result = fields.Text(string="Audit Finding", tracking=True)
+    verification_date = fields.Date(string="Audit Date", tracking=True)
+    verified_by_id = fields.Many2one("res.users", string="Auditor", tracking=True)
 
     # Closure
-    effective = fields.Boolean(string="มีประสิทธิภาพ", tracking=True)
-    close_date = fields.Date(string="วันที่ปิด", tracking=True)
-    closed_by_id = fields.Many2one("res.users", string="ผู้ปิด", tracking=True)
+    effective = fields.Boolean(string="Effective", tracking=True)
+    close_date = fields.Date(string="Close Date", tracking=True)
+    closed_by_id = fields.Many2one("res.users", string="Closer", tracking=True)
 
     # Attachments
-    attachment_ids = fields.Many2many("ir.attachment", string="ไฟล์แนบ")
+    attachment_ids = fields.Many2many("ir.attachment", string="Attachment")
 
     action_plan_ids = fields.One2many(
-        "od19.iso.nc.action", "nc_id", string="แผนการดำเนินการ",
+        "od19.iso.nc.action", "nc_id", string="Action Plan",
     )
+
+    def _od19_gate_specs(self):
+        """Required data per workflow stage with Where / How-to-fix.
+
+        Server-side gate spec for the CAPA workflow (OD19 Validation &
+        Feedback Standard §8, Tier-2). Each entry answers *What is wrong?*
+        (the missing field), *Where?* (the form section) and *What should the
+        user do?* (the fix), so a blocked action is actionable instead of a
+        generic error.
+        """
+        return {
+            "action": (
+                ["root_cause_method", "root_cause"],
+                {
+                    "root_cause_method": _("Root Cause Analysis"),
+                    "root_cause": _("Root Cause Analysis"),
+                },
+                {
+                    "root_cause_method": _("choose the analysis method used"),
+                    "root_cause": _("record the actual root cause"),
+                },
+            ),
+            "verification": (
+                ["corrective_action", "responsible_id", "due_date"],
+                {
+                    "corrective_action": _("Actions"),
+                    "responsible_id": _("Actions"),
+                    "due_date": _("Nonconformity"),
+                },
+                {
+                    "corrective_action": _("describe the corrective action taken"),
+                    "responsible_id": _("assign the person accountable for the action"),
+                    "due_date": _("set the action due date"),
+                },
+            ),
+            "closed": (
+                ["verification_date", "verified_by_id", "verification_result"],
+                {
+                    "verification_date": _("Verification & Closure"),
+                    "verified_by_id": _("Verification & Closure"),
+                    "verification_result": _("Verification & Closure"),
+                },
+                {
+                    "verification_date": _("record the verification date"),
+                    "verified_by_id": _("select who verified the corrective action"),
+                    "verification_result": _("write the verification result"),
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        """Block the stage change while any required field is missing."""
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required, action_label, section_map=section_map, fix_map=fix_map,
+        )
 
     def action_open(self):
         self.write({"state": "open"})
@@ -119,12 +176,22 @@ class IsoNonconformity(models.Model):
         self.write({"state": "analysis"})
 
     def action_action(self):
+        for nc in self:
+            nc._od19_gate(
+                "action", _("move this nonconformity to corrective action")
+            )
         self.write({"state": "action"})
 
     def action_verification(self):
+        for nc in self:
+            nc._od19_gate(
+                "verification", _("send this nonconformity to verification")
+            )
         self.write({"state": "verification"})
 
     def action_close(self):
+        for nc in self:
+            nc._od19_gate("closed", _("close this nonconformity"))
         self.write({
             "state": "closed",
             "close_date": fields.Date.today(),
@@ -141,13 +208,13 @@ class IsoNonconformity(models.Model):
     def _check_dates(self):
         for rec in self:
             if rec.due_date and rec.action_date and rec.action_date > rec.due_date:
-                raise ValidationError(_("วันดำเนินการต้องไม่หลังวันกำหนด"))
+                raise ValidationError(_("Action date must not be after the due date"))
 
     @api.constrains("state", "verification_date")
     def _check_verification(self):
         for rec in self:
             if rec.state == "closed" and not rec.verification_date:
-                raise ValidationError(_("กรุณากรอกวันที่ตรวจสอบก่อนปิด"))
+                raise ValidationError(_("Please enter the verification date before closing"))
 
     # ------------------------------------------------------------------
     # Cron: due reminders
@@ -207,13 +274,13 @@ class IsoNonconformity(models.Model):
             ]
         )
         for nc in due_ncs:
-            summary = _("การแก้ไขไม่สอดคล้องใกล้ครบกำหนด: %s") % nc.name
+            summary = _("Nonconformity correction due soon: %s") % nc.name
             if nc._has_open_activity(summary):
                 continue
             days_left = (nc.due_date - today).days
             note = _(
-                "ความไม่สอดคล้อง '%(title)s' (เลขที่ %(name)s) ต้องดำเนินการแก้ไข "
-                "ภายใน %(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Nonconformity '%(title)s' (no. %(name)s) must be corrected "
+                "within %(days)s day(s) (due date: %(due)s)"
             ) % {
                 "title": nc.title,
                 "name": nc.name,
@@ -233,13 +300,13 @@ class IsoNonconformity(models.Model):
             ]
         )
         for nc in overdue_ncs:
-            summary = _("การแก้ไขไม่สอดคล้องเกินกำหนด: %s") % nc.name
+            summary = _("Nonconformity correction overdue: %s") % nc.name
             if nc._has_open_activity(summary):
                 continue
             overdue_days = (today - nc.due_date).days
             note = _(
-                "ความไม่สอดคล้อง '%(title)s' (เลขที่ %(name)s) เกินกำหนดมาแล้ว "
-                "%(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Nonconformity '%(title)s' (no. %(name)s) is overdue by "
+                "%(days)s day(s) (due date: %(due)s)"
             ) % {
                 "title": nc.title,
                 "name": nc.name,
@@ -259,23 +326,23 @@ class IsoNcAction(models.Model):
     _description = "ISO Nonconformity Action Plan Item"
     _order = "sequence, id"
 
-    sequence = fields.Integer(string="ลำดับ", default=10)
+    sequence = fields.Integer(string="Sequence", default=10)
     nc_id = fields.Many2one(
-        "od19.iso.nonconformity", string="ไม่สอดคล้อง", required=True, ondelete="cascade",
+        "od19.iso.nonconformity", string="Nonconformity", required=True, ondelete="cascade",
     )
-    action = fields.Char(string="การดำเนินการ", required=True)
+    action = fields.Char(string="Action", required=True)
     action_type = fields.Selection(
         [("corrective", "แก้ไข"), ("preventive", "ป้องกัน"), ("improvement", "ปรับปรุง")],
-        string="ประเภท", required=True, default="corrective",
+        string="Type", required=True, default="corrective",
     )
-    responsible_id = fields.Many2one("res.users", string="ผู้รับผิดชอบ")
-    due_date = fields.Date(string="วันกำหนด")
-    done_date = fields.Date(string="วันเสร็จ")
+    responsible_id = fields.Many2one("res.users", string="Responsible")
+    due_date = fields.Date(string="Due Date")
+    done_date = fields.Date(string="Completion Date")
     status = fields.Selection(
         [("pending", "รอดำเนินการ"), ("in_progress", "กำลังดำเนินการ"), ("done", "เสร็จสิ้น")],
-        string="สถานะ", default="pending",
+        string="Status", default="pending",
     )
-    note = fields.Text(string="หมายเหตุ")
+    note = fields.Text(string="Note")
 
     def action_in_progress(self):
         self.write({"status": "in_progress"})

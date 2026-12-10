@@ -91,7 +91,7 @@ from
     and aa.account_type = case when '$P!{p_Type}' = 'ap' then 'liability_payable' else 'asset_receivable' end
     and (aml.account_id = any($P!{account_ids}) or $P!{account_ids} is null)
     and (aml.partner_id = any($P!{partner_ids}) or $P!{partner_ids} is null)
-	and (case when '$P!{partner_type}' = 'customer' then rp.customer_rank > 0 else rp.supplier_rank > 0 end)
+	and (case when '$P!{partner_type}' = 'customer' then rp.customer else rp.supplier end)
     and (
         (am.move_type = 'entry' and am.date < $P{start_date}::date)
         OR (am.move_type != 'entry' and am.invoice_date < $P{start_date}::date)
@@ -116,7 +116,7 @@ from
     and aa.account_type = case when '$P!{p_Type}' = 'ap' then 'liability_payable' else 'asset_receivable' end
     and (aml.account_id = any($P!{account_ids}) or $P!{account_ids} is null)
     and (aml.partner_id = any($P!{partner_ids}) or $P!{partner_ids} is null)
-	and (case when '$P!{partner_type}' = 'customer' then rp.customer_rank > 0 else rp.supplier_rank > 0 end)
+	and (case when '$P!{partner_type}' = 'customer' then rp.customer else rp.supplier end)
     and (
         (am.move_type = 'entry' and am.date between $P{start_date}::date and $P{p_As_Date}::date)
         OR (am.move_type != 'entry' and am.invoice_date between $P{start_date}::date and $P{p_As_Date}::date)

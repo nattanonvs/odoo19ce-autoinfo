@@ -115,6 +115,32 @@ class TestProjectContext(TransactionCase):
         order._onchange_od19_project_id()
         self.assertEqual(order.od19_project_owner_id, self.owner)
 
+    def test_onchange_project_fills_core_project_field(self):
+        project = self._create_project("Other Info Project", owner=self.owner)
+        order = self.env["sale.order"].new(
+            {
+                "partner_id": self.customer.id,
+                "od19_sale_mode": "one_time",
+            }
+        )
+        order.od19_project_id = project
+        order._onchange_od19_project_id()
+        self.assertEqual(order.project_id, project)
+
+    def test_onchange_clearing_project_clears_core_project_field(self):
+        project = self._create_project("Cleared Project", owner=self.owner)
+        order = self.env["sale.order"].new(
+            {
+                "partner_id": self.customer.id,
+                "od19_sale_mode": "one_time",
+                "od19_project_id": project.id,
+                "project_id": project.id,
+            }
+        )
+        order.od19_project_id = False
+        order._onchange_od19_project_id()
+        self.assertFalse(order.project_id)
+
     # ------------------------------------------------------------------
     # B7 - Project cost & profit analysis before quoting
     # ------------------------------------------------------------------
@@ -229,3 +255,128 @@ class TestProjectContext(TransactionCase):
             .create({})
         )
         self.assertEqual(wizard.sale_order_id, order)
+
+    # ------------------------------------------------------------------
+    # Search: find orders by the linked project / job number
+    # ------------------------------------------------------------------
+
+    def test_search_view_targets_linked_project_and_job_no(self):
+        """The "Project" search card must filter the real link
+        (od19_project_id) instead of the billable project_id, which is empty
+        on every order in this deployment, and the job number must be exposed
+        as its own search field.
+        """
+        arch = self.env.ref("sale.view_sales_order_filter").get_combined_arch()
+        self.assertIn('name="od19_project_id"', arch)
+        self.assertIn('name="od19_job_no"', arch)
+        self.assertNotIn('name="project_id"', arch)
+
+    def test_order_found_by_project_job_number(self):
+        """Regression for the empty-list bug: filtering the "Project" card
+        with a job number must return the order, because the project is
+        searchable by job number (_rec_names_search).
+        """
+        project = self._create_project("Harbour Bridge", owner=self.owner)
+        order = self._create_sale_order(project=project)
+        self.assertIn(
+            order,
+            self.env["sale.order"].search(
+                [("od19_project_id", "ilike", project.job_no)]
+            ),
+        )
+
+    def test_order_found_by_job_no_field(self):
+        """The dedicated "Job Number" search field (od19_job_no, a searchable
+        non-stored related field) finds orders by job number.
+        """
+        project = self._create_project("Harbour Bridge", owner=self.owner)
+        order = self._create_sale_order(project=project)
+        self.assertIn(
+            order,
+            self.env["sale.order"].search(
+                [("od19_job_no", "ilike", project.job_no)]
+            ),
+        )
+
+    # ------------------------------------------------------------------
+    # Sale Projects menu: search by Job Number / Analytic Account
+    # ------------------------------------------------------------------
+
+    def test_sale_projects_search_exposes_job_no_and_analytic(self):
+        """The "Sale Projects" action must use a search view that exposes the
+        Job Number and the Analytic Account. The core project search only
+        offered the plain project name, so typing a value such as JB26
+        returned an empty list.
+        """
+        action = self.env.ref(
+            "od19_sales_project_context.action_od19_sales_project"
+        )
+        self.assertTrue(
+            action.search_view_id,
+            "The Sale Projects action must set an explicit search_view_id.",
+        )
+        arch = action.search_view_id.get_combined_arch()
+        self.assertIn('name="job_no"', arch)
+        self.assertIn('name="account_id"', arch)
+
+    # ------------------------------------------------------------------
+    # Linked Project -> analytic distribution on lines (ported from v15
+    # customer_project -> analytic_account_id behaviour)
+    # ------------------------------------------------------------------
+
+    def _create_product(self):
+        return self.env["product.product"].create(
+            {"name": "Consulting Service", "list_price": 100.0}
+        )
+
+    def _create_order_with_line(self, product, analytic_distribution=None):
+        line_vals = {"product_id": product.id, "product_uom_qty": 1.0}
+        if analytic_distribution:
+            line_vals["analytic_distribution"] = analytic_distribution
+        return self.env["sale.order"].create(
+            {
+                "partner_id": self.customer.id,
+                "od19_sale_mode": "one_time",
+                "order_line": [(0, 0, line_vals)],
+            }
+        )
+
+    def test_linked_project_exposes_project_analytic_at_header(self):
+        project = self._create_project("Header Analytic", owner=self.owner)
+        order = self._create_sale_order(project=project)
+        self.assertTrue(project.account_id)
+        self.assertEqual(order.od19_analytic_account_id, project.account_id)
+
+    def test_linked_project_fills_analytic_on_lines(self):
+        project = self._create_project("Fill Analytic", owner=self.owner)
+        product = self._create_product()
+        order = self._create_order_with_line(product)
+        order.od19_project_id = project.id
+
+        self.assertTrue(project.account_id)
+        self.assertEqual(
+            order.order_line.analytic_distribution,
+            {str(project.account_id.id): 100},
+        )
+
+    def test_linked_project_overwrites_existing_line_analytic(self):
+        """Selecting a Linked Project overwrites the analytic on every line,
+        matching the Odoo 15 behaviour."""
+        project = self._create_project("Overwrite Analytic", owner=self.owner)
+        product = self._create_product()
+        other_analytic = self.env["account.analytic.account"].create(
+            {"name": "Other Analytic", "plan_id": project.account_id.plan_id.id}
+        )
+        order = self._create_order_with_line(
+            product, {str(other_analytic.id): 100}
+        )
+        self.assertEqual(
+            order.order_line.analytic_distribution,
+            {str(other_analytic.id): 100},
+        )
+
+        order.od19_project_id = project.id
+        self.assertEqual(
+            order.order_line.analytic_distribution,
+            {str(project.account_id.id): 100},
+        )

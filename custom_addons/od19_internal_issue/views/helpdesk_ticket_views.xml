@@ -18,20 +18,19 @@
 
             <xpath expr="//form/header" position="inside">
                 <button name="action_request_jump" type="object"
-                        string="ขอแซงคิว" class="btn-warning"
+                        string="Request Queue Jump" class="btn-warning"
                         invisible="consent_state == 'jump_requested'"/>
             </xpath>
 
             <xpath expr="//notebook/page[@name='other_info']" position="after">
-                <page string="ความเป็นธรรม &amp; คิว" name="internal_fairness">
+                <page string="Fairness &amp; Queue" name="internal_fairness">
                     <group>
-                        <group string="เกณฑ์ความสำคัญ">
+                        <group string="Materiality Threshold">
                             <field name="impact"/>
                             <field name="urgency"/>
-                            <field name="priority" readonly="1"/>
-                            <field name="emergency"/>
+                            <field name="priority"/>
                         </group>
-                        <group string="คิว">
+                        <group string="Queue">
                             <field name="queue_sequence"/>
                             <field name="queue_position" readonly="1"/>
                             <field name="queue_ahead_count" readonly="1"/>
@@ -40,12 +39,7 @@
                         </group>
                     </group>
                     <group>
-                        <group string="ความเป็นส่วนตัว">
-                            <field name="visibility"/>
-                            <field name="visibility_department_id"/>
-                            <field name="reported_by_id"/>
-                        </group>
-                        <group string="การยินยอม">
+                        <group string="Consent">
                             <field name="consent_state"/>
                             <field name="jump_window_deadline"/>
                         </group>
@@ -88,13 +82,13 @@
                 <field name="emergency"/>
             </xpath>
             <xpath expr="//search/group[1]" position="inside">
-                <filter string="ฉุกเฉิน" name="filter_emergency"
+                <filter string="Urgent" name="filter_emergency"
                         domain="[('emergency','=',True)]"/>
-                <filter string="สาธารณะ" name="filter_public"
+                <filter string="Public" name="filter_public"
                         domain="[('visibility','=','public')]"/>
-                <filter string="เฉพาะแผนก" name="filter_department"
+                <filter string="Department Only" name="filter_department"
                         domain="[('visibility','=','department')]"/>
-                <filter string="ส่วนตัว" name="filter_private"
+                <filter string="Private" name="filter_private"
                         domain="[('visibility','=','private')]"/>
             </xpath>
         </field>

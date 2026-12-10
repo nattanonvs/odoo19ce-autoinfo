@@ -28,11 +28,11 @@
                             <field name="term_type"/>
                             <field name="active"/>
                         </group>
-                        <group string="Internal Note / หมายเหตุภายใน">
+                        <group string="Internal Note">
                             <field name="note" nolabel="1" placeholder="Internal notes (not shown on quotations)"/>
                         </group>
                     </group>
-                    <group string="Content / เนื้อหาเงื่อนไข">
+                    <group string="Content">
                         <field name="content" nolabel="1" placeholder="Enter the terms text that will appear on the quotation..."/>
                     </group>
                 </sheet>

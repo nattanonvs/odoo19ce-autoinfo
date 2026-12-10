@@ -18,20 +18,20 @@ registry.category("web_tour.tours").add("od19_iso_nonconformity_tour", {
         ),
 
         {
-            trigger: navSection('การจัดการ ISO'),
-            content: markup(_t("Open the <b>การจัดการ ISO</b> menu.")),
+            trigger: navSection("ISO Management"),
+            content: markup(_t("Open the <b>ISO Management</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-header:text('ไม่สอดคล้อง / CAPA')",
-            content: markup(_t("Open the <b>ไม่สอดคล้อง / CAPA</b> menu.")),
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Nonconformity &amp; CAPA")}')`,
+            content: markup(_t("Open the <b>Nonconformity &amp; CAPA</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('รายการไม่สอดคล้อง'),
-            content: markup(_t("Open <b>รายการไม่สอดคล้อง (Nonconformities)</b>.")),
+            trigger: navItem("Nonconformities"),
+            content: markup(_t("Open <b>Nonconformities</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -39,7 +39,7 @@ registry.category("web_tour.tours").add("od19_iso_nonconformity_tour", {
         // a few frames, so `.o_list_button_add` would click the *previous*
         // list's "New" button (creating a document-control record instead).
         // Wait for the target action to be on screen first.
-        waitForAction('ไม่สอดคล้อง / CAPA'),
+        waitForAction("Nonconformity & CAPA"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new nonconformity record."),
@@ -94,8 +94,8 @@ registry.category("web_tour.tours").add("od19_iso_nonconformity_tour", {
             run: "edit 2026-11-30",
         },
         {
-            trigger: "a.nav-link:contains('รายละเอียด')",
-            content: markup(_t("Open the <b>รายละเอียด (Details)</b> tab.")),
+            trigger: `a.nav-link:contains('${_t("Details")}')`,
+            content: markup(_t("Open the <b>Details</b> tab.")),
             run: "click",
         },
         {
@@ -113,13 +113,13 @@ registry.category("web_tour.tours").add("od19_iso_nonconformity_tour", {
         // --- NC/CAPA Workflow ---
         {
             trigger: "button[name='action_open']",
-            content: markup(_t("Click <b>เปิด</b> (Open) to confirm the nonconformity.")),
+            content: markup(_t("Click <b>Open</b> to confirm the nonconformity.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
-            trigger: "a.nav-link:contains('วิเคราะห์สาเหตุ')",
-            content: markup(_t("Open the <b>วิเคราะห์สาเหตุ (Root Cause Analysis)</b> tab.")),
+            trigger: `a.nav-link:contains('${_t("Root Cause Analysis")}')`,
+            content: markup(_t("Open the <b>Root Cause Analysis</b> tab.")),
             run: "click",
         },
         {
@@ -139,13 +139,13 @@ registry.category("web_tour.tours").add("od19_iso_nonconformity_tour", {
         ...stepUtils.saveForm(),
         {
             trigger: "button[name='action_analysis']",
-            content: markup(_t("Click <b>วิเคราะห์สาเหตุ</b> (Analysis) to move to the action phase.")),
+            content: markup(_t("Click <b>Analysis</b> to move to the action phase.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
-            trigger: "a.nav-link:contains('การดำเนินการ')",
-            content: markup(_t("Open the <b>การดำเนินการ (Actions)</b> tab.")),
+            trigger: `a.nav-link:contains('${_t("Actions")}')`,
+            content: markup(_t("Open the <b>Actions</b> tab.")),
             run: "click",
         },
         {
@@ -156,13 +156,13 @@ registry.category("web_tour.tours").add("od19_iso_nonconformity_tour", {
         ...stepUtils.saveForm(),
         {
             trigger: "button[name='action_action']",
-            content: markup(_t("Click <b>ดำเนินการ</b> (Action) to move to verification.")),
+            content: markup(_t("Click <b>Action</b> to move to verification.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
-            trigger: "a.nav-link:contains('ตรวจสอบและปิด')",
-            content: markup(_t("Open the <b>ตรวจสอบและปิด (Verification &amp; Closure)</b> tab.")),
+            trigger: `a.nav-link:contains('${_t("Verification &amp; Closure")}')`,
+            content: markup(_t("Open the <b>Verification &amp; Closure</b> tab.")),
             run: "click",
         },
         {
@@ -178,13 +178,13 @@ registry.category("web_tour.tours").add("od19_iso_nonconformity_tour", {
         ...stepUtils.saveForm(),
         {
             trigger: "button[name='action_verification']",
-            content: markup(_t("Click <b>ตรวจสอบผล</b> (Verification).")),
+            content: markup(_t("Click <b>Verification</b>.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_close']",
-            content: markup(_t("Click <b>ปิด</b> (Close) to close the CAPA.")),
+            content: markup(_t("Click <b>Close</b> to close the CAPA.")),
             tooltipPosition: "left",
             run: "click",
         },
