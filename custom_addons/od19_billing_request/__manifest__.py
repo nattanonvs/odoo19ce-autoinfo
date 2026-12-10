@@ -29,6 +29,13 @@
         "views/product_views.xml",
         "views/billing_request_menus.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "od19_billing_request/static/src/js/od19_billing_button.js",
+            "od19_billing_request/static/src/xml/od19_billing_button.xml",
+            "od19_billing_request/static/src/scss/od19_billing_button.scss",
+        ],
+    },
     "installable": True,
     "application": False,
     "auto_install": False,
