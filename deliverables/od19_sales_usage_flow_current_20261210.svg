@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">แผนภาพการใช้งานฝ่ายขาย Odoo 19: จากความต้องการลูกค้าถึงรับชำระ</title>
+  <desc id="desc">แผนภาพกระบวนการปัจจุบัน ครอบคลุมการตรวจลูกค้า ใบเสนอราคา การอนุมัติและยืนยันคำสั่งขาย การส่งมอบ การขอเปิดบิล และการรับชำระ</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#342c2c" flood-opacity=".09"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#9E2424"/>
+    </marker>
+    <style>
+      text { font-family: Tahoma, "Noto Sans Thai", Arial, sans-serif; fill: #292524; }
+      .title { font-size: 34px; font-weight: 700; fill: #fff; }
+      .subtitle { font-size: 17px; fill: #f9eaea; }
+      .meta { font-size: 13px; fill: #fff; }
+      .step-title { font-size: 20px; font-weight: 700; }
+      .body { font-size: 15px; fill: #57514e; }
+      .actor { font-size: 13px; font-weight: 700; }
+      .note-title { font-size: 15px; font-weight: 700; }
+      .note-body { font-size: 13px; fill: #57514e; }
+      .small { font-size: 13px; fill: #625b57; }
+      .tiny { font-size: 12px; fill: #6c6561; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1120" fill="#f4f2f1"/>
+  <path d="M0 0H1600V148H0Z" fill="#8f2020"/>
+  <circle cx="1500" cy="5" r="190" fill="#ffffff" opacity=".045"/>
+  <circle cx="1450" cy="150" r="125" fill="#ffffff" opacity=".035"/>
+  <text x="72" y="56" class="meta" letter-spacing="1.5">ODOO 19 · AUTOINFO · คู่มือภาพรวมกระบวนการ</text>
+  <text x="72" y="103" class="title">งานขาย: จากความต้องการลูกค้าถึงรับชำระ</text>
+  <text x="74" y="132" class="subtitle">แผนภาพตามกระบวนการปัจจุบัน · แสดงบทบาท จุดอนุมัติ และกรณีส่งมอบบางส่วน</text>
+  <rect x="1310" y="42" width="218" height="42" rx="21" fill="#ffffff" opacity=".16"/>
+  <text x="1419" y="69" class="meta" text-anchor="middle">CURRENT WORKFLOW</text>
+
+  <text x="76" y="181" font-size="14" font-weight="700" fill="#8f2020">ลำดับการทำงาน</text>
+  <text x="1525" y="181" class="tiny" text-anchor="end">ลูกค้า → ฝ่ายขาย → คลัง → บัญชี</text>
+
+  <path d="M106 231V949" fill="none" stroke="#d9b8b8" stroke-width="4"/>
+
+  <!-- Step 1 -->
+  <circle cx="106" cy="235" r="23" fill="#9e2424"/>
+  <text x="106" y="241" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <rect x="158" y="196" width="954" height="84" rx="14" fill="#fff" stroke="#eadada" filter="url(#shadow)"/>
+  <rect x="158" y="196" width="7" height="84" rx="4" fill="#9e2424"/>
+  <text x="185" y="227" class="step-title">รับความต้องการและตรวจข้อมูลลูกค้า</text>
+  <text x="185" y="252" class="body">ค้นหาลูกค้า/ผู้ติดต่อ ตรวจข้อมูลที่จำเป็น และพิจารณาเครดิตก่อนเริ่มขายเชื่อ</text>
+  <rect x="949" y="211" width="139" height="27" rx="13" fill="#f9eaea"/>
+  <text x="1018" y="229" class="actor" text-anchor="middle" fill="#8f2020">ฝ่ายขาย</text>
+  <rect x="1140" y="196" width="386" height="84" rx="14" fill="#fff8e8" stroke="#efdfb7"/>
+  <text x="1160" y="222" class="note-title" fill="#755819">ด่านเครดิตลูกค้า</text>
+  <text x="1160" y="244" class="note-body">Blacklist / Aging Hold / วงเงินเชื่อ</text>
+  <text x="1160" y="264" class="note-body">ไม่ผ่านหรือรออนุมัติ: หยุดและส่งผู้ตรวจสอบ</text>
+
+  <path d="M106 259V302" stroke="#9e2424" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <circle cx="106" cy="346" r="23" fill="#9e2424"/>
+  <text x="106" y="352" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <rect x="158" y="307" width="954" height="84" rx="14" fill="#fff" stroke="#eadada" filter="url(#shadow)"/>
+  <rect x="158" y="307" width="7" height="84" rx="4" fill="#9e2424"/>
+  <text x="185" y="338" class="step-title">จัดทำและส่งใบเสนอราคา (Quotation)</text>
+  <text x="185" y="363" class="body">ระบุสินค้า/บริการ ปริมาณ ราคา ส่วนลด และเงื่อนไขขาย; ใส่โครงการเมื่อเกี่ยวข้อง</text>
+  <rect x="949" y="322" width="139" height="27" rx="13" fill="#f9eaea"/>
+  <text x="1018" y="340" class="actor" text-anchor="middle" fill="#8f2020">ฝ่ายขาย</text>
+  <rect x="1140" y="307" width="386" height="84" rx="14" fill="#f4f8fd" stroke="#d8e5f2"/>
+  <text x="1160" y="333" class="note-title" fill="#315d86">ก่อนส่งให้ลูกค้า</text>
+  <text x="1160" y="355" class="note-body">ตรวจราคา/ส่วนลด วันส่ง และเงื่อนไขชำระ</text>
+  <text x="1160" y="375" class="note-body">แก้ไขแล้วส่งฉบับปรับปรุงเมื่อจำเป็น</text>
+
+  <path d="M106 370V413" stroke="#9e2424" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <circle cx="106" cy="457" r="23" fill="#9e2424"/>
+  <text x="106" y="463" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <rect x="158" y="418" width="954" height="84" rx="14" fill="#fff" stroke="#eadada" filter="url(#shadow)"/>
+  <rect x="158" y="418" width="7" height="84" rx="4" fill="#9e2424"/>
+  <text x="185" y="449" class="step-title">ลูกค้าตรวจทานและตอบรับ</text>
+  <text x="185" y="474" class="body">ขอแก้ไข → ฝ่ายขายปรับใบเสนอราคา/Revision แล้วส่งใหม่  ·  ตอบรับ → ไปขั้นยืนยัน</text>
+  <rect x="949" y="433" width="139" height="27" rx="13" fill="#fff4e8"/>
+  <text x="1018" y="451" class="actor" text-anchor="middle" fill="#925719">ลูกค้า / ฝ่ายขาย</text>
+  <rect x="1140" y="418" width="386" height="84" rx="14" fill="#f4f8fd" stroke="#d8e5f2"/>
+  <text x="1160" y="444" class="note-title" fill="#315d86">จุดตัดสินใจ</text>
+  <text x="1160" y="466" class="note-body">ไม่ตอบรับ: ติดตามลูกค้าหรือปิดโอกาส</text>
+  <text x="1160" y="486" class="note-body">ขอแก้ไข: กลับไปทำใบเสนอราคาอีกครั้ง</text>
+
+  <path d="M106 481V524" stroke="#9e2424" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 4 -->
+  <circle cx="106" cy="568" r="23" fill="#9e2424"/>
+  <text x="106" y="574" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <rect x="158" y="529" width="954" height="84" rx="14" fill="#fff" stroke="#eadada" filter="url(#shadow)"/>
+  <rect x="158" y="529" width="7" height="84" rx="4" fill="#9e2424"/>
+  <text x="185" y="560" class="step-title">ยืนยันใบเสนอราคาเป็นใบสั่งขาย (Sales Order)</text>
+  <text x="185" y="585" class="body">หากเข้าเกณฑ์วงเงิน: รออนุมัติตามลำดับก่อนยืนยัน; เมื่อยืนยัน ระบบสร้างใบส่งของในคลัง</text>
+  <rect x="949" y="544" width="139" height="27" rx="13" fill="#f9eaea"/>
+  <text x="1018" y="562" class="actor" text-anchor="middle" fill="#8f2020">ฝ่ายขาย / ผู้อนุมัติ</text>
+  <rect x="1140" y="529" width="386" height="84" rx="14" fill="#fff8e8" stroke="#efdfb7"/>
+  <text x="1160" y="555" class="note-title" fill="#755819">มีเงื่อนไขอนุมัติ</text>
+  <text x="1160" y="577" class="note-body">รายการที่เกินเกณฑ์อาจรอ Manager/Director</text>
+  <text x="1160" y="597" class="note-body">ยืนยันสำเร็จแล้วจึงเดินงานคลัง</text>
+
+  <path d="M106 592V635" stroke="#9e2424" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 5 -->
+  <circle cx="106" cy="679" r="23" fill="#24724c"/>
+  <text x="106" y="685" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+  <rect x="158" y="640" width="954" height="84" rx="14" fill="#fff" stroke="#d8e9df" filter="url(#shadow)"/>
+  <rect x="158" y="640" width="7" height="84" rx="4" fill="#24724c"/>
+  <text x="185" y="671" class="step-title">คลังหยิบ ตรวจ และบันทึกการส่งมอบจริง</text>
+  <text x="185" y="696" class="body">ดำเนินการจากใบส่งของ; Validate ตามจำนวนที่ส่งจริง และติดตามยอดค้างส่ง</text>
+  <rect x="949" y="655" width="139" height="27" rx="13" fill="#e9f5ee"/>
+  <text x="1018" y="673" class="actor" text-anchor="middle" fill="#236744">คลัง / ADMIN</text>
+  <rect x="1140" y="640" width="386" height="84" rx="14" fill="#f0f8f3" stroke="#d8e9df"/>
+  <text x="1160" y="666" class="note-title" fill="#236744">ตัวอย่างส่งบางส่วน</text>
+  <text x="1160" y="688" class="note-body">สั่ง 10 ชิ้น · รอบนี้ส่ง 7 · ค้าง 3</text>
+  <text x="1160" y="708" class="note-body">ส่วนที่เหลือติดตามด้วย Backorder</text>
+
+  <path d="M106 703V746" stroke="#9e2424" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 6 -->
+  <circle cx="106" cy="790" r="23" fill="#9e2424"/>
+  <text x="106" y="796" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+  <rect x="158" y="751" width="954" height="84" rx="14" fill="#fff" stroke="#eadada" filter="url(#shadow)"/>
+  <rect x="158" y="751" width="7" height="84" rx="4" fill="#9e2424"/>
+  <text x="185" y="782" class="step-title">ส่งคำขอเปิดบิลพร้อมหลักฐานที่เกี่ยวข้อง</text>
+  <text x="185" y="807" class="body">แนบ/ยืนยันหลักฐานส่งมอบหรือบริการเมื่อกำหนด; สร้าง Billing Request ตามวิธีคิดบิล</text>
+  <rect x="949" y="766" width="139" height="27" rx="13" fill="#f9eaea"/>
+  <text x="1018" y="784" class="actor" text-anchor="middle" fill="#8f2020">ฝ่ายขาย / ผู้มีสิทธิ์</text>
+  <rect x="1140" y="751" width="386" height="84" rx="14" fill="#fff8e8" stroke="#efdfb7"/>
+  <text x="1160" y="777" class="note-title" fill="#755819">ด่านความพร้อมวางบิล</text>
+  <text x="1160" y="799" class="note-body">เมื่อหลักฐานถูกกำหนดว่าจำเป็น ต้องครบ/Ready</text>
+  <text x="1160" y="819" class="note-body">คำขอเปิดบิลมีอยู่; วิธีใช้ขึ้นกับกระบวนการบริษัท</text>
+
+  <path d="M106 814V857" stroke="#9e2424" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 7 -->
+  <circle cx="106" cy="901" r="23" fill="#6b3fa0"/>
+  <text x="106" y="907" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+  <rect x="158" y="862" width="954" height="84" rx="14" fill="#fff" stroke="#e4dbef" filter="url(#shadow)"/>
+  <rect x="158" y="862" width="7" height="84" rx="4" fill="#6b3fa0"/>
+  <text x="185" y="893" class="step-title">บัญชีออกเอกสารและติดตามรับชำระ</text>
+  <text x="185" y="918" class="body">บัญชีตรวจคำขอ/ภาษีและลงบัญชีใบแจ้งหนี้ → ติดตามรับเงินและกระทบยอด</text>
+  <rect x="949" y="877" width="139" height="27" rx="13" fill="#f1ebf8"/>
+  <text x="1018" y="895" class="actor" text-anchor="middle" fill="#6b3fa0">บัญชี / การเงิน</text>
+  <rect x="1140" y="862" width="386" height="84" rx="14" fill="#f7f3fb" stroke="#e4dbef"/>
+  <text x="1160" y="888" class="note-title" fill="#6b3fa0">แยกหน้าที่</text>
+  <text x="1160" y="910" class="note-body">ฝ่ายขายส่งข้อมูลและหลักฐาน</text>
+  <text x="1160" y="930" class="note-body">บัญชีตรวจและออกเอกสารทางการเงิน</text>
+
+  <rect x="72" y="978" width="1456" height="99" rx="16" fill="#fff" stroke="#e2d9d6"/>
+  <rect x="72" y="978" width="9" height="99" rx="4" fill="#9e2424"/>
+  <text x="101" y="1009" font-size="15" font-weight="700" fill="#8f2020">หมายเหตุความถูกต้องของระบบ</text>
+  <text x="101" y="1034" class="small">ปัจจุบันใบส่งของ (stock.picking) เกิดจากใบสั่งขายที่ยืนยันแล้ว; การส่งบางส่วนติดตามด้วย Backorder</text>
+  <text x="101" y="1057" class="small">Delivery Instruction แยกจากใบส่งของยังเป็นข้อเสนอออกแบบ ไม่ใช่ขั้นตอนที่เปิดใช้งานในแผนภาพนี้</text>
+  <text x="1496" y="1010" class="tiny" text-anchor="end">ตัวอย่าง 10 / 7 / 3 ใช้เพื่ออธิบายกรณีส่งบางส่วน</text>
+  <text x="1496" y="1035" class="tiny" text-anchor="end">อ้างอิงคู่มือการขายและเอกสารวิเคราะห์กระบวนการในโปรเจกต์</text>
+  <text x="1496" y="1058" class="tiny" text-anchor="end">ใช้ฟอนต์ Tahoma / Noto Sans Thai / Arial</text>
+</svg>
