@@ -1,0 +1,17 @@
+xmlid,report_title,report_name,report_type
+action_npae_financial_statement,NPAEs Financial Statement,od19_thai_tax_reports.npae_financial_statement,qweb-pdf
+action_pnd3_register,PND3 Register,od19_thai_tax_reports.pnd3_register,qweb-pdf
+action_pnd50_register,PND50 Register,od19_thai_tax_reports.pnd50_register,qweb-pdf
+action_pnd51_register,PND51 Register,od19_thai_tax_reports.pnd51_register,qweb-pdf
+action_pnd53_register,PND53 Register,od19_thai_tax_reports.pnd53_register,qweb-pdf
+action_pnd54_register,PND54 Register,od19_thai_tax_reports.pnd54_register,qweb-pdf
+action_pp30_register,PP30 Register,od19_thai_tax_reports.pp30_register,qweb-pdf
+action_pp36_register,PP36 Register,od19_thai_tax_reports.pp36_register,qweb-pdf
+action_sbt_pp40_register,PP40 SBT Register (ภ.ธ.40),od19_thai_tax_reports.sbt_pp40_register,qweb-pdf
+action_sbc3_register,SBC3 Financial Statement (ส.บช.3),od19_thai_tax_reports.sbc3_register,qweb-pdf
+action_stamp_duty_register,Stamp Duty Register (ทะเบียนอากรแสตมป์),od19_thai_tax_reports.stamp_duty_register,qweb-pdf
+action_vat_purchase_register,VAT Purchase Register,od19_thai_tax_reports.vat_purchase_register,qweb-pdf
+action_vat_sales_register,VAT Sales Register,od19_thai_tax_reports.vat_sales_register,qweb-pdf
+action_wht_register,WHT Register,od19_thai_tax_reports.wht_register,qweb-pdf
+action_wht_certificate,หนังสือรับรองการหักภาษี ณ ที่จ่าย / WHT Certificate,od19_thai_tax_reports.wht_certificate_document,qweb-pdf
+action_od19_abbreviated_tax_invoice,ใบกำกับภาษีอย่างย่อ / Abbreviated Tax Invoice,od19_thai_tax_reports.abbreviated_tax_invoice_document,qweb-pdf

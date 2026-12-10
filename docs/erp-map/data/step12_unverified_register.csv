@@ -1,0 +1,15 @@
+id,issue,status,evidence,next_action,source_step
+U1,od19.bring.forward flow zero records,UNVERIFIED,STEP7 structure complete 0 records,test with real data,STEP7
+U2,od19.sales.retention flow zero records,UNVERIFIED,STEP7 structure complete 0 records,test,STEP7
+U3,od19.etax.document/submission zero records,UNVERIFIED,STEP7-11 structure 0 records,test etax chain,STEP7_STEP11
+U4,od19.hr.advance zero records,UNVERIFIED,STEP7 structure complete 0 records,test,STEP7
+U5,account.bank.statement.line zero records,UNVERIFIED,STEP7 no bank reconcile data,seed data,STEP7
+U6,SO-to-PO intercompany no confirming field,UNVERIFIED,STEP7 search,investigate,STEP7
+U7,compute/depends/inverse not persisted in DB,PARTIAL,ir_model_fields compute=0,read python source,STEP6
+U8,Period Closing mechanism (lock-date close wizard),PARTIAL,STEP3 flagged,verify STEP7-8,STEP3
+U9,Financial statements actually run (OCA + od19_mis),PARTIAL,STEP3 flagged,verify,STEP3_STEP9
+U10,product category default account empty,UNVERIFIED,STEP9 all empty,check config,STEP9
+U11,od19 company default-account hooks (28) empty in DB,UNVERIFIED,STEP9 empty,check config,STEP9
+U12,Attendance/Leave/Inventory low data (test data),PARTIAL,STEP3 low counts,note as limitation,STEP3
+U13,repo-vs-release drift 8 modules,WATCH,STEP1 STEP2,watch deploy,STEP1_STEP2
+U14,no P&L/BS in account_report (6 reports not P&L/BS),UNVERIFIED,STEP9,verify reports,STEP9
