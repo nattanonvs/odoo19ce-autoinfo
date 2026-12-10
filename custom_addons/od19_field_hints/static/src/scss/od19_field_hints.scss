@@ -6,21 +6,17 @@
 }
 
 // ==========================================================================
-// Required field UX (v4) — ตาม mockup od19_form_ux_mockup_v4.html
-//  - ป้าย "บังคับ" ใต้ Field Label 3 สถานะ (เทาแดง / เทาเข้มพื้นเทา / เขียว)
-//  - ป้าย "ไม่บังคับ" สำหรับช่องไม่บังคับ
-//  - ช่องบังคับที่ยังว่าง = เส้นใต้สีแบรนด์ (ไม่มีพื้นเหลือง)
-//  - ตัวบ่งชี้แท็บ = พื้นเทาแดง + ตัวเลขเทาแดง (หายเมื่อกรอกครบ)
-//  - ชิป "จำเป็น n/N" มุมขวาบน
-//  - Save-validation dialog ระบุช่องที่ยังว่าง
+// Required field UX (minimal)
+//  - ป้าย "บังคับ" เฉพาะช่องบังคับ 2 สถานะ (ยังว่าง=แดง / กรอกแล้ว=จาง)
+//  - ช่องบังคับที่ยังว่าง = เส้นใต้สีแบรนด์
+//  - ตัวเลขจำนวนช่องว่างบนแท็บ notebook (จาง ๆ)
+//  - Save-validation dialog
+// ไม่มี: ป้าย "ไม่บังคับ", chip "จำเป็น n/N", สีเขียว "ถูกต้อง"
 // ==========================================================================
 $od19-fh-brand: #9e2424;
 $od19-fh-brand-ink: #7c1c1c;
 $od19-fh-brand-soft: #f7edec;
 $od19-fh-brand-line: #ead6d3;
-$od19-fh-ok: #15803d;
-$od19-fh-ok-soft: #eafaf0;
-$od19-fh-ok-line: #bbe7cb;
 $od19-fh-muted: #9ca3af;
 $od19-fh-ink: #111827;
 $od19-fh-ink-soft: #4b5563;
@@ -29,10 +25,9 @@ $od19-fh-line: #e5e7eb;
 $od19-fh-line-strong: #d1d5db;
 $od19-fh-panel: #f9fafb;
 
-// ---- ป้าย "บังคับ" / "ไม่บังคับ" ใต้ Field Label ------------------------
+// ---- ป้าย "บังคับ" ใต้ Field Label (เฉพาะช่องบังคับ) -----------------------
 // ใช้ ::after เพื่อวางป้ายไว้ใต้ข้อความ label (form_label.xml ไม่มี slot)
-.o_form_label.o_od19_fh_lbl_req,
-.o_form_label.o_od19_fh_lbl_opt {
+.o_form_label.o_od19_fh_lbl_req {
     display: inline-flex;
     flex-direction: column;
     align-items: flex-start;
@@ -40,9 +35,7 @@ $od19-fh-panel: #f9fafb;
     line-height: 1.3;
 }
 
-// ป้าย "บังคับ" / "ไม่บังคับ"
-.o_form_label.o_od19_fh_lbl_req::after,
-.o_form_label.o_od19_fh_lbl_opt::after {
+.o_form_label.o_od19_fh_lbl_req::after {
     content: "บังคับ";
     align-self: flex-start;
     font-size: 10.5px;
@@ -52,40 +45,22 @@ $od19-fh-panel: #f9fafb;
     border-radius: 5px;
     border: 1px solid transparent;
     white-space: nowrap;
+    transition: opacity 0.15s;
 }
 
-.o_form_label.o_od19_fh_lbl_opt::after {
-    content: "ไม่บังคับ";
-    font-weight: 400;
-}
-
-// 3 สถานะของป้าย "บังคับ"
-// (1) ยังไม่กรอก — เทาแดง
+// ยังไม่กรอก — ป้ายแดงเด่น
 .o_form_label.o_od19_fh_lbl_req.o_od19_fh_lbl_empty::after {
     color: $od19-fh-brand;
     background: $od19-fh-brand-soft;
     border-color: $od19-fh-brand-line;
 }
 
-// (2) มีข้อมูลอยู่แล้วแต่ยังไม่ valid — เทาเข้มพื้นเทา
-.o_form_label.o_od19_fh_lbl_req.o_od19_fh_lbl_data::after {
-    color: $od19-fh-label;
-    background: #f3f4f6;
-    border-color: $od19-fh-line;
-}
-
-// (3) กรอกถูกต้องแล้ว — โทนเขียว
-.o_form_label.o_od19_fh_lbl_req.o_od19_fh_lbl_ok::after {
-    color: $od19-fh-ok;
-    background: $od19-fh-ok-soft;
-    border-color: $od19-fh-ok-line;
-}
-
-// ป้าย "ไม่บังคับ" — เทา
-.o_form_label.o_od19_fh_lbl_opt::after {
+// กรอกแล้ว — ป้ายจางลง (บอกว่าเคยบังคับ แต่ไม่ต้องเด่นอีก)
+.o_form_label.o_od19_fh_lbl_req.o_od19_fh_lbl_filled::after {
     color: $od19-fh-muted;
-    background: #f3f4f6;
-    border-color: $od19-fh-line;
+    background: transparent;
+    border-color: transparent;
+    opacity: 0.6;
 }
 
 // ---- สถานะของช่องบังคับ (บน .o_field_widget) ----------------------------
@@ -121,7 +96,7 @@ $od19-fh-panel: #f9fafb;
     }
 }
 
-// ---- ตัวอย่างข้อมูลใต้ช่อง (hint) ----------------------------------------
+// ---- ตัวอย่างข้อมูลใต้ช่อง (hint) — เฉพาะฟิลด์ที่ override เอง -------------
 .o_od19_fh_hint {
     margin: 6px 0 0;
     font-size: 11.5px;
@@ -129,104 +104,28 @@ $od19-fh-panel: #f9fafb;
     line-height: 1.5;
 }
 
-// ---- Notebook : แท็บที่มีช่องบังคับว่าง = พื้นเทาแดง + ตัวเลข ------------
-// override core .o_page_invalid
+// ---- Notebook : แท็บที่มีช่องบังคับว่าง = ตัวเลขจาง ๆ (ไม่พื้นแดงเต็ม) ----
 .o_notebook .nav-link.o_page_invalid {
     color: $od19-fh-brand !important;
-    background-color: $od19-fh-brand-soft !important;
-    box-shadow: inset 0 -2px 0 $od19-fh-brand-line;
 }
 
-.o_notebook .nav-link.o_page_invalid.active {
-    color: $od19-fh-brand !important;
-    background-color: $od19-fh-brand-soft !important;
-    box-shadow: inset 0 -2px 0 $od19-fh-brand;
-}
-
-// ตัวเลขจำนวนช่องว่างบนแท็บ
+// ตัวเลขจำนวนช่องว่างบนแท็บ — จาง ๆ ไม่เด่นเกินไป
 .o_od19_fh_tab_count {
     display: inline-grid;
     place-items: center;
-    min-width: 19px;
-    height: 19px;
-    padding: 0 6px;
-    margin-left: 6px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 5px;
+    margin-left: 5px;
     border-radius: 999px;
-    background: #fff;
+    background: transparent;
     color: $od19-fh-brand;
     border: 1px solid $od19-fh-brand-line;
-    font-size: 11.5px;
-    font-weight: 700;
-    line-height: 1;
-    box-shadow: 0 1px 1px rgba(17, 24, 39, 0.05);
-    vertical-align: middle;
-}
-
-// ---- ชิปความคืบหน้า "จำเป็น n/N" -----------------------------------------
-.o_od19_fh_progress {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    margin-inline-start: 12px;
-    padding: 5px 14px 5px 12px;
-    background: #fff;
-    border: 1px solid $od19-fh-line-strong;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: $od19-fh-ink-soft;
-    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
-    white-space: nowrap;
-    transition: 0.2s;
-}
-
-.o_od19_fh_progress b {
-    color: $od19-fh-ink;
-}
-
-.o_od19_fh_progress_ring {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    flex: none;
-    background: conic-gradient($od19-fh-brand 0 50%, #e5e7eb 50% 100%);
-    display: grid;
-    place-items: center;
-}
-
-.o_od19_fh_progress_ring::after {
-    content: "";
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #fff;
-}
-
-.o_od19_fh_progress_badge {
-    background: $od19-fh-brand;
-    color: #fff;
-    border-radius: 999px;
     font-size: 11px;
-    padding: 1px 8px;
-}
-
-// เมื่อกรอกครบทุกช่อง → โทนเขียว
-.o_od19_fh_progress.o_od19_fh_progress_ok {
-    color: $od19-fh-ok;
-    border-color: $od19-fh-ok-line;
-    background: $od19-fh-ok-soft;
-}
-
-.o_od19_fh_progress.o_od19_fh_progress_ok b {
-    color: $od19-fh-ok;
-}
-
-.o_od19_fh_progress.o_od19_fh_progress_ok .o_od19_fh_progress_ring {
-    background: conic-gradient($od19-fh-ok 0 100%, $od19-fh-ok 100% 100%);
-}
-
-.o_od19_fh_progress.o_od19_fh_progress_ok .o_od19_fh_progress_badge {
-    display: none;
+    font-weight: 600;
+    line-height: 1;
+    vertical-align: middle;
+    opacity: 0.75;
 }
 
 // ---- Save-validation dialog ----------------------------------------------
