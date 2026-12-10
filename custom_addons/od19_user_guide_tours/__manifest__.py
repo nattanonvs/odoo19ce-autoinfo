@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'User Guide Tours',
-    'version': '19.0.1.13.0',
+    'version': '19.0.1.14.0',
     'category': 'Tools/User Guide',
     'summary': 'Interactive guided tours for all OD19 business modules',
     'description': """
@@ -135,6 +135,7 @@ Tours can be started from:
         'od19_iso_dar',
         'od19_recognition',
         'od19_mis_balance_sheet',
+        'od19_delivery_instruction',
     ],
     'data': [
         'data/tour_data.xml',
@@ -257,6 +258,7 @@ Tours can be started from:
             'od19_user_guide_tours/static/src/tours/document_hub_tour.js',
             'od19_user_guide_tours/static/src/tours/iso_dar_tour.js',
             'od19_user_guide_tours/static/src/tours/recognition_tour.js',
+            'od19_user_guide_tours/static/src/tours/delivery_instruction_tour.js',
         ],
     },
     'icon': '/od19_user_guide_tours/static/description/icon.svg',
