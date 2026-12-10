@@ -67,10 +67,14 @@ class TestFieldHints(TransactionCase):
         self.assertTrue(config["required_ux"])
 
     def test_config_includes_example_hints(self):
-        """config ต้องมีคีย์ example_hints เพื่อให้ฝั่ง client เปิด/ปิด hint ใต้ช่องได้"""
+        """config ต้องมีคีย์ example_hints และ default เป็น False (opt-in)"""
+        # ลบ parameter ที่ค้างจากรอบก่อน เพื่อทดสอบ default จริง (rollback ทีหลัง)
+        self.env["ir.config_parameter"].sudo().set_param(
+            "od19_field_hints.example_hints", "False"
+        )
         config = self.env["od19.field.hints"]._get_client_config()
         self.assertIn("example_hints", config)
-        self.assertTrue(config["example_hints"])
+        self.assertFalse(config["example_hints"])
 
     def test_settings_toggle_example_hints(self):
         settings = self.env["res.config.settings"].create(
@@ -110,8 +114,12 @@ class TestFieldHints(TransactionCase):
         self.assertIn("o_od19_fh_req_empty", source)
         self.assertIn("o_od19_fh_lbl_req", source)
         self.assertIn("o_od19_fh_lbl_empty", source)
-        self.assertIn("o_od19_fh_lbl_ok", source)
-        self.assertIn("o_od19_fh_lbl_opt", source)
+        self.assertIn("o_od19_fh_lbl_filled", source)
+        # ต้องไม่มีป้าย "ไม่บังคับ" และสถานะเขียว "ถูกต้อง" (ลดความเยอะ)
+        self.assertNotIn("o_od19_fh_lbl_opt", source)
+        self.assertNotIn("o_od19_fh_lbl_ok", source)
+        # ต้องไม่มี chip "จำเป็น n/N"
+        self.assertNotIn("RequiredProgress", source)
         # save-validation dialog ต้อง patch Record._displayInvalidFieldNotification
         self.assertIn("_displayInvalidFieldNotification", source)
         # notebook tab count ต้องมี pageCounts

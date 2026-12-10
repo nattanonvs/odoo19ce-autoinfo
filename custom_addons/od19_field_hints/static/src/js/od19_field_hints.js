@@ -22,28 +22,20 @@ export function isScopedFieldUX(env, resModel) {
 
 /**
  * คำนวณข้อความ hint ของฟิลด์หนึ่ง ๆ
- * กติกา: ใช้ override ก่อน ถ้าไม่มีให้ใช้ required (สำคัญ:) หรือฟิลด์สำคัญ (auto)
- * หาก allFields = true จะคืนค่า auto hint สำหรับทุกฟิลด์ (ใช้สำหรับ hint ใต้ช่อง)
- * คืนค่า null เมื่อฟิลด์ไม่เข้าเงื่อนไข
+ * กติกา (minimal): คืนค่า hint เฉพาะฟิลด์ที่มีการ override เองเท่านั้น
+ * — ไม่สร้าง auto hint สำหรับช่องบังคับ/ทุกช่อง (ลดความเยอะของข้อความ)
+ * คืนค่า null เมื่อฟิลด์ไม่มี override
  */
-export function buildHint(config, model, name, fieldType, required, allFields = false) {
+export function buildHint(config, model, name) {
     if (!config || !config.enabled) {
         return null;
     }
-    const isCustom = (config.custom_models || []).includes(model);
-    if (!isCustom && !config.apply_core) {
-        return null;
-    }
     const override = config.overrides && config.overrides[model] && config.overrides[model][name];
-    const important = ((config.important && config.important[model]) || []).includes(name);
-    if (!override && !required && !important && !allFields) {
+    if (!override) {
         return null;
     }
-    const auto = (config.auto && config.auto[fieldType]) || config.default;
-    const kind = override ? override.kind : required ? "warning" : auto[0];
-    const body = override ? override.text : auto[1];
-    const prefix = (config.prefixes && config.prefixes[kind]) || "";
-    return `${prefix} ${body}`.trim();
+    const prefix = (config.prefixes && config.prefixes[override.kind]) || "";
+    return `${prefix} ${override.text}`.trim();
 }
 
 patch(Field.prototype, {
@@ -56,13 +48,10 @@ patch(Field.prototype, {
         // เฉพาะช่องที่แก้ไขได้ และ widget รองรับ placeholder และยังว่างอยู่
         if (!props.readonly && "placeholder" in props && !props.placeholder) {
             const record = this.props.record;
-            const meta = record.fields[this.props.name];
             const hint = buildHint(
                 session.od19_field_hints,
                 record.resModel,
-                this.props.name,
-                this.type,
-                Boolean(meta && meta.required)
+                this.props.name
             );
             if (hint) {
                 props.placeholder = hint;
@@ -71,7 +60,7 @@ patch(Field.prototype, {
         return props;
     },
 
-    /** ข้อความตัวอย่างใต้ช่องกรอก — เปิด-ปิดด้วย setting example_hints */
+    /** ข้อความตัวอย่างใต้ช่องกรอก — เปิด-ปิดด้วย setting example_hints (เฉพาะฟิลด์ที่ override) */
     get hintText() {
         const config = session.od19_field_hints;
         if (!config || !config.enabled || !config.example_hints) {
@@ -81,14 +70,10 @@ patch(Field.prototype, {
             return null;
         }
         const record = this.props.record;
-        const meta = record.fields[this.props.name];
         return buildHint(
             config,
             record.resModel,
-            this.props.name,
-            this.type,
-            Boolean(meta && meta.required),
-            true
+            this.props.name
         );
     },
 });

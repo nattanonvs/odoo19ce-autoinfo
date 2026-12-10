@@ -68,7 +68,7 @@ class Od19FieldHints(models.AbstractModel):
             "enabled": str2bool(params.get_param("od19_field_hints.enabled", "True")),
             "apply_core": str2bool(params.get_param("od19_field_hints.apply_core", "False")),
             "required_ux": str2bool(params.get_param("od19_field_hints.required_ux", "True")),
-            "example_hints": str2bool(params.get_param("od19_field_hints.example_hints", "True")),
+            "example_hints": str2bool(params.get_param("od19_field_hints.example_hints", "False")),
             "prefixes": PREFIXES,
             "auto": {key: list(value) for key, value in AUTO_HINTS.items()},
             "default": list(DEFAULT_HINT),

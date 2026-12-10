@@ -1,14 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <templates xml:space="preserve">
 
-    <!-- วางชิป "จำเป็น n/N" ไว้ในสล็อตสถานะของฟอร์ม ถัดจากปุ่มบันทึก/ยกเลิก -->
-    <t t-inherit="web.FormView" t-inherit-mode="extension">
-        <xpath expr="//FormStatusIndicator" position="after">
-            <RequiredProgress model="model"/>
-        </xpath>
-    </t>
-
-    <!-- เพิ่มตัวเลขจำนวนช่องว่างบนแท็บ notebook -->
+    <!-- เพิ่มตัวเลขจำนวนช่องว่างบนแท็บ notebook (จาง ๆ) -->
     <t t-inherit="web.Notebook" t-inherit-mode="extension">
         <xpath expr="//a[hasclass('nav-link')]" position="inside">
             <span class="o_od19_fh_tab_count" t-if="pageCounts and pageCounts[navItem[0]]">
@@ -17,7 +10,7 @@
         </xpath>
     </t>
 
-    <!-- เพิ่มข้อความตัวอย่างใต้ช่องกรอก (ควบคุมด้วย setting example_hints) -->
+    <!-- เพิ่มข้อความตัวอย่างใต้ช่องกรอก (ควบคุมด้วย setting example_hints — เฉพาะฟิลด์ที่ override) -->
     <t t-inherit="web.Field" t-inherit-mode="extension">
         <xpath expr="//t[@t-component='field.component']" position="after">
             <p class="o_od19_fh_hint" t-if="hintText">
