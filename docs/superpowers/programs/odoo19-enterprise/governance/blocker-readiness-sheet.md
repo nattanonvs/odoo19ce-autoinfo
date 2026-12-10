@@ -9,7 +9,7 @@
 | Artifact owner | Program lead (ผู้รวบรวม) · เจ้าของรายข้อตามตาราง |
 | Artifact status | **Draft (decision agenda)** — รอคำตอบ/ลายเซ็นจากเจ้าของ |
 | ที่มา | EPIC D/E/F/G ของ [backlog-closure-plan](file:///c:/odoo-dev/odoo19/docs/superpowers/plans/2026-11-01-backlog-closure-plan.md) + Phase 0–8 ของ [data-migration-plan](file:///c:/odoo-dev/odoo19/docs/superpowers/plans/2026-10-22-odoo15-to-odoo19-data-migration-plan.md) |
-| Last updated | 2026-11-05 |
+| Last updated | 2026-12-08 |
 
 ## วัตถุประสงค์
 
@@ -28,8 +28,8 @@
 | --- | --- | --- | --- | --- |
 | **D4** | ยอดยกมา (AR/AP/สินค้า/สินทรัพย์/WHT/เบิกล่วงหน้า/เช็ค) tie กับ Odoo 15 ได้ 100% หรือไม่ และอนุมัติปิดยอดหรือยัง? | ฝ่ายบัญชี + Migration/Data lead | งบทดลอง tie ตรง + ลายเซ็น 3 ช่อง (ผู้จัดทำ/ผู้ตรวจสอบ/ผู้อนุมัติ) | DoD ข้อ 4 ไม่ผ่าน → **ปิดโปรแกรม/go-live ไม่ได้** |
 | **E1** | Mapping ผังบัญชี OD15→OD19 (รวมบัญชีที่ merge) ยืนยันได้หรือไม่ และผูก Account/Analytic Tag ครบหรือยัง? | ฝ่ายบัญชี | mapping workbook ชีต "01-ผังบัญชี" สถานะ VERIFIED | COA import ผิด → TB เพี้ยน ย้อนแก้ยาก |
-| **F1** | อนุมัติเริ่มงาน Wave 6 (WS-01..WS-15) หรือเลื่อน? | ผู้ใช้/เจ้าของโปรแกรม | คำสั่งอนุมัติ + ขอบเขตที่ยืนยัน | ช่องว่างกระบวนการไทย 15 ข้อค้าง |
-| **F2** | เริ่ม W6-DASH-PHASE3 (per-domain boards D1/D2/D3) เมื่อใด? | ผู้ใช้/เจ้าของโปรแกรม | อนุมัติ design + ลำดับงาน | Dashboard ระดับโดเมนไม่ครบ |
+| ~~**F1**~~ **ปิดแล้ว** | ~~อนุมัติเริ่มงาน Wave 6 (WS-01..WS-15) หรือเลื่อน?~~ **ปิดแล้ว 15/15 (2026-11-05)** | ผู้ใช้/เจ้าของโปรแกรม | ปิดครบทั้ง 15 ข้อ — อ้าง [TH_PROCESS_GAP_AND_WAVE6_PLAN_TH.md §9](file:///c:/odoo-dev/odoo19/TH_PROCESS_GAP_AND_WAVE6_PLAN_TH.md) | — (ปิดแล้ว) |
+| ~~**F2**~~ **ปิดแล้ว** | ~~เริ่ม W6-DASH-PHASE3 (per-domain boards D1/D2/D3) — อนุมัติเริ่ม + ลำดับงาน?~~ **ปิดแล้ว 2026-12-08** | ผู้ใช้/เจ้าของโปรแกรม | อนุมัติ ✚ ปิดครบ — บอร์ด D1–D3 Implemented + verify §7 | — (ปิดแล้ว) |
 | **G1** | ยืนยัน "ไม่ adopt" `account_payment_order` (ACCA-001) หรือต้องการรีวิวใหม่? | ฝ่ายบัญชี | ยืนยันผลตัดสินใจ (มีบันทึกแล้ว 2026-10-26) | (ต่ำ) flow จ่ายคงเดิม |
 | **G2** | ยืนยันการ adopt OCA `account_move_name_sequence` + `account_lock_date_update` (ACCA-008)? | ฝ่ายบัญชี | ยืนยันผลตัดสินใจ (implement แล้ว) | เลขเอกสาร/ล็อกงวดอาจไม่ตรงข้อกำหนดผู้สอบ |
 | **G3** | ยืนยัน custom partial unique index บน `ref` (`account_invoice_supplier_ref_unique`) แทน OCA? | ฝ่ายบัญชี | ยืนยันผลตัดสินใจ (implement แล้ว) | กันเลขผู้ขายซ้ำไม่ครบตามนโยบาย |
@@ -102,17 +102,17 @@
 
 ### 2.3 EPIC F — Wave 6 / Dashboard
 
-#### F1 — Wave 6 Thai Process Gaps (WS-01..WS-15)
+#### F1 — Wave 6 Thai Process Gaps (WS-01..WS-15) — **ปิดแล้ว 2026-11-05**
 
 - **นิยาม:** ปิดช่องว่างกระบวนการธุรกิจไทย 15 รายการ ตาม [TH_PROCESS_GAP_AND_WAVE6_PLAN_TH.md](file:///c:/odoo-dev/odoo19/TH_PROCESS_GAP_AND_WAVE6_PLAN_TH.md)
-- **Blocker:** รออนุมัติก่อนเริ่ม (ยังไม่เริ่มงาน WS ใด)
-- **ตัวเลือก (Open Decisions #4):** อนุมัติเริ่ม / เลื่อน (ที่แนะนำ: **รอคำสั่ง**)
+- **สถานะปัจจุบัน:** **ปิดครบ 15/15** — ตรวจสอบซอร์สโค้ดจริงบนดิสก์ + Gap Register §9 ยืนยันไม่มีหัวข้อที่ยังขาด; เอกสาร Wave 6 อัปเดตสถานะ "รออนุมัติ" → "เสร็จแล้ว" เมื่อ 2026-11-05
+- **หลักฐาน:** artefact บนดิสก์ `od19_accounting_advance` (14 tests), `od19_sales_retention` (6), `od19_sales_contract_core` (24), `od19_service_contract` (5), `od19_hr_advance` (15), `od19_accounting_doubtful_debt` (8), `od19_project_timesheet_billing` (6), `od19_sales_billing_evidence` ฯลฯ; ปิดใน [backlog-closure-plan §F1](file:///c:/odoo-dev/odoo19/docs/superpowers/plans/2026-11-01-backlog-closure-plan.md)
 
-#### F2 — W6-DASH-PHASE3
+#### F2 — W6-DASH-PHASE3 — **ปิดแล้ว 2026-12-08**
 
 - **นิยาม:** per-domain boards (D1 Finance / D2 Logistics / D3 HR) + `check_access()` cleanup + doc sync
-- **สถานะ:** Draft — [design doc](file:///c:/odoo-dev/odoo19/docs/superpowers/specs/2026-10-22-odoo19-dashboard-phase3-completion-design.md)
-- **คำถาม:** อนุมัติ design + จัดลำดับงาน (ต่อจาก F1 หรือขนานได้)
+- **สถานะ:** **ปิดแล้ว 2026-12-08** — [design doc](file:///c:/odoo-dev/odoo19/docs/superpowers/specs/2026-10-22-odoo19-dashboard-phase3-completion-design.md) (Status → Implemented); §2.1 `check_access()` cleanup เสร็จ (11 จุด); §3 บอร์ด D1 Finance (#104) / D2 Logistics (#105) / D3 HR Attendance (#93) seed ครบใน DB ละ 12 widgets; §2.2/§5 doc sync แล้ว; §8 ไม่ต้อง bump version
+- **หลักฐาน verify (§7, 2026-12-07, `odoo19_pdev`):** `od19_dashboard` **159 tests / 0 failed**; **ไม่มี** `DeprecationWarning` ของ `check_access_rights/check_access_rule`; `od19_after_sales_reporting` 2 data-dependent failures (test isolation — DB มีข้อมูลเดิม ไม่ใช่ regression) — ปิดใน [backlog-closure-plan §F2](file:///c:/odoo-dev/odoo19/docs/superpowers/plans/2026-11-01-backlog-closure-plan.md)
 
 ---
 
@@ -163,11 +163,11 @@ Mig Ph0 (Freeze/dump)  ──►  Checklist G4 (data-quality)  ──►  Mig Ph
                          ▼
          Mig Ph7 (rehearsal/go-live) ──► Mig Ph8 (archive)
                          │
-                         └──►  EPIC G ยืนยัน (ขนานได้)  +  F1/F2 (ขนานได้)
+                         └──►  EPIC G ยืนยัน (ขนานได้)  +  F2 (ปิดแล้ว 2026-12-08)
 ```
 
 - **เส้นทางวิกฤต (ห้ามเลื่อน):** Mig Ph0 → Checklist G4 → Mig Ph2 → D3 → **D4** → Mig Ph7
-- **ทำขนานได้:** EPIC G ยืนยัน, F1/F2, Mig Ph8 (เตรียมนโยบายล่วงหน้า)
+- **ทำขนานได้:** EPIC G ยืนยัน, Mig Ph8 (เตรียมนโยบายล่วงหน้า) — (F1 และ F2 ปิดแล้ว)
 
 ---
 

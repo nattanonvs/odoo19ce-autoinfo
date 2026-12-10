@@ -1,0 +1,2448 @@
+module,model,name,transient,abstract
+account,account.account,Account,f,f
+account,account.account.tag,Account Tag,f,f
+account,account.accrued.orders.wizard,Accrued Orders Wizard,t,f
+account,account.analytic.account,Analytic Account,f,f
+account,account.analytic.applicability,Analytic Plan's Applicabilities,f,f
+account,account.analytic.distribution.model,Analytic Distribution Model,f,f
+account,account.analytic.line,Analytic Line,f,f
+account,account.automatic.entry.wizard,Create Automatic Entries,t,f
+account,account.autopost.bills.wizard,Autopost Bills Wizard,t,f
+account,account.bank.statement,Bank Statement,f,f
+account,account.bank.statement.line,Bank Statement Line,f,f
+account,account.cash.rounding,Account Cash Rounding,f,f
+account,account.chart.template,Account Chart Template,f,t
+account,account.code.mapping,Mapping of account codes per company,f,f
+account,account.document.import.mixin,Business document import mixin,f,t
+account,account.financial.year.op,Opening Balance of Financial Year,t,f
+account,account.fiscal.position,Fiscal Position,f,f
+account,account.fiscal.position.account,Accounts Mapping of Fiscal Position,f,f
+account,account.full.reconcile,Full Reconcile,f,f
+account,account.group,Account Group,f,f
+account,account.incoterms,Incoterms,f,f
+account,account.invoice.report,Invoices Statistics,f,f
+account,account.journal,Journal,f,f
+account,account.journal.group,Account Journal Group,f,f
+account,account.lock_exception,Account Lock Exception,f,f
+account,account.merge.wizard,Account merge wizard,t,f
+account,account.merge.wizard.line,Account merge wizard line,t,f
+account,account.move,Journal Entry,f,f
+account,account.move.line,Journal Item,f,f
+account,account.move.reversal,Account Move Reversal,t,f
+account,account.move.send,Account Move Send,f,t
+account,account.move.send.batch.wizard,Account Move Send Batch Wizard,t,f
+account,account.move.send.wizard,Account Move Send Wizard,t,f
+account,account.partial.reconcile,Partial Reconcile,f,f
+account,account.payment,Payments,f,f
+account,account.payment.method,Payment Methods,f,f
+account,account.payment.method.line,Payment Methods,f,f
+account,account.payment.register,Pay,t,f
+account,account.payment.term,Payment Terms,f,f
+account,account.payment.term.line,Payment Terms Line,f,f
+account,account.reconcile.model,Preset to create journal entries during a invoices and payments matching,f,f
+account,account.reconcile.model.line,Rules for the reconciliation model,f,f
+account,account.report,Accounting Report,f,f
+account,account.report.column,Accounting Report Column,f,f
+account,account.report.expression,Accounting Report Expression,f,f
+account,account.report.external.value,Accounting Report External Value,f,f
+account,account.report.line,Accounting Report Line,f,f
+account,account.resequence.wizard,Remake the sequence of Journal Entries.,t,f
+account,account.root,Account codes first 2 digits,f,f
+account,account.secure.entries.wizard,Secure Journal Entries,t,f
+account,account.setup.bank.manual.config,Bank setup manual config,t,f
+account,account.tax,Tax,f,f
+account,account.tax.group,Tax Group,f,f
+account,account.tax.repartition.line,Tax Repartition Line,f,f
+account,base.document.layout,Company Document Layout,t,f
+account,base.partner.merge.automatic.wizard,Merge Partner Wizard,t,f
+account,decimal.precision,Decimal Precision,f,f
+account,digest.digest,Digest,f,f
+account,ir.actions.report,Report Action,f,f
+account,ir.attachment,Attachment,f,f
+account,ir.http,HTTP Routing,f,t
+account,ir.module.module,Module,f,f
+account,kpi.provider,KPI Provider,f,t
+account,mail.message,Message,f,f
+account,mail.template,Email Templates,f,f
+account,mail.tracking.value,Mail Tracking Value,f,f
+account,onboarding.onboarding.step,Onboarding Step,f,f
+account,product.catalog.mixin,Product Catalog Mixin,f,t
+account,product.category,Product Category,f,f
+account,product.product,Product Variant,f,f
+account,product.template,Product,f,f
+account,report.account.report_hash_integrity,Get hash integrity result as PDF.,f,t
+account,report.account.report_invoice,Account report without payment lines,f,t
+account,report.account.report_invoice_with_payments,Account report with payment lines,f,t
+account,res.company,Companies,f,f
+account,res.config.settings,Config Settings,t,f
+account,res.country.group,Country Group,f,f
+account,res.currency,Currency,f,f
+account,res.groups,Access Groups,f,f
+account,res.partner,Contact,f,f
+account,res.partner.bank,Bank Accounts,f,f
+account,sequence.mixin,Automatic sequence,f,t
+account,uom.uom,Product Unit of Measure,f,f
+account,validate.account.move,Validate Account Move,t,f
+account_add_gln,res.partner,Contact,f,f
+account_analytic_parent,account.analytic.account,Analytic Account,f,f
+account_analytic_tag,account.analytic.line,Analytic Line,f,f
+account_analytic_tag,account.analytic.tag,Analytic Tags,f,f
+account_analytic_tag,account.move.line,Journal Item,f,f
+account_analytic_tag,account.tax,Tax,f,f
+account_analytic_tag,res.config.settings,Config Settings,t,f
+account_asset_management,account.account,Account,f,f
+account_asset_management,account.asset,Asset,f,f
+account_asset_management,account.asset.compute,Compute Assets,t,f
+account_asset_management,account.asset.group,Asset Group,f,f
+account_asset_management,account.asset.line,Asset depreciation table line,f,f
+account_asset_management,account.asset.profile,Asset profile,f,f
+account_asset_management,account.asset.recompute.trigger,Asset table recompute triggers,f,f
+account_asset_management,account.asset.remove,Remove Asset,t,f
+account_asset_management,account.move,Journal Entry,f,f
+account_asset_management,account.move.line,Journal Item,f,f
+account_asset_management,report.account_asset_management.asset_report_xls,Dynamic XLS asset report generator,f,t
+account_asset_management,wiz.account.asset.report,Financial Assets report,t,f
+account_asset_management,wiz.asset.move.reverse,Reverse posted journal entry on depreciation line,t,f
+account_billing,account.billing,Account Billing,f,f
+account_billing,account.billing.line,Billing Line,f,f
+account_billing,account.move,Journal Entry,f,f
+account_chart_update,account.chart.template,Account Chart Template,f,t
+account_chart_update,ir.model.fields,Fields,f,f
+account_chart_update,wizard.account.group.matching,Wizard Account Group Matching,t,f
+account_chart_update,wizard.account.matching,Wizard Account Matching,t,f
+account_chart_update,wizard.fp.matching,Wizard Fiscal Position Matching,t,f
+account_chart_update,wizard.matching,Wizard Matching,t,f
+account_chart_update,wizard.tax.group.matching,Wizard Tax Group Matching,t,f
+account_chart_update,wizard.tax.matching,Wizard Tax Matching,t,f
+account_chart_update,wizard.update.charts.accounts,Wizard Update Charts Accounts,t,f
+account_chart_update,wizard.update.charts.accounts.account,Account that needs to be updated (new or updated in the template).,t,f
+account_chart_update,wizard.update.charts.accounts.account.group,Account group that needs to be updated (new or updated in the template).,t,f
+account_chart_update,wizard.update.charts.accounts.fiscal.position,Fiscal position that needs to be updated (new or updated in the template).,t,f
+account_chart_update,wizard.update.charts.accounts.tax,Tax that needs to be updated (new or updated in the template).,t,f
+account_chart_update,wizard.update.charts.accounts.tax.group,Tax group that needs to be updated (new or updated in the template).,t,f
+account_check_deposit,account.check.deposit,Check Deposit,f,f
+account_check_deposit,account.move.line,Journal Item,f,f
+account_edi_ubl_cii,account.edi.cii,Base helpers for CII,f,t
+account_edi_ubl_cii,account.edi.common,"Common functions for EDI documents: generate the data, the constraints, etc",f,t
+account_edi_ubl_cii,account.edi.ubl,Base helpers for UBL,f,t
+account_edi_ubl_cii,account.edi.ubl_cen_en16931,UBL CEN-EN16931,f,t
+account_edi_ubl_cii,account.edi.ubl_pint,UBL PINT,f,t
+account_edi_ubl_cii,account.edi.ubl_pint_eu,UBL PINT-EU Layer,f,t
+account_edi_ubl_cii,account.edi.xml.cii,Factur-x/ZUGFeRD CII 2.2.0,f,t
+account_edi_ubl_cii,account.edi.xml.ubl_20,UBL 2.0,f,t
+account_edi_ubl_cii,account.edi.xml.ubl_21,UBL 2.1,f,t
+account_edi_ubl_cii,account.edi.xml.ubl_a_nz,A-NZ BIS Billing 3.0,f,t
+account_edi_ubl_cii,account.edi.xml.ubl_bis3,UBL BIS Billing 3.0.12,f,t
+account_edi_ubl_cii,account.edi.xml.ubl_de,BIS3 DE (XRechnung),f,t
+account_edi_ubl_cii,account.edi.xml.ubl_efff,E-FFF (BE),f,t
+account_edi_ubl_cii,account.edi.xml.ubl_nl,SI-UBL 2.0 (NLCIUS),f,t
+account_edi_ubl_cii,account.edi.xml.ubl_sg,SG BIS Billing 3.0,f,t
+account_edi_ubl_cii,account.move,Journal Entry,f,f
+account_edi_ubl_cii,account.move.send,Account Move Send,f,t
+account_edi_ubl_cii,account.move.send.wizard,Account Move Send Wizard,t,f
+account_edi_ubl_cii,account.tax,Tax,f,f
+account_edi_ubl_cii,ir.actions.report,Report Action,f,f
+account_edi_ubl_cii,res.company,Companies,f,f
+account_edi_ubl_cii,res.partner,Contact,f,f
+account_financial_report,account.account,Account,f,f
+account_financial_report,account.age.report.configuration,Model to set intervals for Age partner balance report,f,f
+account_financial_report,account.age.report.configuration.line,Model to set interval lines for Age partner balance report,f,f
+account_financial_report,account.group,Account Group,f,f
+account_financial_report,account.move.line,Journal Item,f,f
+account_financial_report,account_financial_report_abstract_wizard,Abstract Wizard,f,t
+account_financial_report,aged.partner.balance.report.wizard,Aged Partner Balance Wizard,t,f
+account_financial_report,general.ledger.report.wizard,General Ledger Report Wizard,t,f
+account_financial_report,ir.actions.report,Report Action,f,f
+account_financial_report,journal.ledger.report.wizard,Journal Ledger Report Wizard,t,f
+account_financial_report,open.items.report.wizard,Open Items Report Wizard,t,f
+account_financial_report,report.a_f_r.report_aged_partner_balance_xlsx,Aged Partner Balance XLSL Report,f,t
+account_financial_report,report.a_f_r.report_general_ledger_xlsx,General Ledger XLSL Report,f,t
+account_financial_report,report.a_f_r.report_journal_ledger_xlsx,Journal Ledger XLSX Report,f,t
+account_financial_report,report.a_f_r.report_open_items_xlsx,Open Items XLSX Report,f,t
+account_financial_report,report.a_f_r.report_trial_balance_xlsx,Trial Balance XLSX Report,f,t
+account_financial_report,report.a_f_r.report_vat_report_xlsx,Vat Report XLSX Report,f,t
+account_financial_report,report.account_financial_report.abstract_report,Abstract Report,f,t
+account_financial_report,report.account_financial_report.abstract_report_xlsx,Abstract XLSX Account Financial Report,f,t
+account_financial_report,report.account_financial_report.aged_partner_balance,Aged Partner Balance Report,f,t
+account_financial_report,report.account_financial_report.general_ledger,General Ledger Report,f,t
+account_financial_report,report.account_financial_report.journal_ledger,Journal Ledger Report,f,t
+account_financial_report,report.account_financial_report.open_items,Open Items Report,f,t
+account_financial_report,report.account_financial_report.trial_balance,Trial Balance Report,f,t
+account_financial_report,report.account_financial_report.vat_report,Vat Report Report,f,t
+account_financial_report,res.config.settings,Config Settings,t,f
+account_financial_report,trial.balance.report.wizard,Trial Balance Report Wizard,t,f
+account_financial_report,vat.report.wizard,VAT Report Wizard,t,f
+account_fiscal_position_vat_check,account.move,Journal Entry,f,f
+account_fiscal_position_vat_check,res.partner,Contact,f,f
+account_fiscal_year,account.fiscal.year,Fiscal Year,f,f
+account_fiscal_year,res.company,Companies,f,f
+account_fleet,account.automatic.entry.wizard,Create Automatic Entries,t,f
+account_fleet,account.move,Journal Entry,f,f
+account_fleet,account.move.line,Journal Item,f,f
+account_fleet,fleet.vehicle,Vehicle,f,f
+account_fleet,fleet.vehicle.log.services,Services for vehicles,f,f
+account_invoice_constraint_chronology,account.journal,Journal,f,f
+account_invoice_constraint_chronology,account.move,Journal Entry,f,f
+account_invoice_merge,account.move,Journal Entry,f,f
+account_invoice_merge,invoice.merge,Merge Partner Invoice,t,f
+account_invoice_pricelist,account.move,Journal Entry,f,f
+account_invoice_pricelist,account.move.line,Journal Item,f,f
+account_invoice_pricelist_sale,sale.order,Sales Order,f,f
+account_invoice_refund_link,account.move,Journal Entry,f,f
+account_invoice_refund_link,account.move.line,Journal Item,f,f
+account_invoice_refund_link,account.move.reversal,Account Move Reversal,t,f
+account_invoice_transmit_method,account.move,Journal Entry,f,f
+account_invoice_transmit_method,res.partner,Contact,f,f
+account_invoice_transmit_method,transmit.method,Transmit Method of a document,f,f
+account_invoice_triple_discount,account.move.line,Journal Item,f,f
+account_invoice_triple_discount,triple.discount.mixin,Triple discount mixin,f,t
+account_journal_lock_date,account.journal,Journal,f,f
+account_journal_lock_date,account.move,Journal Entry,f,f
+account_journal_lock_date,update.journal.lock.dates.wizard,Mass Update Journal Lock Dates Wizard,t,f
+account_lock_date_update,account.update.lock_date,Wizard to Update Accounting Lock Dates,t,f
+account_lock_date_update,res.company,Companies,f,f
+account_move_name_sequence,account.journal,Journal,f,f
+account_move_name_sequence,account.move,Journal Entry,f,f
+account_move_name_sequence,ir.sequence,Sequence,f,f
+account_move_template,account.move.template,Journal Entry Template,f,f
+account_move_template,account.move.template.line,Journal Item Template,f,f
+account_move_template,account.move.template.line.run,Wizard Lines to generate move from template,t,f
+account_move_template,account.move.template.run,Wizard to generate move from template,t,f
+account_move_tier_validation,account.move,Journal Entry,f,f
+account_move_tier_validation,tier.definition,Tier Definition,f,f
+account_netting,account.move.make.netting,Wizard to generate account moves for netting,t,f
+account_payment,account.journal,Journal,f,f
+account_payment,account.move,Journal Entry,f,f
+account_payment,account.payment,Payments,f,f
+account_payment,account.payment.method,Payment Methods,f,f
+account_payment,account.payment.method.line,Payment Methods,f,f
+account_payment,account.payment.register,Pay,t,f
+account_payment,payment.link.wizard,Generate Sales Payment Link,t,f
+account_payment,payment.provider,Payment Provider,f,f
+account_payment,payment.refund.wizard,Payment Refund Wizard,t,f
+account_payment,payment.transaction,Payment Transaction,f,f
+account_payment,res.config.settings,Config Settings,t,f
+account_qr_code_emv,res.partner.bank,Bank Accounts,f,f
+account_reconcile_analytic_tag,account.bank.statement.line,Bank Statement Line,f,f
+account_reconcile_analytic_tag,account.reconcile.abstract,Account Reconcile Abstract,f,t
+account_reconcile_analytic_tag,account.reconcile.model.line,Rules for the reconciliation model,f,f
+account_reconcile_oca,account.account.reconcile,Account Account Reconcile,f,f
+account_reconcile_oca,account.account.reconcile.data,Reconcile data model to store user info,t,f
+account_reconcile_oca,account.bank.statement,Bank Statement,f,f
+account_reconcile_oca,account.bank.statement.line,Bank Statement Line,f,f
+account_reconcile_oca,account.journal,Journal,f,f
+account_reconcile_oca,account.move.line,Journal Item,f,f
+account_reconcile_oca,account.reconcile.abstract,Account Reconcile Abstract,f,t
+account_reconcile_oca,account.reconcile.model,Preset to create journal entries during a invoices and payments matching,f,f
+account_reconcile_oca,account.reconcile.model.line,Rules for the reconciliation model,f,f
+account_reconcile_oca,res.company,Companies,f,f
+account_reconcile_oca,res.config.settings,Config Settings,t,f
+account_statement_base,account.bank.statement,Bank Statement,f,f
+account_statement_base,account.bank.statement.line,Bank Statement Line,f,f
+account_statement_base,account.journal,Journal,f,f
+account_tax_balance,account.move,Journal Entry,f,f
+account_tax_balance,account.move.line,Journal Item,f,f
+account_tax_balance,account.tax,Tax,f,f
+account_tax_balance,wizard.open.tax.balances,Wizard Open Tax Balances,t,f
+analytic,account.analytic.account,Analytic Account,f,f
+analytic,account.analytic.applicability,Analytic Plan's Applicabilities,f,f
+analytic,account.analytic.distribution.model,Analytic Distribution Model,f,f
+analytic,account.analytic.line,Analytic Line,f,f
+analytic,account.analytic.plan,Analytic Plans,f,f
+analytic,analytic.mixin,Analytic Mixin,f,t
+analytic,analytic.plan.fields.mixin,Analytic Plan Fields,f,t
+analytic,ir.config_parameter,System Parameter,f,f
+analytic,res.config.settings,Config Settings,t,f
+api_doc,ir.attachment,Attachment,f,f
+attachment_indexation,ir.attachment,Attachment,f,f
+auditlog,auditlog.autovacuum,Auditlog - Delete old logs,t,f
+auditlog,auditlog.http.request,Auditlog - HTTP request log,f,f
+auditlog,auditlog.http.session,Auditlog - HTTP User session log,f,f
+auditlog,auditlog.log,Auditlog - Log,f,f
+auditlog,auditlog.log.line,Auditlog - Log details (fields updated),f,f
+auditlog,auditlog.log.line.view,Auditlog - Log details (fields updated),f,f
+auditlog,auditlog.rule,Auditlog - Rule,f,f
+auth_passkey,auth.passkey.key,Passkey,f,f
+auth_passkey,auth.passkey.key.create,Create a Passkey,t,f
+auth_passkey,res.users,User,f,f
+auth_passkey,res.users.identitycheck,Password Check Wizard,t,f
+auth_signup,ir.http,HTTP Routing,f,t
+auth_signup,res.config.settings,Config Settings,t,f
+auth_signup,res.partner,Contact,f,f
+auth_signup,res.users,User,f,f
+auth_totp,auth.totp.rate.limit.log,TOTP rate limit logs,t,f
+auth_totp,auth_totp.device,Authentication Device,f,f
+auth_totp,auth_totp.wizard,2-Factor Setup Wizard,t,f
+auth_totp,res.users,User,f,f
+auth_totp_mail,auth_totp.device,Authentication Device,f,f
+auth_totp_mail,res.config.settings,Config Settings,t,f
+auth_totp_mail,res.users,User,f,f
+auth_totp_portal,res.users,User,f,f
+auto_backup,db.backup,Database Backup,f,f
+barcodes,barcode.nomenclature,Barcode Nomenclature,f,f
+barcodes,barcode.rule,Barcode Rule,f,f
+barcodes,barcodes.barcode_events_mixin,Barcode Event Mixin,f,t
+barcodes,ir.http,HTTP Routing,f,t
+barcodes,res.company,Companies,f,f
+barcodes_gs1_nomenclature,barcode.nomenclature,Barcode Nomenclature,f,f
+barcodes_gs1_nomenclature,barcode.rule,Barcode Rule,f,f
+barcodes_gs1_nomenclature,ir.http,HTTP Routing,f,t
+base,_unknown,Unknown,f,t
+base,avatar.mixin,Avatar Mixin,f,t
+base,base,Base,f,t
+base,base.enable.profiling.wizard,Enable profiling for some time,t,f
+base,base.language.export,Language Export,t,f
+base,base.language.import,Language Import,t,f
+base,base.language.install,Install Language,t,f
+base,base.module.uninstall,Module Uninstall,t,f
+base,base.module.update,Update Module,t,f
+base,base.module.upgrade,Upgrade Module,t,f
+base,base.partner.merge.automatic.wizard,Merge Partner Wizard,t,f
+base,base.partner.merge.line,Merge Partner Line,t,f
+base,change.password.own,"User, change own password wizard",t,f
+base,change.password.user,"User, Change Password Wizard",t,f
+base,change.password.wizard,Change Password Wizard,t,f
+base,decimal.precision,Decimal Precision,f,f
+base,format.address.mixin,Address Format,f,t
+base,format.vat.label.mixin,Country Specific VAT Label,f,t
+base,image.mixin,Image Mixin,f,t
+base,ir.actions.act_url,Action URL,f,f
+base,ir.actions.act_window,Action Window,f,f
+base,ir.actions.act_window.view,Action Window View,f,f
+base,ir.actions.act_window_close,Action Window Close,f,f
+base,ir.actions.actions,Actions,f,f
+base,ir.actions.client,Client Action,f,f
+base,ir.actions.report,Report Action,f,f
+base,ir.actions.server,Server Action,f,f
+base,ir.actions.server.history,Server Action History,f,f
+base,ir.actions.todo,Configuration Wizards,f,f
+base,ir.asset,Asset,f,f
+base,ir.attachment,Attachment,f,f
+base,ir.autovacuum,Automatic Vacuum,f,t
+base,ir.binary,File streaming helper model for controllers,f,t
+base,ir.config_parameter,System Parameter,f,f
+base,ir.cron,Scheduled Actions,f,f
+base,ir.cron.progress,Progress of Scheduled Actions,f,f
+base,ir.cron.trigger,Triggered actions,f,f
+base,ir.default,Default Values,f,f
+base,ir.demo,Demo,t,f
+base,ir.demo_failure,Demo failure,t,f
+base,ir.demo_failure.wizard,Demo Failure wizard,t,f
+base,ir.embedded.actions,Embedded Actions,f,f
+base,ir.exports,Exports,f,f
+base,ir.exports.line,Exports Line,f,f
+base,ir.fields.converter,Fields Converter,f,t
+base,ir.filters,Filters,f,f
+base,ir.http,HTTP Routing,f,t
+base,ir.logging,Logging,f,f
+base,ir.mail_server,Mail Server,f,f
+base,ir.model,Models,f,f
+base,ir.model.access,Model Access,f,f
+base,ir.model.constraint,Model Constraint,f,f
+base,ir.model.data,Model Data,f,f
+base,ir.model.fields,Fields,f,f
+base,ir.model.fields.selection,Fields Selection,f,f
+base,ir.model.inherit,Model Inheritance Tree,f,f
+base,ir.model.relation,Relation Model,f,f
+base,ir.module.category,Application,f,f
+base,ir.module.module,Module,f,f
+base,ir.module.module.dependency,Module dependency,f,f
+base,ir.module.module.exclusion,Module exclusion,f,f
+base,ir.profile,Profiling results,f,f
+base,ir.qweb,Qweb,f,t
+base,ir.qweb.field,Qweb Field,f,t
+base,ir.qweb.field.barcode,Qweb Field Barcode,f,t
+base,ir.qweb.field.contact,Qweb Field Contact,f,t
+base,ir.qweb.field.date,Qweb Field Date,f,t
+base,ir.qweb.field.datetime,Qweb Field Datetime,f,t
+base,ir.qweb.field.duration,Qweb Field Duration,f,t
+base,ir.qweb.field.float,Qweb Field Float,f,t
+base,ir.qweb.field.float_time,Qweb Field Float Time,f,t
+base,ir.qweb.field.html,Qweb Field HTML,f,t
+base,ir.qweb.field.image,Qweb Field Image,f,t
+base,ir.qweb.field.image_url,Qweb Field Image,f,t
+base,ir.qweb.field.integer,Qweb Field Integer,f,t
+base,ir.qweb.field.many2many,Qweb field many2many,f,t
+base,ir.qweb.field.many2one,Qweb Field Many to One,f,t
+base,ir.qweb.field.monetary,Qweb Field Monetary,f,t
+base,ir.qweb.field.one2many,Qweb field one2many,f,t
+base,ir.qweb.field.qweb,Qweb Field qweb,f,t
+base,ir.qweb.field.relative,Qweb Field Relative,f,t
+base,ir.qweb.field.selection,Qweb Field Selection,f,t
+base,ir.qweb.field.text,Qweb Field Text,f,t
+base,ir.qweb.field.time,QWeb Field Time,f,t
+base,ir.rule,Record Rule,f,f
+base,ir.sequence,Sequence,f,f
+base,ir.sequence.date_range,Sequence Date Range,f,f
+base,ir.ui.menu,Menu,f,f
+base,ir.ui.view,View,f,f
+base,ir.ui.view.custom,Custom View,f,f
+base,properties.base.definition,Properties Base Definition,f,f
+base,properties.base.definition.mixin,Properties Base Definition Mixin,f,t
+base,report.base.report_irmodulereference,Module Reference Report (base),f,t
+base,report.layout,Report Layout,f,f
+base,report.paperformat,Paper Format Config,f,f
+base,res.bank,Bank,f,f
+base,res.company,Companies,f,f
+base,res.config,Config,t,f
+base,res.config.settings,Config Settings,t,f
+base,res.country,Country,f,f
+base,res.country.group,Country Group,f,f
+base,res.country.state,Country state,f,f
+base,res.currency,Currency,f,f
+base,res.currency.rate,Currency Rate,f,f
+base,res.device,Devices,f,f
+base,res.device.log,Device Log,f,f
+base,res.groups,Access Groups,f,f
+base,res.groups.privilege,Privileges,f,f
+base,res.lang,Languages,f,f
+base,res.partner,Contact,f,f
+base,res.partner.bank,Bank Accounts,f,f
+base,res.partner.category,Partner Tags,f,f
+base,res.partner.industry,Industry,f,f
+base,res.users,User,f,f
+base,res.users.apikeys,Users API Keys,f,f
+base,res.users.apikeys.description,API Key Description,t,f
+base,res.users.apikeys.show,Show API Key,f,t
+base,res.users.deletion,Users Deletion Request,f,f
+base,res.users.identitycheck,Password Check Wizard,t,f
+base,res.users.log,Users Log,f,f
+base,res.users.settings,User Settings,f,f
+base,reset.view.arch.wizard,Reset View Architecture Wizard,t,f
+base,server.action.history.wizard,Server Action History Wizard,t,f
+base,wizard.ir.model.menu.create,Create Menu Wizard,t,f
+base_automation,base.automation,Automation Rule,f,f
+base_automation,ir.actions.server,Server Action,f,f
+base_automation,ir.cron,Scheduled Actions,f,f
+base_comment_template,base.comment.template,Comments Template,f,f
+base_comment_template,base.comment.template.preview,Base Comment Template Preview,t,f
+base_comment_template,comment.template,base.comment.template to put header and footer in reports based on created comment templates,f,t
+base_comment_template,ir.model,Models,f,f
+base_comment_template,res.partner,Contact,f,f
+base_cron_exclusion,ir.cron,Scheduled Actions,f,f
+base_exception,base.exception,Exception,f,t
+base_exception,base.exception.method,Exception Rule Methods,f,t
+base_exception,exception.rule,Exception Rule,f,f
+base_exception,exception.rule.confirm,Exception Rule Confirm Wizard,f,t
+base_export_manager,ir.exports,Exports,f,f
+base_export_manager,ir.exports.line,Exports Line,f,f
+base_export_manager,ir.http,HTTP Routing,f,t
+base_export_manager,ir.model.access,Model Access,f,f
+base_export_manager,res.users,User,f,f
+base_external_dbsource,base.external.dbsource,External Database Sources,f,f
+base_geolocalize,base.geo_provider,Geo Provider,f,f
+base_geolocalize,base.geocoder,Geo Coder,f,t
+base_geolocalize,res.config.settings,Config Settings,t,f
+base_geolocalize,res.partner,Contact,f,f
+base_import,base,Base,f,t
+base_import,base_import.import,Base Import,t,f
+base_import,base_import.mapping,Base Import Mapping,f,f
+base_import,res.users,User,f,f
+base_import_module,base.import.module,Import Module,t,f
+base_import_module,base.module.uninstall,Module Uninstall,t,f
+base_import_module,ir.http,HTTP Routing,f,t
+base_import_module,ir.module.module,Module,f,f
+base_import_module,ir.ui.view,View,f,f
+base_install_request,base.module.install.request,Module Activation Request,t,f
+base_install_request,base.module.install.review,Module Activation Review,t,f
+base_install_request,ir.module.module,Module,f,f
+base_kanban_stage,base.kanban.abstract,Kanban Abstract,f,t
+base_kanban_stage,base.kanban.stage,Kanban Stage,f,f
+base_kanban_stage,ir.model,Models,f,f
+base_revision,base.revision,Document Revision (abstract),f,t
+base_search_fuzzy,trgm.index,Trigram Index,f,f
+base_setup,ir.http,HTTP Routing,f,t
+base_setup,kpi.provider,KPI Provider,f,t
+base_setup,res.config.settings,Config Settings,t,f
+base_setup,res.users,User,f,f
+base_sparse_field,base,Base,f,t
+base_sparse_field,ir.model.fields,Fields,f,f
+base_sparse_field,sparse_fields.test,Sparse fields Test,t,f
+base_technical_user,base,Base,f,t
+base_technical_user,res.company,Companies,f,f
+base_tier_validation,comment.wizard,Comment Wizard,t,f
+base_tier_validation,res.users,User,f,f
+base_tier_validation,tier.definition,Tier Definition,f,f
+base_tier_validation,tier.review,Tier Review,f,f
+base_tier_validation,tier.validation,Tier Validation (abstract),f,t
+base_tier_validation,tier.validation.exception,Tier Validation Exceptions,f,f
+base_tier_validation_formula,tier.definition,Tier Definition,f,f
+base_tier_validation_formula,tier.review,Tier Review,f,f
+base_tier_validation_formula,tier.validation,Tier Validation (abstract),f,t
+base_tier_validation_forward,comment.wizard,Comment Wizard,t,f
+base_tier_validation_forward,tier.definition,Tier Definition,f,f
+base_tier_validation_forward,tier.review,Tier Review,f,f
+base_tier_validation_forward,tier.validation,Tier Validation (abstract),f,t
+base_tier_validation_forward,tier.validation.forward.wizard,Forward Wizard,t,f
+base_user_role,res.groups,Access Groups,f,f
+base_user_role,res.users,User,f,f
+base_user_role,res.users.role,User Role,f,f
+base_user_role,res.users.role.line,Users associated to a role,f,f
+base_user_role,role.add.users.wizard,Wizard to add multiple users to a role,t,f
+base_user_role,wizard.create.role.from.user,Create role from user wizard,t,f
+base_user_role,wizard.groups.into.role,Group groups into a role,t,f
+base_vat,res.company,Companies,f,f
+base_vat,res.config.settings,Config Settings,t,f
+base_vat,res.country,Country,f,f
+base_vat,res.partner,Contact,f,f
+base_view_inheritance_extension,ir.ui.view,View,f,f
+bi_sql_editor,bi.sql.view,BI SQL View,f,f
+bi_sql_editor,bi.sql.view.field,Bi SQL View Field,f,f
+bi_sql_editor,ir.model.fields,Fields,f,f
+board,board.board,Board,f,t
+bus,bus.bus,Communication Bus,f,f
+bus,bus.listener.mixin,Can send messages via bus.bus,f,t
+bus,ir.attachment,Attachment,f,f
+bus,ir.http,HTTP Routing,f,t
+bus,ir.model,Models,f,f
+bus,ir.qweb,Qweb,f,t
+bus,ir.websocket,websocket message handling,f,t
+bus,res.groups,Access Groups,f,f
+bus,res.partner,Contact,f,f
+bus,res.users,User,f,f
+bus,res.users.settings,User Settings,f,f
+calendar,calendar.alarm,Event Alarm,f,f
+calendar,calendar.alarm_manager,Event Alarm Manager,f,t
+calendar,calendar.attendee,Calendar Attendee Information,f,f
+calendar,calendar.event,Calendar Event,f,f
+calendar,calendar.event.type,Event Meeting Type,f,f
+calendar,calendar.filters,Calendar Filters,f,f
+calendar,calendar.popover.delete.wizard,Calendar Popover Delete Wizard,t,f
+calendar,calendar.provider.config,Calendar Provider Configuration Wizard,t,f
+calendar,calendar.recurrence,Event Recurrence Rule,f,f
+calendar,discuss.channel,Discussion Channel,f,f
+calendar,ir.http,HTTP Routing,f,t
+calendar,mail.activity,Activity,f,f
+calendar,mail.activity.mixin,Activity Mixin,f,t
+calendar,mail.activity.schedule,Activity schedule plan Wizard,t,f
+calendar,mail.activity.type,Activity Type,f,f
+calendar,res.partner,Contact,f,f
+calendar,res.users,User,f,f
+calendar,res.users.settings,User Settings,f,f
+calendar_sms,calendar.alarm,Event Alarm,f,f
+calendar_sms,calendar.alarm_manager,Event Alarm Manager,f,t
+calendar_sms,calendar.event,Calendar Event,f,f
+contacts,res.partner,Contact,f,f
+contacts,res.users,User,f,f
+contract,account.move.line,Journal Item,f,f
+contract,contract.contract,Contract,f,f
+contract,contract.line,Contract Line,f,f
+contract,contract.manually.create.invoice,Contract Manually Create Invoice Wizard,t,f
+contract,contract.modification,Contract Modification,f,f
+contract,contract.recurring.mixin,Contract Recurring Mixin,f,t
+contract,contract.tag,Contract Tag,f,f
+contract,contract.template,Contract Template,f,f
+contract,contract.template.line,Contract Template Line,f,f
+contract,res.partner,Contact,f,f
+contract_analytic_tag,contract.line,Contract Line,f,f
+crm,calendar.event,Calendar Event,f,f
+crm,crm.activity.report,CRM Activity Analysis,f,f
+crm,crm.lead,Lead,f,f
+crm,crm.lead.lost,Get Lost Reason,t,f
+crm,crm.lead.pls.update,Update the probabilities,t,f
+crm,crm.lead.scoring.frequency,Lead Scoring Frequency,f,f
+crm,crm.lead.scoring.frequency.field,Fields that can be used for predictive lead scoring computation,f,f
+crm,crm.lead2opportunity.partner,Convert Lead to Opportunity (not in mass),t,f
+crm,crm.lead2opportunity.partner.mass,Convert Lead to Opportunity (in mass),t,f
+crm,crm.lost.reason,Opp. Lost Reason,f,f
+crm,crm.merge.opportunity,Merge Opportunities,t,f
+crm,crm.recurring.plan,CRM Recurring revenue plans,f,f
+crm,crm.stage,CRM Stages,f,f
+crm,crm.team,Sales Team,f,f
+crm,crm.team.member,Sales Team Member,f,f
+crm,digest.digest,Digest,f,f
+crm,ir.config_parameter,System Parameter,f,f
+crm,mail.activity,Activity,f,f
+crm,res.config.settings,Config Settings,t,f
+crm,res.partner,Contact,f,f
+crm,res.users,User,f,f
+crm,utm.campaign,UTM Campaign,f,f
+crm_iap_enrich,crm.lead,Lead,f,f
+crm_iap_enrich,res.config.settings,Config Settings,t,f
+crm_iap_mine,crm.iap.lead.helpers,Helper methods for crm_iap_mine modules,f,f
+crm_iap_mine,crm.iap.lead.industry,CRM IAP Lead Industry,f,f
+crm_iap_mine,crm.iap.lead.mining.request,CRM Lead Mining Request,f,f
+crm_iap_mine,crm.iap.lead.role,People Role,f,f
+crm_iap_mine,crm.iap.lead.seniority,People Seniority,f,f
+crm_iap_mine,crm.lead,Lead,f,f
+currency_rate_update,res.company,Companies,f,f
+currency_rate_update,res.config.settings,Config Settings,t,f
+currency_rate_update,res.currency.rate,Currency Rate,f,f
+currency_rate_update,res.currency.rate.provider,Currency Rates Provider,f,f
+currency_rate_update,res.currency.rate.update.wizard,Currency Rate Update Wizard,t,f
+database_cleanup,cleanup.create_indexes.line,Cleanup Create Indexes line,t,f
+database_cleanup,cleanup.create_indexes.wizard,Create indexes,t,f
+database_cleanup,cleanup.purge.line,Purge Column Abstract Wizard,f,t
+database_cleanup,cleanup.purge.line.column,Cleanup Purge Line Column,t,f
+database_cleanup,cleanup.purge.line.data,Cleanup Purge Line Data,t,f
+database_cleanup,cleanup.purge.line.field,Purge fields,t,f
+database_cleanup,cleanup.purge.line.menu,Cleanup Purge Line Menu,t,f
+database_cleanup,cleanup.purge.line.model,Cleanup Purge Line Model,t,f
+database_cleanup,cleanup.purge.line.module,Cleanup Purge Line Module,t,f
+database_cleanup,cleanup.purge.line.table,Cleanup Purge Line Table,t,f
+database_cleanup,cleanup.purge.wizard,Purge stuff,f,t
+database_cleanup,cleanup.purge.wizard.column,Purge columns,t,f
+database_cleanup,cleanup.purge.wizard.data,Purge data,t,f
+database_cleanup,cleanup.purge.wizard.field,Purge fields,t,f
+database_cleanup,cleanup.purge.wizard.menu,Purge menus,t,f
+database_cleanup,cleanup.purge.wizard.model,Purge models,t,f
+database_cleanup,cleanup.purge.wizard.module,Purge modules,t,f
+database_cleanup,cleanup.purge.wizard.table,Purge tables,t,f
+database_cleanup,ir.model,Models,f,f
+database_cleanup,ir.model.data,Model Data,f,f
+database_cleanup,ir.model.fields,Fields,f,f
+date_range,date.range,Date Range,f,f
+date_range,date.range.generator,Date Range Generator,t,f
+date_range,date.range.search.mixin,Mixin class to add a Many2one style period search field,f,t
+date_range,date.range.type,Date Range Type,f,f
+delivery,choose.delivery.carrier,Delivery Carrier Selection Wizard,t,f
+delivery,delivery.carrier,Shipping Methods,f,f
+delivery,delivery.price.rule,Delivery Price Rules,f,f
+delivery,delivery.zip.prefix,Delivery Zip Prefix,f,f
+delivery,ir.http,HTTP Routing,f,t
+delivery,ir.module.module,Module,f,f
+delivery,payment.provider,Payment Provider,f,f
+delivery,payment.transaction,Payment Transaction,f,f
+delivery,product.category,Product Category,f,f
+delivery,res.partner,Contact,f,f
+delivery,sale.order,Sales Order,f,f
+delivery,sale.order.line,Sales Order Line,f,f
+digest,digest.digest,Digest,f,f
+digest,digest.tip,Digest Tips,f,f
+digest,res.config.settings,Config Settings,t,f
+digest,res.users,User,f,f
+document_knowledge,ir.attachment,Attachment,f,f
+document_knowledge,res.config.settings,Config Settings,t,f
+document_page,document.page,Document Page,f,f
+document_page,document.page.create.menu,Wizard Create Menu,t,f
+document_page,document.page.history,Document Page History,f,f
+document_page,ir.ui.menu,Menu,f,f
+document_page,wizard.document.page.history.show_diff,Document Page Show Diff,t,f
+document_page_approval,document.page,Document Page,f,f
+document_page_approval,document.page.history,Document Page History,f,f
+document_page_tag,document.page,Document Page,f,f
+document_page_tag,document.page.tag,A keyword for document pages,f,f
+document_url,ir.attachment,Attachment,f,f
+document_url,ir.attachment.add_url,Wizard to add URL attachment,t,f
+fleet,fleet.service.type,Fleet Service Type,f,f
+fleet,fleet.vehicle,Vehicle,f,f
+fleet,fleet.vehicle.assignation.log,Drivers history on a vehicle,f,f
+fleet,fleet.vehicle.cost.report,Fleet Analysis Report,f,f
+fleet,fleet.vehicle.log.contract,Vehicle Contract,f,f
+fleet,fleet.vehicle.log.services,Services for vehicles,f,f
+fleet,fleet.vehicle.model,Model of a vehicle,f,f
+fleet,fleet.vehicle.model.brand,Brand of the vehicle,f,f
+fleet,fleet.vehicle.model.category,Category of the model,f,f
+fleet,fleet.vehicle.odometer,Odometer log for a vehicle,f,f
+fleet,fleet.vehicle.odometer.report,Fleet Odometer Analysis Report,f,f
+fleet,fleet.vehicle.send.mail,Send mails to Drivers,t,f
+fleet,fleet.vehicle.state,Vehicle Status,f,f
+fleet,fleet.vehicle.tag,Vehicle Tag,f,f
+fleet,mail.activity.type,Activity Type,f,f
+fleet,res.config.settings,Config Settings,t,f
+google_gmail,fetchmail.server,Incoming Mail Server,f,f
+google_gmail,google.gmail.mixin,Google Gmail Mixin,f,t
+google_gmail,ir.mail_server,Mail Server,f,f
+google_gmail,res.config.settings,Config Settings,t,f
+google_gmail,res.users,User,f,f
+google_recaptcha,ir.http,HTTP Routing,f,t
+google_recaptcha,res.config.settings,Config Settings,t,f
+helpdesk_mgmt,helpdesk.ticket,Helpdesk Ticket,f,f
+helpdesk_mgmt,helpdesk.ticket.category,Helpdesk Ticket Category,f,f
+helpdesk_mgmt,helpdesk.ticket.channel,Helpdesk Ticket Channel,f,f
+helpdesk_mgmt,helpdesk.ticket.duplicate.wizard,helpdesk Ticket Duplicate Wizard,t,f
+helpdesk_mgmt,helpdesk.ticket.stage,Helpdesk Ticket Stage,f,f
+helpdesk_mgmt,helpdesk.ticket.tag,Helpdesk Ticket Tag,f,f
+helpdesk_mgmt,helpdesk.ticket.team,Helpdesk Ticket Team,f,f
+helpdesk_mgmt,ir.http,HTTP Routing,f,t
+helpdesk_mgmt,res.company,Companies,f,f
+helpdesk_mgmt,res.config.settings,Config Settings,t,f
+helpdesk_mgmt,res.partner,Contact,f,f
+helpdesk_mgmt,res.users,User,f,f
+helpdesk_mgmt_project,helpdesk.ticket,Helpdesk Ticket,f,f
+helpdesk_mgmt_project,helpdesk.ticket.team,Helpdesk Ticket Team,f,f
+helpdesk_mgmt_project,project.milestone,Project Milestone,f,f
+helpdesk_mgmt_project,project.project,Project,f,f
+helpdesk_mgmt_project,project.task,Task,f,f
+helpdesk_mgmt_sale,helpdesk.ticket,Helpdesk Ticket,f,f
+helpdesk_mgmt_sale,sale.order,Sales Order,f,f
+helpdesk_mgmt_sale_project,helpdesk.ticket,Helpdesk Ticket,f,f
+helpdesk_product,helpdesk.ticket,Helpdesk Ticket,f,f
+helpdesk_product,product.product,Product Variant,f,f
+helpdesk_product,product.template,Product,f,f
+hr,base,Base,f,t
+hr,discuss.channel,Discussion Channel,f,f
+hr,hr.bank.account.allocation.wizard,Bank Account Allocation Wizard,t,f
+hr,hr.bank.account.allocation.wizard.line,Bank Account Allocation Line (Wizard),t,f
+hr,hr.contract.type,Contract Type,f,f
+hr,hr.department,Department,f,f
+hr,hr.departure.reason,Departure Reason,f,f
+hr,hr.departure.wizard,Departure Wizard,t,f
+hr,hr.employee,Employee,f,f
+hr,hr.employee.category,Employee Category,f,f
+hr,hr.employee.public,Public Employee,f,f
+hr,hr.job,Job Position,f,f
+hr,hr.manager.department.report,Hr Manager Department Report,f,t
+hr,hr.mixin,hr.mixin,f,t
+hr,hr.payroll.structure.type,Salary Structure Type,f,f
+hr,hr.version,Employee Contract,f,f
+hr,hr.version.wizard,Contract Template Wizard,t,f
+hr,hr.work.location,Work Location,f,f
+hr,ir.ui.menu,Menu,f,f
+hr,mail.activity.plan,Activity Plan,f,f
+hr,mail.activity.plan.template,Activity plan template,f,f
+hr,mail.activity.schedule,Activity schedule plan Wizard,t,f
+hr,mail.alias,Email Aliases,f,f
+hr,res.company,Companies,f,f
+hr,res.config.settings,Config Settings,t,f
+hr,res.partner,Contact,f,f
+hr,res.partner.bank,Bank Accounts,f,f
+hr,res.users,User,f,f
+hr,resource.calendar,Resource Working Time,f,f
+hr,resource.calendar.leaves,Resource Time Off Detail,f,f
+hr,resource.resource,Resources,f,f
+hr_attendance,hr.attendance,Attendance,f,f
+hr_attendance,hr.attendance.overtime.line,Attendance Overtime Line,f,f
+hr_attendance,hr.attendance.overtime.rule,Overtime Rule,f,f
+hr_attendance,hr.attendance.overtime.ruleset,Overtime Ruleset,f,f
+hr_attendance,hr.employee,Employee,f,f
+hr_attendance,hr.employee.public,Public Employee,f,f
+hr_attendance,hr.version,Employee Contract,f,f
+hr_attendance,ir.http,HTTP Routing,f,t
+hr_attendance,res.company,Companies,f,f
+hr_attendance,res.config.settings,Config Settings,t,f
+hr_attendance,res.users,User,f,f
+hr_calendar,calendar.event,Calendar Event,f,f
+hr_calendar,res.partner,Contact,f,f
+hr_expense,account.analytic.account,Analytic Account,f,f
+hr_expense,account.analytic.applicability,Analytic Plan's Applicabilities,f,f
+hr_expense,account.move,Journal Entry,f,f
+hr_expense,account.move.line,Journal Item,f,f
+hr_expense,account.payment,Payments,f,f
+hr_expense,account.payment.register,Pay,t,f
+hr_expense,account.tax,Tax,f,f
+hr_expense,hr.department,Department,f,f
+hr_expense,hr.employee,Employee,f,f
+hr_expense,hr.employee.public,Public Employee,f,f
+hr_expense,hr.expense,Expense,f,f
+hr_expense,hr.expense.approve.duplicate,Expense Approve Duplicate,t,f
+hr_expense,hr.expense.post.wizard,Expense Posting Wizard,t,f
+hr_expense,hr.expense.refuse.wizard,Expense Refuse Reason Wizard,t,f
+hr_expense,hr.expense.split,Expense Split,t,f
+hr_expense,hr.expense.split.wizard,Expense Split Wizard,t,f
+hr_expense,ir.actions.report,Report Action,f,f
+hr_expense,ir.attachment,Attachment,f,f
+hr_expense,product.product,Product Variant,f,f
+hr_expense,product.template,Product,f,f
+hr_expense,res.company,Companies,f,f
+hr_expense,res.config.settings,Config Settings,t,f
+hr_expense_analytic_tag,hr.expense,Expense,f,f
+hr_expense_tier_validation,hr.expense,Expense,f,f
+hr_expense_tier_validation,tier.definition,Tier Definition,f,f
+hr_fleet,fleet.vehicle,Vehicle,f,f
+hr_fleet,fleet.vehicle.assignation.log,Drivers history on a vehicle,f,f
+hr_fleet,fleet.vehicle.log.contract,Vehicle Contract,f,f
+hr_fleet,fleet.vehicle.log.services,Services for vehicles,f,f
+hr_fleet,fleet.vehicle.odometer,Odometer log for a vehicle,f,f
+hr_fleet,hr.departure.wizard,Departure Wizard,t,f
+hr_fleet,hr.employee,Employee,f,f
+hr_fleet,hr.employee.public,Public Employee,f,f
+hr_fleet,ir.attachment,Attachment,f,f
+hr_fleet,mail.activity.plan.template,Activity plan template,f,f
+hr_holidays,calendar.event,Calendar Event,f,f
+hr_holidays,hr.department,Department,f,f
+hr_holidays,hr.departure.wizard,Departure Wizard,t,f
+hr_holidays,hr.employee,Employee,f,f
+hr_holidays,hr.employee.public,Public Employee,f,f
+hr_holidays,hr.holidays.cancel.leave,Cancel Time Off Wizard,t,f
+hr_holidays,hr.holidays.summary.employee,HR Time Off Summary Report By Employee,t,f
+hr_holidays,hr.leave,Time Off,f,f
+hr_holidays,hr.leave.accrual.level,Accrual Plan Level,f,f
+hr_holidays,hr.leave.accrual.plan,Accrual Plan,f,f
+hr_holidays,hr.leave.allocation,Time Off Allocation,f,f
+hr_holidays,hr.leave.allocation.generate.multi.wizard,Generate time off allocations for multiple employees,t,f
+hr_holidays,hr.leave.employee.type.report,Time Off Summary / Report,f,f
+hr_holidays,hr.leave.generate.multi.wizard,Generate time off for multiple employees,t,f
+hr_holidays,hr.leave.mandatory.day,Mandatory Day,f,f
+hr_holidays,hr.leave.report,Time Off Summary / Report,f,f
+hr_holidays,hr.leave.report.calendar,Time Off Calendar,f,f
+hr_holidays,hr.leave.type,Time Off Type,f,f
+hr_holidays,hr.version,Employee Contract,f,f
+hr_holidays,mail.activity.type,Activity Type,f,f
+hr_holidays,mail.message.subtype,Message subtypes,f,f
+hr_holidays,report.hr_holidays.report_holidayssummary,Holidays Summary Report,f,t
+hr_holidays,res.company,Companies,f,f
+hr_holidays,res.partner,Contact,f,f
+hr_holidays,res.users,User,f,f
+hr_holidays,resource.calendar,Resource Working Time,f,f
+hr_holidays,resource.calendar.leaves,Resource Time Off Detail,f,f
+hr_holidays,resource.resource,Resources,f,f
+hr_holidays_attendance,hr.attendance.overtime.line,Attendance Overtime Line,f,f
+hr_holidays_attendance,hr.attendance.overtime.rule,Overtime Rule,f,f
+hr_holidays_attendance,hr.employee,Employee,f,f
+hr_holidays_attendance,hr.leave,Time Off,f,f
+hr_holidays_attendance,hr.leave.accrual.level,Accrual Plan Level,f,f
+hr_holidays_attendance,hr.leave.allocation,Time Off Allocation,f,f
+hr_holidays_attendance,hr.leave.attendance.report,Attendance and Leave Analysis Report,f,f
+hr_holidays_attendance,hr.leave.type,Time Off Type,f,f
+hr_holidays_attendance,ir.ui.menu,Menu,f,f
+hr_holidays_attendance,resource.calendar.leaves,Resource Time Off Detail,f,f
+hr_holidays_homeworking,hr.employee,Employee,f,f
+hr_homeworking,hr.employee,Employee,f,f
+hr_homeworking,hr.employee.location,Employee Location,f,f
+hr_homeworking,hr.employee.public,Public Employee,f,f
+hr_homeworking,hr.work.location,Work Location,f,f
+hr_homeworking,res.partner,Contact,f,f
+hr_homeworking,res.users,User,f,f
+hr_homeworking_calendar,homework.location.wizard,Set Homework Location Wizard,t,f
+hr_homeworking_calendar,hr.employee,Employee,f,f
+hr_homeworking_calendar,res.partner,Contact,f,f
+hr_hourly_cost,hr.employee,Employee,f,f
+hr_maintenance,hr.departure.wizard,Departure Wizard,t,f
+hr_maintenance,hr.employee,Employee,f,f
+hr_maintenance,hr.employee.public,Public Employee,f,f
+hr_maintenance,maintenance.equipment,Maintenance Equipment,f,f
+hr_maintenance,maintenance.request,Maintenance Request,f,f
+hr_org_chart,hr.employee,Employee,f,f
+hr_org_chart,hr.employee.public,Public Employee,f,f
+hr_recruitment,applicant.get.refuse.reason,Get Refuse Reason,t,f
+hr_recruitment,applicant.send.mail,Send mails to applicants,t,f
+hr_recruitment,calendar.event,Calendar Event,f,f
+hr_recruitment,digest.digest,Digest,f,f
+hr_recruitment,hr.applicant,Applicant,f,f
+hr_recruitment,hr.applicant.category,Category of applicant,f,f
+hr_recruitment,hr.applicant.refuse.reason,Refuse Reason of Applicant,f,f
+hr_recruitment,hr.department,Department,f,f
+hr_recruitment,hr.employee,Employee,f,f
+hr_recruitment,hr.job,Job Position,f,f
+hr_recruitment,hr.job.platform,Job Platforms,f,f
+hr_recruitment,hr.recruitment.degree,Applicant Degree,f,f
+hr_recruitment,hr.recruitment.source,Source of Applicants,f,f
+hr_recruitment,hr.recruitment.stage,Recruitment Stages,f,f
+hr_recruitment,hr.talent.pool,Talent Pool,f,f
+hr_recruitment,ir.attachment,Attachment,f,f
+hr_recruitment,ir.ui.menu,Menu,f,f
+hr_recruitment,job.add.applicants,Add applicants to a job,t,f
+hr_recruitment,mail.activity.plan,Activity Plan,f,f
+hr_recruitment,mail.activity.schedule,Activity schedule plan Wizard,t,f
+hr_recruitment,res.company,Companies,f,f
+hr_recruitment,res.config.settings,Config Settings,t,f
+hr_recruitment,res.partner,Contact,f,f
+hr_recruitment,res.users,User,f,f
+hr_recruitment,talent.pool.add.applicants,Add applicants to talent pool,t,f
+hr_recruitment,utm.campaign,UTM Campaign,f,f
+hr_recruitment,utm.source,UTM Source,f,f
+hr_recruitment_skills,hr.applicant,Applicant,f,f
+hr_recruitment_skills,hr.applicant.skill,Skill level for an applicant,f,f
+hr_recruitment_skills,hr.job,Job Position,f,f
+hr_recruitment_sms,hr.applicant,Applicant,f,f
+hr_skills,hr.employee,Employee,f,f
+hr_skills,hr.employee.certification.report,Employee Certification Report,f,t
+hr_skills,hr.employee.cv.wizard,Print Resume,t,f
+hr_skills,hr.employee.public,Public Employee,f,f
+hr_skills,hr.employee.skill,Skill level for employee,f,f
+hr_skills,hr.employee.skill.history.report,Employee Skills Report,f,t
+hr_skills,hr.employee.skill.report,Employee Skills Report,f,t
+hr_skills,hr.individual.skill.mixin,Skill level,f,t
+hr_skills,hr.job,Job Position,f,f
+hr_skills,hr.job.skill,Skills for job positions,f,f
+hr_skills,hr.resume.line,Resume line of an employee,f,f
+hr_skills,hr.resume.line.type,Type of a resume line,f,f
+hr_skills,hr.skill,Skill,f,f
+hr_skills,hr.skill.level,Skill Level,f,f
+hr_skills,hr.skill.type,Skill Type,f,f
+hr_skills,report.hr_skills.report_employee_cv,Employee Resume,f,t
+hr_skills,resource.resource,Resources,f,f
+hr_timesheet,account.analytic.applicability,Analytic Plan's Applicabilities,f,f
+hr_timesheet,account.analytic.line,Analytic Line,f,f
+hr_timesheet,account.analytic.line.calendar.employee,Personal Filters on Employees for the Calendar view,f,f
+hr_timesheet,hr.employee,Employee,f,f
+hr_timesheet,hr.employee.delete.wizard,Employee Delete Wizard,t,f
+hr_timesheet,hr.employee.public,Public Employee,f,f
+hr_timesheet,ir.http,HTTP Routing,f,t
+hr_timesheet,ir.ui.menu,Menu,f,f
+hr_timesheet,project.collaborator,Collaborators in project shared,f,f
+hr_timesheet,project.project,Project,f,f
+hr_timesheet,project.task,Task,f,f
+hr_timesheet,project.update,Project Update,f,f
+hr_timesheet,report.project.task.user,Tasks Analysis,f,f
+hr_timesheet,res.company,Companies,f,f
+hr_timesheet,res.config.settings,Config Settings,t,f
+hr_timesheet,timesheets.analysis.report,Timesheets Analysis Report,f,f
+hr_timesheet,uom.uom,Product Unit of Measure,f,f
+hr_timesheet_attendance,hr.timesheet.attendance.report,Timesheet Attendance Report,f,f
+hr_timesheet_attendance,ir.ui.menu,Menu,f,f
+html_editor,base,Base,f,t
+html_editor,html.field.history.mixin,Field html History,f,t
+html_editor,html_editor.converter.test,Html Editor Converter Test,f,f
+html_editor,html_editor.converter.test.sub,Html Editor Converter Subtest,f,f
+html_editor,ir.attachment,Attachment,f,f
+html_editor,ir.http,HTTP Routing,f,t
+html_editor,ir.qweb,Qweb,f,t
+html_editor,ir.qweb.field,Qweb Field,f,t
+html_editor,ir.qweb.field.contact,Qweb Field Contact,f,t
+html_editor,ir.qweb.field.date,Qweb Field Date,f,t
+html_editor,ir.qweb.field.datetime,Qweb Field Datetime,f,t
+html_editor,ir.qweb.field.duration,Qweb Field Duration,f,t
+html_editor,ir.qweb.field.float,Qweb Field Float,f,t
+html_editor,ir.qweb.field.html,Qweb Field HTML,f,t
+html_editor,ir.qweb.field.image,Qweb Field Image,f,t
+html_editor,ir.qweb.field.integer,Qweb Field Integer,f,t
+html_editor,ir.qweb.field.many2one,Qweb Field Many to One,f,t
+html_editor,ir.qweb.field.monetary,Qweb Field Monetary,f,t
+html_editor,ir.qweb.field.qweb,Qweb Field qweb,f,t
+html_editor,ir.qweb.field.relative,Qweb Field Relative,f,t
+html_editor,ir.qweb.field.selection,Qweb Field Selection,f,t
+html_editor,ir.qweb.field.text,Qweb Field Text,f,t
+html_editor,ir.ui.view,View,f,f
+html_editor,ir.websocket,websocket message handling,f,t
+http_routing,ir.http,HTTP Routing,f,t
+http_routing,ir.qweb,Qweb,f,t
+http_routing,res.lang,Languages,f,f
+iap,iap.account,IAP Account,f,f
+iap,iap.enrich.api,IAP Lead Enrichment API,f,t
+iap,iap.service,IAP Service,f,f
+iap,res.config.settings,Config Settings,t,f
+iap_crm,crm.lead,Lead,f,f
+iap_mail,iap.account,IAP Account,f,f
+kpi,kpi,Key Performance Indicator,f,f
+kpi,kpi.category,KPI Category,f,f
+kpi,kpi.history,History of the KPI,f,f
+kpi,kpi.threshold,KPI Threshold,f,f
+kpi,kpi.threshold.range,KPI Threshold Range,f,f
+l10n_th,account.chart.template,Account Chart Template,f,t
+l10n_th,account.move,Journal Entry,f,f
+l10n_th,ir.actions.report,Report Action,f,f
+l10n_th,res.partner,Contact,f,f
+l10n_th,res.partner.bank,Bank Accounts,f,f
+l10n_th_account_tax,account.account,Account,f,f
+l10n_th_account_tax,account.move,Journal Entry,f,f
+l10n_th_account_tax,account.move.line,Journal Item,f,f
+l10n_th_account_tax,account.move.reversal,Account Move Reversal,t,f
+l10n_th_account_tax,account.move.tax.invoice,Tax Invoice Info,f,f
+l10n_th_account_tax,account.partial.reconcile,Partial Reconcile,f,f
+l10n_th_account_tax,account.payment,Payments,f,f
+l10n_th_account_tax,account.payment.register,Pay,t,f
+l10n_th_account_tax,account.tax,Tax,f,f
+l10n_th_account_tax,account.withholding.move,Withholding Tax Moves,f,f
+l10n_th_account_tax,account.withholding.tax,Account Withholding Tax,f,f
+l10n_th_account_tax,clear.tax,Clear Tax Wizard,t,f
+l10n_th_account_tax,personal.income.tax,PIT Table,f,f
+l10n_th_account_tax,personal.income.tax.rate,PIT Rates,f,f
+l10n_th_account_tax,product.template,Product,f,f
+l10n_th_account_tax,res.company,Companies,f,f
+l10n_th_account_tax,res.config.settings,Config Settings,t,f
+l10n_th_account_tax,res.partner,Contact,f,f
+l10n_th_account_tax,withholding.tax.cert,Withholding Tax Certificate,f,f
+l10n_th_account_tax,withholding.tax.cert.line,Withholding Tax Cert Lines,f,f
+l10n_th_account_tax,withholding.tax.code.income,Withholding Tax Code of Income,f,f
+l10n_th_amount_to_text,res.currency,Currency,f,f
+l10n_th_base_sequence,ir.sequence,Sequence,f,f
+l10n_th_base_sequence,ir.sequence.date_range,Sequence Date Range,f,f
+l10n_th_base_utils,res.company,Companies,f,f
+l10n_th_base_utils,thai.utils,Thai Localization Utilities,f,t
+mail,base,Base,f,t
+mail,base.module.uninstall,Module Uninstall,t,f
+mail,base.partner.merge.automatic.wizard,Merge Partner Wizard,t,f
+mail,bus.listener.mixin,Can send messages via bus.bus,f,t
+mail,discuss.call.history,Keep the call history,f,f
+mail,discuss.channel,Discussion Channel,f,f
+mail,discuss.channel.member,Channel Member,f,f
+mail,discuss.channel.rtc.session,Mail RTC session,f,f
+mail,discuss.gif.favorite,Save favorite GIF from Tenor API,f,f
+mail,discuss.voice.metadata,Metadata for voice attachments,f,f
+mail,fetchmail.server,Incoming Mail Server,f,f
+mail,ir.actions.act_window.view,Action Window View,f,f
+mail,ir.actions.server,Server Action,f,f
+mail,ir.attachment,Attachment,f,f
+mail,ir.config_parameter,System Parameter,f,f
+mail,ir.cron,Scheduled Actions,f,f
+mail,ir.http,HTTP Routing,f,t
+mail,ir.mail_server,Mail Server,f,f
+mail,ir.model,Models,f,f
+mail,ir.model.fields,Fields,f,f
+mail,ir.qweb,Qweb,f,t
+mail,ir.ui.menu,Menu,f,f
+mail,ir.ui.view,View,f,f
+mail,ir.websocket,websocket message handling,f,t
+mail,mail.activity,Activity,f,f
+mail,mail.activity.mixin,Activity Mixin,f,t
+mail,mail.activity.plan,Activity Plan,f,f
+mail,mail.activity.plan.template,Activity plan template,f,f
+mail,mail.activity.schedule,Activity schedule plan Wizard,t,f
+mail,mail.activity.schedule.line,Mail Activity Schedule Line,t,f
+mail,mail.activity.type,Activity Type,f,f
+mail,mail.alias,Email Aliases,f,f
+mail,mail.alias.domain,Email Domain,f,f
+mail,mail.alias.mixin,Email Aliases Mixin,f,t
+mail,mail.alias.mixin.optional,Email Aliases Mixin (light),f,t
+mail,mail.blacklist,Mail Blacklist,f,f
+mail,mail.blacklist.remove,Remove email from blacklist wizard,t,f
+mail,mail.canned.response,Canned Response,f,f
+mail,mail.compose.message,Email composition wizard,t,f
+mail,mail.composer.mixin,Mail Composer Mixin,f,t
+mail,mail.followers,Document Followers,f,f
+mail,mail.followers.edit,Followers edit wizard,t,f
+mail,mail.gateway.allowed,Mail Gateway Allowed,f,f
+mail,mail.guest,Guest,f,f
+mail,mail.ice.server,ICE Server,f,f
+mail,mail.link.preview,Store link preview data,f,f
+mail,mail.mail,Outgoing Mails,f,f
+mail,mail.message,Message,f,f
+mail,mail.message.link.preview,Link between link previews and messages,f,f
+mail,mail.message.reaction,Message Reaction,f,f
+mail,mail.message.schedule,Scheduled Messages,f,f
+mail,mail.message.subtype,Message subtypes,f,f
+mail,mail.message.translation,Message Translation,f,f
+mail,mail.notification,Message Notifications,f,f
+mail,mail.presence,User/Guest Presence,f,f
+mail,mail.push,Push Notifications,f,f
+mail,mail.push.device,Push Notification Device,f,f
+mail,mail.render.mixin,Mail Render Mixin,f,t
+mail,mail.scheduled.message,Scheduled Message,f,f
+mail,mail.template,Email Templates,f,f
+mail,mail.template.preview,Email Template Preview,t,f
+mail,mail.template.reset,Mail Template Reset,t,f
+mail,mail.thread,Email Thread,f,t
+mail,mail.thread.blacklist,Mail Blacklist mixin,f,t
+mail,mail.thread.cc,Email CC management,f,t
+mail,mail.thread.main.attachment,Mail Main Attachment management,f,t
+mail,mail.tracking.duration.mixin,Mixin to compute the time a record has spent in each value a many2one field can take,f,t
+mail,mail.tracking.value,Mail Tracking Value,f,f
+mail,publisher_warranty.contract,Publisher Warranty Contract,f,t
+mail,res.company,Companies,f,f
+mail,res.config.settings,Config Settings,t,f
+mail,res.groups,Access Groups,f,f
+mail,res.partner,Contact,f,f
+mail,res.role,Represents a role in the system used to categorize users. Each role has a unique name and can be associated with multiple users. Roles can be mentioned in messages to notify all associated users.,f,f
+mail,res.users,User,f,f
+mail,res.users.settings,User Settings,f,f
+mail,res.users.settings.volumes,User Settings Volumes,f,f
+mail,template.reset.mixin,Template Reset Mixin,f,t
+mail_bot,discuss.channel,Discussion Channel,f,f
+mail_bot,mail.bot,Mail Bot,f,t
+mail_bot,res.users,User,f,f
+maintenance,maintenance.equipment,Maintenance Equipment,f,f
+maintenance,maintenance.equipment.category,Maintenance Equipment Category,f,f
+maintenance,maintenance.mixin,Maintenance Maintained Item,f,t
+maintenance,maintenance.request,Maintenance Request,f,f
+maintenance,maintenance.stage,Maintenance Stage,f,f
+maintenance,maintenance.team,Maintenance Teams,f,f
+maintenance,res.config.settings,Config Settings,t,f
+microsoft_outlook,fetchmail.server,Incoming Mail Server,f,f
+microsoft_outlook,ir.mail_server,Mail Server,f,f
+microsoft_outlook,microsoft.outlook.mixin,Microsoft Outlook Mixin,f,t
+microsoft_outlook,res.config.settings,Config Settings,t,f
+microsoft_outlook,res.users,User,f,f
+mis_builder,add.mis.report.instance.dashboard.wizard,MIS Report Add to Dashboard Wizard,t,f
+mis_builder,ir.actions.report,Report Action,f,f
+mis_builder,mis.kpi.data,MIS Kpi Data Abtract class,f,t
+mis_builder,mis.report,MIS Report Template,f,f
+mis_builder,mis.report.instance,MIS Report Instance,f,f
+mis_builder,mis.report.instance.annotation,Mis Report Instance Annotation,f,f
+mis_builder,mis.report.instance.period,MIS Report Instance Period,f,f
+mis_builder,mis.report.instance.period.sum,MIS Report Instance Period Sum,f,f
+mis_builder,mis.report.kpi,MIS Report KPI,f,f
+mis_builder,mis.report.kpi.expression,MIS Report KPI Expression,f,f
+mis_builder,mis.report.query,MIS Report Query,f,f
+mis_builder,mis.report.style,MIS Report Style,f,f
+mis_builder,mis.report.subkpi,MIS Report Sub-KPI,f,f
+mis_builder,mis.report.subreport,MIS Report - Sub Reports Relation,f,f
+mis_builder,prorata.read_group.mixin,Adapt model with date_from/date_to for pro-rata temporis read_group,f,t
+mis_builder,report.mis_builder.mis_report_instance_xlsx,MIS Builder XLSX report,f,t
+mis_builder_budget,mis.budget,MIS Budget by KPI,f,f
+mis_builder_budget,mis.budget.abstract,MIS Budget (Abstract Base Class),f,t
+mis_builder_budget,mis.budget.by.account,MIS Budget by Account,f,f
+mis_builder_budget,mis.budget.by.account.item,MIS Budget Item (by Account),f,f
+mis_builder_budget,mis.budget.item,MIS Budget Item (by KPI),f,f
+mis_builder_budget,mis.budget.item.abstract,MIS Budget Item (Abstract Base Class),f,t
+mis_builder_budget,mis.report.instance,MIS Report Instance,f,f
+mis_builder_budget,mis.report.instance.period,MIS Report Instance Period,f,f
+mis_builder_budget,mis.report.kpi,MIS Report KPI,f,f
+mis_builder_budget,mis.report.kpi.expression,MIS Report KPI Expression,f,f
+mis_builder_cash_flow,account.account,Account,f,f
+mis_builder_cash_flow,mis.cash.flow.plan,Cash Flow Plan,f,f
+mis_builder_cash_flow,mis.cash_flow,MIS Cash Flow,f,f
+mis_builder_cash_flow,mis.cash_flow.forecast_line,MIS Cash Flow Forecast Line,f,f
+mis_builder_cash_flow,res.company,Companies,f,f
+mis_builder_cash_flow,res.config.settings,Config Settings,t,f
+muk_web_appsbar,ir.http,HTTP Routing,f,t
+muk_web_appsbar,res.company,Companies,f,f
+muk_web_appsbar,res.config.settings,Config Settings,t,f
+muk_web_appsbar,res.users,User,f,f
+muk_web_chatter,ir.http,HTTP Routing,f,t
+muk_web_chatter,mail.thread,Email Thread,f,t
+muk_web_chatter,res.users,User,f,f
+muk_web_colors,res.config.settings,Config Settings,t,f
+muk_web_dialog,ir.http,HTTP Routing,f,t
+muk_web_dialog,res.users,User,f,f
+muk_web_refresh,ir.actions.server,Server Action,f,f
+muk_web_refresh,ir.http,HTTP Routing,f,t
+muk_web_theme,ir.http,HTTP Routing,f,t
+muk_web_theme,res.company,Companies,f,f
+muk_web_theme,res.config.settings,Config Settings,t,f
+od19_accounting_advance,account.advance,Advance Payment,f,f
+od19_accounting_analytic_require,account.move,Journal Entry,f,f
+od19_accounting_analytic_require,res.company,Companies,f,f
+od19_accounting_bring_forward,account.asset,Asset,f,f
+od19_accounting_bring_forward,account.move,Journal Entry,f,f
+od19_accounting_bring_forward,account.payment,Payments,f,f
+od19_accounting_bring_forward,od19.bring.forward,Bring Forward,f,f
+od19_accounting_bring_forward,od19.bring.forward.line,Bring Forward Line,f,f
+od19_accounting_bring_forward,res.company,Companies,f,f
+od19_accounting_bring_forward,res.config.settings,Config Settings,t,f
+od19_accounting_bring_forward,stock.move,Stock Move,f,f
+od19_accounting_bring_forward,stock.quant,Quants,f,f
+od19_accounting_cheque,account.cheque,Cheque,f,f
+od19_accounting_cheque,account.cheque.book,Cheque Book,f,f
+od19_accounting_cheque,account.payment,Payments,f,f
+od19_accounting_cheque,account.payment.method,Payment Methods,f,f
+od19_accounting_cheque,report.od19_accounting_cheque.cheque_print,Cheque Print Report,f,t
+od19_accounting_cheque,res.company,Companies,f,f
+od19_accounting_dncn,account.move,Journal Entry,f,f
+od19_accounting_dncn,account.move.dncn.reason,DN/CN Reason,f,f
+od19_accounting_dncn,account.move.line,Journal Item,f,f
+od19_accounting_doubtful_debt,od19.doubtful.debt.aging.line,Doubtful Debt Aging Bucket,f,f
+od19_accounting_doubtful_debt,od19.doubtful.debt.provision,Doubtful Debt Provision,f,f
+od19_accounting_doubtful_debt,od19.doubtful.debt.provision.line,Doubtful Debt Provision Line,f,f
+od19_accounting_doubtful_debt,od19.doubtful.debt.writeoff,Bad Debt Write-off,f,f
+od19_accounting_doubtful_debt,od19.doubtful.debt.writeoff.line,Bad Debt Write-off Line,f,f
+od19_accounting_doubtful_debt,od19.doubtful.debt.writeoff.wizard,Bad Debt Write-off Wizard,t,f
+od19_accounting_doubtful_debt,od19.doubtful.debt.writeoff.wizard.line,Bad Debt Write-off Wizard Line,t,f
+od19_accounting_doubtful_debt,res.company,Companies,f,f
+od19_accounting_doubtful_debt,res.config.settings,Config Settings,t,f
+od19_accounting_features,account.move,Journal Entry,f,f
+od19_accounting_features,account.payment,Payments,f,f
+od19_accounting_features,account.payment.register,Pay,t,f
+od19_accounting_features,od19.account.move.cancel.reason,Cancel Reason Wizard,t,f
+od19_accounting_features,od19.account.period.clear.line,Period Clearing Open Item,t,f
+od19_accounting_features,od19.account.period.clear.wizard,Period Clearing Reconciliation Wizard,t,f
+od19_accounting_features,od19.account.suspense.clear.line,Suspense / Intercompany Clearing Open Item,t,f
+od19_accounting_features,od19.account.suspense.clear.wizard,Suspense / Intercompany Clearing,t,f
+od19_accounting_features,od19.account.vat.clear.line,VAT Clearing Open Item,t,f
+od19_accounting_features,od19.account.vat.clear.wizard,VAT Clearing,t,f
+od19_accounting_features,od19.account.wht.clear.line,WHT Clearing Open Item,t,f
+od19_accounting_features,od19.account.wht.clear.wizard,WHT Clearing,t,f
+od19_accounting_features,od19.clear.wizard.mixin,Clearing Wizard (Mixin),f,t
+od19_accounting_features,od19.payment.vat.line,Payment VAT Line,f,f
+od19_accounting_features,od19.payment.wht.line,Payment Withholding Tax Line,f,f
+od19_accounting_features,res.company,Companies,f,f
+od19_accounting_features,res.config.settings,Config Settings,t,f
+od19_accounting_money_in_report,od19.money.in.report.builder,OD19 Money In Report Builder,f,t
+od19_accounting_money_in_report,od19.money.in.report.line,OD19 Money In Report Line,f,f
+od19_accounting_money_in_report,od19.money.in.report.run,OD19 Money In Report Run,f,f
+od19_accounting_money_in_report,od19.money.in.report.wizard,OD19 Money In Report Wizard,t,f
+od19_accounting_money_in_report,report.od19_accounting_money_in_report.money_in_report_xlsx,Money In Report XLSX,f,t
+od19_accounting_operational_closure,account.move,Journal Entry,f,f
+od19_accounting_operational_closure,purchase.order,Purchase Order,f,f
+od19_accounting_operational_closure,purchase.order.line,Purchase Order Line,f,f
+od19_accounting_operational_closure,sale.order,Sales Order,f,f
+od19_accounting_payment_fee,account.payment,Payments,f,f
+od19_accounting_payment_fee,od19.payment.fee.line,Payment Fee Line,f,f
+od19_accounting_payment_voucher_reports,account.move,Journal Entry,f,f
+od19_accounting_payment_voucher_reports,account.payment,Payments,f,f
+od19_accounting_payment_voucher_reports,account.payment.register,Pay,t,f
+od19_accounting_payment_voucher_reports,res.company,Companies,f,f
+od19_accounting_payment_voucher_reports,res.config.settings,Config Settings,t,f
+od19_accounting_petty_cash,petty.cash.fund,Petty Cash Fund,f,f
+od19_accounting_petty_cash,petty.cash.transaction,Petty Cash Transaction,f,f
+od19_accounting_prepayment,account.move,Journal Entry,f,f
+od19_accounting_prepayment,account.payment,Payments,f,f
+od19_accounting_prepayment,purchase.order,Purchase Order,f,f
+od19_accounting_reporting,od19.report.accounting.operational.closure,OD19 Accounting Operational Closure,f,f
+od19_after_sales_reporting,od19.report.after.sales.csat.period,After-Sales Customer Satisfaction KPI,f,f
+od19_after_sales_reporting,od19.report.after.sales.product.return,After-Sales Product Return KPI,f,f
+od19_after_sales_reporting,od19.report.after.sales.qc.inspection,After-Sales QC Inspection KPI,f,f
+od19_after_sales_reporting,od19.report.after.sales.service.card,After-Sales Service Card KPI,f,f
+od19_after_sales_reporting,od19.report.after.sales.ticket,After-Sales Ticket KPI,f,f
+od19_after_sales_reporting,od19.report.after.sales.warranty.claim,After-Sales Warranty Claim KPI,f,f
+od19_ai_assistant,od19.ai.assistant,สมองกลางของผู้ช่วย AI (OD19),f,t
+od19_ai_assistant,od19.ai.capability,ชั้นควบคุมความสามารถของผู้ช่วย AI (OD19),f,t
+od19_ai_assistant,od19.ai.chat,บทสนทนาผู้ช่วย AI (OD19),f,f
+od19_ai_assistant,od19.ai.message,ข้อความในบทสนทนา AI (OD19),f,f
+od19_ai_assistant,od19.ai.provider,ทะเบียนผู้ให้บริการภายนอกของผู้ช่วย AI (OD19),f,t
+od19_ai_assistant,od19.ai.tool,เครื่องมืออ่านข้อมูล Odoo สำหรับผู้ช่วย AI (OD19),f,t
+od19_ai_assistant,od19.ai.tool.log,บันทึกการเรียกเครื่องมือของผู้ช่วย AI (OD19),f,f
+od19_ai_assistant,res.config.settings,Config Settings,t,f
+od19_ai_assistant,res.users,User,f,f
+od19_announcement,announcement,Announcement,f,f
+od19_announcement,announcement.read,Announcement Read Receipt,f,f
+od19_app_taskbar,res.users,User,f,f
+od19_approval_center,od19.approval.source,Approval Center Source,f,f
+od19_approval_center,od19.approval.step,Approval Center Step,f,f
+od19_ar_ap_billing_summary,od19.ar.ap.billing.summary,AR / AP Billing Summary,f,f
+od19_ar_ap_billing_summary,od19.ar.ap.billing.summary.wizard,AR / AP Billing Summary Report,t,f
+od19_ar_ap_billing_summary,od19.ar.ap.billing.summary.wizard.line,AR / AP Billing Summary Report Line,t,f
+od19_asset_disposal,account.asset,Asset,f,f
+od19_asset_disposal,account.move,Journal Entry,f,f
+od19_asset_disposal,account.move.line,Journal Item,f,f
+od19_asset_loan,asset.loan,Asset Loan,f,f
+od19_asset_loan,asset.loan.line,Asset Loan Line,f,f
+od19_asset_loan,maintenance.equipment,Maintenance Equipment,f,f
+od19_asset_registry,maintenance.equipment,Maintenance Equipment,f,f
+od19_barcode_camera,od19.barcode.scan.log,Barcode Scan Log,f,f
+od19_barcode_camera,od19.barcode.scan.wizard,Barcode Scan Service,t,f
+od19_barcode_camera,stock.move.line,Product Moves (Stock Move Line),f,f
+od19_barcode_camera,stock.picking,Transfer,f,f
+od19_billing_request,od19.billing.evidence,Billing Evidence,f,f
+od19_billing_request,od19.billing.evidence.type,Billing Evidence Type,f,f
+od19_billing_request,od19.billing.request,OD19 Billing Request,f,f
+od19_billing_request,od19.billing.request.line,OD19 Billing Request Line,f,f
+od19_billing_request,product.template,Product,f,f
+od19_billing_request,purchase.order,Purchase Order,f,f
+od19_billing_request,res.company,Companies,f,f
+od19_billing_request,res.partner,Contact,f,f
+od19_billing_request,sale.order,Sales Order,f,f
+od19_billing_request,stock.picking,Transfer,f,f
+od19_claim_document,od19.claim.form,ทะเบียนแบบฟอร์มเรื่องเรียกร้อง,f,f
+od19_claim_document,od19.claim.form.print,ประวัติการพิมพ์แบบฟอร์มเรื่องเรียกร้อง,f,f
+od19_claim_document,od19.claim.request,แฟ้มเรื่องเรียกร้อง/คำขอ,f,f
+od19_contacts_partner_roles,res.partner,Contact,f,f
+od19_currency_rate_bot,account.move,Journal Entry,f,f
+od19_currency_rate_bot,account.payment,Payments,f,f
+od19_currency_rate_bot,purchase.order,Purchase Order,f,f
+od19_currency_rate_bot,res.company,Companies,f,f
+od19_currency_rate_bot,res.config.settings,Config Settings,t,f
+od19_currency_rate_bot,res.currency,Currency,f,f
+od19_currency_rate_bot,res.currency.rate.provider,Currency Rates Provider,f,f
+od19_currency_rate_bot,sale.order,Sales Order,f,f
+od19_dashboard,od19.dashboard,Dashboard,f,f
+od19_dashboard,od19.dashboard.formula,Dashboard Named Formula,f,f
+od19_dashboard,od19.dashboard.source,Dashboard Data Source,f,f
+od19_dashboard,od19.dashboard.source.field,Dashboard Data Source Field,f,f
+od19_dashboard,od19.dashboard.widget,Dashboard Widget,f,f
+od19_dashboard,od19.dashboard.widget.rule,Dashboard Widget Status Rule,f,f
+od19_delivery_label,hr.department,Department,f,f
+od19_delivery_label,stock.picking,Transfer,f,f
+od19_document_hub,ir.attachment,Attachment,f,f
+od19_document_hub,od19.document.bulk.category.wizard,จัดหมวดเอกสารเป็นชุด,t,f
+od19_document_hub,od19.document.category,หมวดหมู่เอกสาร,f,f
+od19_document_hub,od19.document.extract,ข้อความที่สกัดได้จากเอกสารแนบ,f,f
+od19_document_hub,od19.document.retention.policy,นโยบายการเก็บรักษาเอกสาร,f,f
+od19_document_hub,od19.report.archive.mixin,Mixin เก็บรายงานที่สร้างภายในเข้าแฟ้มเอกสาร,f,t
+od19_document_intake,ir.attachment,Attachment,f,f
+od19_document_intake,od19.document.channel,ช่องทางรับเอกสารเข้า,f,f
+od19_document_intake,od19.document.classify.rule,กฎจัดหมวดเอกสารอัตโนมัติ,f,f
+od19_document_intake,od19.document.inbox,กล่องรับเข้าเอกสาร (staging),f,f
+od19_document_intake,od19.document.inbox.link.wizard,ยืนยันและผูกเอกสารจากกล่องรับเข้า,t,f
+od19_document_intake,od19.document.intake.upload.line,บรรทัดอัปโหลดเอกสารยกชุด,t,f
+od19_document_intake,od19.document.intake.upload.wizard,อัปโหลดเอกสารยกชุดเข้าช่องรับเข้า,t,f
+od19_document_pull,account.move,Journal Entry,f,f
+od19_document_pull,account.move.line,Journal Item,f,f
+od19_document_pull,od19.document.pull.mixin,OD19 Document Pull Mixin,f,t
+od19_document_pull,od19.document.pull.remove.line,OD19 Document Pull Remove Line,t,f
+od19_document_pull,od19.document.pull.remove.source,OD19 Document Pull Remove Source,t,f
+od19_document_pull,od19.document.pull.remove.wizard,OD19 Document Pull Remove Wizard,t,f
+od19_document_pull,od19.document.pull.source,OD19 Document Pull Source,t,f
+od19_document_pull,od19.document.pull.wizard,OD19 Document Pull Wizard,t,f
+od19_document_pull,od19.document.pull.wizard.line,OD19 Document Pull Wizard Line,t,f
+od19_document_pull,purchase.order,Purchase Order,f,f
+od19_document_pull,purchase.order.line,Purchase Order Line,f,f
+od19_document_scan,ir.attachment,Attachment,f,f
+od19_document_scan,od19.ocr.service,บริการ OCR สำหรับแปลงไฟล์สแกนเป็นข้อความ (OD19),f,t
+od19_document_scan,od19.scan.article.wizard,แปลงไฟล์สแกนเป็นบทความ Knowledge (OD19),t,f
+od19_document_scan,od19.scan.page,ภาพสแกนสำหรับแปลงเป็นบทความ (OD19),t,f
+od19_document_scan,res.config.settings,Config Settings,t,f
+od19_document_sequence,ir.sequence,Sequence,f,f
+od19_document_sign,od19.document,Document to Sign,f,f
+od19_document_sign,od19.document.signer,Document Signer,f,f
+od19_document_sign,od19.document.template,Document Signing Template,f,f
+od19_document_sign,od19.document.template.role,Document Signing Template Role,f,f
+od19_etax_invoice,account.move,Journal Entry,f,f
+od19_etax_invoice,ir.actions.report,Report Action,f,f
+od19_etax_invoice,od19.etax.certificate,e-Tax Invoice Signing Certificate,f,f
+od19_etax_invoice,od19.etax.document,e-Tax Invoice / e-Receipt Document,f,f
+od19_etax_invoice,od19.etax.import,Import Purchase e-Tax Invoice,t,f
+od19_etax_invoice,od19.etax.import.line,Imported e-Tax Invoice Line,t,f
+od19_etax_invoice,od19.etax.submission,e-Tax Invoice RD Submission,f,f
+od19_etax_invoice,res.company,Companies,f,f
+od19_etax_invoice,res.partner,Contact,f,f
+od19_field_hints,ir.http,HTTP Routing,f,t
+od19_field_hints,od19.field.hints,OD19 Field Hints Config,f,t
+od19_field_hints,res.config.settings,Config Settings,t,f
+od19_fleet_accounting,fleet.vehicle,Vehicle,f,f
+od19_fleet_accounting,fleet.vehicle.log.services,Services for vehicles,f,f
+od19_fleet_accounting,od19.vehicle.expense.category,Vehicle Expense Category,f,f
+od19_fleet_notification,fleet.vehicle,Vehicle,f,f
+od19_fleet_notification,fleet.vehicle.log.services,Services for vehicles,f,f
+od19_goods_issue,od19.goods.issue.type,Goods Issue Type,f,f
+od19_goods_issue,stock.picking,Transfer,f,f
+od19_goods_issue,stock.request.order,Stock Request Order,f,f
+od19_helpdesk_extension,helpdesk.ticket,Helpdesk Ticket,f,f
+od19_helpdesk_extension,helpdesk.ticket.team,Helpdesk Ticket Team,f,f
+od19_hr_advance,od19.hr.advance,Employee Advance,f,f
+od19_hr_advance,od19.hr.advance.clear,Clear Employee Advance,t,f
+od19_hr_advance,tier.definition,Tier Definition,f,f
+od19_hr_attendance_zkteco,hr.attendance.device,Attendance Device (ZKTeco),f,f
+od19_hr_attendance_zkteco,hr.attendance.device.log,Attendance Device Punch Log (ZKTeco),f,f
+od19_hr_attendance_zkteco,res.company,Companies,f,f
+od19_hr_attendance_zkteco,res.config.settings,Config Settings,t,f
+od19_hr_expense_claim,hr.expense,Expense,f,f
+od19_hr_expense_claim,od19.expense.claim,Expense Claim / ใบเบิกค่าใช้จ่าย,f,f
+od19_hr_expense_claim,od19.expense.claim.clear,Clear Expense Claim Advance,t,f
+od19_hr_expense_claim,tier.definition,Tier Definition,f,f
+od19_hr_expense_enhanced,account.payment,Payments,f,f
+od19_hr_expense_enhanced,hr.employee,Employee,f,f
+od19_hr_expense_enhanced,hr.expense,Expense,f,f
+od19_hr_expense_enhanced,od19.employee.vehicle,Employee Vehicle Book,f,f
+od19_hr_expense_enhanced,od19.expense.delegate,Delegate Expense Approval,t,f
+od19_hr_expense_enhanced,od19.expense.reset,Reset Expense Cash State,t,f
+od19_hr_expense_enhanced,od19.expense.return.cash,Return Expense Cash,t,f
+od19_hr_expense_enhanced,od19.expense.xlsx.export,Export Expenses to XLSX,t,f
+od19_hr_expense_enhanced,product.template,Product,f,f
+od19_hr_expense_enhanced,report.od19_hr_expense_enhanced.expense_xlsx,Expense XLSX Report,f,t
+od19_hr_expense_enhanced,res.company,Companies,f,f
+od19_hr_expense_portal,hr.expense,Expense,f,f
+od19_hr_expense_portal,od19.expense.quick.create,Quick Expense Submission Wizard,t,f
+od19_hr_expense_thai,hr.expense,Expense,f,f
+od19_internal_issue,helpdesk.queue.request,Internal Issue Queue Jump Request,f,f
+od19_internal_issue,helpdesk.routing.rule,Internal Issue Routing Rule,f,f
+od19_internal_issue,helpdesk.ticket,Helpdesk Ticket,f,f
+od19_internal_issue,helpdesk.ticket.team,Helpdesk Ticket Team,f,f
+od19_inventory_audit_count,od19.stock.count.line,OD19 Stock Count Line,f,f
+od19_inventory_audit_count,od19.stock.count.session,OD19 Stock Count Session,f,f
+od19_inventory_execution_control,od19.stock.valuation.by.lot,Stock Valuation by Lot,f,f
+od19_inventory_execution_control,product.template,Product,f,f
+od19_inventory_execution_control,stock.move,Stock Move,f,f
+od19_inventory_execution_control,stock.picking,Transfer,f,f
+od19_inventory_reporting,od19.report.inventory.accuracy,OD19 Inventory Accuracy,f,f
+od19_inventory_reporting,od19.report.inventory.movement.backlog,OD19 Inventory Movement Backlog,f,f
+od19_iso_annual_plan,od19.iso.annual.plan,ISO Annual Plan,f,f
+od19_iso_annual_plan,od19.iso.annual.plan.line,ISO Annual Plan Activity,f,f
+od19_iso_annual_plan,od19.iso.annual.plan.schedule,ISO Annual Plan Schedule,f,f
+od19_iso_annual_plan,od19.iso.plan.activity.type,ISO Plan Activity Type,f,f
+od19_iso_calibration,od19.iso.calibration.equipment,ISO Calibration Equipment,f,f
+od19_iso_calibration,od19.iso.calibration.record,ISO Calibration Record,f,f
+od19_iso_customer_satisfaction,od19.iso.csat.item,ISO Customer Satisfaction Item,f,f
+od19_iso_customer_satisfaction,od19.iso.csat.period.report,ISO Customer Satisfaction Period Report,f,f
+od19_iso_customer_satisfaction,od19.iso.customer.satisfaction,ISO Customer Satisfaction Survey,f,f
+od19_iso_dar,od19.iso.dar,ISO Document Action Request (DAR),f,f
+od19_iso_dar,od19.iso.dar.change.line,ISO DAR Change Line,f,f
+od19_iso_dar,od19.iso.dar.copy.record,ISO DAR Copy Record,f,f
+od19_iso_dar,od19.iso.dar.create.document,สร้างเอกสาร ISO ใหม่จากใบ DAR,t,f
+od19_iso_dar,od19.iso.document,ISO Controlled Document,f,f
+od19_iso_document_control,hr.department,Department,f,f
+od19_iso_document_control,ir.actions.report,Report Action,f,f
+od19_iso_document_control,od19.iso.document,ISO Controlled Document,f,f
+od19_iso_document_control,od19.iso.document.category,ISO Document Category,f,f
+od19_iso_document_control,od19.iso.document.revision,ISO Document Revision History,f,f
+od19_iso_document_control,od19.iso.standard,ISO Standard,f,f
+od19_iso_internal_audit,od19.iso.audit,ISO Internal Audit,f,f
+od19_iso_internal_audit,od19.iso.audit.finding,ISO Audit Finding,f,f
+od19_iso_internal_audit,od19.iso.audit.program,ISO Audit Programme,f,f
+od19_iso_management_review,od19.iso.management.review,ISO Management Review,f,f
+od19_iso_management_review,od19.iso.mr.decision,ISO Management Review Decision,f,f
+od19_iso_management_review,od19.iso.mr.input,ISO Management Review Input,f,f
+od19_iso_nonconformity,od19.iso.nc.action,ISO Nonconformity Action Plan Item,f,f
+od19_iso_nonconformity,od19.iso.nonconformity,ISO Nonconformity / CAPA,f,f
+od19_iso_print_control,od19.iso.distribution.line,ISO Distribution Line,f,f
+od19_iso_print_control,od19.iso.distribution.list,ISO Distribution List,f,f
+od19_iso_print_control,od19.iso.document,ISO Controlled Document,f,f
+od19_iso_print_control,od19.iso.print.copy,ISO Controlled Print Copy,f,f
+od19_iso_print_control,od19.iso.print.issue.wizard,ISO Print Copy Issue Wizard,t,f
+od19_iso_print_control,od19.iso.print.request,ISO Print Request,f,f
+od19_iso_reporting,od19.iso.dar,ISO Document Action Request (DAR),f,f
+od19_iso_risk,od19.iso.risk,ISO Risk and Opportunity,f,f
+od19_iso_risk,od19.iso.risk.action,ISO Risk Action Plan Item,f,f
+od19_iso_supplier_quality,od19.iso.supplier.eval.criteria,ISO Supplier Evaluation Criteria,f,f
+od19_iso_supplier_quality,od19.iso.supplier.evaluation,ISO Supplier Evaluation,f,f
+od19_iso_supplier_quality,purchase.order,Purchase Order,f,f
+od19_iso_supplier_quality,res.company,Companies,f,f
+od19_iso_supplier_quality,res.partner,Contact,f,f
+od19_iso_training,od19.iso.competence,ISO Competence / Skill,f,f
+od19_iso_training,od19.iso.employee.competence,ISO Employee Competence,f,f
+od19_iso_training,od19.iso.training.course,ISO Training Course,f,f
+od19_iso_training,od19.iso.training.participant,ISO Training Participant,f,f
+od19_knowledge_enhanced,document.page,Document Page,f,f
+od19_meeting_room_booking,od19.meeting.room,Meeting Room,f,f
+od19_meeting_room_booking,od19.meeting.room.booking,Meeting Room Booking,f,f
+od19_misc_features,base.document.layout,Company Document Layout,t,f
+od19_misc_features,od19.data.link.mixin,OD19 Data Link Mixin (preserve SO/PO line references),f,t
+od19_misc_features,od19.repeat.customer.enhanced,OD19 Repeat Customer Enhanced Report,f,f
+od19_misc_features,od19.runtime.guard,OD19 Runtime Guard Snapshot,f,f
+od19_misc_features,od19.runtime.guard.wizard,OD19 Runtime Guard Wizard,t,f
+od19_misc_features,res.company,Companies,f,f
+od19_misc_features,res.config.settings,Config Settings,t,f
+od19_misc_features,sequence.mixin,Automatic sequence,f,t
+od19_notification_multi_channel,notification.channel,Notification Channel,f,f
+od19_notification_multi_channel,notification.preference,Notification Preference,f,f
+od19_notification_multi_channel,notification.service,Notification Multi-Channel Service,f,t
+od19_notification_multi_channel,od19.notification.queue,Notification Queue,f,f
+od19_notification_multi_channel,res.company,Companies,f,f
+od19_notification_multi_channel,res.partner,Contact,f,f
+od19_offline_draft,ir.http,HTTP Routing,f,t
+od19_offline_draft,od19.draft,Offline Draft / ร่างอัตโนมัติ,f,f
+od19_partner_document_sequence,res.partner,Contact,f,f
+od19_partner_thai_fields,res.company,Companies,f,f
+od19_partner_thai_fields,res.partner,Contact,f,f
+od19_payment_pull,od19.payment.pull.wizard,OD19 Payment Pull Wizard,t,f
+od19_payment_pull,od19.payment.pull.wizard.line,OD19 Payment Pull Wizard Line,t,f
+od19_product_return,od19.product.return,Product Return / RMA,f,f
+od19_product_return,od19.product.return.reject.wizard,Reject Product Return Wizard,t,f
+od19_project_analytic,account.analytic.account,Analytic Account,f,f
+od19_project_analytic,project.project,Project,f,f
+od19_project_document_sequence,hr.department,Department,f,f
+od19_project_document_sequence,project.project,Project,f,f
+od19_project_document_sequence,project.task,Task,f,f
+od19_project_document_sequence,res.users,User,f,f
+od19_project_enhanced,od19.project.pnl.report,Project P&L Report,t,f
+od19_project_enhanced,od19.project.pnl.report.line,Project P&L Report Line,t,f
+od19_project_enhanced,od19.project.risk.report,OD19 Project Risk Report,f,f
+od19_project_enhanced,od19.project.type,OD19 Project Type,f,f
+od19_project_enhanced,project.project,Project,f,f
+od19_project_enhanced,project.task,Task,f,f
+od19_project_timesheet_billing,account.analytic.line,Analytic Line,f,f
+od19_project_timesheet_billing,od19.timesheet.invoice.wizard,Invoice Timesheets (Timesheet → Invoice),t,f
+od19_project_timesheet_billing,project.project,Project,f,f
+od19_project_timesheet_billing,sale.order,Sales Order,f,f
+od19_purchase_document_sequence,hr.department,Department,f,f
+od19_purchase_document_sequence,purchase.order,Purchase Order,f,f
+od19_purchase_document_sequence,purchase.request,Purchase Request,f,f
+od19_purchase_jasper,po.purchase.request.form,Purchase Request Form,t,f
+od19_purchase_jasper,purchase.order.form,Purchase Order Form,t,f
+od19_purchase_jasper,purchase.order.outstanding.report,Purchase Order Outstanding By Period Report,t,f
+od19_purchase_jasper,purchase.order.period.report,Purchase Order By Period Report,t,f
+od19_purchase_jasper,received.purchase.order.period.report,Received Purchase Order By Period Report,t,f
+od19_purchase_jasper,requests.for.quotation.form,Requests for Quotation Form,t,f
+od19_purchase_procurement_core,purchase.order,Purchase Order,f,f
+od19_purchase_procurement_core,purchase.order.line,Purchase Order Line,f,f
+od19_purchase_procurement_core,purchase.requisition,Purchase Requisition,f,f
+od19_purchase_procurement_core,purchase.requisition.line,Purchase Requisition Line,f,f
+od19_purchase_procurement_core,res.company,Companies,f,f
+od19_purchase_request_extend,purchase.request,Purchase Request,f,f
+od19_purchase_request_extend,purchase.request.line,Purchase Request Line,f,f
+od19_purchase_revision,purchase.order,Purchase Order,f,f
+od19_purchase_terms,od19.purchase.term.template,Purchase Term Template,f,f
+od19_purchase_terms,purchase.order,Purchase Order,f,f
+od19_purchase_terms,purchase.order.line,Purchase Order Line,f,f
+od19_purchase_wizards,od19.purchase.create.vendor.bill,OD19 Purchase Create Vendor Bill Wizard,t,f
+od19_purchase_wizards,od19.purchase.trade.discount,OD19 Purchase Trade Discount Wizard,t,f
+od19_purchase_wizards,purchase.order,Purchase Order,f,f
+od19_purchase_wizards,purchase.request,Purchase Request,f,f
+od19_purchase_wizards,purchase.request.line,Purchase Request Line,f,f
+od19_purchase_wizards,purchase.request.line.make.purchase.order,Purchase Request Line Make Purchase Order,t,f
+od19_quality_control,od19.qc.inspection,QC Inspection,f,f
+od19_quality_control,od19.qc.inspection.line,QC Inspection Line,f,f
+od19_quality_control,stock.picking,Transfer,f,f
+od19_quotation_document_sequence,hr.department,Department,f,f
+od19_quotation_document_sequence,quotation.revision.parent,Quotation Revision Parent,f,f
+od19_quotation_document_sequence,sale.order,Sales Order,f,f
+od19_quotation_document_sequence,sale.order.revision.wizard,Sale Order Revision Wizard,t,f
+od19_recognition,od19.recognition,Employee Recognition (Kudos),f,f
+od19_recognition,od19.recognition.badge,Recognition Badge,f,f
+od19_reporting_jasper,ar.ap.aging.report,AR/AP Aging Report,t,f
+od19_reporting_jasper,ar.ap.card.report,AR/AP Card Report,t,f
+od19_reporting_jasper,asset.card.barcode.report,Asset Card Barcode Report,t,f
+od19_reporting_jasper,asset.card.form,Asset Card Form,t,f
+od19_reporting_jasper,asset.card.qrcode.report,Asset Card QRcode Report,t,f
+od19_reporting_jasper,asset.card.report,Asset Card Report,t,f
+od19_reporting_jasper,asset.depreciation.line.report,Asset Depreciation Line Report,t,f
+od19_reporting_jasper,asset.depreciation.report,Asset Depreciation Report,t,f
+od19_reporting_jasper,balance.sheet.report,Balance Sheet Report,t,f
+od19_reporting_jasper,billing.condition.report,Billing Condition Report,t,f
+od19_reporting_jasper,billing.form,Billing Form,t,f
+od19_reporting_jasper,book.value.report,Book Value Report,t,f
+od19_reporting_jasper,cheque.balance.report,Cheque Balance Report,t,f
+od19_reporting_jasper,credit.debit.note.report,Credit/Debit Note Report,t,f
+od19_reporting_jasper,credit.note.form,Credit Note Form,t,f
+od19_reporting_jasper,debit.note.form,Debit Note Form,t,f
+od19_reporting_jasper,dtr.adv.clear.form,Advance Clear Form,t,f
+od19_reporting_jasper,dtr.adv.request.at.date.report,Advance Request At Date Report,t,f
+od19_reporting_jasper,dtr.adv.request.condition.report,Advance Request Condition Report,t,f
+od19_reporting_jasper,dtr.adv.request.form,Advance Request Form,t,f
+od19_reporting_jasper,general.ledger.report,General Ledger Report,t,f
+od19_reporting_jasper,invoice.actual.due.date.report,Invoice Actual Due Date Report,t,f
+od19_reporting_jasper,invoice.condition.report,Invoice Condition Report,t,f
+od19_reporting_jasper,invoice.form,Customer Invoice Form,t,f
+od19_reporting_jasper,jasper.report.action,Jasper Report Action,f,f
+od19_reporting_jasper,jasper.report.template,Jasper Report Template,f,f
+od19_reporting_jasper,journal.voucher.form,Journal Voucher Form,t,f
+od19_reporting_jasper,od19.jasper.db,Jasper Reports - Database Connection,f,f
+od19_reporting_jasper,od19.jasper.report,Jasper Report Wizard,t,f
+od19_reporting_jasper,od19.jasper.sql.setup,Jasper Reports - PostgreSQL helpers,f,t
+od19_reporting_jasper,payment.down.payment.report,Payment DownPayment Report,t,f
+od19_reporting_jasper,payment.inbound.report,Payment Inbound Report,t,f
+od19_reporting_jasper,payment.outbound.report,Payment Outbound Report,t,f
+od19_reporting_jasper,petty.cash.payment.report,Petty Cash Payment Report,t,f
+od19_reporting_jasper,petty.cash.request.report,Petty Cash Request Report,t,f
+od19_reporting_jasper,pl.bs.report,Profit & Loss / Balance Sheet Report,t,f
+od19_reporting_jasper,prepayment.condition.report,Prepayment Condition Report,t,f
+od19_reporting_jasper,prepayment.form,Prepayment Form,t,f
+od19_reporting_jasper,profit.loss.report,Profit and Loss Report,t,f
+od19_reporting_jasper,purchase.tax.report,Purchase Tax Report,t,f
+od19_reporting_jasper,receipt.cash.form,Receipt Cash Form,t,f
+od19_reporting_jasper,receipt.form,Receipt Form,t,f
+od19_reporting_jasper,receipt.report,Receipt Report,t,f
+od19_reporting_jasper,report.od19_reporting_jasper.generic_report,OD19 Generic Report,f,t
+od19_reporting_jasper,sales.tax.report,Sales Tax Report,t,f
+od19_reporting_jasper,tax.invoice.report,Customer Invoice Report,t,f
+od19_reporting_jasper,trial.balance.report,Trial Balance Report,t,f
+od19_sale_jasper,first.sales.incoming.report,First Sales Incoming Report,t,f
+od19_sale_jasper,sale.invoice.values.report,Sale Invoice Values Report,t,f
+od19_sale_jasper,sale.order.form,Sale Order Form,t,f
+od19_sale_jasper,sale.order.outstanding.report,Sale Order Outstanding Report,t,f
+od19_sale_jasper,sale.order.proforma.form,Proforma Invoice Form,t,f
+od19_sale_jasper,sale.order.values.report,Sale Order Values Report,t,f
+od19_sale_jasper,sale.quotation.form,Quotation Form,t,f
+od19_sale_jasper,warranty.card.form,Warranty Card Form,t,f
+od19_sale_report_native,sale.order,Sales Order,f,f
+od19_sale_terms,od19.sale.term.template,Sale Term Template,f,f
+od19_sale_terms,sale.order,Sales Order,f,f
+od19_sale_wizards,account.move,Journal Entry,f,f
+od19_sale_wizards,od19.sale.change.delivery.date,Change Delivery Date / เปลี่ยนวันที่จัดส่ง,t,f
+od19_sale_wizards,purchase.order,Purchase Order,f,f
+od19_sale_wizards,sale.advance.payment.inv,Sales Advance Payment Invoice,t,f
+od19_sale_wizards,sale.order,Sales Order,f,f
+od19_sales_billing_evidence,od19.billing.evidence,Billing Evidence,f,f
+od19_sales_billing_evidence,od19.billing.evidence.type,Billing Evidence Type,f,f
+od19_sales_billing_evidence,sale.order,Sales Order,f,f
+od19_sales_confirm_stamp,hr.employee,Employee,f,f
+od19_sales_confirm_stamp,sale.order,Sales Order,f,f
+od19_sales_contract_core,account.move,Journal Entry,f,f
+od19_sales_contract_core,od19.contract.billing.line,Contract Billing Schedule Line,f,f
+od19_sales_contract_core,od19.contract.revenue.line,Contract Revenue Schedule Line,f,f
+od19_sales_contract_core,od19.sales.contract,Sales Master Contract,f,f
+od19_sales_contract_core,od19.sales.contract.activity,Sales Contract Activity,f,f
+od19_sales_contract_core,od19.sales.contract.amendment,Sales Contract Amendment,f,f
+od19_sales_contract_core,sale.order,Sales Order,f,f
+od19_sales_contract_core,sale.order.line,Sales Order Line,f,f
+od19_sales_currency_amount,sale.order,Sales Order,f,f
+od19_sales_customer_risk_gate,account.payment.term,Payment Terms,f,f
+od19_sales_customer_risk_gate,od19.credit.gate.event,OD19 Credit Gate Blocked Event,f,f
+od19_sales_customer_risk_gate,purchase.order,Purchase Order,f,f
+od19_sales_customer_risk_gate,res.company,Companies,f,f
+od19_sales_customer_risk_gate,res.config.settings,Config Settings,t,f
+od19_sales_customer_risk_gate,res.partner,Contact,f,f
+od19_sales_customer_risk_gate,sale.order,Sales Order,f,f
+od19_sales_oca_bridge_workflow,res.company,Companies,f,f
+od19_sales_oca_bridge_workflow,sale.order,Sales Order,f,f
+od19_sales_oca_bridge_workflow,tier.definition,Tier Definition,f,f
+od19_sales_project_context,od19.sale.order.pnl.analysis,Sale Order Cost & Profit Analysis,t,f
+od19_sales_project_context,od19.sale.project.quick.create,Quick Create Customer Project,t,f
+od19_sales_project_context,project.project,Project,f,f
+od19_sales_project_context,sale.order,Sales Order,f,f
+od19_sales_reporting,od19.sales.project.revenue.report,Sales Project Revenue Report,f,f
+od19_sales_reporting,od19.sales.repeat.business.report,Sales Repeat Business Report,f,f
+od19_sales_retention,account.move,Journal Entry,f,f
+od19_sales_retention,od19.contract.billing.line,Contract Billing Schedule Line,f,f
+od19_sales_retention,od19.sales.contract,Sales Master Contract,f,f
+od19_sales_retention,od19.sales.retention,Sales Retention (เงินประกันผลงาน),f,f
+od19_sales_services_jasper,claim.form,Claim Form,t,f
+od19_sales_services_jasper,claim.report,Claim Report,t,f
+od19_sales_services_jasper,distribute.order.form,Distribute Order Form,t,f
+od19_sales_services_jasper,product.return.form,Product Return Form,t,f
+od19_sales_services_jasper,product.return.report,Product Return Report,t,f
+od19_sales_services_jasper,sales.services.form,Sales Services Form,t,f
+od19_sales_services_jasper,sales.services.report,Sales Services Report,t,f
+od19_sales_stamp_report,od19.sales.stamp.report,Sales Stamp Date Analysis,f,f
+od19_sales_stamp_report,od19.sales.stamp.report.analysis,Sales Stamp Report Analysis Engine,f,t
+od19_sales_stamp_report,od19.sales.stamp.report.wizard,Sales Stamp Date Report Wizard,t,f
+od19_sales_stamp_report,report.od19_sales_stamp_report.sales_stamp_report_pdf,Sales Stamp Date Report (PDF),f,t
+od19_sales_stamp_report,report.od19_sales_stamp_report.sales_stamp_report_xlsx,Sales Stamp Date Report (XLSX),f,t
+od19_sc_core,od19.sc.design.token,Service Center — Design Token,f,f
+od19_sc_core,od19.sc.field.def,Service Center — Field Definition,f,f
+od19_sc_core,od19.sc.formula,Service Center — Formula / Rule,f,f
+od19_sc_core,od19.sc.integration.endpoint,Service Center — Integration Endpoint,f,f
+od19_sc_core,od19.sc.menu.node,Service Center — Menu Node,f,f
+od19_sc_core,od19.sc.revision,Service Center — Revision,f,f
+od19_sc_core,od19.sc.template,Service Center — Designed Template,f,f
+od19_sc_designer,od19.sc.designer,Service Center Designer (RPC bridge),t,f
+od19_sc_portal,od19.sc.portal.kpi,Service Center — Portal KPI Card,f,f
+od19_sc_portal,od19.sc.portal.page,Service Center — Portal Page,f,f
+od19_security_roles,hr.department,Department,f,f
+od19_security_roles,hr.employee,Employee,f,f
+od19_security_roles,res.users,User,f,f
+od19_service_card,od19.service.card,Service Card,f,f
+od19_service_card,product.template,Product,f,f
+od19_service_contract,contract.contract,Contract,f,f
+od19_service_contract,od19.service.card,Service Card,f,f
+od19_service_warranty,od19.warranty.claim,Warranty Claim / RMA,f,f
+od19_service_warranty,product.template,Product,f,f
+od19_service_warranty,repair.order,Repair Order,f,f
+od19_service_warranty,stock.lot,Lot/Serial,f,f
+od19_stock_fifo,od19.stock.bf.revaluation,BF Stock Revaluation Wizard,t,f
+od19_stock_fifo,od19.stock.fifo,FIFO Stock Valuation,f,f
+od19_stock_fifo,od19.stock.fifo.asof,FIFO Valuation As-Of Wizard,t,f
+od19_stock_fifo,od19.stock.fifo.asof.line,FIFO Valuation As-Of Line,t,f
+od19_stock_fifo,od19.stock.fifo.service,FIFO Stock Valuation Service,f,t
+od19_stock_fifo,res.company,Companies,f,f
+od19_stock_jasper,dead.stock.report,Dead Stock,t,f
+od19_stock_jasper,delivery.order.report,Delivery Order Report,t,f
+od19_stock_jasper,delivery.report,Delivery Order Form,t,f
+od19_stock_jasper,goods.issue.picking.report,Goods Issue Order Form,t,f
+od19_stock_jasper,internal.transfer.report,Internal Transfer Report,t,f
+od19_stock_jasper,inventory.move.aging.report,Product Move (Aging),t,f
+od19_stock_jasper,inventory.move.report,Product Moves,t,f
+od19_stock_jasper,inventory.move.special.report,Product Move (Special),t,f
+od19_stock_jasper,inventory.valuation.aging.report,Product Valuation (Aging),t,f
+od19_stock_jasper,inventory.valuation.report,Inventory Valuation,t,f
+od19_stock_jasper,inventory.valuation.special.report,Product Valuation (Special),t,f
+od19_stock_jasper,location.barcode.report,Location Barcode,t,f
+od19_stock_jasper,location.qrcode.report,Location QR Code,t,f
+od19_stock_jasper,picking.list.report,Picking List,t,f
+od19_stock_jasper,product.barcode.report,Product Barcode,t,f
+od19_stock_jasper,product.lot.barcode.report,LOT or S/N Barcode,t,f
+od19_stock_jasper,product.lot.qrcode.report,LOT or S/N QR Code,t,f
+od19_stock_jasper,product.qrcode.report,Product QR Code,t,f
+od19_stock_jasper,qc.inspection.report,QC Inspection,t,f
+od19_stock_jasper,receive.report,Receive Order Form,t,f
+od19_stock_jasper,return.report,Return Order Form,t,f
+od19_stock_jasper,stock.card.po.report,Stock Card (Purchase),t,f
+od19_stock_jasper,stock.card.po.return.report,Stock Card (Purchase Return),t,f
+od19_stock_jasper,stock.card.report,Stock Card,t,f
+od19_stock_jasper,stock.card.so.report,Stock Card (Sale),t,f
+od19_stock_jasper,stock.card.so.return.report,Stock Card (Sale Return),t,f
+od19_stock_jasper,stock.card.stock.moving.report,Stock Card (Stock Moving),t,f
+od19_stock_picking_features,od19.stock.picking.additional.line,Additional Print Line for Stock Picking,f,f
+od19_stock_picking_features,stock.picking,Transfer,f,f
+od19_stock_valuation_adjustment,od19.stock.valuation.adjustment,Stock Valuation Adjustment,f,f
+od19_stock_valuation_adjustment,od19.stock.valuation.adjustment.line,Stock Valuation Adjustment Audit Line,f,f
+od19_stock_valuation_adjustment,res.company,Companies,f,f
+od19_system_monitor,od19.health.ai.triage,การวินิจฉัยเหตุการณ์ด้วย AI (OD19),f,f
+od19_system_monitor,od19.health.capacity.wizard,พยากรณ์ความจุระบบ (OD19),t,f
+od19_system_monitor,od19.health.check,การตรวจสุขภาพระบบ (OD19),f,f
+od19_system_monitor,od19.health.incident,เหตุการณ์สุขภาพระบบ (OD19),f,f
+od19_system_monitor,od19.health.maintenance,หน้าต่างซ่อมบำรุง (OD19),f,f
+od19_system_monitor,od19.health.result,ผลการตรวจสุขภาพระบบ (OD19),f,f
+od19_system_monitor,od19.health.rule,เกณฑ์สุขภาพระบบ (OD19),f,f
+od19_system_monitor,od19.health.watchdog,ตัวเฝ้าชั้นนอก (OD19),f,f
+od19_system_monitor,res.config.settings,Config Settings,t,f
+od19_ta_asset,maintenance.equipment,Maintenance Equipment,f,f
+od19_ta_asset,od19.ta.plant,TA Plant / Site,f,f
+od19_ta_asset,od19.ta.tank,TA Tank,f,f
+od19_ta_asset,res.partner,Contact,f,f
+od19_ta_portal,od19.ta.plant,TA Plant / Site,f,f
+od19_ta_service,helpdesk.ticket,Helpdesk Ticket,f,f
+od19_ta_service,maintenance.equipment,Maintenance Equipment,f,f
+od19_ta_service,od19.ta.plant,TA Plant / Site,f,f
+od19_ta_service,od19.ta.tank,TA Tank,f,f
+od19_thai_localization_base,res.company,Companies,f,f
+od19_thai_localization_base,res.config.settings,Config Settings,t,f
+od19_thai_tax_reports,account.move,Journal Entry,f,f
+od19_thai_tax_reports,account.move.line,Journal Item,f,f
+od19_thai_tax_reports,account.tax,Tax,f,f
+od19_thai_tax_reports,account.withholding.tax,Account Withholding Tax,f,f
+od19_thai_tax_reports,od19.deferred.tax.line,TAS 12 Deferred Tax Line,f,f
+od19_thai_tax_reports,od19.deferred.tax.worksheet,TAS 12 Deferred Tax Worksheet,f,f
+od19_thai_tax_reports,od19.ewht.submission,e-Withholding Tax Submission,f,f
+od19_thai_tax_reports,od19.stamp.duty,Stamp Duty (รายการอากรแสตมป์),f,f
+od19_thai_tax_reports,od19.stamp.duty.rate,Stamp Duty Rate (บัญชีอัตราอากรแสตมป์),f,f
+od19_thai_tax_reports,report.od19_thai_tax_reports.npae_financial_statement,TFRS for NPAEs Financial Statement,f,t
+od19_thai_tax_reports,report.od19_thai_tax_reports.pnd3_register,PND3 (ภ.ง.ด.3) Register,f,t
+od19_thai_tax_reports,report.od19_thai_tax_reports.pnd50_register,PND50 (ภาษีเงินได้นิติบุคคล รายปี) Register,f,t
+od19_thai_tax_reports,report.od19_thai_tax_reports.pnd51_register,PND51 (ภาษีเงินได้นิติบุคคล ครึ่งปี) Register,f,t
+od19_thai_tax_reports,report.od19_thai_tax_reports.pnd53_register,PND53 (ภ.ง.ด.53) Register,f,t
+od19_thai_tax_reports,report.od19_thai_tax_reports.pnd54_register,PND54 (มาตรา 3 เตรส) Register,f,t
+od19_thai_tax_reports,report.od19_thai_tax_reports.pp30_register,PP30 (VAT Return) Register,f,t
+od19_thai_tax_reports,report.od19_thai_tax_reports.pp36_register,PP36 (VAT Self-Assessed) Register,f,t
+od19_thai_tax_reports,report.od19_thai_tax_reports.sbc3_register,SBC3 Financial Statement (DBD),f,t
+od19_thai_tax_reports,report.od19_thai_tax_reports.sbt_pp40_register,PP40 (Specific Business Tax) Register,f,t
+od19_thai_tax_reports,report.od19_thai_tax_reports.stamp_duty_register,Stamp Duty Register,f,t
+od19_thai_tax_reports,report.od19_thai_tax_reports.vat_purchase_register,VAT Purchase Register,f,t
+od19_thai_tax_reports,report.od19_thai_tax_reports.vat_sales_register,VAT Sales Register,f,t
+od19_thai_tax_reports,report.od19_thai_tax_reports.wht_register,WHT Register,f,t
+od19_thai_tax_reports,res.company,Companies,f,f
+od19_thai_tax_reports,res.config.settings,Config Settings,t,f
+od19_thai_tax_reports,thai.tax.report.wizard,Thai Tax Report Wizard,t,f
+od19_transportation,od19.transport.order,Transport Order,f,f
+od19_transportation,od19.transport.route,Transport Route,f,f
+od19_transportation,stock.picking,Transfer,f,f
+od19_transportation,tier.definition,Tier Definition,f,f
+od19_ui_defaults,ir.ui.menu,Menu,f,f
+od19_user_guide_tours,web_tour.tour,Tours,f,f
+od19_validation,od19.validation.mixin,OD19 Validation Helper,f,t
+od19_website,blog.blog,Blog,f,f
+od19_website,crm.lead,Lead,f,f
+od19_website,ir.http,HTTP Routing,f,t
+od19_website,od19.customer.notice,Customer Notice,f,f
+od19_website,od19.job.application,Job Application,f,f
+od19_website,od19.job.opening,Job Opening,f,f
+od19_website,res.company,Companies,f,f
+od19_website,website,Website,f,f
+od19_website,website.menu,Website Menu,f,f
+onboarding,onboarding.onboarding,Onboarding,f,f
+onboarding,onboarding.onboarding.step,Onboarding Step,f,f
+onboarding,onboarding.progress,Onboarding Progress Tracker,f,f
+onboarding,onboarding.progress.step,Onboarding Progress Step Tracker,f,f
+partner_autocomplete,iap.autocomplete.api,IAP Partner Autocomplete API,f,t
+partner_autocomplete,ir.http,HTTP Routing,f,t
+partner_autocomplete,res.company,Companies,f,f
+partner_autocomplete,res.config.settings,Config Settings,t,f
+partner_autocomplete,res.partner,Contact,f,f
+partner_statement,activity.statement.wizard,Activity Statement Wizard,t,f
+partner_statement,detailed.activity.statement.wizard,Detailed Activity Statement Wizard,t,f
+partner_statement,outstanding.statement.wizard,Outstanding Statement Wizard,t,f
+partner_statement,report.p_s.report_activity_statement_xlsx,Activity Statement XLSL Report,f,t
+partner_statement,report.p_s.report_detailed_activity_statement_xlsx,Detailed Activity Statement XLSL Report,f,t
+partner_statement,report.p_s.report_outstanding_statement_xlsx,Outstanding Statement XLSL Report,f,t
+partner_statement,report.p_s.report_statement_common_xlsx,Statement Common XLSX Report,f,t
+partner_statement,report.partner_statement.activity_statement,Partner Activity Statement,f,t
+partner_statement,report.partner_statement.detailed_activity_statement,Partner Detailed Activity Statement,f,t
+partner_statement,report.partner_statement.outstanding_statement,Partner Outstanding Statement,f,t
+partner_statement,res.config.settings,Config Settings,t,f
+partner_statement,statement.common,Statement Reports Common,f,t
+partner_statement,statement.common.wizard,Statement Reports Common Wizard,f,t
+payment,ir.http,HTTP Routing,f,t
+payment,payment.capture.wizard,Payment Capture Wizard,t,f
+payment,payment.link.wizard,Generate Sales Payment Link,t,f
+payment,payment.method,Payment Method,f,f
+payment,payment.provider,Payment Provider,f,f
+payment,payment.token,Payment Token,f,f
+payment,payment.transaction,Payment Transaction,f,f
+payment,res.company,Companies,f,f
+payment,res.config.settings,Config Settings,t,f
+payment,res.country,Country,f,f
+payment,res.partner,Contact,f,f
+payment_custom,payment.provider,Payment Provider,f,f
+payment_custom,payment.transaction,Payment Transaction,f,f
+phone_validation,base,Base,f,t
+phone_validation,mail.thread.phone,Phone Blacklist Mixin,f,t
+phone_validation,phone.blacklist,Phone Blacklist,f,f
+phone_validation,phone.blacklist.remove,Remove phone from blacklist,t,f
+phone_validation,res.partner,Contact,f,f
+phone_validation,res.users,User,f,f
+portal,ir.http,HTTP Routing,f,t
+portal,ir.qweb,Qweb,f,t
+portal,ir.ui.view,View,f,f
+portal,mail.message,Message,f,f
+portal,mail.thread,Email Thread,f,t
+portal,portal.mixin,Portal Mixin,f,t
+portal,portal.share,Portal Sharing,t,f
+portal,portal.wizard,Grant Portal Access,t,f
+portal,portal.wizard.user,Portal User Config,t,f
+portal,res.config.settings,Config Settings,t,f
+portal,res.partner,Contact,f,f
+portal,res.users.apikeys.description,API Key Description,t,f
+portal_rating,ir.http,HTTP Routing,f,t
+portal_rating,mail.message,Message,f,f
+portal_rating,rating.rating,Rating,f,f
+privacy_lookup,privacy.log,Privacy Log,f,f
+privacy_lookup,privacy.lookup.wizard,Privacy Lookup Wizard,t,f
+privacy_lookup,privacy.lookup.wizard.line,Privacy Lookup Wizard Line,t,f
+privacy_lookup,res.partner,Contact,f,f
+product,ir.attachment,Attachment,f,f
+product,product.attribute,Product Attribute,f,f
+product,product.attribute.custom.value,Product Attribute Custom Value,f,f
+product,product.attribute.value,Attribute Value,f,f
+product,product.catalog.mixin,Product Catalog Mixin,f,t
+product,product.category,Product Category,f,f
+product,product.combo,Product Combo,f,f
+product,product.combo.item,Product Combo Item,f,f
+product,product.document,Product Document,f,f
+product,product.label.layout,Choose the sheet layout to print the labels,t,f
+product,product.pricelist,Pricelist,f,f
+product,product.pricelist.item,Pricelist Rule,f,f
+product,product.product,Product Variant,f,f
+product,product.supplierinfo,Supplier Pricelist,f,f
+product,product.tag,Product Tag,f,f
+product,product.template,Product,f,f
+product,product.template.attribute.exclusion,Product Template Attribute Exclusion,f,f
+product,product.template.attribute.line,Product Template Attribute Line,f,f
+product,product.template.attribute.value,Product Template Attribute Value,f,f
+product,product.uom,Link between products and their UoMs,f,f
+product,report.product.report_pricelist,Pricelist Report,f,t
+product,report.product.report_producttemplatelabel2x7,Product Label Report 2x7,f,t
+product,report.product.report_producttemplatelabel4x12,Product Label Report 4x12,f,t
+product,report.product.report_producttemplatelabel4x12noprice,Product Label Report 4x12 No Price,f,t
+product,report.product.report_producttemplatelabel4x7,Product Label Report 4x7,f,t
+product,report.product.report_producttemplatelabel_dymo,Product Label Report,f,t
+product,res.company,Companies,f,f
+product,res.config.settings,Config Settings,t,f
+product,res.country.group,Country Group,f,f
+product,res.currency,Currency,f,f
+product,res.partner,Contact,f,f
+product,uom.uom,Product Unit of Measure,f,f
+product,update.product.attribute.value,Update product attribute value,t,f
+product_expiry,expiry.picking.confirmation,Confirm Expiry,t,f
+product_expiry,product.product,Product Variant,f,f
+product_expiry,product.template,Product,f,f
+product_expiry,report.stock.quantity,Stock Quantity Report,f,f
+product_expiry,res.config.settings,Config Settings,t,f
+product_expiry,stock.forecasted_product_product,Stock Replenishment Report,f,t
+product_expiry,stock.lot,Lot/Serial,f,f
+product_expiry,stock.move,Stock Move,f,f
+product_expiry,stock.move.line,Product Moves (Stock Move Line),f,f
+product_expiry,stock.picking,Transfer,f,f
+product_expiry,stock.quant,Quants,f,f
+product_expiry,stock.rule,Stock Rule,f,f
+product_set,product.set,Product set,f,f
+product_set,product.set.line,Product set line,f,f
+product_set,product.set.wizard,Transient base model to define custom wizards,t,f
+project,account.analytic.account,Analytic Account,f,f
+project,digest.digest,Digest,f,f
+project,ir.ui.menu,Menu,f,f
+project,mail.message,Message,f,f
+project,portal.share,Portal Sharing,t,f
+project,project.collaborator,Collaborators in project shared,f,f
+project,project.milestone,Project Milestone,f,f
+project,project.project,Project,f,f
+project,project.project.stage,Project Stage,f,f
+project,project.project.stage.delete.wizard,Project Stage Delete Wizard,t,f
+project,project.role,Project Role,f,f
+project,project.share.collaborator.wizard,Project Sharing Collaborator Wizard,t,f
+project,project.share.wizard,Project Sharing,t,f
+project,project.tags,Project Tags,f,f
+project,project.task,Task,f,f
+project,project.task.burndown.chart.report,Burndown Chart,f,t
+project,project.task.recurrence,Task Recurrence,f,f
+project,project.task.stage.personal,Personal Task Stage,f,f
+project,project.task.type,Task Stage,f,f
+project,project.task.type.delete.wizard,Project Task Stage Delete Wizard,t,f
+project,project.template.create.wizard,Project Template create Wizard,t,f
+project,project.template.role.to.users.map,Project role to users mapping,t,f
+project,project.update,Project Update,f,f
+project,report.project.task.user,Tasks Analysis,f,f
+project,res.config.settings,Config Settings,t,f
+project,res.partner,Contact,f,f
+project,res.users,User,f,f
+project,res.users.settings,User Settings,f,f
+project,task.share.wizard,Task Sharing,t,f
+project_account,project.project,Project,f,f
+project_hr_expense,hr.expense,Expense,f,f
+project_hr_expense,project.project,Project,f,f
+project_hr_skills,project.task,Task,f,f
+project_hr_skills,report.project.task.user,Tasks Analysis,f,f
+project_hr_skills,res.users,User,f,f
+project_purchase,project.project,Project,f,f
+project_purchase,purchase.order,Purchase Order,f,f
+project_purchase,purchase.order.line,Purchase Order Line,f,f
+project_purchase_stock,purchase.order,Purchase Order,f,f
+project_purchase_stock,stock.rule,Stock Rule,f,f
+project_sale_expense,account.move.line,Journal Item,f,f
+project_sale_expense,hr.expense,Expense,f,f
+project_sale_expense,project.project,Project,f,f
+project_sms,project.project,Project,f,f
+project_sms,project.project.stage,Project Stage,f,f
+project_sms,project.task,Task,f,f
+project_sms,project.task.type,Task Stage,f,f
+project_stock,project.project,Project,f,f
+project_stock,stock.picking,Transfer,f,f
+project_stock_account,account.analytic.applicability,Analytic Plan's Applicabilities,f,f
+project_stock_account,account.analytic.line,Analytic Line,f,f
+project_stock_account,project.project,Project,f,f
+project_stock_account,stock.move,Stock Move,f,f
+project_stock_account,stock.picking.type,Picking Type,f,f
+project_stock_landed_costs,stock.valuation.adjustment.lines,Valuation Adjustment Lines,f,f
+project_timesheet_holidays,account.analytic.line,Analytic Line,f,f
+project_timesheet_holidays,hr.employee,Employee,f,f
+project_timesheet_holidays,hr.leave,Time Off,f,f
+project_timesheet_holidays,project.task,Task,f,f
+project_timesheet_holidays,res.company,Companies,f,f
+project_timesheet_holidays,res.config.settings,Config Settings,t,f
+project_timesheet_holidays,resource.calendar.leaves,Resource Time Off Detail,f,f
+project_todo,mail.activity.todo.create,Create activity and todo at the same time,t,f
+project_todo,project.task,Task,f,f
+project_todo,res.users,User,f,f
+purchase,account.analytic.account,Analytic Account,f,f
+purchase,account.analytic.applicability,Analytic Plan's Applicabilities,f,f
+purchase,account.move,Journal Entry,f,f
+purchase,account.move.line,Journal Item,f,f
+purchase,account.tax,Tax,f,f
+purchase,bill.to.po.wizard,Bill to Purchase Order,t,f
+purchase,ir.actions.report,Report Action,f,f
+purchase,product.product,Product Variant,f,f
+purchase,product.supplierinfo,Supplier Pricelist,f,f
+purchase,product.template,Product,f,f
+purchase,purchase.bill.line.match,Purchase Line and Vendor Bill line matching view,f,f
+purchase,purchase.bill.union,Purchases & Bills Union,f,f
+purchase,purchase.order,Purchase Order,f,f
+purchase,purchase.order.line,Purchase Order Line,f,f
+purchase,purchase.report,Purchase Report,f,f
+purchase,res.company,Companies,f,f
+purchase,res.config.settings,Config Settings,t,f
+purchase,res.partner,Contact,f,f
+purchase_allowed_product,account.move,Journal Entry,f,f
+purchase_allowed_product,product.product,Product Variant,f,f
+purchase_allowed_product,product.supplierinfo,Supplier Pricelist,f,f
+purchase_allowed_product,purchase.order,Purchase Order,f,f
+purchase_allowed_product,res.partner,Contact,f,f
+purchase_allowed_product,supplied.product.mixin,Mixin for documents that want to restrict products,f,t
+purchase_edi_ubl_bis3,account.move,Journal Entry,f,f
+purchase_edi_ubl_bis3,purchase.edi.xml.ubl_bis3,Purchase UBL BIS Ordering 3.5,f,t
+purchase_edi_ubl_bis3,purchase.order,Purchase Order,f,f
+purchase_order_type,purchase.order,Purchase Order,f,f
+purchase_order_type,purchase.order.type,Type of purchase order,f,f
+purchase_order_type,res.partner,Contact,f,f
+purchase_repair,purchase.order,Purchase Order,f,f
+purchase_repair,repair.order,Repair Order,f,f
+purchase_request,product.template,Product,f,f
+purchase_request,purchase.order,Purchase Order,f,f
+purchase_request,purchase.order.line,Purchase Order Line,f,f
+purchase_request,purchase.request,Purchase Request,f,f
+purchase_request,purchase.request.allocation,Purchase Request Allocation,f,f
+purchase_request,purchase.request.line,Purchase Request Line,f,f
+purchase_request,purchase.request.line.make.purchase.order,Purchase Request Line Make Purchase Order,t,f
+purchase_request,purchase.request.line.make.purchase.order.item,Purchase Request Line Make Purchase Order Item,t,f
+purchase_request,stock.move,Stock Move,f,f
+purchase_request,stock.move.line,Product Moves (Stock Move Line),f,f
+purchase_request,stock.rule,Stock Rule,f,f
+purchase_request,stock.warehouse.orderpoint,Minimum Inventory Rule,f,f
+purchase_request_tier_validation,purchase.request,Purchase Request,f,f
+purchase_request_tier_validation,tier.definition,Tier Definition,f,f
+purchase_requisition,product.product,Product Variant,f,f
+purchase_requisition,product.supplierinfo,Supplier Pricelist,f,f
+purchase_requisition,purchase.order,Purchase Order,f,f
+purchase_requisition,purchase.order.group,Technical model to group PO for call to tenders,f,f
+purchase_requisition,purchase.order.line,Purchase Order Line,f,f
+purchase_requisition,purchase.requisition,Purchase Requisition,f,f
+purchase_requisition,purchase.requisition.alternative.warning,Wizard in case PO still has open alternative requests for quotation,t,f
+purchase_requisition,purchase.requisition.create.alternative,Wizard to preset values for alternative PO,t,f
+purchase_requisition,purchase.requisition.line,Purchase Requisition Line,f,f
+purchase_requisition,res.config.settings,Config Settings,t,f
+purchase_requisition_sale,purchase.requisition.create.alternative,Wizard to preset values for alternative PO,t,f
+purchase_requisition_stock,purchase.order,Purchase Order,f,f
+purchase_requisition_stock,purchase.order.line,Purchase Order Line,f,f
+purchase_requisition_stock,purchase.requisition,Purchase Requisition,f,f
+purchase_requisition_stock,purchase.requisition.create.alternative,Wizard to preset values for alternative PO,t,f
+purchase_requisition_stock,purchase.requisition.line,Purchase Requisition Line,f,f
+purchase_requisition_stock,stock.move,Stock Move,f,f
+purchase_requisition_stock,stock.rule,Stock Rule,f,f
+purchase_stock,account.move,Journal Entry,f,f
+purchase_stock,account.move.line,Journal Item,f,f
+purchase_stock,product.product,Product Variant,f,f
+purchase_stock,product.replenish,Product Replenish,t,f
+purchase_stock,product.supplierinfo,Supplier Pricelist,f,f
+purchase_stock,product.template,Product,f,f
+purchase_stock,purchase.order,Purchase Order,f,f
+purchase_stock,purchase.order.line,Purchase Order Line,f,f
+purchase_stock,purchase.report,Purchase Report,f,f
+purchase_stock,report.stock.report_stock_rule,Stock rule report,f,t
+purchase_stock,res.company,Companies,f,f
+purchase_stock,res.config.settings,Config Settings,t,f
+purchase_stock,res.partner,Contact,f,f
+purchase_stock,stock.forecasted_product_product,Stock Replenishment Report,f,t
+purchase_stock,stock.lot,Lot/Serial,f,f
+purchase_stock,stock.move,Stock Move,f,f
+purchase_stock,stock.picking,Transfer,f,f
+purchase_stock,stock.reference,Reference between stock documents,f,f
+purchase_stock,stock.replenish.mixin,Product Replenish Mixin,f,t
+purchase_stock,stock.replenishment.info,Stock supplier replenishment information,t,f
+purchase_stock,stock.replenishment.option,Stock warehouse replenishment option,t,f
+purchase_stock,stock.return.picking,Return Picking,t,f
+purchase_stock,stock.route,Inventory Routes,f,f
+purchase_stock,stock.rule,Stock Rule,f,f
+purchase_stock,stock.warehouse,Warehouse,f,f
+purchase_stock,stock.warehouse.orderpoint,Minimum Inventory Rule,f,f
+purchase_stock,vendor.delay.report,Vendor Delay Report,f,f
+rating,mail.message,Message,f,f
+rating,mail.thread,Email Thread,f,t
+rating,rating.mixin,Rating Mixin,f,t
+rating,rating.parent.mixin,Rating Parent Mixin,f,t
+rating,rating.rating,Rating,f,f
+repair,account.move.line,Journal Item,f,f
+repair,product.product,Product Variant,f,f
+repair,product.template,Product,f,f
+repair,repair.order,Repair Order,f,f
+repair,repair.tags,Repair Tags,f,f
+repair,sale.order,Sales Order,f,f
+repair,sale.order.line,Sales Order Line,f,f
+repair,stock.forecasted_product_product,Stock Replenishment Report,f,t
+repair,stock.lot,Lot/Serial,f,f
+repair,stock.move,Stock Move,f,f
+repair,stock.move.line,Product Moves (Stock Move Line),f,f
+repair,stock.picking,Transfer,f,f
+repair,stock.picking.type,Picking Type,f,f
+repair,stock.traceability.report,Traceability Report,t,f
+repair,stock.warehouse,Warehouse,f,f
+repair,stock.warn.insufficient.qty.repair,Warn Insufficient Repair Quantity,t,f
+report_py3o,ir.actions.report,Report Action,f,f
+report_py3o,py3o.report,Report Py30,t,f
+report_py3o,py3o.template,Py3o template,f,f
+report_wkhtmltopdf_param,ir.actions.report,Report Action,f,f
+report_wkhtmltopdf_param,report.paperformat,Paper Format Config,f,f
+report_wkhtmltopdf_param,report.paperformat.parameter,wkhtmltopdf parameters,f,f
+report_xlsx,ir.actions.report,Report Action,f,f
+report_xlsx,report.report_xlsx.abstract,Abstract XLSX Report,f,t
+report_xlsx,report.report_xlsx.partner_xlsx,Partner XLSX Report,f,t
+report_xlsx_helper,ir.actions.report,Report Action,f,f
+report_xlsx_helper,report.report_xlsx.abstract,Abstract XLSX Report,f,t
+report_xlsx_helper,report.report_xlsx_helper.test_partner_xlsx,Test Partner XLSX Report,f,t
+report_xml,ir.actions.report,Report Action,f,f
+report_xml,report.report_xml.abstract,Abstract XML Report,f,t
+resource,res.company,Companies,f,f
+resource,res.users,User,f,f
+resource,resource.calendar,Resource Working Time,f,f
+resource,resource.calendar.attendance,Work Detail,f,f
+resource,resource.calendar.leaves,Resource Time Off Detail,f,f
+resource,resource.mixin,Resource Mixin,f,t
+resource,resource.resource,Resources,f,f
+resource_mail,resource.resource,Resources,f,f
+sale,account.analytic.applicability,Analytic Plan's Applicabilities,f,f
+sale,account.analytic.line,Analytic Line,f,f
+sale,account.chart.template,Account Chart Template,f,t
+sale,account.invoice.report,Invoices Statistics,f,f
+sale,account.move,Journal Entry,f,f
+sale,account.move.line,Journal Item,f,f
+sale,base.document.layout,Company Document Layout,t,f
+sale,crm.team,Sales Team,f,f
+sale,ir.actions.report,Report Action,f,f
+sale,ir.config_parameter,System Parameter,f,f
+sale,payment.link.wizard,Generate Sales Payment Link,t,f
+sale,payment.provider,Payment Provider,f,f
+sale,payment.transaction,Payment Transaction,f,f
+sale,product.attribute.custom.value,Product Attribute Custom Value,f,f
+sale,product.document,Product Document,f,f
+sale,product.pricelist.item,Pricelist Rule,f,f
+sale,product.product,Product Variant,f,f
+sale,product.template,Product,f,f
+sale,res.company,Companies,f,f
+sale,res.config.settings,Config Settings,t,f
+sale,res.partner,Contact,f,f
+sale,sale.advance.payment.inv,Sales Advance Payment Invoice,t,f
+sale,sale.mass.cancel.orders,Cancel multiple quotations,t,f
+sale,sale.order,Sales Order,f,f
+sale,sale.order.discount,Discount Wizard,t,f
+sale,sale.order.line,Sales Order Line,f,f
+sale,sale.report,Sales Analysis Report,f,f
+sale,utm.campaign,UTM Campaign,f,f
+sale_analytic_tag,sale.order.line,Sales Order Line,f,f
+sale_automatic_workflow,account.move,Journal Entry,f,f
+sale_automatic_workflow,automatic.workflow.job,"Scheduler that will play automatically the validation of invoices, pickings...",f,f
+sale_automatic_workflow,sale.order,Sales Order,f,f
+sale_automatic_workflow,sale.workflow.process,Sale Workflow Process,f,f
+sale_blanket_order,res.config.settings,Config Settings,t,f
+sale_blanket_order,sale.blanket.order,Blanket Order,f,f
+sale_blanket_order,sale.blanket.order.line,Blanket Order Line,f,f
+sale_blanket_order,sale.blanket.order.wizard,Blanket order wizard,t,f
+sale_blanket_order,sale.blanket.order.wizard.line,Blanket order wizard line,t,f
+sale_blanket_order,sale.order,Sales Order,f,f
+sale_blanket_order,sale.order.line,Sales Order Line,f,f
+sale_cancel_reason,sale.mass.cancel.orders,Cancel multiple quotations,t,f
+sale_cancel_reason,sale.order,Sales Order,f,f
+sale_cancel_reason,sale.order.cancel.reason,Sale Order Cancel Reason,f,f
+sale_cancel_reason,sale.order.cancel.wizard,Sale Order Cancel Wizard,t,f
+sale_company_currency,sale.order,Sales Order,f,f
+sale_delivery_state,res.company,Companies,f,f
+sale_delivery_state,res.config.settings,Config Settings,t,f
+sale_delivery_state,sale.order,Sales Order,f,f
+sale_delivery_state,sale.order.line,Sales Order Line,f,f
+sale_edi_ubl,product.product,Product Variant,f,f
+sale_edi_ubl,sale.edi.xml.ubl_bis3,Sale BIS Ordering 3.5,f,t
+sale_edi_ubl,sale.order,Sales Order,f,f
+sale_exception,exception.rule,Exception Rule,f,f
+sale_exception,res.company,Companies,f,f
+sale_exception,res.config.settings,Config Settings,t,f
+sale_exception,sale.exception.confirm,Sale exception confirm wizard,t,f
+sale_exception,sale.order,Sales Order,f,f
+sale_exception,sale.order.line,Sales Order Line,f,f
+sale_expense,account.move,Journal Entry,f,f
+sale_expense,account.move.line,Journal Item,f,f
+sale_expense,hr.expense,Expense,f,f
+sale_expense,hr.expense.split,Expense Split,t,f
+sale_expense,product.template,Product,f,f
+sale_expense,sale.order,Sales Order,f,f
+sale_expense,sale.order.line,Sales Order Line,f,f
+sale_management,digest.digest,Digest,f,f
+sale_management,res.company,Companies,f,f
+sale_management,res.config.settings,Config Settings,t,f
+sale_management,sale.order,Sales Order,f,f
+sale_management,sale.order.line,Sales Order Line,f,f
+sale_management,sale.order.template,Quotation Template,f,f
+sale_management,sale.order.template.line,Quotation Template Line,f,f
+sale_order_revision,sale.order,Sales Order,f,f
+sale_order_type,account.invoice.report,Invoices Statistics,f,f
+sale_order_type,account.move,Journal Entry,f,f
+sale_order_type,res.company,Companies,f,f
+sale_order_type,res.config.settings,Config Settings,t,f
+sale_order_type,res.currency,Currency,f,f
+sale_order_type,res.partner,Contact,f,f
+sale_order_type,sale.advance.payment.inv,Sales Advance Payment Invoice,t,f
+sale_order_type,sale.order,Sales Order,f,f
+sale_order_type,sale.order.line,Sales Order Line,f,f
+sale_order_type,sale.order.type,Type of sale order,f,f
+sale_order_type,sale.report,Sales Analysis Report,f,f
+sale_pdf_quote_builder,ir.actions.report,Report Action,f,f
+sale_pdf_quote_builder,product.document,Product Document,f,f
+sale_pdf_quote_builder,quotation.document,Quotation's Headers & Footers,f,f
+sale_pdf_quote_builder,sale.order,Sales Order,f,f
+sale_pdf_quote_builder,sale.order.line,Sales Order Line,f,f
+sale_pdf_quote_builder,sale.order.template,Quotation Template,f,f
+sale_pdf_quote_builder,sale.pdf.form.field,Form fields of inside quotation documents.,f,f
+sale_product_set,product.set.line,Product set line,f,f
+sale_product_set,res.config.settings,Config Settings,t,f
+sale_product_set,res.partner,Contact,f,f
+sale_product_set,sale.product.set.wizard,Wizard model to add product set into a quotation,t,f
+sale_project,account.move,Journal Entry,f,f
+sale_project,account.move.line,Journal Item,f,f
+sale_project,product.product,Product Variant,f,f
+sale_project,product.template,Product,f,f
+sale_project,project.milestone,Project Milestone,f,f
+sale_project,project.project,Project,f,f
+sale_project,project.task,Task,f,f
+sale_project,project.task.recurrence,Task Recurrence,f,f
+sale_project,project.task.type,Task Stage,f,f
+sale_project,project.template.create.wizard,Project Template create Wizard,t,f
+sale_project,project.update,Project Update,f,f
+sale_project,report.project.task.user,Tasks Analysis,f,f
+sale_project,sale.order,Sales Order,f,f
+sale_project,sale.order.line,Sales Order Line,f,f
+sale_project,sale.order.template.line,Quotation Template Line,f,f
+sale_project,sale.report,Sales Analysis Report,f,f
+sale_project_stock,project.project,Project,f,f
+sale_project_stock,sale.order.line,Sales Order Line,f,f
+sale_project_stock,stock.move,Stock Move,f,f
+sale_project_stock,stock.picking,Transfer,f,f
+sale_project_stock_account,stock.move,Stock Move,f,f
+sale_purchase,product.template,Product,f,f
+sale_purchase,purchase.order,Purchase Order,f,f
+sale_purchase,purchase.order.line,Purchase Order Line,f,f
+sale_purchase,sale.order,Sales Order,f,f
+sale_purchase,sale.order.line,Sales Order Line,f,f
+sale_purchase_project,sale.order.line,Sales Order Line,f,f
+sale_purchase_stock,purchase.order,Purchase Order,f,f
+sale_purchase_stock,purchase.order.line,Purchase Order Line,f,f
+sale_purchase_stock,sale.order,Sales Order,f,f
+sale_purchase_stock,stock.move,Stock Move,f,f
+sale_purchase_stock,stock.rule,Stock Rule,f,f
+sale_service,sale.order.line,Sales Order Line,f,f
+sale_stock,account.accrued.orders.wizard,Accrued Orders Wizard,t,f
+sale_stock,account.move,Journal Entry,f,f
+sale_stock,account.move.line,Journal Item,f,f
+sale_stock,product.template,Product,f,f
+sale_stock,report.stock.report_stock_rule,Stock rule report,f,t
+sale_stock,res.company,Companies,f,f
+sale_stock,res.config.settings,Config Settings,t,f
+sale_stock,res.users,User,f,f
+sale_stock,sale.order,Sales Order,f,f
+sale_stock,sale.order.line,Sales Order Line,f,f
+sale_stock,sale.report,Sales Analysis Report,f,f
+sale_stock,stock.forecasted_product_product,Stock Replenishment Report,f,t
+sale_stock,stock.lot,Lot/Serial,f,f
+sale_stock,stock.move,Stock Move,f,f
+sale_stock,stock.move.line,Product Moves (Stock Move Line),f,f
+sale_stock,stock.picking,Transfer,f,f
+sale_stock,stock.reference,Reference between stock documents,f,f
+sale_stock,stock.return.picking,Return Picking,t,f
+sale_stock,stock.route,Inventory Routes,f,f
+sale_stock,stock.rule,Stock Rule,f,f
+sale_stock,stock.rules.report,Stock Rules report,t,f
+sale_stock_delivery_state,sale.order,Sales Order,f,f
+sale_stock_picking_blocking,account.payment.term,Payment Terms,f,f
+sale_stock_picking_blocking,res.partner,Contact,f,f
+sale_stock_picking_blocking,sale.delivery.block.reason,Sale Delivery Block Reason,f,f
+sale_stock_picking_blocking,sale.order,Sales Order,f,f
+sale_stock_picking_blocking,sale.order.line,Sales Order Line,f,f
+sale_stock_product_expiry,sale.order.line,Sales Order Line,f,f
+sale_timesheet,account.analytic.line,Analytic Line,f,f
+sale_timesheet,account.move,Journal Entry,f,f
+sale_timesheet,account.move.line,Journal Item,f,f
+sale_timesheet,account.move.reversal,Account Move Reversal,t,f
+sale_timesheet,hr.employee,Employee,f,f
+sale_timesheet,product.product,Product Variant,f,f
+sale_timesheet,product.template,Product,f,f
+sale_timesheet,project.project,Project,f,f
+sale_timesheet,project.sale.line.employee.map,"Project Sales line, employee mapping",f,f
+sale_timesheet,project.task,Task,f,f
+sale_timesheet,report.project.task.user,Tasks Analysis,f,f
+sale_timesheet,res.config.settings,Config Settings,t,f
+sale_timesheet,sale.advance.payment.inv,Sales Advance Payment Invoice,t,f
+sale_timesheet,sale.order,Sales Order,f,f
+sale_timesheet,sale.order.line,Sales Order Line,f,f
+sale_timesheet,timesheets.analysis.report,Timesheets Analysis Report,f,f
+sales_team,crm.tag,CRM Tag,f,f
+sales_team,crm.team,Sales Team,f,f
+sales_team,crm.team.member,Sales Team Member,f,f
+sales_team,res.users,User,f,f
+scheduler_error_mailer,ir.cron,Scheduled Actions,f,f
+server_action_mass_edit,ir.actions.server,Server Action,f,f
+server_action_mass_edit,ir.actions.server.mass.edit.line,Server Actions Mass Edit Lines,f,f
+server_action_mass_edit,ir.ui.view,View,f,f
+server_action_mass_edit,mass.editing.wizard,Wizard for mass edition,t,f
+server_environment,server.config,Display server configuration,t,f
+server_environment,server.env.mixin,Mixin to add server environment in existing models,f,t
+server_environment,server.env.techname.mixin,Server environment technical name,f,t
+sms,base,Base,f,t
+sms,iap.account,IAP Account,f,f
+sms,ir.actions.server,Server Action,f,f
+sms,ir.model,Models,f,f
+sms,mail.followers,Document Followers,f,f
+sms,mail.message,Message,f,f
+sms,mail.notification,Message Notifications,f,f
+sms,mail.thread,Email Thread,f,t
+sms,res.company,Companies,f,f
+sms,sms.account.code,SMS Account Verification Code Wizard,t,f
+sms,sms.account.phone,SMS Account Registration Phone Number Wizard,t,f
+sms,sms.account.sender,SMS Account Sender Name Wizard,t,f
+sms,sms.composer,Send SMS Wizard,t,f
+sms,sms.sms,Outgoing SMS,f,f
+sms,sms.template,SMS Templates,f,f
+sms,sms.template.preview,SMS Template Preview,t,f
+sms,sms.template.reset,SMS Template Reset,t,f
+sms,sms.tracker,Link SMS to mailing/sms tracking models,f,f
+snailmail,ir.actions.report,Report Action,f,f
+snailmail,mail.message,Message,f,f
+snailmail,mail.notification,Message Notifications,f,f
+snailmail,mail.thread,Email Thread,f,t
+snailmail,res.company,Companies,f,f
+snailmail,res.config.settings,Config Settings,t,f
+snailmail,res.partner,Contact,f,f
+snailmail,snailmail.letter,Snailmail Letter,f,f
+snailmail_account,account.move,Journal Entry,f,f
+snailmail_account,account.move.send,Account Move Send,f,t
+snailmail_account,account.move.send.batch.wizard,Account Move Send Batch Wizard,t,f
+snailmail_account,res.partner,Contact,f,f
+social_media,res.company,Companies,f,f
+spreadsheet,ir.http,HTTP Routing,f,t
+spreadsheet,ir.model,Models,f,f
+spreadsheet,res.currency,Currency,f,f
+spreadsheet,res.currency.rate,Currency Rate,f,f
+spreadsheet,res.lang,Languages,f,f
+spreadsheet,spreadsheet.mixin,Spreadsheet mixin,f,t
+spreadsheet_account,account.account,Account,f,f
+spreadsheet_account,res.company,Companies,f,f
+spreadsheet_dashboard,spreadsheet.dashboard,Spreadsheet Dashboard,f,f
+spreadsheet_dashboard,spreadsheet.dashboard.group,Group of dashboards,f,f
+spreadsheet_dashboard,spreadsheet.dashboard.share,Copy of a shared dashboard,f,f
+sql_request_abstract,sql.request.mixin,SQL Request Mixin,f,t
+stock,barcode.rule,Barcode Rule,f,f
+stock,ir.actions.report,Report Action,f,f
+stock,lot.label.layout,Choose the sheet layout to print lot labels,t,f
+stock,picking.label.type,Choose whether to print product or lot/sn labels,t,f
+stock,product.catalog.mixin,Product Catalog Mixin,f,t
+stock,product.category,Product Category,f,f
+stock,product.label.layout,Choose the sheet layout to print the labels,t,f
+stock,product.product,Product Variant,f,f
+stock,product.removal,Removal Strategy,f,f
+stock,product.replenish,Product Replenish,t,f
+stock,product.template,Product,f,f
+stock,report.stock.label_lot_template_view,Lot Label Report,f,t
+stock,report.stock.label_product_product_view,Product Label Report,f,t
+stock,report.stock.quantity,Stock Quantity Report,f,f
+stock,report.stock.report_reception,Stock Reception Report,f,t
+stock,report.stock.report_stock_rule,Stock rule report,f,t
+stock,res.company,Companies,f,f
+stock,res.config.settings,Config Settings,t,f
+stock,res.partner,Contact,f,f
+stock,res.users,User,f,f
+stock,stock.backorder.confirmation,Backorder Confirmation,t,f
+stock,stock.backorder.confirmation.line,Backorder Confirmation Line,t,f
+stock,stock.forecasted_product_product,Stock Replenishment Report,f,t
+stock,stock.forecasted_product_template,Stock Replenishment Report,f,t
+stock,stock.inventory.adjustment.name,Inventory Adjustment Reference / Reason,t,f
+stock,stock.inventory.conflict,Conflict in Inventory,t,f
+stock,stock.inventory.warning,Inventory Adjustment Warning,t,f
+stock,stock.location,Inventory Locations,f,f
+stock,stock.lot,Lot/Serial,f,f
+stock,stock.move,Stock Move,f,f
+stock,stock.move.line,Product Moves (Stock Move Line),f,f
+stock,stock.orderpoint.snooze,Snooze Orderpoint,t,f
+stock,stock.package,Package,f,f
+stock,stock.package.destination,Stock Package Destination,t,f
+stock,stock.package.history,Stock Package History,f,f
+stock,stock.package.type,Stock package type,f,f
+stock,stock.picking,Transfer,f,f
+stock,stock.picking.type,Picking Type,f,f
+stock,stock.put.in.pack,Put In Pack Wizard,t,f
+stock,stock.putaway.rule,Putaway Rule,f,f
+stock,stock.quant,Quants,f,f
+stock,stock.quant.relocate,Stock Quantity Relocation,t,f
+stock,stock.quantity.history,Stock Quantity History,t,f
+stock,stock.reference,Reference between stock documents,f,f
+stock,stock.replenish.mixin,Product Replenish Mixin,f,t
+stock,stock.replenishment.info,Stock supplier replenishment information,t,f
+stock,stock.replenishment.option,Stock warehouse replenishment option,t,f
+stock,stock.request.count,Stock Request an Inventory Count,t,f
+stock,stock.return.picking,Return Picking,t,f
+stock,stock.return.picking.line,Return Picking Line,t,f
+stock,stock.route,Inventory Routes,f,f
+stock,stock.rule,Stock Rule,f,f
+stock,stock.rules.report,Stock Rules report,t,f
+stock,stock.scrap,Scrap,f,f
+stock,stock.scrap.reason.tag,Scrap Reason Tag,f,f
+stock,stock.storage.category,Storage Category,f,f
+stock,stock.storage.category.capacity,Storage Category Capacity,f,f
+stock,stock.traceability.report,Traceability Report,t,f
+stock,stock.warehouse,Warehouse,f,f
+stock,stock.warehouse.orderpoint,Minimum Inventory Rule,f,f
+stock,stock.warn.insufficient.qty,Warn Insufficient Quantity,f,t
+stock,stock.warn.insufficient.qty.scrap,Warn Insufficient Scrap Quantity,t,f
+stock,uom.uom,Product Unit of Measure,f,f
+stock_account,account.account,Account,f,f
+stock_account,account.analytic.account,Analytic Account,f,f
+stock_account,account.analytic.plan,Analytic Plans,f,f
+stock_account,account.chart.template,Account Chart Template,f,t
+stock_account,account.move,Journal Entry,f,f
+stock_account,account.move.line,Journal Item,f,f
+stock_account,product.category,Product Category,f,f
+stock_account,product.product,Product Variant,f,f
+stock_account,product.template,Product,f,f
+stock_account,product.value,Product Value,f,f
+stock_account,res.company,Companies,f,f
+stock_account,res.config.settings,Config Settings,t,f
+stock_account,stock.avco.report,Stock AVCO Justifier,f,t
+stock_account,stock.forecasted_product_product,Stock Replenishment Report,f,t
+stock_account,stock.inventory.adjustment.name,Inventory Adjustment Reference / Reason,t,f
+stock_account,stock.location,Inventory Locations,f,f
+stock_account,stock.lot,Lot/Serial,f,f
+stock_account,stock.move,Stock Move,f,f
+stock_account,stock.move.line,Product Moves (Stock Move Line),f,f
+stock_account,stock.picking,Transfer,f,f
+stock_account,stock.picking.type,Picking Type,f,f
+stock_account,stock.quant,Quants,f,f
+stock_account,stock.return.picking.line,Return Picking Line,t,f
+stock_account,stock_account.stock.valuation.report,Stock Valuation,f,t
+stock_delivery,choose.delivery.carrier,Delivery Carrier Selection Wizard,t,f
+stock_delivery,delivery.carrier,Shipping Methods,f,f
+stock_delivery,product.template,Product,f,f
+stock_delivery,sale.order,Sales Order,f,f
+stock_delivery,sale.order.line,Sales Order Line,f,f
+stock_delivery,stock.move,Stock Move,f,f
+stock_delivery,stock.move.line,Product Moves (Stock Move Line),f,f
+stock_delivery,stock.package,Package,f,f
+stock_delivery,stock.package.type,Stock package type,f,f
+stock_delivery,stock.picking,Transfer,f,f
+stock_delivery,stock.put.in.pack,Put In Pack Wizard,t,f
+stock_delivery,stock.return.picking,Return Picking,t,f
+stock_delivery,stock.route,Inventory Routes,f,f
+stock_landed_costs,account.move,Journal Entry,f,f
+stock_landed_costs,account.move.line,Journal Item,f,f
+stock_landed_costs,product.template,Product,f,f
+stock_landed_costs,purchase.order.line,Purchase Order Line,f,f
+stock_landed_costs,res.company,Companies,f,f
+stock_landed_costs,res.config.settings,Config Settings,t,f
+stock_landed_costs,stock.landed.cost,Stock Landed Cost,f,f
+stock_landed_costs,stock.landed.cost.lines,Stock Landed Cost Line,f,f
+stock_landed_costs,stock.move,Stock Move,f,f
+stock_landed_costs,stock.valuation.adjustment.lines,Valuation Adjustment Lines,f,f
+stock_maintenance,maintenance.equipment,Maintenance Equipment,f,f
+stock_maintenance,stock.location,Inventory Locations,f,f
+stock_request,res.company,Companies,f,f
+stock_request,res.config.settings,Config Settings,t,f
+stock_request,stock.location,Inventory Locations,f,f
+stock_request,stock.move,Stock Move,f,f
+stock_request,stock.move.line,Product Moves (Stock Move Line),f,f
+stock_request,stock.picking,Transfer,f,f
+stock_request,stock.request,Stock Request,f,f
+stock_request,stock.request.abstract,Stock Request Template,f,t
+stock_request,stock.request.allocation,Stock Request Allocation,f,f
+stock_request,stock.request.order,Stock Request Order,f,f
+stock_request,stock.route,Inventory Routes,f,f
+stock_request,stock.rule,Stock Rule,f,f
+stock_request,stock.warehouse,Warehouse,f,f
+stock_request_purchase,purchase.order,Purchase Order,f,f
+stock_request_purchase,purchase.order.line,Purchase Order Line,f,f
+stock_request_purchase,stock.request,Stock Request,f,f
+stock_request_purchase,stock.request.order,Stock Request Order,f,f
+stock_request_purchase,stock.rule,Stock Rule,f,f
+stock_sms,confirm.stock.sms,Confirm Stock SMS,t,f
+stock_sms,res.company,Companies,f,f
+stock_sms,res.config.settings,Config Settings,t,f
+stock_sms,stock.picking,Transfer,f,f
+uom,uom.uom,Product Unit of Measure,f,f
+utm,ir.http,HTTP Routing,f,t
+utm,utm.campaign,UTM Campaign,f,f
+utm,utm.medium,UTM Medium,f,f
+utm,utm.mixin,UTM Mixin,f,t
+utm,utm.source,UTM Source,f,f
+utm,utm.source.mixin,UTM Source Mixin,f,t
+utm,utm.stage,Campaign Stage,f,f
+utm,utm.tag,UTM Tag,f,f
+web,base,Base,f,t
+web,base.document.layout,Company Document Layout,t,f
+web,ir.http,HTTP Routing,f,t
+web,ir.model,Models,f,f
+web,ir.qweb.field.image,Qweb Field Image,f,t
+web,ir.qweb.field.image_url,Qweb Field Image,f,t
+web,ir.ui.menu,Menu,f,f
+web,ir.ui.view,View,f,f
+web,properties.base.definition,Properties Base Definition,f,f
+web,res.company,Companies,f,f
+web,res.config.settings,Config Settings,t,f
+web,res.partner,Contact,f,f
+web,res.users,User,f,f
+web,res.users.settings,User Settings,f,f
+web,res.users.settings.embedded.action,User Settings for Embedded Actions,f,f
+web_hierarchy,base,Base,f,t
+web_hierarchy,ir.actions.act_window.view,Action Window View,f,f
+web_hierarchy,ir.ui.view,View,f,f
+web_tour,ir.http,HTTP Routing,f,t
+web_tour,res.users,User,f,f
+web_tour,web_tour.tour,Tours,f,f
+web_tour,web_tour.tour.step,Tour's step,f,f
+web_unsplash,ir.qweb.field.image,Qweb Field Image,f,t
+web_unsplash,res.config.settings,Config Settings,t,f
+web_unsplash,res.users,User,f,f
+website,base,Base,f,t
+website,base.language.install,Install Language,t,f
+website,base.partner.merge.automatic.wizard,Merge Partner Wizard,t,f
+website,ir.actions.server,Server Action,f,f
+website,ir.asset,Asset,f,f
+website,ir.attachment,Attachment,f,f
+website,ir.binary,File streaming helper model for controllers,f,t
+website,ir.http,HTTP Routing,f,t
+website,ir.model,Models,f,f
+website,ir.model.data,Model Data,f,f
+website,ir.model.fields,Fields,f,f
+website,ir.module.module,Module,f,f
+website,ir.qweb,Qweb,f,t
+website,ir.qweb.field.contact,Qweb Field Contact,f,t
+website,ir.qweb.field.html,Qweb Field HTML,f,t
+website,ir.rule,Record Rule,f,f
+website,ir.ui.menu,Menu,f,f
+website,ir.ui.view,View,f,f
+website,portal.wizard.user,Portal User Config,t,f
+website,res.company,Companies,f,f
+website,res.config.settings,Config Settings,t,f
+website,res.lang,Languages,f,f
+website,res.partner,Contact,f,f
+website,res.users,User,f,f
+website,theme.ir.asset,Theme Asset,f,f
+website,theme.ir.attachment,Theme Attachments,f,f
+website,theme.ir.ui.view,Theme UI View,f,f
+website,theme.utils,Theme Utils,f,t
+website,theme.website.menu,Website Theme Menu,f,f
+website,theme.website.page,Website Theme Page,f,f
+website,website,Website,f,f
+website,website.assets,Assets Utils,f,t
+website,website.configurator.feature,Website Configurator Feature,f,f
+website,website.controller.page,Model Page,f,f
+website,website.cover_properties.mixin,Cover Properties Website Mixin,f,t
+website,website.custom_blocked_third_party_domains,User list of blocked 3rd-party domains,t,f
+website,website.html.text.processor,HTML Text Processor Abstract Model,f,t
+website,website.menu,Website Menu,f,f
+website,website.multi.mixin,Multi Website Mixin,f,t
+website,website.page,Page,f,f
+website,website.page.properties,Page Properties,t,f
+website,website.page.properties.base,Page Properties Base,t,f
+website,website.page_options.mixin,Website page/record specific options,f,t
+website,website.page_visibility_options.mixin,Website page/record specific visibility options,f,t
+website,website.published.mixin,Website Published Mixin,f,t
+website,website.published.multi.mixin,Multi Website Published Mixin,f,t
+website,website.rewrite,Website rewrite,f,f
+website,website.robots,Robots.txt Editor,t,f
+website,website.route,All Website Route,f,f
+website,website.searchable.mixin,Website Searchable Mixin,f,t
+website,website.seo.metadata,SEO metadata,f,t
+website,website.snippet.filter,Website Snippet Filter,f,f
+website,website.technical.page,Website Technical Page,f,f
+website,website.track,Visited Pages,f,f
+website,website.visitor,Website Visitor,f,f
+website_blog,blog.blog,Blog,f,f
+website_blog,blog.post,Blog Post,f,f
+website_blog,blog.tag,Blog Tag,f,f
+website_blog,blog.tag.category,Blog Tag Category,f,f
+website_blog,website,Website,f,f
+website_blog,website.snippet.filter,Website Snippet Filter,f,f
+website_crm,crm.lead,Lead,f,f
+website_crm,website,Website,f,f
+website_crm,website.visitor,Website Visitor,f,f
+website_crm_sms,website.visitor,Website Visitor,f,f
+website_google_tag_manager,res.config.settings,Config Settings,t,f
+website_google_tag_manager,website,Website,f,f
+website_hr_recruitment,hr.applicant,Applicant,f,f
+website_hr_recruitment,hr.department,Department,f,f
+website_hr_recruitment,hr.job,Job Position,f,f
+website_hr_recruitment,hr.recruitment.source,Source of Applicants,f,f
+website_hr_recruitment,website,Website,f,f
+website_hr_recruitment,website.page,Page,f,f
+website_mail,ir.http,HTTP Routing,f,t
+website_mail,publisher_warranty.contract,Publisher Warranty Contract,f,t
+website_partner,res.partner,Contact,f,f
+website_payment,account.payment,Payments,f,f
+website_payment,payment.provider,Payment Provider,f,f
+website_payment,payment.transaction,Payment Transaction,f,f
+website_payment,res.config.settings,Config Settings,t,f
+website_project,project.task,Task,f,f
+website_project,website.page,Page,f,f
+website_sms,website.visitor,Website Visitor,f,f
+website_timesheet,account.analytic.line,Analytic Line,f,f

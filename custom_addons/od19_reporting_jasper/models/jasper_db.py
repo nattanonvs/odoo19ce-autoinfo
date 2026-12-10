@@ -11,8 +11,12 @@ the box.  For a hardened deployment the administrator can point the connection
 at a dedicated read-only role; the exact SQL to create it is rendered in the
 ``setup_sql`` field.
 """
+import logging
+
 from odoo import api, fields, models, tools, _
 from odoo.exceptions import UserError
+
+_logger = logging.getLogger(__name__)
 
 
 class JasperDb(models.Model):
@@ -110,12 +114,28 @@ class JasperDb(models.Model):
         :meth:`od19_reporting_jasper.jasperpy.JasperPy.process`.
         """
         self.ensure_one()
+        # ``database`` is captured when the record is created.  When a database
+        # is copied/restored under a new name (e.g. a backup restored under a
+        # different name) the stored value goes stale and JasperReports queries
+        # the wrong database, producing empty ("blank") reports.  The wizard
+        # always serves the database it is currently running against, so the
+        # current database always wins.
+        current_db = self.env.cr.dbname
+        if self.database and self.database != current_db:
+            _logger.warning(
+                "Jasper connection %r points at database %r but the report is "
+                "generated from %r; using %r.",
+                self.name,
+                self.database,
+                current_db,
+                current_db,
+            )
         return {
             "driver": self.driver or "postgres",
             "username": self.username,
             "password": self.password,
             "host": self.host or "localhost",
-            "database": self.database or self.env.cr.dbname,
+            "database": current_db,
             "port": self.port or 5432,
             "jdbc_dir": self.jdbc_dir or None,
         }

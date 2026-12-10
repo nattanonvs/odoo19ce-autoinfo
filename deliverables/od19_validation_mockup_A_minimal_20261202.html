@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup A — Minimal / Clean · OD19 Validation Standard</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#9E2424; --maroon-soft:#c76b6b; --ink:#1f2430; --muted:#8b93a3;
+    --line:#e7eaef; --bg:#f6f7f9; --card:#ffffff;
+    --ok:#2F855A; --warn:#B7791F; --err:#C0392B; --info:#2B6CB0; --missing:#C05621;
+    --chatter:#71639e;
+    --okbg:#eefaf2; --warnbg:#fdf7e8; --errbg:#fdeeee; --missbg:#fdf1e6; --infobg:#eef4fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 18px 72px;font-family:"Sarabun","Noto Sans Thai",Tahoma,system-ui,sans-serif;
+       background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto}
+
+  /* ---------- doc header ---------- */
+  .banner{background:#2b1c1c;color:#fff;border-radius:10px;padding:11px 16px;font-size:13px;
+          display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .banner b{color:#ffcfcf;font-weight:600}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .meta .chip{font-size:11.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);
+              background:#fff;border-radius:20px;padding:3px 11px}
+  .lang{display:flex;gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;margin-left:auto}
+  .lang button{border:0;background:transparent;font:inherit;font-size:12px;font-weight:600;color:var(--muted);
+               padding:4px 14px;cursor:pointer}
+  .lang button.on{background:var(--maroon);color:#fff}
+
+  h1{font-size:21px;font-weight:700;margin:0 0 2px}
+  h1 .sub{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:3px}
+  h2{font-size:15px;font-weight:700;color:var(--maroon);margin:0}
+
+  /* ---------- legend ---------- */
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);
+          background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin:0 0 18px}
+  .legend b{color:var(--ink);font-weight:600}
+
+  /* ---------- odoo shell ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+        box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05);overflow:hidden;margin-bottom:22px}
+  .navbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--chatter);color:#fff;font-size:12.5px}
+  .navbar .app{font-weight:600}
+  .navbar .spacer{flex:1}
+  .navbar .ic{width:18px;height:18px;border-radius:4px;background:rgba(255,255,255,.22)}
+  .crumb{padding:10px 18px 0;font-size:12px;color:var(--muted)}
+  .crumb b{color:var(--ink)}
+  .statusflow{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px 4px}
+  .statusflow span{font-size:11.5px;font-weight:600;padding:3px 11px;border-radius:20px;border:1px solid var(--line);
+                   color:var(--muted);background:#fff}
+  .statusflow .on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+
+  .body{padding:16px 18px 20px}
+
+  /* form-level readiness badge */
+  .ready-badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;
+               padding:5px 13px;border-radius:20px}
+  .ready-badge.ok{background:var(--okbg);color:var(--ok);border:1px solid #bfe6cd}
+  .ready-badge.warn{background:var(--warnbg);color:var(--warn);border:1px solid #efdca6}
+  .ready-badge.err{background:var(--errbg);color:var(--err);border:1px solid #f0c2c2}
+
+  /* ---------- fields ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .field{margin-bottom:8px}                 /* Field gap = 8px */
+  .field label{display:block;font-size:13px;font-weight:500;color:var(--ink);margin-bottom:3px}
+  .req{color:var(--maroon);font-weight:700;margin-left:3px}      /* Required Indicator = maroon asterisk */
+  .ctl{width:100%;font:inherit;font-size:14px;font-weight:400;color:var(--ink);
+       border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:#fff}   /* row ~36px = Comfortable */
+  .ctl:focus{outline:2px solid var(--maroon-soft);outline-offset:0;border-color:var(--maroon-soft)}
+  .ctl[readonly]{background:#f7f8fa;color:var(--muted)}
+  .help{font-size:12px;font-weight:400;font-style:italic;color:var(--muted);margin-top:3px}
+  .err{font-size:12.5px;font-weight:500;color:var(--err);margin-top:3px;display:flex;gap:5px;align-items:flex-start}
+  .warnmsg{font-size:12.5px;font-weight:500;color:var(--warn);margin-top:3px;display:flex;gap:5px;align-items:flex-start}
+  .miss .ctl{border-color:var(--missing);background:var(--missbg)}
+  .bad .ctl{border-color:var(--err);background:var(--errbg)}
+
+  .secthead{font-size:13.5px;font-weight:600;color:var(--maroon);margin:18px 0 10px;padding-top:14px;
+            border-top:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .secthead:first-of-type{border-top:0;padding-top:0;margin-top:0}
+
+  /* ---------- line status (table) ---------- */
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  thead th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;background:#fafbfc}
+  td.amt,th.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lstatus{white-space:nowrap;font-size:12px;font-weight:600}
+  .lstatus.ok{color:var(--ok)} .lstatus.warn{color:var(--warn)} .lstatus.err{color:var(--err)}
+  .rowbad{background:var(--errbg)} .rowmiss{background:var(--missbg)} .rowwarn{background:var(--warnbg)}
+
+  /* ---------- error summary ---------- */
+  .errsum{background:var(--errbg);border:1px solid #f0c2c2;border-left:4px solid var(--err);border-radius:9px;
+          padding:12px 15px;margin:0 0 16px}
+  .errsum h3{margin:0 0 7px;font-size:13.5px;font-weight:700;color:var(--err);display:flex;gap:7px;align-items:center}
+  .errsum ul{margin:0;padding-left:20px}
+  .errsum li{font-size:13px;margin:4px 0}
+  .errsum a{color:var(--err);text-decoration:underline;font-weight:600}
+  .errsum .where{color:var(--muted);font-weight:400}
+
+  .warnsum{background:var(--warnbg);border:1px solid #efdca6;border-left:4px solid var(--warn);border-radius:9px;
+           padding:11px 15px;margin:0 0 16px;font-size:13px;color:#7a5715}
+  .warnsum b{color:var(--warn)}
+
+  /* ---------- chatter ---------- */
+  .chatter{border-top:1px solid var(--line);background:#fbfcfd;padding:12px 18px;font-size:13px;color:var(--muted)}
+  .chatter .who{color:var(--ink);font-weight:600}
+
+  /* ---------- footer buttons ---------- */
+  .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);background:#fbfcfd}
+  .btn{font:inherit;font-size:14px;font-weight:600;border-radius:8px;padding:9px 18px;cursor:pointer;border:1px solid transparent}
+  .btn.primary{background:var(--maroon);color:#fff}
+  .btn.outline{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn.ghost{background:transparent;color:var(--muted)}
+  .btn[disabled]{background:#eceef1;color:#a6adba;border-color:#e2e5ea;cursor:not-allowed}
+  .btn.link{background:transparent;color:var(--maroon);text-decoration:underline;padding-left:0}
+  .hint-block{margin-left:auto;font-size:12px;color:var(--muted);max-width:360px;text-align:right}
+  .hint-block.blocked{color:var(--err);font-weight:500}
+
+  /* ---------- spec panel ---------- */
+  .spec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:22px}
+  .spec h2{margin-bottom:10px}
+  .spec table{font-size:13px}
+  .spec td:first-child{width:190px;color:var(--muted);font-weight:600;border-bottom:1px dashed var(--line)}
+  .swatch{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.08)}
+  .k{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#f2f4f7;border:1px solid var(--line);
+     border-radius:5px;padding:1px 6px;color:#384152}
+  .note{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <b data-th="แบบร่าง (DRAFT)" data-en="DRAFT">แบบร่าง (DRAFT)</b>
+    <span data-th="Option A — Minimal / Clean · ฟอร์มพนักงาน · Required + Inline Validation เท่าที่จำเป็น · อ้างอิง OD19 Validation Standard §10"
+          data-en="Option A — Minimal / Clean · Employee form · Required + Inline Validation only · ref OD19 Validation Standard §10">Option A — Minimal / Clean · ฟอร์มพนักงาน · Required + Inline Validation เท่าที่จำเป็น · อ้างอิง OD19 Validation Standard §10</span>
+  </div>
+
+  <div class="meta">
+    <span class="chip">od19.hr.expense.claim</span>
+    <span class="chip" data-th="บุคลิก: พนักงาน (Employee)" data-en="Persona: Employee">บุคลิก: พนักงาน (Employee)</span>
+    <span class="chip" data-th="ความหนาแน่น: Comfortable 32–36px" data-en="Density: Comfortable 32–36px">ความหนาแน่น: Comfortable 32–36px</span>
+    <div class="lang">
+      <button id="btnTH" class="on" onclick="setLang('th')">ไทย</button>
+      <button id="btnEN" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <h1 data-th="ใบเบิกค่าใช้จ่าย — แนวทาง Minimal / Clean" data-en="Expense Claim — Minimal / Clean direction">ใบเบิกค่าใช้จ่าย — แนวทาง Minimal / Clean</h1>
+  <div class="note" data-th="แนวคิด: แสดงเฉพาะสิ่งที่จำเป็น · Required Indicator สี Maroon · Inline Validation ใต้ช่อง · ไม่มี Dashboard ควบคุม · ลด cognitive load สำหรับพนักงาน (โดยเฉพาะบนมือถือ)"
+       data-en="Concept: show only what matters · Maroon Required Indicator · inline validation under the field · no control dashboard · lower cognitive load for employees (esp. mobile).">แนวคิด: แสดงเฉพาะสิ่งที่จำเป็น · Required Indicator สี Maroon · Inline Validation ใต้ช่อง · ไม่มี Dashboard ควบคุม · ลด cognitive load สำหรับพนักงาน (โดยเฉพาะบนมือถือ)</div>
+
+  <div class="legend" style="margin-top:16px">
+    <span><b data-th="สัญลักษณ์" data-en="Legend">สัญลักษณ์</b></span>
+    <span>✓ <span data-th="พร้อม" data-en="Ready">พร้อม</span></span>
+    <span>⚠ <span data-th="ควรตรวจ" data-en="Warning">ควรตรวจ</span></span>
+    <span>✕ <span data-th="ต้องแก้" data-en="Error">ต้องแก้</span></span>
+    <span>⧗ <span data-th="ข้อมูลบังคับหาย" data-en="Missing required">ข้อมูลบังคับหาย</span></span>
+    <span style="margin-left:auto"><span class="req">*</span> <span data-th="= ต้องกรอก" data-en="= required">= ต้องกรอก</span></span>
+  </div>
+
+  <!-- ============================================================= -->
+  <!--  FORM: state = draft → submitting (blocked)                    -->
+  <!-- ============================================================= -->
+  <div class="card">
+    <div class="navbar">
+      <span class="ic"></span><span class="app">Expenses</span>
+      <span class="spacer"></span><span class="ic"></span><span class="ic"></span>
+    </div>
+    <div class="crumb">Expenses / <span data-th="ใบเบิกของฉัน" data-en="My Claims">ใบเบิกของฉัน</span> / <b>EXP/2026/00042</b></div>
+    <div class="statusflow">
+      <span class="on">Draft</span><span>Submitted</span><span>Approved</span><span>Posted</span><span>Paid</span>
+    </div>
+
+    <div class="body">
+      <!-- Form-level readiness (Minimal: single subtle line, NOT a dashboard) -->
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div class="ready-badge err">✕ <span data-th="ยังไม่พร้อมส่ง — ขาดข้อมูล 2 จุด" data-en="Not ready to submit — 2 items missing">ยังไม่พร้อมส่ง — ขาดข้อมูล 2 จุด</span></div>
+        <div class="note" data-th="แบบ Minimal จะแสดงสถานะเพียงบรรทัดเดียว ไม่มีตาราง Line Status" data-en="Minimal shows a single status line — no Line Status table.">แบบ Minimal จะแสดงสถานะเพียงบรรทัดเดียว ไม่มีตาราง Line Status</div>
+      </div>
+
+      <!-- Error Summary: compact, actionable (still required even in Minimal) -->
+      <div class="errsum">
+        <h3>⚠ <span data-th="ไม่สามารถส่งใบเบิกเพื่ออนุมัติได้ — กรุณาแก้ 2 จุด" data-en="Cannot submit this claim — please fix 2 items">ไม่สามารถส่งใบเบิกเพื่ออนุมัติได้ — กรุณาแก้ 2 จุด</span></h3>
+        <ul>
+          <li><a href="#f_purpose">1. <span data-th="เหตุผลการเบิก" data-en="Purpose of claim">เหตุผลการเบิก</span></a>
+              <span class="where">— <span data-th="ส่วน ข้อมูลทั่วไป" data-en="General Information section">ส่วน ข้อมูลทั่วไป</span></span>
+              · <span data-th="กรุณาระบุเหตุผล เช่น 'ค่าเดินทางพบลูกค้า จ.ชลบุรี'" data-en="Enter a reason, e.g. 'travel to meet client in Chonburi'">กรุณาระบุเหตุผล</span></li>
+          <li><a href="#f_amount">2. <span data-th="ยอดเบิกรวม" data-en="Total claim amount">ยอดเบิกรวม</span></a>
+              <span class="where">— <span data-th="ส่วน ข้อมูลทั่วไป" data-en="General Information section">ส่วน ข้อมูลทั่วไป</span></span>
+              · <span data-th="ยอดเงินต้องมากกว่า 0" data-en="amount must be greater than 0">ยอดเงินต้องมากกว่า 0</span></li>
+        </ul>
+      </div>
+
+      <div class="grid2">
+        <!-- Required (Always) = A -->
+        <div class="field miss" id="f_purpose">
+          <label><span data-th="เหตุผลการเบิก" data-en="Purpose of claim">เหตุผลการเบิก</span><span class="req">*</span></label>
+          <input class="ctl" value="" placeholder="">
+          <div class="err">⧗ <span data-th="กรุณาระบุเหตุผลการเบิก (ข้อมูลบังคับ)" data-en="Please enter the purpose of this claim (required).">กรุณาระบุเหตุผลการเบิก (ข้อมูลบังคับ)</span></div>
+        </div>
+
+        <div class="field">
+          <label><span data-th="วันที่เบิก" data-en="Claim date">วันที่เบิก</span><span class="req">*</span></label>
+          <input class="ctl" value="25/11/2026" readonly>
+          <div class="help" data-th="ระบบดึงจากวันปัจจุบัน — แก้ไขได้" data-en="Defaults to today — editable.">ระบบดึงจากวันปัจจุบัน — แก้ไขได้</div>
+        </div>
+
+        <div class="field">
+          <label><span data-th="พนักงาน" data-en="Employee">พนักงาน</span></label>
+          <input class="ctl" value="สมชาย ใจดี" readonly>
+          <div class="help" data-th="ระบบสร้างจากผู้ใช้ที่ล็อกอินอยู่" data-en="System-generated from the logged-in user.">ระบบสร้างจากผู้ใช้ที่ล็อกอินอยู่</div>
+        </div>
+
+        <div class="field">
+          <label><span data-th="วิธีจ่าย" data-en="Paid by">วิธีจ่าย</span><span class="req">*</span></label>
+          <input class="ctl" value="พนักงานสำรองจ่าย (to reimburse)">
+        </div>
+
+        <!-- Conditional required (B): shows as required when method = bank transfer -->
+        <div class="field">
+          <label><span data-th="วิธีรับเงิน" data-en="Payment method">วิธีรับเงิน</span><span class="req">*</span></label>
+          <input class="ctl" value="โอนเข้าบัญชีธนาคาร (Bank transfer)">
+        </div>
+
+        <div class="field miss">
+          <label><span data-th="บัญชีธนาคารปลายทาง" data-en="Destination bank account">บัญชีธนาคารปลายทาง</span><span class="req">*</span></label>
+          <input class="ctl" value="" placeholder="">
+          <div class="err">⧗ <span data-th="บังคับเมื่อเลือกวิธีรับเงินแบบโอน — กรุณาเลือกบัญชีธนาคาร" data-en="Required when payment method is bank transfer — please select an account.">บังคับเมื่อเลือกวิธีรับเงินแบบโอน — กรุณาเลือกบัญชีธนาคาร</span></div>
+        </div>
+
+        <!-- Workflow required (C): can be blank in draft, required before submit -->
+        <div class="field">
+          <label><span data-th="ยอดเบิกรวม" data-en="Total claim amount">ยอดเบิกรวม</span><span class="req">*</span></label>
+          <input class="ctl amt" value="0.00" style="text-align:right">
+          <div class="help" data-th="คำนวณจากรายการด้านล่างโดยอัตโนมัติ" data-en="Auto-computed from the lines below.">คำนวณจากรายการด้านล่างโดยอัตโนมัติ</div>
+        </div>
+
+        <div class="field">
+          <label><span data-th="หมายเหตุ" data-en="Note">หมายเหตุ</span></label>
+          <input class="ctl" value="" placeholder="">
+          <div class="help" data-th="ไม่บังคับ" data-en="Optional.">ไม่บังคับ</div>
+        </div>
+      </div>
+
+      <!-- Lines: Minimal keeps it editable but with line flags kept subtle -->
+      <div class="secthead">🧾 <span data-th="รายการเบิก" data-en="Expense lines">รายการเบิก</span>
+        <span class="note" style="font-weight:400;margin-left:auto" data-th="ต้องมีอย่างน้อย 1 รายการ" data-en="At least 1 line required">ต้องมีอย่างน้อย 1 รายการ</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:34px"></th>
+            <th data-th="คำอธิบาย" data-en="Description">คำอธิบาย</th>
+            <th data-th="ประเภท" data-en="Category">ประเภท</th>
+            <th class="amt" data-th="จำนวน" data-en="Amount">จำนวน</th>
+            <th data-th="สถานะ" data-en="Status">สถานะ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>01</td>
+            <td data-th="ค่าแท็กซี่ พบลูกค้า" data-en="Taxi — client visit">ค่าแท็กซี่ พบลูกค้า</td>
+            <td data-th="ค่าเดินทาง" data-en="Travel">ค่าเดินทาง</td>
+            <td class="amt">320.00</td>
+            <td class="lstatus ok">✓ <span data-th="พร้อม" data-en="Ready">พร้อม</span></td>
+          </tr>
+          <tr class="rowmiss">
+            <td>02</td>
+            <td data-th="ค่าน้ำมัน (ยังไม่ระบุ)" data-en="Fuel (not specified)">ค่าน้ำมัน (ยังไม่ระบุ)</td>
+            <td data-th="— ยังไม่เลือก —" data-en="— not selected —">— ยังไม่เลือก —</td>
+            <td class="amt">0.00</td>
+            <td class="lstatus err">✕ <span data-th="ต้องแก้" data-en="Error">ต้องแก้</span></td>
+          </tr>
+          <tr>
+            <td>03</td>
+            <td data-th="ที่พักค้างคืน" data-en="Hotel">ที่พักค้างคืน</td>
+            <td data-th="ที่พัก" data-en="Accommodation">ที่พัก</td>
+            <td class="amt">1,800.00</td>
+            <td class="lstatus ok">✓ <span data-th="พร้อม" data-en="Ready">พร้อม</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Non-blocking warning (L3): stays minimal, single amber line -->
+      <div class="warnsum" style="margin-top:14px">
+        ⚠ <b data-th="ควรตรวจสอบ" data-en="Please review">ควรตรวจสอบ</b> —
+        <span data-th="รายการที่ 01 ไม่มีไฟล์แนบหลักฐาน · ดำเนินการต่อได้ แต่แนะนำให้แนบ" data-en="Line 01 has no receipt attached · you may continue, but attaching is recommended.">รายการที่ 01 ไม่มีไฟล์แนบหลักฐาน · ดำเนินการต่อได้ แต่แนะนำให้แนบ</span>
+      </div>
+    </div>
+
+    <div class="chatter">
+      <span class="who" data-th="บันทึกกิจกรรม" data-en="Activity">บันทึกกิจกรรม</span> ·
+      <span data-th="สมชาย ใจดี สร้างเอกสาร 25/11/2026 09:12" data-en="Somchai Jaidee created 25/11/2026 09:12">สมชาย ใจดี สร้างเอกสาร 25/11/2026 09:12</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" disabled>✕ <span data-th="ส่งเพื่ออนุมัติ" data-en="Submit for approval">ส่งเพื่ออนุมัติ</span></button>
+      <button class="btn outline" data-th="บันทึก" data-en="Save">บันทึก</button>
+      <button class="btn ghost" data-th="ยกเลิก" data-en="Discard">ยกเลิก</button>
+      <div class="hint-block blocked">⛔ <span data-th="ปุ่มถูกบล็อก: เหตุผลการเบิก และ บัญชีธนาคารปลายทาง ยังว่าง" data-en="Button blocked: Purpose and Destination bank account are missing.">ปุ่มถูกบล็อก: เหตุผลการเบิก และ บัญชีธนาคารปลายทาง ยังว่าง</span></div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+  <!--  FORM: state = ready                                    
+  <!-- ============================================================= -->
+  <div class="card">
+    <div class="crumb">Expenses / <span data-th="ใบเบิกของฉัน" data-en="My Claims">ใบเบิกของฉัน</span> / <b>EXP/2026/00041</b></div>
+    <div class="statusflow">
+      <span class="on">Draft</span><span>Submitted</span><span>Approved</span><span>Posted</span><span>Paid</span>
+    </div>
+    <div class="body">
+      <div class="ready-badge ok" style="margin-bottom:14px">✓ <span data-th="พร้อมส่ง — ข้อมูลครบถ้วน" data-en="Ready to submit — all data complete">พร้อมส่ง — ข้อมูลครบถ้วน</span></div>
+      <div class="grid2">
+        <div class="field">
+          <label><span data-th="เหตุผลการเบิก" data-en="Purpose of claim">เหตุผลการเบิก</span><span class="req">*</span></label>
+          <input class="ctl" value="ค่าเดินทางพบลูกค้า จ.ชลบุรี">
+        </div>
+        <div class="field">
+          <label><span data-th="ยอดเบิกรวม" data-en="Total claim amount">ยอดเบิกรวม</span><span class="req">*</span></label>
+          <input class="ctl amt" value="2,120.00" style="text-align:right">
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary">✓ <span data-th="ส่งเพื่ออนุมัติ" data-en="Submit for approval">ส่งเพื่ออนุมัติ</span></button>
+      <button class="btn outline" data-th="บันทึก" data-en="Save">บันทึก</button>
+      <div class="hint-block" style="color:var(--ok)">✓ <span data-th="ปุ่มพร้อมดำเนินการ: ผ่านการตรวจสอบฝั่ง Server แล้ว" data-en="Button enabled: server-side validation passed.">ปุ่มพร้อมดำเนินการ: ผ่านการตรวจสอบฝั่ง Server แล้ว</span></div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+  <!--  SPEC PANEL                                                    
+  <!-- ============================================================= -->
+  <div class="spec">
+    <h2 data-th="ข้อมูลจำเพาะของแนวทาง A (Design Tokens)" data-en="Option A — Design Tokens">ข้อมูลจำเพาะของแนวทาง A (Design Tokens)</h2>
+    <table>
+      <tr><td data-th="แนวคิด" data-en="Concept">แนวคิด</td>
+          <td data-th="เรียบที่สุด · แสดงเท่าที่จำเป็น · พนักงานอ่านรู้เรื่องใน 3 วินาที" data-en="Cleanest · show only what is needed · an employee understands it in 3 seconds.">เรียบที่สุด · แสดงเท่าที่จำเป็น · พนักงานอ่านรู้เรื่องใน 3 วินาที</td></tr>
+      <tr><td data-th="ฟอนต์" data-en="Typography">ฟอนต์</td>
+          <td><span class="k">Sarabun / "Noto Sans Thai"</span> · <span class="k">Tahoma</span> fallback</td></tr>
+      <tr><td data-th="ขนาด/น้ำหนัก" data-en="Size / Weight">ขนาด/น้ำหนัก</td>
+          <td data-th="Label 13px/500 · Field 14px/400 · Help 12px/400 italic · Error 12.5px/500"
+              data-en="Label 13px/500 · Field 14px/400 · Help 12px/400 italic · Error 12.5px/500">Label 13px/500 · Field 14px/400 · Help 12px/400 italic · Error 12.5px/500</td></tr>
+      <tr><td data-th="ระยะห่าง" data-en="Spacing">ระยะห่าง</td>
+          <td data-th="Field gap 8px · Section 16px · Tab padding 12px" data-en="Field gap 8px · Section 16px · Tab padding 12px">Field gap 8px · Section 16px · Tab padding 12px</td></tr>
+      <tr><td data-th="Required Indicator" data-en="Required Indicator">Required Indicator</td>
+          <td><span class="req">*</span> <span data-th="สี Maroon #9E2424 ท้าย label + aria-required" data-en="Maroon #9E2424 after label + aria-required">สี Maroon #9E2424 ท้าย label + aria-required</span></td></tr>
+      <tr><td data-th="สี" data-en="Colors">สี</td>
+          <td>
+            <span class="swatch" style="background:#9E2424"></span>Brand/Required #9E2424 ·
+            <span class="swatch" style="background:#B7791F"></span>Warning #B7791F ·
+            <span class="swatch" style="background:#C0392B"></span>Error #C0392B ·
+            <span class="swatch" style="background:#2F855A"></span>Ready #2F855A ·
+            <span class="swatch" style="background:#C05621"></span>Missing #C05621
+          </td></tr>
+      <tr><td data-th="ไอคอน" data-en="Icons">ไอคอน</td>
+          <td>✓ ready · ⚠ warning · ✕ error · ⧗ missing &nbsp;(<span data-th="ต้องมีข้อความกำกับทุกไอคอน" data-en="every icon must carry text">ต้องมีข้อความกำกับทุกไอคอน</span>)</td></tr>
+      <tr><td data-th="ความหนาแน่น" data-en="Density">ความหนาแน่น</td>
+          <td data-th="Comfortable 32–36px ต่อแถว (เหมาะกับพนักงาน/มือถือ)" data-en="Comfortable 32–36px per row (employee / mobile friendly)">Comfortable 32–36px ต่อแถว (เหมาะกับพนักงาน/มือถือ)</td></tr>
+      <tr><td data-th="Readiness" data-en="Readiness">Readiness</td>
+          <td data-th="บรรทัดเดียวในหัวฟอร์ม (ไม่ใช่ Dashboard)" data-en="A single line in the form header (not a dashboard)">บรรทัดเดียวในหัวฟอร์ม (ไม่ใช่ Dashboard)</td></tr>
+      <tr><td data-th="Feedback ที่ใช้" data-en="Feedback levels">Feedback ที่ใช้</td>
+          <td>L1 Required · L2 Help · L4 Validation · L5 Blocking (<span data-th="ไม่ใช้ L3 เต็มรูปแบบ" data-en="L3 kept minimal">L3 แบบเบา</span>)</td></tr>
+      <tr><td data-th="i18n" data-en="i18n">i18n</td>
+          <td data-th="ทุกข้อความ = EN msgid + th.po · ไม่ผสมสองภาษาใน label เดียว (ทดสอบด้วยปุ่ม ไทย/EN ด้านบน)"
+              data-en="Every string = EN msgid + th.po · never two languages in one label (test with the ไทย/EN toggle above).">ทุกข้อความ = EN msgid + th.po · ไม่ผสมสองภาษาใน label เดียว (ทดสอบด้วยปุ่ม ไทย/EN ด้านบน)</td></tr>
+      <tr><td data-th="เหมาะกับ" data-en="Best for">เหมาะกับ</td>
+          <td data-th="พนักงานเบิกค่าใช้จ่าย/เงินทดรอง · Portal · การใช้งานบนมือถือ" data-en="Employees filing expenses/advances · Portal · mobile use">พนักงานเบิกค่าใช้จ่าย/เงินทดรอง · Portal · การใช้งานบนมือถือ</td></tr>
+    </table>
+  </div>
+
+  <div class="note" data-th="※ ไฟล์นี้เป็นหน้าจำลองเพื่อการออกแบบเท่านั้น ยังไม่มีการแก้ไขโค้ด (ตามข้อกำหนดผู้ใช้) · ข้อความทั้งหมดจะต้องกลายเป็น msgid + th.po ในขั้นพัฒนา"
+       data-en="※ This is a design mockup only. No code has been changed (per user requirement). All strings must become EN msgid + th.po during development.">※ ไฟล์นี้เป็นหน้าจำลองเพื่อการออกแบบเท่านั้น ยังไม่มีการแก้ไขโค้ด (ตามข้อกำหนดผู้ใช้) · ข้อความทั้งหมดจะต้องกลายเป็น msgid + th.po ในขั้นพัฒนา</div>
+
+</div>
+
+<script>
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-th]').forEach(function(el){
+      var v = el.getAttribute('data-'+l);
+      if(v!==null) el.innerHTML = v;
+    });
+    document.querySelectorAll('.lang button').forEach(function(b){b.classList.remove('on');});
+    document.getElementById(l==='th'?'btnTH':'btnEN').classList.add('on');
+  }
+</script>
+</body>
+</html>
