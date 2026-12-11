@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 19 · ส่วนที่ 3 ลำดับเลขเอกสาร — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook · ภาค 19 ส่วนที่ 3</small>
+    </div>
+    <h1>ส่วนที่ 3 · ลำดับเลขเอกสาร<br>Document Sequences (Sequence) — ทีละหน้าจอ</h1>
+    <h2>หลักการตั้ง Sequence (ปี/เดือน · no_gap) → ลำดับบัญชี/การเงิน → ลำดับคู่ค้า C/V → ลำดับจัดซื้อ PR/PO ตามแผนก → ลำดับโครงการ JOB/PM/Service · งาน → ลำดับ DI/BRI → ตัวแปรเดือนไทย → ตรวจ/แก้ลำดับ</h2>
+    <p class="lede">
+      ส่วนนี้ว่าด้วย <b>ลำดับเลขเอกสารทุกชนิด</b> ที่ทำให้เอกสารมีรหัสไม่ซ้ำและตรวจสอบย้อนหลังได้
+      โมดูลของเราติดตั้งลำดับมาให้แล้วโดยใช้ <code>noupdate=1</code> (ค่าเริ่มต้น 44 บริษัทใช้ร่วมกัน)
+      แต่ละลำดับมีรูปแบบ รหัส ปี/เดือน และบางตัว <b>ห้ามข้ามเลข (no_gap)</b> ตามข้อกำหนดสรรพากร
+      อ้างอิง <code>od19_document_sequence</code> · <code>od19_partner_document_sequence</code> ·
+      <code>od19_purchase_document_sequence</code> · <code>od19_project_document_sequence</code> ·
+      <code>od19_accounting_document_sequence</code> หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 19 · ส่วนที่ 3 (Sequence)</strong></div>
+      <div><span>จำนวนขั้น</span><strong>8 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านส่วนนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิงของแต่ละขั้น
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom ของ AutoInfo</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางในส่วนที่ 3 (ทำตามลำดับ)</h3>
+    <div class="strip">
+      <span class="s">1 หลักการ Sequence</span><span class="a">›</span>
+      <span class="s">2 บัญชี/การเงิน</span><span class="a">›</span>
+      <span class="s">3 คู่ค้า C/V</span><span class="a">›</span>
+      <span class="s">4 จัดซื้อ PR/PO</span><span class="a">›</span>
+      <span class="s">5 โครงการ</span><span class="a">›</span>
+      <span class="s">6 DI / BRI</span><span class="a">›</span>
+      <span class="s">7 เดือนไทย</span><span class="a">›</span>
+      <span class="s">8 ตรวจ/แก้ลำดับ</span>
+    </div>
+
+    <p class="muted small" style="margin-top:10px">← กลับไป <a href="19b_accounting_config.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 2 (การตั้งค่าบัญชี)</a> · <a href="19_setup_index.html" style="color:var(--odoo-primary);font-weight:600">สารบัญภาค 19</a></p>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>ทำความเข้าใจหลักการตั้ง Sequence (ปี/เดือน · no_gap · บริษัท)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>Sequence &amp; External IDs</b> › เปิดรายการ › เข้าใจฟิลด์สำคัญ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔢</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">Sequence &amp; External IDs</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">Sequence &amp; External IDs</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ลำดับเอกสาร (ir.sequence) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri">สร้าง (New)</span></div></div>
+              <div class="grp"><div class="gt">ฟิลด์สำคัญที่ต้องเข้าใจ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">รูปแบบ (Prefix · Suffix · Padding) <span class="mk">1</span></div><div class="vv">เช่น PO/2569/00001</div></div>
+                  <div class="fld"><div class="lb">ใช้ช่วงวันที่ (use_date_range) <span class="mk">2</span></div><div class="vv sel">เปิด (รีเซ็ตรายปี)</div></div>
+                  <div class="fld"><div class="lb">ห้ามข้ามเลข (Implementation) <span class="mk">3</span></div><div class="vv sel">no_gap (สำหรับ WHT/VAT/BF)</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ลำดับของ AutoInfo ติดตั้งด้วย <code>noupdate=1</code> — แก้ค่าเริ่มต้นได้ แต่ <b>รหัสอ้างอิง (External ID) ห้ามแก้</b> ไม่งั้นโมดูลอัปเดตจะทับ <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ทำความเข้าใจ <b>รูปแบบ (Prefix/Suffix/Padding)</b> เช่น <code>PO/%(year)s/00001</code></li>
+            <li>รู้จัก <b>use_date_range</b> — เปิดเพื่อให้เลขรีเซ็ตใหม่ทุกปี</li>
+            <li>รู้จัก <b>no_gap</b> — สำหรับเอกสารภาษีที่ห้ามมีเลขข้าม (WHT/VAT/BF)</li>
+            <li>จำหลัก: <b>รหัสอ้างอิง (External ID) ห้ามแก้</b> — แก้ได้แค่รูปแบบเลข</li>
+          </ol>
+          <div class="tip">ลำดับถูกติดตั้งครั้งเดียวใช้ร่วมทุกบริษัท (<code>company_id = False</code>) — ต้องมีสคริปต์/การจัดการเพื่อแยกเลขต่อบริษัทถ้าจำเป็น</div>
+          <div class="mod">โมดูล: <code>base</code> (ir.sequence) · <code>od19_document_sequence</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>ตรวจลำดับบัญชี/การเงิน (วางบิล · ชำระ · WHT · VAT · ยกยอด)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>Sequence</b> › กรองโมดูล <code>account</code>/<code>od19</code> › ตรวจรูปแบบ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔢</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">Sequence</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">Sequence (บัญชี/การเงิน)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ลำดับบัญชี/การเงิน (od19_accounting_document_sequence) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">ดึงรายการ (Refresh)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>ใช้กับเอกสาร <span class="mk">1</span></th><th>คำนำหน้า (Prefix) <span class="mk">2</span></th><th>รีเซ็ตรายปี</th><th>no_gap</th></tr></thead>
+                <tbody>
+                  <tr><td>ใบวางบิล (Billing Note · BL)</td><td>BL/%(year)s/</td><td><span class="badge gray">ใช่</span></td><td>–</td></tr>
+                  <tr><td>ใบรับวางบิล/ใบสำคัญจ่าย (PP)</td><td>PP/%(year)s/</td><td><span class="badge gray">ใช่</span></td><td>–</td></tr>
+                  <tr><td>เช็ครับ/จ่าย (CHQB)</td><td>CB/%(year)s/</td><td><span class="badge gray">ใช่</span></td><td>–</td></tr>
+                  <tr><td>รับเงินสด/จ่ายเงินสด (CASH.IN/OUT)</td><td>CI/CO/%(year)s/</td><td><span class="badge gray">ใช่</span></td><td>–</td></tr>
+                  <tr><td>รับล่วงหน้า/จ่ายล่วงหน้า (ADVR/ADVC)</td><td>ADVR/ADVC</td><td><span class="badge gray">ใช่</span></td><td>–</td></tr>
+                  <tr><td>ยื่น ภ.ง.ด.53 / หัก ณ ที่จ่าย (WHT/WHT1/WHT2/WHT3/WHT53)</td><td>WHT/%(year)s/</td><td><span class="badge ok">ใช่</span></td><td><span class="badge bad">บังคับ</span></td></tr>
+                  <tr><td>ภาษีขาย/ซื้อ (VATP/VATS)</td><td>VATP/VATS/%(year)s/</td><td><span class="badge ok">ใช่</span></td><td><span class="badge bad">บังคับ</span></td></tr>
+                  <tr><td>ใบสำคัญยกยอด (BF)</td><td>BF/%(year)s/</td><td><span class="badge ok">ใช่</span></td><td><span class="badge bad">บังคับ</span></td></tr>
+                  <tr><td>ปรับปรุง/ปิดบัญชี (JVV · ASSC/ASLT · CAV/CT)</td><td>JVV·ASSC·CAV…</td><td><span class="badge gray">ใช่</span></td><td>–</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>มีลำดับกลุ่มบัญชี/การเงินรวม <b>~50 รายการ</b> (BL · PP · CHQB · WHT · VATP · BF · JVV · PCA/PCR · EXP · REV · TI/EDV/ECV …) <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>Sequence</b> แล้วกรองเฉพาะลำดับที่ใช้กับบัญชี/การเงิน</li>
+            <li>ตรวจ <b>คำนำหน้า (Prefix)</b> ให้สื่อความหมาย (BL · PP · CHQB · WHT · VATP · BF)</li>
+            <li>ตรวจว่าลำดับ <b>WHT / VAT / BF</b> ตั้ง <code>use_date_range</code> + <code>no_gap</code> ถูกต้อง</li>
+            <li>ไม่ต้องสร้างใหม่ — ของเดิมติดตั้งมาแล้ว</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ลำดับ <b>WHT / VAT / BF</b> ต้องเป็น <code>no_gap</code> — ห้ามมีเลขข้าม/ซ้ำ (ข้อกำหนดสรรพากร)</div>
+          <div class="tip">คำนำหน้าเหล่านี้ปรากฏเป็น “เลขที่เอกสาร” บนใบจริง — ตั้งให้ทีมบัญชีอ่านรู้เรื่องทันที</div>
+          <div class="mod">โมดูล: <code>od19_accounting_document_sequence</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>ตรวจลำดับรหัสคู่ค้า (ลูกค้า C · ผู้จำหน่าย V)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>Sequence</b> › ค้นหา <code>res.partner</code> › ตรวจรูปแบบ C####/V####</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔢</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">Sequence</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">Sequence (res.partner)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ลำดับรหัสคู่ค้า (od19_partner_document_sequence) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">ดึงรายการ (Refresh)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>ใช้กับ</th><th>รหัสโมเดล <span class="mk">1</span></th><th>คำนำหน้า <span class="mk">2</span></th><th>จำนวนหลัก (Padding) <span class="mk">3</span></th><th>ตัวอย่าง</th></tr></thead>
+                <tbody>
+                  <tr><td>ลูกค้า (Customer)</td><td>res.partner</td><td>C</td><td class="num">4</td><td>C0043</td></tr>
+                  <tr><td>ผู้จำหน่าย (Vendor)</td><td>res.partner.vendor</td><td>V</td><td class="num">4</td><td>V0012</td></tr>
+                </tbody>
+              </table>
+              <div class="alert warn" style="margin-top:8px"><span>⚠️</span><span>ถ้าคู่ค้าเป็น <b>ทั้งลูกค้า + ผู้จำหน่าย</b> ระบบจะปิด Auto Running ให้เอง — ผู้ใช้ต้องกรอกรหัสอ้างอิงเองเพื่อไม่ให้ซ้ำสองแบบ <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจลำดับ <b>ลูกค้า (res.partner)</b> = นำหน้า <code>C</code> เติม 4 หลัก</li>
+            <li>ตรวจลำดับ <b>ผู้จำหน่าย (res.partner.vendor)</b> = นำหน้า <code>V</code> เติม 4 หลัก</li>
+            <li>ยืนยันว่ารหัสที่ออกมาไม่ทับกับรหัสที่มีอยู่</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: คู่ค้าที่เป็น “ทั้งลูกค้า + ผู้จำหน่าย” ระบบจะ <b>ไม่สร้างรหัสอัตโนมัติ</b> — ต้องกรอกเอง</div>
+          <div class="tip">ต้องมีโมดูล <code>od19_partner_document_sequence</code> ติดตั้งจึงจะเห็นลำดับนี้ในรายการ</div>
+          <div class="mod">โมดูล: <code>od19_partner_document_sequence</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>ตรวจลำดับจัดซื้อ PR/PO แยกตามแผนก (Local / Indent / Bulk)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>Sequence</b> › ค้นหา <code>purchase</code> › ตรวจรหัสแผนกในโหมด Indent</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔢</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">Sequence</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">Sequence (purchase.order)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ลำดับจัดซื้อ (od19_purchase_document_sequence) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">ดึงรายการ (Refresh)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>แผนก (รหัส)</th><th>ใบขอซื้อ (PR) <span class="mk">1</span></th><th>ใบสั่งซื้อ (PO) <span class="mk">2</span></th><th>สั่ง Indent <span class="mk">3</span></th></tr></thead>
+                <tbody>
+                  <tr><td>BA · อาคาร</td><td>PR/BA/2569/0001</td><td>PO/BA/2569/0001</td><td>IND/BA/2569/0001</td></tr>
+                  <tr><td>TA · เทคนิค</td><td>PR/TA/2569/0001</td><td>PO/TA/2569/0001</td><td>IND/TA/2569/0001</td></tr>
+                  <tr><td>IA · งานติดตั้ง</td><td>PR/IA/2569/0001</td><td>PO/IA/2569/0001</td><td>IND/IA/2569/0001</td></tr>
+                  <tr><td>FA · ทรัพย์สิน</td><td>PR/FA/2569/0001</td><td>PO/FA/2569/0001</td><td>IND/FA/2569/0001</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>รหัสแผนกดึงจาก <code>hr.department.code</code> — ถ้าแผนกไม่มีรหัส ระบบจะ fallback เป็น <code>GEN</code> <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจ <b>ลำดับ PR (ใบขอซื้อ)</b> และ <b>PO (ใบสั่งซื้อ)</b> แยกตามแผนก</li>
+            <li>ตรวจ <b>ลำดับสั่งซื้อแบบ Indent</b> (PO อีกชุดสำหรับงานนำเข้าพิเศษ)</li>
+            <li>ทำให้แต่ละ <b>แผนกมีรหัส (hr.department.code)</b> ครบ — รหัสนี้จะโผล่ในเลขเอกสาร</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ถ้าแผนกไม่มีรหัส ระบบจะใช้ <code>GEN</code> แทน — ทำให้แยกเลขตามแผนกไม่ได้ ควรตั้งรหัสให้ครบ</div>
+          <div class="tip">ประเภทการซื้อ (Local / Indent / Bulk) ใช้ฟิลด์ <code>od19_purchase_type</code> — ชนิด Indent จะออกเลขชุด Indent</div>
+          <div class="mod">โมดูล: <code>od19_purchase_document_sequence</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>ตรวจลำดับโครงการ JOB / PM / Service และรหัสงาน (Task)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>Sequence</b> › ค้นหา <code>project</code> › ตรวจรูปแบบ JBNV26-0001</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔢</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">Sequence</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">Sequence (project.project)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ลำดับโครงการ (od19_project_document_sequence) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">ดึงรายการ (Refresh)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>ประเภท</th><th>โครงสร้างรหัส <span class="mk">1</span></th><th>ตัวอย่าง</th><th>รหัสงาน (Task) <span class="mk">2</span></th></tr></thead>
+                <tbody>
+                  <tr><td>โครงการ (Job)</td><td>JOB + แผนก + ปี (yy)</td><td>JBNV26-0001</td><td rowspan="3">T + แผนก + อักษรย่อ + ลำดับ</td></tr>
+                  <tr><td>บริหารโครงการ (PM)</td><td>PM + แผนก + %(y)s</td><td>PMTA26-0001</td></tr>
+                  <tr><td>งานบริการ (Service)</td><td>SVC + แผนก + %(y)s</td><td>SVCIA26-0001</td></tr>
+                </tbody>
+              </table>
+              <div class="grp" style="margin-top:10px"><div class="gt">อ้างอิงผู้ใช้</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">รหัสย่อผู้ใช้ (od19_initials) <span class="mk">3</span></div><div class="vv sel">ตั้งที่ ผู้ใช้แต่ละคน (เช่น NV, KP)</div></div>
+                  <div class="fld"><div class="lb">ลำดับโครงการขาย (project_sale_sequence_id)</div><div class="vv sel">ผูกไว้ที่โครงการ</div></div>
+                  <div class="fld"><div class="lb">ประเภทงาน</div><div class="vv sel">ต้องมีลำดับก่อนสร้างงาน</div></div>
+                </div>
+              </div>
+              <div class="alert bad" style="margin-top:8px"><span>⛔</span><span>โครงการขาย <b>ต้องมีลำดับของตัวเอง</b> ถ้าไม่มี ระบบจะบล็อกการสร้างงาน (Task) <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจรูปแบบรหัส <b>JOB / PM / Service</b> (มีรหัสแผนก + ปี 2 หลัก)</li>
+            <li>ตรวจ <b>รหัสงาน (Task)</b> ประกอบจากแผนก + อักษรย่อผู้ใช้ + ลำดับ</li>
+            <li>ตั้ง <b>od19_initials</b> ของพนักงานที่เกี่ยวข้องให้ครบ</li>
+            <li>ผูก <b>project_sale_sequence_id</b> ให้โครงการขาย</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: โครงการขายที่ไม่มีลำดับ จะ <b>สร้างงาน (Task) ไม่ได้</b> — ต้องตั้งลำดับให้โครงการก่อน</div>
+          <div class="tip">รหัสย่อผู้ใช้ (initials) ทำให้รหัสงานบอกได้ว่าใครรับผิดชอบ (เช่น <code>TIA-NV-0007</code>)</div>
+          <div class="mod">โมดูล: <code>od19_project_document_sequence</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>ตรวจลำดับใบแจ้งส่งของ (DI) และใบส่งของ (BRI)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>Sequence</b> › ค้นหา <code>DI</code> / <code>BRI</code> › ตรวจรหัสแผนก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔢</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">Sequence</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">Sequence (DI / BRI)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ลำดับใบแจ้งส่งของ / ใบส่งของ <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">ดึงรายการ (Refresh)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>เอกสาร</th><th>รูปแบบรหัส <span class="mk">1</span></th><th>ตัวอย่าง</th><th>ที่มาของรหัสแผนก <span class="mk">2</span></th></tr></thead>
+                <tbody>
+                  <tr><td>ใบแจ้งส่งของ (DI)</td><td>DI/&lt;DEPT&gt;/&lt;YY&gt;/#####</td><td>DI/IA/26/00042</td><td>hr.department.code (IA · BA · TA · DES · FA)</td></tr>
+                  <tr><td>ใบส่งของ (BRI)</td><td>BRI/&lt;DEPT&gt;/&lt;DIR&gt;/#####</td><td>BRI/IA/OUT/00042</td><td>แผนก + ทิศทาง (IN/OUT)</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>รหัสแผนกที่ใช้: <b>IA · BA · TA · DES · FA</b> — ถ้าแผนกไม่มีรหัส จะ fallback เป็น <code>GEN</code> <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจรูปแบบ <b>DI/&lt;แผนก&gt;/&lt;ปี&gt;/#####</b> และ <b>BRI/&lt;แผนก&gt;/&lt;ทิศทาง&gt;/#####</b></li>
+            <li>ยืนยันว่าแผนกที่ออกของมี <b>รหัสแผนก</b> ครบ (IA · BA · TA · DES · FA)</li>
+            <li>ไม่ต้องสร้างใหม่ — ของเดิมติดตั้งมาแล้ว</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: แผนกที่ไม่มีรหัสจะได้ <code>GEN</code> — แยกเลขตามแผนกไม่ได้ ผลคือรายงานตามแผนกเพี้ยน</div>
+          <div class="tip">DI ใช้แจ้งลูกค้าก่อนของออกจริง ส่วน BRI คือใบส่งของตัวจริง — คนละหน้าที่ อย่าสลับ</div>
+          <div class="mod">โมดูล: <code>od19_document_sequence</code> (DI/BRI)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>รู้จักตัวแปรเดือนไทย (%(month_th)s) และการรีเซ็ตรายปี</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>Sequence</b> › ดูตัวอย่าง “Preview” ของรูปแบบ › ทดสอบ interpolate</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔢</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">Sequence</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">Sequence › ตัวอย่าง (Preview)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ตัวแปรในรูปแบบลำดับ <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">ทดสอบ (Preview)</span></div></div>
+              <div class="grp"><div class="gt">ตัวแปรที่รองรับ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">%(year)s · %(y)s <span class="mk">1</span></div><div class="vv">ปีเต็ม 2569 · ปี 2 หลัก 69</div></div>
+                  <div class="fld"><div class="lb">%(month)s · %(month_th)s <span class="mk">2</span></div><div class="vv">12 · “ธันวาคม”</div></div>
+                  <div class="fld"><div class="lb">%(day)s <span class="mk">3</span></div><div class="vv">11</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ตัวอย่าง: รูปแบบ <code>RC/%(month_th)s/%(year)s/</code> จะได้ <b>RC/ธันวาคม/2569/0007</b> — ตัวแปรกลุ่มไทยให้โมดูล <code>od19_document_sequence</code> <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>รู้จักตัวแปร <b>%(year)s / %(y)s</b> — ปีเต็มและปี 2 หลัก</li>
+            <li>รู้จักตัวแปร <b>%(month)s / %(month_th)s</b> — เลขเดือนและชื่อเดือนไทย</li>
+            <li>ใช้ปุ่ม <b>ทดสอบ (Preview)</b> ดูว่าเลขที่ได้ตรงใจก่อนใช้จริง</li>
+          </ol>
+          <div class="tip">ตัวแปรเดือนไทย (เช่น “ธันวาคม”) ช่วยให้เอกสารอ่านง่ายแบบไทย — ใช้กับรายการที่ออกเดือนละครั้งได้ดี</div>
+          <div class="mod">โมดูล: <code>od19_document_sequence</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>ตรวจ/แก้ “เลขถัดไป” ของลำดับเมื่อออกเลขผิด</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>Sequence</b> › เปิดลำดับ › ปุ่ม <b>ตั้งเลขถัดไป (Set Next Number)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔢</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">Sequence</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">Sequence › PO/2569/00001</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">แก้เลขถัดไป <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">2</span>&nbsp;ตั้งเลขถัดไป (Set Next Number)</span></div></div>
+              <div class="grp"><div class="gt">สถานะปัจจุบัน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">เลขล่าสุดที่ใช้ (Current) <span class="mk">1</span></div><div class="vv">PO/2569/00042</div></div>
+                  <div class="fld"><div class="lb">เลขถัดไป (Next) <span class="mk">2</span></div><div class="vv">PO/2569/00043</div></div>
+                  <div class="fld"><div class="lb">ประเภท (no_gap?)</div><div class="vv"><span class="badge warn">มีช่องว่างไม่ได้</span></div></div>
+                </div>
+              </div>
+              <div class="alert bad"><span>⛔</span><span>ลำดับ <code>no_gap</code> (WHT/VAT/BF) <b>ห้ามแก้เลขถัดไป</b> ให้ย้อนหลัง/ข้าม — ผิดข้อกำหนดสรรพากร <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดลำดับที่ต้องการแก้ แล้วดู <b>เลขล่าสุด (Current)</b> และ <b>เลขถัดไป (Next)</b></li>
+            <li>ถ้าจำเป็น ให้กด <b>ตั้งเลขถัดไป (Set Next Number)</b></li>
+            <li>กับลำดับ <code>no_gap</code> <b>ห้ามแก้ย้อนหลัง</b> — ต้องเดินหน้าเท่านั้น</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ห้ามแก้เลขลำดับ <code>no_gap</code> ให้ถอยหลังหรือข้าม — ถ้าจำเป็นจริงให้ปรึกษาผู้จัดการการเงิน/สรรพากร</div>
+          <div class="tip">ก่อนแก้เลขถัดไป ควรดัมพ์ฐานข้อมูลเก็บไว้ และบันทึกเหตุผลที่แก้ เพื่อความโปร่งใส</div>
+          <div class="mod">โมดูล: <code>base</code> · <code>od19_document_sequence</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ส่วนที่ 3 ลำดับเลขเอกสาร)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>เอกสารที่ออกเลขแล้วไม่ทับ</b> ลำดับแบบ <code>no_gap</code> (WHT/VAT/BF) ห้ามมีเลขข้ามหรือซ้ำ — ต้องปล่อยให้ระบบรันเอง</div>
+      <div class="ec"><b>รหัสอ้างอิง (External ID) ห้ามแก้</b> ลำดับติดตั้งด้วย <code>noupdate=1</code> — แก้ได้แค่รูปแบบเลข ถ้าแก้ External ID โมดูลอัปเดตจะทับกลับ</div>
+      <div class="ec"><b>แผนกไม่มีรหัส = ได้ GEN</b> ทุกลำดับที่อ้าง <code>hr.department.code</code> ถ้าแผนกไม่มีรหัส จะ fallback เป็น <code>GEN</code> — ทำให้แยกตามแผนกไม่ได้</div>
+      <div class="ec"><b>โครงการขายต้องมีลำดับก่อนสร้างงาน</b> ถ้าโครงการไม่มี <code>project_sale_sequence_id</code> ระบบจะบล็อกการสร้าง Task</div>
+      <div class="ec"><b>คู่ค้าเป็นทั้งลูกค้า+ผู้จำหน่าย</b> ระบบจะไม่สร้างรหัสอัตโนมัติ (C/V) ให้ — ผู้ใช้ต้องกรอกอ้างอิงเองเพื่อไม่ให้ซ้ำสองแบบ</div>
+      <div class="ec"><b>ห้ามแก้เลขถอยหลังกับ no_gap</b> ลำดับที่ห้ามมีช่องว่างต้องเดินหน้าเท่านั้น — แก้ย้อนหลังผิดข้อกำหนดสรรพากร</div>
+    </div>
+
+    <p class="muted small" style="margin-top:18px">
+      ← กลับ <a href="19b_accounting_config.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 2 (การตั้งค่าบัญชี)</a>
+      &nbsp;|&nbsp; ไปต่อ → <a href="19d_reconcile.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 4 · กระทบยอด &amp; ปิดงวด ›</a>
+      &nbsp;|&nbsp; <a href="19_setup_index.html" style="color:var(--odoo-primary);font-weight:600">สารบัญภาค 19</a>
+    </p>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 19 ส่วนที่ 3 ลำดับเลขเอกสาร</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
