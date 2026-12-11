@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 10 · สินทรัพย์ &amp; ยานพาหนะ — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 10 · สินทรัพย์ &amp; ยานพาหนะ<br>Assets &amp; Fleet — ทีละหน้าจอ</h1>
+    <h2>ทะเบียนสินทรัพย์ → ยืม–คืนอุปกรณ์ → จำหน่ายสินทรัพย์ → ทะเบียนยานพาหนะ → หมวดค่าใช้จ่าย → บันทึกค่าใช้จ่าย → แจ้งเตือนหมดอายุ → ใบขนส่ง → รายงาน</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอการใช้งานงานทะเบียนสินทรัพย์และยานพาหนะทั้งวงจร พร้อมหมายเลขชี้จุดที่ต้องกด
+      อ้างอิงฟอร์ม เมนู ปุ่ม และฟิลด์ของโมดูล <code>od19_asset_registry</code> ·
+      <code>od19_asset_loan</code> · <code>od19_asset_disposal</code> ·
+      <code>od19_fleet_accounting</code> · <code>od19_fleet_notification</code> ·
+      <code>od19_transportation</code> ที่ติดตั้งในระบบจริง หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 10 · สินทรัพย์ &amp; ยานพาหนะ</strong></div>
+      <div><span>จำนวนขั้น</span><strong>11 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น โมดูลอ้างอิง และจุดเชื่อมกับงานคลัง/บัญชี
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของงานสินทรัพย์ &amp; ยานพาหนะ</h3>
+    <div class="strip">
+      <span class="s">1 เข้าแอปสินทรัพย์</span><span class="a">›</span>
+      <span class="s">2 ลงทะเบียนสินทรัพย์</span><span class="a">›</span>
+      <span class="s">3 ให้ยืมอุปกรณ์</span><span class="a">›</span>
+      <span class="s">4 รับคืนอุปกรณ์</span><span class="a">›</span>
+      <span class="s">5 จำหน่ายสินทรัพย์</span><span class="a">›</span>
+      <span class="s">6 ทะเบียนยานพาหนะ</span><span class="a">›</span>
+      <span class="s">7 หมวดค่าใช้จ่าย</span><span class="a">›</span>
+      <span class="s">8 บันทึกค่าใช้จ่าย</span><span class="a">›</span>
+      <span class="s">9 แจ้งเตือนหมดอายุ</span><span class="a">›</span>
+      <span class="s">10 ใบขนส่ง</span><span class="a">›</span>
+      <span class="s">11 รายงาน</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เข้าแอปสินทรัพย์ แล้วดูภาพรวมทะเบียนสินทรัพย์</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › สินทรัพย์ › <b>ภาพรวมสินทรัพย์</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏷️</span> สินทรัพย์</div>
+              <div class="mi active">ภาพรวม</div>
+              <div class="mi">ทะเบียนสินทรัพย์ <span class="mk">1</span></div>
+              <div class="mi">การยืม–คืน</div>
+              <div class="mi">การจำหน่าย</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>สินทรัพย์</span><span>›</span><span class="cur">ภาพรวมสินทรัพย์</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ภาพรวมสินทรัพย์ &amp; ยานพาหนะ (Asset &amp; Fleet Overview)</div></div>
+              <div class="row three">
+                <div class="grp" style="margin:0"><div class="gt">สินทรัพย์ทั้งหมด</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">128</div><div class="small muted">ทะเบียนในระบบ</div></div>
+                <div class="grp" style="margin:0"><div class="gt">ให้ยืมอยู่</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">14</div><div class="small muted">ยังไม่คืน</div></div>
+                <div class="grp" style="margin:0"><div class="gt">ใกล้ครบกำหนดคืน <span class="mk">2</span></div><div style="font-size:24px;font-weight:700;color:var(--maroon)">3</div><div class="small muted">ต้องติดตาม</div></div>
+              </div>
+              <div class="grp"><div class="gt">เมนูหลักของงานสินทรัพย์</div>
+                <div class="small">สินทรัพย์ › <b>ทะเบียนสินทรัพย์ (Asset Registry)</b> · <b>การยืม–คืน (Asset Loans)</b> · <b>การจำหน่าย (Asset Disposal)</b> · ยานพาหนะ › <b>ยานพาหนะ (Vehicles)</b> · <b>ใบขนส่ง (Transport Orders)</b></div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ระบบใช้ <b>ทะเบียนอุปกรณ์ (maintenance.equipment)</b> เป็นฐานเดียว แล้วแยกชั้นความเป็นเจ้าของด้วย <b>Asset Class</b> — สินทรัพย์ของบริษัทผูกบัญชีได้ ส่วนอุปกรณ์ลูกค้า/บุคคลที่สามผูกไม่ได้ <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดเมนู <b>ทะเบียนสินทรัพย์ (Asset Registry)</b> เพื่อเริ่มดู/เพิ่มรายการสินทรัพย์</li>
+            <li>ดูการ์ด <b>ใกล้ครบกำหนดคืน</b> เพื่อเร่งติดตามอุปกรณ์ที่ถูกยืม</li>
+            <li>จำว่า <b>Asset Class</b> เป็นตัวกำหนดว่าสินทรัพย์นั้นผูกบัญชีถาวรได้หรือไม่ — จะกล่าวถึงในขั้นถัด ๆ ไป</li>
+          </ol>
+          <div class="tip">ทุกหน้าจออ้างจากโมดูลที่ติดตั้งจริง — สินทรัพย์ต่อยอดจาก <b>การบำรุงรักษา (maintenance)</b> และบัญชี <b>account.asset</b> ของ Odoo มาตรฐาน</div>
+          <div class="mod">โมดูล: <code>maintenance</code> (มาตรฐาน) + <code>od19_asset_registry</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>ลงทะเบียนสินทรัพย์ใหม่ และกำหนด Asset Class</h3>
+          <div class="path">เส้นทาง: สินทรัพย์ › <b>ทะเบียนสินทรัพย์</b> › สร้างใหม่ › กรอกชื่อ/Asset Class/วันสอบเทียบ › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏷️</span> สินทรัพย์</div>
+              <div class="mi">ภาพรวม</div>
+              <div class="mi active">ทะเบียนสินทรัพย์</div><div class="mi">การยืม–คืน</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>สินทรัพย์</span><span>›</span><span>ทะเบียนสินทรัพย์</span><span>›</span><span class="cur">เครื่องเชื่อม XYZ-200</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">เครื่องเชื่อม XYZ-200</span> <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลสินทรัพย์</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อสินทรัพย์ (Equipment Name)</div><div class="vv sel">เครื่องเชื่อม XYZ-200</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ชั้นความเป็นเจ้าของ (Asset Class) <span class="mk">1</span></div><div class="vv sel">สินทรัพย์บริษัท (Company Asset)</div></div>
+                  <div class="fld"><div class="lb">หมวดหมู่ (Category)</div><div class="vv sel">เครื่องจักรผลิต</div></div>
+                  <div class="fld"><div class="lb">ซีเรียล / หมายเลขเครื่อง</div><div class="vv">SN-XYZ-0201</div></div>
+                  <div class="fld"><div class="lb">ผู้รับผิดชอบ (Assigned To)</div><div class="vv">คุณสมชาย</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> วันสอบเทียบถัดไป (Calibration Date) <span class="mk">2</span></div><div class="vv">2027-03-15</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">การเชื่อมบัญชีสินทรัพย์</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> สินทรัพย์ถาวรผูกบัญชี (Asset) <span class="mk">3</span></div><div class="vv sel">AST/00042</div></div>
+                  <div class="fld"><div class="lb">มูลค่าตามบัญชี (Book Value)</div><div class="vv">฿185,000.00</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ถ้า <b>Asset Class</b> ไม่ใช่ “สินทรัพย์บริษัท” ระบบจะไม่ให้ผูกฟิลด์บัญชีถาวร (asset) — กันการนำอุปกรณ์ลูกค้าไปปนกับสินทรัพย์ถาวรของบริษัท</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ชั้นความเป็นเจ้าของ (Asset Class)</b> — สินทรัพย์บริษัท (company) / อุปกรณ์ลูกค้า (customer) / บุคคลที่สาม (third_party)</li>
+            <li>กรอก <b>วันสอบเทียบถัดไป (Calibration Date)</b> ถ้าอุปกรณ์ต้องสอบเทียบเป็นรอบ</li>
+            <li>ถ้าเป็นสินทรัพย์บริษัท ให้ผูก <b>สินทรัพย์ถาวรผูกบัญชี (Asset)</b> เพื่อเชื่อมกับงานบัญชี</li>
+          </ol>
+          <div class="tip">ค่าเริ่มต้นของ Asset Class คือ <b>อุปกรณ์ลูกค้า (customer)</b> เพื่อความปลอดภัย — ระบบจะไม่ถือว่าเป็นทรัพย์สินของบริษัทโดยพลการ</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> โมดูลกำหนดตัวเลือกการเชื่อมบัญชีไว้ที่ระดับ Asset Class — ถ้าเป็นอุปกรณ์ลูกค้า/บุคคลที่สาม จะไม่มีช่องให้เลือก Asset</div>
+          <div class="mod">โมดูล: <code>od19_asset_registry</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>ให้ยืมอุปกรณ์ (Asset Loan) — สร้างใบยืม</h3>
+          <div class="path">เส้นทาง: สินทรัพย์ › <b>การยืม–คืน</b> › สร้าง › เลือกผู้ยืม/วันที่ › เพิ่มรายการอุปกรณ์ › <b>บันทึก</b> › <b>ยืนยันการยืม</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏷️</span> สินทรัพย์</div>
+              <div class="mi">ภาพรวม</div><div class="mi">ทะเบียนสินทรัพย์</div>
+              <div class="mi active">การยืม–คืน</div><div class="mi">การจำหน่าย</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>สินทรัพย์</span><span>›</span><span>การยืม–คืน</span><span>›</span><span class="cur">AL/2026/0007</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">AL/2026/0007</span> <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">พิมพ์ใบยืม</span><span class="btn pri"><span class="mk">4</span>&nbsp;ยืนยันการยืม (Borrow)</span></div></div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">ให้ยืม</span><span class="a">→</span><span class="st">คืนแล้ว</span><span class="a">→</span><span class="st">สูญหาย</span></div>
+              <div class="grp"><div class="gt">ข้อมูลการยืม</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ผู้ยืม (Borrower) <span class="mk">1</span></div><div class="vv sel">คุณวิชัย</div></div>
+                  <div class="fld"><div class="lb">วันที่ยืม (Loan Date)</div><div class="vv">2026-12-08</div></div>
+                  <div class="fld"><div class="lb">กำหนดคืน (Expected Return Date) <span class="mk">2</span></div><div class="vv">2026-12-15</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">รายการอุปกรณ์ที่ยืม (Loan Lines)</div>
+                <table class="lines">
+                  <thead><tr><th>อุปกรณ์</th><th>ชั้นเจ้าของ (Asset Class)</th><th class="num">จำนวน</th></tr></thead>
+                  <tbody>
+                    <tr><td>เครื่องเชื่อม XYZ-200 <span class="mk">3</span></td><td>สินทรัพย์บริษัท (Company Asset)</td><td class="num">1</td></tr>
+                    <tr><td>กล้องสำรวจ XYZ-TS5</td><td>สินทรัพย์บริษัท (Company Asset)</td><td class="num">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ผู้ยืม (Borrower)</b> — พนักงานหรือผู้ติดต่อภายใน</li>
+            <li>รอก <b>กำหนดคืน (Expected Return Date)</b> ให้ระบบคำนวณ “เกินกำหนด” ได้</li>
+            <li>เพิ่ม <b>รายการอุปกรณ์ (Loan Lines)</b> จากทะเบียนสินทรัพย์</li>
+            <li>กด <b>ยืนยันการยืม (Borrow)</b> เพื่อเปลี่ยนสถานะจากร่างเป็น “ให้ยืม”</li>
+          </ol>
+          <div class="tip">เลขที่ใบยืมรันอัตโนมัติรูปแบบ <b>AL/ปี/เลขรัน</b> (เช่น AL/2026/0007) ไม่ต้องกรอกเอง</div>
+          <div class="mod">โมดูล: <code>od19_asset_loan</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>รับคืนอุปกรณ์ และติดตามงานที่เกินกำหนด</h3>
+          <div class="path">เส้นทาง: สินทรัพย์ › <b>การยืม–คืน</b> › เปิดใบยืม AL/2026/0006 › <b>รับคืน (Return)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏷️</span> สินทรัพย์</div>
+              <div class="mi">ภาพรวม</div><div class="mi">ทะเบียนสินทรัพย์</div>
+              <div class="mi active">การยืม–คืน</div><div class="mi">การจำหน่าย</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>สินทรัพย์</span><span>›</span><span>การยืม–คืน</span><span>›</span><span class="cur">AL/2026/0006</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">AL/2026/0006</span> <span class="badge warn">เกินกำหนด (Overdue) <span class="mk">2</span></span></div>
+                <div class="btns"><span class="btn ghost">ทำเครื่องหมายสูญหาย (Lost)</span><span class="btn pri"><span class="mk">3</span>&nbsp;รับคืน (Return)</span></div></div>
+              <div class="statbar"><span class="st done">ร่าง</span><span class="a">→</span><span class="st on">ให้ยืม</span><span class="a">→</span><span class="st">คืนแล้ว</span><span class="a">→</span><span class="st">สูญหาย</span></div>
+              <div class="grp"><div class="gt">ข้อมูลการยืม</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ผู้ยืม (Borrower)</div><div class="vv">คุณวิชัย</div></div>
+                  <div class="fld"><div class="lb">กำหนดคืน</div><div class="vv">2026-12-10</div></div>
+                  <div class="fld"><div class="lb">วันที่คืนจริง (Actual Return Date) <span class="mk">1</span></div><div class="vv empty">ยังไม่คืน</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">สถิติอุปกรณ์ที่ถูกยืม</div>
+                <table class="lines">
+                  <thead><tr><th>อุปกรณ์</th><th class="num">จำนวนครั้งที่เคยยืม</th><th>สถานะ</th></tr></thead>
+                  <tbody>
+                    <tr><td>เครื่องตัดหญ้า XYZ-M120</td><td class="num">3</td><td><span class="badge warn">ให้ยืมอยู่</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>อุปกรณ์ที่ถูก <b>ยืมอยู่</b> จะถูกนำไปยืมซ้ำในใบอื่นไม่ได้ จนกว่าจะบันทึกคืน (Return) ก่อน</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>บันทึก <b>วันที่คืนจริง (Actual Return Date)</b> เมื่อรับอุปกรณ์กลับมา</li>
+            <li>สังเกตป้าย <b>เกินกำหนด (Overdue)</b> ที่ระบบคำนวณให้อัตโนมัติเมื่อเลยกำหนดคืน</li>
+            <li>กด <b>รับคืน (Return)</b> เพื่อเปลี่ยนสถานะเป็น “คืนแล้ว” แล้วอุปกรณ์จึงยืมใหม่ได้</li>
+          </ol>
+          <div class="tip">ระบบนับ <b>จำนวนครั้งที่เคยยืม (Loan Count)</b> ต่ออุปกรณ์ไว้ที่ทะเบียนสินทรัพย์ เพื่อดูการใช้งานจริง</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ถ้าอุปกรณ์สูญหาย ให้กด <b>ทำเครื่องหมายสูญหาย (Lost)</b> — ใบยืมจะเปลี่ยนสถานะเป็น “สูญหาย” และปิดวงจรการยืม</div>
+          <div class="mod">โมดูล: <code>od19_asset_loan</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>จำหน่ายสินทรัพย์ (Dispose) และกลับรายการ</h3>
+          <div class="path">เส้นทาง: บัญชี › <b>สินทรัพย์ (Assets)</b> › เปิด AST/00042 › แท็บ <b>การจำหน่าย (Disposal)</b> › <b>จำหน่าย (Dispose)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">💰</span> บัญชี</div>
+              <div class="mi active">สินทรัพย์</div>
+              <div class="mi">การจำหน่าย</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>สินทรัพย์</span><span>›</span><span class="cur">AST/00042</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">AST/00042 · เครื่องจักร XYZ-500</span></div>
+                <div class="btns"><span class="btn ghost">กลับรายการจำหน่าย (Revert Disposal)</span><span class="btn pri"><span class="mk">3</span>&nbsp;จำหน่าย (Dispose)</span></div></div>
+              <div class="statbar"><span class="st done">ร่าง</span><span class="a">→</span><span class="st on">ใช้งานอยู่</span><span class="a">→</span><span class="st">ปิด</span><span class="a">→</span><span class="st">จำหน่ายแล้ว</span></div>
+              <div class="tabs"><span class="tb">ข้อมูลสินทรัพย์</span><span class="tb on">การจำหน่าย (Disposal) <span class="mk">1</span></span></div>
+              <div class="grp"><div class="gt">รายละเอียดการจำหน่าย</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> วันที่จำหน่าย (Disposal Date) <span class="mk">2</span></div><div class="vv">2026-12-11</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> เหตุผลการจำหน่าย (Disposal Reason)</div><div class="vv">เสื่อมสภาพ / ชำรุด</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> รายการบัญชีจำหน่าย (Disposal Entry)</div><div class="vv">JV/2026/0088</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ปุ่ม <b>จำหน่าย (Dispose)</b> ใช้ได้เฉพาะผู้ใช้กลุ่ม <b>ผู้จัดการบัญชี</b> — ระบบจะสร้างรายการบัญชีจำหน่ายให้อัตโนมัติ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดแท็บ <b>การจำหน่าย (Disposal)</b> ของสินทรัพย์ที่ต้องการตัดจำหน่าย</li>
+            <li>กรอก <b>วันที่จำหน่าย</b> และ <b>เหตุผล</b> ไว้เป็นหลักฐาน</li>
+            <li>กด <b>จำหน่าย (Dispose)</b> — สถานะเปลี่ยนเป็น “จำหน่ายแล้ว” และเกิดรายการบัญชี</li>
+          </ol>
+          <div class="tip">ทุกครั้งที่จำหน่าย ระบบเก็บ <b>รายการบัญชีจำหน่าย</b> ไว้ให้อ้างอิงย้อนกลับได้</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ถ้าจำหน่ายผิด ให้กด <b>กลับรายการจำหน่าย (Revert Disposal)</b> — ระบบจะกลับรายการบัญชีและคืนสถานะจาก “จำหน่ายแล้ว” กลับเป็น “ใช้งานอยู่”</div>
+          <div class="mod">โมดูล: <code>od19_asset_disposal</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>เปิดทะเบียนยานพาหนะ และผูกแผนก/บัญชีวิเคราะห์</h3>
+          <div class="path">เส้นทาง: ยานพาหนะ › <b>ยานพาหนะ (Vehicles)</b> › เปิด 70-1234 › แท็บ <b>การจัดสรร (Allocation)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🚚</span> ยานพาหนะ</div>
+              <div class="mi active">ยานพาหนะ</div><div class="mi">การจัดสรร</div><div class="mi">ใบขนส่ง</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ยานพาหนะ</span><span>›</span><span>ยานพาหนะ</span><span>›</span><span class="cur">รถบรรทุก 10 ล้อ (70-1234)</span>
+              <span class="sp"></span><span class="ctl">⚠ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">รถบรรทุก 10 ล้อ (70-1234)</span> <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลทั่วไปของยานพาหนะ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">รุ่น (Model) <span class="mk">1</span></div><div class="vv sel">Hino 500 Series</div></div>
+                  <div class="fld"><div class="lb">ทะเบียน (License Plate)</div><div class="vv">70-1234 กทม.</div></div>
+                  <div class="fld"><div class="lb">ผู้ขับประจำ (Driver) <span class="mk">2</span></div><div class="vv sel">คุณสมชาย</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> การจัดสรรต้นทุน (Allocation)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">แผนก (Department) <span class="mk">3</span></div><div class="vv sel">ฝ่ายขนส่ง</div></div>
+                  <div class="fld"><div class="lb">บัญชีวิเคราะห์ (Analytic Account)</div><div class="vv sel">ANA-TRANS-01</div></div>
+                  <div class="fld"><div class="lb">หมวดค่าใช้จ่ายเริ่มต้น (Expense Category)</div><div class="vv sel">น้ำมันเชื้อเพลิง (Fuel)</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>การกรองตามแผนกจะทำงานกับยานพาหนะด้วย — ผู้ใช้ที่ถูกจำกัดขอบเขตแผนกจะเห็นเฉพาะรถของแผนกตัวเอง</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจ <b>รุ่น (Model)</b> และข้อมูลยานพาหนะให้ตรงกับรถจริง</li>
+            <li>เลือก <b>ผู้ขับประจำ (Driver)</b> เพื่อให้งานขนส่งดึงผู้ขับมาใช้ได้</li>
+            <li>ระบุ <b>แผนก (Department)</b> เพื่อให้ค่าใช้จ่ายถูกจัดสรรเข้าถูกแผนก</li>
+          </ol>
+          <div class="tip">ยานพาหนะใช้โมเดล <b>fleet.vehicle</b> มาตรฐาน แล้วต่อยอดด้วยฟิลด์แผนก/บัญชีวิเคราะห์/หมวดค่าใช้จ่ายของ AutoInfo</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ถ้าไม่ระบุแผนก เอกสารจะไม่ถูกจำกัดขอบเขต — ผู้ใช้แบบจำกัดแผนกจะไม่เห็นรถนั้น ยกเว้นผู้ใช้ระดับบริหาร/บัญชีที่เห็นทุกแผนก</div>
+          <div class="mod">โมดูล: <code>fleet</code> (มาตรฐาน) + <code>od19_fleet_accounting</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>ตั้งหมวดค่าใช้จ่ายยานพาหนะ (Vehicle Expense Category)</h3>
+          <div class="path">เส้นทาง: ยานพาหนะ › <b>ตั้งค่า (Configuration)</b> › <b>หมวดค่าใช้จ่ายยานพาหนะ</b> › สร้างใหม่ › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🚚</span> ยานพาหนะ</div>
+              <div class="mi">ยานพาหนะ</div><div class="mi active">ตั้งค่า</div><div class="mi">ใบขนส่ง</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ยานพาหนะ</span><span>›</span><span>ตั้งค่า</span><span>›</span><span class="cur">หมวดค่าใช้จ่ายยานพาหนะ</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">Fuel (น้ำมันเชื้อเพลิง)</span> <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt">รายละเอียดหมวดค่าใช้จ่าย</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อหมวด (Name) <span class="mk">1</span></div><div class="vv">Fuel (น้ำมันเชื้อเพลิง)</div></div>
+                  <div class="fld"><div class="lb">รหัส (Code)</div><div class="vv">FUEL</div></div>
+                  <div class="fld"><div class="lb">ประเภทค่าใช้จ่าย (Expense Type) <span class="mk">2</span></div><div class="vv sel">น้ำมันเชื้อเพลิง (Fuel)</div></div>
+                  <div class="fld"><div class="lb">บัญชีค่าใช้จ่าย (Expense Account) <span class="mk">3</span></div><div class="vv sel">520100 · ค่าน้ำมันเชื้อเพลิง</div></div>
+                  <div class="fld"><div class="lb">ใช้งาน (Active)</div><div class="vv"><span class="badge ok">เปิดใช้งาน</span></div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ประเภทค่าใช้จ่ายมี 8 แบบ — น้ำมัน (fuel) · ซ่อมบำรุง (maintenance) · ประกัน (insurance) · ทะเบียน/ภาษี (registration) · ทางด่วน/จอดรถ (toll) · ล้างรถ (washing) · ค่าเสื่อมราคา (depreciation) · อื่น ๆ (other)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตั้ง <b>ชื่อหมวด (Name)</b> ให้สื่อความหมายชัดเจน</li>
+            <li>เลือก <b>ประเภทค่าใช้จ่าย (Expense Type)</b> — 1 ใน 8 แบบที่ระบบกำหนด</li>
+            <li>ผูก <b>บัญชีค่าใช้จ่าย (Expense Account)</b> เพื่อให้ลงบัญชีอัตโนมัติ</li>
+          </ol>
+          <div class="tip">หมวดค่าใช้จ่ายเป็นตัวกลางที่ทำให้การบันทึกค่าใช้จ่ายจริงเลือกได้เร็ว และรายงานสรุปแยกตามประเภทได้ถูกต้อง</div>
+          <div class="mod">โมดูล: <code>od19_fleet_accounting</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>บันทึกค่าใช้จ่ายจริงของยานพาหนะ แล้วดูยอดรวม</h3>
+          <div class="path">เส้นทาง: ยานพาหนะ › เปิด 70-1234 › แท็บ <b>ค่าใช้จ่าย (Costs)</b> › เพิ่มรายการ › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🚚</span> ยานพาหนะ</div>
+              <div class="mi active">ยานพาหนะ</div><div class="mi">การจัดสรร</div><div class="mi">ใบขนส่ง</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ยานพาหนะ</span><span>›</span><span>ยานพาหนะ</span><span>›</span><span class="cur">รถบรรทุก 10 ล้อ (70-1234)</span>
+              <span class="sp"></span><span class="ctl">⚠ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">ค่าใช้จ่าย · 70-1234</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;บันทึกค่าใช้จ่าย</span></div></div>
+              <div class="tabs"><span class="tb on">ค่าใช้จ่าย (Costs) <span class="mk">2</span></span><span class="tb">ประวัติการซ่อม (Services)</span></div>
+              <table class="lines">
+                <thead><tr><th>วันที่</th><th>หมวด (Category)</th><th class="num">จำนวนเงิน</th></tr></thead>
+                <tbody>
+                  <tr><td>2026-12-05</td><td>น้ำมันเชื้อเพลิง (Fuel)</td><td class="num">฿3,500.00</td></tr>
+                  <tr><td>2026-12-09</td><td>ซ่อมบำรุง (Maintenance)</td><td class="num">฿8,200.00</td></tr>
+                  <tr><td>2026-12-10</td><td>ทางด่วน/จอดรถ (Toll)</td><td class="num">฿420.00</td></tr>
+                </tbody>
+              </table>
+              <div class="grp"><div class="gt">ยอดรวมค่าใช้จ่ายของรถคันนี้</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ค่าใช้จ่ายรวมทั้งสิ้น (Total Expense) <span class="mk">3</span></div><div class="vv">฿12,120.00</div></div>
+                  <div class="fld"><div class="lb">แผนกที่รับผิดชอบ</div><div class="vv">ฝ่ายขนส่ง</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กด <b>บันทึกค่าใช้จ่าย</b> เพื่อเพิ่มรายการค่าใช้จ่ายใหม่</li>
+            <li>เลือก <b>หมวด (Category)</b> จากหมวดที่ตั้งไว้ในขั้นที่ 7</li>
+            <li>ตรวจ <b>ค่าใช้จ่ายรวมทั้งสิ้น (Total Expense)</b> ที่ระบบคำนวณและปรับให้อัตโนมัติ</li>
+          </ol>
+          <div class="tip">ยอดรวมค่าใช้จ่ายดึงจากทุกรายการค่าใช้จ่ายของรถคันนั้น — ไม่ต้องบวกเอง</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> รายการที่ผูกหมวดค่าใช้จ่ายจะลงบัญชีตามบัญชีของหมวดนั้น — ตรวจหมวดให้ถูกก่อนบันทึก เพื่อไม่ให้ลงผิดบัญชี</div>
+          <div class="mod">โมดูล: <code>od19_fleet_accounting</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>ตั้งค่าแจ้งเตือนเอกสารยานพาหนะ (ประกัน/ภาษี)</h3>
+          <div class="path">เส้นทาง: ยานพาหนะ › เปิด 70-1234 › แท็บ <b>เอกสาร &amp; แจ้งเตือน</b> › กรอกวันหมดอายุ/วันแจ้งเตือน</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🚚</span> ยานพาหนะ</div>
+              <div class="mi active">ยานพาหนะ</div><div class="mi">การจัดสรร</div><div class="mi">ใบขนส่ง</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ยานพาหนะ</span><span>›</span><span>ยานพาหนะ</span><span>›</span><span class="cur">รถบรรทุก 10 ล้อ (70-1234)</span>
+              <span class="sp"></span><span class="ctl">⚠ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">เอกสาร &amp; แจ้งเตือน · 70-1234</span></div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> วันหมดอายุเอกสาร</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">วันที่หมดอายุประกัน (Insurance Expiry Date) <span class="mk">1</span></div><div class="vv">2027-01-05</div></div>
+                  <div class="fld"><div class="lb">วันที่หมดอายุภาษี (Act Expiry Date) <span class="mk">2</span></div><div class="vv">2026-12-28</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ตั้งค่าแจ้งเตือนล่วงหน้า</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">แจ้งเตือนประกันล่วงหน้า (วัน) (Insurance Reminder Days) <span class="mk">3</span></div><div class="vv">30</div></div>
+                  <div class="fld"><div class="lb">แจ้งเตือนภาษีล่วงหน้า (วัน) (Act Reminder Days)</div><div class="vv">30</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ระบบมี <b>cron รายสัปดาห์</b> ส่งอีเมลแจ้งผู้จัดการ Fleet เมื่อเอกสารใกล้หมดอายุ (ภายในจำนวนวันแจ้งเตือน) หรือหมดอายุแล้ว</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กรอก <b>วันที่หมดอายุประกัน (Insurance Expiry Date)</b></li>
+            <li>กรอก <b>วันที่หมดอายุภาษี (Act Expiry Date)</b></li>
+            <li>ตั้ง <b>จำนวนวันแจ้งเตือนล่วงหน้า</b> (ค่าเริ่มต้น 30 วัน)</li>
+          </ol>
+          <div class="tip">ตั้งวันเตือนล่วงหน้าให้เหมาะกับเวลาดำเนินการต่อประกัน/ต่อภาษีจริง จะได้มีเวลาเตรียมเอกสาร</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ถ้าไม่กรอกวันแจ้งเตือน ระบบใช้ค่าเริ่มต้น 30 วันให้เอง — ถ้าเลขติดลบ (เลยกำหนดแล้ว) ระบบจะแจ้งว่า “หมดอายุแล้วกี่วัน”</div>
+          <div class="mod">โมดูล: <code>od19_fleet_notification</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>สร้างใบขนส่ง (Transport Order) และยืนยันตามชั้นอนุมัติ</h3>
+          <div class="path">เส้นทาง: ยานพาหนะ › <b>ใบขนส่ง (Transport Orders)</b> › สร้าง › กรอกข้อมูล › <b>ยืนยัน (Confirm)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🚚</span> ยานพาหนะ</div>
+              <div class="mi">ยานพาหนะ</div><div class="mi">การจัดสรร</div><div class="mi active">ใบขนส่ง</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ยานพาหนะ</span><span>›</span><span>ใบขนส่ง</span><span>›</span><span class="cur">TO/2026/0012</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">TO/2026/0012</span> <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;ยืนยัน (Confirm)</span></div></div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">รออนุมัติ</span><span class="a">→</span><span class="st">ยืนยันแล้ว</span><span class="a">→</span><span class="st">ระหว่างขนส่ง</span><span class="a">→</span><span class="st">ส่งถึงแล้ว</span></div>
+              <div class="grp"><div class="gt">ข้อมูลการขนส่ง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ยานพาหนะ (Vehicle) <span class="mk">1</span></div><div class="vv sel">รถบรรทุก 10 ล้อ (70-1234)</div></div>
+                  <div class="fld"><div class="lb">ผู้ขับ (Driver)</div><div class="vv sel">คุณสมชาย</div></div>
+                  <div class="fld"><div class="lb">เส้นทาง (Route)</div><div class="vv sel">BKK–Rayong</div></div>
+                  <div class="fld"><div class="lb">ต้นทาง (Origin) <span class="mk">2</span></div><div class="vv">คลังสินค้า บางปู</div></div>
+                  <div class="fld"><div class="lb">ปลายทาง (Destination)</div><div class="vv">ไซต์งาน ระยอง</div></div>
+                  <div class="fld"><div class="lb">ระยะทาง (กม.) (Distance)</div><div class="vv">165.0</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ค่าขนส่งและการอนุมัติ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ค่าขนส่ง (Transport Cost) <span class="mk">3</span></div><div class="vv">฿65,000.00</div></div>
+                  <div class="fld"><div class="lb">การโอนสินค้าที่ผูก (Transfers)</div><div class="vv">2 ใบ</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ถ้า <b>ค่าขนส่ง ≥ ฿50,000</b> ใบขนส่งจะเข้าสถานะ “รออนุมัติ” และต้องให้ <b>ผู้จัดการคลัง</b> อนุมัติก่อนจึงยืนยันได้</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ยานพาหนะ (Vehicle)</b> และ <b>ผู้ขับ (Driver)</b> — ระบบบังคับต้องมีทั้งคู่</li>
+            <li>กรอก <b>ต้นทาง/ปลายทาง</b> และระยะทาง</li>
+            <li>กรอก <b>ค่าขนส่ง (Transport Cost)</b> เพื่อให้ระบบตัดสินใจเรื่องชั้นอนุมัติ</li>
+            <li>กด <b>ยืนยัน (Confirm)</b> — ถ้าถึงเกณฑ์อนุมัติ ระบบจะส่งเข้าคิวผู้จัดการคลังก่อน</li>
+          </ol>
+          <div class="tip">ใบขนส่งรันเลขอัตโนมัติรูปแบบ <b>TO/ปี/เลขรัน</b> และผูกกับใบโอนสินค้า (stock.picking) ได้</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ใบที่ยังรออนุมัติจะยืนยันไม่ได้ — กดยืนยันซ้ำจะขึ้นข้อความให้รอผ่านชั้นอนุมัติให้ครบก่อน จากนั้นถึงเปลี่ยนเป็น “ยืนยันแล้ว → ระหว่างขนส่ง → ส่งถึงแล้ว”</div>
+          <div class="mod">โมดูล: <code>od19_transportation</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>รายงานและแดชบอร์ดสินทรัพย์ &amp; ยานพาหนะ</h3>
+          <div class="path">เส้นทาง: สินทรัพย์ / ยานพาหนะ › <b>รายงาน (Reporting)</b> › เลือกมุมมอง Pivot / Graph / List</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> รายงาน</div>
+              <div class="mi active">แดชบอร์ด</div><div class="mi">สินทรัพย์</div><div class="mi">ยานพาหนะ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>รายงาน</span><span>›</span><span class="cur">แดชบอร์ดสินทรัพย์ &amp; ยานพาหนะ</span>
+              <span class="sp"></span><span class="ctl">📈 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">แดชบอร์ดสินทรัพย์ &amp; ยานพาหนะ (Asset &amp; Fleet Dashboard)</div></div>
+              <table class="lines">
+                <thead><tr><th>รายงาน</th><th>ตัวชี้วัดหลัก</th></tr></thead>
+                <tbody>
+                  <tr><td>ทะเบียนสินทรัพย์ตามชั้นเจ้าของ (Asset Registry by Class) <span class="mk">1</span></td><td>จำนวน · มูลค่าตามบัญชี แยก company/customer/third_party</td></tr>
+                  <tr><td>การยืม–คืนที่ค้าง/เกินกำหนด (Asset Loans Open / Overdue) <span class="mk">2</span></td><td>จำนวนใบที่ให้ยืมอยู่ · เกินกำหนด · จำนวนครั้งที่เคยยืม</td></tr>
+                  <tr><td>สินทรัพย์จำหน่ายตามช่วงเวลา (Disposals) <span class="mk">3</span></td><td>จำนวน · มูลค่าที่ตัดจำหน่าย · เหตุผล</td></tr>
+                  <tr><td>ค่าใช้จ่ายยานพาหนะตามหมวด (Fleet Expense by Category)</td><td>ยอดรวมแยกตามประเภทค่าใช้จ่าย · ต่อคัน · ต่อแผนก</td></tr>
+                  <tr><td>สถานะใบขนส่ง (Transport Orders)</td><td>จำนวนตามสถานะ · ระยะทางรวม · ค่าขนส่งรวม</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>ทุกตารางเป็นมุมมองอ่านอย่างเดียว (read-only) ดูได้ 3 แบบ — Pivot / Graph / List และข้อมูลถูกกรองตามขอบเขตแผนก/บริษัทของผู้ใช้</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>ทะเบียนสินทรัพย์ตามชั้นเจ้าของ</b> เพื่อดูจำนวนและมูลค่าแยกตาม Asset Class</li>
+            <li>เปิด <b>การยืม–คืนที่ค้าง/เกินกำหนด</b> เพื่อวางแผนติดตามอุปกรณ์ที่ยังไม่คืน</li>
+            <li>เปิด <b>สินทรัพย์จำหน่ายตามช่วงเวลา</b> เพื่อดูรายการที่ตัดจำหน่ายแล้ว</li>
+          </ol>
+          <div class="tip">สลับมุมมอง Pivot เพื่อเจาะกลุ่ม (Group By) ตามแผนก/หมวด/สถานะ และ Graph เพื่อดูแนวโน้มค่าใช้จ่าย</div>
+          <div class="mod">อ้างอิง: <code>od19_asset_registry</code> · <code>od19_asset_loan</code> · <code>od19_asset_disposal</code> · <code>od19_fleet_accounting</code> · <code>od19_transportation</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาคสินทรัพย์ &amp; ยานพาหนะ)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>Asset Class กับบัญชีไม่ตรงชั้น</b> อุปกรณ์ลูกค้า/บุคคลที่สามจะผูกสินทรัพย์ถาวรไม่ได้ — กันนำอุปกรณ์ที่ไม่ได้เป็นของบริษัทไปปนกับ account.asset</div>
+      <div class="ec"><b>ยืมซ้ำอุปกรณ์เดิม</b> อุปกรณ์ที่ถูกยืมอยู่จะถูกเพิ่มในใบยืมใหม่ไม่ได้ — ต้องบันทึกคืน (Return) ก่อนเสมอ</div>
+      <div class="ec"><b>ยืมเกินกำหนดคืน</b> เมื่อเลยกำหนดคืนและยังไม่คืน ระบบตั้งป้าย “เกินกำหนด (Overdue)” ให้อัตโนมัติ ใช้ตัวกรองเร่งติดตาม</div>
+      <div class="ec"><b>คืนแล้ว/สูญหาย แก้ไม่ได้</b> ใบที่เปลี่ยนเป็น “คืนแล้ว” หรือ “สูญหาย” จะย้อนสถานะเดิมไม่ได้ — ถ้าผิดให้ออกใบใหม่</div>
+      <div class="ec"><b>จำหน่ายผิด</b> การจำหน่ายทำได้เฉพาะสินทรัพย์ที่ “ใช้งานอยู่” และถ้าผิดให้ใช้ “กลับรายการจำหน่าย” คืนสถานะเป็นใช้งานอยู่</div>
+      <div class="ec"><b>จำหน่ายไม่ผ่านชั้นอนุมัติ</b> ปุ่มจำหน่ายใช้ได้เฉพาะกลุ่มผู้จัดการบัญชี — ผู้ใช้ทั่วไปจะไม่เห็นปุ่มนี้</div>
+      <div class="ec"><b>ค่าขนส่งถึงเกณฑ์ต้องอนุมัติ</b> ใบขนส่งที่ค่าขนส่ง ≥ ฿50,000 จะเข้า “รออนุมัติ” และยืนยันไม่ได้จนกว่าผู้จัดการคลังจะอนุมัติ</div>
+      <div class="ec"><b>เอกสารยานพาหนะหมดอายุ</b> ประกัน/ภาษีที่เลยกำหนดจะถูกแจ้งเตือนทางอีเมลรายสัปดาห์ (ภายในจำนวนวันแจ้งเตือน) ให้ผู้จัดการ Fleet</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 10 สินทรัพย์ &amp; ยานพาหนะ</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

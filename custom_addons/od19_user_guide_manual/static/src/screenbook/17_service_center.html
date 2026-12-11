@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 17 · ศูนย์บริการ (Service Center) — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 17 · ศูนย์บริการ (Service Center)<br>Service Center (SD / HR / ISO / TA) — ทีละหน้าจอ</h1>
+    <h2>เข้าแอป ASC → เอนจิน 5 มิติ → หน้าจอ Designer → เมนู → ฟิลด์/Label → ดีไซน์ → สูตร → การเชื่อมต่อ → Preview/Apply/Rollback → เทมเพลตแผนก → พอร์ทัล/KPI</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอการใช้งาน Service Center (ASC) ของ AutoInfo ตั้งแต่การเข้าแอป การออกแบบ <b>5 มิติ</b>
+      (เมนู · ฟิลด์/Label · ดีไซน์ · สูตร · การเชื่อมต่อ) การ Preview/Apply/Rollback การใช้งานเทมเพลตแผนกสำเร็จรูป
+      (TA · SD · ISO · HR · Finance) พอร์ทัลและ KPI Cards และแอปทะเบียน TA Asset Register อ้างอิงฟอร์ม เมนู ปุ่ม
+      และฟิลด์ของโมดูล <code>od19_sc_core</code> · <code>od19_sc_designer</code> · <code>od19_sc_ta</code>/<code>_sd</code>/<code>_iso</code>/<code>_hr</code>/<code>_finance</code> ·
+      <code>od19_sc_portal</code> · <code>od19_ta_asset</code> · <code>od19_ta_service</code> ที่ติดตั้งในระบบจริง หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 17 · ศูนย์บริการ</strong></div>
+      <div><span>จำนวนขั้น</span><strong>11 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิงของแต่ละขั้น
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของศูนย์บริการ (Service Center)</h3>
+    <div class="strip">
+      <span class="s">1 เข้าแอป ASC</span><span class="a">›</span>
+      <span class="s">2 หน้าจอ Designer</span><span class="a">›</span>
+      <span class="s">3 เมนู</span><span class="a">›</span>
+      <span class="s">4 ฟิลด์/Label</span><span class="a">›</span>
+      <span class="s">5 ดีไซน์</span><span class="a">›</span>
+      <span class="s">6 สูตร</span><span class="a">›</span>
+      <span class="s">7 การเชื่อมต่อ</span><span class="a">›</span>
+      <span class="s">8 Preview/Apply/Rollback</span><span class="a">›</span>
+      <span class="s">9 เทมเพลตแผนก TA</span><span class="a">›</span>
+      <span class="s">10 แผนกอื่น + พอร์ทัล/KPI</span><span class="a">›</span>
+      <span class="s">11 TA Asset Register</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เข้าแอป Service Center แล้วดูโครงเมนู</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › ศูนย์บริการ (Service Center) › <b>เมนูระดับผู้ดูแล &amp; ระดับแผนก</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧰</span> ศูนย์บริการ</div>
+              <div class="mi active">ดีไซเนอร์</div>
+              <div class="mi">เทมเพลตที่ออกแบบ</div>
+              <div class="mi">แผนก</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์บริการ</span><span>›</span><span class="cur">ภาพรวมเมนู</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">แอป Service Center (ASC) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div></div>
+              <div class="grp"><div class="gt">ระดับผู้ดูแล (เห็นเฉพาะกลุ่ม Designer)</div>
+                <div class="small">ดีไซเนอร์ (Designer) · เทมเพลตที่ออกแบบ (Designed Templates) · สูตร (Formulas) · การเชื่อมต่อ (Integrations) · ประวัติเวอร์ชัน (Revisions) · หน้าพอร์ทัล (Portal Pages) · การ์ด KPI (KPI Cards) <span class="mk">2</span></div>
+              </div>
+              <div class="grp"><div class="gt">ระดับแผนก (สร้างอัตโนมัติเมื่อ Apply เทมเพลต)</div>
+                <div class="small">TA · SD · ISO · HR · Finance — แต่ละแผนกมีเมนูย่อยของงานติดตามของตัวเอง <span class="mk">3</span></div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ระบบนี้แยกเป็น 2 แอป: <b>Service Center</b> (<code>od19_sc_core</code>) และ <b>TA Asset Register</b> (<code>od19_ta_asset</code>) — ดูขั้นที่ 11</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>คลิกตัวสลับแอป แล้วเลือก <b>ศูนย์บริการ (Service Center)</b></li>
+            <li>ดูเมนู <b>ระดับผู้ดูแล</b> — จะเห็นเฉพาะผู้ใช้กลุ่ม <b>Designer</b></li>
+            <li>ดูเมนู <b>ระดับแผนก</b> (TA/SD/ISO/HR/Finance) ที่เกิดหลัง Apply เทมเพลต</li>
+          </ol>
+          <div class="tip">ถ้าไม่เห็นเมนู Service Center ให้ตรวจว่า (1) ติดตั้งโมดูลที่เกี่ยวข้องแล้ว และ (2) บัญชีอยู่ในกลุ่ม <b>Designer</b></div>
+          <div class="mod">โมดูล: <code>od19_sc_core</code> (แอปหลักรากเมนู Service Center)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>เปิดหน้าจอ Designer (ออกแบบ 5 มิติในที่เดียว)</h3>
+          <div class="path">เส้นทาง: ศูนย์บริการ › <b>ดีไซเนอร์ (Designer)</b> › เลือกแท็บ 5 มิติ › <b>Preview / Apply / Rollback</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🎨</span> ดีไซเนอร์</div>
+              <div class="mi active">ออกแบบ</div><div class="mi">ประวัติเวอร์ชัน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์บริการ</span><span>›</span><span class="cur">ดีไซเนอร์ (Designer)</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t">Service Center Designer</div>
+                <div class="btns">
+                  <span class="btn ghost"><span class="mk">2</span>&nbsp;ดูตัวอย่าง (Preview)</span>
+                  <span class="btn pri"><span class="mk">3</span>&nbsp;นำไปใช้ (Apply)</span>
+                  <span class="btn ghost"><span class="mk">4</span>&nbsp;ย้อนกลับ (Rollback)</span>
+                </div>
+              </div>
+              <div class="tabs">
+                <span class="tb on">เมนู (Menu)</span><span class="tb">ฟิลด์ (Field)</span><span class="tb">ธีม (Theme)</span>
+                <span class="tb">สูตร (Formula)</span><span class="tb">การเชื่อมต่อ (Integration)</span>
+              </div>
+              <div class="grp"><div class="gt">แท็บ 5 มิติ (แก้ได้ในหน้าจอเดียว)</div>
+                <div class="small">แก้ <b>เมนู</b> · <b>ฟิลด์/Label</b> · <b>ดีไซน์</b> · <b>สูตร</b> · <b>การเชื่อมต่อ</b> ผ่านหน้าจอเดียว พร้อมปุ่มทดสอบในตัว <span class="mk">1</span></div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>การ <b>Apply</b> จะสร้างเมนูและฟิลด์จริงลงฐานข้อมูล — ควรทดลองใน pdev/puat และสำรองฐานข้อมูลก่อนเสมอ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือกแท็บมิติที่ต้องการแก้ (เมนู/ฟิลด์/ธีม/สูตร/การเชื่อมต่อ)</li>
+            <li>กด <b>ดูตัวอย่าง (Preview)</b> เพื่อดูผลก่อนใช้จริง</li>
+            <li>กด <b>นำไปใช้ (Apply)</b> เพื่อสร้างของจริง (เก็บ Revision อัตโนมัติ)</li>
+            <li>กด <b>ย้อนกลับ (Rollback)</b> จาก Revision หากผลไม่เป็นไปตามต้องการ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ต้องอยู่ในกลุ่ม <b>Designer</b> (<code>group_sc_designer</code>) จึงจะเข้าเมนู/หน้าจอนี้ได้</div>
+          <div class="tip">ทำงานผ่านตัวเชื่อม RPC <code>od19.sc.designer</code> ที่คุยกับเอนจิน 5 มิติของ <code>od19_sc_core</code></div>
+          <div class="mod">โมดูล: <code>od19_sc_designer</code> (+ <code>od19_sc_core</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>มิติที่ 1 · ออกแบบเมนู (โหนดเมนู)</h3>
+          <div class="path">เส้นทาง: Designer › แท็บ <b>เมนู (Menu)</b> › สร้างโหนด › ระบุระดับ/ชื่อ/โมเดลเป้าหมาย › Preview</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🎨</span> ดีไซเนอร์</div>
+              <div class="mi active">ออกแบบ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ดีไซเนอร์</span><span>›</span><span class="cur">เมนู (Menu)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">โหนดเมนู (od19.sc.menu.node)</div>
+                <div class="btns"><span class="btn ghost">เพิ่มโหนด</span><span class="btn pri">ดูตัวอย่าง (Preview)</span></div></div>
+              <div class="grp"><div class="gt">รายละเอียดโหนด</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อ (Name) <span class="mk">1</span></div><div class="vv">ศูนย์งานบริการ</div></div>
+                  <div class="fld"><div class="lb">เมนูหลัก (Parent) <span class="mk">2</span></div><div class="vv sel">บริการและหลังการขาย</div></div>
+                  <div class="fld"><div class="lb">ประเภทเมนู (Menu Type) <span class="mk">3</span></div><div class="vv sel">หน้าต่าง (Window)</div></div>
+                  <div class="fld"><div class="lb">โมเดลเป้าหมาย (Target Model) <span class="mk">4</span></div><div class="vv sel">maintenance.request</div></div>
+                  <div class="fld"><div class="lb">ลำดับ (Sequence)</div><div class="vv">10</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>เมื่อ Apply ระบบสร้างเมนูจริงจาก <code>od19.sc.menu.node</code> → <code>ir.ui.menu</code> + <code>ir.actions.*</code></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กรอก <b>ชื่อเมนู (Name)</b></li>
+            <li>เลือก <b>เมนูหลัก (Parent)</b> ที่จะวางโหนดนี้ไว้ข้างใต้</li>
+            <li>เลือก <b>ประเภทเมนู (Menu Type)</b> — กลุ่ม / หน้าต่าง / ลิงก์ / ไคลเอนต์แอกชัน</li>
+            <li>เลือก <b>โมเดลเป้าหมาย (Target Model)</b> และตั้ง <b>ลำดับ (Sequence)</b></li>
+          </ol>
+          <div class="edge"><b>กรณีปลีกย่อย</b> โหนดเป็นเพียงข้อมูลจนกว่าจะกด Apply — แก้ไข/ลบโหนดได้อิสระโดยไม่กระทบเมนูจริง</div>
+          <div class="mod">โมดูล: <code>od19_sc_core</code> (โมเดล <code>od19.sc.menu.node</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>มิติที่ 2 · สร้างฟิลด์ใหม่ / เปลี่ยนป้ายชื่อ (Label)</h3>
+          <div class="path">เส้นทาง: Designer › แท็บ <b>ฟิลด์ (Field)</b> › เลือกโหมด create/existing › ระบุโมเดล/ประเภท › Apply</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🎨</span> ดีไซเนอร์</div>
+              <div class="mi active">ออกแบบ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ดีไซเนอร์</span><span>›</span><span class="cur">ฟิลด์ (Field)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">นิยามฟิลด์ (od19.sc.field.def)</div>
+                <div class="btns"><span class="btn pri">นำไปใช้ (Apply)</span></div></div>
+              <div class="grp"><div class="gt">รายละเอียดฟิลด์</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">โหมด (Mode) <span class="mk">1</span></div><div class="vv sel">สร้างใหม่ (create)</div></div>
+                  <div class="fld"><div class="lb">โมเดลเป้าหมาย (Target Model) <span class="mk">2</span></div><div class="vv sel">maintenance.request</div></div>
+                  <div class="fld"><div class="lb">คำอธิบายฟิลด์ (Field Description) <span class="mk">3</span></div><div class="vv">คะแนนภาระงาน (x_workload_score)</div></div>
+                  <div class="fld"><div class="lb">ประเภท (Type) <span class="mk">4</span></div><div class="vv sel">ทศนิยม (Float)</div></div>
+                  <div class="fld"><div class="lb">จำเป็น (Required) <span class="mk">5</span></div><div class="vv sel">ไม่ (No)</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>โหมด <b>existing</b> ใช้เปลี่ยนป้ายชื่อ (Label) ของฟิลด์เดิมได้ โดยไม่สร้างฟิลด์ซ้ำ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>โหมด (Mode)</b> — create (สร้างใหม่) หรือ existing (แก้ของเดิม)</li>
+            <li>เลือก <b>โมเดลเป้าหมาย (Target Model)</b></li>
+            <li>ระบุ <b>คำอธิบายฟิลด์ (Field Description)</b></li>
+            <li>เลือก <b>ประเภท (Type)</b> ของฟิลด์</li>
+            <li>กำหนด <b>จำเป็น (Required)</b> แล้วกด <b>Apply</b> ให้ฟิลด์เกิดจริง</li>
+          </ol>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ฟิลด์ที่ Apply แล้วถูกเพิ่มเป็นฟิลด์แบบ manual (<code>ir.model.fields</code>) — แก้ป้ายชื่อภายหลังได้ด้วยโหมด existing</div>
+          <div class="mod">โมดูล: <code>od19_sc_core</code> (โมเดล <code>od19.sc.field.def</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>มิติที่ 3 · ดีไซน์/ธีม (Design Token)</h3>
+          <div class="path">เส้นทาง: Designer › แท็บ <b>ธีม (Theme)</b> › ตั้งคีย์–ค่าสี › ตั้งหัวเรื่อง › Preview</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🎨</span> ดีไซเนอร์</div>
+              <div class="mi active">ออกแบบ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ดีไซเนอร์</span><span>›</span><span class="cur">ธีม (Theme)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ตัวแปรดีไซน์ (od19.sc.design.token)</div>
+                <div class="btns"><span class="btn ghost">เพิ่มตัวแปร</span><span class="btn pri">ดูตัวอย่าง (Preview)</span></div></div>
+              <div class="grp"><div class="gt">หัวเรื่องแบรนด์</div>
+                <div class="row"><div class="fld"><div class="lb">หัวเรื่อง (Header Title) <span class="mk">1</span></div><div class="vv">TA Service &amp; Equipment Workload Monitoring</div></div></div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>คีย์ (Key) <span class="mk">2</span></th><th>ค่า (Value) <span class="mk">3</span></th><th>ลำดับ (Sequence) <span class="mk">4</span></th></tr></thead>
+                <tbody>
+                  <tr><td>--sc-primary</td><td>#71639e</td><td class="num">10</td></tr>
+                  <tr><td>--sc-accent</td><td>#1f7a4d</td><td class="num">20</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info"><span>ℹ️</span><span>ตัวแปรถูกสร้างเป็น CSS bundle (<code>ir.attachment</code> + <code>ir.asset</code>) เพื่อให้แต่ละแผนกมีสีของตัวเอง</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตั้ง <b>หัวเรื่อง (Header Title)</b> ของเทมเพลต/ดีไซน์</li>
+            <li>กำหนด <b>คีย์ (Key)</b> ตัวแปรสี/ระยะ/มุม</li>
+            <li>กำหนด <b>ค่า (Value)</b> ของตัวแปร</li>
+            <li>จัด <b>ลำดับ (Sequence)</b> แล้วกด <b>Preview</b> ดูผลก่อน Apply</li>
+          </ol>
+          <div class="tip">ดีไซน์โทนสีถูกเตรียมมาให้ในเทมเพลตแผนกแต่ละชุด — ปรับได้ตามเอกลักษณ์ของแต่ละแผนก</div>
+          <div class="mod">โมดูล: <code>od19_sc_core</code> (โมเดล <code>od19.sc.design.token</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>มิติที่ 4 · สูตรคำนวณ (Formula)</h3>
+          <div class="path">เส้นทาง: Designer › แท็บ <b>สูตร (Formula)</b> › ระบุโมเดล/ฟิลด์ › เขียนนิพจน์ › เลือกทริกเกอร์ › <b>ทดสอบ</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🎨</span> ดีไซเนอร์</div>
+              <div class="mi active">ออกแบบ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ดีไซเนอร์</span><span>›</span><span class="cur">สูตร (Formula)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สูตรคำนวณ (od19.sc.formula)</div>
+                <div class="btns"><span class="btn ghost"><span class="mk">4</span>&nbsp;ทดสอบ (Test)</span><span class="btn pri">นำไปใช้ (Apply)</span></div></div>
+              <div class="grp"><div class="gt">รายละเอียดสูตร</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">โมเดลเป้าหมาย/ฟิลด์ (Target Model/Field) <span class="mk">1</span></div><div class="vv sel">maintenance.request · x_workload_score</div></div>
+                  <div class="fld"><div class="lb">ทริกเกอร์ (Trigger) <span class="mk">3</span></div><div class="vv sel">ตอนบันทึก (on write)</div></div>
+                </div>
+                <div class="fld" style="margin-top:8px"><div class="lb">นิพจน์ (Expression) <span class="mk">2</span></div><div class="vv">priority + 1 + (duration_hours / 8)</div></div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>เมื่อ Apply ระบบสร้างเป็น <code>base.automation</code> + <code>ir.actions.server</code> / <code>ir.cron</code> ตามทริกเกอร์</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>โมเดลเป้าหมาย/ฟิลด์</b> ที่ต้องการคำนวณ</li>
+            <li>เขียน <b>นิพจน์ (Expression)</b> ของสูตร</li>
+            <li>เลือก <b>ทริกเกอร์ (Trigger)</b> — on write หรือ cron</li>
+            <li>กด <b>ทดสอบ (Test)</b> เพื่อตรวจผลก่อนนำไปใช้จริง</li>
+          </ol>
+          <div class="tip">ตัวอย่างจากเทมเพลต TA: <b>คะแนนภาระงาน = ค่าความสำคัญ + 1 + (ชั่วโมงงาน ÷ 8)</b></div>
+          <div class="mod">โมดูล: <code>od19_sc_core</code> (โมเดล <code>od19.sc.formula</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>มิติที่ 5 · การเชื่อมต่อระบบภายนอก (Integration)</h3>
+          <div class="path">เส้นทาง: Designer › แท็บ <b>การเชื่อมต่อ</b> › ระบุทิศทาง/URL/เมธอด › <b>ทดสอบการเชื่อมต่อ</b> › <b>เรียกใช้ทันที</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🎨</span> ดีไซเนอร์</div>
+              <div class="mi active">ออกแบบ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ดีไซเนอร์</span><span>›</span><span class="cur">การเชื่อมต่อ (Integration)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">จุดเชื่อมต่อ (od19.sc.integration.endpoint)</div>
+                <div class="btns"><span class="btn ghost"><span class="mk">5</span>&nbsp;ทดสอบการเชื่อมต่อ</span><span class="btn pri"><span class="mk">6</span>&nbsp;เรียกใช้ทันที (Run Now)</span></div></div>
+              <div class="grp"><div class="gt">รายละเอียดจุดเชื่อมต่อ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ทิศทาง (Direction) <span class="mk">1</span></div><div class="vv sel">ส่งออก (outbound)</div></div>
+                  <div class="fld"><div class="lb">URL <span class="mk">2</span></div><div class="vv">https://legacy.example.com/api/snapshot</div></div>
+                  <div class="fld"><div class="lb">วิธีการ (Method) <span class="mk">3</span></div><div class="vv sel">POST</div></div>
+                  <div class="fld"><div class="lb">กำหนดการ (Schedule) <span class="mk">4</span></div><div class="vv sel">ทุกวัน 02:00</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>inbound สร้างคอนโทรลเลอร์รับข้อมูลเข้า · outbound ใช้ <code>requests</code> + <code>ir.cron</code></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ทิศทาง (Direction)</b> — outbound/inbound</li>
+            <li>กรอก <b>URL</b> ปลายทาง</li>
+            <li>เลือก <b>วิธีการ (Method)</b> (GET/POST ฯลฯ)</li>
+            <li>ตั้ง <b>กำหนดการ (Schedule)</b> ของการเรียกอัตโนมัติ</li>
+            <li>กด <b>ทดสอบการเชื่อมต่อ</b> ว่าปลายทางตอบสนองถูกต้อง</li>
+            <li>กด <b>เรียกใช้ทันที (Run Now)</b> เพื่อทดลองยิงจริงหนึ่งครั้ง</li>
+          </ol>
+          <div class="edge"><b>กรณีปลีกย่อย</b> เทมเพลตแผนกเตรียมตัวอย่างไว้ให้ เช่น “Legacy API — Snapshot” (ส่งออก) และ “Inbound Webhook” (รับเข้า)</div>
+          <div class="mod">โมดูล: <code>od19_sc_core</code> (โมเดล <code>od19.sc.integration.endpoint</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>Preview → Apply → Rollback (ประวัติเวอร์ชัน)</h3>
+          <div class="path">เส้นทาง: ศูนย์บริการ › <b>เทมเพลตที่ออกแบบ (Designed Templates)</b> › Preview › Apply › <b>ประวัติเวอร์ชัน (Revisions)</b> › Restore</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧰</span> ศูนย์บริการ</div>
+              <div class="mi active">เทมเพลตที่ออกแบบ</div><div class="mi">ประวัติเวอร์ชัน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์บริการ</span><span>›</span><span>เทมเพลตที่ออกแบบ</span><span>›</span><span class="cur">TA-01</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">TA-01</span> <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns">
+                  <span class="btn ghost"><span class="mk">1</span>&nbsp;ดูตัวอย่าง (Preview)</span>
+                  <span class="btn pri"><span class="mk">2</span>&nbsp;นำไปใช้ (Apply)</span>
+                  <span class="btn ghost"><span class="mk">3</span>&nbsp;ย้อนกลับ (Rollback)</span>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">เทมเพลต (od19.sc.template)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อ (Name)</div><div class="vv">TA Service &amp; Equipment Workload</div></div>
+                  <div class="fld"><div class="lb">แผนก (Department)</div><div class="vv sel">TA</div></div>
+                  <div class="fld"><div class="lb">หัวเรื่อง (Header Title)</div><div class="vv">TA Service &amp; Equipment Workload Monitoring</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>ประวัติเวอร์ชัน (Revisions)</th><th>สแนปช็อต (Snapshot)</th><th>หมายเหตุ (Note)</th></tr></thead>
+                <tbody>
+                  <tr><td>TA-01 (ก่อน Apply) <span class="mk">4</span></td><td>snapshot-2026-12-11-0900</td><td>Apply เทมเพลตครั้งแรก</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>กด <b>กู้คืน (Restore)</b> จาก Revision เพื่อย้อนคืนระบบกลับสู่สภาพก่อน Apply</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กด <b>ดูตัวอย่าง (Preview)</b> ตรวจผลก่อนใช้จริงทุกครั้ง</li>
+            <li>กด <b>นำไปใช้ (Apply)</b> เพื่อสร้างเมนู/ฟิลด์จริง (ระบบเก็บ Revision ให้อัตโนมัติ)</li>
+            <li>กด <b>ย้อนกลับ (Rollback)</b> เมื่อต้องการย้อนผลการ Apply</li>
+            <li>เปิด <b>ประวัติเวอร์ชัน (Revisions)</b> แล้วกด <b>กู้คืน (Restore)</b> จากสแนปช็อตที่ต้องการ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ทุกครั้งที่ Apply ระบบจะเก็บ <b>Revision</b> (สแนปช็อตก่อน Apply) โดยอัตโนมัติ — จึงย้อนคืนได้เสมอ</div>
+          <div class="mod">โมดูล: <code>od19_sc_core</code> (โมเดล <code>od19.sc.template</code>, <code>od19.sc.revision</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>เทมเพลตแผนกสำเร็จรูป (TA · SD · ISO · HR · Finance)</h3>
+          <div class="path">เส้นทาง: ศูนย์บริการ › <b>เทมเพลตที่ออกแบบ (Designed Templates)</b> › เลือกเทมเพลตแผนก › <b>นำไปใช้ (Apply)</b> สร้างเมนูแผนกอัตโนมัติ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧰</span> ศูนย์บริการ</div>
+              <div class="mi active">เทมเพลตที่ออกแบบ</div>
+              <div class="mi">แผนก</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์บริการ</span><span>›</span><span class="cur">เทมเพลตที่ออกแบบ</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">เทมเพลตแผนกสำเร็จรูป (od19.sc.template) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;นำไปใช้ (Apply)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>รหัส (Code) <span class="mk">1</span></th><th>แผนก (Department) <span class="mk">2</span></th><th>โมดูล</th><th>โมเดลเอกสารหลัก <span class="mk">3</span></th></tr></thead>
+                <tbody>
+                  <tr><td>TA-01</td><td>TA</td><td>od19_sc_ta</td><td>maintenance.equipment</td></tr>
+                  <tr><td>SD-02</td><td>SD</td><td>od19_sc_sd</td><td>helpdesk.ticket</td></tr>
+                  <tr><td>ISO-03</td><td>ISO</td><td>od19_sc_iso</td><td>od19.iso.document</td></tr>
+                  <tr><td>HR-04</td><td>HR</td><td>od19_sc_hr</td><td>hr.employee</td></tr>
+                  <tr><td>FIN-05</td><td>Finance</td><td>od19_sc_finance</td><td>account.move</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>เมื่อ Apply ระบบจะสร้างเมนูระดับแผนกใต้ราก Service Center อัตโนมัติ พร้อมเมนูย่อย 2 กลุ่มคือ <b>ศูนย์งานบริการ (Service Desk)</b> และ <b>ศูนย์ติดตาม (Monitoring)</b></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือกเทมเพลตตาม <b>รหัส (Code)</b> — TA-01 / SD-02 / ISO-03 / HR-04 / FIN-05</li>
+            <li>ตรวจ <b>แผนก (Department)</b> ที่เทมเพลตจะสร้างเมนูให้</li>
+            <li>ดู <b>โมเดลเอกสารหลัก</b> ของแต่ละแผนก (อุปกรณ์/ตั๋วงาน/เอกสาร ISO/พนักงาน/ใบกำกับ)</li>
+            <li>กด <b>นำไปใช้ (Apply)</b> เพื่อสร้างเมนูแผนกจริง (ระบบเก็บ Revision ให้อัตโนมัติ)</li>
+          </ol>
+          <div class="tip">เทมเพลตแต่ละชุดเตรียม <b>ฟิลด์</b> และ <b>สูตร</b> ไว้ให้แล้ว เช่น แผนก TA มี “คะแนนภาระงาน = ค่าความสำคัญ + 1 + (ชั่วโมงงาน ÷ 8)”</div>
+          <div class="mod">โมดูล: <code>od19_sc_ta</code> · <code>od19_sc_sd</code> · <code>od19_sc_iso</code> · <code>od19_sc_hr</code> · <code>od19_sc_finance</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>พอร์ทัลบริการ และการ์ด KPI (Portal Pages &amp; KPI Cards)</h3>
+          <div class="path">เส้นทาง: ศูนย์บริการ › <b>หน้าพอร์ทัล (Portal Pages)</b> / <b>การ์ด KPI (KPI Cards)</b> › ตั้งกลุ่มที่อนุญาต › เปิด <code>/my/service-center</code></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧰</span> ศูนย์บริการ</div>
+              <div class="mi active">หน้าพอร์ทัล</div>
+              <div class="mi">การ์ด KPI</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์บริการ</span><span>›</span><span class="cur">หน้าพอร์ทัล (Portal Pages)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">หน้าพอร์ทัล (od19.sc.portal.page) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">3</span>&nbsp;เผยแพร่ (Publish)</span></div></div>
+              <div class="grp"><div class="gt">รายละเอียดหน้า</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อ (Name) <span class="mk">1</span></div><div class="vv">ศูนย์บริการลูกค้า TA</div></div>
+                  <div class="fld"><div class="lb">เทมเพลต (Template) <span class="mk">2</span></div><div class="vv sel">TA-01</div></div>
+                  <div class="fld"><div class="lb">กลุ่มที่อนุญาต (Allowed Groups) <span class="mk">4</span></div><div class="vv sel">พอร์ทัล (portal) · ผู้ใช้ภายใน</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>การ์ด KPI (od19.sc.portal.kpi) <span class="mk">5</span></th><th>โมเดลเป้าหมาย</th><th>การรวมค่า (Aggregate)</th><th>หน่วย (Unit)</th></tr></thead>
+                <tbody>
+                  <tr><td>งานบริการค้าง (Open Requests)</td><td>maintenance.request</td><td>count</td><td>งาน</td></tr>
+                  <tr><td>คะแนนภาระงานรวม</td><td>maintenance.request</td><td>sum</td><td>คะแนน</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>ผู้ใช้เปิดพอร์ทัลได้ที่ <code>/my/service-center</code> (รายการหน้า) และ <code>/my/service-center/&lt;id&gt;</code> (หน้ารายละเอียด)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>สร้าง <b>หน้าพอร์ทัล (Name)</b> และเลือก <b>เทมเพลต (Template)</b> ที่ผูก</li>
+            <li>พิมพ์ <b>คำเกริ่นนำ (Intro)</b> แล้วสลับ <b>เผยแพร่ (Published)</b> เมื่อพร้อม</li>
+            <li>กำหนด <b>กลุ่มที่อนุญาต (Allowed Groups)</b> — ถ้าเว้นว่าง ผู้ใช้ทุกคนจะเห็นหน้านั้น</li>
+            <li>สร้าง <b>การ์ด KPI</b> เลือกโมเดลเป้าหมาย · ตัวกรอง (Domain) · การรวมค่า (count/sum/avg/min/max) และฟิลด์ที่ใช้วัด</li>
+            <li>เปิดพอร์ทัลจริงที่ <code>/my/service-center</code> เพื่อตรวจผล</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: หน้าพอร์ทัลจะแสดงเฉพาะเมื่อสลับ <b>เผยแพร่ (Published)</b> แล้ว และผู้ใช้อยู่ในกลุ่มที่อนุญาต</div>
+          <div class="mod">โมดูล: <code>od19_sc_portal</code> (โมเดล <code>od19.sc.portal.page</code>, <code>od19.sc.portal.kpi</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>ทะเบียน TA Asset Register (แอปแยก) — ไซต์ · ถัง · อุปกรณ์ · ตั๋วงาน</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › ทะเบียนสินทรัพย์ ATG › <b>ไซต์และถัง (Plants &amp; Tanks)</b> › เปิดไซต์ › ปุ่มลัด Tickets</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🗂️</span> ทะเบียนสินทรัพย์ ATG</div>
+              <div class="mi active">ไซต์และถัง</div>
+              <div class="mi">อุปกรณ์ ATG</div>
+              <div class="mi">บริษัท TA</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ทะเบียนสินทรัพย์ ATG</span><span>›</span><span>ไซต์และถัง</span><span>›</span><span class="cur">PLT-0007</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">PLT-0007</span> คลังน้ำมันบางจาก <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost"><span class="mk">5</span>&nbsp;Tickets</span><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลไซต์ (od19.ta.plant)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อ/รหัสไซต์ (Name / Code) <span class="mk">1</span></div><div class="vv">PLT-0007 · คลังน้ำมันบางจาก</div></div>
+                  <div class="fld"><div class="lb">เจ้าของ (Owner) <span class="mk">2</span></div><div class="vv sel">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">จังหวัด (Province)</div><div class="vv sel">สมุทรปราการ</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>ถัง (od19.ta.tank) <span class="mk">3</span></th><th>พื้นที่ (Area)</th><th>สินค้า (Product)</th><th>สูง (มม.)</th></tr></thead>
+                <tbody>
+                  <tr><td>TK-101</td><td>Movement</td><td>ดีเซล B7</td><td class="num">12000</td></tr>
+                  <tr><td>TK-102</td><td>Offsite</td><td>แก๊สโซฮอล์ 95</td><td class="num">9000</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>ปุ่มลัด <b>Smart Button “Tickets”</b> เปิดดูประวัติงานบริการ (PM/CM) ที่ผูกกับไซต์/ถัง/อุปกรณ์ได้ทันที <span class="mk">5</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดเมนู <b>ไซต์และถัง (Plants &amp; Tanks)</b> แล้วกรอก <b>ชื่อ/รหัสไซต์</b></li>
+            <li>เลือก <b>เจ้าของ (Owner)</b> และกรอกจังหวัด/ที่อยู่/พิกัดของไซต์</li>
+            <li>เพิ่ม <b>ถัง (Tank)</b> — ป้ายถัง · พื้นที่ (Movement/Offsite/LORRY ฯลฯ) · สินค้า · ความสูง</li>
+            <li>ลงทะเบียน <b>อุปกรณ์ ATG</b> (ต่อยอดอุปกรณ์มาตรฐาน) และ <b>บริษัท TA</b> (ต่อยอดคู่ค้า)</li>
+            <li>กด <b>Smart Button “Tickets”</b> เพื่อดู/สร้างตั๋วงานบริการที่ผูกกับรายการนั้น</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: การลบข้อมูลต้องอยู่กลุ่ม <b>ผู้จัดการ TA</b> (<code>group_od19_ta_manager</code>) — ผู้ใช้ TA (<code>group_od19_ta_user</code>) เพิ่ม/แก้ได้แต่ลบไม่ได้</div>
+          <div class="tip">TA Asset Register เป็น <b>แอปแยก</b> (<code>od19_ta_asset</code>) ที่ต่อยอดบนโมเดลมาตรฐาน (อุปกรณ์/คู่ค้า/ตั๋วงาน) — ไม่สร้างทะเบียนซ้ำซ้อน</div>
+          <div class="mod">โมดูล: <code>od19_ta_asset</code> (โมเดล <code>od19.ta.plant</code>, <code>od19.ta.tank</code>) · <code>od19_ta_service</code> (งานบริการ ATG / ตั๋วงาน)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาคศูนย์บริการ)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>Apply สร้างของจริง</b> ก่อน Apply ทุกอย่างเป็นเพียงข้อมูล — เมื่อ Apply ระบบจะสร้างเมนู/ฟิลด์จริงลงฐานข้อมูล ควรทดลองใน pdev/puat ก่อน</div>
+      <div class="ec"><b>Rollback ไม่ครบ</b> Rollback ย้อนกลับจาก Revision ได้เสมอ แต่ควร Preview ทุกครั้งก่อน Apply เพื่อลดความจำเป็นในการย้อนกลับ</div>
+      <div class="ec"><b>ไม่มีสิทธิ์ Designer</b> ผู้ใช้ทั่วไป (<code>base.group_user</code>) อ่านได้อย่างเดียว — การสร้าง/แก้เทมเพลตต้องอยู่ในกลุ่ม Designer</div>
+      <div class="ec"><b>ไม่เห็นเมนูแผนก</b> เมนูระดับแผนก (TA/SD/ISO/HR/Finance) จะเกิดหลัง Apply เทมเพลตนั้นแล้วเท่านั้น</div>
+      <div class="ec"><b>การเชื่อมต่อปลายทางล่ม</b> กด “ทดสอบการเชื่อมต่อ” ก่อน Apply เพื่อยืนยันว่า URL/เมธอดถูกต้อง มิฉะนั้น cron จะยิงพลาดทุกรอบ</div>
+      <div class="ec"><b>ฟิลด์ Apply แล้วแก้ป้ายชื่อ</b> ใช้โหมด existing เปลี่ยน Label ได้โดยไม่สร้างฟิลด์ซ้ำซ้อน</div>
+      <div class="ec"><b>พอร์ทัลเว้นกลุ่มอนุญาต</b> ถ้าเว้น “กลุ่มที่อนุญาต (Allowed Groups)” ว่างไว้ ผู้ใช้ทุกคนจะเห็นหน้านั้นได้</div>
+      <div class="ec"><b>TA Asset Register เป็นแอปแยก</b> ต่อยอดบนโมเดลมาตรฐาน (อุปกรณ์/คู่ค้า/ตั๋วงาน) ไม่สร้างทะเบียนซ้ำ</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 17 ศูนย์บริการ (Service Center)</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

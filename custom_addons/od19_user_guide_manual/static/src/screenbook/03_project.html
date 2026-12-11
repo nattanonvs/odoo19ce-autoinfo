@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 3 · โครงการ &amp; ลงเวลา — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 3 · โครงการ &amp; ลงเวลา<br>Project &amp; Timesheet Billing — ทีละหน้าจอ</h1>
+    <h2>สร้างโครงการ + รหัสงาน → ประเภทโครงการ → เจ้าของ/ผู้รับเหมา → ใบมอบหมายงาน → รายงานกำไร-ขาดทุน → รายงานความเสี่ยง → ชุดเลขรหัสงาน/รหัสงานย่อย → เรียกเก็บจาก Timesheet → ตรวจคุณภาพข้อมูล</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอการบริหารโครงการและลงเวลาทีละขั้น พร้อมหมายเลขชี้จุดที่ต้องกด
+      อ้างอิงฟอร์ม ฟิลด์ และปุ่มของโมดูล <code>od19_project_enhanced</code> ·
+      <code>od19_project_analytic</code> · <code>od19_project_timesheet_billing</code> ·
+      <code>od19_project_document_sequence</code> ที่ติดตั้งในระบบจริง
+      หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 3 · โครงการ &amp; ลงเวลา</strong></div>
+      <div><span>จำนวนขั้น</span><strong>11 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น โมดูลอ้างอิง และป้ายกำกับมาตรฐาน/ปรับแต่ง
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของงานโครงการ &amp; ลงเวลา</h3>
+    <div class="strip">
+      <span class="s">1 เข้าแอปโครงการ</span><span class="a">›</span>
+      <span class="s">2 ประเภทโครงการ</span><span class="a">›</span>
+      <span class="s">3 สร้างโครงการ+รหัสงาน</span><span class="a">›</span>
+      <span class="s">4 เจ้าของ/ผู้รับเหมา</span><span class="a">›</span>
+      <span class="s">5 ใบมอบหมายงาน</span><span class="a">›</span>
+      <span class="s">6 กำไร-ขาดทุน</span><span class="a">›</span>
+      <span class="s">7 ความเสี่ยง</span><span class="a">›</span>
+      <span class="s">8 ชุดเลขรหัสงาน</span><span class="a">›</span>
+      <span class="s">9 รหัสงานย่อย</span><span class="a">›</span>
+      <span class="s">10 Timesheet→Invoice</span><span class="a">›</span>
+      <span class="s">11 ตรวจคุณภาพข้อมูล</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เข้าแอปโครงการ แล้วดูรายการโครงการพร้อมรหัสงาน</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › โครงการ (Project) › <b>โครงการ (Projects)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> โครงการ</div>
+              <div class="mi active"><span class="mk">1</span>&nbsp;โครงการ</div>
+              <div class="mi">งาน</div>
+              <div class="mi">ประเภทโครงการ</div>
+              <div class="mi">รายงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>โครงการ</span><span>›</span><span class="cur">โครงการ</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">โครงการ (Projects)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">3</span>&nbsp;ใหม่ (New)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>รหัสงาน</th><th>ชื่อโครงการ</th><th>ประเภท</th><th>แผนก</th><th>เจ้าของโครงการ</th></tr></thead>
+                <tbody>
+                  <tr><td>JBNV26-0001 <span class="mk">2</span></td><td>งานติดตั้งระบบไฟฟ้า อาคาร A</td><td>Job</td><td>ฝ่ายก่อสร้าง (BA)</td><td>บริษัท สยาม ก่อสร้าง จำกัด</td></tr>
+                  <tr><td>PMBNV26-0003</td><td>บำรุงรักษาเชิงป้องกันรายปี</td><td>PM</td><td>ฝ่ายก่อสร้าง (BA)</td><td>บริษัท อีสาน อุตสาหกรรม จำกัด</td></tr>
+                  <tr><td>SNV26-0012</td><td>งานขายเครื่องปรับอากาศ</td><td>Sales</td><td>ฝ่ายขาย (NV)</td><td>บริษัท สยาม ก่อสร้าง จำกัด</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info"><span>ℹ️</span><span>บนหัวฟอร์มโครงการจะแสดง <b>รหัสงาน (Job Number)</b> เป็นบรรทัดใหญ่ และชื่อโครงการอยู่ถัดลงมา</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>คลิกตัวสลับแอป แล้วเลือก <b>โครงการ (Project)</b> และเมนู <b>โครงการ</b></li>
+            <li>ดูรายการโครงการ — สังเกตคอลัมน์ <b>รหัสงาน (Job Number)</b> ที่เป็นบรรทัดหลัก</li>
+            <li>กด <b>ใหม่ (New)</b> เพื่อเปิดโครงการใหม่</li>
+          </ol>
+          <div class="tip">รหัสงานออกตามรูปแบบไทย J / PM / S + รหัสแผนก + อักษรย่อพนักงานขาย + ปี + เลขรัน (ดูขั้นที่ 8)</div>
+          <div class="mod">โมดูล: <code>project</code> (มาตรฐาน) + <code>od19_project_enhanced</code> · <code>od19_project_analytic</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>กำหนดประเภทโครงการ (Project Types) แบบลำดับชั้น</h3>
+          <div class="path">เส้นทาง: โครงการ (Project) › <b>ประเภทโครงการ (Project Types)</b> › <b>ใหม่ (New)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> โครงการ</div>
+              <div class="mi">โครงการ</div>
+              <div class="mi">งาน</div>
+              <div class="mi active">ประเภทโครงการ</div>
+              <div class="mi">รายงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>โครงการ</span><span>›</span><span>ประเภทโครงการ</span><span>›</span><span class="cur">สร้างใหม่</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สร้างประเภทโครงการ (New Project Type)</div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">รายละเอียดประเภท</div>
+                <div class="row">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ชื่อประเภท (Project Type Name) <span class="mk">1</span></div><div class="vv">งานติดตั้ง (Installation)</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ประเภทหลัก (Parent Type) <span class="mk">2</span></div><div class="vv sel">— (ระดับบนสุด)</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">การนำไปใช้</div>
+                <div class="row">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ใช้ในโครงการได้ (Usable on Projects) <span class="mk">3</span></div><div class="vv">☑ เปิดใช้งาน</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ใช้ในงานได้ (Usable on Tasks) <span class="mk">4</span></div><div class="vv">☑ เปิดใช้งาน</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ตัวอย่างประเภท: งานติดตั้ง · งานบำรุงรักษา · งานปรับปรุง (จัดเป็นลูกของ “งานบำรุงรักษา” ได้)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กรอก <b>ชื่อประเภท (Project Type Name)</b> เช่น งานติดตั้ง</li>
+            <li>เลือก <b>ประเภทหลัก (Parent Type)</b> ถ้าต้องการจัดเป็นลำดับชั้น</li>
+            <li>ติ๊ก <b>ใช้ในโครงการได้ (Usable on Projects)</b> เพื่อให้เลือกใช้ที่ฟอร์มโครงการ</li>
+            <li>ติ๊ก <b>ใช้ในงานได้ (Usable on Tasks)</b> เพื่อให้เลือกใช้ที่ฟอร์มงานย่อย</li>
+          </ol>
+          <div class="tip">ประเภทโครงการที่ใช้ในโครงการ (Project Category) เป็นคนละฟิลด์กับ “ประเภทโครงการ” (Project Type: Job/PM/Service/Sales) ที่กำหนดคำนำหน้ารหัสงาน</div>
+          <div class="mod">โมดูล: <code>od19_project_enhanced</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>สร้างโครงการใหม่ — ระบบออกรหัสงานและบัญชีวิเคราะห์อัตโนมัติ</h3>
+          <div class="path">เส้นทาง: โครงการ › <b>ใหม่ (New)</b> › กรอกชื่อ/ประเภท/พนักงานขาย › <b>บันทึก (Save)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> โครงการ</div>
+              <div class="mi active">โครงการ</div>
+              <div class="mi">งาน</div>
+              <div class="mi">ประเภทโครงการ</div>
+              <div class="mi">รายงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>โครงการ</span><span>›</span><span class="cur">สร้างใหม่</span>
+              <span class="sp"></span><span class="ctl">✏ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สร้างโครงการใหม่ (New Project)</div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลหลัก</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> รหัสงาน (Job Number) <span class="mk">1</span></div><div class="vv">JBNV26-0004</div></div>
+                  <div class="fld"><div class="lb"><span class="badge gray">มาตรฐาน</span> ชื่อโครงการ (Project Name) <span class="mk">2</span></div><div class="vv">งานติดตั้งระบบไฟฟ้า อาคาร B</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ประเภทโครงการ (Project Category) <span class="mk">3</span></div><div class="vv sel">งานติดตั้ง (Installation)</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ประเภทโครงการ (Project Type) <span class="mk">4</span></div><div class="vv sel">Job</div></div>
+                  <div class="fld"><div class="lb"><span class="badge gray">มาตรฐาน</span> พนักงานขาย (Salesperson) <span class="mk">5</span></div><div class="vv">คุณวีรชัย (NV)</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> บัญชีวิเคราะห์ (Analytic Account) <span class="mk">6</span></div><div class="vv">JBNV26-0004 — งานติดตั้ง…B</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ระบบ <b>สร้างบัญชีวิเคราะห์ให้อัตโนมัติ</b> ตามรหัสงาน/ชื่อโครงการ และ <b>ออกรหัสงาน</b> ให้เมื่อบันทึก (ถ้ายังไม่กรอกเอง)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจ <b>รหัสงาน (Job Number)</b> ที่ระบบออกให้ (รูปแบบไทยตามแผนก/พนักงานขาย)</li>
+            <li>กรอก <b>ชื่อโครงการ (Project Name)</b> ให้ตรงกับงานจริง</li>
+            <li>เลือก <b>ประเภทโครงการ (Project Category)</b> ตามประเภทธุรกิจ</li>
+            <li>เลือก <b>ประเภทโครงการ (Project Type)</b> เป็น Job / PM / Service / Sales</li>
+            <li>เลือก <b>พนักงานขาย (Salesperson)</b> ผู้รับผิดชอบ (ให้อักษรย่อในรหัสงาน)</li>
+            <li>ยืนยันว่าช่อง <b>บัญชีวิเคราะห์ (Analytic Account)</b> มีค่า (ระบบสร้างให้อัตโนมัติ)</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: รหัสงานต้อง <b>ไม่ซ้ำ</b> กับโครงการอื่น (ตรวจทั้งตอนสร้างและตอนบันทึก)</div>
+          <div class="mod">โมดูล: <code>od19_project_analytic</code> · <code>od19_project_document_sequence</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>ระบุแผนกเจ้าของงาน · เจ้าของโครงการ · ผู้รับเหมา</h3>
+          <div class="path">เส้นทาง: ฟอร์มโครงการ › กลุ่ม <b>ข้อมูลการมอบหมาย</b> › <b>แผนก</b> · <b>เจ้าของโครงการ</b> · <b>ผู้รับเหมา</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> โครงการ</div>
+              <div class="mi active">โครงการ</div>
+              <div class="mi">งาน</div>
+              <div class="mi">ประเภทโครงการ</div>
+              <div class="mi">รายงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>โครงการ</span><span>›</span><span class="cur">JBNV26-0004</span>
+              <span class="sp"></span><span class="ctl">✏ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">JBNV26-0004</span></div>
+                <div class="btns"><span class="btn ghost">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลการมอบหมาย</div>
+                <div class="row">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> แผนก (Department) <span class="mk">1</span></div><div class="vv sel">ฝ่ายก่อสร้าง (BA)</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> เจ้าของโครงการ (Project Owner) <span class="mk">2</span></div><div class="vv sel">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ผู้รับเหมา (Contractors) <span class="mk">3</span></div><div class="vv sel">บริษัท อีสาน อุตสาหกรรม จำกัด</div></div>
+                  <div class="fld"><div class="lb">กลุ่มผู้ใช้ (Data Scope) <span class="mk">4</span></div><div class="vv">ขอบเขตตามแผนก (Department Scope)</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>เจ้าของโครงการต้องมีบทบาท <b>Project Owner</b> · ผู้รับเหมาต้องมีบทบาท <b>Contractor</b> (ตั้งบทบาทที่ภาค 1 ก่อน)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>แผนก (Department)</b> เจ้าของงาน (ใช้กำหนดรหัสงานและรายงานระดับแผนก)</li>
+            <li>เลือก <b>เจ้าของโครงการ (Project Owner)</b> ที่มีบทบาท Project Owner</li>
+            <li>เลือก <b>ผู้รับเหมา (Contractors)</b> ที่มีบทบาท Contractor</li>
+            <li>ตรวจ <b>กลุ่มผู้ใช้ (Data Scope)</b> — ผู้ใช้จะเห็นเฉพาะโครงการของแผนกตัวเอง</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: “Project owner must have the Project Owner role.” / “All contractors must have the Contractor role.”</div>
+          <div class="tip">กลุ่ม <code>group_od19_department_scope</code> เห็นเฉพาะโครงการของแผนกตัวเอง + โครงการที่ยังไม่ระบุแผนก · กลุ่ม <code>group_od19_department_all</code> เห็นทุกแผนก</div>
+          <div class="mod">โมดูล: <code>od19_project_analytic</code> · <code>od19_contacts_partner_roles</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>กรอกใบมอบหมายงาน (แท็บ Job Assignment)</h3>
+          <div class="path">เส้นทาง: ฟอร์มโครงการ › แท็บ <b>Job Assignment</b> › ผู้รับผิดชอบ · ผู้ประสานงาน · ขอบเขตงาน · เอกสารที่ต้องส่งมอบ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> โครงการ</div>
+              <div class="mi active">โครงการ</div>
+              <div class="mi">งาน</div>
+              <div class="mi">ประเภทโครงการ</div>
+              <div class="mi">รายงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>โครงการ</span><span>›</span><span class="cur">JBNV26-0004</span>
+              <span class="sp"></span><span class="ctl">✏ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">JBNV26-0004</span></div>
+                <div class="btns"><span class="btn ghost">ใบมอบหมายงาน (Job Assignment PDF)</span></div></div>
+              <div class="tabs"><span class="tb">ข้อมูลหลัก</span><span class="tb on"><span class="mk">1</span>&nbsp;Job Assignment</span><span class="tb">งาน (Tasks)</span></div>
+              <div class="grp"><div class="gt">ผู้รับผิดชอบ / ผู้ประสานงาน</div>
+                <div class="row">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ผู้รับผิดชอบ (Responsible Persons) <span class="mk">2</span></div><div class="vv">คุณวีรชัย · คุณสมชาย</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ผู้ประสานงาน (Coordinators) <span class="mk">3</span></div><div class="vv">คุณนภัสสร</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ขอบเขต &amp; เอกสาร</div>
+                <div class="row">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ขอบเขตงาน (Scope of Work) <span class="mk">4</span></div><div class="vv">ติดตั้งระบบไฟฟ้า อาคาร B ตามแบบ</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> เอกสารที่ต้องส่งมอบ (Document Requirements) <span class="mk">5</span></div><div class="vv">As-built Drawing · ใบตรวจรับงาน</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ข้อมูลในแท็บนี้ใช้พิมพ์ “ใบมอบหมายงาน” พร้อมลายเซ็น 3 ฝ่าย (ผู้ว่าจ้าง · ผู้รับเหมา · ผู้ควบคุมงาน)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดแท็บ <b>Job Assignment</b> ของฟอร์มโครงการ</li>
+            <li>ระบุ <b>ผู้รับผิดชอบ (Responsible Persons)</b> (เลือกได้หลายคน)</li>
+            <li>ระบุ <b>ผู้ประสานงาน (Coordinators)</b></li>
+            <li>กรอก <b>ขอบเขตงาน (Scope of Work)</b></li>
+            <li>ระบุ <b>เอกสารที่ต้องส่งมอบ (Document Requirements)</b></li>
+          </ol>
+          <div class="tip">ปุ่ม <b>ใบมอบหมายงาน (Job Assignment PDF)</b> อยู่บนแถบปุ่มของโครงการ — พิมพ์ได้ทันทีหลังบันทึกข้อมูลครบ</div>
+          <div class="mod">โมดูล: <code>od19_project_enhanced</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>ออกรายงานกำไร-ขาดทุนโครงการ (P&amp;L Report)</h3>
+          <div class="path">เส้นทาง: โครงการ › <b>รายงานกำไร-ขาดทุน (P&amp;L Report)</b> › เลือกช่วงวันที่/บริษัท/โครงการ › <b>สร้าง (Generate)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> โครงการ</div>
+              <div class="mi">โครงการ</div>
+              <div class="mi">งาน</div>
+              <div class="mi">ประเภทโครงการ</div>
+              <div class="mi active">รายงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>โครงการ</span><span>›</span><span class="cur">รายงานกำไร-ขาดทุน (P&amp;L Report)</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">รายงานกำไร-ขาดทุนโครงการ (Project P&amp;L)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;สร้าง (Generate)</span></div></div>
+              <div class="grp"><div class="gt">เงื่อนไขรายงาน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ช่วงวันที่ (Period) <span class="mk">1</span></div><div class="vv sel">01/01/2026 – 31/03/2026</div></div>
+                  <div class="fld"><div class="lb">บริษัท (Company) <span class="mk">2</span></div><div class="vv sel">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">โครงการ (Project) <span class="mk">3</span></div><div class="vv sel">เว้นว่าง = ทุกโครงการ</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>โครงการ</th><th>รายได้</th><th>ต้นทุนตรง</th><th>กำไรขั้นต้น</th><th>กำไรสุทธิ</th></tr></thead>
+                <tbody>
+                  <tr><td>JBNV26-0001</td><td class="num">1,200,000</td><td class="num">820,000</td><td class="num">380,000</td><td class="num">260,000</td></tr>
+                  <tr><td>PMBNV26-0003</td><td class="num">480,000</td><td class="num">410,000</td><td class="num">70,000</td><td class="num">45,000</td></tr>
+                </tbody>
+              </table>
+              <div class="alert warn"><span>⚠️</span><span><b>P&amp;L Warning:</b> ไม่ผูกบัญชีวิเคราะห์ / ยังไม่มีรายได้ที่รับรู้ / มียอดที่ยังไม่จัดหมวดหมู่ — ต้องตรวจสอบ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ช่วงวันที่ (Period)</b> ที่ต้องการดู</li>
+            <li>เลือก <b>บริษัท (Company)</b></li>
+            <li>เลือก <b>โครงการ (Project)</b> (เว้นว่าง = ทุกโครงการ)</li>
+            <li>กด <b>สร้าง (Generate)</b> เพื่อออกรายงาน</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: โครงการที่ยังไม่มีรายได้จะถูกมองข้ามเงื่อนไขกำไรขั้นต้น — ต้องมีรายได้ที่รับรู้ก่อนจึงคิดอัตรากำไร</div>
+          <div class="tip">ถ้าตัวเลขเป็นศูนย์ทั้งที่ทำงานแล้ว ให้ตรวจว่ารายได้ถูก <b>รับรู้แล้ว</b> และมี <b>บัญชีวิเคราะห์</b> ผูกอยู่</div>
+          <div class="mod">โมดูล: <code>od19_project_enhanced</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>ตรวจรายงานความเสี่ยงโครงการ (Risk Report)</h3>
+          <div class="path">เส้นทาง: โครงการ › <b>รายงานความเสี่ยง (Risk Report)</b> › ดู <b>คะแนนความเสี่ยง</b> และ <b>ระดับความเสี่ยง</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> โครงการ</div>
+              <div class="mi">โครงการ</div>
+              <div class="mi">งาน</div>
+              <div class="mi">ประเภทโครงการ</div>
+              <div class="mi active">รายงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>โครงการ</span><span>›</span><span class="cur">รายงานความเสี่ยง (Risk Report)</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">รายงานความเสี่ยงโครงการ (Project Risk)</div>
+                <div class="btns"><span class="btn ghost">กราฟ (Graph)</span><span class="btn ghost">ตารางสรุป (Pivot)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>โครงการ</th><th>คะแนนความเสี่ยง (Risk Score)</th><th>ระดับความเสี่ยง (Risk Level)</th></tr></thead>
+                <tbody>
+                  <tr><td>JBNV26-0001 <span class="mk">1</span></td><td class="num">70</td><td><span class="badge bad">สูง (High)</span></td></tr>
+                  <tr><td>PMBNV26-0003 <span class="mk">2</span></td><td class="num">45</td><td><span class="badge warn">ปานกลาง (Medium)</span></td></tr>
+                  <tr><td>SNV26-0012 <span class="mk">3</span></td><td class="num">20</td><td><span class="badge ok">ต่ำ (Low)</span></td></tr>
+                </tbody>
+              </table>
+              <div class="alert info"><span>ℹ️</span><span>เกณฑ์ระดับ: <b>ต่ำ</b> &lt; 40 · <b>ปานกลาง</b> 40–69 · <b>สูง</b> ≥ 70 (สีบอกระดับอัตโนมัติ)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ดูโครงการที่ <b>ระดับความเสี่ยง สูง (High)</b> (คะแนน ≥ 70)</li>
+            <li>ดูโครงการที่ <b>ระดับความเสี่ยง ปานกลาง (Medium)</b> (คะแนน 40–69)</li>
+            <li>ดูโครงการที่ <b>ระดับความเสี่ยง ต่ำ (Low)</b> (คะแนน &lt; 40)</li>
+          </ol>
+          <div class="tip">คะแนนความเสี่ยงรวมจาก 3 เงื่อนไข: รายได้ &gt; 0 แต่กำไรขั้นต้นต่ำกว่า 15% (+40) · มียอดลูกหนี้ค้างชำระ (+30) · เลยกำหนดเสร็จของโครงการ (+30)</div>
+          <div class="edge"><b>กรณีปลีกย่อย &amp; ข้อยกเว้น</b> โครงการที่ยังไม่มีรายได้จะได้ 0 คะแนน — เพื่อไม่ให้โครงการที่อยู่ระหว่างทำกลายเป็น “เสี่ยง” ทั้งหมด</div>
+          <div class="mod">โมดูล: <code>od19_project_enhanced</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>ตั้งชุดเลขรหัสงานตามแผนกและอักษรย่อพนักงานขาย</h3>
+          <div class="path">เส้นทาง: พนักงาน (Employees) › <b>แผนก (Departments)</b> › แท็บ <b>Project Sequences</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👤</span> พนักงาน</div>
+              <div class="mi active">แผนก</div>
+              <div class="mi">พนักงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>แผนก</span><span>›</span><span class="cur">ฝ่ายก่อสร้าง (BA)</span>
+              <span class="sp"></span><span class="ctl">✏ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ฝ่ายก่อสร้าง (BA)</div>
+                <div class="btns"><span class="btn ghost">บันทึก (Save)</span></div></div>
+              <div class="tabs"><span class="tb">ข้อมูลหลัก</span><span class="tb on"><span class="mk">1</span>&nbsp;Project Sequences</span></div>
+              <div class="grp"><div class="gt">ชุดเลขรหัสงานโครงการ</div>
+                <div class="row">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ชุดเลขรหัสงานโครงการ (Project Job No. Sequence) <span class="mk">2</span></div><div class="vv">JB%(y)s-</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ชุดเลขรหัสงาน PM (Project PM No. Sequence) <span class="mk">3</span></div><div class="vv">PMB%(y)s-</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ชุดเลขรหัสงานบริการ (Project Service No. Sequence) <span class="mk">4</span></div><div class="vv">SB%(y)s-</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ชุดเลขรหัสงานโครงการขาย (Sale Project Job No. Sequence) <span class="mk">5</span></div><div class="vv">ตั้งที่ฟอร์มผู้ใช้ (NV)</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>ประเภท</th><th>รหัสงานที่ได้</th></tr></thead>
+                <tbody>
+                  <tr><td>Job</td><td><span class="badge gray">มาตรฐาน</span> JBNV26-0001</td></tr>
+                  <tr><td>PM</td><td>PMBNV26-0001</td></tr>
+                  <tr><td>Service</td><td>SBNV26-0001</td></tr>
+                  <tr><td>Sales</td><td>SNV26-0001</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดแท็บ <b>Project Sequences</b> ของแผนก</li>
+            <li>ตั้ง <b>ชุดเลขรหัสงานโครงการ (Project Job No. Sequence)</b> สำหรับงานปกติ</li>
+            <li>ตั้ง <b>ชุดเลขรหัสงาน PM (Project PM No. Sequence)</b> สำหรับงานบำรุงรักษา</li>
+            <li>ตั้ง <b>ชุดเลขรหัสงานบริการ (Project Service No. Sequence)</b> สำหรับงานบริการ</li>
+            <li>สำหรับงานขาย (Sales) ตั้ง <b>ชุดเลขรหัสงานโครงการขาย</b> ที่ฟอร์มผู้ใช้ (เฉพาะผู้จัดการ ERP)</li>
+          </ol>
+          <div class="tip">ระบบแทรกอักษรย่อพนักงานขายไว้ก่อนเลขปี 2 หลักให้เอง (เช่น JB26-0001 → JBNV26-0001) · อักษรย่อตั้งที่ฟอร์มผู้ใช้ (เว้นว่าง = ดึงอักษรตัวแรกชื่อ–นามสกุล)</div>
+          <div class="mod">โมดูล: <code>od19_project_document_sequence</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>รหัสงานย่อย (Task Code) ที่ระบบออกอัตโนมัติเมื่อสร้างงาน</h3>
+          <div class="path">เส้นทาง: ฟอร์มโครงการ › แท็บ <b>งาน (Tasks)</b> › เปิดงานย่อย › ดู <b>รหัสงานย่อย (Task Code)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> โครงการ</div>
+              <div class="mi active">โครงการ</div>
+              <div class="mi">งาน</div>
+              <div class="mi">ประเภทโครงการ</div>
+              <div class="mi">รายงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>โครงการ</span><span>›</span><span>JBNV26-0004</span><span>›</span><span class="cur">งานย่อย</span>
+              <span class="sp"></span><span class="ctl">✏ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">งานย่อย (Task)</div>
+                <div class="btns"><span class="btn ghost">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลงานย่อย</div>
+                <div class="row">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> รหัสงานย่อย (Task Code) <span class="mk">1</span></div><div class="vv">TBANV0001</div></div>
+                  <div class="fld"><div class="lb"><span class="badge gray">มาตรฐาน</span> ชื่องาน (Task Title) <span class="mk">2</span></div><div class="vv">ติดตั้งตู้ไฟชั้น 2</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ประเภทโครงการ (Project Type) <span class="mk">3</span></div><div class="vv sel">งานติดตั้ง (Installation)</div></div>
+                  <div class="fld"><div class="lb">โครงการ (Project) <span class="mk">4</span></div><div class="vv">JBNV26-0004</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>งานย่อย <b>ห้ามย้อนขั้นตอน</b> (ย้ายจากขั้น sequence มากไปน้อย) — เฉพาะผู้ดูแลระบบ (Administrator) เท่านั้นที่ย้อนได้</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจ <b>รหัสงานย่อย (Task Code)</b> รูปแบบ T + รหัสแผนก + อักษรย่อ + เลขรัน</li>
+            <li>กรอก <b>ชื่องาน (Task Title)</b></li>
+            <li>เลือก <b>ประเภทโครงการ (Project Type)</b> ของงานย่อย</li>
+            <li>ยืนยัน <b>โครงการ (Project)</b> ที่ผูกอยู่</li>
+          </ol>
+          <div class="tip">รหัสงานย่อยออกรหัสจากรหัสแผนกและอักษรย่อของโครงการโดยอัตโนมัติ (เช่น TBANV0001 = T + BA + NV + 0001)</div>
+          <div class="mod">โมดูล: <code>od19_project_document_sequence</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>เรียกเก็บค่าบริการจาก Timesheet (Timesheet → Invoice)</h3>
+          <div class="path">เส้นทาง: การขาย (Sales) › การออกใบแจ้งหนี้ › <b>ออกใบแจ้งหนี้จาก Timesheet (Invoice Timesheets)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> การขาย</div>
+              <div class="mi">คำสั่ง</div>
+              <div class="mi active">การออกใบแจ้งหนี้</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การขาย</span><span>›</span><span>การออกใบแจ้งหนี้</span><span>›</span><span class="cur">ออกใบแจ้งหนี้จาก Timesheet</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ออกใบแจ้งหนี้จาก Timesheet (Invoice Timesheets)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;สร้างใบแจ้งหนี้ (Create Invoices)</span></div></div>
+              <div class="grp"><div class="gt">ขอบเขตการเรียกเก็บ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ใบสั่งขาย (Sales Orders) <span class="mk">1</span></div><div class="vv sel">SO26018 — งานติดตั้งระบบไฟฟ้า</div></div>
+                  <div class="fld"><div class="lb">จากวันที่ (From) <span class="mk">2</span></div><div class="vv sel">01/03/2026</div></div>
+                  <div class="fld"><div class="lb">ถึงวันที่ (To) <span class="mk">3</span></div><div class="vv sel">31/03/2026</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>ใบสั่งขาย</th><th>ชั่วโมงค้างเรียกเก็บ</th><th>ยอดที่เรียกเก็บได้</th></tr></thead>
+                <tbody>
+                  <tr><td>SO26018</td><td class="num">24.0</td><td class="num">36,000.00</td></tr>
+                </tbody>
+              </table>
+              <div class="alert ok"><span>✅</span><span>ปุ่ม <b>Timesheet ค้างเรียกเก็บ (Unbilled Timesheets)</b> บนฟอร์มโครงการ/ใบสั่งขายจะแสดงเฉพาะเมื่อมีรายการค้าง</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ใบสั่งขาย (Sales Orders)</b> ที่จะเรียกเก็บ</li>
+            <li>กำหนด <b>จากวันที่ (From)</b></li>
+            <li>กำหนด <b>ถึงวันที่ (To)</b> (เว้นว่าง = ทั้งหมด)</li>
+            <li>กด <b>สร้างใบแจ้งหนี้ (Create Invoices)</b> เพื่อสร้างใบแจ้งหนี้จากชั่วโมงค้าง</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ต้องมีใบสั่งขายที่ <b>ยืนยันแล้ว</b> และสินค้าต้องเป็นแบบ “เรียกเก็บตามเวลาที่ใช้ (Timesheet)” — มิฉะนั้นระบบจะไม่พบรายการที่เรียกเก็บได้</div>
+          <div class="tip">Timesheet ที่เรียกเก็บได้ = ผูกกับรายการขายที่ <code>invoice_policy = 'delivery'</code> และ <code>service_type = 'timesheet'</code> และยังไม่มี <code>timesheet_invoice_id</code></div>
+          <div class="mod">โมดูล: <code>od19_project_timesheet_billing</code> · <code>sale_timesheet</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>ตรวจคุณภาพข้อมูลโครงการ (ไม่มีรหัสงาน / ไม่มีบัญชีวิเคราะห์)</h3>
+          <div class="path">เส้นทาง: โครงการ › <b>โครงการที่ไม่มีรหัสงาน (Projects without Job Number)</b> · <b>โครงการที่ไม่มีบัญชีวิเคราะห์ (Projects without Analytic Account)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> โครงการ</div>
+              <div class="mi">โครงการ</div>
+              <div class="mi">งาน</div>
+              <div class="mi">ประเภทโครงการ</div>
+              <div class="mi active">รายงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>โครงการ</span><span>›</span><span class="cur">โครงการที่ไม่มีรหัสงาน</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">โครงการที่ไม่มีรหัสงาน (Projects without Job Number)</div>
+                <div class="btns"><span class="btn ghost">▾ ตัวกรอง</span></div></div>
+              <table class="lines">
+                <thead><tr><th>ชื่อโครงการ</th><th>แผนก</th><th>หมายเหตุ</th></tr></thead>
+                <tbody>
+                  <tr><td>งานปรับปรุงสำนักงาน <span class="mk">1</span></td><td>ฝ่ายก่อสร้าง (BA)</td><td><span class="badge bad">ไม่มีรหัสงาน</span></td></tr>
+                  <tr><td>งานบำรุงรักษา คลังสินค้า <span class="mk">2</span></td><td>ฝ่ายก่อสร้าง (BA)</td><td><span class="badge bad">ไม่มีบัญชีวิเคราะห์</span></td></tr>
+                </tbody>
+              </table>
+              <div class="alert info"><span>ℹ️</span><span>เมนูตรวจคุณภาพข้อมูลแสดงเฉพาะ <b>ผู้จัดการโครงการ (Project Manager)</b></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดเมนู <b>โครงการที่ไม่มีรหัสงาน</b> เพื่อตามหาโครงการที่ยังไม่มีรหัสงาน</li>
+            <li>เปิดเมนู <b>โครงการที่ไม่มีบัญชีวิเคราะห์</b> เพื่อตามหาโครงการที่ยังไม่ผูกบัญชีวิเคราะห์</li>
+          </ol>
+          <div class="tip">สองเมนูนี้เป็นเครื่องมือตรวจคุณภาพข้อมูล — เมื่อแก้ข้อมูลให้ครบ โครงการจะหายออกจากรายการโดยอัตโนมัติ</div>
+          <div class="edge"><b>กรณีปลีกย่อย &amp; ข้อยกเว้น</b> โครงการที่ยังไม่ระบุแผนกจะถูกจัดเข้า fail-safe (กลุ่มขอบเขตแผนกยังมองเห็นได้) เพื่อไม่ให้งานหลุดการติดตาม</div>
+          <div class="mod">โมดูล: <code>od19_project_enhanced</code> · <code>od19_project_analytic</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาคโครงการ &amp; ลงเวลา)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>รหัสงานซ้ำ</b> ระบบบล็อกการบันทึก (unique) — อย่าตั้งรหัสซ้ำกับโครงการอื่น ให้ปล่อยให้ระบบออกรหัสอัตโนมัติ</div>
+      <div class="ec"><b>เจ้าของ/ผู้รับเหมาไม่มีบทบาท</b> บันทึกไม่ผ่าน — ต้องตั้งบทบาท Project Owner / Contractor ให้ผู้ติดต่อก่อน (ภาค 1)</div>
+      <div class="ec"><b>เปลี่ยนแผนก/ประเภท/พนักงานขายหลังออกรหัสงาน</b> ระบบอาจออกรหัสงานใหม่ถ้ายังว่าง — ตรวจรหัสที่ใช้งานอยู่ก่อนเปลี่ยน</div>
+      <div class="ec"><b>Sales ไม่มีชุดเลขงานขาย</b> ระบบไม่เดาให้ — แจ้งให้ตั้ง Sale Project Job No. Sequence ที่ผู้ขายก่อน</div>
+      <div class="ec"><b>ไม่มีบัญชีวิเคราะห์</b> ทำให้คิดต้นทุน/กำไรไม่ได้ — ใช้เมนู Projects without Analytic Account ตามหาและแก้</div>
+      <div class="ec"><b>ย้อนขั้นตอนงานย่อย</b> ทำไม่ได้ (ผู้ใช้ทั่วไป) — เฉพาะผู้ดูแลระบบที่ย้อนได้ เพื่อกันข้อมูลย้อนกลับผิดทาง</div>
+      <div class="ec"><b>P&amp;L เป็นศูนย์ทั้งที่ทำงานแล้ว</b> ให้ตรวจว่ารับรู้รายได้แล้ว และมีบัญชีวิเคราะห์ผูกอยู่หรือไม่</div>
+      <div class="ec"><b>Timesheet ไม่ถูกเรียกเก็บ</b> เกิดเมื่อสินค้าไม่ใช่แบบ Timesheet หรือยังไม่ยืนยันใบสั่งขาย — ตรวจชนิดสินค้าและสถานะ SO ก่อน</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 3 โครงการ &amp; ลงเวลา</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

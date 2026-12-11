@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 12 · เอกสาร &amp; ลายเซ็น — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 12 · เอกสารและลายเซ็น<br>Documents &amp; Signing — ทีละหน้าจอ</h1>
+    <h2>ศูนย์เอกสารกลาง → รับเข้า Intake → สแกน/OCR → จัดหมวด &amp; ความลับ → นโยบายอายุ → ดึงเอกสาร Pull → ลำดับเลขไทย → ลงนาม Sign → ประกาศ → แฟ้มเรื่องเรียกร้อง</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอการบริหาร “เอกสาร” ขององค์กรตั้งแต่ต้นน้ำถึงปลายน้ำ พร้อมหมายเลขชี้จุดที่ต้องกด
+      อ้างอิงฟอร์ม เมนู ปุ่ม และฟิลด์ของโมดูล <code>od19_document_hub</code> · <code>od19_document_intake</code> ·
+      <code>od19_document_scan</code> · <code>od19_document_pull</code> · <code>od19_document_sequence</code> ·
+      <code>od19_document_sign</code> · <code>od19_claim_document</code> ที่ติดตั้งในระบบจริง
+      หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 12 · เอกสาร &amp; ลายเซ็น</strong></div>
+      <div><span>จำนวนขั้น</span><strong>11 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิง
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของงานเอกสารและลายเซ็น</h3>
+    <div class="strip">
+      <span class="s">1 คลังเอกสารกลาง</span><span class="a">›</span>
+      <span class="s">2 รับเข้า Intake</span><span class="a">›</span>
+      <span class="s">3 ช่องทาง + กฎจัดหมวด</span><span class="a">›</span>
+      <span class="s">4 สแกนเป็นบทความ</span><span class="a">›</span>
+      <span class="s">5 จัดหมวด &amp; ความลับ</span><span class="a">›</span>
+      <span class="s">6 นโยบายอายุ</span><span class="a">›</span>
+      <span class="s">7 ดึงเอกสาร Pull</span><span class="a">›</span>
+      <span class="s">8 ลำดับเลขไทย</span><span class="a">›</span>
+      <span class="s">9 สร้างเอกสารลงนาม</span><span class="a">›</span>
+      <span class="s">10 ส่งเพื่อลงนาม</span><span class="a">›</span>
+      <span class="s">11 แฟ้มเรื่องเรียกร้อง</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เข้าแอปศูนย์เอกสาร แล้วเปิดคลังเอกสารกลาง</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › ศูนย์เอกสาร (Document Hub) › <b>คลังเอกสารกลาง (Central Document Hub)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📄</span> ศูนย์เอกสาร</div>
+              <div class="mi active">คลังเอกสารกลาง</div>
+              <div class="mi">หมวดหมู่เอกสาร</div>
+              <div class="mi">นโยบายการเก็บรักษา</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์เอกสาร</span><span>›</span><span class="cur">คลังเอกสารกลาง</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">คลังเอกสารกลาง (Central Document Hub)</div></div>
+              <table class="lines">
+                <thead><tr><th>เอกสาร (ไฟล์แนบ)</th><th>หมวดเอกสาร</th><th>ที่มา (Source)</th><th>ระดับความลับ</th></tr></thead>
+                <tbody>
+                  <tr><td>INV_2026_0088.pdf <span class="mk">1</span></td><td>ขาย (SAL)</td><td>สร้างจากระบบ</td><td>ภายใน</td></tr>
+                  <tr><td>PO_BA_26_00051.pdf</td><td>ใบสั่งซื้อ (PUR_PO)</td><td>รับจากภายนอก</td><td>ภายใน</td></tr>
+                  <tr><td>สัญญาจ้าง_สมชาย.pdf</td><td>ทรัพยากรบุคคล (HR)</td><td>รับจากภายนอก</td><td>ความลับ</td></tr>
+                </tbody>
+              </table>
+              <div class="grp"><div class="gt">ตัวกรองสำเร็จรูป</div>
+                <div class="small">รับจากภายนอก (Received from External) · สร้างจากระบบ (Generated by System) · รอสกัดข้อความ (Waiting for Text Extraction) <span class="mk">2</span></div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>โมดูลนี้เป็นศูนย์กลาง metadata ของไฟล์แนบ (<code>ir.attachment</code>) — จัดหมวด/ที่มา/นโยบายอายุได้จากที่เดียว <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>คลิกตัวสลับแอป เลือก <b>ศูนย์เอกสาร (Document Hub)</b> แล้วเข้า <b>คลังเอกสารกลาง</b></li>
+            <li>ใช้ <b>ตัวกรองสำเร็จรูป</b> และช่องค้นหาเพื่อหาฟล์ตามที่มา/สถานะสกัดข้อความ</li>
+            <li>เปิด <b>หมวดหมู่เอกสาร</b> และ <b>นโยบายการเก็บรักษา</b> (สำหรับผู้จัดการเอกสาร)</li>
+          </ol>
+          <div class="tip">ค้นหาชื่อไฟล์ใช้ดัชนี trigram (ติดตั้ง <code>pg_trgm</code> อัตโนมัติ) — ค้นได้แม่นแม้พิมพ์ผิดเล็กน้อย</div>
+          <div class="mod">โมดูล: <code>od19_document_hub</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>รับเข้าเอกสาร (Intake) — กล่องรับเข้าและประมวลผล</h3>
+          <div class="path">เส้นทาง: ศูนย์เอกสาร › <b>กล่องรับเข้า</b> › เปิดรายการ › <b>ประมวลผล (Process)</b> › เชื่อมโยงเข้าคลัง</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📄</span> ศูนย์เอกสาร</div>
+              <div class="mi active">กล่องรับเข้า</div><div class="mi">อัปโหลดยกชุด</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์เอกสาร</span><span>›</span><span class="cur">กล่องรับเข้า (Inbox)</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t">กล่องรับเข้า (Inbox)</div>
+                <div class="btns"><span class="btn ghost"><span class="mk">4</span>&nbsp;ปฏิเสธ</span><span class="btn pri"><span class="mk">3</span>&nbsp;ประมวลผล (Process)</span></div>
+              </div>
+              <div class="grp"><div class="gt">รายละเอียดเอกสารรับเข้า</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อ (Name) <span class="mk">1</span></div><div class="vv">ใบวางบิล บ.วัสดุก่อสร้างไทย</div></div>
+                  <div class="fld"><div class="lb">ช่องทาง (Channel) <span class="mk">2</span></div><div class="vv sel">อีเมลบัญชี (billing@autoinfo.co.th)</div></div>
+                  <div class="fld"><div class="lb">ไฟล์ (File)</div><div class="vv">bill_thai.pdf</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> หมวดที่แนะนำ (Suggested Category)</div><div class="vv">จัดซื้อ (PUR)</div></div>
+                  <div class="fld"><div class="lb">ความมั่นใจ (Confidence)</div><div class="vv">92%</div></div>
+                  <div class="fld"><div class="lb">วิธีจัดหมวด (Classify Method)</div><div class="vv">AI + กฎ</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>รายการสถานะ <b>ล้มเหลว (Failed)</b> ให้เปิดดู <b>บันทึกการประมวลผล (Log)</b> แล้วประมวลผลซ้ำ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดรายการใน <b>กล่องรับเข้า</b> แล้วตรวจชื่อ/ไฟล์</li>
+            <li>ตรวจ <b>ช่องทาง (Channel)</b> ที่เอกสารเข้ามา (โฟลเดอร์/อีเมล alias)</li>
+            <li>กด <b>ประมวลผล (Process)</b> ให้ระบบจัดหมวด + สร้างไฟล์แนบในคลังกลาง</li>
+            <li>ถ้าไม่ใช่เอกสารที่ต้องการ กด <b>ปฏิเสธ (Reject)</b></li>
+          </ol>
+          <div class="tip">งานตั้งเวลา (Cron) จะสแกนช่องทางโฟลเดอร์/อีเมลเป็นระยะ นำเข้าเอกสารให้เองอัตโนมัติ</div>
+          <div class="mod">โมดูล: <code>od19_document_intake</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>ตั้งช่องทางรับเอกสารและกฎจัดหมวดอัตโนมัติ</h3>
+          <div class="path">เส้นทาง: ศูนย์เอกสาร › <b>ช่องทางรับเอกสาร</b> · <b>กฎจัดหมวด</b> › ตั้งโฟลเดอร์/อีเมล › เปิด OCR/AI</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📄</span> ศูนย์เอกสาร</div>
+              <div class="mi">กล่องรับเข้า</div><div class="mi active">ช่องทางรับเอกสาร</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์เอกสาร</span><span>›</span><span class="cur">ช่องทางรับเอกสาร</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ช่องทางรับเอกสาร (Channels)</div>
+                <div class="btns"><span class="btn pri">สร้าง</span></div></div>
+              <table class="lines">
+                <thead><tr><th>ชื่อ</th><th>ประเภท (Kind) <span class="mk">1</span></th><th>หมวดเริ่มต้น</th><th>OCR</th><th>AI</th><th>สแกนล่าสุด <span class="mk">2</span></th></tr></thead>
+                <tbody>
+                  <tr><td>โฟลเดอร์จัดซื้อ</td><td>folder</td><td>จัดซื้อ (PUR)</td><td>✔</td><td>✔</td><td>2026-12-11 08:00</td></tr>
+                  <tr><td>อีเมลบัญชี</td><td>email_alias</td><td>ใบกำกับภาษี (SAL_TAX)</td><td>✔</td><td>✔</td><td>2026-12-11 07:55</td></tr>
+                </tbody>
+              </table>
+              <div class="grp"><div class="gt">กฎจัดหมวด (Classify Rule) <span class="mk">3</span></div>
+                <div class="small">เมื่อชื่อไฟล์มีคำว่า “INV” → หมวด ขาย (SAL) · เมื่อคู่ค้า = บ.วัสดุก่อสร้างไทย → หมวด จัดซื้อ (PUR)</div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>เปิด <b>OCR</b> เพื่อสกัดข้อความ และ <b>AI</b> เพื่อช่วยจัดหมวดจากเนื้อหา <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>สร้าง/แก้ <b>ช่องทางรับเอกสาร</b> เลือกประเภท — โฟลเดอร์ หรือ อีเมล alias</li>
+            <li>กำหนด <b>หมวดเริ่มต้น (Default Category)</b> และเปิด <b>OCR / AI</b> ตามต้องการ</li>
+            <li>ตั้ง <b>กฎจัดหมวด (Classify Rule)</b> ไว้ล่วงหน้าเพื่อจัดหมวดอัตโนมัติ</li>
+            <li>ตรวจ <b>สแกนล่าสุด (Last Scan)</b> และ <b>ข้อผิดพลาดล่าสุด</b> ว่าไม่มีปัญหาการเชื่อมต่อ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ช่องทาง <b>โฟลเดอร์</b> ต้องระบุ Path · ช่องทาง <b>อีเมล</b> ต้องมี Alias</div>
+          <div class="mod">โมดูล: <code>od19_document_intake</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>สแกนเอกสารด้วยกล้องแล้วแปลงเป็นบทความ (OCR)</h3>
+          <div class="path">เส้นทาง: คลังความรู้ (Knowledge) › <b>สแกนเป็นบทความ</b> › ถ่ายภาพ › ให้ AI ช่วย › <b>สร้างบทความ</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📚</span> คลังความรู้</div>
+              <div class="mi active">สแกนเป็นบทความ</div><div class="mi">บทความ</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คลังความรู้</span><span>›</span><span class="cur">สแกนเป็นบทความ</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สแกนเอกสาร → บทความ</div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;สร้างบทความ</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลการสแกน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ภาพถ่าย (Camera) <span class="mk">1</span></div><div class="vv">สแกน_คู่มือ_11.jpg</div></div>
+                  <div class="fld"><div class="lb">หมวดความรู้ (Category) <span class="mk">2</span></div><div class="vv sel">ขั้นตอน (Procedure)</div></div>
+                  <div class="fld"><div class="lb">ใช้ AI ช่วยสรุป <span class="mk">3</span></div><div class="vv">✔ เปิด</div></div>
+                  <div class="fld"><div class="lb">ชื่อบทความ (Title)</div><div class="vv">วิธีตรวจรับสินค้าเข้า</div></div>
+                  <div class="fld"><div class="lb">คำค้น (Keywords)</div><div class="vv">ตรวจรับ, รับของ, คลัง</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ผลสแกนจะถูกจัดเก็บในคลังเอกสารกลาง และแนบภาพถ่ายจากกล้องใน Chatter ทุกที่ในระบบ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดกล้องเพื่อ <b>สแกน/ถ่ายภาพ</b> เอกสารที่ต้องการ</li>
+            <li>เลือก <b>หมวดความรู้ (Knowledge Category)</b> — ขั้นตอน/แก้ปัญหา/FAQ/ทั่วไป</li>
+            <li>เปิด <b>ใช้ AI ช่วย</b> เพื่อสกัดข้อความและสรุปเนื้อหา</li>
+            <li>กด <b>สร้างบทความ</b> — ระบบสร้างบทความและเก็บไฟล์เข้า Hub</li>
+          </ol>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ถ้าโทรศัพท์ไม่รองรับกล้อง ใช้ปุ่ม <b>อัปโหลดยกชุด (Bulk Upload)</b> นำเข้าไฟล์แทนได้</div>
+          <div class="mod">โมดูล: <code>od19_document_scan</code> (+ <code>od19_knowledge_enhanced</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>จำแนกและจัดเก็บเอกสารในคลังกลาง (หมวด · ที่มา · ความลับ)</h3>
+          <div class="path">เส้นทาง: คลังเอกสารกลาง › เปิดไฟล์แนบ › กลุ่ม <b>“ศูนย์เอกสาร (OD19)”</b> › ระบุหมวด/ที่มา/ความลับ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📄</span> ศูนย์เอกสาร</div>
+              <div class="mi active">คลังเอกสารกลาง</div><div class="mi">หมวดหมู่เอกสาร</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์เอกสาร</span><span>›</span><span>คลังเอกสารกลาง</span><span>›</span><span class="cur">INV_2026_0088.pdf</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">INV_2026_0088.pdf</span></div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt">ศูนย์เอกสาร (OD19)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">หมวดเอกสาร (Category) <span class="mk">1</span></div><div class="vv sel">ขาย (SAL)</div></div>
+                  <div class="fld"><div class="lb">ที่มา (Source) <span class="mk">2</span></div><div class="vv sel">สร้างจากระบบ (Generated by System)</div></div>
+                  <div class="fld"><div class="lb">วันที่บนเอกสาร (Document Date)</div><div class="vv">2026-12-08</div></div>
+                  <div class="fld"><div class="lb">คู่ค้า (Partner)</div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">แผนก (Department)</div><div class="vv">ฝ่ายขาย</div></div>
+                  <div class="fld"><div class="lb">ระดับความลับ (Confidentiality) <span class="mk">3</span></div><div class="vv sel">ภายใน</div></div>
+                  <div class="fld"><div class="lb">เลขอ้างอิงต้นทาง (Source Reference)</div><div class="vv">INV/2026/0088</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>หมวดเอกสาร (Document Category)</b> ให้ถูกต้อง</li>
+            <li>ระบุ <b>ที่มา (Source)</b> — รับจากภายนอก / สร้างจากระบบ / ยกมาจาก Odoo 15</li>
+            <li>กำหนด <b>ระดับความลับ (Confidentiality Level)</b> — สาธารณะ/ภายใน/ความลับ/ลับมาก</li>
+            <li>กรอกข้อมูลอ้างอิง (วันที่บนเอกสาร · คู่ค้า · แผนก) ให้ครบเพื่อการค้นหาและนโยบายอายุ</li>
+          </ol>
+          <div class="tip">ตั้ง <b>นโยบายอายุเริ่มต้น</b> ที่ระดับหมวดหมู่ เพื่อให้เอกสารในหมวดนั้นได้นโยบายอัตโนมัติ</div>
+          <div class="mod">โมดูล: <code>od19_document_hub</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>กำหนดนโยบายอายุการเก็บรักษาและล็อกห้ามทำลาย</h3>
+          <div class="path">เส้นทาง: คลังเอกสารกลาง › ไฟล์แนบ › เลือก <b>นโยบายอายุ</b> › เปิด <b>ห้ามทำลาย (Do Not Destroy)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📄</span> ศูนย์เอกสาร</div>
+              <div class="mi active">คลังเอกสารกลาง</div><div class="mi">นโยบายการเก็บรักษา</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์เอกสาร</span><span>›</span><span>คลังเอกสารกลาง</span><span>›</span><span class="cur">นโยบายอายุ</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">นโยบายการเก็บรักษา (Retention)</div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt">อายุการเก็บและสถานะ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">นโยบายอายุ (Retention Policy) <span class="mk">1</span></div><div class="vv sel">บัญชี 7 ปี</div></div>
+                  <div class="fld"><div class="lb">ครบกำหนดเก็บรักษา (Retention Until) <span class="mk">2</span></div><div class="vv">2033-12-08 (คำนวณอัตโนมัติ)</div></div>
+                  <div class="fld"><div class="lb">ห้ามทำลาย (Do Not Destroy) <span class="mk">3</span></div><div class="vv">✔ Legal hold (อยู่ในข้อพิพาท)</div></div>
+                  <div class="fld"><div class="lb">ระเบียนที่ใช้ไฟล์เดียวกัน <span class="mk">4</span></div><div class="vv">1 (ไม่พบไฟล์ซ้ำ)</div></div>
+                  <div class="fld"><div class="lb">สถานะสกัดข้อความ (Text Extraction) <span class="mk">5</span></div><div class="vv">สกัดแล้ว</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ถ้าไม่กรอก <b>วันที่บนเอกสาร</b> ระบบจะไม่คำนวณวันครบกำหนดเก็บรักษาให้</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ / สังเกต</h4>
+          <ol>
+            <li>เลือก <b>นโยบายอายุ (Retention Policy)</b> ของหมวดเอกสาร</li>
+            <li>ดู <b>ครบกำหนดเก็บรักษา (Retention Until)</b> ที่ระบบคำนวณจากวันที่บนเอกสาร + อายุ</li>
+            <li>เปิด <b>ห้ามทำลาย (Do Not Destroy)</b> สำหรับเอกสารที่อยู่ระหว่างข้อพิพาท/ตรวจสอบ</li>
+            <li>ตรวจ <b>ระเบียนที่ใช้ไฟล์เดียวกัน</b> (checksum) เพื่อจับเอกสารซ้ำ</li>
+            <li>ดู <b>สถานะสกัดข้อความ</b> — ยังไม่เข้าคิว/รอสกัด/สกัดแล้ว/ล้มเหลว/ข้าม</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: <b>ห้ามทำลาย (Legal hold)</b> กันไม่ให้ระบบทำลายเอกสารแม้ครบกำหนด</div>
+          <div class="mod">โมดูล: <code>od19_document_hub</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>ดึงรายการจากเอกสารต้นทาง (Document Pull)</h3>
+          <div class="path">เส้นทาง: การเงิน › ผู้ขาย › <b>ใบวางบิล (ใหม่)</b> › <b>ดึงรายการจากเอกสารต้นทาง (Pull Lines from Source)</b> › เลือกต้นทาง › <b>ดึงรายการ</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> การเงิน</div>
+              <div class="mi active">ผู้ขาย</div><div class="mi">ลูกค้า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การเงิน</span><span>›</span><span>ผู้ขาย</span><span>›</span><span>ใบวางบิล</span><span>›</span><span class="cur">ใหม่</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ใบวางบิลผู้ขาย (ใหม่)</div>
+                <div class="btns"><span class="btn ghost"><span class="mk">2</span>&nbsp;ดึงรายการจากเอกสารต้นทาง</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลใบวางบิล</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ผู้ขาย (Vendor) <span class="mk">3</span></div><div class="vv sel">บริษัท วัสดุก่อสร้างไทย จำกัด</div></div>
+                  <div class="fld"><div class="lb">เอกสารต้นทาง (Source Document)</div><div class="vv sel">PO00051 (ยืนยันแล้ว)</div></div>
+                  <div class="fld"><div class="lb">รูปแบบการดึง <span class="mk">4</span></div><div class="vv sel">เลือกบรรทัด (Select Lines)</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>สินค้า</th><th>จำนวนคงเหลือ</th><th>ราคา/หน่วย</th><th>เอกสารต้นทาง <span class="mk">5</span></th></tr></thead>
+                <tbody>
+                  <tr><td>ท่อ PVC 2 นิ้ว</td><td class="num">50</td><td class="num">120.00</td><td>PO00051</td></tr>
+                  <tr><td>ข้อต่อ PVC 2 นิ้ว</td><td class="num">80</td><td class="num">15.00</td><td>PO00051</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info"><span>ℹ️</span><span>ระบบดึงเฉพาะบรรทัดที่ <b>ยังไม่ถูกดึง</b> และมี <b>จำนวนคงเหลือ</b> — กันข้อมูลซ้ำ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดเอกสารปลายทางที่ยังเป็น <b>ฉบับร่าง</b></li>
+            <li>กด <b>ดึงรายการจากเอกสารต้นทาง (Pull Lines from Source)</b></li>
+            <li>เลือก <b>เอกสารต้นทาง</b> ที่ตรงเงื่อนไข (คู่ค้า/สถานะ)</li>
+            <li>เลือกรูปแบบ — <b>ทั้งหมด</b> หรือ <b>เลือกรายบรรทัด</b></li>
+            <li>ติ๊กบรรทัดที่ต้องการ (ดูจำนวนคงเหลือ) แล้วกด <b>ดึงรายการ (Pull Lines)</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: จัดการ/ลบต้นทางได้เฉพาะเมื่อเอกสารปลายทางยัง <b>ฉบับร่าง</b> — ถ้ายืนยันแล้วระบบไม่อนุญาต</div>
+          <div class="mod">โมดูล: <code>od19_document_pull</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>ตั้งเลขที่เอกสารแบบไทย (Thai Document Sequence)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › <b>เทคนิค › ลำดับเลข (Sequences)</b> › เปิดลำดับ › แทรก <code>%(month_th)s</code> › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚙️</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div><div class="mi">ลำดับเลข</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span>ลำดับเลข</span><span>›</span><span class="cur">ใบเสนอราคา</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ลำดับเลข (Sequence) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt">รูปแบบเลขรัน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อ (Name) <span class="mk">1</span></div><div class="vv">ใบเสนอราคา</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> คำนำหน้า (Prefix) <span class="mk">2</span></div><div class="vv">QT/%(month_th_short)s/%(year)s/</div></div>
+                  <div class="fld"><div class="lb">จำนวนหลัก (Padding) <span class="mk">3</span></div><div class="vv">5</div></div>
+                  <div class="fld"><div class="lb">ตัวอย่างผลลัพธ์</div><div class="vv">QT/ธ.ค./2569/00042</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ตัวแปรไทยที่ใช้ได้: <code>%(month_th)s</code> (เดือนเต็ม) · <code>%(month_th_short)s</code> (เดือนย่อ) · <code>%(year)s</code> = พ.ศ. <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>ลำดับเลข (Sequences)</b> แล้วค้นหา/เปิดลำดับที่ต้องการ</li>
+            <li>ปรับ <b>คำนำหน้า (Prefix)</b> (เช่น ของใบกำกับภาษี/ใบเสนอราคา)</li>
+            <li>ตั้ง <b>จำนวนหลัก (Padding)</b> ตามรูปแบบ</li>
+            <li>แทรกตัวแปรไทย เช่น <code>%(month_th)s</code> หรือ <code>%(month_th_short)s</code> แล้วบันทึกและทดสอบสร้างเอกสารใหม่</li>
+          </ol>
+          <div class="tip">ปีพุทธศักราชใช้ <code>%(year)s</code> จากชุดฐานไทย (<code>l10n_th_base_sequence</code>) — โมดูลนี้เพิ่มชื่อเดือนไทยเข้ามา</div>
+          <div class="mod">โมดูล: <code>od19_document_sequence</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>สร้างเอกสารลงนามจากเทมเพลต (Signing)</h3>
+          <div class="path">เส้นทาง: ลงนาม › <b>เอกสาร (Documents)</b> › สร้าง › เลือก <b>เทมเพลต</b> › ตรวจผู้ลงนาม › <b>ส่งเพื่อลงนาม</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✍️</span> ลงนาม</div>
+              <div class="mi active">เอกสาร</div><div class="mi">เทมเพลต</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ลงนาม</span><span>›</span><span>เอกสาร</span><span>›</span><span class="cur">DS-2026-0007</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">DS-2026-0007</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;ส่งเพื่อลงนาม (Send for Signature)</span></div></div>
+              <div class="statbar"><span class="st on">ฉบับร่าง (Draft)</span><span class="a">→</span><span class="st">ส่งแล้ว (Sent)</span><span class="a">→</span><span class="st">ลงนามแล้ว (Signed)</span></div>
+              <div class="grp"><div class="gt">ข้อมูลเอกสาร</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">เทมเพลต (Template) <span class="mk">1</span></div><div class="vv sel">สัญญา NDA</div></div>
+                  <div class="fld"><div class="lb">ผู้ติดต่อหลัก (Main Contact) <span class="mk">2</span></div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">อ้างอิง (Reference)</div><div class="vv">QT/ธ.ค./2569/00042</div></div>
+                  <div class="fld"><div class="lb">กำหนดลงนามภายใน (Deadline) <span class="mk">3</span></div><div class="vv">2026-12-20</div></div>
+                  <div class="fld"><div class="lb">ผู้ลงนามถัดไป (Next Signer)</div><div class="vv">คุณสมศักดิ์ (ผู้อนุมัติ)</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>บทบาท (Role)</th><th>ผู้ลงนาม (Signer)</th><th>สถานะ</th></tr></thead>
+                <tbody>
+                  <tr><td>ผู้ว่าจ้าง</td><td>คุณสมชาย ใจดี</td><td><span class="badge gray">รอลงนาม</span></td></tr>
+                  <tr><td>ผู้รับจ้าง</td><td>คุณสมศักดิ์ ดีพร้อม</td><td><span class="badge gray">รอลงนาม</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>เทมเพลต (Template)</b> — ระบบดึงเนื้อหาและสร้างผู้ลงนามตามบทบาทให้</li>
+            <li>ตรวจ <b>เนื้อหาเอกสาร</b> และ <b>ผู้ติดต่อหลัก (Main Contact)</b></li>
+            <li>กำหนด <b>กำหนดลงนามภายใน (Signing Deadline)</b></li>
+            <li>กด <b>ส่งเพื่อลงนาม (Send for Signature)</b> — สถานะเปลี่ยนเป็น “ส่งแล้ว”</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ผู้ลงนามทุกคนต้องมี <b>ผู้ติดต่อ</b> และ <b>อีเมล</b> ครบ ไม่งั้นส่งไม่ได้</div>
+          <div class="tip">ใช้เทมเพลตกับสัญญาที่ใช้ซ้ำบ่อย (เช่น NDA) เพื่อให้ระบบสร้างผู้ลงนามตามบทบาทให้ทันที</div>
+          <div class="mod">โมดูล: <code>od19_document_sign</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>ติดตามผลลงนาม — ลงนามครบ/ส่งซ้ำ/หมดอายุ</h3>
+          <div class="path">เส้นทาง: ลงนาม › เอกสาร › <b>DS-2026-0007</b> › <b>ส่งซ้ำ (Resend)</b> · <b>ทำเครื่องหมายหมดอายุ</b> · <b>พิมพ์</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✍️</span> ลงนาม</div>
+              <div class="mi active">เอกสาร</div><div class="mi">เทมเพลต</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ลงนาม</span><span>›</span><span>เอกสาร</span><span>›</span><span class="cur">DS-2026-0007</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">DS-2026-0007</span></div>
+                <div class="btns"><span class="btn ghost"><span class="mk">2</span>&nbsp;ส่งซ้ำ (Resend)</span><span class="btn ghost"><span class="mk">3</span>&nbsp;ทำเครื่องหมายหมดอายุ</span><span class="btn pri"><span class="mk">5</span>&nbsp;พิมพ์ (Print)</span></div></div>
+              <div class="statbar"><span class="st on">ส่งแล้ว (Sent)</span><span class="a">→</span><span class="st done">ลงนามแล้ว (Signed)</span></div>
+              <div class="grp"><div class="gt">สถานะผู้ลงนาม <span class="mk">1</span></div>
+                <table class="lines">
+                  <thead><tr><th>บทบาท</th><th>ผู้ลงนาม</th><th>สถานะ</th><th>วันที่ลงนาม</th></tr></thead>
+                  <tbody>
+                    <tr><td>ผู้ว่าจ้าง</td><td>คุณสมชาย ใจดี</td><td><span class="badge ok">ลงนามแล้ว</span></td><td>2026-12-11</td></tr>
+                    <tr><td>ผู้รับจ้าง</td><td>คุณสมศักดิ์ ดีพร้อม</td><td><span class="badge gray">รอลงนาม</span></td><td>-</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="alert bad"><span>⛔</span><span>ผู้ลงนามที่ <b>ปฏิเสธ (Refused)</b> เอกสารจะหยุด — ผู้ลงนามที่ลงนามแล้ว <b>ลงนามซ้ำไม่ได้</b> <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ / สังเกต</h4>
+          <ol>
+            <li>ติดตาม <b>สถานะผู้ลงนาม</b> แต่ละคน (รอลงนาม/ลงนามแล้ว/ปฏิเสธ)</li>
+            <li>กด <b>ส่งซ้ำ (Resend)</b> ให้ผู้ลงนามที่ยังไม่ลงนาม</li>
+            <li>กด <b>ทำเครื่องหมายหมดอายุ (Mark Expired)</b> เมื่อเลยกำหนด</li>
+            <li>ตรวจกรณี <b>ปฏิเสธ (Refused)</b> พร้อมเหตุผล — แก้ไขและส่งใหม่ได้</li>
+            <li>กด <b>พิมพ์ (Print)</b> รายงาน PDF “เอกสารลงนาม” พร้อมตารางลายมือชื่อ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ผู้ลงนามทุกคนต้องมีอีเมล — และ Cron จะเปลี่ยนสถานะเป็น <b>หมดอายุ</b> อัตโนมัติเมื่อเลยกำหนด</div>
+          <div class="mod">โมดูล: <code>od19_document_sign</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>แฟ้มเรื่องเรียกร้องและทะเบียนแบบฟอร์ม (Claim Documents)</h3>
+          <div class="path">เส้นทาง: ศูนย์เอกสาร › <b>แฟ้มเรื่องเรียกร้อง (Claim File)</b> › สร้าง <b>CLM/2026/0031</b> › อ้างแบบฟอร์ม › ส่ง</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📄</span> ศูนย์เอกสาร</div>
+              <div class="mi">คลังเอกสารกลาง</div><div class="mi active">แฟ้มเรื่องเรียกร้อง</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์เอกสาร</span><span>›</span><span>แฟ้มเรื่องเรียกร้อง</span><span>›</span><span class="cur">CLM/2026/0031</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">CLM/2026/0031</span></div>
+                <div class="btns"><span class="btn ghost">ทะเบียนแบบฟอร์ม</span><span class="btn pri"><span class="mk">4</span>&nbsp;ส่ง (Submit)</span></div></div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">ส่งแล้ว</span><span class="a">→</span><span class="st">อนุมัติ</span><span class="a">→</span><span class="st">ปิด</span></div>
+              <div class="grp"><div class="gt">รายละเอียดเรื่องเรียกร้อง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ประเภท (Type) <span class="mk">1</span></div><div class="vv sel">เคลมประกัน (Warranty Claim)</div></div>
+                  <div class="fld"><div class="lb">เรื่อง (Issue) <span class="mk">2</span></div><div class="vv">อะไหล่ชุดควบคุมชำรุด</div></div>
+                  <div class="fld"><div class="lb">แบบฟอร์มอ้างอิง (Form + Rev) <span class="mk">3</span></div><div class="vv sel">FM-CL-01 · Rev 2</div></div>
+                  <div class="fld"><div class="lb">คู่ค้า (Partner)</div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">แผนก (Department)</div><div class="vv">ฝ่ายขาย</div></div>
+                  <div class="fld"><div class="lb">นโยบายเก็บรักษา</div><div class="vv sel">เคลม 5 ปี · ห้ามทำลาย</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ประเภทเรื่องเรียกร้อง (Type)</b> — เคลมประกัน/คืนสินค้า/เรียกร้องผู้ขาย ฯลฯ</li>
+            <li>กรอก <b>เรื่อง (Issue)</b> และเลือกคู่ค้า/แผนก</li>
+            <li>เลือก <b>แบบฟอร์มอ้างอิง (Form + Rev)</b> จากทะเบียนแบบฟอร์ม</li>
+            <li>แนบหลักฐาน + นโยบายเก็บรักษา แล้วกด <b>ส่ง (Submit)</b> เข้ากระบวนการอนุมัติ</li>
+          </ol>
+          <div class="tip">ไฟล์แนบของเรื่องเรียกร้องจัดเก็บในคลังเอกสารกลาง (ขั้น 1) จึงค้นหา/กำหนดหมวดและความลับได้จากที่เดียว</div>
+          <div class="mod">โมดูล: <code>od19_claim_document</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาคเอกสาร &amp; ลายเซ็น)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>สแกน/รับเข้าซ้ำ</b> ตรวจ <b>ระเบียนที่ใช้ไฟล์เดียวกัน</b> (checksum ตรงกัน) เพื่อจับเอกสารซ้ำก่อนจัดเก็บ</div>
+      <div class="ec"><b>รับเข้า Intake ล้มเหลว</b> สถานะ <b>ล้มเหลว (Failed)</b> → เปิดดูบันทึกการประมวลผล (Log) แล้วประมวลผลซ้ำ</div>
+      <div class="ec"><b>ลงนามครบ/ไม่ครบผู้ลงนาม</b> ถ้ามีคนปฏิเสธ (Refused) เอกสารหยุด · ลงนามครบจึงเป็น “ลงนามแล้ว”</div>
+      <div class="ec"><b>ผู้ลงนามไม่มีอีเมล</b> ระบบไม่ยอมให้ส่งเพื่อลงนาม — ต้องเพิ่มผู้ติดต่อ/อีเมลให้ครบก่อน</div>
+      <div class="ec"><b>หมดอายุการลงนาม</b> Cron เปลี่ยนสถานะเป็น “หมดอายุ” อัตโนมัติเมื่อเลยกำหนด — ใช้ทำเครื่องหมาย/รีเซ็ตกลับฉบับร่าง</div>
+      <div class="ec"><b>ครบกำหนดเก็บแต่ห้ามทำลาย</b> Legal hold (ห้ามทำลาย) กันไม่ให้ระบบทำลายเอกสารแม้ครบอายุ</div>
+      <div class="ec"><b>ดึงรายการซ้ำ</b> Pull ดึงเฉพาะบรรทัดที่ยังไม่ถูกดึงและมีจำนวนคงเหลือ — ถ้ายืนยันเอกสารแล้วจัดการต้นทางไม่ได้</div>
+      <div class="ec"><b>เลขที่เอกสารรูปแบบผิด</b> ตัวแปรชื่อเดือนไทยจะได้ค่าว่างถ้าเดือนอยู่นอกช่วง 1–12 (วันที่ไม่ถูกต้อง)</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 12 เอกสาร &amp; ลายเซ็น</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 14 · อนุมัติ &amp; สิทธิ์ — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 14 · อนุมัติ &amp; สิทธิ์<br>Approval &amp; Security — ทีละหน้าจอ</h1>
+    <h2>บทบาทความปลอดภัย → แคตตาล็อกบทบาท → มอบบทบาท/ขอบเขตแผนก → ด่านตรวจ Validation → ตั้งค่าแหล่งอนุมัติ → ขั้นอนุมัติ → งานรออนุมัติ → SLA → แจ้งเตือนหลายช่องทาง</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอการควบคุม “ใครเห็นอะไร และใครอนุมัติอะไร” ของทั้งระบบ พร้อมหมายเลขชี้จุดที่ต้องกด
+      อ้างอิงฟอร์ม เมนู ปุ่ม และฟิลด์ของโมดูล <code>od19_security_roles</code> · <code>od19_role_catalog</code> ·
+      <code>od19_validation</code> · <code>od19_approval_center</code> · <code>od19_notification_multi_channel</code>
+      ที่ติดตั้งในระบบจริง หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 14 · อนุมัติ &amp; สิทธิ์</strong></div>
+      <div><span>จำนวนขั้น</span><strong>10 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิง
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของงานอนุมัติ &amp; สิทธิ์</h3>
+    <div class="strip">
+      <span class="s">1 บทบาท+ขอบเขตแผนก</span><span class="a">›</span>
+      <span class="s">2 แคตตาล็อกบทบาท</span><span class="a">›</span>
+      <span class="s">3 มอบบทบาทให้ผู้ใช้</span><span class="a">›</span>
+      <span class="s">4 ด่านตรวจ Validation</span><span class="a">›</span>
+      <span class="s">5 ตั้งค่าแหล่งอนุมัติ</span><span class="a">›</span>
+      <span class="s">6 ขั้นอนุมัติ</span><span class="a">›</span>
+      <span class="s">7 งานรออนุมัติ</span><span class="a">›</span>
+      <span class="s">8 SLA งานค้าง</span><span class="a">›</span>
+      <span class="s">9 ช่องทางแจ้งเตือน</span><span class="a">›</span>
+      <span class="s">10 คิว+ความชอบ</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เข้าแอปศูนย์อนุมัติกลาง แล้วดูโมดูลที่เกี่ยวข้อง</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › การตั้งค่า (Settings) › <b>ศูนย์อนุมัติกลาง (Approval Center)</b> › แหล่งอนุมัติ (Approval Sources)</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚙️</span> การตั้งค่า</div>
+              <div class="mi">บริษัท</div><div class="mi active">ผู้ใช้และบริษัท</div><div class="mi">ศูนย์อนุมัติกลาง <span class="mk">1</span></div>
+              <div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>ศูนย์อนุมัติกลาง</span><span>›</span><span class="cur">แหล่งอนุมัติ</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ศูนย์อนุมัติกลาง (Approval Center)</div>
+                <div class="btns"><span class="btn pri">สร้าง (New)</span></div></div>
+              <div class="grp"><div class="gt">ภาพรวมการควบคุมสิทธิ์ &amp; การอนุมัติ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชั้นที่ 1 · บทบาทความปลอดภัย</div><div class="vv">od19_security_roles</div></div>
+                  <div class="fld"><div class="lb">ชั้นที่ 2 · แคตตาล็อกบทบาท</div><div class="vv">od19_role_catalog</div></div>
+                  <div class="fld"><div class="lb">ศูนย์อนุมัติกลาง</div><div class="vv">od19_approval_center</div></div>
+                  <div class="fld"><div class="lb">ด่านตรวจ Validation</div><div class="vv">od19_validation</div></div>
+                  <div class="fld"><div class="lb">แจ้งเตือนหลายช่องทาง</div><div class="vv">od19_notification_multi_channel</div></div>
+                  <div class="fld"><div class="lb">ผู้ดูแลที่เห็นมุมนี้</div><div class="vv">Approval Center Administrator <span class="mk">2</span></div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>เมนู <b>ศูนย์อนุมัติกลาง</b> อยู่ใต้ <b>การตั้งค่า (Settings)</b> และมองเห็นเฉพาะกลุ่ม <b>Approval Center Administrator</b> — เป็นหน้าตั้งค่า “แหล่งอนุมัติ”</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดตัวสลับแอปไปที่ <b>การตั้งค่า (Settings)</b> แล้วเลือก <b>ศูนย์อนุมัติกลาง (Approval Center)</b></li>
+            <li>สังเกตว่ามุมนี้เห็นเฉพาะผู้ที่อยู่ในกลุ่ม <b>Approval Center Administrator</b></li>
+            <li>จำภาพรวม 5 โมดูล: ความปลอดภัย · แคตตาล็อกบทบาท · Validation · ศูนย์อนุมัติ · แจ้งเตือน</li>
+          </ol>
+          <div class="tip">ศูนย์อนุมัติกลางเป็นแบบ <b>อ่านอย่างเดียว (view-only)</b> — ไม่ได้อนุมัติแทน แต่รวมงานค้างให้เห็นและคลิกเข้าเอกสารจริงได้</div>
+          <div class="mod">โมดูล: <code>od19_approval_center</code> (+ <code>od19_security_roles</code> · <code>od19_role_catalog</code> · <code>od19_validation</code> · <code>od19_notification_multi_channel</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>ชั้นควบคุมสิทธิ์กลาง — 4 กลุ่มความปลอดภัย</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › <b>ผู้ใช้และบริษัท › ผู้ใช้</b> › เปิดผู้ใช้ › แท็บ <b>สิทธิ์การเข้าใช้งาน (Access Rights)</b> › Privilege <b>บทบาท OD19</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚙️</span> การตั้งค่า</div>
+              <div class="mi">บริษัท</div><div class="mi active">ผู้ใช้และบริษัท</div><div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>ผู้ใช้และบริษัท</span><span>›</span><span>ผู้ใช้</span><span>›</span><span class="cur">คุณสมชาย</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">U-042</span> · คุณสมชาย <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="tabs"><span class="tb">ค่ากำหนดส่วนตัว</span><span class="tb on">สิทธิ์การเข้าใช้งาน (Access Rights)</span></div>
+              <div class="grp"><div class="gt">บทบาท OD19 (OD19 Roles)</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">ขอบเขตแผนก OD19 (Department Scope)</div><div class="vv sel">ไม่ติ๊ก <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb">ทุกแผนก OD19 (All Departments)</div><div class="vv sel">✔ ติ๊ก</div></div>
+                  <div class="fld"><div class="lb">ผู้จัดการบทบาท OD19 (Role Manager)</div><div class="vv sel">ไม่ติ๊ก</div></div>
+                  <div class="fld"><div class="lb">ผู้อนุมัติเครดิต OD19 (Credit Approver)</div><div class="vv sel">ไม่ติ๊ก</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">แผนกของผู้ใช้ (อ่านอย่างเดียว)</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">แผนก (od19_department_id)</div><div class="vv">ฝ่ายขาย (Sales) <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb">รหัสแผนก (od19_department_code)</div><div class="vv">SL <span class="mk">2</span></div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ฟิลด์แผนกเป็น <b>อ่านอย่างเดียว</b> — ถูก mirror มาจากแผนกของพนักงาน แก้ตรงนี้ไม่ได้</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ดู <b>แผนกของผู้ใช้</b> ที่ถูกซิงก์มาจากแผนกพนักงาน (ดึงอัตโนมัติ)</li>
+            <li>ดู <b>รหัสแผนก (od19_department_code)</b> ซึ่งดึงจากแผนกโดยตรง</li>
+            <li>ติ๊กกลุ่ม <b>ขอบเขตแผนก OD19</b> เพื่อจำกัดสิทธิ์ให้เห็นเฉพาะข้อมูลแผนกตนเอง</li>
+            <li>หรือติ๊ก <b>ทุกแผนก OD19</b> สำหรับฝ่ายบัญชี/คลัง/ผู้บริหารที่ต้องเห็นทุกแผนก</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ทุกบทบาทธุรกิจต้อง imply กลุ่ม <b>ขอบเขตแผนก OD19</b> · ผู้ใช้ใหม่ได้กลุ่มนี้ผ่านบทบาท “พนักงานทั่วไป” อัตโนมัติ</div>
+          <div class="tip">แผนกถูกซิงก์จากพนักงานแบบ idempotent และมี cron <b>“OD19: Repair Department Mirror (Users)”</b> รันทุกวัน 03:00 เพื่อซ่อมค่าที่คลาดเคลื่อน</div>
+          <div class="mod">โมดูล: <code>od19_security_roles</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>มอบบทบาทธุรกิจจากแคตตาล็อก (~44 บทบาท)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › ผู้ใช้และบริษัท › ผู้ใช้ › แท็บ <b>สิทธิ์การเข้าใช้งาน</b> › Privilege <b>บทบาท OD19</b> › ติ๊กบทบาท › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚙️</span> การตั้งค่า</div>
+              <div class="mi">บริษัท</div><div class="mi active">ผู้ใช้และบริษัท</div><div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>ผู้ใช้และบริษัท</span><span>›</span><span>ผู้ใช้</span><span>›</span><span class="cur">คุณสมชาย</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บทบาท OD19 (OD19 Roles)</div>
+                <div class="btns"><span class="btn ghost">ยกเลิก</span><span class="btn pri"><span class="mk">3</span>&nbsp;บันทึก (Save)</span></div></div>
+              <div class="statbar"><span class="st on">พนักงานทั่วไป</span><span class="a">+</span><span class="st on">พนักงานขาย</span><span class="a">+</span><span class="st">ผู้อ่านรายงาน</span></div>
+              <table class="lines">
+                <thead><tr><th>บทบาท (Role)</th><th>ครอบครัว</th><th>ผูกกับกลุ่ม</th><th>มอบ</th></tr></thead>
+                <tbody>
+                  <tr><td>พนักงานทั่วไป <span class="mk">1</span></td><td>J. Support</td><td>base.group_user · ขอบเขตแผนก</td><td>✔ (ค่าเริ่มต้น)</td></tr>
+                  <tr><td>พนักงานขาย <span class="mk">2</span></td><td>B. Sales</td><td>sales_team.group_sale_salesman</td><td>✔</td></tr>
+                  <tr><td>ผู้จัดการขาย</td><td>B. Sales</td><td>sales_team.group_sale_manager</td><td>—</td></tr>
+                  <tr><td>ผู้อนุมัติค่าใช้จ่าย (CEO)</td><td>G. HR</td><td>hr_expense.group_hr_expense_manager</td><td>—</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>บทบาทมาจาก <b>10 ครอบครัว A–J</b> (Governance · Sales · Purchase · Inventory · Accounting · After-Sales · HR · ISO · Reporting · Support)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดหน้าผู้ใช้ แล้วหา Privilege <b>บทบาท OD19</b> (บทบาทพื้นฐาน “พนักงานทั่วไป” ติดให้อัตโนมัติ)</li>
+            <li>ติ๊ก <b>บทบาทธุรกิจ</b> ที่ต้องการ — ระบบดึงกลุ่มสิทธิ์ที่บทบาท imply มาทั้งชุดให้เอง</li>
+            <li>กด <b>บันทึก (Save)</b> แล้วให้ผู้ใช้รีเฟรชหน้า ระบบจะแสดงเมนู/ปุ่มตามสิทธิ์ใหม่</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ห้ามมอบบทบาท <b>ผู้ตรวจสอบเครดิต</b> หรือ <b>ผู้จัดการการเงิน</b> ให้พนักงานขายคนเดียวกัน (ละเมิดหลักแยกหน้าที่ SoD)</div>
+          <div class="tip">ระเบียนบทบาทตั้งเป็น <code>noupdate="1"</code> จึงปรับแก้ใน UI ได้โดยไม่ถูกเขียนทับตอนอัปเกรดโมดูล</div>
+          <div class="mod">โมดูล: <code>od19_role_catalog</code> (+ <code>od19_security_roles</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>ด่านตรวจ Validation — ข้อความบอก “ผิดตรงไหน แก้ยังไง”</h3>
+          <div class="path">เส้นทาง: เปิดเอกสาร (เช่น ใบเบิกค่าใช้จ่าย) › กดปุ่มดำเนินการ › ระบบบล็อกพร้อม <b>ข้อความรวมทุกช่องที่ขาด</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> ค่าใช้จ่าย</div>
+              <div class="mi active">ใบเบิก</div><div class="mi">รายงาน</div><div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>ค่าใช้จ่าย</span><span>›</span><span>ใบเบิก</span><span>›</span><span class="cur">EX/2026/0157</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">EX/2026/0157</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;ส่งอนุมัติ (Submit)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลค่าใช้จ่าย</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">ผู้เบิก (Employee)</div><div class="vv empty">(ว่าง) <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb">บัญชีค่าใช้จ่าย (Account)</div><div class="vv empty">(ว่าง) <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb">จำนวนเงิน (Total)</div><div class="vv">3,500.00</div></div>
+                  <div class="fld"><div class="lb">ศูนย์ต้นทุน</div><div class="vv sel">BA</div></div>
+                </div>
+              </div>
+              <div class="alert bad"><span>⛔</span><span><b>Cannot submit this expense because 2 required fields are missing:</b><br>
+                • ผู้เบิก (Employee) is missing — go to ใบเบิก › ผู้เบิก, then เลือกพนักงานและลองใหม่.<br>
+                • บัญชีค่าใช้จ่าย (Account) is missing — go to ใบเบิก › บัญชี, then เลือกบัญชีและลองใหม่. <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กดปุ่มดำเนินการ (เช่น <b>ส่งอนุมัติ</b>) บนเอกสาร</li>
+            <li>หาช่องที่ยังว่าง — ระบบทำเครื่องหมายช่องที่ขาดไว้ให้</li>
+            <li>อ่านกล่อง error ที่รวมทุกช่องที่ขาด พร้อมบอก “ไปที่ไหน แล้วทำอะไรต่อ”</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ข้อความ Validation ถูกสร้างที่ <b>ฝั่งเซิร์ฟเวอร์</b> จึงข้ามผ่าน RPC/การนำเข้าไม่ได้ — ทุกด่านต้องผ่านก่อน</div>
+          <div class="tip">มาตรฐาน Validation &amp; Feedback ตอบ 3 คำถามเสมอ: <b>อะไรผิด (What) · ตรงไหน (Where) · ทำอะไรต่อ (What to do)</b> · ถ้าขาดหลายช่องจะรวมเป็นข้อความเดียวให้แก้รอบเดียว</div>
+          <div class="mod">โมดูล: <code>od19_validation</code> (mixin <code>od19.validation.mixin</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>ตั้งค่า “แหล่งอนุมัติ” (Approval Source)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › ศูนย์อนุมัติกลาง › <b>แหล่งอนุมัติ</b> › เปิดรายการ › เลือกโมเดล/กลยุทธ์ › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> ศูนย์อนุมัติกลาง</div>
+              <div class="mi active">แหล่งอนุมัติ</div><div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์อนุมัติกลาง</span><span>›</span><span class="cur">แหล่งอนุมัติ</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">แหล่งอนุมัติ</span> · ใบขอซื้อ (Purchase Request)</div>
+                <div class="btns"><span class="btn ghost">เก็บถาวร</span><span class="btn pri"><span class="mk">4</span>&nbsp;บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">รายละเอียดแหล่งอนุมัติ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อ (Name) <span class="mk">1</span></div><div class="vv">ใบขอซื้อ (Purchase Request)</div></div>
+                  <div class="fld"><div class="lb">โมเดล (Model)</div><div class="vv sel">purchase.request <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb">กลยุทธ์ (Strategy)</div><div class="vv sel">Field (ฟิลด์บนเอกสาร)</div></div>
+                  <div class="fld"><div class="lb">SLA (วัน)</div><div class="vv">3</div></div>
+                  <div class="fld"><div class="lb">ลำดับ (Sequence)</div><div class="vv">20</div></div>
+                  <div class="fld"><div class="lb">ใช้งาน (Active)</div><div class="vv sel">✔</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">Requester &amp; States</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ฟิลด์ผู้ยื่น (Requester Field)</div><div class="vv">requested_by_id</div></div>
+                  <div class="fld"><div class="lb">สถานะสำเร็จ (Success States)</div><div class="vv">approved,done <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb">สถานะถูกปฏิเสธ (Rejected States)</div><div class="vv">rejected,cancel</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>กลยุทธ์มี 2 แบบ: <b>Field</b> (อ่านสถานะจากฟิลด์บนเอกสาร) และ <b>Tier Validation (OCA)</b> (อ่านจาก <code>tier.review</code>)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กรอก <b>ชื่อ (Name)</b> ของแหล่งอนุมัติ</li>
+            <li>เลือก <b>โมเดล (Model)</b> เป้าหมาย (เช่น <code>purchase.request</code>)</li>
+            <li>กรอก <b>สถานะสำเร็จ</b> และ <b>สถานะถูกปฏิเสธ</b> คั่นด้วยเครื่องหมายจุลภาค</li>
+            <li>ตั้ง <b>SLA</b> และ <b>ลำดับ</b> แล้วกด <b>บันทึก (Save)</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ค่าใน Success/Rejected States ต้องตรงกับค่าสถานะจริงของโมเดล (สะกดตามฟิลด์จริง) มิฉะนั้นเอกสารจะไม่ถูกจัดกลุ่ม</div>
+          <div class="tip">ติดตั้งโมดูลครั้งแรก ระบบเติมแหล่งอนุมัติให้อัตโนมัติ (ค่าใช้จ่าย · ใบขอซื้อ · ลงนาม · ISO · ใบสั่งขาย · ขนส่ง · ใบสำคัญจ่าย ฯลฯ) ผ่าน <code>post_init_hook</code></div>
+          <div class="mod">โมดูล: <code>od19_approval_center</code> (โมเดล <code>od19.approval.source</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>นิยาม “ขั้นอนุมัติ” (Approval Steps)</h3>
+          <div class="path">เส้นทาง: แหล่งอนุมัติ › แท็บ <b>Steps</b> › เพิ่มบรรทัด › ระบุชื่อขั้น/ฟิลด์สถานะ/ค่าที่รอ/ฟิลด์ผู้อนุมัติ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> ศูนย์อนุมัติกลาง</div>
+              <div class="mi active">แหล่งอนุมัติ</div><div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์อนุมัติกลาง</span><span>›</span><span>แหล่งอนุมัติ</span><span>›</span><span class="cur">Steps</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">Steps — ใบขอซื้อ (Purchase Request)</div>
+                <div class="btns"><span class="btn ghost">เพิ่มบรรทัด</span><span class="btn pri"><span class="mk">4</span>&nbsp;บันทึก</span></div></div>
+              <table class="lines">
+                <thead><tr><th>ลำดับ</th><th>ชื่อขั้น (Label)</th><th>ฟิลด์สถานะ</th><th>ค่าที่รอ</th><th>ฟิลด์ผู้อนุมัติ</th></tr></thead>
+                <tbody>
+                  <tr><td>10</td><td>รอทบทวน (Review) <span class="mk">1</span></td><td>state</td><td>to_review</td><td>reviewer_id <span class="mk">2</span></td></tr>
+                  <tr><td>20</td><td>รออนุมัติ (Approve)</td><td>state</td><td>to_approve</td><td>approver_id</td></tr>
+                  <tr><td>30</td><td>คลังรวม (Pool)</td><td>state</td><td>pending</td><td class="empty">(เว้นว่าง)</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>ขั้นที่เว้น <b>ฟิลด์ผู้อนุมัติ</b> ว่าง = ขั้นแบบ “คลังรวม” ที่ผู้ใช้ภายในทุกคนเห็นและเข้าถึงได้ <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ระบุ <b>ชื่อขั้น (Label)</b> ของแต่ละชั้นอนุมัติ</li>
+            <li>ระบุ <b>ฟิลด์ผู้อนุมัติ</b> ของขั้นนั้น (เช่น <code>approver_id</code>)</li>
+            <li>ขั้นที่เว้นฟิลด์ผู้อนุมัติว่าง จะกลายเป็น <b>ขั้นคลังรวม</b> ที่ทุกคนเห็น</li>
+            <li>จัดลำดับด้วยตัวจัดการ (handle) แล้วกด <b>บันทึก</b></li>
+          </ol>
+          <div class="tip">สถานะของแต่ละขั้นอ่านจากคู่ <b>ฟิลด์สถานะ (state_field)</b> + <b>ค่าที่รอ (state_value)</b> — ต้องตรงกับค่าจริงของโมเดลนั้น</div>
+          <div class="mod">โมดูล: <code>od19_approval_center</code> (โมเดล <code>od19.approval.step</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>ดูงานรออนุมัติ — 4 กลุ่มเอกสาร</h3>
+          <div class="path">เส้นทาง: ศูนย์อนุมัติกลาง › มุมมองงานค้าง › แท็บ <b>รอฉันอนุมัติ · กำลังจะมาถึง · เสร็จแล้ว · ถูกปฏิเสธ</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> ศูนย์อนุมัติกลาง</div>
+              <div class="mi active">งานรออนุมัติ</div><div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์อนุมัติกลาง</span><span>›</span><span class="cur">งานรออนุมัติ</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">งานรออนุมัติ (อ่านอย่างเดียว)</div>
+                <div class="btns"><span class="btn ghost">รีเฟรช</span></div></div>
+              <div class="statbar">
+                <span class="st on">รอฉันอนุมัติ (Pending) <span class="mk">1</span></span>
+                <span class="st">กำลังจะมาถึง (Incoming) <span class="mk">2</span></span>
+                <span class="st done">เสร็จแล้ว (Done)</span>
+                <span class="st">ถูกปฏิเสธ (Rejected)</span>
+              </div>
+              <table class="lines">
+                <thead><tr><th>เอกสาร</th><th>ผู้ยื่น</th><th>กลุ่มสถานะ</th><th>อายุ (วัน)</th></tr></thead>
+                <tbody>
+                  <tr><td>PR/2026/0031 · ใบขอซื้ออะไหล่</td><td>คุณมาลี</td><td><span class="badge warn">รอฉันอนุมัติ</span></td><td class="num">1</td></tr>
+                  <tr><td>EX/2026/0157 · ใบเบิกค่าใช้จ่าย</td><td>คุณสมชาย</td><td><span class="badge info">กำลังจะมาถึง</span></td><td class="num">0</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>คลิกที่เอกสารเพื่อเปิด <b>เอกสารจริง</b> แล้วกดอนุมัติที่นั่น <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ดูแท็บ <b>รอฉันอนุมัติ (Pending)</b> — เอกสารที่หยุดรอที่ขั้นของผู้ใช้ท่านนี้</li>
+            <li>ดูแท็บ <b>กำลังจะมาถึง (Incoming)</b> — ยังไม่ถึงคิว (รอขั้นก่อนหน้าอนุมัติ)</li>
+            <li>คลิกเอกสารเพื่อเปิด <b>เอกสารจริง</b> แล้วกดอนุมัติที่หน้าจอเอกสารนั้น</li>
+          </ol>
+          <div class="tip">ศูนย์อนุมัติ <b>ไม่ได้อนุมัติแทน</b> แต่เป็นศูนย์รวมให้เห็นว่ารออะไร ใครยื่น นานแค่ไหน แล้วคลิกเข้าเอกสารจริงได้ทันที</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ขั้นแบบ “คลังรวม” (ไม่ระบุผู้อนุมัติ) จะปรากฏในกลุ่ม <b>รอฉันอนุมัติ</b> ของผู้ใช้ภายในทุกคน</div>
+          <div class="mod">โมดูล: <code>od19_approval_center</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>อ่านสถานะ SLA ของงานค้าง</h3>
+          <div class="path">เส้นทาง: งานรออนุมัติ › คอลัมน์ <b>อายุ (วัน)</b> เทียบกับ SLA › ป้าย <b>ปกติ · เตือน · เกินกำหนด</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> ศูนย์อนุมัติกลาง</div>
+              <div class="mi active">งานรออนุมัติ</div><div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>ศูนย์อนุมัติกลาง</span><span>›</span><span class="cur">งานรออนุมัติ</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สถานะ SLA (SLA Status)</div></div>
+              <div class="grp"><div class="gt">เกณฑ์การเตือน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">SLA (วัน) <span class="mk">1</span></div><div class="vv">3</div></div>
+                  <div class="fld"><div class="lb">สถานะ SLA (SLA)</div><div class="vv sel">ปกติ (Normal) <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb">อายุงานค้าง</div><div class="vv">3 วัน</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>สถานะ SLA</th><th>เงื่อนไข</th><th>เอกสารตัวอย่าง</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="badge gray">ปกติ (Normal)</span></td><td>อายุ &lt; SLA</td><td class="num">—</td></tr>
+                  <tr><td><span class="badge warn">เตือน (Warning)</span></td><td>อายุ ≥ SLA <span class="mk">3</span></td><td>PR/2026/0031</td></tr>
+                  <tr><td><span class="badge bad">เกินกำหนด (Over SLA)</span></td><td>อายุ ≥ 2 × SLA</td><td>—</td></tr>
+                </tbody>
+              </table>
+              <div class="alert warn"><span>⚠️</span><span>ตั้ง <code>sla_days = 0</code> = แหล่งนั้น <b>ไม่คิดการเตือน SLA</b></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ดูค่า <b>SLA (วัน)</b> ที่ตั้งไว้ของแหล่งอนุมัตินั้น</li>
+            <li>เทียบ <b>สถานะ SLA</b> ของแต่ละรายการ (ปกติ)</li>
+            <li>รายการที่ครบ/เกิน SLA จะขึ้น <b>เตือน (Warning)</b> และที่ 2 เท่าขึ้นไปเป็น <b>เกินกำหนด (Over SLA)</b></li>
+          </ol>
+          <div class="tip">SLA ช่วยไม่ให้เอกสารค้างนาน ผู้อนุมัติเห็นงานที่เริ่มเกินกำหนดได้ทันที</div>
+          <div class="mod">โมดูล: <code>od19_approval_center</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>ช่องทางแจ้งเตือน — อีเมล · Odoo Inbox · LINE</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › <b>การแจ้งเตือน (Notifications) › ช่องทาง (Channels)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔔</span> การแจ้งเตือน</div>
+              <div class="mi active">ช่องทาง</div><div class="mi">การตั้งค่าของฉัน</div><div class="mi">คิว</div><div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>การแจ้งเตือน</span><span>›</span><span class="cur">ช่องทาง</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ช่องทาง (Channels)</div></div>
+              <table class="lines">
+                <thead><tr><th>ช่องทาง</th><th>คำอธิบาย</th><th>แก้ไขได้โดย</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="badge info">อีเมล (Email)</span> <span class="mk">1</span></td><td>ส่งผ่านแม่แบบ “Notification Multi-Channel: Email”</td><td>ผู้ดูแลระบบ</td></tr>
+                  <tr><td><span class="badge ok">กล่องข้อความ Odoo (Odoo Inbox)</span> <span class="mk">2</span></td><td>แจ้งเตือนภายใน Odoo (กระดิ่ง/กล่องข้อความ)</td><td>ผู้ดูแลระบบ</td></tr>
+                  <tr><td><span class="badge warn">ไลน์ (LINE)</span> <span class="mk">3</span></td><td>ส่งผ่าน LINE Messaging API (ต้องมีโทเคนที่ระดับบริษัท)</td><td>ผู้ดูแลระบบ</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>LINE ต้องติ๊กเปิดที่หน้าบริษัท กลุ่ม “LINE Notifications” พร้อมกรอก <b>Channel Access Token</b> และ <b>Channel Secret</b></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ดูช่องทาง <b>อีเมล (Email)</b> — ต้องมีอีเมลของผู้รับ</li>
+            <li>ดูช่องทาง <b>กล่องข้อความ Odoo (Odoo Inbox)</b> — ค่าตั้งต้นของผู้ใช้ภายใน</li>
+            <li>ดูช่องทาง <b>ไลน์ (LINE)</b> — ต้องเปิดใช้และตั้งค่าโทเคนที่ระดับบริษัท</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: การส่ง LINE ต้องมีทั้ง <b>โทเคนของบริษัท</b> และ <b>LINE User ID</b> ของผู้รับ — ขาดอย่างใดอย่างหนึ่งระบบจะข้ามช่องทางนั้น</div>
+          <div class="mod">โมดูล: <code>od19_notification_multi_channel</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>ตั้งความชอบแจ้งเตือน + ตรวจคิวการส่ง</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › การแจ้งเตือน › <b>การตั้งค่าของฉัน</b> เลือกเหตุการณ์+ช่อง › <b>คิว (Queue)</b> ดูสถานะส่ง</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔔</span> การแจ้งเตือน</div>
+              <div class="mi">ช่องทาง</div><div class="mi active">การตั้งค่าของฉัน</div><div class="mi">คิว</div><div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>การแจ้งเตือน</span><span>›</span><span class="cur">การตั้งค่าของฉัน</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">การตั้งค่าของฉัน (My Preferences)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">3</span>&nbsp;บันทึก</span></div></div>
+              <table class="lines">
+                <thead><tr><th>เหตุการณ์ (Event)</th><th>อีเมล</th><th>Odoo Inbox</th><th>LINE</th></tr></thead>
+                <tbody>
+                  <tr><td>Default <span class="mk">1</span></td><td>✔</td><td>✔</td><td>—</td></tr>
+                  <tr><td>งานมอบหมาย/อัปเดตงาน (Task)</td><td>—</td><td>✔</td><td>✔ <span class="mk">2</span></td></tr>
+                  <tr><td>ประกาศ (Announcement)</td><td>✔</td><td>✔</td><td>✔</td></tr>
+                </tbody>
+              </table>
+              <div class="statbar" style="margin-top:10px;flex-wrap:wrap">
+                <span class="st on">รอดำเนินการ (pending)</span><span class="a">›</span>
+                <span class="st">กำลังส่ง (sending)</span><span class="a">›</span>
+                <span class="st done">ส่งแล้ว (sent)</span><span class="a">/</span>
+                <span class="st">ล้มเหลว (failed)</span>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>รายการ <b>failed</b> จะลองส่งซ้ำอัตโนมัติไม่เกิน 3 ครั้ง · cron “Process Notification Queue” ส่งทุก 5 นาที</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>เหตุการณ์ (Event)</b> ที่ต้องการรับแจ้งเตือน (หรือใช้ Default)</li>
+            <li>ติ๊ก <b>ช่องทาง</b> ที่ต้องการของเหตุการณ์นั้น (อีเมล/Odoo Inbox/LINE)</li>
+            <li>กด <b>บันทึก</b> — ความชอบเห็นได้เฉพาะรายการของตัวเอง</li>
+            <li>ไปเมนู <b>คิว (Queue)</b> กรองดูรายการ Failed แก้ข้อมูลผู้รับแล้วกดส่งใหม่</li>
+          </ol>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ถ้าผู้ใช้ไม่ได้ตั้งค่าสำหรับเหตุการณ์นั้น ระบบถอยไปใช้ “Default” ของผู้ใช้เอง และถ้ายังไม่มีจึงใช้ Odoo Inbox เป็นค่าตั้งต้น</div>
+          <div class="mod">โมดูล: <code>od19_notification_multi_channel</code> (โมเดล <code>notification.preference</code> · <code>od19.notification.queue</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาคอนุมัติ &amp; สิทธิ์)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>มอบบทบาทขัดหลักแยกหน้าที่</b> ห้ามให้พนักงานขายคนเดียวมีบทบาทอนุมัติเครดิต — ระบบมีชุดทดสอบตรวจจับการซ้อนทับ</div>
+      <div class="ec"><b>แก้แผนกในหน้าผู้ใช้</b> ฟิลด์แผนกเป็นอ่านอย่างเดียว ต้องแก้แผนกของพนักงานแล้วรอซิงก์ (หรือรัน cron 03:00)</div>
+      <div class="ec"><b>Validation บล็อกการนำเข้า/RPC</b> ข้อความด่านตรวจอยู่ฝั่งเซิร์ฟเวอร์ จึงข้ามผ่าน API ไม่ได้</div>
+      <div class="ec"><b>สถานะ Success/Rejected ไม่ตรงฟิลด์จริง</b> เอกสารจะไม่ถูกจัดกลุ่มในศูนย์อนุมัติ — ต้องสะกดค่าสถานะตามฟิลด์จริง</div>
+      <div class="ec"><b>ขั้นคลังรวม</b> ขั้นที่เว้นฟิลด์ผู้อนุมัติว่าง ทุกคนที่เข้าได้จะเห็นใน “รอฉันอนุมัติ”</div>
+      <div class="ec"><b>งานค้างเกิน SLA</b> เมื่ออายุครบ SLA ขึ้นเตือน และเมื่อครบ 2 เท่าขึ้นเป็นเกินกำหนด — ต้องเร่งอนุมัติ</div>
+      <div class="ec"><b>LINE ขาดโทเคนหรือ User ID</b> ระบบจะข้ามช่องทาง LINE — ตรวจที่หน้าบริษัทและหน้าผู้ติดต่อ</div>
+      <div class="ec"><b>คิวส่งล้มเหลว</b> ลองซ้ำได้ถึง 3 ครั้ง — ถ้าถึงขีดจำกัดให้แก้ข้อมูลผู้รับแล้วกดส่งใหม่ที่เมนูคิว</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 14 อนุมัติ &amp; สิทธิ์</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

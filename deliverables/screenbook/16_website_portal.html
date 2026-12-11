@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 16 · เว็บไซต์ &amp; พอร์ทัล — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 16 · เว็บไซต์ &amp; พอร์ทัล<br>Website &amp; Portal — ทีละหน้าจอ</h1>
+    <h2>เว็บไซต์สาธารณะ → เมนู/แบรนด์ → รับสมัครงาน → พอร์ทัลพนักงาน → ศูนย์อนุมัติ → พอร์ทัลลูกค้า Service Center → พอร์ทัล TA (ไซต์ · ถัง · อุปกรณ์ · Coverage · ขอ service) → SEO/PDPA</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอ “ด้านสาธารณะและพอร์ทัล self-service” ของระบบ พร้อมหมายเลขชี้จุดที่ต้องกด
+      อ้างอิงหน้าเมนู ปุ่ม และฟิลด์ของโมดูล <code>od19_website</code> · <code>od19_sc_portal</code> ·
+      <code>od19_ta_portal</code> ที่ติดตั้งในระบบจริง หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 16 · เว็บไซต์ &amp; พอร์ทัล</strong></div>
+      <div><span>จำนวนขั้น</span><strong>11 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิง
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของเว็บไซต์ &amp; พอร์ทัล</h3>
+    <div class="strip">
+      <span class="s">1 หน้าแรกสาธารณะ</span><span class="a">›</span>
+      <span class="s">2 เมนู/แบรนด์</span><span class="a">›</span>
+      <span class="s">3 รับสมัครงาน</span><span class="a">›</span>
+      <span class="s">4 พอร์ทัลพนักงาน</span><span class="a">›</span>
+      <span class="s">5 ศูนย์อนุมัติ</span><span class="a">›</span>
+      <span class="s">6 ตั้งค่าพอร์ทัลลูกค้า</span><span class="a">›</span>
+      <span class="s">7 Service Center</span><span class="a">›</span>
+      <span class="s">8 พอร์ทัล TA · ไซต์</span><span class="a">›</span>
+      <span class="s">9 TA Coverage</span><span class="a">›</span>
+      <span class="s">10 ขอ service</span><span class="a">›</span>
+      <span class="s">11 SEO/PDPA</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เปิดเว็บไซต์สาธารณะและดูหน้าแรก</h3>
+          <div class="path">เส้นทาง: เปิดเบราว์เซอร์ › <b>https://www.auto-info.co.th/</b> › หน้าแรก (Home)</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🌐</span> เว็บไซต์ Auto-Info</div>
+              <div class="mi active">หน้าแรก (Home)</div><div class="mi">บริการ</div><div class="mi">สินค้า</div><div class="mi">ข่าว</div><div class="mi">ติดต่อ</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>เว็บไซต์</span><span>›</span><span class="cur">หน้าแรก</span>
+              <span class="sp"></span><span class="ctl">EN | ไทย</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">หน้าแรก (Home) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div></div>
+              <div class="grp"><div class="gt">ส่วน Hero ของหน้าแรก</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อเรื่องหลัก (Hero Title)</div><div class="vv">ระบบอัตโนมัติอุตสาหกรรมครบวงจร <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb">สโลแกน (Tagline)</div><div class="vv">Automation &amp; Instrumentation Solution</div></div>
+                  <div class="fld"><div class="lb">สีแบรนด์หลัก (Primary Color)</div><div class="vv">#9E2424</div></div>
+                </div>
+              </div>
+              <div class="row three" style="margin-top:8px">
+                <div class="grp" style="margin:0"><div class="gt">บริการ 3 ด้าน</div><div style="font-size:22px;font-weight:700;color:var(--maroon)">3</div><div class="small muted">Industrial · Building · Terminal</div></div>
+                <div class="grp" style="margin:0"><div class="gt">โครงการอ้างอิง</div><div style="font-size:22px;font-weight:700;color:var(--maroon)">120+</div><div class="small muted">ผลงานที่ส่งมอบ</div></div>
+                <div class="grp" style="margin:0"><div class="gt">มาตรฐาน</div><div style="font-size:22px;font-weight:700;color:var(--maroon)">ISO 9001</div><div class="small muted">รับรองคุณภาพ</div></div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>หน้าแรกแก้ได้จากหน้าบ้านด้วยปุ่ม <b>Edit</b> — ทุกหน้าเป็น <code>website.page</code> ที่ผูกกับ <code>ir.ui.view</code> ของตัวเอง</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดเว็บไซต์สาธารณะ (เข้าได้โดยไม่ต้องล็อกอิน)</li>
+            <li>อ่านส่วน Hero (แบรนด์ · บริการเด่น · ข่าวล่าสุด) ให้ครบ</li>
+            <li>ใช้แถบเมนูด้านบนเพื่อไปหน้าบริการ / สินค้า / ข่าว / ติดต่อ</li>
+          </ol>
+          <div class="tip">หน้าเว็บสาธารณะทั้งชุดสร้างเป็น <b>website.page</b> จริง แก้เนื้อหาจากหน้าบ้านผ่านปุ่ม <b>Edit</b> และมีเมตา SEO แยกต่อหน้า</div>
+          <div class="mod">โมดูล: <code>od19_website</code> (บน <code>website</code> · <code>website_blog</code> · <code>website_crm</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>เมนูนำทาง ส่วนหัว–ท้าย และการค้นหา</h3>
+          <div class="path">เส้นทาง: เว็บไซต์ › แถบเมนูบนสุด = <b>Home · Services › Products · Quality · About · References · Careers · News &amp; Events · Contact</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🌐</span> เว็บไซต์ Auto-Info</div>
+              <div class="mi active">เมนู</div><div class="mi">ส่วนหัว</div><div class="mi">ส่วนท้าย</div><div class="mi">ค้นหา</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>เว็บไซต์</span><span>›</span><span class="cur">เมนูนำทาง</span>
+              <span class="sp"></span><span class="ctl">EN | ไทย</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">เมนูหลักของเว็บไซต์ (Website Menus)</div>
+                <div class="btns"><span class="btn ghost">แก้เมนู</span><span class="btn pri">บันทึก (Save)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>เมนู</th><th>URL</th><th>ลำดับ (Seq)</th></tr></thead>
+                <tbody>
+                  <tr><td>Home <span class="mk">1</span></td><td><code>/</code></td><td class="num">10</td></tr>
+                  <tr><td>Services › Industrial / Building / Terminal <span class="mk">2</span></td><td><code>/industrial-automation</code> · <code>/building-automation</code> · <code>/terminal-automation</code></td><td class="num">20</td></tr>
+                  <tr><td>Products</td><td><code>/products</code></td><td class="num">30</td></tr>
+                  <tr><td>Quality</td><td><code>/quality-certifications</code></td><td class="num">35</td></tr>
+                  <tr><td>About</td><td><code>/about-us</code></td><td class="num">40</td></tr>
+                  <tr><td>References</td><td><code>/portfolio</code></td><td class="num">42</td></tr>
+                  <tr><td>Careers</td><td><code>/careers</code></td><td class="num">45</td></tr>
+                  <tr><td>News &amp; Events</td><td><code>/blog</code></td><td class="num">50</td></tr>
+                  <tr><td>Contact</td><td><code>/contactus</code></td><td class="num">60</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>ติดตั้ง/อัปเดตโมดูล ระบบจัดเมนูให้อัตโนมัติ และลบเมนูซ้ำของ Odoo โดยจับคู่จาก <b>URL</b> (เช่น <code>/blog</code> · <code>/jobs</code> · <code>/shop</code> · <code>/events</code>) <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ / สังเกต</h4>
+          <ol>
+            <li>ดูเมนู <b>Home</b> มีรายการเดียว (ระบบลบ Home มาตรฐานที่ซ้ำออก)</li>
+            <li>เมนู <b>Services</b> เป็นเมนูพ่อย่อย 3 หน้าบริการ</li>
+            <li>ทดลองช่อง <b>ค้นหา</b> แบบอินไลน์บนส่วนหัว (แสดง 8 ผลลัพธ์)</li>
+            <li>เลื่อนลงไปดู <b>ส่วนท้าย (Footer)</b> — โซเชียล · Privacy / Terms / Cookie · ลิงก์ Employee Portal</li>
+          </ol>
+          <div class="tip">ส่วนหัวมีเบอร์โทร +66 2 934 5410 · ตัวสลับภาษา EN | ไทย · ฝัง favicon และ <code>theme-color</code> สีแบรนด์</div>
+          <div class="mod">โมดูล: <code>od19_website</code> (เมเธด <code>website.menu.od19_configure_menus()</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>ระบบรับสมัครงาน — ลงประกาศและยื่นใบสมัคร</h3>
+          <div class="path">หลังบ้าน: เว็บไซต์ › <b>การตั้งค่า › การสรรหา › ตำแหน่งงาน (Job Openings)</b> · หน้าบ้าน: <code>/careers</code> › <code>/careers/&lt;job&gt;/apply</code></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧑💼</span> การสรรหา</div>
+              <div class="mi active">ตำแหน่งงาน</div><div class="mi">ใบสมัคร</div><div class="mi">ตำแหน่งที่เผยแพร่</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>เว็บไซต์</span><span>›</span><span>การสรรหา</span><span>›</span><span class="cur">ตำแหน่งงาน</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">JR-2026-0007</span> วิศวกรระบบอัตโนมัติอาวุโส</div>
+                <div class="btns"><span class="btn ghost">ใบสมัคร</span><span class="btn pri"><span class="mk">3</span>&nbsp;เผยแพร่ (Publish)</span></div></div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">เผยแพร่บนเว็บไซต์</span><span class="a">→</span><span class="st">ปิดรับ</span></div>
+              <div class="grp"><div class="gt">ข้อมูลตำแหน่งงาน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อตำแหน่ง (Job Title) <span class="mk">1</span></div><div class="vv">Senior Industrial Automation Engineer</div></div>
+                  <div class="fld"><div class="lb">กลุ่มงาน (Job Group)</div><div class="vv sel">Industrial Automation</div></div>
+                  <div class="fld"><div class="lb">ประเภทการจ้าง</div><div class="vv sel">พนักงานประจำ</div></div>
+                  <div class="fld"><div class="lb">สถานที่ (Location)</div><div class="vv">สำนักงานใหญ่ กรุงเทพฯ</div></div>
+                  <div class="fld"><div class="lb">ช่วงเงินเดือน</div><div class="vv">ตามประสบการณ์</div></div>
+                  <div class="fld"><div class="lb">วันปิดรับ (Closing Date)</div><div class="vv empty">(เว้นว่าง = ไม่จำกัด) <span class="mk">2</span></div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ประกาศบนเว็บไซต์</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">เผยแพร่บนเว็บไซต์ (Published on Website)</div><div class="vv sel">✔ เปิด</div></div>
+                  <div class="fld"><div class="lb">จำนวนใบสมัคร (คำนวณ)</div><div class="vv">4</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>หน้าบ้านผู้สมัครกรอก: ชื่อ-นามสกุล · อีเมล · เบอร์โทร · แนบเรซูเม (≤10 MB) + ไฟล์สนับสนุน ≤5 ไฟล์ · ยอมรับ PDPA — ใบสมัครได้เลข <code>APP/ปี/เลขรัน</code> อัตโนมัติ <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>สร้างตำแหน่งงานใหม่ กรอกชื่อตำแหน่ง กลุ่มงาน ประเภทการจ้าง สถานที่ และช่วงเงินเดือน</li>
+            <li>กรอกเนื้อหางานในแท็บย่อย (รายละเอียด · หน้าที่ · คุณสมบัติ · สวัสดิการ)</li>
+            <li>เปิด <b>เผยแพร่บนเว็บไซต์ (Published on Website)</b> แล้วตำแหน่งจะขึ้นที่ <code>/careers</code> ทันที</li>
+            <li>ติดตามใบสมัครที่เมนู <b>ใบสมัคร (Applications)</b> แล้วเดินสถานะ Shortlist → Interview → Offer → Hired</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ฟอร์มสมัครจะส่งไม่ได้ถ้าขาด ชื่อ-นามสกุล · อีเมลที่ถูกต้อง · เบอร์โทร · หรือไม่ติ๊กยอมรับประกาศความเป็นส่วนตัว (PDPA)</div>
+          <div class="tip">ระบบส่งอีเมลแจ้งทีมสรรหาที่ <code>hr@auto-info.co.th</code> และตอบรับผู้สมัครอัตโนมัติ (แจ้งว่าจะติดต่อกลับภายใน 5 วันทำการ)</div>
+          <div class="mod">โมดูล: <code>od19_website</code> (โมเดล <code>od19.job.opening</code> · <code>od19.job.application</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>พอร์ทัลพนักงาน (<code>/employee-portal</code>)</h3>
+          <div class="path">เส้นทาง: ล็อกอินเป็นพนักงาน › เปิด <b>/employee-portal</b> (ระบบพามาที่นี่อัตโนมัติหลังล็อกอิน)</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🌐</span> พอร์ทัลพนักงาน</div>
+              <div class="mi active">ภาพรวมวันนี้</div><div class="mi">จองห้อง</div><div class="mi">ประกาศ</div>
+              <div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>พอร์ทัลพนักงาน</span><span>›</span><span class="cur">ภาพรวมวันนี้</span>
+              <span class="sp"></span><span class="ctl">Alt+P</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สวัสดีตอนเช้า · คุณสมชาย · ฝ่ายขาย <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">กลับหน้าหลังบ้าน</span></div></div>
+              <div class="row three">
+                <div class="grp" style="margin:0"><div class="gt">ลงเวลาวันนี้</div><div class="vv">08:54 <span class="mk">1</span></div></div>
+                <div class="grp" style="margin:0"><div class="gt">รออนุมัติ</div><div class="vv">3 รายการ <span class="mk">2</span></div></div>
+                <div class="grp" style="margin:0"><div class="gt">นัดถัดไป</div><div class="vv">13:30 · ห้องประชุม 2</div></div>
+              </div>
+              <div class="grp" style="margin-top:8px"><div class="gt">ตารางของฉัน (สัปดาห์นี้)</div>
+                <div class="small">จองห้องประชุม 2 รายการ · วันที่อนุมัติแล้ว 1 วัน — พร้อมทางลัด “ใช้บ่อย”</div>
+              </div>
+              <div class="grp"><div class="gt">ประกาศล่าสุด</div>
+                <div class="small">แจ้งปิดทำการปลายปี <span class="badge warn">สำคัญ</span> · อบรมการใช้งานระบบใหม่ <span class="badge ok">กิจกรรม</span></div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>My Day Strip โหลดแบบ lazy ผ่าน <code>/employee-portal/me-summary</code> (แคช 60 วินาที) เพื่อให้หน้าเปิดเร็ว</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เข้า <b>/employee-portal</b> — หน้าแรกส่วนตัวหลังล็อกอิน (ต้องมีสิทธิ์ผู้ใช้ภายใน)</li>
+            <li>ดู <b>My Day Strip</b> 4 การ์ด: ลงเวลาวันนี้ · รออนุมัติ · นัดถัดไป · วันลาคงเหลือ</li>
+            <li>ดู <b>ตารางของฉัน</b> (นัดจองห้อง + วันลาที่อนุมัติ) และ <b>ประกาศล่าสุด</b></li>
+            <li>ใช้การ์ด <b>จองห้องประชุม</b> หรือกด <b>Alt + P</b> จากทุกหน้าในหลังบ้านเพื่อเปิดพอร์ทัล</li>
+          </ol>
+          <div class="tip">การจองห้องไม่มีขั้นอนุมัติ — กรอกหัวข้อ/วันที่/เวลา/จำนวนผู้เข้าร่วม แล้วกด “จองทันที” ระบบคืนเลขที่การจองให้</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> การจองที่ผิดกฎ (เวลาทับซ้อน หรือห้องถูกใช้อยู่) ระบบแจ้งข้อผิดพลาดกลับหน้าเดิมทันทีโดยไม่สร้างรายการ</div>
+          <div class="mod">โมดูล: <code>od19_website</code> (บน <code>od19_meeting_room_booking</code> · <code>od19_announcement</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>ศูนย์อนุมัติพนักงาน (<code>/my/approvals</code>)</h3>
+          <div class="path">เส้นทาง: พอร์ทัลพนักงาน › การ์ด <b>รออนุมัติ</b> › เปิด <b>/my/approvals</b> › แท็บ <b>รอฉันอนุมัติ · คำขอของฉัน</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> ศูนย์อนุมัติ</div>
+              <div class="mi active">รอฉันอนุมัติ</div><div class="mi">คำขอของฉัน</div>
+              <div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>พอร์ทัลพนักงาน</span><span>›</span><span class="cur">ศูนย์อนุมัติ (/my/approvals)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ศูนย์อนุมัติ (อ่านอย่างเดียว · view-only)</div>
+                <div class="btns"><span class="btn ghost">รีเฟรช</span></div></div>
+              <div class="statbar">
+                <span class="st on">รอฉันอนุมัติ (Pending) <span class="mk">1</span></span>
+                <span class="st">กำลังจะมาถึง (Incoming)</span>
+                <span class="st done">สำเร็จ (Done)</span>
+                <span class="st">ถูกปฏิเสธ (Rejected)</span>
+              </div>
+              <div class="row three">
+                <div class="grp" style="margin:0"><div class="gt">รอฉันอนุมัติ (คงค้าง)</div><div style="font-size:22px;font-weight:700;color:var(--maroon)">3</div></div>
+                <div class="grp" style="margin:0"><div class="gt">อายุมากที่สุด (วัน)</div><div style="font-size:22px;font-weight:700">5</div></div>
+                <div class="grp" style="margin:0"><div class="gt">เกินกำหนด (Over SLA)</div><div style="font-size:22px;font-weight:700;color:#b23">1 <span class="mk">2</span></div></div>
+              </div>
+              <table class="lines" style="margin-top:8px">
+                <thead><tr><th>เอกสาร</th><th>ผู้ยื่น</th><th>กลุ่มสถานะ</th><th>อายุ (วัน)</th></tr></thead>
+                <tbody>
+                  <tr><td>PR/2026/0031 · ใบขอซื้ออะไหล่</td><td>คุณมาลี</td><td><span class="badge warn">รอฉันอนุมัติ</span></td><td class="num">1</td></tr>
+                  <tr><td>EX/2026/0157 · ใบเบิกค่าใช้จ่าย</td><td>คุณสมชาย</td><td><span class="badge info">กำลังจะมาถึง</span></td><td class="num">0</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>การกดอนุมัติจริงทำใน <b>หน้าจอหลังบ้านของเอกสารนั้น</b> — คลิกที่เอกสารเพื่อเปิด <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ดูแท็บ <b>รอฉันอนุมัติ (Approver)</b> — Pending (คงค้าง) · Incoming (กำลังมาถึง) · Done · Rejected</li>
+            <li>สลับไปแท็บ <b>คำขอของฉัน (Requester)</b> เพื่อดูคำขอที่ตัวเองยื่น (Pending / In progress / Done / Rejected)</li>
+            <li>ดูการ์ดสรุป 3 ตัวเลขด้านบน: รอฉันอนุมัติ · อายุมากที่สุด (วัน) · เกินกำหนด (Over SLA)</li>
+            <li>คลิกเอกสารเพื่อเปิดหน้าจอจริงแล้วจึงกดอนุมัติที่นั่น</li>
+          </ol>
+          <div class="tip">การ์ด “รออนุมัติ” บนพอร์ทัลดึงตัวเลขผ่าน <code>/my/approvals/summary</code> (JSON + แคช 60 วินาที) จึงไม่สแกนทุกแหล่งอนุมัติใหม่ทุกครั้ง</div>
+          <div class="mod">โมดูล: <code>od19_website</code> + <code>od19_approval_center</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>ตั้งค่า “หน้าพอร์ทัลลูกค้า” (Service Center Designer)</h3>
+          <div class="path">หลังบ้าน: แอป <b>Service Center</b> › พอร์ทัล › <b>Portal Pages</b> / <b>KPI Cards</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛠️</span> Service Center</div>
+              <div class="mi">ดีไซเนอร์</div><div class="mi active">พอร์ทัล</div>
+              <div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>Service Center</span><span>›</span><span>พอร์ทัล</span><span>›</span><span class="cur">Portal Pages</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">Portal Pages</span> · Service Center — ลูกค้า</div>
+                <div class="btns"><span class="btn ghost"><span class="mk">3</span>&nbsp;Preview Portal</span><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ตั้งค่าหน้าพอร์ทัล</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อหน้า (Name) <span class="mk">1</span></div><div class="vv">Service Center — ลูกค้า</div></div>
+                  <div class="fld"><div class="lb">เทมเพลต (Template)</div><div class="vv sel">SC — Customer Overview</div></div>
+                  <div class="fld"><div class="lb">ลำดับ (Sequence)</div><div class="vv">10</div></div>
+                  <div class="fld"><div class="lb">เผยแพร่ (Is Published)</div><div class="vv sel">✔</div></div>
+                  <div class="fld"><div class="lb">ใช้งาน (Active)</div><div class="vv sel">✔</div></div>
+                  <div class="fld"><div class="lb">กลุ่มที่มองเห็น (Groups)</div><div class="vv"><span class="chip">ลูกค้า SC</span> (เว้นว่าง = ทุกคน) <span class="mk">2</span></div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">คำอธิบายสั้นเหนือการ์ด</div>
+                <div class="vv">ภาพรวมสัญญาบริการและอุปกรณ์ของท่าน</div>
+              </div>
+              <div class="tabs"><span class="tb on">การ์ด KPI (KPI Cards) <span class="mk">4</span></span></div>
+              <table class="lines">
+                <thead><tr><th>การ์ด</th><th>โมเดล (Target)</th><th>สถิติ (Aggregate)</th><th>ฟิลด์วัด (Measure)</th><th>ค่า</th></tr></thead>
+                <tbody>
+                  <tr><td>อุปกรณ์ทั้งหมด</td><td>maintenance.equipment</td><td>count</td><td>—</td><td>150</td></tr>
+                  <tr><td>สัญญาที่ใช้งาน</td><td>od19.sc.contract</td><td>sum</td><td>id</td><td>12</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>การ์ดคำนวณสดจากโมเดลจริง (count / sum / avg / min / max) + โดเมนที่กำหนดได้ — ไม่ต้องเขียนโค้ด</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ที่ <b>Portal Pages</b> สร้างหน้าพอร์ทัล ผูกกับ <b>เทมเพลต</b> ที่ออกแบบไว้ในดีไซเนอร์</li>
+            <li>กำหนด <b>กลุ่มที่มองเห็น (Groups)</b> — เว้นว่าง = ผู้ใช้พอร์ทัลทุกคนเห็น</li>
+            <li>ติ๊ก <b>เผยแพร่ (Is Published)</b> แล้วกด <b>Preview Portal</b> เพื่อดูหน้าที่ลูกค้าเห็น</li>
+            <li>เพิ่ม <b>KPI Cards</b> — เลือกโมเดล · สถิติ · ฟิลด์วัด · โดเมน (ถ้าสถิติไม่ใช่ count ต้องระบุฟิลด์วัด)</li>
+          </ol>
+          <div class="tip">หน้านี้เห็นเฉพาะกลุ่ม <b>SC Designer</b> — เป็นหน้าตั้งค่า ผู้ใช้พอร์ทัลไม่เห็นเมนูนี้</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ถ้าโดเมน/ฟิลด์วัดตั้งผิด การ์ดนั้นจะขึ้น <b>ข้อความ Error สีแดง</b> ที่การ์ด แต่หน้าอื่นยังทำงานปกติ (ไม่พังทั้งหน้า)</div>
+          <div class="mod">โมดูล: <code>od19_sc_portal</code> (บน <code>od19_sc_core</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>พอร์ทัลลูกค้า Service Center (<code>/my/service-center</code>)</h3>
+          <div class="path">เส้นทาง: ล็อกอินเป็นผู้ใช้พอร์ทัล › เปิด <b>/my/service-center</b> › ดูการ์ด KPI</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🌐</span> Service Center</div>
+              <div class="mi active">พอร์ทัลลูกค้า</div>
+              <div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>พอร์ทัล</span><span>›</span><span class="cur">Service Center</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">Service Center — ลูกค้า <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div></div>
+              <div class="alert info" style="margin:0 0 8px"><span>ℹ️</span><span>ภาพรวมสัญญาบริการและอุปกรณ์ของท่าน <span class="mk">1</span></span></div>
+              <div class="row three">
+                <div class="grp" style="margin:0"><div class="gt">อุปกรณ์ทั้งหมด</div><div style="font-size:22px;font-weight:700;color:var(--maroon)">150</div><div class="small muted">รายการ</div></div>
+                <div class="grp" style="margin:0"><div class="gt">สัญญาที่ใช้งาน</div><div style="font-size:22px;font-weight:700;color:var(--maroon)">12</div><div class="small muted">สัญญา <span class="mk">2</span></div></div>
+                <div class="grp" style="margin:0"><div class="gt">งานบริการเปิดอยู่</div><div style="font-size:22px;font-weight:700;color:var(--maroon)">3</div><div class="small muted">งาน</div></div>
+              </div>
+              <table class="lines" style="margin-top:8px">
+                <thead><tr><th>การ์ดรายงาน (KPI)</th><th>คำนวณจาก</th><th>ค่า</th></tr></thead>
+                <tbody>
+                  <tr><td>อุปกรณ์ทั้งหมด</td><td>maintenance.equipment · count</td><td class="num">150</td></tr>
+                  <tr><td>สัญญาที่ใช้งาน</td><td>od19.sc.contract · sum(id) <span class="mk">3</span></td><td class="num">12</td></tr>
+                </tbody>
+              </table>
+              <div class="alert warn" style="margin-top:8px"><span>⚠️</span><span>ลูกค้าเห็นเฉพาะข้อมูลที่ <b>เผยแพร่</b> และได้รับสิทธิ์ตาม <b>กลุ่ม</b> — หน้าที่ยังไม่เผยแพร่จะไม่แสดง</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เข้า <b>/my/service-center</b> ด้วยบัญชีผู้ใช้พอร์ทัลของลูกค้า</li>
+            <li>อ่าน <b>คำอธิบายสั้น</b> เหนือการ์ดรายงาน</li>
+            <li>ดู <b>การ์ด KPI</b> ที่คำนวณสดจากข้อมูลจริง</li>
+            <li>ถ้าหน้าไม่ขึ้น ให้ตรวจว่าหน้านั้น <b>เผยแพร่</b> และกลุ่มผู้ใช้ตรงกับผู้เข้า</li>
+          </ol>
+          <div class="tip">ระบบคำนวณค่าการ์ดแบบแคชสั้นเพื่อลดภาระฐานข้อมูล · ทุกการ์ดผูกกับโดเมนที่ตั้งไว้ที่หน้า Portal Pages</div>
+          <div class="mod">โมดูล: <code>od19_sc_portal</code> (โมเดล <code>od19.sc.portal.page</code> · <code>od19.sc.portal.kpi</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>พอร์ทัล TA — รายการไซต์ · ถัง · อุปกรณ์ (<code>/my/assets</code>)</h3>
+          <div class="path">เส้นทาง: ล็อกอินเป็นลูกค้า › เปิด <b>/my/assets</b> › เลือกไซต์ › <b>/my/assets/&lt;id&gt;</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📦</span> พอร์ทัล TA</div>
+              <div class="mi active">สินทรัพย์ ATG</div><div class="mi">Coverage</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>พอร์ทัล</span><span>›</span><span class="cur">สินทรัพย์ ATG ของฉัน</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สินทรัพย์ ATG ของฉัน <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">รายงาน ATG Coverage</span><span class="btn ghost">Export (CSV)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>รหัสไซต์</th><th>ชื่อไซต์</th><th>จังหวัด</th><th>ถัง</th><th>อุปกรณ์</th><th>Coverage</th><th> </th></tr></thead>
+                <tbody>
+                  <tr><td>PLT-001</td><td>คลังน้ำมันสระบุรี</td><td>สระบุรี</td><td class="num">12</td><td class="num">48</td><td class="num"><span class="badge ok">96%</span></td><td><span class="btn pri" style="padding:2px 8px">ขอ service</span></td></tr>
+                  <tr><td>PLT-002</td><td>สถานีบรรจุระยอง</td><td>ระยอง</td><td class="num">8</td><td class="num">30</td><td class="num"><span class="badge warn">82%</span></td><td><span class="btn pri" style="padding:2px 8px">ขอ service</span></td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>คลิกชื่อไซต์เพื่อเปิดรายละเอียด <code>/my/assets/&lt;id&gt;</code> — ถัง · อุปกรณ์ · ประวัติงานบริการ <span class="mk">1</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>/my/assets</b> — รายการไซต์ (Plant) ของบริษัทท่านแบบอ่านอย่างเดียว</li>
+            <li>ดูคอลัมน์ <b>ถัง · อุปกรณ์ · Coverage</b> ของแต่ละไซต์ <span class="mk">2</span></li>
+            <li>คลิกชื่อไซต์เพื่อดู <b>ถัง (Tanks) · อุปกรณ์ (Equipment) · ประวัติงานบริการ (Service History)</b></li>
+            <li>ใช้ปุ่ม <b>รายงาน ATG Coverage</b> หรือ <b>Export (CSV)</b> ที่ด้านบน <span class="mk">3</span></li>
+          </ol>
+          <div class="tip">ทุกไซต์ในหน้านี้เป็นของบริษัทท่านเท่านั้น — คอนโทรลเลอร์ผูกกับ <code>res.partner</code> และใช้ record rules + owner domain ทุก query</div>
+          <div class="mod">โมดูล: <code>od19_ta_portal</code> (บน <code>od19_ta_asset</code> · <code>od19_ta_service</code> · <code>portal</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>พอร์ทัล TA — รายงาน ATG Coverage (<code>/my/assets/coverage</code>)</h3>
+          <div class="path">เส้นทาง: <b>/my/assets</b> › ปุ่ม <b>รายงาน ATG Coverage</b> › <b>/my/assets/coverage</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📦</span> พอร์ทัล TA</div>
+              <div class="mi">สินทรัพย์ ATG</div><div class="mi active">Coverage</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>พอร์ทัล</span><span>›</span><span class="cur">รายงาน ATG Coverage</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">รายงาน ATG Coverage</div></div>
+              <div class="row three">
+                <div class="grp" style="margin:0"><div class="gt">ถังทั้งหมด</div><div style="font-size:22px;font-weight:700;color:var(--maroon)">20 <span class="mk">1</span></div><div class="small muted">ถัง</div></div>
+                <div class="grp" style="margin:0"><div class="gt">ถังที่มี ATG</div><div style="font-size:22px;font-weight:700;color:var(--maroon)">18</div><div class="small muted">ถัง</div></div>
+                <div class="grp" style="margin:0"><div class="gt">Coverage รวม</div><div style="font-size:22px;font-weight:700;color:var(--maroon)">90%</div><div class="small muted">ATG coverage</div></div>
+              </div>
+              <table class="lines" style="margin-top:8px">
+                <thead><tr><th>รหัสไซต์</th><th>ชื่อไซต์</th><th>ถัง</th><th>ถังมี ATG</th><th>Coverage <span class="mk">2</span></th></tr></thead>
+                <tbody>
+                  <tr><td>PLT-001</td><td>คลังน้ำมันสระบุรี</td><td class="num">12</td><td class="num">12</td><td class="num"><span class="badge ok">100%</span></td></tr>
+                  <tr><td>PLT-002</td><td>สถานีบรรจุระยอง</td><td class="num">8</td><td class="num">6</td><td class="num"><span class="badge warn">75%</span></td></tr>
+                </tbody>
+              </table>
+              <div class="alert warn" style="margin-top:8px"><span>⚠️</span><span>Coverage &lt; 90% แสดงป้ายเตือน — ใช้ประเมินว่าควรติดตั้ง ATG เพิ่มที่ถังใด</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ / สังเกต</h4>
+          <ol>
+            <li>ดูการ์ดสรุป 3 ตัว: <b>ถังทั้งหมด · ถังที่มี ATG · Coverage รวม (%)</b></li>
+            <li>ดูตารางต่อไซต์ — Coverage ตั้งแต่น้อยกว่า 90% ขึ้นป้ายเตือน</li>
+            <li>กดปุ่มกลับไปรายการไซต์เมื่อดูเสร็จ</li>
+          </ol>
+          <div class="tip">Coverage = (ถังที่มี ATG ÷ ถังทั้งหมด) × 100 · ตัวเลขคำนวณสดจากทะเบียนถัง/อุปกรณ์ของบริษัทท่าน</div>
+          <div class="mod">โมดูล: <code>od19_ta_portal</code> (เทมเพลต <code>portal_my_assets_coverage</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>พอร์ทัล TA — ขอ service และ Export CSV</h3>
+          <div class="path">เส้นทาง: รายละเอียดไซต์ › ปุ่ม <b>ขอ service</b> › <b>/my/assets/&lt;id&gt;/request</b> › ส่งคำขอ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📦</span> พอร์ทัล TA</div>
+              <div class="mi">สินทรัพย์ ATG</div><div class="mi active">ขอ service</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>พอร์ทัล</span><span>›</span><span>สินทรัพย์ ATG</span><span>›</span><span class="cur">ขอ service</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ขอ service — คลังน้ำมันสระบุรี <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลคำขอ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">หัวข้อ (Subject) <span class="req">●</span> <span class="mk">1</span></div><div class="vv">ATG ถัง T-05 สัญญาณขาด</div></div>
+                  <div class="fld"><div class="lb">ประเภทงาน (Job Type)</div><div class="vv sel">Corrective (CM) <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb">ถัง (Tank) — ถ้ามี</div><div class="vv sel">T-05 <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb">อุปกรณ์ (Equipment) — ถ้ามี</div><div class="vv sel">ATG-T05-01</div></div>
+                  <div class="fld" style="grid-column:1 / -1"><div class="lb">รายละเอียด (Description)</div><div class="vv">หน้าจอ ATG ขึ้นค่า alarm ตั้งแต่เมื่อวาน ต้องการช่างเข้าตรวจสอบ</div></div>
+                </div>
+              </div>
+              <div class="btns" style="margin-top:8px"><span class="btn pri">ส่งคำขอ service <span class="mk">4</span></span><span class="btn ghost">ยกเลิก</span></div>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>เมื่อส่ง ระบบสร้าง <code>helpdesk.ticket</code> ให้ฝ่ายบริการติดตามต่อทันที</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กดปุ่ม <b>ขอ service</b> ที่รายการไซต์หรือหน้ารายละเอียด</li>
+            <li>กรอก <b>หัวข้อ</b> (บังคับ) · เลือก <b>ประเภทงาน</b> (PM / CM / Installation / Calibration / Inspection ฯลฯ)</li>
+            <li>ถ้ามี ให้เลือก <b>ถัง</b> และ <b>อุปกรณ์</b> ที่เกี่ยวข้อง แล้วกรอกรายละเอียด</li>
+            <li>กด <b>ส่งคำขอ service</b> — ระบบเปิดใบงานให้ฝ่ายบริการ</li>
+            <li>ใช้ปุ่ม <b>Export</b> ด้านบนเพื่อดาวน์โหลดทะเบียนอุปกรณ์/ประวัติงานเป็น CSV</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ช่อง <b>หัวข้อ (Subject)</b> ต้องกรอก มิฉะนั้นระบบไม่รับคำขอ (แสดง error ที่หน้าเดิม)</div>
+          <div class="mod">โมดูล: <code>od19_ta_portal</code> (เทมเพลต <code>portal_my_asset_request</code> · เส้นทาง export <code>/my/assets/export</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>SEO · Analytics · PDPA และข้อมูลแบรนด์</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › <b>บริษัท (Companies) › เลือกบริษัท › แท็บ Website</b> + งาน SEO/PDPA อัตโนมัติ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚙️</span> การตั้งค่า</div>
+              <div class="mi">บริษัท</div><div class="mi active">แท็บ Website</div>
+              <div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>บริษัท</span><span>›</span><span class="cur">แท็บ Website</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ข้อมูลแบรนด์ &amp; SEO ของเว็บไซต์</div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">Branding &amp; Hero</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">สโลแกน (Website Tagline)</div><div class="vv">Automation &amp; Instrumentation Solution <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb">สีหลัก (Primary Color)</div><div class="vv">#9E2424</div></div>
+                  <div class="fld"><div class="lb">สีเน้น (Secondary Color)</div><div class="vv">#333333</div></div>
+                  <div class="fld"><div class="lb">Hero Title</div><div class="vv">ระบบอัตโนมัติอุตสาหกรรมครบวงจร</div></div>
+                  <div class="fld"><div class="lb">Hero Subtitle</div><div class="vv">ออกแบบ ติดตั้ง และดูแลระบบ</div></div>
+                  <div class="fld"><div class="lb">Google Analytics ID</div><div class="vv">G-XXXXXXXXXX <span class="mk">2</span></div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ใบรับรอง &amp; PDPA</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">หน่วยรับรอง (Certification Body)</div><div class="vv">TÜV SÜD</div></div>
+                  <div class="fld"><div class="lb">เลขที่ใบรับรอง</div><div class="vv">QC-2026-0088</div></div>
+                  <div class="fld"><div class="lb">ใช้ได้ถึง (Valid Until)</div><div class="vv">2027-06-30</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>หน้าด้านกฎหมายเผยแพร่อัตโนมัติ: <code>/privacy</code> · <code>/terms-of-use</code> · <code>/cookie-policy</code> (แถบคุกกี้เป็นแบบ opt-in) <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ / สังเกต</h4>
+          <ol>
+            <li>แก้ข้อมูลแบรนด์ (สโลแกน · สี · Hero) ที่แท็บ <b>Website</b> ของบริษัท — ไม่ต้องแตะโค้ด</li>
+            <li>กรอก <b>Google Analytics ID</b> (GA4) ระบบส่งต่อให้เว็บไซต์ โดยโหลดสคริปต์แบบเคารพการยินยอมคุกกี้</li>
+            <li>ตรวจหน้า <b>/privacy</b> · <b>/terms-of-use</b> · <b>/cookie-policy</b> ว่าเผยแพร่แล้ว</li>
+            <li>ทุกงานตั้งค่าเป็นแบบ <b>idempotent</b> — รันซ้ำตอนอัปเดตโมดูลได้โดยไม่ทับค่าที่แก้ไว้</li>
+          </ol>
+          <div class="tip">เว็บไซต์ฝัง <b>Structured Data</b> (schema.org Organization + WebSite) ทุกหน้า · เพิ่ม <code>og:locale</code> · robots.txt กัน <code>/web/</code> <code>/my/</code> <code>/employee-portal</code> ออกจากดัชนี</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> หน้า Terms ใช้ URL <code>/terms-of-use</code> (ไม่ใช้ <code>/terms</code> เพราะ Odoo สงวนเส้นทางนั้นให้เงื่อนไขใบวางบิล) — ระบบปรับ URL เก่าให้อัตโนมัติเมื่ออัปเดต</div>
+          <div class="mod">โมดูล: <code>od19_website</code> (ฟังก์ชันตั้งค่า <code>od19_setup_seo</code> · <code>od19_setup_pdpa</code> · <code>od19_setup_website</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาคเว็บไซต์ &amp; พอร์ทัล)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>เข้า /employee-portal ก่อนล็อกอิน</b> ระบบพาไปหน้าเข้าสู่ระบบก่อน — พอร์ทัลพนักงานและศูนย์อนุมัติเห็นเฉพาะผู้ใช้ภายใน</div>
+      <div class="ec"><b>ลูกค้าเห็นข้อมูลข้ามบริษัท</b> ต้องไม่เกิดขึ้น — คอนโทรลเลอร์ผูก <code>res.partner</code> และใช้ record rules + owner domain ทุก query</div>
+      <div class="ec"><b>จองห้องประชุมเวลาทับซ้อน</b> ระบบแจ้งข้อผิดพลาดกลับหน้าเดิมทันทีโดยไม่สร้างรายการจอง</div>
+      <div class="ec"><b>ใบสมัครงานไม่ครบ</b> ถ้าไม่แนบเรซูเม/ไม่ติ๊กยอมรับ PDPA ระบบส่งไม่ได้ — ต้องกรอกชื่อ-นามสกุล อีเมล เบอร์โทรให้ครบ</div>
+      <div class="ec"><b>KPI card ตั้งโดเมน/ฟิลด์วัดผิด</b> การ์ดนั้นขึ้นข้อความ error สีแดง แต่หน้าพอร์ทัลโดยรวมยังทำงานปกติ</div>
+      <div class="ec"><b>หน้าพอร์ทัลไม่แสดงกับลูกค้า</b> ตรวจว่าเปิด <b>เผยแพร่ (Is Published)</b> และ <b>กลุ่มที่มองเห็น</b> ตรงกับผู้ใช้หรือไม่</div>
+      <div class="ec"><b>URL หน้า Terms</b> ใช้ <code>/terms-of-use</code> ไม่ใช่ <code>/terms</code> ซึ่ง Odoo สงวนไว้สำหรับเงื่อนไขใบวางบิล</div>
+      <div class="ec"><b>robots.txt และ PDPA</b> กัน <code>/web/</code> <code>/my/</code> <code>/employee-portal</code> ออกจากดัชนี และแถบคุกกี้ทำงานแบบ opt-in</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 16 เว็บไซต์ &amp; พอร์ทัล</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
