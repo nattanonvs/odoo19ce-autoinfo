@@ -20,20 +20,20 @@ class ResConfigSettings(models.TransientModel):
         help="If off, only our od19_* modules are shown",
     )
     od19_field_hints_required_ux = fields.Boolean(
-        string="เน้นช่องที่ต้องกรอก (Required)",
+        string="Highlight required fields",
         config_parameter="od19_field_hints.required_ux",
         default=True,
-        help="เพิ่มสัญญาณภาพให้ช่องที่ต้องกรอก: ป้าย 'บังคับ' ใต้ชื่อช่อง "
-        "(แดงเมื่อยังว่าง จางลงเมื่อกรอกแล้ว), เส้นใต้สีแบรนด์เมื่อยังว่าง, "
-        "ตัวเลขจำนวนช่องว่างบนแท็บ และ dialog เตือนตอนบันทึก ระบุช่องที่ยังว่าง "
-        "(ต้องรีเฟรชหน้าเว็บหลังเปลี่ยนค่า)",
+        help="Add visual cues to required fields: a 'Required' tag under the label "
+        "(red when empty, faded when filled), a brand-coloured underline while empty, "
+        "a count of empty fields on each tab, and a warning dialog on save that lists "
+        "the fields still empty (refresh the web page after changing the value)",
     )
     od19_field_hints_example_hints = fields.Boolean(
-        string="แสดงตัวอย่างข้อมูลใต้ช่อง",
+        string="Show example text under fields",
         config_parameter="od19_field_hints.example_hints",
         default=False,
-        help="แสดงข้อความตัวอย่างใต้ช่องกรอก เฉพาะฟิลด์ที่กำหนด hint เอง (override) เท่านั้น "
-        "(ต้องรีเฟรชหน้าเว็บหลังเปลี่ยนค่า)",
+        help="Show example text under input fields, only for fields that define their own "
+        "hint (override) (refresh the web page after changing the value)",
     )
 
     def set_values(self):
