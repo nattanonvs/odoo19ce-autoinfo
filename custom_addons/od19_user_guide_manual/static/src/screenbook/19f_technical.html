@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 19 · ส่วนที่ 6 เมนูเทคนิคทั้งหมด — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook · ภาค 19 ส่วนที่ 6</small>
+    </div>
+    <h1>ส่วนที่ 6 · เมนูเทคนิคทั้งหมด<br>Technical Menus — ทีละหน้าจอ</h1>
+    <h2>เปิดโหมดนักพัฒนา → Settings ▸ Technical ภาพรวม → Sequences &amp; External IDs → Models/Fields → Scheduled Actions (cron) → Server/Automated Actions → Views/Menu Items → Access Rights/Record Rules → System Parameters → เมนู custom ของ AutoInfo (Notifications · Approval Center · OD19 Modules · Misc Features)</h2>
+    <p class="lede">
+      ส่วนนี้คือ <b>แผนที่เมนูเทคนิคทั้งหมด</b> ที่ผู้ดูแลระบบ (Admin) ต้องรู้จัก เพื่อ “ตรวจ–แก้–กู้” ระบบได้เอง
+      ตั้งแต่ <b>การเปิดโหมดนักพัฒนา</b> การเข้า <b>การตั้งค่า › เทคนิค (Settings ▸ Technical)</b> และทุกกลุ่มย่อย
+      ไปจนถึง <b>เมนูที่ AutoInfo เพิ่มเอง</b> (รวมกันเป็นกลุ่ม <b>OD19 Tools</b> ในหน้าตั้งค่า) ได้แก่
+      Notifications · Approval Center · OD19 Modules · Misc Features (Runtime Guard)
+      หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 19 · ส่วนที่ 6 (เมนูเทคนิค)</strong></div>
+      <div><span>จำนวนขั้น</span><strong>10 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านส่วนนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิงของแต่ละขั้น
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom ของ AutoInfo</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ห้ามแก้เองถ้าไม่เข้าใจ</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางในส่วนที่ 6 (ทำตามลำดับ)</h3>
+    <div class="strip">
+      <span class="s">1 เปิดโหมดนักพัฒนา</span><span class="a">›</span>
+      <span class="s">2 Settings ▸ Technical</span><span class="a">›</span>
+      <span class="s">3 Sequences</span><span class="a">›</span>
+      <span class="s">4 Models/Fields</span><span class="a">›</span>
+      <span class="s">5 Scheduled Actions</span><span class="a">›</span>
+      <span class="s">6 Server/Automated</span><span class="a">›</span>
+      <span class="s">7 Views/Menu/Reports</span><span class="a">›</span>
+      <span class="s">8 Access/Record Rules</span><span class="a">›</span>
+      <span class="s">9 System Parameters</span><span class="a">›</span>
+      <span class="s">10 เมนู custom AutoInfo</span>
+    </div>
+
+    <p class="muted small" style="margin-top:10px">← กลับไป <a href="19e_users_roles.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 5 (ผู้ใช้ · บทบาท · สิทธิ์)</a> · <a href="19_setup_index.html" style="color:var(--odoo-primary);font-weight:600">สารบัญภาค 19</a></p>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เปิดโหมดนักพัฒนา (Developer Mode)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เลื่อนลงล่างสุด <b>เครื่องมือนักพัฒนา (Developer Tools)</b> › <b>เปิดใช้งานโหมดนักพัฒนา (Activate the developer mode)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚙️</span> การตั้งค่า</div>
+              <div class="mi active">ทั่วไป</div>
+              <div class="mi">เทคนิค</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">ทั่วไป › เครื่องมือนักพัฒนา</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">เครื่องมือนักพัฒนา (Developer Tools) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri">เปิดใช้งานโหมดนักพัฒนา <span class="mk">1</span></span></div></div>
+              <div class="grp"><div class="gt">ทางเลือกในการเปิดโหมด</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">วิธีที่ 1 · เมนู</div><div class="vv">ตั้งค่า › ล่างสุด › เปิดโหมดนักพัฒนา <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb">วิธีที่ 2 · URL</div><div class="vv">ต่อท้าย <code>?debug=1</code> ท้าย URL</div></div>
+                  <div class="fld"><div class="lb">วิธีที่ 3 · ด้วย Assets</div><div class="vv"><code>?debug=assets</code> (ดีบัก JS/CSS)</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>โหมดนักพัฒนา <b>เปิดเฉพาะเมื่อจำเป็น</b> แล้วปิดเมื่อใช้งานเสร็จ — เพื่อลดความเสี่ยงกดแก้ข้อมูลเทคนิคผิดพลาด <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เข้า <b>การตั้งค่า</b> เลื่อนลงล่างสุด</li>
+            <li>กด <b>เปิดใช้งานโหมดนักพัฒนา (Activate the developer mode)</b></li>
+            <li>ยืนยันว่าเมนู <b>เทคนิค (Technical)</b> ปรากฏขึ้นในหน้าตั้งค่า</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: เมื่อเปิดโหมดนี้จะเห็นข้อมูลเทคนิคทั้งหมด (Model · Field · View) — ไม่เปิด จะไม่เห็นเมนูเทคนิค</div>
+          <div class="tip">ใช้ <code>?debug=assets</code> เมื่อต้องดีบัก CSS/JS ของหน้าจอ (ไม่โหลด Asset ที่บีบอัดแล้ว)</div>
+          <div class="mod">โมดูล: <code>base</code> (ความสามารถมาตรฐานของ Odoo)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>ภาพรวมเมนู การตั้งค่า › เทคนิค และกลุ่ม OD19 Tools</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เลื่อนลง <b>เทคนิค (Technical)</b> › สังเกตกลุ่มย่อยทุกกลุ่ม + กลุ่ม <b>เครื่องมือ OD19 (OD19 Tools)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧩</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">เครื่องมือ OD19</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">เทคนิค / OD19 Tools</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">โครงสร้างเมนูเทคนิค <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn ghost">ค้นหาเมนู</span></div></div>
+              <table class="lines">
+                <thead><tr><th>กลุ่มเมนู (Technical) <span class="mk">1</span></th><th>รายการหลักข้างใน</th><th>ใช้เมื่อ</th></tr></thead>
+                <tbody>
+                  <tr><td>Sequences &amp; Identifiers</td><td>Sequences · External Identifiers</td><td>ตรวจ/แก้ลำดับเลขเอกสาร</td></tr>
+                  <tr><td>Database Structure</td><td>Models · Fields</td><td>ดูโครงสร้างตาราง/ฟิลด์</td></tr>
+                  <tr><td>Automation</td><td>Scheduled Actions · Server Actions · Automated Actions</td><td>งานอัตโนมัติ/ตั้งเวลา</td></tr>
+                  <tr><td>Reporting</td><td>Reports</td><td>ตรวจใบรายงาน/เทมเพลต</td></tr>
+                  <tr><td>User Interface</td><td>Views · Menu Items</td><td>ตรวจหน้าจอ/เมนู</td></tr>
+                  <tr><td>Security</td><td>Groups · Access Rights · Record Rules</td><td>ตรวจสิทธิ์ (ดูก่อนหน้า ส่วนที่ 5)</td></tr>
+                  <tr><td>Parameters</td><td>System Parameters</td><td>ค่าตั้งระบบ/ธงซ่อน</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>เมนูที่ AutoInfo เพิ่มเองถูกรวมเป็นกลุ่ม <b>เครื่องมือ OD19 (OD19 Tools)</b> อยู่ล่างสุดของหน้าตั้งค่า — มี 4 เมนูย่อย (ดูขั้นที่ 10) <span class="mk">2</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>จดจำ <b>7 กลุ่มย่อย</b> ของเมนูเทคนิค (Sequences · Database · Automation · Reporting · UI · Security · Parameters)</li>
+            <li>รู้ตำแหน่งกลุ่ม <b>OD19 Tools</b> (เมนูที่ AutoInfo เพิ่ม)</li>
+            <li>ใช้ช่องค้นหาเมนูปุ่ม เพื่อไปยังเมนูเทคนิคที่ต้องการได้เร็ว</li>
+          </ol>
+          <div class="tip">เมนูเทคนิคใช้ “ตรวจดู” เป็นหลัก — จะแก้ตรงไหนต้องเข้าใจผลกระทบก่อนเสมอ</div>
+          <div class="mod">โมดูล: <code>base</code> · <code>od19_ui_defaults</code> (จัดกลุ่มเมนูเป็น “OD19 Tools”)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>Sequences &amp; External IDs — ลำดับเลขเอกสาร และรหัสอ้างอิง</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>ลำดับและรหัส (Sequences &amp; Identifiers)</b> › <b>Sequences</b> / <b>External Identifiers</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔢</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">ลำดับ (Sequences)</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">Sequences</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ลำดับเลขเอกสาร (ir.sequence) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>รหัสลำดับ (Code) <span class="mk">1</span></th><th>รูปแบบ (Prefix/Suffix) <span class="mk">2</span></th><th>เลขถัดไป (Next) <span class="mk">3</span></th></tr></thead>
+                <tbody>
+                  <tr><td>od19.account.move</td><td>BL/%(year_th)s/</td><td class="muted">— ดูค่าจริงในระบบ</td></tr>
+                  <tr><td>od19.purchase.order</td><td>PO-IA/%(month_th)s/</td><td class="muted">—</td></tr>
+                  <tr><td>od19.project.job</td><td>JBNV26-</td><td class="muted">—</td></tr>
+                  <tr><td>od19.partner.invoice</td><td>C%(year_th)s/</td><td class="muted">—</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>ลำดับ WHT/VAT/BF ตั้งเป็น <b>ไม่ข้ามเลข (No Gap)</b> และใช้ <b>ช่วงวันที่ (Date Range)</b> — ห้ามแก้มือถ้าไม่จำเป็น ดูรายละเอียดที่ <a href="19c_sequences.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 3</a> <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>Sequences</b> เพื่อตรวจรหัสลำดับ (Code) ทุกเอกสาร</li>
+            <li>ตรวจ <b>Prefix / Suffix</b> และตัวแปร <code>%(year_th)s</code> · <code>%(month_th)s</code></li>
+            <li>ตรวจ <b>เลขถัดไป (Next Number)</b> เมื่อต้องปรับเริ่มต้นใหม่</li>
+            <li>เปิด <b>External Identifiers</b> เมื่อต้องตามหา XML ID ของข้อมูล</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ลำดับที่ตั้ง No Gap ห้ามแก้/ลบย้อนหลัง — เสี่ยงเลขเอกสารไม่ต่อเนื่องกับภาษี</div>
+          <div class="tip">หน้านี้คือ “เลขถัดไปจะออกอะไร” — ถ้าต้องรู้ว่าลำดับไหนผูกกับเอกสารใด ให้ดู Code ของ sequence</div>
+          <div class="mod">โมดูล: <code>base</code> · ตั้งค่าโดย <code>od19_document_sequence</code> และโมดูล sequence ย่อย</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>Database Structure — Models &amp; Fields (ดูโครงสร้างตารางและฟิลด์)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>โครงสร้างฐานข้อมูล (Database Structure)</b> › <b>โมเดล (Models)</b> / <b>ฟิลด์ (Fields)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🗄️</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">โมเดล (Models)</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">โครงสร้างฐานข้อมูล › Models</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">โมเดลและฟิลด์ (ir.model / ir.model.fields) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn ghost">กรองตามโมดูล</span></div></div>
+              <div class="grp"><div class="gt">ตัวอย่างโมเดลที่ใช้บ่อย</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">เอกสารบัญชี <span class="mk">1</span></div><div class="vv sel">account.move</div></div>
+                  <div class="fld"><div class="lb">ใบสั่งซื้อ</div><div class="vv sel">purchase.order</div></div>
+                  <div class="fld"><div class="lb">โครงการ</div><div class="vv sel">project.project</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">แท็บ “ฟิลด์ (Fields)” ของโมเดล</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อฟิลด์ (Field Name) <span class="mk">2</span></div><div class="vv">department_id</div></div>
+                  <div class="fld"><div class="lb">ชนิด (Type) <span class="mk">3</span></div><div class="vv">Many2one</div></div>
+                  <div class="fld"><div class="lb">เก็บในตาราง (Stored?)</div><div class="vv">ใช่ / ไม่</div></div>
+                </div>
+              </div>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>หน้านี้ใช้ <b>ตรวจสอบ</b> เท่านั้น — การเพิ่ม/ลบฟิลด์จริงทำได้โดยแก้โค้ดโมดูล ไม่ใช่แก้ที่หน้านี้ <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ค้นหา <b>โมเดล (Models)</b> ที่ต้องการดูโครงสร้าง</li>
+            <li>เปิดแท็บ <b>ฟิลด์ (Fields)</b> ของโมเดลนั้น</li>
+            <li>ดู <b>ชื่อฟิลด์ · ชนิด · ที่เก็บ</b> เพื่ออ้างอิงเวลาแจ้งปัญหา/ทำรายงาน</li>
+          </ol>
+          <div class="tip">ชื่อโมเดลในระบบนี้มักเป็น <code>od19_&lt;โดเมน&gt;</code> และเลข <code>tab_</code> ใน DB คือชื่อโมเดลเติม <code>_</code> แทนจุด ตัวอย่าง <code>account.move → account_move</code></div>
+          <div class="mod">โมดูล: <code>base</code> (ir.model / ir.model.fields)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>Automation — Scheduled Actions (cron) งานตั้งเวลา</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>ระบบอัตโนมัติ (Automation)</b> › <b>การทำงานตามกำหนดเวลา (Scheduled Actions)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⏰</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">Scheduled Actions</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">ระบบอัตโนมัติ › Scheduled Actions</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">งานตั้งเวลา (ir.cron) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>งาน (Name) <span class="mk">1</span></th><th>ทุก (Interval) <span class="mk">2</span></th><th>สถานะ (Active) <span class="mk">3</span></th></tr></thead>
+                <tbody>
+                  <tr><td>Department Mirror</td><td>1 วัน (03:00)</td><td>เปิด</td></tr>
+                  <tr><td>Bring Forward Compute</td><td>ตามกำหนด</td><td>เปิด</td></tr>
+                  <tr><td>Notification Queue Flush</td><td>ทุก 5 นาที</td><td>เปิด</td></tr>
+                  <tr><td>Currency Rate Sync (BOT)</td><td>1 วัน</td><td>เปิด</td></tr>
+                </tbody>
+              </table>
+              <div class="alert warn" style="margin-top:8px"><span>⚠️</span><span>ปุ่ม <b>เรียกใช้ด้วยตนเอง (Run Manually)</b> ใช้เมื่อต้องการทดสอบ — ถ้า cron ไม่ทำงาน ให้ดู “เปิดใช้งาน (Active)” และผู้ใช้ที่รัน (User) <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจงานตั้งเวลา (cron) ทุกตัวว่าอยู่สถานะ <b>เปิดใช้งาน (Active)</b></li>
+            <li>ตรวจ <b>ความถี่ (Interval)</b> และ <b>ผู้ใช้ที่รัน (User)</b></li>
+            <li>ถ้าจำเป็น กด <b>เรียกใช้ด้วยตนเอง (Run Manually)</b> เพื่อทดสอบ</li>
+            <li>ตรวจว่าผู้ใช้ที่ผูกกับ cron มีสิทธิ์พอ (เช่น System)</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: cron ที่ผูกกับผู้ใช้ที่ถูกปิด/หมดสิทธิ์ จะเงียบไม่ทำงานโดยไม่มี error แสดง</div>
+          <div class="tip">งานสะท้อนแผนก (Department Mirror) รันทุกวัน 03:00 — ถ้าสมาชิกแผนกไม่ตรง ให้รอรอบถัดไปหรือ Run Manually</div>
+          <div class="mod">โมดูล: <code>base</code> (ir.cron) · งานจาก <code>od19_security_roles</code> · <code>od19_accounting_bring_forward</code> · <code>od19_notification_multi_channel</code> · <code>od19_currency_rate_bot</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>Automation — Server Actions &amp; Automated Actions (กฎอัตโนมัติ)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>ระบบอัตโนมัติ</b> › <b>การทำงานฝั่งเซิร์ฟเวอร์ (Server Actions)</b> / <b>การทำงานอัตโนมัติ (Automated Actions)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚡</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">Server Actions</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">ระบบอัตโนมัติ › Server Actions</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">การทำงานฝั่งเซิร์ฟเวอร์ (ir.actions.server) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn ghost">ดูรายการ</span></div></div>
+              <table class="lines">
+                <thead><tr><th>การทำงาน (Action) <span class="mk">1</span></th><th>โมเดล (Model) <span class="mk">2</span></th><th>ทริกเกอร์ (Trigger) <span class="mk">3</span></th></tr></thead>
+                <tbody>
+                  <tr><td>ตั้งค่าเลขเอกสารตามแผนก</td><td>purchase.order</td><td>ตอนสร้าง (On Create)</td></tr>
+                  <tr><td>คำนวณ Bring Forward</td><td>account.move</td><td>ตามเงื่อนไข (On Condition)</td></tr>
+                  <tr><td>อัปเดตสถานะใบรับของ</td><td>stock.picking</td><td>ตอนบันทึก (On Save)</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>“Server Action” = ชุดคำสั่งที่รันได้เอง/ถูกเรียกจากปุ่ม · “Automated Action” = ตัวเชื่อมกับ <b>ทริกเกอร์</b> เช่น เมื่อสร้าง/แก้ไข/ลบเรกคอร์ด <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ดูรายการ <b>Server Actions</b> ว่ามีอะไรผูกกับโมเดลใด</li>
+            <li>ดู <b>Automated Actions</b> และตรวจ <b>ทริกเกอร์ (Trigger)</b> ว่าตรงเงื่อนไขที่ตั้งใจ</li>
+            <li>ตรวจ <b>ความเป็นเจ้าของ (Owner)</b> — บาง action สร้างในโหมดนักพัฒนา จะเป็นของ admin</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ห้ามแก้ Server Action ที่มากับโมดูลโดยไม่เข้าใจ — อาจกระทบเอกสารจริงทันทีเมื่อทริกเกอร์ทำงาน</div>
+          <div class="tip">ใช้เมื่อระบบนี้กำหนดเลขเอกสาร/คำนวณอัตโนมัติ — ถ้าเลข/ยอดเพี้ยน ให้ตรวจที่นี่ก่อน</div>
+          <div class="mod">โมดูล: <code>base</code> (ir.actions.server) · <code>base_automation</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>User Interface &amp; Reporting — Views · Menu Items · Reports</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>ส่วนติดต่อผู้ใช้ (User Interface)</b> › <b>มุมมอง (Views)</b> / <b>รายการเมนู (Menu Items)</b> · และ <b>การรายงาน (Reporting)</b> › <b>รายงาน (Reports)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🖥️</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">Views</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">ส่วนติดต่อผู้ใช้ › Views</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">มุมมอง · เมนู · รายงาน (ir.ui.view · ir.ui.menu · ir.actions.report) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn ghost">กรองตามโมดูล</span></div></div>
+              <table class="lines">
+                <thead><tr><th>รายการ (Record) <span class="mk">1</span></th><th>ชนิด (Type) <span class="mk">2</span></th><th>ใช้เมื่อ</th></tr></thead>
+                <tbody>
+                  <tr><td>purchase.order.form.inherit.od19</td><td>Form (สืบทอด)</td><td>ตรวจการเพิ่มฟิลด์ในฟอร์ม</td></tr>
+                  <tr><td>account.move.list.od19</td><td>List (สืบทอด)</td><td>ตรวจคอลัมน์ในตาราง</td></tr>
+                  <tr><td>Menu Items</td><td>เมนู (ir.ui.menu)</td><td>ตรวจ/ย้ายเมนู · ลำดับ (Sequence)</td></tr>
+                  <tr><td>Reports</td><td>ใบรายงาน (QWeb)</td><td>ตรวจเทมเพลตพิมพ์ (BL/WHT/VAT)</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>หน้านี้ใช้ “ตรวจว่าหน้าจอ/เมนู/ใบพิมพ์ มาจากไหน” — แก้ถาวรต้องแก้โค้ด ไม่ใช่แก้ค่าในหน้านี้ <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ใช้ <b>Views</b> เพื่อหาว่าฟิลด์/ปุ่มบนหน้าจอมาจาก view ใด</li>
+            <li>ใช้ <b>Menu Items</b> เพื่อตรวจลำดับเมนู (Sequence) เมื่อเมนูเรียงผิด</li>
+            <li>ใช้ <b>Reports</b> เพื่อตรวจใบพิมพ์ (เช่น ใบสำคัญจ่าย · ภ.พ.30 · หนังสือรับรองหัก ณ ที่จ่าย)</li>
+          </ol>
+          <div class="tip">เวลาแจ้ง “ฟิลด์หาย/ปุ่มหาย” ให้ดู Views ของโมเดลนั้น จะเห็นว่า inherit จากโมดูลใด</div>
+          <div class="mod">โมดูล: <code>base</code> (ir.ui.view · ir.ui.menu · ir.actions.report)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>Security — Groups · Access Rights · Record Rules</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>ความปลอดภัย (Security)</b> › <b>กลุ่ม (Groups)</b> › แท็บ <b>สิทธิ์เข้าใช้ (Access Rights)</b> / <b>กฎระดับบันทึก (Record Rules)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔐</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">Groups</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">ความปลอดภัย › Groups</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สิทธิ์เข้าใช้และกฎระดับบันทึก <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn ghost">ดูรายการ</span></div></div>
+              <table class="lines">
+                <thead><tr><th>รายการ <span class="mk">1</span></th><th>ความหมาย <span class="mk">2</span></th><th>แก้อย่างไร</th></tr></thead>
+                <tbody>
+                  <tr><td>Access Rights (ir.model.access)</td><td>อ่าน/เขียน/สร้าง/ลบ ต่อโมเดล–กลุ่ม</td><td>แก้ผ่านโค้ดโมดูล</td></tr>
+                  <tr><td>Record Rules (ir.rule)</td><td>เห็นข้อมูลแถวไหน (เช่น แผนกตน)</td><td>แก้ผ่านโค้ดโมดูล</td></tr>
+                  <tr><td>Groups (res.groups)</td><td>กลุ่มความปลอดภัย/บทบาท</td><td>ดูแนวคิดที่ <a href="19e_users_roles.html">ส่วนที่ 5</a></td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>หน้าจอนี้คือที่ตรวจ “ทำไมพนักงานเห็น/ไม่เห็นข้อมูล” — ถ้าต้องแก้แบบถาวร ให้แก้ในโค้ด (โมดูล) ไม่ใช่แก้ที่หน้านี้ <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ใช้ <b>Groups</b> เพื่อตรวจสิทธิ์ที่ผูกกับกลุ่ม/บทบาท</li>
+            <li>ใช้ <b>Access Rights</b> เพื่อตรวจ อ่าน/เขียน/สร้าง/ลบ ต่อโมเดล</li>
+            <li>ใช้ <b>Record Rules</b> เพื่อตรวจการเห็นข้อมูลเฉพาะแถว (ขอบเขตแผนก)</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: แก้สิทธิ์แล้วต้องทดสอบด้วยบัญชีจริง — admin เห็นทุกอย่างจึงไม่เจอข้อจำกัด</div>
+          <div class="tip">แนวคิดการตั้งสิทธิ์ทั้งหมดอยู่ใน <a href="19e_users_roles.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 5 · ผู้ใช้ · บทบาท · สิทธิ์</a></div>
+          <div class="mod">โมดูล: <code>base</code> (ir.model.access · ir.rule) · <code>od19_security_roles</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>Parameters — System Parameters (ค่าตั้งระบบ/ธงซ่อน)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>พารามิเตอร์ (Parameters)</b> › <b>พารามิเตอร์ระบบ (System Parameters)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔧</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">System Parameters</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">พารามิเตอร์ › System Parameters</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">พารามิเตอร์ระบบ (ir.config_parameter) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn ghost">ค้นหา (Key)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>คีย์ (Key) <span class="mk">1</span></th><th>ค่า (Value) <span class="mk">2</span></th><th>ความหมาย</th></tr></thead>
+                <tbody>
+                  <tr><td>web.base.url</td><td class="muted">ตามระบบจริง</td><td>URL หลักของระบบ</td></tr>
+                  <tr><td>od19.bot.rate.url</td><td class="muted">ตามระบบจริง</td><td>ที่มาอัตราแลกเปลี่ยน (ธปท.)</td></tr>
+                  <tr><td>od19.xxx (เฉพาะงาน)</td><td class="muted">—</td><td>ธงเปิด/ปิดฟีเจอร์เฉพาะ</td></tr>
+                </tbody>
+              </table>
+              <div class="alert warn" style="margin-top:8px"><span>⚠️</span><span>คีย์บางตัวมีผล “ปิด/เปิดฟีเจอร์ทันที” ทั้งระบบ — <b>ห้ามลบ/แก้โดยไม่ยืนยันผลกระทบ</b> <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ใช้ช่องค้นหา (Key) เพื่อหาพารามิเตอร์ที่ต้องการตรวจ</li>
+            <li>ตรวจค่า <b>Value</b> ของพารามิเตอร์สำคัญ (เช่น web.base.url)</li>
+            <li>ก่อนแก้พารามิเตอร์เฉพาะงาน ให้ยืนยันกับผู้ดูแลระบบก่อน</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: แก้ <code>web.base.url</code> ผิดจะทำให้ลิงก์อีเมล/ปุ่มในระบบเสียทั้งระบบ</div>
+          <div class="tip">พารามิเตอร์บางตัวเป็น “ธงซ่อน” ที่ไม่มีปุ่มในหน้าตั้งค่า — ต้องค้นหาที่นี่เท่านั้นจึงเจอ</div>
+          <div class="mod">โมดูล: <code>base</code> (ir.config_parameter)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>เมนู custom ของ AutoInfo (กลุ่ม OD19 Tools)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เลื่อนลง › <b>เครื่องมือ OD19 (OD19 Tools)</b> › <b>Notifications</b> · <b>Approval Center</b> · <b>OD19 Modules</b> · <b>Misc Features</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧰</span> การตั้งค่า</div>
+              <div class="mi active">เครื่องมือ OD19</div>
+              <div class="mi">Notifications</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">เครื่องมือ OD19 (OD19 Tools)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">เมนูที่ AutoInfo เพิ่มเอง <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">ดูทั้งหมด</span></div></div>
+              <table class="lines">
+                <thead><tr><th>เมนู (Menu) <span class="mk">1</span></th><th>รายการข้างใน <span class="mk">2</span></th><th>ใช้เมื่อ</th></tr></thead>
+                <tbody>
+                  <tr><td>Notifications <span class="muted">(seq 90)</span></td><td>Channels · My Preferences · Queue</td><td>ตั้งช่องทางแจ้งเตือน/ดูคิว</td></tr>
+                  <tr><td>Approval Center <span class="muted">(seq 95)</span></td><td>Approval Sources / Requests</td><td>ตั้ง/workflow อนุมัติ</td></tr>
+                  <tr><td>OD19 Modules <span class="muted">(seq 99)</span></td><td>รายการโมดูล OD19</td><td>ดู/กรองโมดูลที่ติดตั้ง</td></tr>
+                  <tr><td>Misc Features <span class="muted">(seq 99)</span></td><td>Runtime Guard</td><td>ตรวจ/เฝ้าระวังการทำงาน</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>ทั้ง 4 เมนูถูก “รวมกลุ่ม” เป็น <b>เครื่องมือ OD19 (OD19 Tools)</b> โดยโมดูล <code>od19_ui_defaults</code> — เมนู Approval Center มองเห็นเฉพาะกลุ่ม <code>group_approval_admin</code> <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>รู้ว่า <b>OD19 Tools</b> รวม 4 เมนูที่ AutoInfo เพิ่มเอง</li>
+            <li>ใช้ <b>Notifications</b> ตั้งช่องทางแจ้งเตือน (อีเมล · Odoo Inbox · LINE) และดูคิว</li>
+            <li>ใช้ <b>Approval Center</b> ตั้ง workflow อนุมัติ (เห็นเฉพาะผู้มีสิทธิ์อนุมัติ)</li>
+            <li>ใช้ <b>OD19 Modules</b> ดูรายการโมดูล และ <b>Misc Features ▸ Runtime Guard</b> เฝ้าระวัง</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: Approval Center ซ่อนไว้สำหรับผู้มี <code>group_approval_admin</code> เท่านั้น — ถ้าไม่เห็นเมนูนี้ ให้ตรวจสิทธิ์</div>
+          <div class="tip">เมนูกลุ่มนี้คือ “หน้าตั้งค่าของฟีเจอร์ AutoInfo” — คู่มือฟีเจอร์เหล่านี้อยู่ในภาคอื่น (Notifications ≈ ภาค 18 · Approval ≈ ภาค 14)</div>
+          <div class="mod">โมดูล: <code>od19_notification_multi_channel</code> · <code>od19_approval_center</code> · <code>od19_apps_filter</code> · <code>od19_misc_features</code> (จัดกลุ่มโดย <code>od19_ui_defaults</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ส่วนที่ 6 เมนูเทคนิค)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>ไม่เห็นเมนูเทคนิค = ยังไม่เปิดโหมดนักพัฒนา</b> เมนู “เทคนิค” จะปรากฏก็ต่อเมื่อเปิด Developer Mode แล้วเท่านั้น</div>
+      <div class="ec"><b>หน้าเทคนิคส่วนใหญ่เป็น “ตรวจดู” ไม่ใช่ “แก้”</b> การเพิ่ม/ลบฟิลด์·view·rule ทำผ่านโค้ดโมดูล ไม่ใช่แก้หน้าจอเทคนิค</div>
+      <div class="ec"><b>cron เงียบ = มักเพราะผู้ใช้ที่ผูกถูกปิด/หมดสิทธิ์</b> ตรวจ <code>Active</code> และ <code>User</code> ของงานตั้งเวลาก่อนสงสัยอย่างอื่น</div>
+      <div class="ec"><b>Server/Automated Action มีผลทันที</b> แก้แล้วอาจกระทบเอกสารจริงเมื่อทริกเกอร์ทำงาน — ระวังเป็นพิเศษ</div>
+      <div class="ec"><b>System Parameters บางตัวเป็น “ธงซ่อน”</b> แก้ <code>web.base.url</code> ผิดทำให้ลิงก์ทั้งระบบเสีย — ควรยืนยันก่อนแก้</div>
+      <div class="ec"><b>เมนู OD19 Tools อาจไม่เห็นบางรายการ</b> Approval Center ซ่อนตามสิทธิ์ <code>group_approval_admin</code> — ให้ตรวจสิทธิ์ก่อนคิดว่าเมนูหาย</div>
+    </div>
+
+    <p class="muted small" style="margin-top:18px">
+      ← กลับ <a href="19e_users_roles.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 5 (ผู้ใช้ · บทบาท · สิทธิ์)</a>
+      &nbsp;|&nbsp; ครบทั้ง 6 ส่วน → <a href="19_setup_index.html" style="color:var(--odoo-primary);font-weight:600">กลับสารบัญภาค 19 (เช็กลิสต์ความพร้อมก่อน Go-Live) ›</a>
+    </p>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 19 ส่วนที่ 6 เมนูเทคนิคทั้งหมด</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 8 · บริการหลังการขาย — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 8 · บริการหลังการขาย<br>After-Sales Service — ทีละหน้าจอ</h1>
+    <h2>ประกัน → ใบสั่งซ่อม → เคลม/RMA → บัตรบริการ/PM → สัญญาบริการรายงวด → QC → Equipment/Site → Helpdesk → แจ้งปัญหาภายใน → ใบเคลมเอกสาร → รายงาน KPI</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอการใช้งานงานบริการหลังการขายทั้งวงจร พร้อมหมายเลขชี้จุดที่ต้องกด
+      อ้างอิงฟอร์ม เมนู ปุ่ม และฟิลด์ของโมดูล <code>od19_service_warranty</code> ·
+      <code>od19_service_card</code> · <code>od19_service_contract</code> · <code>od19_service_equipment</code> ·
+      <code>od19_service_site</code> · <code>od19_service_maintenance</code> · <code>od19_quality_control</code> ·
+      <code>od19_helpdesk_extension</code> · <code>od19_internal_issue</code> ·
+      <code>od19_claim_document</code> · <code>od19_after_sales_reporting</code>
+      ที่ติดตั้งในระบบจริง หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 8 · บริการหลังการขาย</strong></div>
+      <div><span>จำนวนขั้น</span><strong>12 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น โมดูลอ้างอิง และจุดเชื่อมกับงานขาย/คลัง
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของงานบริการหลังการขาย</h3>
+    <div class="strip">
+      <span class="s">1 เข้าแอปบริการ</span><span class="a">›</span>
+      <span class="s">2 ตั้งประกันสินค้า</span><span class="a">›</span>
+      <span class="s">3 ใบสั่งซ่อม</span><span class="a">›</span>
+      <span class="s">4 เคลม/RMA</span><span class="a">›</span>
+      <span class="s">5 บัตรบริการ/PM</span><span class="a">›</span>
+      <span class="s">6 สัญญาบริการรายงวด</span><span class="a">›</span>
+      <span class="s">7 Equipment/Site</span><span class="a">›</span>
+      <span class="s">8 QC</span><span class="a">›</span>
+      <span class="s">9 Helpdesk</span><span class="a">›</span>
+      <span class="s">10 แจ้งปัญหาภายใน</span><span class="a">›</span>
+      <span class="s">11 ใบเคลมเอกสาร</span><span class="a">›</span>
+      <span class="s">12 รายงาน KPI</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เข้าแอปบริการหลังการขาย แล้วดูภาพรวมงานซ่อม</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › การซ่อม (Repair) › <b>ภาพรวมงานบริการ</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛠️</span> การซ่อม</div>
+              <div class="mi active">ภาพรวม</div>
+              <div class="mi">ใบสั่งซ่อม <span class="mk">1</span></div>
+              <div class="mi">ใบเคลมประกัน</div>
+              <div class="mi">รายงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การซ่อม</span><span>›</span><span class="cur">ภาพรวมงานบริการ</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ภาพรวมงานบริการหลังการขาย (Service Overview)</div></div>
+              <div class="row three">
+                <div class="grp" style="margin:0"><div class="gt">ใบสั่งซ่อมค้าง</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">4</div><div class="small muted">รอดำเนินการ</div></div>
+                <div class="grp" style="margin:0"><div class="gt">ใบเคลมรอตรวจ</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">3</div><div class="small muted">รออนุมัติ</div></div>
+                <div class="grp" style="margin:0"><div class="gt">บัตรบริการเกิน SLA <span class="mk">2</span></div><div style="font-size:24px;font-weight:700;color:var(--maroon)">2</div><div class="small muted">ต้องเร่งติดตาม</div></div>
+              </div>
+              <div class="grp"><div class="gt">เมนูหลักของงานบริการ</div>
+                <div class="small">การซ่อม (Repair) › <b>ใบสั่งซ่อม (Repair Orders)</b> · <b>ใบเคลมประกัน (Warranty Claims)</b> · <b>บัตรบริการ (Service Cards)</b> · บัญชี › ลูกค้า › <b>สัญญาบริการ (Service Contracts)</b></div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>งาน <b>ตรวจคุณภาพ QC</b> (od19_quality_control) อยู่ในแอป <b>คลังสินค้า</b> และงาน <b>Helpdesk</b> อยู่ในแอป Helpdesk/การขาย — ดูขั้นที่ 8–10 <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดเมนู <b>ใบสั่งซ่อม (Repair Orders)</b> เพื่อเริ่มงานซ่อม/เคลมของลูกค้า</li>
+            <li>ดูการ์ด <b>บัตรบริการเกิน SLA</b> เพื่อวางแผนเข้าบริการล่วงหน้า</li>
+            <li>จำว่า QC อยู่แอปคลังสินค้า และ Helpdesk แยกตามชนิดทีม — จะกล่าวถึงในขั้นถัด ๆ ไป</li>
+          </ol>
+          <div class="tip">ประกันและใบเคลมทำงานต่อยอดจากโมดูล <b>การซ่อม (repair)</b> มาตรฐาน — เอกสารทุกใบอ้าง Lot/Serial ได้</div>
+          <div class="mod">โมดูล: <code>repair</code> (มาตรฐาน) + <code>od19_service_warranty</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>ตั้งค่าประกันสินค้า และวันเริ่มประกันที่ Lot/Serial</h3>
+          <div class="path">เส้นทาง: สินค้า › แท็บ <b>คลังสินค้า (Inventory)</b> › กลุ่ม <b>การรับประกัน (Warranty)</b> › เลือกประเภท/ระยะเวลา › บันทึก Lot/Serial</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏭</span> คลังสินค้า</div>
+              <div class="mi active">ผลิตภัณฑ์</div><div class="mi">ล็อต/ซีเรียล</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>สินค้า</span><span>›</span><span>ปั๊มน้ำอเนกประสงค์ XYZ-500</span><span>›</span><span class="cur">การรับประกัน</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">ปั๊มน้ำอเนกประสงค์ XYZ-500</span> <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt">การรับประกัน (Warranty)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ประเภทการรับประกัน (Warranty Type) <span class="mk">1</span></div><div class="vv sel">เดือน (months)</div></div>
+                  <div class="fld"><div class="lb">ระยะเวลารับประกัน (วัน) (Warranty Duration) <span class="mk">2</span></div><div class="vv">12</div></div>
+                  <div class="fld"><div class="lb">รอบบริการเริ่มต้น (วัน) (Default Service Interval)</div><div class="vv">90</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">สถานะประกันระดับ Lot/Serial</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ซีเรียล</div><div class="vv">SN-XYZ-0007</div></div>
+                  <div class="fld"><div class="lb">วันเริ่มประกัน (Warranty Start Date) <span class="mk">3</span></div><div class="vv">2026-12-01</div></div>
+                  <div class="fld"><div class="lb">วันสิ้นสุดประกัน (Warranty End Date)</div><div class="vv">2027-12-01 (คำนวณให้)</div></div>
+                  <div class="fld"><div class="lb">สถานะประกัน (Warranty Status)</div><div class="vv"><span class="badge ok">อยู่ในประกัน (Under Warranty)</span></div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ตัวคูณที่ระบบใช้คำนวณวันสิ้นสุด: วัน ×1 · เดือน ×30 · ปี ×365</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ประเภทการรับประกัน (Warranty Type)</b> — none / days / months / years</li>
+            <li>กรอก <b>ระยะเวลารับประกัน (วัน)</b> ที่ระดับสินค้า</li>
+            <li>เปิด Lot/Serial แล้วกรอก <b>วันเริ่มประกัน (Warranty Start Date)</b> ระบบคำนวณวันสิ้นสุดและสถานะให้เอง</li>
+          </ol>
+          <div class="tip">ตั้งวันเริ่มประกันที่ <b>Lot/Serial</b> เสมอ เพื่อให้ระบบรู้วันหมดอายุประกันที่แม่นยำและดึงมาใช้ในใบเคลมอัตโนมัติ</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ถ้าไม่ผูก Lot/Serial และไม่กรอกวันเริ่มประกัน ระบบจะรายงานว่า <b>ไม่อยู่ในประกัน</b> ทันที</div>
+          <div class="mod">โมดูล: <code>od19_service_warranty</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>เปิดใบสั่งซ่อม (Repair Order) ให้ลูกค้า</h3>
+          <div class="path">เส้นทาง: การซ่อม › <b>ใบสั่งซ่อม (Repair Orders)</b> › เปิด <b>RO/2026/0031</b> › ตรวจสอบ (Validate)</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛠️</span> การซ่อม</div>
+              <div class="mi active">ใบสั่งซ่อม</div><div class="mi">ใบเคลมประกัน</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การซ่อม</span><span>›</span><span>ใบสั่งซ่อม</span><span>›</span><span class="cur">RO/2026/0031</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">RO/2026/0031</span></div>
+                <div class="btns"><span class="btn ghost">พิมพ์ใบรับซ่อม</span><span class="btn pri"><span class="mk">4</span>&nbsp;ตรวจสอบ (Validate)</span></div></div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">ยืนยัน</span><span class="a">→</span><span class="st">ซ่อมเสร็จ</span><span class="a">→</span><span class="st">ส่งคืน</span></div>
+              <div class="grp"><div class="gt">ข้อมูลการซ่อม</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ลูกค้า</div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">สินค้าที่ซ่อม <span class="mk">1</span></div><div class="vv sel">ปั๊มน้ำอเนกประสงค์ XYZ-500</div></div>
+                  <div class="fld"><div class="lb">ล็อต/ซีเรียล</div><div class="vv">SN-XYZ-0007</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ใบเคลมประกันต้นทาง <span class="mk">2</span></div><div class="vv">WC/2026/00012</div></div>
+                  <div class="fld"><div class="lb">ช่างเทคนิค</div><div class="vv">คุณประสิทธิ์</div></div>
+                  <div class="fld"><div class="lb">ที่ตั้งซ่อม</div><div class="vv sel">Workshop</div></div>
+                </div>
+              </div>
+              <div class="tabs"><span class="tb on">ชิ้นส่วนอะไหล่ (Parts) <span class="mk">3</span></span><span class="tb">การคิดค่าบริการ (Fees)</span></div>
+              <table class="lines">
+                <thead><tr><th>อะไหล่</th><th>จำนวน</th><th>หน่วย</th></tr></thead>
+                <tbody>
+                  <tr><td>ซีลกันน้ำปั๊ม XYZ</td><td class="num">1</td><td>ชุด</td></tr>
+                  <tr><td>ลูกปืนตลับ</td><td class="num">2</td><td>ตัว</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>สินค้า</b> และ <b>Lot/Serial</b> ที่จะซ่อม</li>
+            <li>ดูฟิลด์ <b>ใบเคลมประกันต้นทาง</b> ที่ผูกกลับมาที่ใบเคลม/ประกัน</li>
+            <li>เปิดแท็บ <b>ชิ้นส่วนอะไหล่ (Parts)</b> เพิ่มรายการที่ต้องเปลี่ยน</li>
+            <li>กด <b>ตรวจสอบ (Validate)</b> เพื่อเริ่มดำเนินการซ่อม</li>
+          </ol>
+          <div class="tip">งานซ่อมใน/นอกประกันจะดึงสถานะประกันจาก Lot/Serial — ถ้าอยู่ในประกันสามารถไม่คิดค่าอะไหล่ได้</div>
+          <div class="mod">โมดูล: <code>repair</code> (มาตรฐาน) + <code>od19_service_warranty</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>สร้างใบเคลม / RMA (Warranty Claim)</h3>
+          <div class="path">เส้นทาง: การซ่อม › <b>ใบเคลมประกัน (Warranty Claims)</b> › สร้างใหม่ › ยืนยัน → เริ่ม → เสร็จสิ้น</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛠️</span> การซ่อม</div>
+              <div class="mi">ใบสั่งซ่อม</div><div class="mi active">ใบเคลมประกัน</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การซ่อม</span><span>›</span><span>ใบเคลมประกัน</span><span>›</span><span class="cur">WC/2026/00012</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">WC/2026/00012</span></div>
+                <div class="btns"><span class="btn ghost">ยืนยัน (Confirm)</span><span class="btn ghost">เริ่ม (Start)</span><span class="btn pri"><span class="mk">5</span>&nbsp;เสร็จสิ้น (Done)</span></div></div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">ยืนยันแล้ว</span><span class="a">→</span><span class="st">กำลังดำเนินการ</span><span class="a">→</span><span class="st">เสร็จสิ้น</span></div>
+              <div class="grp"><div class="gt">รายละเอียดการเคลม</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ลูกค้า</div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">สินค้า</div><div class="vv sel">ปั๊มน้ำอเนกประสงค์ XYZ-500</div></div>
+                  <div class="fld"><div class="lb">ล็อต/ซีเรียล <span class="mk">1</span></div><div class="vv">SN-XYZ-0007</div></div>
+                  <div class="fld"><div class="lb">ประเภทการเคลม (Claim Type) <span class="mk">2</span></div><div class="vv sel">ประกัน (Warranty)</div></div>
+                  <div class="fld"><div class="lb">อยู่ในประกัน (Under Warranty)</div><div class="vv"><span class="badge ok">ใช่ (คำนวณอัตโนมัติ)</span> <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb">วันที่เคลม</div><div class="vv">2026-12-11</div></div>
+                  <div class="fld"><div class="lb">วันที่เริ่มประกัน (Warranty Start Date)</div><div class="vv">2026-12-01</div></div>
+                  <div class="fld"><div class="lb">รายละเอียดปัญหา</div><div class="vv">ปั๊มมีเสียงดังผิดปกติ</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">การดำเนินการ</div>
+                <div class="row">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ใบสั่งซ่อม (Repair Order) <span class="mk">4</span></div><div class="vv">RO/2026/0031</div></div>
+                  <div class="fld"><div class="lb">บันทึกการแก้ไข (Resolution Notes)</div><div class="vv">เปลี่ยนซีลและลูกปืน อยู่ในประกัน</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ผูก <b>Lot/Serial</b> เพื่อให้ระบบดึงสถานะประกันของล็อตนั้น</li>
+            <li>เลือก <b>ประเภทการเคลม</b> — ประกัน (Warranty) / RMA (คืนสินค้า) / ซ่อม (Repair)</li>
+            <li>ตรวจฟิลด์ <b>อยู่ในประกัน (Under Warranty)</b> ที่คำนวณให้อัตโนมัติ</li>
+            <li>กด <b>สร้างใบสั่งซ่อม (Create Repair Order)</b> เพื่อออกใบซ่อมที่ผูกกลับมาที่ใบเคลม</li>
+            <li>กด <b>เสร็จสิ้น (Done)</b> พร้อมกรอกบันทึกการแก้ไข</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ใบเคลมที่ <b>เสร็จสิ้น (Done)</b> หรือ <b>ปฏิเสธ (Rejected)</b> แล้วจะยกเลิก/ปฏิเสธซ้ำไม่ได้</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> เคลมนอกประกัน (Under Warranty = ไม่) ให้เปลี่ยนประเภทเป็น RMA/ซ่อม และออกเอกสารเรียกเก็บค่าซ่อม</div>
+          <div class="mod">โมดูล: <code>od19_service_warranty</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>สร้างบัตรบริการ / บำรุงรักษาเชิงป้องกัน (Service Card) และติดตาม SLA</h3>
+          <div class="path">เส้นทาง: คลังสินค้า › <b>ปฏิบัติการ › บัตรบริการ (Service Cards)</b> › กรอกทีม/ช่าง · รอบบริการ · SLA › ยืนยัน</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏭</span> คลังสินค้า</div>
+              <div class="mi active">ปฏิบัติการ</div><div class="mi">ผลิตภัณฑ์</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คลังสินค้า</span><span>›</span><span>ปฏิบัติการ</span><span>›</span><span class="cur">SC/2026/00018</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">SC/2026/00018</span> <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">ยืนยัน (Confirm)</span><span class="btn pri"><span class="mk">5</span>&nbsp;เสร็จสิ้น (Done)</span></div></div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">ยืนยันแล้ว</span><span class="a">→</span><span class="st">เสร็จสิ้น</span></div>
+              <div class="grp"><div class="gt">รายละเอียดบัตรบริการ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ลูกค้า</div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">สินค้า / Lot</div><div class="vv">ปั๊มน้ำ XYZ-500 · SN-XYZ-0007</div></div>
+                  <div class="fld"><div class="lb">ประเภทบริการ (Service Type) <span class="mk">1</span></div><div class="vv sel">บำรุงรักษา (Preventive)</div></div>
+                  <div class="fld"><div class="lb">วันที่ให้บริการ</div><div class="vv">2026-12-11</div></div>
+                  <div class="fld"><div class="lb">รอบบริการ (วัน) (Service Interval) <span class="mk">2</span></div><div class="vv">90</div></div>
+                  <div class="fld"><div class="lb">วันนัดบริการครั้งถัดไป (Next Service Date)</div><div class="vv">2027-03-11 (คำนวณให้)</div></div>
+                  <div class="fld"><div class="lb">SLA (ชั่วโมง) (SLA (hours)) <span class="mk">3</span></div><div class="vv">48</div></div>
+                  <div class="fld"><div class="lb">กำหนดส่ง SLA (SLA Deadline)</div><div class="vv">2026-12-13 10:00</div></div>
+                  <div class="fld"><div class="lb">ทีมบริการ / ช่างเทคนิค</div><div class="vv">ทีมซ่อมหน้างาน · คุณประสิทธิ์</div></div>
+                  <div class="fld"><div class="lb">เวลาเริ่ม–สิ้นสุด <span class="mk">4</span></div><div class="vv">09:00 – 11:00 (ระยะเวลา 2 ชม.)</div></div>
+                  <div class="fld"><div class="lb">ใบสั่งขาย (Sale Order) (ผูกออกบิล)</div><div class="vv">SO/2026/0142</div></div>
+                  <div class="fld"><div class="lb">เกิน SLA (SLA Breached)</div><div class="vv"><span class="badge gray">ไม่</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ประเภทบริการ</b> — บำรุงรักษา (Preventive) / ซ่อม (Corrective) / ตรวจสอบ (Inspection) / ติดตั้ง (Installation) / อื่น ๆ</li>
+            <li>กรอก <b>รอบบริการ (วัน)</b> ระบบคำนวณ <b>วันนัดบริการครั้งถัดไป</b> ให้</li>
+            <li>กรอก <b>SLA (ชั่วโมง)</b> ระบบคำนวณ <b>กำหนดส่ง SLA</b> จากเวลาสร้าง + ชั่วโมง SLA</li>
+            <li>บันทึก <b>เวลาเริ่ม–สิ้นสุด</b> เพื่อให้ระบบคิดระยะเวลาทำงาน (นำไปออกบิล)</li>
+            <li>กด <b>ยืนยัน (Confirm)</b> แล้ว <b>เสร็จสิ้น (Done)</b> — ปิดแล้วจะยกเลิก/รีเซ็ตไม่ได้</li>
+          </ol>
+          <div class="tip">ใช้ตัวกรอง <b>เกิน SLA (SLA Breached)</b> ในหน้ารายการเพื่อไล่งานที่ต้องเร่ง — เลขที่บัตรออกรูปแบบ <code>SC/ปี/เลขรัน</code></div>
+          <div class="mod">โมดูล: <code>od19_service_card</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>สัญญาบริการเรียกเก็บรายงวด (PM/AMC) และการต่ออายุ</h3>
+          <div class="path">เส้นทาง: บัญชี › ลูกค้า › <b>สัญญาบริการ (Service Contracts)</b> › แท็บบริการ (Service) › ผูกอุปกรณ์/PM › <b>ต่ออายุสัญญา</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> บัญชี</div>
+              <div class="mi">ลูกค้า</div><div class="mi active">สัญญาบริการ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>ลูกค้า</span><span>›</span><span class="cur">สัญญาบริการ</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">SC/2026/0003</span> <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">ต่ออายุสัญญา (Renew Contract)</span></div></div>
+              <div class="grp"><div class="gt">สัญญาบริการ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">สัญญาบริการ (Service Contract) <span class="mk">1</span></div><div class="vv"><span class="badge ok">ติ๊กแล้ว</span></div></div>
+                  <div class="fld"><div class="lb">คู่สัญญา</div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">สถานะ</div><div class="vv"><span class="badge warn">ใกล้ครบกำหนด (Expiring Soon)</span> <span class="mk">4</span></div></div>
+                  <div class="fld"><div class="lb">ต่ออายุอัตโนมัติ (Auto Renew) <span class="mk">2</span></div><div class="vv"><span class="badge ok">เปิด</span></div></div>
+                  <div class="fld"><div class="lb">รอบต่ออายุ (เดือน)</div><div class="vv">12</div></div>
+                  <div class="fld"><div class="lb">แจ้งเตือนล่วงหน้า (วัน)</div><div class="vv">30</div></div>
+                </div>
+              </div>
+              <div class="tabs"><span class="tb on">แท็บบริการ (Service) <span class="mk">3</span></span></div>
+              <div class="grp"><div class="gt">อุปกรณ์ที่รับประกัน และแผน PM</div>
+                <div class="small">ล็อตที่รับประกัน (Covered Warranty Lots): <b>SN-XYZ-0007</b> · SN-XYZ-0011<br>
+                บัตรบริการ (PM): <b>SC/2026/00018</b> · SC/2026/00019</div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>งานประจำ (cron) <b>Service Contracts: Renewal &amp; Expiry Reminder</b> ทำงานทุกวัน 06:00 น.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดสัญญาที่ติ๊ก <b>สัญญาบริการ (Service Contract)</b> แล้วเพิ่มบรรทัดสัญญาที่มีวันสิ้นสุด</li>
+            <li>ตั้ง <b>ต่ออายุอัตโนมัติ (Auto Renew)</b> · รอบต่ออายุ (เดือน) · แจ้งเตือนล่วงหน้า</li>
+            <li>ในแท็บ <b>Service</b> เพิ่ม <b>อุปกรณ์ที่รับประกัน</b> และสร้างบัตรบริการ (PM)</li>
+            <li>ดูสถานะ <b>ใกล้ครบกำหนด (Expiring Soon)</b> และกด <b>ต่ออายุสัญญา (Renew Contract)</b> เมื่อถึงรอบ</li>
+          </ol>
+          <div class="tip">สัญญานี้ใช้กลไก OCA contract เป็นแกน จึงต้องมี <code>third_party/oca/contract</code> อยู่ใน addons path</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> สัญญาไม่เปิด Auto Renew → ต้องกดต่ออายุเอง ไม่งั้นจะหมดอายุและใบแจ้งหนี้รายงวดหยุด</div>
+          <div class="mod">โมดูล: <code>od19_service_contract</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>ทะเบียนอุปกรณ์ (Equipment) และสถานที่ (Site) + Root Cause</h3>
+          <div class="path">เส้นทาง: การบำรุงรักษา › <b>อุปกรณ์ (Equipment)</b> / บริการ › <b>สถานที่ (Sites)</b> › ผูก Customer → Site → Equipment</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔧</span> การบำรุงรักษา</div>
+              <div class="mi active">อุปกรณ์</div><div class="mi">สถานที่ (Sites)</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การบำรุงรักษา</span><span>›</span><span>อุปกรณ์</span><span>›</span><span class="cur">ปั๊มน้ำ XYZ-500 (SN-XYZ-0007)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">EQ-XYZ-0007</span> <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลอุปกรณ์</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชั้นความเป็นเจ้าของ (Asset Class) <span class="mk">1</span></div><div class="vv sel">อุปกรณ์ของลูกค้า (Customer Equipment)</div></div>
+                  <div class="fld"><div class="lb">ลูกค้า</div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">สถานที่ (Site) <span class="mk">2</span></div><div class="vv sel">ไซต์งาน บางนา (SITE-0003)</div></div>
+                  <div class="fld"><div class="lb">ระดับบริการ (Service Level) <span class="mk">3</span></div><div class="vv sel">SLA-48H (ตอบสนอง 8 ชม.)</div></div>
+                  <div class="fld"><div class="lb">โครงการที่ผูก</div><div class="vv">โครงการติดตั้ง เฟส A</div></div>
+                  <div class="fld"><div class="lb">สาเหตุที่พบบ่อย (Root Cause) <span class="mk">4</span></div><div class="vv sel">Electrical › Power Supply Failure</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>โครงสร้างข้อมูล: ลูกค้า 1 : N สถานที่ ; สถานที่ 1 : 1 โครงการ ; สถานที่ 1 : N อุปกรณ์</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ชั้นความเป็นเจ้าของ (Asset Class)</b> — บริษัท / ลูกค้า / บุคคลที่สาม เพื่อกันอุปกรณ์ลูกค้าไปปนกับสินทรัพย์ถาวร</li>
+            <li>ผูก <b>สถานที่ (Site)</b> ให้อุปกรณ์ (สถานที่ผูกโครงการได้)</li>
+            <li>เลือก <b>ระดับบริการ (Service Level)</b> เพื่อคุมเวลา respond/resolve</li>
+            <li>เลือก <b>สาเหตุที่พบบ่อย (Root Cause)</b> แบบมีลำดับชั้น เพื่อวิเคราะห์ Recurring Failure</li>
+          </ol>
+          <div class="tip">Site เชื่อม Customer → Project → Equipment โดยไม่คัดลอกที่อยู่ลูกค้ามาเก็บซ้ำ (ใช้ res.partner เป็นแหล่งความจริง)</div>
+          <div class="mod">โมดูล: <code>od19_service_equipment</code> + <code>od19_service_site</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>ตรวจสอบคุณภาพ QC ขาเข้า/ขาออก และออก Nonconformity</h3>
+          <div class="path">เส้นทาง: คลังสินค้า › <b>ปฏิบัติการ › การตรวจสอบคุณภาพ (QC Inspections)</b> › เริ่ม → ผ่าน/ไม่ผ่าน → <b>สร้างความไม่สอดคล้อง</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏭</span> คลังสินค้า</div>
+              <div class="mi active">ปฏิบัติการ</div><div class="mi">ผลิตภัณฑ์</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คลังสินค้า</span><span>›</span><span>ปฏิบัติการ</span><span>›</span><span class="cur">QC/2026/0009</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">QC/2026/0009</span> <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">เริ่ม (Start)</span><span class="btn pri"><span class="mk">4</span>&nbsp;ไม่ผ่าน (Fail)</span></div></div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">กำลังตรวจ</span><span class="a">→</span><span class="st done">ผ่าน / ไม่ผ่าน</span></div>
+              <div class="grp"><div class="gt">ข้อมูลการตรวจ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ประเภทการตรวจ (Inspection Type) <span class="mk">1</span></div><div class="vv sel">ขาเข้า (Incoming)</div></div>
+                  <div class="fld"><div class="lb">คู่ค้า</div><div class="vv">บริษัท วัสดุก่อสร้างไทย จำกัด</div></div>
+                  <div class="fld"><div class="lb">สินค้า</div><div class="vv sel">ซีลกันน้ำปั๊ม XYZ</div></div>
+                  <div class="fld"><div class="lb">ผูกใบรับ-ส่ง (Transfer)</div><div class="vv">WH/IN/00042</div></div>
+                  <div class="fld"><div class="lb">จำนวนที่ทดสอบ (Quantity Tested) <span class="mk">2</span></div><div class="vv">50</div></div>
+                  <div class="fld"><div class="lb">จำนวนที่รับได้ (Quantity Accepted)</div><div class="vv">48</div></div>
+                  <div class="fld"><div class="lb">จำนวนที่ไม่ผ่าน (Quantity Rejected)</div><div class="vv">2 (คำนวณให้)</div></div>
+                  <div class="fld"><div class="lb">ผลลัพธ์ (Result)</div><div class="vv"><span class="badge bad">ไม่ผ่าน (Failed)</span></div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">บรรทัดตรวจ (Inspection Lines) <span class="mk">3</span></div>
+                <table class="lines">
+                  <thead><tr><th>พารามิเตอร์</th><th>ค่าคาดหวัง</th><th>ค่าที่วัดได้</th><th>ผล</th></tr></thead>
+                  <tbody><tr><td>ความหนาซีล</td><td class="num">5.0 มม.</td><td class="num">4.6 มม.</td><td><span class="badge bad">ไม่ผ่าน</span></td></tr></tbody>
+                </table>
+              </div>
+              <div class="alert bad"><span>⛔</span><span>มีบรรทัดไม่ผ่าน → ปิดเป็น <b>ผ่าน (Pass)</b> ไม่ได้ ต้อง <b>สร้างความไม่สอดคล้อง (Create Nonconformity)</b> <span class="mk">5</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ประเภทการตรวจ</b> — ขาเข้า (Incoming) / ขาออก (Outgoing) / ระหว่างผลิต (In-Process)</li>
+            <li>กรอก <b>จำนวนที่ทดสอบ</b> และ <b>จำนวนที่รับได้</b> (รับได้ต้องไม่เกินทดสอบ)</li>
+            <li>เพิ่ม <b>บรรทัดตรวจ</b> ระบุค่าคาดหวัง/ค่าที่วัดได้ — ผลรายบรรทัดคำนวณให้</li>
+            <li>กด <b>เริ่ม (Start)</b> แล้วเลือก <b>ผ่าน (Pass)</b> หรือ <b>ไม่ผ่าน (Fail)</b></li>
+            <li>เมื่อไม่ผ่าน กด <b>สร้างความไม่สอดคล้อง (Create Nonconformity)</b> เพื่อออก NC ตามระบบ ISO</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: จำนวน “รับได้” ต้องไม่เกิน “ทดสอบ” และไม่ติดลบ · ใบตรวจที่ Passed/Failed แล้วยกเลิกไม่ได้</div>
+          <div class="mod">โมดูล: <code>od19_quality_control</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>Helpdesk ภายใน vs บริการลูกค้า (Sales Services)</h3>
+          <div class="path">เส้นทาง: Helpdesk › เลือกทีมตาม <b>ชนิดทีม (Team Type)</b> › เปิดตั๋ว › (งานลูกค้า) กรอกค่าบริการ › <b>สร้างใบแจ้งหนี้</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🎫</span> Helpdesk</div>
+              <div class="mi active">ตั๋วบริการของฉัน</div><div class="mi">สนับสนุนไอที</div><div class="mi">คัดแยก (Triage)</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>Helpdesk</span><span>›</span><span class="cur">การขาย › ตั๋วบริการ (Service Tickets)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">SV/2026/0055</span> <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">มอบหมายให้ฉัน</span><span class="btn pri"><span class="mk">5</span>&nbsp;สร้างใบแจ้งหนี้ (Create Invoice)</span></div></div>
+              <div class="statbar"><span class="st on">ใหม่ (New)</span><span class="a">→</span><span class="st">ยืนยัน</span><span class="a">→</span><span class="st">ที่หน้างาน (On Site)</span><span class="a">→</span><span class="st">เสร็จ</span><span class="a">→</span><span class="st done">ออกบิลแล้ว</span></div>
+              <div class="grp"><div class="gt">ข้อมูลบริการ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชนิดทีม (Team Type) <span class="mk">1</span></div><div class="vv">บริการลูกค้า (Customer Sales Services)</div></div>
+                  <div class="fld"><div class="lb">ประเภทเรื่อง (Issue Type)</div><div class="vv sel">บริการลูกค้า</div></div>
+                  <div class="fld"><div class="lb">ลูกค้า</div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">ประเภทบริการ (Service Type) <span class="mk">2</span></div><div class="vv sel">ซ่อม (Repair)</div></div>
+                  <div class="fld"><div class="lb">สินค้า / Lot</div><div class="vv">ปั๊มน้ำ XYZ-500 · SN-XYZ-0007</div></div>
+                  <div class="fld"><div class="lb">ช่างเทคนิค / วันนัด</div><div class="vv">คุณประสิทธิ์ · 2026-12-13</div></div>
+                  <div class="fld"><div class="lb">ค่าบริการ (Service Cost) <span class="mk">3</span></div><div class="vv">1,500.00</div></div>
+                  <div class="fld"><div class="lb">ใบสั่งขาย (Sale Order)</div><div class="vv">SO/2026/0142</div></div>
+                  <div class="fld"><div class="lb">ใบแจ้งหนี้ (Invoice) <span class="mk">4</span></div><div class="vv">INV/2026/0091</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือกทีมตาม <b>ชนิดทีม (Team Type)</b> — Internal IT Helpdesk (คิวภายใน) หรือ Customer Sales Services (งานลูกค้า)</li>
+            <li>ในตั๋วลูกค้า เลือก <b>ประเภทบริการ (Service Type)</b> พร้อมสินค้า/Lot/ช่าง/วันนัด</li>
+            <li>กรอก <b>ค่าบริการ (Service Cost)</b> สำหรับงานที่คิดเงิน</li>
+            <li>กด <b>สร้างใบแจ้งหนี้ (Create Invoice)</b> — ระบบลิงก์กลับที่ช่องใบแจ้งหนี้</li>
+            <li>เลื่อนขั้นจนถึง <b>ออกบิลแล้ว (Invoiced)</b> ซึ่งเป็นขั้นปิดของทีม Sales Services</li>
+          </ol>
+          <div class="tip">กฎข้อมูลแยกตามชนิดทีม: ผู้ใช้ Internal จะไม่เห็นตั๋วลูกค้า และในทางกลับกัน — ใช้ตัวกรอง Internal IT / Sales Services ในหน้าเดียว</div>
+          <div class="mod">โมดูล: <code>od19_helpdesk_extension</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>แจ้งปัญหาภายใน ความเป็นธรรมของคิว และการขอแซงคิว</h3>
+          <div class="path">เส้นทาง: Helpdesk › <b>เรื่องของฉัน (My Tickets)</b> › เลือกประเภทเรื่อง › ให้คะแนนผลกระทบ × ความเร่งด่วน › (ถ้าจำเป็น) <b>ขอแซงคิว</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🎫</span> Helpdesk</div>
+              <div class="mi active">เรื่องของฉัน</div><div class="mi">สนับสนุนไอที</div><div class="mi">คำขอแซงคิว</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>Helpdesk</span><span>›</span><span>เรื่องของฉัน</span><span>›</span><span class="cur">IT/2026/0071</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">IT/2026/0071</span> <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">มอบหมายให้ฉัน (Assign to me)</span><span class="btn pri"><span class="mk">5</span>&nbsp;ขอแซงคิว (Queue Jump)</span></div></div>
+              <div class="statbar"><span class="st on">ใหม่</span><span class="a">→</span><span class="st">มอบหมายแล้ว</span><span class="a">→</span><span class="st">กำลังดำเนินการ</span><span class="a">→</span><span class="st done">ปิด</span></div>
+              <div class="grp"><div class="gt">รายละเอียดเรื่อง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">หัวข้อ (Subject) <span class="mk">1</span></div><div class="vv">เครื่องปริ๊นต์ชั้น 3 ใช้งานไม่ได้</div></div>
+                  <div class="fld"><div class="lb">ประเภทเรื่อง (Issue Type) <span class="mk">2</span></div><div class="vv sel">ไอที/ระบบ (ส่งเข้าทีม IT Support)</div></div>
+                  <div class="fld"><div class="lb">การมองเห็น (Visibility)</div><div class="vv sel">เฉพาะแผนก · จัดซื้อ</div></div>
+                  <div class="fld"><div class="lb">ฉุกเฉิน (Emergency)</div><div class="vv"><span class="badge gray">ไม่</span></div></div>
+                  <div class="fld"><div class="lb">ผลกระทบ (Impact) <span class="mk">3</span></div><div class="vv">3</div></div>
+                  <div class="fld"><div class="lb">ความเร่งด่วน (Urgency)</div><div class="vv">2</div></div>
+                  <div class="fld"><div class="lb">ความสำคัญ (Priority)</div><div class="vv"><span class="badge info">สูง (P2) — จาก 3+2=5</span></div></div>
+                  <div class="fld"><div class="lb">ตำแหน่งในคิว / งานก่อนหน้า <span class="mk">4</span></div><div class="vv">อันดับ 3 · มี 2 งานก่อนหน้า</div></div>
+                  <div class="fld"><div class="lb">เปิดให้ขอแซงคิวถึง</div><div class="vv">2026-12-12 15:00 (ค่าเริ่มต้น 24 ชม.)</div></div>
+                  <div class="fld"><div class="lb">สถานะการยินยอม (Consent State)</div><div class="vv">ยินยอม (เข้าคิว)</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กรอก <b>หัวข้อ</b> และรายละเอียด (บังคับ)</li>
+            <li>เลือก <b>ประเภทเรื่อง (Issue Type)</b> — ระบบส่งเข้าทีมให้อัตโนมัติ (ไม่แน่ใจ → กล่องกลาง Triage)</li>
+            <li>ให้คะแนน <b>ผลกระทบ (Impact)</b> และ <b>ความเร่งด่วน (Urgency)</b> ระบบคำนวณความสำคัญให้</li>
+            <li>ดู <b>ตำแหน่งในคิว (Queue Position)</b> และจำนวนงานก่อนหน้า</li>
+            <li>กด <b>ขอแซงคิว (Queue Jump)</b> ถ้าจำเป็น — ต้องอนุมัติ 2 ชั้น</li>
+          </ol>
+          <div class="tip">คิวเรียงตามความสำคัญ (มาก→น้อย) แล้วตามลำดับคิวแบบ FIFO — ผู้แจ้งเห็นตำแหน่งคิวได้บนหน้าตั๋วและบน Portal</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> คำขอแซงคิวที่ไม่อนุมัติภายใน 24 ชม. (ค่าเริ่มต้น) จะหมดอายุอัตโนมัติ — ต้องให้คะแนนตามจริงแทนการแซงคิว</div>
+          <div class="mod">โมดูล: <code>od19_internal_issue</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>เปิดแฟ้มเรื่องเรียกร้อง / คำขอ (Claim Document)</h3>
+          <div class="path">เส้นทาง: เอกสาร › <b>แฟ้มเรื่องเรียกร้อง (Claim Requests)</b> › เลือกชนิด/แบบฟอร์ม › ยื่นเรื่อง → อนุมัติ → ปิดเรื่อง</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📑</span> เอกสาร</div>
+              <div class="mi active">แฟ้มเรื่องเรียกร้อง</div><div class="mi">แบบฟอร์ม</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>เอกสาร</span><span>›</span><span>แฟ้มเรื่องเรียกร้อง</span><span>›</span><span class="cur">CLM/2026/00023</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">CLM/2026/00023</span> <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">ยื่นเรื่อง (Submit)</span><span class="btn ghost">อนุมัติ (Approve)</span><span class="btn pri"><span class="mk">5</span>&nbsp;ปิดเรื่อง (Close)</span></div></div>
+              <div class="statbar"><span class="st on">ฉบับร่าง</span><span class="a">→</span><span class="st">ยื่นเรื่องแล้ว</span><span class="a">→</span><span class="st">อนุมัติ</span><span class="a">→</span><span class="st done">ปิดเรื่อง</span></div>
+              <div class="grp"><div class="gt">รายละเอียดเรื่องเรียกร้อง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชนิดเรื่องเรียกร้อง (Claim Type) <span class="mk">1</span></div><div class="vv sel">เคลม/เรียกร้องค่าบริการ</div></div>
+                  <div class="fld"><div class="lb">เรื่อง (Subject) <span class="mk">2</span></div><div class="vv">เรียกเก็บค่าซ่อมปั๊มน้ำ เกินประกัน</div></div>
+                  <div class="fld"><div class="lb">คู่ค้า/ผู้เกี่ยวข้อง</div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">แผนก</div><div class="vv sel">บริการหลังการขาย</div></div>
+                  <div class="fld"><div class="lb">แบบฟอร์มที่ใช้ (Form) <span class="mk">3</span></div><div class="vv sel">KM-SV-01 (ฟอร์มเคลม)</div></div>
+                  <div class="fld"><div class="lb">หมวดเอกสาร / นโยบายอายุ</div><div class="vv">เคลม · เก็บ 5 ปี</div></div>
+                  <div class="fld"><div class="lb">ห้ามทำลาย (Legal Hold)</div><div class="vv"><span class="badge gray">ไม่</span></div></div>
+                  <div class="fld"><div class="lb">ไฟล์แนบ/หลักฐาน <span class="mk">4</span></div><div class="vv">3 ไฟล์ (รูป/ใบเคลม)</div></div>
+                  <div class="fld"><div class="lb">เลขอ้างอิงเรื่องต้นทาง</div><div class="vv">WC/2026/00012</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ชนิดเรื่องเรียกร้อง (Claim Type)</b> แล้วกรอกเรื่องและคู่ค้า</li>
+            <li>เลือก <b>แบบฟอร์มที่ใช้ (Form)</b> ที่จะพิมพ์เป็นเอกสาร hard copy</li>
+            <li>เลือกหมวดเอกสารและนโยบายอายุก่อนปิดเรื่อง</li>
+            <li>แนบ <b>ไฟล์แนบ/หลักฐาน</b> ให้ครบ</li>
+            <li>กด <b>ยื่นเรื่อง (Submit)</b> → <b>อนุมัติ (Approve)</b> → <b>ปิดเรื่อง (Close)</b> ตามลำดับ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: การ <b>พิมพ์แบบฟอร์ม</b> ต้องเลือกแบบฟอร์มก่อน (มีบันทึกประวัติการพิมพ์)</div>
+          <div class="mod">โมดูล: <code>od19_claim_document</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 12 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">12</div>
+        <div>
+          <h3>ดูรายงาน KPI และแดชบอร์ดหลังการขาย</h3>
+          <div class="path">เส้นทาง: การขาย › <b>รายงานหลังการขาย (After-Sales Reporting)</b> › แดชบอร์ดหลังการขาย · ตั๋วบริการ · เคลมประกัน · บัตรบริการ · คืนสินค้า · QC · ความพึงพอใจ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> การขาย</div>
+              <div class="mi">คำสั่ง</div><div class="mi active">รายงานหลังการขาย</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การขาย</span><span>›</span><span class="cur">รายงานหลังการขาย › แดชบอร์ดหลังการขาย</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">แดชบอร์ดหลังการขาย (After-Sales Dashboard)</div></div>
+              <table class="lines">
+                <thead><tr><th>รายงาน</th><th>ตัวชี้วัดหลัก</th></tr></thead>
+                <tbody>
+                  <tr><td>ตั๋วบริการ (Service Tickets) <span class="mk">1</span></td><td>จำนวนตั๋วตามทีม / ชนิดงาน / ขั้น</td></tr>
+                  <tr><td>ใบเคลมประกัน (Warranty Claims) <span class="mk">2</span></td><td>จำนวนเคลม · เวลาดำเนินการเฉลี่ย (วัน)</td></tr>
+                  <tr><td>บัตรบริการ (Service Cards)</td><td>เกิน SLA · ครบกำหนด · เลยกำหนด</td></tr>
+                  <tr><td>การคืนสินค้า (Product Returns)</td><td>จำนวน · มูลค่าคืนเงิน</td></tr>
+                  <tr><td>การควบคุมคุณภาพ (Quality Control) <span class="mk">3</span></td><td>ผลตรวจ ผ่าน/ไม่ผ่าน · อัตราผ่าน</td></tr>
+                  <tr><td>ความพึงพอใจลูกค้า (Customer Satisfaction)</td><td>คะแนนเฉลี่ยตามช่วงเวลา</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>แต่ละรายงานดูได้ 3 มุมมอง — Pivot / Graph / List และข้อมูลถูกกรองตามบริษัทของผู้ใช้ <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>ตั๋วบริการ (Service Tickets)</b> เพื่อดูงานตามทีม/ขั้น</li>
+            <li>เปิด <b>ใบเคลมประกัน (Warranty Claims)</b> ดูจำนวนและเวลาดำเนินการเฉลี่ย</li>
+            <li>เปิด <b>การควบคุมคุณภาพ (Quality Control)</b> ดูอัตราผ่าน</li>
+            <li>เปิด <b>แดชบอร์ดหลังการขาย</b> เพื่อเห็น KPI รวม 6 ด้านและโซนแจ้งเตือน</li>
+          </ol>
+          <div class="tip">รายงานทั้งหมดเป็นมุมมองอ่านอย่างเดียว (read-only) ไม่มีปุ่มสร้าง/แก้ไข/ลบ</div>
+          <div class="mod">โมดูล: <code>od19_after_sales_reporting</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาคบริการหลังการขาย)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>เคลมใน/นอกประกัน</b> ถ้าไม่ผูก Lot/Serial และไม่กรอกวันเริ่มประกัน ระบบรายงานว่าไม่อยู่ในประกันทันที — ตรวจก่อนคิดค่าซ่อม</div>
+      <div class="ec"><b>สัญญาบริการหมดอายุ</b> สัญญาที่ไม่เปิด Auto Renew จะไม่ต่ออายุเอง — ใบแจ้งหนี้รายงวดหยุด ต้องกดต่ออายุสัญญาเอง</div>
+      <div class="ec"><b>บัตรบริการเกิน SLA</b> งานที่เลยกำหนดส่ง SLA และยังไม่ Done/Cancelled จะขึ้นป้าย SLA Breached — ใช้ตัวกรองเร่งติดตาม</div>
+      <div class="ec"><b>QC ไม่ผ่าน</b> ต้องสร้าง Nonconformity (NC) ตามระบบ ISO ก่อน จึงจะปิดวงจรคุณภาพได้</div>
+      <div class="ec"><b>อุปกรณ์ของลูกค้าไปผูกสินทรัพย์</b> Asset Class = ลูกค้า/บุคคลที่สาม จะผูก account.asset ไม่ได้ — กันข้ามชั้นอัตโนมัติ</div>
+      <div class="ec"><b>คำขอแซงคิวค้าง</b> ไม่อนุมัติครบ 2 ชั้นภายในเวลาที่กำหนด (ค่าเริ่มต้น 24 ชม.) จะหมดอายุอัตโนมัติ</div>
+      <div class="ec"><b>ตั๋วภายใน/ลูกค้าปนกัน</b> กฎชนิดทีม (Team Type) คุมการมองเห็น — ผู้ใช้จะเห็นเฉพาะตั๋วของชนิดทีมตัวเอง</div>
+      <div class="ec"><b>ปิดใบเคลม/บัตรแล้ว</b> ใบเคลม Done/Rejected และบัตร Done จะยกเลิก/รีเซ็ตซ้ำไม่ได้ — ต้องออกฉบับใหม่</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 8 บริการหลังการขาย</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
