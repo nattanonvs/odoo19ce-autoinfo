@@ -4,7 +4,7 @@
         <field name="name">od19.claim.form.tree</field>
         <field name="model">od19.claim.form</field>
         <field name="arch" type="xml">
-            <list string="ทะเบียนแบบฟอร์ม">
+            <list string="Form Register">
                 <field name="code"/>
                 <field name="name"/>
                 <field name="revision"/>
@@ -22,10 +22,10 @@
         <field name="name">od19.claim.form.form</field>
         <field name="model">od19.claim.form</field>
         <field name="arch" type="xml">
-            <form string="แบบฟอร์มเรื่องเรียกร้อง">
+            <form string="Claim Form">
                 <header>
                     <button name="action_print_form" type="object"
-                            string="พิมพ์แบบฟอร์ม" class="oe_highlight"/>
+                            string="Print Form" class="oe_highlight"/>
                 </header>
                 <sheet>
                     <group>
@@ -42,11 +42,11 @@
                             <field name="active"/>
                         </group>
                     </group>
-                    <group string="ไฟล์แบบฟอร์ม">
+                    <group string="Form File">
                         <field name="template_attachment_id"/>
                     </group>
                     <notebook>
-                        <page string="ประวัติการพิมพ์">
+                        <page string="Print History">
                             <field name="print_ids">
                                 <list>
                                     <field name="printed_by_id"/>
@@ -56,7 +56,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="หมายเหตุ">
+                        <page string="Note">
                             <field name="note"/>
                         </page>
                     </notebook>
@@ -74,7 +74,7 @@
                 <field name="code"/>
                 <field name="claim_type"/>
                 <group>
-                    <filter name="group_claim_type" string="ชนิดเรื่องเรียกร้อง"
+                    <filter name="group_claim_type" string="Claim Type"
                             context="{'group_by': 'claim_type'}"/>
                 </group>
             </search>

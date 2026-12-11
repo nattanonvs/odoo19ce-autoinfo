@@ -6,17 +6,17 @@ import { markup } from "@odoo/owl";
 /**
  * OD19 Doubtful Debt Tour
  *
- * Walks the user through the doubtful-debt (หนี้สงสัยจะสูญ) module:
- *  1. Accounting > Customers > หนี้สงสัยจะสูญ (Doubtful Debt)
- *  2. Provision (ตั้งค่าเผื่อหนี้สงสัยจะสูญ) and Write-off (ตัดหนี้สูญ)
- *  3. Configuration > ช่วงอายุหนี้ (Aging Buckets)
+ * Walks the user through the doubtful-debt module:
+ *  1. Accounting > Customers > Doubtful Debt
+ *  2. Provision and write-off documents
+ *  3. Configuration > Aging Buckets
  */
 registry.category("web_tour.tours").add("od19_doubtful_debt_tour", {
     url: "/odoo",
     steps: () => [
         ...stepUtils.goToAppSteps(
             "account.menu_finance",
-            markup(_t("Let's review <b>Doubtful Debt</b> (หนี้สงสัยจะสูญ)."))
+            markup(_t("Let's review <b>Doubtful Debt</b>."))
         ),
         {
             trigger: navSection("Customers"),
@@ -25,20 +25,20 @@ registry.category("web_tour.tours").add("od19_doubtful_debt_tour", {
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-header:text('หนี้สงสัยจะสูญ (Doubtful Debt)')",
-            content: markup(_t("Open the <b>หนี้สงสัยจะสูญ (Doubtful Debt)</b> menu.")),
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Doubtful Debt")}')`,
+            content: markup(_t("Open the <b>Doubtful Debt</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
 
-        // --- Provision (ตั้งค่าเผื่อหนี้สงสัยจะสูญ) ---
+        // --- Provisions ---
         {
-            trigger: navItem("ตั้งค่าเผื่อหนี้สงสัยจะสูญ"),
-            content: markup(_t("Open <b>ตั้งค่าเผื่อหนี้สงสัยจะสูญ</b> (provisions).")),
+            trigger: navItem("Provision for Doubtful Debt"),
+            content: markup(_t("Open <b>Provision for Doubtful Debt</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("ตั้งค่าเผื่อหนี้สงสัยจะสูญ (Provisions)"),
+        waitForAction("Provision for Doubtful Debt"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
@@ -82,7 +82,7 @@ registry.category("web_tour.tours").add("od19_doubtful_debt_tour", {
         },
         ...stepUtils.discardForm(),
 
-        // --- Write-off (ตัดหนี้สูญ) ---
+        // --- Write-offs ---
         {
             trigger: navSection("Customers"),
             content: markup(_t("Reopen the <b>Customers</b> menu.")),
@@ -90,18 +90,18 @@ registry.category("web_tour.tours").add("od19_doubtful_debt_tour", {
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-header:text('หนี้สงสัยจะสูญ (Doubtful Debt)')",
-            content: markup(_t("Open <b>หนี้สงสัยจะสูญ (Doubtful Debt)</b> again.")),
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Doubtful Debt")}')`,
+            content: markup(_t("Open <b>Doubtful Debt</b> again.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("ตัดหนี้สูญ"),
-            content: markup(_t("Open <b>ตัดหนี้สูญ</b> (write-offs).")),
+            trigger: navItem("Bad Debt Write-off"),
+            content: markup(_t("Open <b>Bad Debt Write-off</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("ตัดหนี้สูญ (Write-offs)"),
+        waitForAction("Bad Debt Write-off"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
@@ -120,15 +120,15 @@ registry.category("web_tour.tours").add("od19_doubtful_debt_tour", {
             run: "click",
         },
         {
-            trigger: navItem("ช่วงอายุหนี้ (Aging Buckets)"),
+            trigger: navItem("Aging Buckets"),
             content: markup(_t(
-                "Open <b>ช่วงอายุหนี้ (Aging Buckets)</b> to define the aging ranges and " +
+                "Open <b>Aging Buckets</b> to define the aging ranges and " +
                 "the provision rate applied to each bucket."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("ช่วงอายุหนี้ (Aging Buckets)"),
+        waitForAction("Aging Buckets"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(

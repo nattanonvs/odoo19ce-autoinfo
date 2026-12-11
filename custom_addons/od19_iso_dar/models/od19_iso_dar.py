@@ -71,38 +71,38 @@ class Od19IsoDar(models.Model):
     # Identification
     # ------------------------------------------------------------------
     name = fields.Char(
-        string="เลขที่ DAR",
+        string="DAR Number",
         readonly=True,
         copy=False,
         default="/",
         tracking=True,
-        help="รูปแบบ DC{ปี ค.ศ. 2 หลัก}-{ลำดับ 3 หลัก} เช่น DC26-001",
+        help="Format DC{2-digit AD year}-{3-digit sequence} e.g. DC26-001",
     )
     request_type = fields.Selection(
         REQUEST_TYPE,
-        string="ประเภทคำขอ",
+        string="Request Type",
         required=True,
         default="new",
         tracking=True,
     )
     document_id = fields.Many2one(
-        "od19.iso.document", string="เอกสารอ้างอิง", tracking=True
+        "od19.iso.document", string="Source Reference", tracking=True
     )
     category_id = fields.Many2one(
-        "od19.iso.document.category", string="ประเภทเอกสาร", tracking=True
+        "od19.iso.document.category", string="Document Type", tracking=True
     )
-    department_id = fields.Many2one("hr.department", string="แผนก", tracking=True)
-    standard_ids = fields.Many2many("od19.iso.standard", string="มาตรฐาน ISO")
-    iso_clause = fields.Char(string="ข้อ ISO")
-    reason = fields.Text(string="เหตุผล / ความจำเป็น")
-    description = fields.Html(string="รายละเอียดคำขอ")
+    department_id = fields.Many2one("hr.department", string="Department", tracking=True)
+    standard_ids = fields.Many2many("od19.iso.standard", string="ISO Standard")
+    iso_clause = fields.Char(string="ISO Clause")
+    reason = fields.Text(string="Reason & Justification")
+    description = fields.Html(string="Request Details")
 
     # ------------------------------------------------------------------
     # Workflow
     # ------------------------------------------------------------------
     status = fields.Selection(
         DAR_STATUS,
-        string="สถานะ",
+        string="Status",
         default=DRAFT,
         required=True,
         tracking=True,
@@ -110,37 +110,37 @@ class Od19IsoDar(models.Model):
     )
     requester_id = fields.Many2one(
         "res.users",
-        string="ผู้ขอ",
+        string="Requester",
         default=lambda self: self.env.user,
         tracking=True,
     )
-    reviewer_id = fields.Many2one("res.users", string="ผู้ตรวจทาน", tracking=True)
-    approver_id = fields.Many2one("res.users", string="ผู้อนุมัติ", tracking=True)
+    reviewer_id = fields.Many2one("res.users", string="Reviewer", tracking=True)
+    approver_id = fields.Many2one("res.users", string="Approver", tracking=True)
     final_approver_id = fields.Many2one(
-        "res.users", string="ผู้อนุมัติสุดท้าย", tracking=True
+        "res.users", string="Final Approver", tracking=True
     )
-    effective_date = fields.Date(string="วันที่มีผล", tracking=True)
-    reject_reason = fields.Text(string="เหตุผลที่ถูกตีกลับ")
+    effective_date = fields.Date(string="Effective Date", tracking=True)
+    reject_reason = fields.Text(string="Rejection Reason")
     effect_applied = fields.Boolean(
-        string="ทำผลอัตโนมัติแล้ว",
+        string="Result Auto-Generated",
         default=False,
         copy=False,
         readonly=True,
-        help="กันการทำผลหลังอนุมัติซ้ำ (idempotent guard)",
+        help="Prevent duplicate post-approval effects (idempotent guard)",
     )
 
     # ------------------------------------------------------------------
     # Relations
     # ------------------------------------------------------------------
     change_line_ids = fields.One2many(
-        "od19.iso.dar.change.line", "dar_id", string="รายการเปลี่ยนแปลง"
+        "od19.iso.dar.change.line", "dar_id", string="Change Line"
     )
     copy_record_ids = fields.One2many(
-        "od19.iso.dar.copy.record", "dar_id", string="ทะเบียนสำเนา"
+        "od19.iso.dar.copy.record", "dar_id", string="Copy Register"
     )
-    attachment_ids = fields.Many2many("ir.attachment", string="เอกสารแนบ")
+    attachment_ids = fields.Many2many("ir.attachment", string="Attached Document")
     company_id = fields.Many2one(
-        "res.company", string="บริษัท", default=lambda self: self.env.company
+        "res.company", string="Company", default=lambda self: self.env.company
     )
 
     # ------------------------------------------------------------------
@@ -148,31 +148,31 @@ class Od19IsoDar(models.Model):
     # ------------------------------------------------------------------
     print_request_id = fields.Many2one(
         "od19.iso.print.request",
-        string="ใบขอพิมพ์ที่สร้าง",
+        string="Print Request Created",
         readonly=True,
         copy=False,
-        help="ใบขอพิมพ์ที่สร้างอัตโนมัติจากคำขอนี้ (print/new_with_print/revise_with_print/broad_distribution)",
+        help="Print requests auto-created from this request (print/new_with_print/revise_with_print/broad_distribution)",
     )
     distribution_list_id = fields.Many2one(
         "od19.iso.distribution.list",
-        string="ทะเบียนแจกจ่ายอ้างอิง",
-        help="ทะเบียนแจกจ่ายที่เลือก/อ้างอิงสำหรับคำขอเปลี่ยนหรือแจกจ่าย",
+        string="Reference Distribution Register",
+        help="Distribution register selected/referenced for a change or distribution request",
     )
     target_holder_ids = fields.Many2many(
         "res.users",
-        string="ผู้รับเป้าหมาย",
-        help="ผู้รับปลายทางสำหรับการแจกจ่ายวงกว้าง (BDR)",
+        string="Target Recipient",
+        help="Destination Recipient for Wide Distribution (BDR)",
     )
     copies_count = fields.Integer(
-        string="จำนวนสำเนาที่ขอพิมพ์",
+        string="Number of Copies Requested",
         default=1,
-        help="จำนวนสำเนาที่ต้องพิมพ์ (บังคับเมื่อ type ∈ print/new_with_print/revise_with_print)",
+        help="Number of copies to print (required when type in print/new_with_print/revise_with_print)",
     )
     print_scope = fields.Selection(
         PRINT_SCOPE,
-        string="ขอบเขตการพิมพ์",
+        string="Print Scope",
         default="controlled",
-        help="ขอบเขตสำเนาที่พิมพ์ (controlled/uncontrolled)",
+        help="Scope of printed copies (controlled/uncontrolled)",
     )
 
     # ------------------------------------------------------------------
@@ -205,12 +205,12 @@ class Od19IsoDar(models.Model):
         for dar in self:
             if dar.request_type in DOCUMENT_REQUIRED_TYPES and not dar.document_id:
                 raise UserError(
-                    _("ประเภทคำขอ '%s' ต้องเลือกเอกสารอ้างอิงก่อนบันทึก")
+                    _("Request type '%s' requires a referenced document before saving")
                     % dict(REQUEST_TYPE)[dar.request_type]
                 )
             if dar.request_type in PRINT_REQUIRED_TYPES and (dar.copies_count or 0) <= 0:
                 raise UserError(
-                    _("ประเภทคำขอ '%s' ต้องระบุจำนวนสำเนาที่ขอพิมพ์มากกว่า 0")
+                    _("Request type '%s' requires a number of printed copies greater than 0")
                     % dict(REQUEST_TYPE)[dar.request_type]
                 )
 
@@ -226,13 +226,13 @@ class Od19IsoDar(models.Model):
         expected_user = self[expected_user_field]
         if not expected_user:
             raise UserError(
-                _("ยังไม่ได้กำหนด %s กรุณาตั้งค่าก่อนดำเนินการ") % field_label
+                _("%s is not set. Please configure it before proceeding") % field_label
             )
         if self.env.user != expected_user and not self.env.user.has_group(
             "base.group_system"
         ):
             raise UserError(
-                _("เฉพาะ %s เท่านั้นที่สามารถดำเนินการขั้นตอนนี้ได้")
+                _("Only %s can perform this step")
                 % expected_user.name
             )
 
@@ -242,91 +242,91 @@ class Od19IsoDar(models.Model):
     def action_submit_for_review(self):
         for dar in self:
             if dar.status != DRAFT:
-                raise UserError(_("เฉพาะใบสถานะ 'ร่าง' เท่านั้นที่ส่งตรวจทานได้"))
+                raise UserError(_("Only requests in 'Draft' status can be submitted for review"))
             if not dar.reviewer_id:
-                raise UserError(_("กรุณากำหนดผู้ตรวจทานก่อนส่งตรวจทาน"))
+                raise UserError(_("Please set a reviewer before submitting for review"))
             dar.status = REVIEW
-            dar.message_post(body=_("ส่งใบคำขอเพื่อตรวจทานโดย %s") % self.env.user.name)
+            dar.message_post(body=_("Request submitted for review by %s") % self.env.user.name)
 
     def action_review_approve(self):
         for dar in self:
             if dar.status != REVIEW:
-                raise UserError(_("ใบนี้ไม่อยู่ในสถานะรอตรวจทาน"))
+                raise UserError(_("This request is not in the pending review status"))
             dar._check_approval_role("reviewer_id")
             if not dar.approver_id:
-                raise UserError(_("กรุณากำหนดผู้อนุมัติก่อนดำเนินการ"))
+                raise UserError(_("Please set an approver before proceeding"))
             dar.status = APPROVAL
-            dar.message_post(body=_("ตรวจทานผ่านโดย %s") % self.env.user.name)
+            dar.message_post(body=_("Review approved by %s") % self.env.user.name)
 
     def action_review_reject(self):
         for dar in self:
             if dar.status != REVIEW:
-                raise UserError(_("ใบนี้ไม่อยู่ในสถานะรอตรวจทาน"))
+                raise UserError(_("This request is not in the pending review status"))
             dar._check_approval_role("reviewer_id")
             dar.status = DRAFT
-            dar.message_post(body=_("ตรวจทานไม่ผ่าน โดย %s ส่งกลับเป็นร่าง") % self.env.user.name)
+            dar.message_post(body=_("Review rejected by %s, returned to draft") % self.env.user.name)
 
     def action_approve(self):
         for dar in self:
             if dar.status != APPROVAL:
-                raise UserError(_("ใบนี้ไม่อยู่ในสถานะรออนุมัติ"))
+                raise UserError(_("This request is not in the pending approval status"))
             dar._check_approval_role("approver_id")
             if not dar.final_approver_id:
-                raise UserError(_("กรุณากำหนดผู้อนุมัติสุดท้ายก่อนดำเนินการ"))
+                raise UserError(_("Please set a final approver before proceeding"))
             dar.status = FINAL_APPROVAL
-            dar.message_post(body=_("อนุมัติโดย %s") % self.env.user.name)
+            dar.message_post(body=_("Approved by %s") % self.env.user.name)
 
     def action_approve_reject(self):
         for dar in self:
             if dar.status != APPROVAL:
-                raise UserError(_("ใบนี้ไม่อยู่ในสถานะรออนุมัติ"))
+                raise UserError(_("This request is not in the pending approval status"))
             dar._check_approval_role("approver_id")
             dar.status = DRAFT
-            dar.message_post(body=_("ไม่อนุมัติ โดย %s ส่งกลับเป็นร่าง") % self.env.user.name)
+            dar.message_post(body=_("Rejected by %s, returned to draft") % self.env.user.name)
 
     def action_final_approve(self):
         for dar in self:
             if dar.status != FINAL_APPROVAL:
-                raise UserError(_("ใบนี้ไม่อยู่ในสถานะรออนุมัติสุดท้าย"))
+                raise UserError(_("This request is not in the pending final approval status"))
             dar._check_approval_role("final_approver_id")
             dar.status = APPROVED
             if not dar.effective_date:
                 dar.effective_date = fields.Date.today()
             dar._apply_approval_effect()
-            dar.message_post(body=_("อนุมัติเป็นทางการโดย %s") % self.env.user.name)
+            dar.message_post(body=_("Officially approved by %s") % self.env.user.name)
 
     def action_final_reject(self):
         for dar in self:
             if dar.status != FINAL_APPROVAL:
-                raise UserError(_("ใบนี้ไม่อยู่ในสถานะรออนุมัติสุดท้าย"))
+                raise UserError(_("This request is not in the pending final approval status"))
             dar._check_approval_role("final_approver_id")
             dar.status = DRAFT
-            dar.message_post(body=_("ไม่อนุมัติขั้นสุดท้าย โดย %s ส่งกลับเป็นร่าง") % self.env.user.name)
+            dar.message_post(body=_("Final rejection by %s, returned to draft") % self.env.user.name)
 
     def action_cancel(self):
         for dar in self:
             if dar.status in (APPROVED, CANCELLED, CLOSED):
-                raise UserError(_("ไม่สามารถยกเลิกใบที่อนุมัติแล้ว/ยกเลิกแล้ว/ปิดแล้ว"))
+                raise UserError(_("Cannot cancel a request that is approved, cancelled or closed"))
             dar.status = CANCELLED
-            dar.message_post(body=_("ยกเลิกใบคำขอโดย %s") % self.env.user.name)
+            dar.message_post(body=_("Request cancelled by %s") % self.env.user.name)
 
     def action_close(self):
         for dar in self:
             if dar.status != APPROVED:
-                raise UserError(_("ปิดใบได้เฉพาะใบที่อนุมัติแล้วเท่านั้น"))
+                raise UserError(_("Only approved requests can be closed"))
             dar.status = CLOSED
-            dar.message_post(body=_("ปิดใบคำขอโดย %s") % self.env.user.name)
+            dar.message_post(body=_("Request closed by %s") % self.env.user.name)
 
     def action_reset_to_draft(self):
         for dar in self:
             if dar.status in (APPROVED, CLOSED):
-                raise UserError(_("ไม่สามารถดึงใบที่อนุมัติแล้วกลับเป็นร่างได้"))
+                raise UserError(_("Cannot reset an approved request to draft"))
             if self.env.user != dar.requester_id and not self.env.user.has_group(
                 "base.group_system"
             ):
-                raise UserError(_("เฉพาะผู้ขอเท่านั้นที่ดึงกลับเป็นร่างได้"))
+                raise UserError(_("Only the requester can reset the request to draft"))
             dar.status = DRAFT
-            dar.message_post(body=_("ดึงกลับเป็นร่างโดย %s") % self.env.user.name)
+            dar.message_post(body=_("Reset to draft by %s") % self.env.user.name)
 
     # ------------------------------------------------------------------
     # Post-approval effect (Task T10)
@@ -388,12 +388,12 @@ class Od19IsoDar(models.Model):
             "copy_type": copy_type or self.print_scope or "controlled",
             "distribution_list_id": self.distribution_list_id.id or False,
             "requester_id": self.requester_id.id or self.env.user.id,
-            "note": _("สร้างอัตโนมัติจากใบ DAR %s") % self.name,
+            "note": _("Automatically created from DAR %s") % self.name,
         })
         request.action_submit()
         self.print_request_id = request.id
         self.message_post(
-            body=_("สร้างใบขอพิมพ์ %s (%s สำเนา) จากคำขอนี้")
+            body=_("Print request %s (%s copies) created from this request")
             % (request.name, request.copies_count)
         )
         return request
@@ -439,12 +439,12 @@ class Od19IsoDar(models.Model):
                 "document_id": document.id,
                 "revision": document.revision,
                 "line_ids": line_vals,
-                "note": _("สร้างจากใบ DAR %s (เปลี่ยนทะเบียนแจกจ่าย)") % dar.name,
+                "note": _("Created from DAR %s (change distribution list)") % dar.name,
             })
             if new_list.line_ids:
                 new_list.action_activate()
             dar.message_post(
-                body=_("สร้างทะเบียนแจกจ่าย %s (Rev.%s) จากคำขอเปลี่ยนทะเบียน")
+                body=_("Distribution list %s (Rev.%s) created from change request")
                 % (new_list.name, new_list.revision or "-")
             )
 
@@ -464,7 +464,7 @@ class Od19IsoDar(models.Model):
                 "document_id": document.id,
                 "revision": document.revision,
                 "line_ids": line_vals,
-                "note": _("แจกจ่ายวงกว้างจากใบ DAR %s") % dar.name,
+                "note": _("Broad distribution from DAR %s") % dar.name,
             })
             if new_list.line_ids:
                 new_list.action_activate()
@@ -510,7 +510,7 @@ class Od19IsoDar(models.Model):
             dar.activity_schedule(
                 "mail.mail_activity_data_todo",
                 user_id=(approver or self.env.user).id,
-                summary=_("ใบ DAR ค้างเกิน %s วัน") % self.SLA_DAYS,
-                note=_("ใบ %s รออนุมัติเกินกำหนด SLA") % dar.name,
+                summary=_("DAR pending for more than %s days") % self.SLA_DAYS,
+                note=_("Request %s pending approval beyond SLA") % dar.name,
             )
         return True

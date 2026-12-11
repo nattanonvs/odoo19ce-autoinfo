@@ -12,7 +12,7 @@
                             type="object"
                             class="oe_stat_button"
                             icon="fa-file-text-o">
-                        <field name="dar_count" widget="statinfo" string="ใบ DAR"/>
+                        <field name="dar_count" widget="statinfo" string="DAR"/>
                     </button>
                 </div>
             </xpath>

@@ -27,19 +27,19 @@ class IsoCustomerSatisfactionSurvey(models.Model):
 
     _name = "od19.iso.customer.satisfaction"
     _description = "ISO Customer Satisfaction Survey"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "date desc"
 
     name = fields.Char(
-        string="เลขที่", required=True, tracking=True,
+        string="Number", required=True, tracking=True,
         default=lambda self: self.env["ir.sequence"].next_by_code("od19.iso.csat") or "/",
     )
     partner_id = fields.Many2one(
-        "res.partner", string="ลูกค้า", required=True, tracking=True,
+        "res.partner", string="Customer", required=True, tracking=True,
     )
-    contact_person = fields.Char(string="ผู้ติดต่อ", tracking=True)
-    date = fields.Date(string="วันที่", required=True, default=fields.Date.today, tracking=True)
-    period = fields.Char(string="ระยะเวลา", tracking=True, help="เช่น Q1/2569, รอบ 6 เดือน")
+    contact_person = fields.Char(string="Contact", tracking=True)
+    date = fields.Date(string="Date", required=True, default=fields.Date.today, tracking=True)
+    period = fields.Char(string="Duration", tracking=True, help="e.g. Q1/2569, 6-month cycle")
     method = fields.Selection(
         [
             ("questionnaire", "แบบสอบถาม"),
@@ -48,30 +48,30 @@ class IsoCustomerSatisfactionSurvey(models.Model):
             ("online", "ออนไลน์"),
             ("other", "อื่นๆ"),
         ],
-        string="วิธีการ", required=True, default="questionnaire", tracking=True,
+        string="Method", required=True, default="questionnaire", tracking=True,
     )
     status = fields.Selection(
-        SURVEY_STATUS, string="สถานะ", default="draft", required=True, tracking=True, copy=False,
+        SURVEY_STATUS, string="Status", default="draft", required=True, tracking=True, copy=False,
     )
     overall_score = fields.Float(
-        string="คะแนนรวม", compute="_compute_overall_score", store=True, tracking=True,
+        string="Total Score", compute="_compute_overall_score", store=True, tracking=True,
     )
     overall_csat = fields.Selection(
-        CSAT_LEVEL, string="ระดับความพึงพอใจโดยรวม", tracking=True,
+        CSAT_LEVEL, string="Overall Satisfaction Level", tracking=True,
     )
     would_recommend = fields.Selection(
         [("yes", "ใช่"), ("no", "ไม่"), ("maybe", "อาจจะ")],
-        string="แนะนำให้ผู้อื่น", tracking=True,
+        string="Recommend to Others", tracking=True,
     )
     item_ids = fields.One2many(
-        "od19.iso.csat.item", "survey_id", string="รายการประเมิน",
+        "od19.iso.csat.item", "survey_id", string="Assessment Line",
     )
-    positive_feedback = fields.Text(string="ข้อเสนอแนะเชิงบวก", tracking=True)
-    improvement = fields.Text(string="ข้อเสนอแนะปรับปรุง", tracking=True)
-    complaint = fields.Text(string="เรื่องร้องเรียน", tracking=True)
-    action_taken = fields.Text(string="การดำเนินการที่ทำแล้ว", tracking=True)
-    responsible_id = fields.Many2one("res.users", string="ผู้รับผิดชอบ", tracking=True)
-    close_date = fields.Date(string="วันที่ปิด", tracking=True)
+    positive_feedback = fields.Text(string="Positive Feedback", tracking=True)
+    improvement = fields.Text(string="Improvement Suggestion", tracking=True)
+    complaint = fields.Text(string="Complaint", tracking=True)
+    action_taken = fields.Text(string="Action Taken", tracking=True)
+    responsible_id = fields.Many2one("res.users", string="Responsible", tracking=True)
+    close_date = fields.Date(string="Close Date", tracking=True)
 
     @api.depends("item_ids.score")
     def _compute_overall_score(self):
@@ -84,10 +84,34 @@ class IsoCustomerSatisfactionSurvey(models.Model):
             else:
                 rec.overall_score = 0
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        return {
+            "complete": (
+                ["item_ids"],
+                {"item_ids": _("Assessment Items")},
+                {"item_ids": _("add at least one assessment item")},
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_sent(self):
         self.write({"status": "sent"})
 
     def action_complete(self):
+        for survey in self:
+            survey._od19_gate("complete", _("mark this survey as completed"))
         self.write({"status": "completed"})
 
     def action_cancel(self):
@@ -97,6 +121,8 @@ class IsoCustomerSatisfactionSurvey(models.Model):
         self.write({"status": "draft"})
 
     def action_close(self):
+        for survey in self:
+            survey._od19_gate("complete", _("close this survey"))
         self.write({"status": "completed", "close_date": fields.Date.today()})
 
 
@@ -107,11 +133,11 @@ class IsoCsatItem(models.Model):
     _description = "ISO Customer Satisfaction Item"
     _order = "sequence, id"
 
-    sequence = fields.Integer(string="ลำดับ", default=10)
+    sequence = fields.Integer(string="Sequence", default=10)
     survey_id = fields.Many2one(
-        "od19.iso.customer.satisfaction", string="แบบสอบถาม", required=True, ondelete="cascade",
+        "od19.iso.customer.satisfaction", string="Questionnaire", required=True, ondelete="cascade",
     )
-    name = fields.Char(string="หัวข้อ", required=True)
+    name = fields.Char(string="Subject", required=True)
     category = fields.Selection(
         [
             ("quality", "คุณภาพสินค้า"),
@@ -123,18 +149,18 @@ class IsoCsatItem(models.Model):
             ("documentation", "เอกสาร"),
             ("other", "อื่นๆ"),
         ],
-        string="กลุ่ม", required=True, default="quality",
+        string="Group", required=True, default="quality",
     )
-    max_score = fields.Float(string="คะแนนเต็ม", default=5, required=True)
-    score = fields.Float(string="คะแนนที่ได้", default=0)
-    comment = fields.Text(string="ความคิดเห็น")
+    max_score = fields.Float(string="Max Score", default=5, required=True)
+    score = fields.Float(string="Achieved Score", default=0)
+    comment = fields.Text(string="Comment")
 
     @api.constrains("score", "max_score")
     def _check_score(self):
         for rec in self:
             if rec.score < 0 or rec.score > rec.max_score:
                 raise ValidationError(
-                    _("คะแนน '%s' ต้องอยู่ระหว่าง 0 ถึง %.2f") % (rec.name, rec.max_score)
+                    _("Score '%s' must be between 0 and %.2f") % (rec.name, rec.max_score)
                 )
 
 
@@ -145,20 +171,20 @@ class IsoCsatPeriodReport(models.Model):
     _description = "ISO Customer Satisfaction Period Report"
     _order = "period desc"
 
-    name = fields.Char(string="ชื่อรายงาน", required=True)
-    period = fields.Char(string="งวด", required=True)
-    date_from = fields.Date(string="จากวันที่")
-    date_to = fields.Date(string="ถึงวันที่")
-    survey_count = fields.Integer(string="จำนวนแบบสอบถาม", compute="_compute_stats", store=True)
-    avg_score = fields.Float(string="คะแนนเฉลี่ย", compute="_compute_stats", store=True)
-    summary = fields.Text(string="สรุปผล")
-    action_plan = fields.Text(string="แผนการปรับปรุง")
+    name = fields.Char(string="Report Name", required=True)
+    period = fields.Char(string="Period", required=True)
+    date_from = fields.Date(string="From Date")
+    date_to = fields.Date(string="To Date")
+    survey_count = fields.Integer(string="Number of Questionnaires", compute="_compute_stats", store=True)
+    avg_score = fields.Float(string="Average Score", compute="_compute_stats", store=True)
+    summary = fields.Text(string="Summary")
+    action_plan = fields.Text(string="Improvement Plan")
     state = fields.Selection(
-        [("draft", "ร่าง"), ("done", "เสร็จสิ้น")], string="สถานะ", default="draft",
+        [("draft", "ร่าง"), ("done", "เสร็จสิ้น")], string="Status", default="draft",
     )
 
     survey_ids = fields.Many2many(
-        "od19.iso.customer.satisfaction", string="แบบสอบถาม",
+        "od19.iso.customer.satisfaction", string="Questionnaire",
         domain="[('date','>=',date_from),('date','<=',date_to)]",
     )
 

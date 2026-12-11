@@ -9,14 +9,14 @@
             <xpath expr="//page[@name='products']" position="after">
                 <page string="Terms" name="od19_terms">
                     <group>
-                        <group string="Terms / เงื่อนไข">
+                        <group string="Terms">
                             <field name="od19_warranty_term_id"/>
                             <field name="od19_delivery_to_term_id"/>
                             <field name="od19_payment_term_id"/>
                             <field name="od19_shipment_term_id"/>
                             <field name="od19_weight_term_id"/>
                         </group>
-                        <group string="Combined Terms Preview / ตัวอย่างข้อความเงื่อนไขทั้งหมด">
+                        <group string="Combined Terms Preview">
                             <field name="od19_terms_text" nolabel="1" readonly="1"/>
                         </group>
                     </group>

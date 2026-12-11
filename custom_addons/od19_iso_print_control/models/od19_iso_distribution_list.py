@@ -31,37 +31,37 @@ class Od19IsoDistributionList(models.Model):
     _check_company_auto = True
 
     name = fields.Char(
-        string="เลขที่ทะเบียน",
+        string="Register Number",
         default="/",
         copy=False,
         readonly=True,
-        help="รูปแบบ DL{yy}-{NNN} เช่น DL26-001",
+        help="Format DL{yy}-{NNN} e.g. DL26-001",
     )
     document_id = fields.Many2one(
         "od19.iso.document",
-        string="เอกสาร",
+        string="Document",
         required=True,
         ondelete="cascade",
     )
     revision = fields.Char(
         string="Revision (snapshot)",
-        help="revision ของเอกสาร ณ ตอนประกาศใช้",
+        help="revision of the document at activation",
     )
     effective_date = fields.Date(
-        string="วันที่มีผล", default=fields.Date.today
+        string="Effective Date", default=fields.Date.today
     )
     state = fields.Selection(
-        LIST_STATE, string="สถานะ", default=DRAFT, required=True, tracking=True
+        LIST_STATE, string="Status", default=DRAFT, required=True, tracking=True
     )
     line_ids = fields.One2many(
-        "od19.iso.distribution.line", "distribution_list_id", string="ผู้รับ"
+        "od19.iso.distribution.line", "distribution_list_id", string="Recipient"
     )
     line_count = fields.Integer(
-        string="จำนวนผู้รับ", compute="_compute_line_count"
+        string="Number of Recipients", compute="_compute_line_count"
     )
-    note = fields.Text(string="หมายเหตุ")
+    note = fields.Text(string="Note")
     company_id = fields.Many2one(
-        "res.company", string="บริษัท", default=lambda self: self.env.company
+        "res.company", string="Company", default=lambda self: self.env.company
     )
 
     @api.depends("line_ids")
@@ -108,7 +108,7 @@ class Od19IsoDistributionList(models.Model):
                 continue
             if not rec.line_ids:
                 raise UserError(
-                    _("ต้องมีผู้รับอย่างน้อย 1 รายก่อนประกาศใช้ทะเบียนแจกจ่าย")
+                    _("At least one recipient is required before activating the distribution list")
                 )
             # ทะเบียน active อื่นของเอกสารเดียวกัน → superseded
             siblings = self.search([
@@ -119,19 +119,19 @@ class Od19IsoDistributionList(models.Model):
             siblings.write({"state": SUPERSEDED})
             rec.state = ACTIVE
             rec.message_post(
-                body=_("ประกาศใช้ทะเบียนแจกจ่าย %s (Rev.%s)")
+                body=_("Distribution list %s activated (Rev.%s)")
                 % (rec.name, rec.revision or "-")
             )
 
     def action_supersede(self):
         for rec in self:
             rec.state = SUPERSEDED
-            rec.message_post(body=_("ตั้งทะเบียนแจกจ่าย %s เป็น superseded") % rec.name)
+            rec.message_post(body=_("Distribution list %s set to superseded") % rec.name)
 
     def action_reset_draft(self):
         for rec in self:
             if rec.state == SUPERSEDED:
-                raise UserError(_("ไม่สามารถย้อนสถานะจาก superseded ได้"))
+                raise UserError(_("Cannot reset the state from superseded"))
             rec.state = DRAFT
 
 
@@ -144,26 +144,26 @@ class Od19IsoDistributionLine(models.Model):
 
     distribution_list_id = fields.Many2one(
         "od19.iso.distribution.list",
-        string="ทะเบียนแจกจ่าย",
+        string="Distribution Register",
         required=True,
         ondelete="cascade",
     )
     document_id = fields.Many2one(
         "od19.iso.document",
-        string="เอกสาร",
+        string="Document",
         related="distribution_list_id.document_id",
         store=True,
         readonly=True,
     )
-    recipient_id = fields.Many2one("res.users", string="ผู้รับ (ภายใน)")
-    holder_name = fields.Char(string="ชื่อผู้รับ (ภายนอก)")
-    department_id = fields.Many2one("hr.department", string="แผนกผู้รับ")
-    copies_required = fields.Integer(string="จำนวนสำเนาที่ต้องได้", default=1)
+    recipient_id = fields.Many2one("res.users", string="Recipient (Internal)")
+    holder_name = fields.Char(string="Recipient Name (External)")
+    department_id = fields.Many2one("hr.department", string="Receiving Department")
+    copies_required = fields.Integer(string="Number of Copies to Receive", default=1)
     copy_type = fields.Selection(
-        COPY_TYPE, string="ประเภทสำเนา", default="controlled", required=True
+        COPY_TYPE, string="Copy Type", default="controlled", required=True
     )
-    acknowledged = fields.Boolean(string="รับทราบ/ลงนามรับแล้ว")
-    note = fields.Char(string="หมายเหตุ")
+    acknowledged = fields.Boolean(string="Acknowledged/Signed")
+    note = fields.Char(string="Note")
 
     @api.onchange("recipient_id")
     def _onchange_recipient_id(self):

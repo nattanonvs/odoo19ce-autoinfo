@@ -22,20 +22,20 @@ registry.category("web_tour.tours").add("od19_iso_internal_audit_tour", {
 
         // --- Audit Program ---
         {
-            trigger: navSection('การตรวจสอบภายใน'),
-            content: markup(_t("Open the <b>การตรวจสอบภายใน (Internal Audit)</b> menu.")),
+            trigger: navSection("Internal Audit"),
+            content: markup(_t("Open the <b>Internal Audit</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('แผนการตรวจสอบประจำปี'),
-            content: markup(_t("Open <b>แผนการตรวจสอบประจำปี (Annual Audit Program)</b>.")),
+            trigger: navItem("Annual Audit Program"),
+            content: markup(_t("Open <b>Annual Audit Program</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         // The action switch is asynchronous; wait for the target list before
         // clicking "New" so the record lands in the right model.
-        waitForAction('แผนการตรวจสอบประจำปี'),
+        waitForAction("Annual Audit Program"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new annual audit program."),
@@ -60,7 +60,7 @@ registry.category("web_tour.tours").add("od19_iso_internal_audit_tour", {
         ...stepUtils.saveForm(),
         {
             trigger: "button[name='action_approve']",
-            content: markup(_t("Click <b>อนุมัติ</b> (Approve) the audit program.")),
+            content: markup(_t("Click <b>Approve</b> the audit program.")),
             tooltipPosition: "left",
             run: "click",
         },
@@ -68,18 +68,18 @@ registry.category("web_tour.tours").add("od19_iso_internal_audit_tour", {
 
         // --- Audit ---
         {
-            trigger: navSection('การตรวจสอบภายใน'),
-            content: markup(_t("Open the <b>การตรวจสอบภายใน (Internal Audit)</b> menu.")),
+            trigger: navSection("Internal Audit"),
+            content: markup(_t("Open the <b>Internal Audit</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('การตรวจสอบ'),
-            content: markup(_t("Open <b>การตรวจสอบ (Audits)</b>.")),
+            trigger: navItem("Audits"),
+            content: markup(_t("Open <b>Audits</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction('การตรวจสอบภายใน'),
+        waitForAction("Internal Audit"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new audit."),
@@ -136,31 +136,31 @@ registry.category("web_tour.tours").add("od19_iso_internal_audit_tour", {
         // --- Audit Workflow ---
         {
             trigger: "button[name='action_plan']",
-            content: markup(_t("Click <b>วางแปรยัง</b> (Plan) to set the audit in planned state.")),
+            content: markup(_t("Click <b>Plan</b> to set the audit in planned state.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_start']",
-            content: markup(_t("Click <b>เริ่มตรวจสอบ</b> (Start) to begin the audit.")),
+            content: markup(_t("Click <b>Start</b> to begin the audit.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_report']",
-            content: markup(_t("Click <b>รายงานผล</b> (Report) to submit the audit report.")),
+            content: markup(_t("Click <b>Report</b> to submit the audit report.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_follow_up']",
-            content: markup(_t("Click <b>ติดตามผล</b> (Follow-up) to track corrective actions.")),
+            content: markup(_t("Click <b>Follow-up</b> to track corrective actions.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_close']",
-            content: markup(_t("Click <b>ปิดการตรวจสอบ</b> (Close) to close the audit.")),
+            content: markup(_t("Click <b>Close</b> to close the audit.")),
             tooltipPosition: "left",
             run: "click",
         },
@@ -168,18 +168,18 @@ registry.category("web_tour.tours").add("od19_iso_internal_audit_tour", {
 
         // --- Audit Findings ---
         {
-            trigger: navSection('การตรวจสอบภายใน'),
-            content: markup(_t("Open the <b>การตรวจสอบภายใน (Internal Audit)</b> menu.")),
+            trigger: navSection("Internal Audit"),
+            content: markup(_t("Open the <b>Internal Audit</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('ผลการตรวจสอบ'),
-            content: markup(_t("Open <b>ผลการตรวจสอบ (Audit Findings)</b> to manage nonconformities found during audits.")),
+            trigger: navItem("Audit Findings"),
+            content: markup(_t("Open <b>Audit Findings</b> to manage nonconformities found during audits.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction('ผลการตรวจสอบ'),
+        waitForAction("Audit Findings"),
 
         {
             trigger: ".o_list_renderer",

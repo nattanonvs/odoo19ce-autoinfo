@@ -2,7 +2,7 @@
 id=iso
 title=ระบบคุณภาพ ISO
 icon=✅
-sub=ISO 9001 ระบบคุณภาพ — เอกสารควบคุม, ความเสี่ยง, NC/CAPA, ตรวจสอบภายใน, สอบเทียบเครื่องมือ, ฝึกอบรม, คุณภาพผู้จำหน่าย, ความพึงพอใจลูกค้า, ทบทวนผู้บริหาร และใบคำขอ DAR
+sub=ISO 9001 ระบบคุณภาพ — เอกสารควบคุม, ความเสี่ยง, NC/CAPA, ตรวจสอบภายใน, สอบเทียบเครื่องมือ, ฝึกอบรม, คุณภาพผู้จำหน่าย, ความพึงพอใจลูกค้า, ทบทวนผู้บริหาร, ใบคำขอ DAR, ควบคุมการพิมพ์/แจกจ่ายสำเนา และรายงาน ISO
 -->
 
 <section class="part" id="iso">
@@ -31,13 +31,15 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
       <li><a href="#iso-9">การทบทวนระบบจัดการ (Management Review)</a></li>
       <li><a href="#iso-10">ใบคำขอ DAR (Document Action Request)</a></li>
       <li><a href="#iso-11">แผนงาน ISO ประจำปี (Annual Plan · ตารางทั้งปี)</a></li>
+      <li><a href="#iso-12">ควบคุมการพิมพ์และแจกจ่ายสำเนา (Print &amp; Distribution Control)</a></li>
+      <li><a href="#iso-13">รายงานและแดชบอร์ด ISO (ISO Reporting)</a></li>
     </ol>
   </nav>
 
   <div class="callout note">
     <strong>โครงสร้างเมนูร่วม:</strong> โมดูลชุด ISO ทั้งหมดเกาะอยู่กับแอปแม่ <strong>ISO Management</strong> โดยมีเมนูย่อยระดับบนคือ
-    <span class="path">ISO Management › ควบคุมเอกสาร</span>, <span class="path">ISO Management › การตรวจสอบภายใน</span>,
-    <span class="path">ISO Management › การจัดการ ISO</span> และ <span class="path">ISO Management › ตั้งค่า</span>
+    <span class="path">การจัดการ ISO (ISO Management) › ควบคุมเอกสาร (Document Control)</span>, <span class="path">การจัดการ ISO (ISO Management) › การตรวจสอบภายใน (Internal Audit)</span>,
+    <span class="path">การจัดการ ISO (ISO Management) › การจัดการ ISO (ISO Management)</span> และ <span class="path">การจัดการ ISO (ISO Management) › ตั้งค่า (Settings)</span>
     (เมนู “การจัดการ ISO” เป็นบ้านร่วมของความเสี่ยง, CAPA, ฝึกอบรม, สอบเทียบ, ผู้จำหน่าย และความพึงพอใจลูกค้า)
   </div>
 
@@ -73,9 +75,9 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">ISO Management › ควบคุมเอกสาร › เอกสารควบคุม</span> — เรียกดู/สร้าง/แก้ไขเอกสารควบคุม (ค่าเริ่มต้นกรองเฉพาะ “อนุมัติแล้ว”)</li>
-    <li><span class="path">ISO Management › ตั้งค่า › มาตรฐาน ISO</span> — ทะเบียนมาตรฐาน (ค่าเริ่มต้น: ISO 9001, ISO 14001, ISO 45001)</li>
-    <li><span class="path">ISO Management › ตั้งค่า › ประเภทเอกสาร</span> — ทะเบียนประเภทเอกสารที่กำหนด prefix ของรหัสเอกสาร</li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › ควบคุมเอกสาร (Document Control) › เอกสารควบคุม (Controlled Document)</span> — เรียกดู/สร้าง/แก้ไขเอกสารควบคุม (ค่าเริ่มต้นกรองเฉพาะ “อนุมัติแล้ว”)</li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › ตั้งค่า (Settings) › มาตรฐาน ISO (ISO Standard)</span> — ทะเบียนมาตรฐาน (ค่าเริ่มต้น: ISO 9001, ISO 14001, ISO 45001)</li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › ตั้งค่า (Settings) › ประเภทเอกสาร (Document Type)</span> — ทะเบียนประเภทเอกสารที่กำหนด prefix ของรหัสเอกสาร</li>
   </ul>
 
   <h4>รหัสเอกสารและประเภทเอกสารมาตรฐาน</h4>
@@ -96,17 +98,17 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
     <strong>ฟิลด์ “ใช้เลขคุม” (<span class="pill">use_sequence</span>):</strong> เปิด (ค่าเริ่มต้น) = ระบบสร้างรหัสอัตโนมัติ <code>{PREFIX}-{แผนก}-{เลขรัน}</code> ·
     ปิด = ยังเก็บ “คำนำหน้า” ไว้ได้ แต่ <strong>ไม่</strong> สร้างรหัสอัตโนมัติ (เว้นว่างให้กรอกเอง) —
     ค่าเริ่มต้นปิดไว้ให้ 3 ประเภทคือ <strong>บันทึก (REC)</strong>, <strong>คู่มือระบบ (MANUAL)</strong> และ <strong>นโยบาย (POL)</strong>
-    โดยเปิดกลับได้ทุกเมื่อที่ <span class="path">ISO Management › ตั้งค่า › ประเภทเอกสาร</span>
+    โดยเปิดกลับได้ทุกเมื่อที่ <span class="path">การจัดการ ISO (ISO Management) › ตั้งค่า (Settings) › ประเภทเอกสาร (Document Type)</span>
   </div>
 
   <h4>ขั้นตอนการจัดทำเอกสาร</h4>
   <ol class="steps">
-    <li><span class="stitle">สร้างเอกสารใหม่</span> — กด “สร้าง”, กรอกชื่อเอกสาร, เลือก <span class="pill">ประเภทเอกสาร</span>, <span class="pill">แผนก</span>, มาตรฐาน ISO และข้อ ISO ที่เกี่ยวข้อง</li>
-    <li><span class="stitle">กำหนดผู้เกี่ยวข้อง</span> — เลือก <span class="pill">ผู้ตรวจทาน</span>, <span class="pill">ผู้อนุมัติ</span> และ <span class="pill">ผู้อนุมัติสุดท้าย</span> ให้ครบ (ผู้จัดทำ = ผู้ใช้ปัจจุบันโดยอัตโนมัติ)</li>
-    <li><span class="stitle">แนบไฟล์และส่งตรวจทาน</span> — แนบไฟล์ในช่อง “ไฟล์เอกสาร” (ระบบจะเปลี่ยนชื่อไฟล์เป็น <code>{รหัส}_{ชื่อ}_Rev.{rev}</code>) แล้วกด <span class="badge b-blue">ส่งตรวจทาน</span></li>
-    <li><span class="stitle">ตรวจทาน</span> — ผู้ตรวจทานกด <span class="badge b-green">ตรวจทานผ่าน</span> หรือ <span class="badge b-red">ตรวจทานไม่ผ่าน</span></li>
-    <li><span class="stitle">อนุมัติ</span> — ผู้อนุมัติกด <span class="badge b-green">อนุมัติ</span> หรือ <span class="badge b-red">ไม่อนุมัติ</span></li>
-    <li><span class="stitle">อนุมัติสุดท้าย</span> — ผู้อนุมัติสุดท้ายกด <span class="badge b-green">อนุมัติสุดท้าย</span> → เอกสารเป็น “อนุมัติแล้ว” และบันทึกประวัติการแก้ไขอัตโนมัติ</li>
+    <li><span class="stitle">สร้างเอกสารใหม่</span> — กด “สร้าง”, กรอกชื่อเอกสาร, เลือก <span class="pill">ประเภทเอกสาร (Document Type)</span>, <span class="pill">แผนก (Department)</span>, มาตรฐาน ISO และข้อ ISO ที่เกี่ยวข้อง</li>
+    <li><span class="stitle">กำหนดผู้เกี่ยวข้อง</span> — เลือก <span class="pill">ผู้ตรวจทาน (Reviewer)</span>, <span class="pill">ผู้อนุมัติ (Approver)</span> และ <span class="pill">ผู้อนุมัติสุดท้าย (Final Approver)</span> ให้ครบ (ผู้จัดทำ = ผู้ใช้ปัจจุบันโดยอัตโนมัติ)</li>
+    <li><span class="stitle">แนบไฟล์และส่งตรวจทาน</span> — แนบไฟล์ในช่อง “ไฟล์เอกสาร” (ระบบจะเปลี่ยนชื่อไฟล์เป็น <code>{รหัส}_{ชื่อ}_Rev.{rev}</code>) แล้วกด <span class="badge b-blue">ส่งตรวจทาน (Send for Review)</span></li>
+    <li><span class="stitle">ตรวจทาน</span> — ผู้ตรวจทานกด <span class="badge b-green">ตรวจทานผ่าน (Review Passed)</span> หรือ <span class="badge b-red">ตรวจทานไม่ผ่าน (Review Failed)</span></li>
+    <li><span class="stitle">อนุมัติ</span> — ผู้อนุมัติกด <span class="badge b-green">อนุมัติ (Approve)</span> หรือ <span class="badge b-red">ไม่อนุมัติ (Not Approved)</span></li>
+    <li><span class="stitle">อนุมัติสุดท้าย</span> — ผู้อนุมัติสุดท้ายกด <span class="badge b-green">อนุมัติสุดท้าย (Final Approval)</span> → เอกสารเป็น “อนุมัติแล้ว” และบันทึกประวัติการแก้ไขอัตโนมัติ</li>
   </ol>
 
   <h4>สถานะและอนุมัติ</h4>
@@ -121,7 +123,7 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
     <span class="arrow">→</span>
     <span class="stp">อนุมัติแล้ว (approved)</span>
   </div>
-  <p>มีสถานะปลายทางเพิ่มเติม: <span class="badge b-red">ถูกปฏิเสธ (rejected)</span> และ <span class="badge b-red">เลิกใช้ (obsolete)</span> — เมื่อ “เลิกใช้” เอกสารจะถูกเก็บเข้ากรุ (archive) โดยอัตโนมัติ</p>
+  <p>มีสถานะปลายทางเพิ่มเติม: <span class="badge b-red">ถูกปฏิเสธ (Rejected)</span> และ <span class="badge b-red">เลิกใช้ (Retire)</span> — เมื่อ “เลิกใช้” เอกสารจะถูกเก็บเข้ากรุ (archive) โดยอัตโนมัติ</p>
 
   <h4>ปุ่มสำคัญ</h4>
   <table>
@@ -139,10 +141,10 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
 
   <h4>ฟิลด์สำคัญ</h4>
   <ul>
-    <li><span class="pill">รหัสเอกสาร</span> / <span class="pill">ชื่อเอกสาร</span> / <span class="pill">Revision</span> — Revision ต้องเป็นตัวเลข (เช่น 00, 01)</li>
-    <li><span class="pill">วันที่มีผล</span> และ <span class="pill">วันที่ตรวจทานครั้งถัดไป</span> — ใช้เตือนรอบทบทวนเอกสาร</li>
-    <li><span class="pill">รูปแบบชื่อไฟล์</span> — คำนวณเป็น <code>{รหัส}_{ชื่อ}_Rev.{rev}</code> ใช้ตอนดาวน์โหลด/แนบไฟล์</li>
-    <li><span class="pill">ระบบวันที่</span> และ <span class="pill">รูปแบบวันที่</span> — เลือก ค.ศ./พ.ศ. และรูปแบบวันที่บนเอกสารพิมพ์</li>
+    <li><span class="pill">รหัสเอกสาร (Document Code)</span> / <span class="pill">ชื่อเอกสาร (Document Name)</span> / <span class="pill">แก้ไขครั้งที่ (Revision)</span> — Revision ต้องเป็นตัวเลข (เช่น 00, 01)</li>
+    <li><span class="pill">วันที่มีผล (Effective Date)</span> และ <span class="pill">วันที่ตรวจทานครั้งถัดไป (Next Review Date)</span> — ใช้เตือนรอบทบทวนเอกสาร</li>
+    <li><span class="pill">รูปแบบชื่อไฟล์ (File Name Format)</span> — คำนวณเป็น <code>{รหัส}_{ชื่อ}_Rev.{rev}</code> ใช้ตอนดาวน์โหลด/แนบไฟล์</li>
+    <li><span class="pill">ระบบวันที่ (Date System)</span> และ <span class="pill">รูปแบบวันที่ (Date Format)</span> — เลือก ค.ศ./พ.ศ. และรูปแบบวันที่บนเอกสารพิมพ์</li>
   </ul>
 
   <h4>สิทธิ์</h4>
@@ -165,16 +167,16 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">ISO Management › การจัดการ ISO › ความเสี่ยงและโอกาส › รายการความเสี่ยง/โอกาส</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การจัดการ ISO (ISO Management) › ความเสี่ยงและโอกาส (Risk &amp; Opportunity) › รายการความเสี่ยง/โอกาส (Risk/Opportunity Line)</span></li>
   </ul>
 
   <h4>ขั้นตอน</h4>
   <ol class="steps">
-    <li><span class="stitle">สร้างรายการ</span> — เลือก <span class="pill">ประเภท</span> (ความเสี่ยง / โอกาส), <span class="pill">กลุ่ม</span>, หัวข้อ และรายละเอียด (รหัสอัตโนมัติ <code>RSK/ปี/เลขรัน</code>)</li>
-    <li><span class="stitle">ระบุและวิเคราะห์</span> — กรอกสาเหตุ, ผลกระทบ, <span class="pill">ความเป็นไปได้</span> (1–5) และ <span class="pill">ความรุนแรง</span> (1–5) → ระบบคำนวณ <span class="pill">คะแนนความเสี่ยง</span> และ <span class="pill">ระดับ</span> ให้อัตโนมัติ</li>
-    <li><span class="stitle">ประเมินและตัดสินใจ</span> — กำหนดผู้รับผิดชอบความเสี่ยงและ <span class="pill">การตัดสินใจ</span> (ยอมรับ / ต้องดำเนินการ)</li>
-    <li><span class="stitle">วางแผนจัดการ</span> — เลือก <span class="pill">วิธีการดำเนินการ</span> (หลีกเลี่ยง/ลด/โอน/ยอมรับ สำหรับความเสี่ยง; ใช้ประโยชน์/เพิ่ม/แบ่งปัน สำหรับโอกาส), กำหนดวันครบกำหนด และเพิ่ม “รายการดำเนินการ” ย่อย</li>
-    <li><span class="stitle">เฝ้าดูและปิด</span> — บันทึกผลคงเหลือ (โอกาส × ความรุนแรง หลังดำเนินการ), ประเมินประสิทธิภาพ แล้วกด <span class="badge b-green">ปิด</span></li>
+    <li><span class="stitle">สร้างรายการ</span> — เลือก <span class="pill">ประเภท (Type)</span> (ความเสี่ยง / โอกาส), <span class="pill">กลุ่ม (Group)</span>, หัวข้อ และรายละเอียด (รหัสอัตโนมัติ <code>RSK/ปี/เลขรัน</code>)</li>
+    <li><span class="stitle">ระบุและวิเคราะห์</span> — กรอกสาเหตุ, ผลกระทบ, <span class="pill">ความเป็นไปได้ (Feasibility)</span> (1–5) และ <span class="pill">ความรุนแรง (Severity)</span> (1–5) → ระบบคำนวณ <span class="pill">คะแนนความเสี่ยง (Risk Score)</span> และ <span class="pill">ระดับ (Level)</span> ให้อัตโนมัติ</li>
+    <li><span class="stitle">ประเมินและตัดสินใจ</span> — กำหนดผู้รับผิดชอบความเสี่ยงและ <span class="pill">การตัดสินใจ (Decision)</span> (ยอมรับ / ต้องดำเนินการ)</li>
+    <li><span class="stitle">วางแผนจัดการ</span> — เลือก <span class="pill">วิธีการดำเนินการ (Procedure)</span> (หลีกเลี่ยง/ลด/โอน/ยอมรับ สำหรับความเสี่ยง; ใช้ประโยชน์/เพิ่ม/แบ่งปัน สำหรับโอกาส), กำหนดวันครบกำหนด และเพิ่ม “รายการดำเนินการ” ย่อย</li>
+    <li><span class="stitle">เฝ้าดูและปิด</span> — บันทึกผลคงเหลือ (โอกาส × ความรุนแรง หลังดำเนินการ), ประเมินประสิทธิภาพ แล้วกด <span class="badge b-green">ปิด (Close)</span></li>
   </ol>
 
   <h4>สถานะ</h4>
@@ -212,7 +214,7 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">ISO Management › การจัดการ ISO › ไม่สอดคล้อง / CAPA › รายการไม่สอดคล้อง</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การจัดการ ISO (ISO Management) › ไม่สอดคล้อง / CAPA (Nonconformity &amp; CAPA) › รายการไม่สอดคล้อง (Nonconformity Lines)</span></li>
   </ul>
 
   <h4>ขั้นตอน</h4>
@@ -221,7 +223,7 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
     <li><span class="stitle">แก้ไขทันทีและกักกัน</span> — บันทึกการดำเนินการทันที (Correction) และการกักกัน (Containment)</li>
     <li><span class="stitle">วิเคราะห์สาเหตุ</span> — เลือกวิธี (5 Whys / Fishbone / FMEA) และกรอกสาเหตุที่แท้จริง (Root Cause)</li>
     <li><span class="stitle">ดำเนินการแก้ไข</span> — ระบุการแก้ไข (Corrective) และการป้องกัน (Preventive), ผู้รับผิดชอบ และวันครบกำหนด (เพิ่ม “แผนการดำเนินการ” ย่อยได้)</li>
-    <li><span class="stitle">ตรวจสอบผลและปิด</span> — กรอกวิธี/ผล/วันที่ตรวจสอบ แล้วกด <span class="badge b-green">ปิด</span></li>
+    <li><span class="stitle">ตรวจสอบผลและปิด</span> — กรอกวิธี/ผล/วันที่ตรวจสอบ แล้วกด <span class="badge b-green">ปิด (Close)</span></li>
   </ol>
 
   <h4>สถานะ</h4>
@@ -235,12 +237,12 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
   </div>
 
   <div class="callout warn">
-    <strong>เงื่อนไขบังคับ:</strong> จะ “ปิด” รายการไม่ได้ถ้ายังไม่กรอก <span class="pill">วันที่ตรวจสอบ</span> และ <span class="pill">วันดำเนินการ</span> ต้องไม่หลัง <span class="pill">วันกำหนดเสร็จ</span>
+    <strong>เงื่อนไขบังคับ:</strong> จะ “ปิด” รายการไม่ได้ถ้ายังไม่กรอก <span class="pill">วันที่ตรวจสอบ (Audit Date)</span> และ <span class="pill">วันดำเนินการ (Processing Date)</span> ต้องไม่หลัง <span class="pill">วันกำหนดเสร็จ (Due Date)</span>
   </div>
 
   <h4>ฟิลด์สำคัญ</h4>
   <ul>
-    <li>แผนการดำเนินการย่อยมี <span class="pill">ประเภท</span>: แก้ไข / ป้องกัน / ปรับปรุง พร้อมสถานะ (รอ/กำลังดำเนินการ/เสร็จสิ้น)</li>
+    <li>แผนการดำเนินการย่อยมี <span class="pill">ประเภท (Type)</span>: แก้ไข / ป้องกัน / ปรับปรุง พร้อมสถานะ (รอ/กำลังดำเนินการ/เสร็จสิ้น)</li>
     <li>ระบบแจ้งเตือนอัตโนมัติเมื่อ CAPA ใกล้ครบกำหนด (7 วัน) และเมื่อเกินกำหนด</li>
   </ul>
 
@@ -252,9 +254,9 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">ISO Management › การตรวจสอบภายใน › แผนการตรวจสอบประจำปี</span></li>
-    <li><span class="path">ISO Management › การตรวจสอบภายใน › การตรวจสอบ</span></li>
-    <li><span class="path">ISO Management › การตรวจสอบภายใน › ผลการตรวจสอบ</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การตรวจสอบภายใน (Internal Audit) › แผนการตรวจสอบประจำปี (Annual Audit Plan)</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การตรวจสอบภายใน (Internal Audit) › การตรวจสอบ (Audits)</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การตรวจสอบภายใน (Internal Audit) › ผลการตรวจสอบ (Audit Finding)</span></li>
   </ul>
 
   <h4>ขั้นตอน</h4>
@@ -277,7 +279,7 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
   </div>
 
   <h4>ผลการตรวจสอบ (Findings)</h4>
-  <p>แต่ละข้อบกพร่องมีสถานะของตัวเอง: <span class="badge b-gray">เปิด</span> → <span class="badge b-blue">กำลังแก้ไข</span> → <span class="badge b-amber">ตรวจสอบแล้ว</span> → <span class="badge b-green">ปิด</span> พร้อมฟิลด์หลักฐาน, การแก้ไข (Corrective Action), สาเหตุที่แท้จริง และวันกำหนด/วันตรวจสอบ</p>
+  <p>แต่ละข้อบกพร่องมีสถานะของตัวเอง: <span class="badge b-gray">เปิด (Open)</span> → <span class="badge b-blue">กำลังแก้ไข (In Progress)</span> → <span class="badge b-amber">ตรวจสอบแล้ว (Reviewed)</span> → <span class="badge b-green">ปิด (Close)</span> พร้อมฟิลด์หลักฐาน, การแก้ไข (Corrective Action), สาเหตุที่แท้จริง และวันกำหนด/วันตรวจสอบ</p>
 
   <div class="callout note">
     <strong>แจ้งเตือน:</strong> cron รายวันจะเตือนหัวหน้าผู้ตรวจสอบเมื่อการตรวจสอบครบกำหนดใน 7 วัน และเตือนผู้รับผิดชอบเมื่อข้อบกพร่องใกล้ครบกำหนด/เกินกำหนด
@@ -295,14 +297,14 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">ISO Management › การจัดการ ISO › การสอบเทียบเครื่องมือ › เครื่องมือวัดและสอบเทียบ</span></li>
-    <li><span class="path">ISO Management › การจัดการ ISO › การสอบเทียบเครื่องมือ › บันทึกการสอบเทียบ</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การจัดการ ISO (ISO Management) › การสอบเทียบเครื่องมือ (Equipment Calibration) › เครื่องมือวัดและสอบเทียบ (Measuring &amp; Calibration Equipment)</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การจัดการ ISO (ISO Management) › การสอบเทียบเครื่องมือ (Equipment Calibration) › บันทึกการสอบเทียบ (Calibration Record)</span></li>
   </ul>
 
   <h4>ขั้นตอน</h4>
   <ol class="steps">
-    <li><span class="stitle">ขึ้นทะเบียนเครื่องมือ</span> — กรอกรหัสเครื่องมือ, ยี่ห้อ/รุ่น, หมายเลขซีเรียล, ประเภท, แผนก, ผู้รับผิดชอบ, ช่วงความถูกต้อง และ <span class="pill">ช่วงสอบเทียบ (วัน)</span> (ค่าเริ่มต้น 365 วัน)</li>
-    <li><span class="stitle">ตรวจสอบรอบสอบเทียบ</span> — ระบบคำนวณ <span class="pill">ครั้งต่อไป</span> และ <span class="pill">สถานะ</span> ให้อัตโนมัติจาก “สอบเทียบล่าสุด + ช่วงสอบเทียบ”</li>
+    <li><span class="stitle">ขึ้นทะเบียนเครื่องมือ</span> — กรอกรหัสเครื่องมือ, ยี่ห้อ/รุ่น, หมายเลขซีเรียล, ประเภท, แผนก, ผู้รับผิดชอบ, ช่วงความถูกต้อง และ <span class="pill">ช่วงสอบเทียบ (วัน) (Calibration Interval)</span> (ค่าเริ่มต้น 365 วัน)</li>
+    <li><span class="stitle">ตรวจสอบรอบสอบเทียบ</span> — ระบบคำนวณ <span class="pill">ครั้งต่อไป (Next)</span> และ <span class="pill">สถานะ (Status)</span> ให้อัตโนมัติจาก “สอบเทียบล่าสุด + ช่วงสอบเทียบ”</li>
     <li><span class="stitle">บันทึกผลสอบเทียบ</span> — สร้าง “บันทึกการสอบเทียบ” (รหัส <code>CAL-เลขรัน</code>) เลือกประเภท (ภายใน/ภายนอก/สอบเทียบเอง), ห้องสอบเทียบ, ช่างสอบเทียบ และกรอกค่าก่อน/หลังสอบเทียบ</li>
     <li><span class="stitle">สรุปผล</span> — กด “ผ่าน” (จะอัปเดตวันสอบเทียบล่าสุดของเครื่องมือให้อัตโนมัติ) หรือ “ไม่ผ่าน” พร้อมเลขที่ใบรับรอง</li>
   </ol>
@@ -326,9 +328,9 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">ISO Management › การจัดการ ISO › การฝึกอบรมและความสามารถ › หลักสูตรการฝึกอบรม</span></li>
-    <li><span class="path">ISO Management › การจัดการ ISO › การฝึกอบรมและความสามารถ › ความสามารถ/ทักษะ</span></li>
-    <li><span class="path">ISO Management › การจัดการ ISO › การฝึกอบรมและความสามารถ › ตารางความสามารถพนักงาน</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การจัดการ ISO (ISO Management) › การฝึกอบรมและความสามารถ (Training and Competency) › หลักสูตรการฝึกอบรม (Training Course)</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การจัดการ ISO (ISO Management) › การฝึกอบรมและความสามารถ (Training and Competency) › ความสามารถ/ทักษะ (Competency/Skill)</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การจัดการ ISO (ISO Management) › การฝึกอบรมและความสามารถ (Training and Competency) › ตารางความสามารถพนักงาน (Employee Competency Table)</span></li>
   </ul>
 
   <h4>ขั้นตอน</h4>
@@ -361,8 +363,8 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">ISO Management › การจัดการ ISO › คุณภาพผู้จำหน่าย › การประเมินผู้จำหน่าย</span></li>
-    <li><span class="path">ISO Management › การจัดการ ISO › คุณภาพผู้จำหน่าย › รายชื่อผู้จำหน่ายที่อนุมัติ (ASL)</span> — กรองเฉพาะผู้จำหน่ายที่สถานะ “ได้รับอนุมัติ” หรือ “อนุมัติมีเงื่อนไข”</li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การจัดการ ISO (ISO Management) › คุณภาพผู้จำหน่าย (Supplier Quality) › การประเมินผู้จำหน่าย (Supplier Assessment)</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การจัดการ ISO (ISO Management) › คุณภาพผู้จำหน่าย (Supplier Quality) › รายชื่อผู้จำหน่ายที่อนุมัติ (ASL) (Approved Supplier List)</span> — กรองเฉพาะผู้จำหน่ายที่สถานะ “ได้รับอนุมัติ” หรือ “อนุมัติมีเงื่อนไข”</li>
   </ul>
 
   <h4>ขั้นตอน</h4>
@@ -403,14 +405,14 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">ISO Management › การจัดการ ISO › ความพึงพอใจลูกค้า › แบบสอบถามความพึงพอใจ</span></li>
-    <li><span class="path">ISO Management › การจัดการ ISO › ความพึงพอใจลูกค้า › รายงานรายงวด</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การจัดการ ISO (ISO Management) › ความพึงพอใจลูกค้า (Customer Satisfaction) › แบบสอบถามความพึงพอใจ (Satisfaction Questionnaire)</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การจัดการ ISO (ISO Management) › ความพึงพอใจลูกค้า (Customer Satisfaction) › รายงานรายงวด (Periodic Report)</span></li>
   </ul>
 
   <h4>ขั้นตอน</h4>
   <ol class="steps">
     <li><span class="stitle">สร้างแบบสอบถาม</span> — เลือกลูกค้า, วิธีการ (แบบสอบถาม/สัมภาษณ์/ประชุม/ออนไลน์), ระยะเวลา (เช่น Q1/2569) (รหัสอัตโนมัติ <code>CSAT/ปี/เลขรัน</code>)</li>
-    <li><span class="stitle">กรอกรายการประเมิน</span> — เพิ่มหัวข้อพร้อมกลุ่ม (คุณภาพ/จัดส่ง/ราคา/บริการ/การสื่อสาร/สนับสนุน/เอกสาร) และคะแนนเต็ม/คะแนนที่ได้ → ระบบคำนวณ <span class="pill">คะแนนรวม</span> เป็นสเกล 5</li>
+    <li><span class="stitle">กรอกรายการประเมิน</span> — เพิ่มหัวข้อพร้อมกลุ่ม (คุณภาพ/จัดส่ง/ราคา/บริการ/การสื่อสาร/สนับสนุน/เอกสาร) และคะแนนเต็ม/คะแนนที่ได้ → ระบบคำนวณ <span class="pill">คะแนนรวม (Total Score)</span> เป็นสเกล 5</li>
     <li><span class="stitle">ส่งและรับผล</span> — กด “ส่งแล้ว” เมื่อส่ง และ “ตอบกลับแล้ว” เมื่อได้รับคำตอบ พร้อมบันทึกข้อเสนอแนะเชิงบวก/ข้อเสนอแนะปรับปรุง/เรื่องร้องเรียน</li>
     <li><span class="stitle">ปิดและทำรายงานรายงวด</span> — กด “ปิด” แล้วสร้าง “รายงานรายงวด” เลือกช่วงวันที่ → ระบบคำนวณจำนวนแบบสอบถามและคะแนนเฉลี่ย</li>
   </ol>
@@ -435,7 +437,7 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">ISO Management › การจัดการ ISO › การทบทวนระบบจัดการ › รายการการทบทวน</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › การจัดการ ISO (ISO Management) › การทบทวนระบบจัดการ (Management Review) › รายการการทบทวน (Review Line)</span></li>
   </ul>
 
   <h4>ขั้นตอน</h4>
@@ -474,8 +476,8 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">ISO Management › ควบคุมเอกสาร › ใบคำขอ DAR</span> (มุมมอง List / Kanban / Form)</li>
-    <li><span class="path">ISO Management › ควบคุมเอกสาร › รายงานสรุป DAR</span> — Pivot/Graph/List โดยจัดกลุ่มตามสถานะและประเภท</li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › ควบคุมเอกสาร (Document Control) › ใบคำขอ DAR (DAR Request)</span> (มุมมอง List / Kanban / Form)</li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › ควบคุมเอกสาร (Document Control) › รายงานสรุป DAR (DAR Summary Report)</span> — Pivot/Graph/List โดยจัดกลุ่มตามสถานะและประเภท</li>
   </ul>
 
   <h4>รหัสและประเภทคำขอ</h4>
@@ -499,9 +501,9 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
   <ol class="steps">
     <li><span class="stitle">สร้างใบ DAR</span> — เลือกประเภทคำขอ, เอกสารอ้างอิง (ถ้าจำเป็น), ประเภทเอกสาร, แผนก, มาตรฐาน ISO และกรอกเหตุผล/รายละเอียด</li>
     <li><span class="stitle">ระบุรายละเอียดเพิ่มเติม</span> — เพิ่ม “รายการเปลี่ยนแปลง” (หัวข้อที่เปลี่ยน, ค่าเดิม, ค่าใหม่, ผลกระทบ) และ “ทะเบียนสำเนา” ตามความเหมาะสม</li>
-    <li><span class="stitle">กำหนดผู้อนุมัติและส่งตรวจทาน</span> — เลือกผู้ตรวจทาน, ผู้อนุมัติ, ผู้อนุมัติสุดท้าย แล้วกด <span class="badge b-blue">ส่งตรวจทาน</span></li>
+    <li><span class="stitle">กำหนดผู้อนุมัติและส่งตรวจทาน</span> — เลือกผู้ตรวจทาน, ผู้อนุมัติ, ผู้อนุมัติสุดท้าย แล้วกด <span class="badge b-blue">ส่งตรวจทาน (Send for Review)</span></li>
     <li><span class="stitle">อนุมัติ 4 ชั้น</span> — ตรวจทานผ่าน → อนุมัติ → อนุมัติสุดท้าย (ปฏิเสธได้ในทุกขั้นและส่งกลับ)</li>
-    <li><span class="stitle">ทำผลและปิดใบ</span> — เมื่ออนุมัติสุดท้าย ระบบทำ “ผลอัตโนมัติ” ต่อเอกสารต้นทางครั้งเดียว (idempotent) จากนั้นกด <span class="badge b-blue">ปิดใบ</span></li>
+    <li><span class="stitle">ทำผลและปิดใบ</span> — เมื่ออนุมัติสุดท้าย ระบบทำ “ผลอัตโนมัติ” ต่อเอกสารต้นทางครั้งเดียว (idempotent) จากนั้นกด <span class="badge b-blue">ปิดใบ (Close Document)</span></li>
   </ol>
 
   <h4>สถานะ</h4>
@@ -545,9 +547,9 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">ISO Management › แผนงาน ISO ประจำปี › แผนงานประจำปี</span> — สร้าง/อนุมัติ/ปิดแผน และดูตารางทั้งปีของแผนนั้น</li>
-    <li><span class="path">ISO Management › แผนงาน ISO ประจำปี › ตารางแผนงานทั้งปี</span> — ตารางเมทริกซ์ 12 เดือนรวมทุกแผน</li>
-    <li><span class="path">ISO Management › ตั้งค่า › ประเภทกิจกรรมแผนงาน ISO</span> — ทะเบียนรายการกิจกรรม ISO มาตรฐาน (แก้ไข/เพิ่ม/ปิดใช้งานได้)</li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › แผนงาน ISO ประจำปี (Annual ISO Plan) › แผนงานประจำปี (Annual Plan)</span> — สร้าง/อนุมัติ/ปิดแผน และดูตารางทั้งปีของแผนนั้น</li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › แผนงาน ISO ประจำปี (Annual ISO Plan) › ตารางแผนงานทั้งปี (Annual Plan Table)</span> — ตารางเมทริกซ์ 12 เดือนรวมทุกแผน</li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › ตั้งค่า (Settings) › ประเภทกิจกรรมแผนงาน ISO (ISO Plan Activity Type)</span> — ทะเบียนรายการกิจกรรม ISO มาตรฐาน (แก้ไข/เพิ่ม/ปิดใช้งานได้)</li>
   </ul>
 
   <h4>โครงสร้างข้อมูล</h4>
@@ -572,27 +574,27 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
       <tr><td>ทบทวนเอกสาร (Document Review)</td><td><code>DOC_REVIEW</code></td><td>รายปี</td></tr>
     </tbody>
   </table>
-  <p>ความถี่ที่เลือกได้: <span class="badge b-gray">รายเดือน</span> <span class="badge b-gray">รายไตรมาส</span> <span class="badge b-gray">ครึ่งปี</span> <span class="badge b-gray">รายปี</span> <span class="badge b-gray">ตามความจำเป็น</span></p>
+  <p>ความถี่ที่เลือกได้: <span class="badge b-gray">รายเดือน (Monthly)</span> <span class="badge b-gray">รายไตรมาส (Quarterly)</span> <span class="badge b-gray">ครึ่งปี (Semi-Annual)</span> <span class="badge b-gray">รายปี (Annual)</span> <span class="badge b-gray">ตามความจำเป็น (As Needed)</span></p>
 
   <h4>วิธีอ่าน “ตารางแผนงาน ISO ทั้งปี”</h4>
   <p>คอลัมน์ ม.ค.–ธ.ค. ของแต่ละกิจกรรมจะแสดง <strong>สถานะของเดือนนั้น</strong> โดยระบบรวมจาก “กำหนดการรายเดือน” ให้อัตโนมัติ (ถ้าเดือนนั้นมีหลายรายการ จะแสดงสถานะที่ “ด่วนที่สุด”)</p>
   <table>
     <thead><tr><th>สถานะในช่องเดือน</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="badge b-gray">วางแผน</span></td><td>มีกำหนดการในเดือนนั้น แต่ยังไม่เริ่มและยังไม่ถึงกำหนด</td></tr>
-      <tr><td><span class="badge b-blue">กำลังทำ</span></td><td>กำหนดการถูกตั้งเป็น “กำลังทำ”</td></tr>
-      <tr><td><span class="badge b-green">เสร็จ</span></td><td>กำหนดการเสร็จสิ้นแล้ว (บันทึกวันที่เสร็จ)</td></tr>
-      <tr><td><span class="badge b-red">เลยกำหนด</span></td><td>เลยวันที่ตามแผนแล้วและยังไม่เสร็จ</td></tr>
+      <tr><td><span class="badge b-gray">วางแผน (Plan)</span></td><td>มีกำหนดการในเดือนนั้น แต่ยังไม่เริ่มและยังไม่ถึงกำหนด</td></tr>
+      <tr><td><span class="badge b-blue">กำลังทำ (In Progress)</span></td><td>กำหนดการถูกตั้งเป็น “กำลังทำ”</td></tr>
+      <tr><td><span class="badge b-green">เสร็จ (Done)</span></td><td>กำหนดการเสร็จสิ้นแล้ว (บันทึกวันที่เสร็จ)</td></tr>
+      <tr><td><span class="badge b-red">เลยกำหนด (Overdue)</span></td><td>เลยวันที่ตามแผนแล้วและยังไม่เสร็จ</td></tr>
     </tbody>
   </table>
 
   <h4>ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
     <li><span class="stitle">สร้างแผนงาน</span> — ที่เมนู “แผนงานประจำปี” กด “สร้าง”, ระบุชื่อแผน, ปี, มาตรฐาน ISO และผู้รับผิดชอบ (สถานะเริ่มต้น = ร่าง)</li>
-    <li><span class="stitle">เพิ่มกิจกรรมตามแผน</span> — ในแท็บ “ตารางแผนงานทั้งปี” เพิ่มแถวกิจกรรม เลือก <span class="pill">ประเภทกิจกรรม</span> (ระบบเติมชื่อ/ความถี่ให้), ผู้รับผิดชอบ และแผนก</li>
-    <li><span class="stitle">ตั้งกำหนดการรายเดือน</span> — เปิดกิจกรรมแต่ละแถว แล้วเพิ่ม “กำหนดการรายเดือน” ระบุ <span class="pill">เดือน</span>, <span class="pill">วันที่ตามแผน</span>, ผู้รับผิดชอบ และสถานะ</li>
-    <li><span class="stitle">อนุมัติและติดตาม</span> — กด <span class="badge b-green">อนุมัติ</span> ให้แผนมีผล แล้วติดตามผ่าน “ดูตารางทั้งปี”; เมื่อกิจกรรมเริ่ม/เสร็จกดปุ่มบนกำหนดการ</li>
-    <li><span class="stitle">ปิดแผน</span> — เมื่อครบทั้งปี/ครบทุกกิจกรรม กด <span class="badge b-blue">ปิด</span></li>
+    <li><span class="stitle">เพิ่มกิจกรรมตามแผน</span> — ในแท็บ “ตารางแผนงานทั้งปี” เพิ่มแถวกิจกรรม เลือก <span class="pill">ประเภทกิจกรรม (Activity Type)</span> (ระบบเติมชื่อ/ความถี่ให้), ผู้รับผิดชอบ และแผนก</li>
+    <li><span class="stitle">ตั้งกำหนดการรายเดือน</span> — เปิดกิจกรรมแต่ละแถว แล้วเพิ่ม “กำหนดการรายเดือน” ระบุ <span class="pill">เดือน (Month)</span>, <span class="pill">วันที่ตามแผน (Planned Date)</span>, ผู้รับผิดชอบ และสถานะ</li>
+    <li><span class="stitle">อนุมัติและติดตาม</span> — กด <span class="badge b-green">อนุมัติ (Approve)</span> ให้แผนมีผล แล้วติดตามผ่าน “ดูตารางทั้งปี”; เมื่อกิจกรรมเริ่ม/เสร็จกดปุ่มบนกำหนดการ</li>
+    <li><span class="stitle">ปิดแผน</span> — เมื่อครบทั้งปี/ครบทุกกิจกรรม กด <span class="badge b-blue">ปิด (Close)</span></li>
   </ol>
 
   <h4>ปุ่มสำคัญ</h4>
@@ -608,9 +610,9 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
 
   <h4>ฟิลด์สำคัญ</h4>
   <ul>
-    <li><span class="pill">ปี</span> — ต้องอยู่ระหว่าง 2000–2100 และ <span class="pill">แจ้งล่วงหน้า (วัน)</span> ใส่ได้หลายค่าคั่นด้วยจุลภาค (ค่าเริ่มต้น <code>30,15,7</code>)</li>
-    <li><span class="pill">วันที่ตามแผน</span> (บนกำหนดการรายเดือน) — เป็นตัวขับการคิด “เลยกำหนด” และการแจ้งเตือน</li>
-    <li><span class="pill">ตัวกรอง “เลยกำหนด”</span> ในหน้ามุมมองรายการ — แสดงเฉพาะกิจกรรมที่มีกำหนดการเลยกำหนด</li>
+    <li><span class="pill">ปี (Year)</span> — ต้องอยู่ระหว่าง 2000–2100 และ <span class="pill">แจ้งล่วงหน้า (วัน) (Advance Notice)</span> ใส่ได้หลายค่าคั่นด้วยจุลภาค (ค่าเริ่มต้น <code>30,15,7</code>)</li>
+    <li><span class="pill">วันที่ตามแผน (Planned Date)</span> (บนกำหนดการรายเดือน) — เป็นตัวขับการคิด “เลยกำหนด” และการแจ้งเตือน</li>
+    <li><span class="pill">ตัวกรอง “เลยกำหนด” (Overdue Filter)</span> ในหน้ามุมมองรายการ — แสดงเฉพาะกิจกรรมที่มีกำหนดการเลยกำหนด</li>
   </ul>
 
   <div class="callout note">
@@ -622,8 +624,104 @@ sub=ISO 9001 ระบบคุณภาพ — เอกสารควบค�
   </div>
 
   <div class="callout tip">
-    <strong>มุมมองภาพรวมทั้งปี:</strong> ใช้เมนู <span class="path">ISO Management › แผนงาน ISO ประจำปี › ตารางแผนงานทั้งปี</span>
+    <strong>มุมมองภาพรวมทั้งปี:</strong> ใช้เมนู <span class="path">การจัดการ ISO (ISO Management) › แผนงาน ISO ประจำปี (Annual ISO Plan) › ตารางแผนงานทั้งปี (Annual Plan Table)</span>
     เพื่อดูทุกแผนพร้อมกัน และจัดกลุ่มตาม แผนงาน / ปี / แผนก ได้จากตัวกรอง “จัดกลุ่ม”
+  </div>
+
+  <hr>
+
+  <!-- ============================================================ -->
+  <h3 class="mod" id="iso-12"><span class="mtag">od19_iso_print_control</span> ควบคุมการพิมพ์และแจกจ่ายสำเนา (Print &amp; Distribution Control)</h3>
+  <p>
+    โมดูลนี้ควบคุม <strong>การพิมพ์และการแจกจ่าย “สำเนาควบคุม” ของเอกสาร ISO</strong> ให้ตรวจสอบย้อนกลับได้ —
+    ขออนุมัติพิมพ์, ออกเลขกำกับสำเนา (Controlled / Uncontrolled), บันทึกผู้รับ-ผู้ถือสำเนา และติดตามการคืน/ทำลาย
+    เอกสารเก่าเมื่อมีการแก้ไข Revision ใหม่
+  </p>
+
+  <h4>เมนู</h4>
+  <ul>
+    <li><span class="path">การจัดการ ISO (ISO Management) › ควบคุมเอกสาร (Document Control) › รายงานการพิมพ์ (Print Report) › ทะเบียนพิมพ์ (Print Register)</span> — ใบขออนุมัติพิมพ์เอกสาร</li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › ควบคุมเอกสาร (Document Control) › รายงานการพิมพ์ (Print Report) › ทะเบียนแจกจ่าย (Distribution Register)</span> — รายการแจกจ่ายสำเนา</li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › ควบคุมเอกสาร (Document Control) › รายงานการพิมพ์ (Print Report) › สำเนาค้างคืน (Outstanding Copy)</span> — สำเนาที่ต้องติดตามคืน</li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › ตั้งค่า ISO Print (ISO Print Settings) › ลำดับ (Sequences)</span> — รหัสเลขกำกับสำเนา</li>
+  </ul>
+
+  <h4>สถานะเอกสาร</h4>
+  <ul>
+    <li><strong>ใบขอพิมพ์ (Request):</strong> <span class="badge b-gray">ร่าง (Draft)</span> → <span class="badge b-blue">รอตรวจ (Pending Review)</span> → <span class="badge b-green">อนุมัติ (Approve)</span> → <span class="badge b-blue">พิมพ์แล้ว (Printed)</span> · ยกเลิกได้ (<span class="badge b-red">ยกเลิก (Cancelled)</span>)</li>
+    <li><strong>สำเนา (Copy):</strong> <span class="badge b-blue">จองไว้ (Reserved)</span> → <span class="badge b-blue">จ่ายแล้ว (Paid)</span> → <span class="badge b-green">คืนแล้ว (Returned)</span> / <span class="badge b-amber">เปลี่ยนสำเนา (Replace Copy)</span> / <span class="badge b-red">ทำลายแล้ว (Destroyed)</span> / <span class="badge b-red">สูญหาย (Lost)</span></li>
+    <li><strong>ทะเบียนแจกจ่าย (Distribution List):</strong> <span class="badge b-gray">ร่าง (Draft)</span> → <span class="badge b-green">ใช้งาน (Active)</span> / <span class="badge b-gray">ถูกแทนที่ (Superseded)</span></li>
+  </ul>
+
+  <h4>ประเภทการขอพิมพ์</h4>
+  <p>
+    <span class="pill">พิมพ์ใหม่ (New Print)</span> · <span class="pill">พิมพ์ซ้ำ (Reprint)</span> ·
+    <span class="pill">เปลี่ยนตาม Revision (Replace Revision)</span>
+  </p>
+
+  <h4>ขั้นตอนการใช้งาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">ขออนุมัติพิมพ์</span> สร้างใบขอพิมพ์ เลือก <span class="pill">เอกสาร ISO (ISO Document)</span>, Revision และระบุ <span class="pill">จำนวนสำเนา (Number of Copies)</span> + <span class="pill">ประเภทสำเนา (ควบคุม/ไม่ควบคุม) (Copy Type)</span></li>
+    <li><span class="stitle">อนุมัติ</span> ผู้ควบคุมเอกสาร (DCC) ตรวจและกดอนุมัติ ระบบจะออกเลขกำกับสำเนา (เช่น <code>PRN{yy}-{NNN}</code>)</li>
+    <li><span class="stitle">จ่ายสำเนา</span> ใช้วิซาร์ด “จ่าย/คืน/เปลี่ยนสำเนา” ระบุผู้รับสำเนาแต่ละฉบับ</li>
+    <li><span class="stitle">ติดตามคืน</span> สำเนาที่ต้องคืนจะปรากฏใน “สำเนาค้างคืน” และมีงานประจำ (cron) รายวันเตือนเมื่อเกินกำหนดคืน</li>
+    <li><span class="stitle">จัดการเมื่อแก้ Revision</span> เมื่อเอกสารออก Revision ใหม่ ระบบตั้งสำเนาเก่าเป็น <b>ถูกแทนที่</b> และสร้างใบขอพิมพ์แบบ “เปลี่ยนตาม Revision” ให้อัตโนมัติ</li>
+  </ol>
+
+  <h4>สิทธิ์การใช้งาน</h4>
+  <table>
+    <thead><tr><th>กลุ่ม</th><th>สิทธิ์</th></tr></thead>
+    <tbody>
+      <tr><td>ผู้ใช้พิมพ์ (Print User)</td><td>สร้าง/ดูใบขอพิมพ์ของตัวเอง</td></tr>
+      <tr><td>ผู้ควบคุมเอกสาร (DCC / Print Controller)</td><td>อนุมัติ จ่าย คืน และเปลี่ยนสำเนา</td></tr>
+      <tr><td>ผู้จัดการ (Print Manager)</td><td>ดูแลตั้งค่าและทะเบียนทั้งหมด</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout note">
+    <strong>เอกสารพิมพ์และ QR:</strong> โมดูลมีรายงาน “ตราประทับสำเนา + QR” สำหรับติดบนสำเนาควบคุม เพื่อให้สแกนตรวจสอบที่มาได้ รวมถึงรายงานทะเบียนพิมพ์/แจกจ่าย/สำเนาค้างคืน-สูญหาย
+  </div>
+
+  <!-- ============================================================ -->
+  <h3 class="mod" id="iso-13"><span class="mtag">od19_iso_reporting</span> รายงานและแดชบอร์ด ISO (ISO Reporting)</h3>
+  <p>
+    โมดูลนี้รวม <strong>มุมมองรายงานและแดชบอร์ดสำหรับงาน ISO</strong> ไว้ที่เดียว —
+    ดูงานค้างรออนุมัติ, คำขอที่กำลังดำเนินการ, เอกสารขึ้นทะเบียน, ประวัติการแก้ไข, ทะเบียนแจกจ่าย และทะเบียนการพิมพ์
+    พร้อม <strong>แดชบอร์ด ISO Control Board</strong> ที่สรุป KPI และจุดที่ต้องเฝ้าระวัง
+  </p>
+
+  <h4>เมนูรายงาน (ภายใต้ ISO Management)</h4>
+  <ul>
+    <li><span class="path">การจัดการ ISO (ISO Management) › แดชบอร์ด ISO (ISO Dashboard)</span> — ISO Control Board</li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › รายงาน ISO (ISO Report) › งานค้างรออนุมัติ (Jobs Pending Approval)</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › รายงาน ISO (ISO Report) › คำขอที่ใช้งานอยู่ (Active Requests)</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › รายงาน ISO (ISO Report) › เอกสารขึ้นทะเบียน (Registered Document)</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › รายงาน ISO (ISO Report) › เอกสาร ISO ทั้งหมด (All ISO Documents)</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › รายงาน ISO (ISO Report) › ทะเบียนเอกสารควบคุม (Controlled Document Register)</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › รายงาน ISO (ISO Report) › รายงานประวัติการแก้ไข (Revision History Report)</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › รายงาน ISO (ISO Report) › รายงานทะเบียนแจกจ่าย (Distribution Register Report)</span></li>
+    <li><span class="path">การจัดการ ISO (ISO Management) › รายงาน ISO (ISO Report) › ทะเบียนการพิมพ์ (Print Register)</span></li>
+  </ul>
+
+  <h4>แดชบอร์ด ISO Control Board</h4>
+  <table>
+    <thead><tr><th>โซน</th><th>เนื้อหา</th></tr></thead>
+    <tbody>
+      <tr><td>KPI Zone (4)</td><td>ตัวชี้วัดหลักของงานควบคุมเอกสารและงานค้าง</td></tr>
+      <tr><td>Alert Zone (3)</td><td>รายการที่ต้องเฝ้าระวัง (เกินกำหนด/รออนุมัติ)</td></tr>
+      <tr><td>Trend Zone (2 กราฟ)</td><td>แนวโน้มตามช่วงเวลา</td></tr>
+      <tr><td>Detail Zone (2 รายการ)</td><td>รายละเอียดเชิงลึกประกอบการตัดสินใจ</td></tr>
+    </tbody>
+  </table>
+
+  <h4>การติดตาม SLA ของ DAR</h4>
+  <p>
+    โมดูลนี้ขยายใบคำขอ DAR (<code>od19.iso.dar</code>) เพิ่มฟิลด์ <span class="pill">sla_due_date</span> =
+    วันที่สร้าง + จำนวนวัน SLA ซึ่งใช้ในการเตือนคำขอที่ใกล้/เกินกำหนด เพื่อให้การแก้ไขเอกสารเสร็จตามเวลา
+  </p>
+
+  <div class="callout tip">
+    <strong>ใช้งานร่วมกับส่วนอื่น:</strong> รายงาน “ทะเบียนแจกจ่าย/ทะเบียนการพิมพ์” มาจากโมดูลควบคุมการพิมพ์ด้านบน (iso-12) — จึงเห็นข้อมูลครบในมุมเดียว
   </div>
 
   <hr>

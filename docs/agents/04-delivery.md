@@ -11,7 +11,7 @@
 | Stage | ปลายทาง | เงื่อนไขเริ่ม | เงื่อนไขเลื่อนไป stage ถัดไป |
 |---|---|---|---|
 | **S1** | `odoo19_pdev` (+ commit) | แก้/สร้างโมดูล + Test ผ่าน | ทันที (อัตโนมัติ) |
-| **S2** | `odoo19_puat` (+ push) | ติดตั้ง pdev สำเร็จ | **+24 ชม.** ไม่มีคำสั่ง/ผลตรวจ |
+| **S2** | `odoo19_puat` + `odoo19_hist` (+ push) | ติดตั้ง pdev สำเร็จ | **+24 ชม.** ไม่มีคำสั่ง/ผลตรวจ |
 | **S3** | PR → `19.0` | push สำเร็จ | **+24 ชม.** ไม่มีคำสั่ง → สร้าง PR แล้ว **รออนุมัติ merge** |
 | **S4** | Cleanup | merge เข้า `19.0` แล้ว | **+7 วัน** + ไฟล์ตรงกันทุกไบต์ |
 
@@ -42,14 +42,16 @@
 
 ก่อนเขียนต้องถือ lease `db:odoo19_pdev` และ `instance:8070` เสมอ และปล่อยทั้งคู่ทันทีเมื่อจบ (`try/finally`)
 
-## 3. S2 — `odoo19_puat` + push (time-box 24 ชม.)
+## 3. S2 — `odoo19_puat` + `odoo19_hist` + push (time-box 24 ชม.)
 
 - เมื่อติดตั้ง pdev สำเร็จ บันทึก `pdev_at` แล้วเริ่มจับเวลา **24 ชั่วโมง**
 - ถ้าผ่านไป **24 ชม. โดยไม่มีคำสั่ง/ผลตรวจ** → **ถือว่าผ่าน** ให้ agent:
   1. ถือ lease `db:odoo19_puat` → **ติดตั้ง (`-i`) / อัปเดต (`-u`) ลง `odoo19_puat`** (เฉพาะโมดูลที่แตะ) → ปล่อย lease
-  2. **restart `odoo19_puat` หากจำเป็น**
-  3. **`push`** branch งานของตัวเองขึ้น remote (`feature/*`, `codex/*`, `trae/*`)
-  4. บันทึก `puat_at` + `pushed_at` + commit SHA ลง ledger
+  2. ถือ lease `db:odoo19_hist` → **ติดตั้ง (`-i`) / อัปเดต (`-u`) ลง `odoo19_hist`** (เฉพาะโมดูลที่แตะ) → ปล่อย lease
+     > **เงื่อนไข**: ทุกงานที่ผ่าน S2 ต้องติดตั้งลง `odoo19_hist` ด้วยเสมอ เพื่อให้ DB จำลองประวัติศาสตร์รันโค้ดเวอร์ชันล่าสุดตรงกับ puat (ยกเว้นงานที่ผู้ใช้ระบุให้ข้าม)
+  3. **restart `odoo19_puat` / `odoo19_hist` หากจำเป็น**
+  4. **`push`** branch งานของตัวเองขึ้น remote (`feature/*`, `codex/*`, `trae/*`)
+  5. บันทึก `puat_at` + `hist_at` + `pushed_at` + commit SHA ลง ledger
 
 ## 4. S3 — PR → `19.0` (time-box 24 ชม. + รออนุมัติ merge)
 
@@ -73,6 +75,7 @@
       "commit": "<sha>",
       "pdev_at": "2026-11-20T10:00:00+07:00",
       "puat_at": null,
+      "hist_at": null,
       "pushed_at": null,
       "pr_url": null,
       "pr_at": null,

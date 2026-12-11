@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_service_level_user,service.level.user,model_service_level,base.group_user,1,0,0,0
+access_service_level_support,service.level.support,model_service_level,od19_service_site.group_service_support,1,1,1,0
+access_service_level_technician,service.level.technician,model_service_level,od19_service_site.group_service_technician,1,0,0,0
+access_service_level_manager,service.level.manager,model_service_level,od19_service_site.group_service_manager,1,1,1,1

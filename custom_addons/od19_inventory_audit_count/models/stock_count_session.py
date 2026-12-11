@@ -5,6 +5,7 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 class StockCountSession(models.Model):
     _name = "od19.stock.count.session"
     _description = "OD19 Stock Count Session"
+    _inherit = ["od19.validation.mixin"]
 
     name = fields.Char(required=True)
     location_id = fields.Many2one("stock.location", required=True)
@@ -37,16 +38,39 @@ class StockCountSession(models.Model):
                 session.line_ids.filtered(lambda l: l.variance_qty)
             )
 
+    def _od19_gate_specs(self):
+        """Required data per workflow stage with Where / How-to-fix.
+
+        Server-side gate spec for the stock count workflow (OD19 Validation &
+        Feedback Standard §8, Tier-2). A session may only be marked as counted
+        once it actually holds count lines; the message answers *What is
+        wrong?*, *Where?* and *What should the user do?*.
+        """
+        return {
+            "counted": (
+                ["line_ids"],
+                {"line_ids": _("Count Lines")},
+                {"line_ids": _("add at least one count line")},
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        """Block the stage change while any required field is missing."""
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required, action_label, section_map=section_map, fix_map=fix_map,
+        )
+
     def action_mark_counted(self):
         for session in self:
             if session.state != "scheduled":
                 raise UserError(
                     _("Only scheduled count sessions can be marked as counted.")
                 )
-            if not session.line_ids:
-                raise UserError(
-                    _("Please add at least one count line before marking as counted.")
-                )
+            session._od19_gate(
+                "counted", _("mark this count session as counted")
+            )
             session.state = "counted"
 
     def action_submit_for_approval(self):

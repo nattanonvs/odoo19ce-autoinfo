@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ===================== ขอบเขตการค้นหา ===================== -->
+
+    <record id="view_od19_taskbar_search_scope_form" model="ir.ui.view">
+        <field name="name">od19.taskbar.search.scope.form</field>
+        <field name="model">od19.taskbar.search.scope</field>
+        <field name="arch" type="xml">
+            <form string="ขอบเขตการค้นหา">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="เช่น การขาย"/>
+                            <field name="app_xmlid"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="ประเภทข้อมูล" name="lines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="label" placeholder="เช่น ลูกค้า"/>
+                                    <field name="model_id" options="{'limit': 20}"/>
+                                    <field name="search_fields" placeholder="name,ref"/>
+                                    <field name="display_field" placeholder="name"/>
+                                    <field name="meta_field" placeholder="partner_id"/>
+                                    <field name="limit"/>
+                                    <field name="color" widget="color"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_od19_taskbar_search_scope_list" model="ir.ui.view">
+        <field name="name">od19.taskbar.search.scope.list</field>
+        <field name="model">od19.taskbar.search.scope</field>
+        <field name="arch" type="xml">
+            <list string="ขอบเขตการค้นหา">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="app_xmlid"/>
+                <field name="line_ids"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_od19_taskbar_search_scope" model="ir.actions.act_window">
+        <field name="name">ขอบเขตการค้นหาแถบแอป</field>
+        <field name="res_model">od19.taskbar.search.scope</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                กำหนดว่าช่องค้นหาบนแถบแอปจะค้นข้อมูลอะไรได้บ้างในแต่ละเมนู
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_od19_taskbar_search_scope"
+        name="ขอบเขตการค้นหาแถบแอป"
+        parent="base.menu_custom"
+        action="action_od19_taskbar_search_scope"
+        sequence="95"/>
+
+</odoo>

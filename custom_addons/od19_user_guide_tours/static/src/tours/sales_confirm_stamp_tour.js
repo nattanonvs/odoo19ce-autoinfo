@@ -19,32 +19,33 @@ registry.category("web_tour.tours").add("od19_sales_confirm_stamp_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "sale.sale_menu_root",
-            markup(_t("มาเรียนรู้ตราประทับ <b>CONFIRMED</b> บนใบเสนอราคากัน"))
+            markup(_t("Let's learn about the <b>CONFIRMED</b> stamp on quotations."))
         ),
 
         {
             trigger: navSection("Orders"),
-            content: markup(_t("เปิดเมนู <b>Orders</b>")),
+            content: markup(_t("Open the <b>Orders</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Quotations"),
-            content: markup(_t("เปิดรายการ <b>Quotations</b>")),
+            content: markup(_t("Open <b>Quotations</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         waitForAction("Quotations"),
         {
             trigger: ".o_list_renderer .o_data_row:first .o_data_cell:first",
-            content: markup(_t("คลิกเปิดใบเสนอราคาหนึ่งใบ")),
+            content: markup(_t("Click to open a quotation.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_notebook .nav-link:contains('Stamp')",
             content: markup(_t(
-                "เปิดแท็บ <b>Stamp</b> ที่อยู่ท้ายฟอร์ม กลุ่ม <b>Confirmed Stamp</b> เก็บข้อมูลที่ใช้พิมพ์ตรา"
+                "Open the <b>Stamp</b> tab at the bottom of the form. The <b>Confirmed Stamp</b> " +
+                "group holds the data used to print the stamp."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -52,8 +53,8 @@ registry.category("web_tour.tours").add("od19_sales_confirm_stamp_tour", {
         {
             trigger: ".o_field_widget[name='stamp_date']",
             content: markup(_t(
-                "<b>Stamp Date</b> คือตัวเปิด/ปิดตราประทับ — ถ้าวันที่ว่าง ตรา " +
-                "<b>CONFIRMED</b> จะไม่ขึ้นบนเอกสารที่พิมพ์"
+                "<b>Stamp Date</b> is the on/off switch for the stamp — if the date is empty, the " +
+                "<b>CONFIRMED</b> stamp is not shown on the printed document."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -61,9 +62,9 @@ registry.category("web_tour.tours").add("od19_sales_confirm_stamp_tour", {
         {
             trigger: ".o_field_widget[name='stamp_code']",
             content: markup(_t(
-                "<b>Stamp Code</b> คือรหัสที่โชว์ในช่อง CODE ของตรา (เช่นรหัสโครงการ) " +
-                "ส่วน <b>DELIVERY ON</b> ใช้ Commitment Date, <b>JOB</b> ใช้เลข Job ของ Project " +
-                "และ <b>SIGN</b> ใช้ผู้ที่กดยืนยันออเดอร์"
+                "<b>Stamp Code</b> is the code shown in the CODE field of the stamp (e.g. the project code). " +
+                "<b>DELIVERY ON</b> uses the Commitment Date, <b>JOB</b> uses the Project Job number, " +
+                "and <b>SIGN</b> uses the user who confirmed the order."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -71,9 +72,9 @@ registry.category("web_tour.tours").add("od19_sales_confirm_stamp_tour", {
         {
             trigger: ".o_control_panel .o_cp_action_menus",
             content: markup(_t(
-                "เมื่อออเดอร์ถูก <b>ยืนยัน</b> และ Stamp Date ถูกกรอกแล้ว ให้ใช้เมนู <b>Print</b> " +
-                "เลือก <b>Quotation / Order (with Stamp)</b> เพื่อพิมพ์ใบเสนอราคาที่มีตราแดง " +
-                "<b>CONFIRMED</b> ต่อท้าย"
+                "Once the order is <b>confirmed</b> and Stamp Date is filled in, use the <b>Print</b> menu " +
+                "and pick <b>Quotation / Order (with Stamp)</b> to print a quotation bearing the red " +
+                "<b>CONFIRMED</b> stamp."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -84,8 +85,8 @@ registry.category("web_tour.tours").add("od19_sales_confirm_stamp_tour", {
         {
             trigger: ".o_list_renderer, .o_kanban_view, .o_form_view",
             content: markup(_t(
-                "ทัวร์ Confirm Stamp เสร็จสิ้น! กรอก <b>Stamp Date</b> และ <b>Stamp Code</b> " +
-                "บนแท็บ Stamp แล้วพิมพ์ด้วย <b>Quotation / Order (with Stamp)</b> เพื่อได้ตรา CONFIRMED"
+                "Confirm Stamp tour complete! Fill in <b>Stamp Date</b> and <b>Stamp Code</b> on the " +
+                "Stamp tab, then print with <b>Quotation / Order (with Stamp)</b> to get the CONFIRMED stamp."
             )),
             run: "click",
         },

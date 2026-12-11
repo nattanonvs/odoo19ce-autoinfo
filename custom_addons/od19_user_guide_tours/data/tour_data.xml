@@ -769,7 +769,7 @@
 
     <!--
         Remaining OD19 applications / sub-menus that had no guide yet:
-        the Document Hub application (ศูนย์เอกสาร) and two sub-menus living
+        the Document Hub application and two sub-menus living
         inside other applications (ISO DAR under ISO Management, Recognition
         under Employees). Sub-menu guides stay reachable from the User Guide
         menu or /odoo?tour=<name>.
@@ -789,6 +789,12 @@
     <record id="tour_od19_recognition" model="web_tour.tour">
         <field name="name">od19_recognition_tour</field>
         <field name="sequence">268</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_delivery_instruction" model="web_tour.tour">
+        <field name="name">od19_delivery_instruction_tour</field>
+        <field name="sequence">269</field>
         <field name="url">/odoo</field>
         <field name="custom">True</field>
     </record>

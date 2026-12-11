@@ -75,6 +75,7 @@ sub=แนวคิดกลางของระบบ · การนำทา
       <tr><td>ผู้ช่วย AI และแดชบอร์ด</td><td>แชท AI, แดชบอร์ด, รายงาน Jasper</td><td>ส่วนที่ 16</td></tr>
       <tr><td>สิทธิ์และการอนุมัติ</td><td>บทบาทธุรกิจ, สิทธิ์เข้าถึง, ศูนย์อนุมัติกลาง, แจ้งเตือน</td><td>ส่วนที่ 17</td></tr>
       <tr><td>การตั้งค่าและยูทิลิตี้</td><td>ฟิลด์/ฟอนต์ไทย, เลขที่เอกสาร, การนำทาง, ร่างอัตโนมัติ</td><td>ส่วนที่ 18</td></tr>
+      <tr><td>ศูนย์บริการ (Service Center / ASC)</td><td>แพลตฟอร์มปรับแต่ง 5 มิติ (ไม่ต้องเขียนโค้ด), Designer, เทมเพลตแผนก, พอร์ทัลและ KPI, ทะเบียน TA</td><td>ส่วนที่ 19</td></tr>
     </tbody>
   </table>
 
@@ -102,11 +103,11 @@ sub=แนวคิดกลางของระบบ · การนำทา
   <table>
     <thead><tr><th>ปุ่ม/สถานะ</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="badge b-gray">Request Validation</span> / ยื่นขออนุมัติ</td><td>ส่งเอกสารเข้าสู่กระบวนการอนุมัติ (สถานะเปลี่ยนเป็น “รออนุมัติ”)</td></tr>
-      <tr><td><span class="badge b-green">Approve</span> / อนุมัติ</td><td>อนุมัติในชั้นที่ตัวเองมีสิทธิ์</td></tr>
-      <tr><td><span class="badge b-red">Refuse</span> / ไม่อนุมัติ</td><td>ปฏิเสธ พร้อมระบุเหตุผล เอกสารจะกลับสู่สถานะร่างหรือถูกยกเลิก</td></tr>
-      <tr><td><span class="badge b-amber">Forward</span> / ส่งต่อ</td><td>มอบการพิจารณาให้ผู้ใช้อื่น (เฉพาะเอกสารที่เปิดใช้ has_forward)</td></tr>
-      <tr><td><span class="badge b-blue">Reset</span> / รีเซ็ต</td><td>เริ่มกระบวนการอนุมัติใหม่</td></tr>
+      <tr><td><span class="badge b-gray">ยื่นขออนุมัติ (Request Validation)</span></td><td>ส่งเอกสารเข้าสู่กระบวนการอนุมัติ (สถานะเปลี่ยนเป็น “รออนุมัติ”)</td></tr>
+      <tr><td><span class="badge b-green">อนุมัติ (Approve)</span></td><td>อนุมัติในชั้นที่ตัวเองมีสิทธิ์</td></tr>
+      <tr><td><span class="badge b-red">ไม่อนุมัติ (Refuse)</span></td><td>ปฏิเสธ พร้อมระบุเหตุผล เอกสารจะกลับสู่สถานะร่างหรือถูกยกเลิก</td></tr>
+      <tr><td><span class="badge b-amber">ส่งต่อ (Forward)</span></td><td>มอบการพิจารณาให้ผู้ใช้อื่น (เฉพาะเอกสารที่เปิดใช้ has_forward)</td></tr>
+      <tr><td><span class="badge b-blue">รีเซ็ต (Reset)</span></td><td>เริ่มกระบวนการอนุมัติใหม่</td></tr>
     </tbody>
   </table>
   <p class="footnote">
@@ -160,13 +161,13 @@ sub=แนวคิดกลางของระบบ · การนำทา
       <tr><td><span class="badge b-green">✓</span> กล่องสีเขียว</td><td>เคล็ดลับ (tip) — แนวทางที่ช่วยให้ทำงานเร็วขึ้น</td></tr>
       <tr><td><span class="badge b-amber">!</span> กล่องสีเหลือง</td><td>ข้อควรระวัง (warning)</td></tr>
       <tr><td><span class="badge b-red">✕</span> กล่องสีแดง</td><td>ข้อห้าม/ความเสี่ยง (danger) — อาจกระทบข้อมูลหรือบัญชี</td></tr>
-      <tr><td><span class="path">เมนู › เมนูย่อย</span></td><td>เส้นทาง (path) ไปยังเมนูในระบบ</td></tr>
-      <tr><td><span class="pill">ฟิลด์</span></td><td>ชื่อฟิลด์/ค่าในหน้าจอ</td></tr>
+      <tr><td><span class="path">เมนู (Menu) › เมนูย่อย (Submenu)</span></td><td>เส้นทาง (path) ไปยังเมนูในระบบ</td></tr>
+      <tr><td><span class="pill">ฟิลด์ (Field)</span></td><td>ชื่อฟิลด์/ค่าในหน้าจอ</td></tr>
     </tbody>
   </table>
 
   <h3 class="mod" id="ov-8">แผนผังโดเมนและจำนวนโมดูล</h3>
-  <p>คู่มือเล่มนี้แบ่งเป็น 18 ส่วน ครอบคลุมโมดูล <code>od19_*</code> ทั้งหมดในระบบ:</p>
+  <p>คู่มือเล่มนี้แบ่งเป็น 19 ส่วน ครอบคลุมโมดูล <code>od19_*</code> ทั้งหมดในระบบ:</p>
   <table>
     <thead><tr><th>ส่วน</th><th>ชื่อส่วน</th><th>โมดูลอ้างอิง</th></tr></thead>
     <tbody>
@@ -188,6 +189,7 @@ sub=แนวคิดกลางของระบบ · การนำทา
       <tr><td>16</td><td>ผู้ช่วย AI และแดชบอร์ด</td><td>od19_ai_assistant · dashboard · *_jasper · reporting_jasper</td></tr>
       <tr><td>17</td><td>สิทธิ์และการอนุมัติ</td><td>od19_security_roles · role_catalog · approval_center · notification_multi_channel</td></tr>
       <tr><td>18</td><td>การตั้งค่าและยูทิลิตี้</td><td>od19_thai_* · partner_thai_fields · web_navigation · offline_draft · field_hints · ui_defaults · apps_filter · misc_features</td></tr>
+      <tr><td>19</td><td>ศูนย์บริการ (Service Center / ASC)</td><td>od19_sc_core · sc_designer · sc_ta · sc_sd · sc_iso · sc_hr · sc_finance · sc_portal · od19_ta_asset · od19_ta_service</td></tr>
     </tbody>
   </table>
 

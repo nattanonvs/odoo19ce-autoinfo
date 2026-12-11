@@ -26,7 +26,7 @@ registry.category("web_tour.tours").add("od19_document_pull_tour", {
             run: "click",
         },
         {
-            trigger: navItem("GRNI / ของรับแล้วยังไม่วางบิล"),
+            trigger: navItem("GRNI"),
             content: markup(_t(
                 "Open <b>GRNI</b> — the report of received products that the vendor has not " +
                 "billed yet."
@@ -34,7 +34,7 @@ registry.category("web_tour.tours").add("od19_document_pull_tour", {
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("GRNI (Received Not Invoiced) / ของรับแล้วยังไม่วางบิล"),
+        waitForAction("GRNI (Received Not Invoiced)"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(

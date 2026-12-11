@@ -57,7 +57,7 @@ registry.category("web_tour.tours").add("od19_hr_advance_tour", {
         {
             trigger: ".o_field_widget[name='purpose'] input",
             content: markup(_t("Describe the <b>purpose</b> of the advance.")),
-            run: "edit ค่าใช้จ่ายล่วงหน้า (Tour)",
+            run: "edit " + _t("Advance Expenses (Tour)"),
         },
         {
             trigger: ".o_field_widget[name='advance_account_id'] input",

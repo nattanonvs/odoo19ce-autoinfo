@@ -1,0 +1,49 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_sc_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_sc_portal
+#: code:addons/od19_sc_portal/models/od19_sc_portal_kpi.py:0
+msgid "Data filter domain (Python list) e.g. [('state', '=', 'done')]"
+msgstr "โดเมนกรองข้อมูล (Python list) เช่น [('state', '=', 'done')]"
+#. module: od19_sc_portal
+#: code:addons/od19_sc_portal/models/od19_sc_portal_kpi.py:0
+msgid "Field to aggregate - required when the aggregation type is not Count"
+msgstr "ฟิลด์ที่ใช้วัดค่า — ต้องระบุเมื่อชนิดการรวมไม่ใช่ Count"
+#. module: od19_sc_portal
+#: code:addons/od19_sc_portal/models/od19_sc_portal_page.py:0
+msgid "If blank = visible to all portal users"
+msgstr "ถ้าเว้นว่าง = ผู้ใช้พอร์ทัลทุกคนเห็นได้"
+#. module: od19_sc_portal
+#: code:addons/od19_sc_portal/models/od19_sc_portal_page.py:0
+msgid "Publish visible to portal users"
+msgstr "เผยแพร่ให้ผู้ใช้พอร์ทัลเห็น"
+#. module: od19_sc_portal
+#: code:addons/od19_sc_portal/models/od19_sc_portal_page.py:0
+msgid "Short description shown above the report card"
+msgstr "คำอธิบายสั้น ๆ ที่แสดงเหนือการ์ดรายงาน"
+#. module: od19_sc_portal
+#: code:addons/od19_sc_portal/models/od19_sc_portal_kpi.py:0
+msgid "Source Model e.g. maintenance.equipment, helpdesk.ticket"
+msgstr "โมเดลต้นทาง เช่น maintenance.equipment, helpdesk.ticket"
+#. module: od19_sc_portal
+#: code:addons/od19_sc_portal/models/od19_sc_portal_page.py:0
+msgid "Template designed in Service Center (provides the topic and design set)"
+msgstr "เทมเพลตที่ออกแบบไว้ใน Service Center (ให้หัวข้อและชุดดีไซน์)"
+#. module: od19_sc_portal
+#: code:addons/od19_sc_portal/models/od19_sc_portal_kpi.py:0
+msgid "Unit suffix, e.g. item, hour, %"
+msgstr "หน่วยต่อท้ายค่า เช่น รายการ, ชั่วโมง, %"

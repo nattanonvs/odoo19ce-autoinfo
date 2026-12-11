@@ -53,18 +53,18 @@ class Od19HrAdvanceClear(models.TransientModel):
         "account.journal",
         string="Journal",
         domain="[('type', 'in', ('bank', 'cash'))]",
-        help="สมุดเงินสด/ธนาคารที่รับเงินคืนจากพนักงาน (ถ้ามีการคืนเงิน)",
+        help="Cash/bank journal receiving the employee refund (if any)",
     )
     expense_ids = fields.Many2many(
         "hr.expense",
         string="Cleared Expenses",
-        help="ค่าใช้จ่ายที่พนักงานนำมาเคลียร์กับเงินทดรองที่เบิกไป",
+        help="Expense cleared by the employee against the drawn advance",
     )
     returned_amount = fields.Monetary(
         string="Returned Amount",
         currency_field="currency_id",
         default=0.0,
-        help="จำนวนเงินที่พนักงานคืนให้บริษัท",
+        help="Amount returned by the employee to the company",
     )
 
     @api.model
@@ -113,9 +113,6 @@ class Od19HrAdvanceClear(models.TransientModel):
             raise UserError(
                 _("Please select a journal for the returned cash.")
             )
-
-        if expenses:
-            expenses.write({"od19_hr_advance_id": advance.id})
 
         move = self._create_clearing_move(
             expenses, expense_total, self.returned_amount

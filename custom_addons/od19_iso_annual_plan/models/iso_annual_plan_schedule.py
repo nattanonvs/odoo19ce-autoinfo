@@ -33,46 +33,46 @@ class IsoAnnualPlanSchedule(models.Model):
 
     line_id = fields.Many2one(
         "od19.iso.annual.plan.line",
-        string="กิจกรรม",
+        string="Activity",
         required=True,
         ondelete="cascade",
     )
     plan_id = fields.Many2one(
         "od19.iso.annual.plan",
-        string="แผนงาน",
+        string="Plan",
         related="line_id.plan_id",
         store=True,
     )
     activity_type_id = fields.Many2one(
         "od19.iso.plan.activity.type",
-        string="ประเภทกิจกรรม",
+        string="Activity Type",
         related="line_id.activity_type_id",
         store=True,
     )
-    month = fields.Selection(MONTH_SELECTION, string="เดือน", required=True)
-    planned_date = fields.Date(string="วันที่ตามแผน")
+    month = fields.Selection(MONTH_SELECTION, string="Month", required=True)
+    planned_date = fields.Date(string="Planned Date")
     status = fields.Selection(
         SCHEDULE_STATUS,
-        string="สถานะ",
+        string="Status",
         default="not_started",
         required=True,
     )
     responsible_id = fields.Many2one(
         "res.users",
-        string="ผู้รับผิดชอบ",
-        help="เว้นว่างไว้เพื่อใช้ผู้รับผิดชอบของกิจกรรม/แผนงาน",
+        string="Responsible",
+        help="Leave blank to use the responsible person of the activity/plan",
     )
-    completed_date = fields.Date(string="วันที่เสร็จ")
-    note = fields.Text(string="หมายเหตุ")
+    completed_date = fields.Date(string="Completion Date")
+    note = fields.Text(string="Note")
     company_id = fields.Many2one(
         "res.company",
-        string="บริษัท",
+        string="Company",
         related="line_id.company_id",
         store=True,
     )
-    is_overdue = fields.Boolean(string="เลยกำหนด", compute="_compute_is_overdue", search="_search_is_overdue")
+    is_overdue = fields.Boolean(string="Overdue", compute="_compute_is_overdue", search="_search_is_overdue")
     display_name = fields.Char(
-        string="ชื่อแสดงผล", compute="_compute_display_name", store=True
+        string="Display Name", compute="_compute_display_name", store=True
     )
 
     @api.depends("line_id.name", "month")
@@ -192,13 +192,13 @@ class IsoAnnualPlanSchedule(models.Model):
     def _notify_due(self, threshold, days_left):
         """Create the reminder for a schedule approaching its planned date."""
         self.ensure_one()
-        tag = _("แผนงาน ISO ใกล้ถึงกำหนด (ล่วงหน้า %s วัน)") % threshold
+        tag = _("ISO plan due soon (%s days ahead)") % threshold
         summary = "%s: %s" % (tag, self.display_name)
         if self._has_open_activity(summary):
             return
         note = _(
-            "กิจกรรม '%(activity)s' (%(month)s) กำหนดดำเนินการภายใน %(days)s วัน "
-            "(วันที่ตามแผน: %(date)s) ผู้รับผิดชอบ: %(user)s"
+            "Activity '%(activity)s' (%(month)s) is due within %(days)s day(s) "
+            "(planned date: %(date)s). Responsible: %(user)s"
         ) % {
             "activity": self.line_id.name,
             "month": MONTH_THAI.get(self.month, ""),
@@ -215,13 +215,13 @@ class IsoAnnualPlanSchedule(models.Model):
     def _notify_overdue(self, overdue_days):
         """Create the reminder for a schedule that is past its planned date."""
         self.ensure_one()
-        tag = _("แผนงาน ISO เลยกำหนด")
+        tag = _("ISO plan overdue")
         summary = "%s: %s" % (tag, self.display_name)
         if self._has_open_activity(summary):
             return
         note = _(
-            "กิจกรรม '%(activity)s' (%(month)s) เลยกำหนดมาแล้ว %(days)s วัน "
-            "(วันที่ตามแผน: %(date)s) ผู้รับผิดชอบ: %(user)s"
+            "Activity '%(activity)s' (%(month)s) is %(days)s day(s) overdue "
+            "(planned date: %(date)s). Responsible: %(user)s"
         ) % {
             "activity": self.line_id.name,
             "month": MONTH_THAI.get(self.month, ""),

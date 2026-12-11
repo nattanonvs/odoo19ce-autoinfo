@@ -12,14 +12,14 @@ class StockPicking(models.Model):
     # because the OCA ``stock.picking.stock_request_ids`` is a non-stored
     # computed One2many and therefore cannot be used as a dependency trigger.
     od19_goods_issue_reason = fields.Text(
-        string="เหตุผลการเบิก / Issue Reason",
+        string="Issue Reason",
         compute="_compute_od19_goods_issue_info",
         store=True,
         readonly=False,
     )
     od19_goods_issue_department_id = fields.Many2one(
         comodel_name="hr.department",
-        string="แผนกที่ขอเบิก / Requesting Department",
+        string="Requesting Department",
         compute="_compute_od19_goods_issue_info",
         store=True,
         readonly=False,

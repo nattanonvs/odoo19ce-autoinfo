@@ -118,8 +118,8 @@ msgstr "หมายเหตุ"
 
 #. module: od19_sales_project_context
 #: model:ir.model.fields,field_description:od19_sales_project_context.field_sale_order__od19_project_id
-msgid "Linked Project"
-msgstr "โครงการ"
+msgid "Customer Project"
+msgstr "โครงการลูกค้า"
 
 #. module: od19_sales_project_context
 #: model:ir.model.fields,field_description:od19_sales_project_context.field_sale_order__od19_sale_mode
@@ -138,8 +138,8 @@ msgstr "โปรเจกต์"
 
 #. module: od19_sales_project_context
 #: model:ir.model.fields,field_description:od19_sales_project_context.field_sale_order__od19_project_owner_id
-msgid "Project Owner"
-msgstr "เจ้าของโครงการ"
+msgid "Project (end-user)"
+msgstr "โครงการ (ผู้ใช้ปลายทาง)"
 
 #. module: od19_sales_project_context
 #: model:ir.actions.act_window,name:od19_sales_project_context.action_od19_sales_project
@@ -196,3 +196,108 @@ msgstr "ไม่จัดหมวดหมู่"
 #: code:addons/od19_sales_project_context/models/sale_order_pnl_analysis.py:0
 msgid "Uncategorized amounts must be reviewed."
 msgstr "ต้องตรวจสอบรายการที่ไม่จัดหมวดหมู่"
+
+#. module: od19_sales_project_context
+#: model:ir.model,name:od19_sales_project_context.model_od19_sale_project_quick_create
+msgid "Quick Create Customer Project"
+msgstr "สร้างโครงการลูกค้าแบบรวดเร็ว"
+
+#. module: od19_sales_project_context
+#: model:ir.actions.act_window,name:od19_sales_project_context.action_od19_sale_project_quick_create
+#: model_terms:ir.ui.view,arch_db:od19_sales_project_context.view_od19_sale_project_quick_create_form
+msgid "Create Customer Project"
+msgstr "สร้างโครงการลูกค้า"
+
+#. module: od19_sales_project_context
+#: model:ir.model.fields,field_description:od19_sales_project_context.field_od19_sale_project_quick_create__name
+msgid "Project Name"
+msgstr "ชื่อโครงการ"
+
+#. module: od19_sales_project_context
+#: model:ir.model.fields,field_description:od19_sales_project_context.field_od19_sale_project_quick_create__od19_project_type
+msgid "Project Type"
+msgstr "ประเภทโครงการ"
+
+#. module: od19_sales_project_context
+#: model:ir.model.fields,field_description:od19_sales_project_context.field_od19_sale_project_quick_create__od19_project_manager_id
+msgid "Project Manager"
+msgstr "หัวหน้าโครงการ"
+
+#. module: od19_sales_project_context
+#: model:ir.model.fields,help:od19_sales_project_context.field_od19_sale_project_quick_create__od19_project_manager_id
+msgid ""
+"Set as the project manager (user_id) and added to the project's responsible "
+"persons. Defaults to yourself and can be changed."
+msgstr ""
+"กำหนดเป็นหัวหน้าโครงการ (user_id) และเพิ่มเข้าในผู้รับผิดชอบของโครงการ "
+"ค่าเริ่มต้นคือตัวคุณเอง และแก้ไขได้"
+
+#. module: od19_sales_project_context
+#: model:ir.model.fields,field_description:od19_sales_project_context.field_od19_sale_project_quick_create__partner_id
+msgid "Customer"
+msgstr "ลูกค้า"
+
+#. module: od19_sales_project_context
+#: model:ir.model.fields,field_description:od19_sales_project_context.field_od19_sale_project_quick_create__od19_sale_person_id
+msgid "Salesperson"
+msgstr "พนักงานขาย"
+
+#. module: od19_sales_project_context
+#: model:ir.model.fields,field_description:od19_sales_project_context.field_od19_sale_project_quick_create__od19_department_id
+msgid "Department"
+msgstr "แผนก"
+
+#. module: od19_sales_project_context
+#: model_terms:ir.ui.view,arch_db:od19_sales_project_context.view_od19_sale_project_quick_create_form
+msgid "Filled automatically"
+msgstr "ระบบเติมให้อัตโนมัติ"
+
+#. module: od19_sales_project_context
+#: model_terms:ir.ui.view,arch_db:od19_sales_project_context.view_od19_sale_project_quick_create_form
+msgid "Create and link to order"
+msgstr "สร้างและผูกกับใบสั่งขาย"
+
+#. module: od19_sales_project_context
+#: model_terms:ir.ui.view,arch_db:od19_sales_project_context.view_od19_sale_project_quick_create_form
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#. module: od19_sales_project_context
+#: model_terms:ir.ui.view,arch_db:od19_sales_project_context.view_od19_sale_project_quick_create_form
+msgid "e.g. ATG system installation"
+msgstr "เช่น งานติดตั้งระบบ ATG"
+
+#. module: od19_sales_project_context
+#: model_terms:ir.ui.view,arch_db:od19_sales_project_context.view_od19_sale_project_quick_create_form
+msgid ""
+"Job Number and the analytic account are generated on save and can be "
+"adjusted later on the project form."
+msgstr ""
+"เลขที่งานและบัญชีวิเคราะห์จะถูกสร้างให้อัตโนมัติเมื่อบันทึก "
+"และแก้ไขภายหลังได้ในฟอร์มโครงการ"
+
+#. module: od19_sales_project_context
+#: model_terms:ir.ui.view,arch_db:od19_sales_project_context.view_order_form_inherit_od19_project_context
+msgid "Create New Project"
+msgstr "สร้างโครงการใหม่"
+
+#. module: od19_sales_project_context
+#: model:ir.model.fields.selection,name:od19_sales_project_context.selection__od19_sale_project_quick_create__od19_project_type__sale
+msgid "Sales"
+msgstr "ขาย"
+
+#. module: od19_sales_project_context
+#: model:ir.model.fields.selection,name:od19_sales_project_context.selection__od19_sale_project_quick_create__od19_project_type__job
+msgid "Job"
+msgstr "งาน"
+
+#. module: od19_sales_project_context
+#: model:ir.model.fields.selection,name:od19_sales_project_context.selection__od19_sale_project_quick_create__od19_project_type__pm
+msgid "Preventive Maintenance"
+msgstr "งานบำรุงรักษาเชิงป้องกัน"
+
+#. module: od19_sales_project_context
+#: model:ir.model.fields.selection,name:od19_sales_project_context.selection__od19_sale_project_quick_create__od19_project_type__service
+msgid "Service"
+msgstr "บริการ"
+

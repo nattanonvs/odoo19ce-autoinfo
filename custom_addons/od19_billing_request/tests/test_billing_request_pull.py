@@ -37,18 +37,28 @@ class TestBillingRequestPull(TransactionCase):
         so.action_confirm()
         return so
 
+    def _open_wizard(self, request, **overrides):
+        vals = {
+            "res_model": "od19.billing.request",
+            "res_id": request.id,
+        }
+        vals.update(overrides)
+        return self.env["od19.document.pull.wizard"].create(vals)
+
+    def _select_source(self, wizard, source):
+        """Tick the wizard row pointing at ``source`` and rebuild lines."""
+        wizard.source_ids.filtered(
+            lambda row: row.source_model == source._name
+            and row.source_id == source.id
+        ).selected = True
+        wizard._onchange_source_ids()
+
     def test_pull_from_sale_order(self):
         so = self._confirmed_so()
         request = self.env["od19.billing.request"].create({"direction": "ar"})
         request.origin_ref = so
-        wizard = self.env["od19.document.pull.wizard"].create(
-            {
-                "res_model": "od19.billing.request",
-                "res_id": request.id,
-                "source_ref": "sale.order,%s" % so.id,
-            }
-        )
-        wizard._onchange_source_ref()
+        wizard = self._open_wizard(request)
+        self._select_source(wizard, so)
         self.assertEqual(len(wizard.line_ids), 1)
         wizard.action_pull()
         self.assertEqual(len(request.line_ids), 1)
@@ -81,14 +91,8 @@ class TestBillingRequestPull(TransactionCase):
         po.button_confirm()
         request = self.env["od19.billing.request"].create({"direction": "ap"})
         request.origin_ref = po
-        wizard = self.env["od19.document.pull.wizard"].create(
-            {
-                "res_model": "od19.billing.request",
-                "res_id": request.id,
-                "source_ref": "purchase.order,%s" % po.id,
-            }
-        )
-        wizard._onchange_source_ref()
+        wizard = self._open_wizard(request)
+        self._select_source(wizard, po)
         self.assertEqual(len(wizard.line_ids), 1)
         wizard.action_pull()
         self.assertEqual(len(request.line_ids), 1)
@@ -108,14 +112,8 @@ class TestBillingRequestPull(TransactionCase):
         so = self._confirmed_so()
         request = self.env["od19.billing.request"].create({"direction": "ar"})
         request.origin_ref = so
-        wizard = self.env["od19.document.pull.wizard"].create(
-            {
-                "res_model": "od19.billing.request",
-                "res_id": request.id,
-                "source_ref": "sale.order,%s" % so.id,
-            }
-        )
-        wizard._onchange_source_ref()
+        wizard = self._open_wizard(request)
+        self._select_source(wizard, so)
         self.assertEqual(wizard.line_ids.res_model, "sale.order.line")
 
     def test_duplicate_pull_is_excluded(self):
@@ -156,15 +154,8 @@ class TestBillingRequestPull(TransactionCase):
         so.action_confirm()
         request = self.env["od19.billing.request"].create({"direction": "ar"})
         request.origin_ref = so
-        wizard = self.env["od19.document.pull.wizard"].create(
-            {
-                "res_model": "od19.billing.request",
-                "res_id": request.id,
-                "source_ref": "sale.order,%s" % so.id,
-                "mode": "select",
-            }
-        )
-        wizard._onchange_source_ref()
+        wizard = self._open_wizard(request, mode="select")
+        self._select_source(wizard, so)
         self.assertEqual(len(wizard.line_ids), 2)
         first = wizard.line_ids[0]
         wizard.line_ids.write({"selected": False})

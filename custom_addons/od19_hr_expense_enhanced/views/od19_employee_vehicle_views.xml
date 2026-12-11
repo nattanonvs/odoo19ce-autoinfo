@@ -46,7 +46,7 @@
 
     <!-- "รถของฉัน" under the HR Expense menu -->
     <menuitem id="od19_employee_vehicle_menu"
-              name="รถของฉัน"
+              name="My Car"
               parent="hr_expense.menu_hr_expense_root"
               action="od19_employee_vehicle_action"
               sequence="6"

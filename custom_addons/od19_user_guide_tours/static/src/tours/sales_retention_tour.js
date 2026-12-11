@@ -6,9 +6,9 @@ import { markup } from "@odoo/owl";
 /**
  * OD19 Sales Retention Tour
  *
- * Walks the user through sales retentions (เงินประกันผลงาน):
- *  1. Sales > Retentions (เงินประกันผลงาน)
- *  2. Retention Outstanding (ค้างคืน) — pivot + list analysis
+ * Walks the user through sales retentions:
+ *  1. Sales > Retentions
+ *  2. Retention Outstanding — pivot + list analysis
  *  3. Create a retention and run the Hold / Release / Close workflow
  */
 registry.category("web_tour.tours").add("od19_sales_retention_tour", {
@@ -16,21 +16,21 @@ registry.category("web_tour.tours").add("od19_sales_retention_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "sale.sale_menu_root",
-            markup(_t("Let's track <b>Sales Retentions</b> (เงินประกันผลงาน)."))
+            markup(_t("Let's track <b>Sales Retentions</b>."))
         ),
         {
-            trigger: navSection("Retentions (เงินประกันผลงาน)"),
-            content: markup(_t("Open the <b>Retentions (เงินประกันผลงาน)</b> menu.")),
+            trigger: navSection("Retentions"),
+            content: markup(_t("Open the <b>Retentions</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("Retention Outstanding (ค้างคืน)"),
-            content: markup(_t("Open <b>Retention Outstanding (ค้างคืน)</b>.")),
+            trigger: navItem("Retention Outstanding"),
+            content: markup(_t("Open <b>Retention Outstanding</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Retention Outstanding (ค้างคืน)"),
+        waitForAction("Retention Outstanding"),
         {
             trigger: ".o_pivot_view, .o_graph_view, .o_list_view",
             content: markup(_t(

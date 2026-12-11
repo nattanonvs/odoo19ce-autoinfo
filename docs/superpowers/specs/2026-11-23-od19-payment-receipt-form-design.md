@@ -1,6 +1,6 @@
 # เอกสารออกแบบ: ฟอร์มรับชำระ / จ่ายชำระ ฉบับเทียบเท่า Odoo 15 (Payment Receipt & Voucher) — Odoo 19 CE
 
-- **วันที่:** 2026-11-23 (rev1 — ฉบับแรก เสนอทิศทาง)
+- **วันที่:** 2026-11-23 (rev1 — ฉบับแรก เสนอทิศทาง) · **rev2 (2026-11-26)** — ถอดกลไก "Collecting Cheques" ออก เหลือ **Received Cheque** (`cheque_id`) เป็นกลไกเดียว
 - **รหัสงาน:** OD19-PAYMENT-RECEIPT
 - **โมดูลที่แตะ:** แก้ `od19_accounting_features`, `od19_accounting_payment_fee`, `od19_accounting_cheque`, `od19_accounting_payment_voucher_reports` (ไม่แตะ Odoo core และไม่แตะ `third_party/oca/`)
 - **สถานะ:** ร่างเพื่อขออนุมัติทิศทาง — **ยังไม่เขียนโค้ด** (เฟสนี้ส่งมอบ "แบบ + ภาพจำลอง" ให้เลือกก่อน)
@@ -22,8 +22,8 @@
 1. ถอด **Payer/Payee** ออกจากฟอร์มรับชำระ (เหลือเฉพาะฝั่งจ่ายที่จำเป็นจริง)
 2. คง **"เตรียมจ่าย / Prepare Payment" ไว้เฉพาะฝั่ง Vendor** — ฝั่ง Customer เอกสารต้นทางคือ **Invoice/Receipt**
 3. เพิ่ม **ตัวเลือกประเภทการเปิดเอกสาร**: ใบกำกับภาษี (Tax Invoice) / ใบรับเงิน (Receipt)
-4. เพิ่ม **Notebook 7 แท็บ** ตาม v15 + แท็บเช็ค: Fees/Charges · Collecting Cheques · Withholding Tax · VAT · Invoice · WHT Invoice · WHT Summary
-5. เพิ่ม **แถบผลรวม (Totals strip)**: Amount · Total Collecting Cheques · Exchange Rate · Withholding Tax · Net Received
+4. เพิ่ม **Notebook 6 แท็บ** ตาม v15: Fees/Charges · Withholding Tax · VAT · Invoice · WHT Invoice · WHT Summary
+5. เพิ่ม **แถบผลรวม (Totals strip)**: Amount · Exchange Rate · Withholding Tax · Net Received
 6. **แยกเลขที่เอกสารตามประเภทการเปิดเอกสาร** (ฝั่งรับชำระ): ใบรับเงิน `RE<yy><mm>-0001` · ใบกำกับภาษี `TI<yy><mm>-0001`
 
 **เป้าหมายเชิงผลลัพธ์**
@@ -59,7 +59,7 @@
 | F6 | **แท็บ Invoice** | แท็บเอกสารที่ตัดจ่าย | ไม่มีแท็บเฉพาะ (มี smart button ภายนอก) | ❌ **หาย** |
 | F7 | **แท็บ WHT Invoice** | แท็บใบกำกับภาษีที่ผูก WHT | ไม่มี | ❌ **หาย** |
 | F8 | **แท็บ WHT Summary** | สรุปยอดหัก ณ ที่จ่าย | ไม่มี | ❌ **หาย** |
-| F9 | **Total Collecting Cheques** | `cheque_collect_ids` One2many (`dtr.cheque`) + `cheque_collect_amount` (Monetary) | `cheque_id` (ใบเดียว) ไม่มีตาราง/ผลรวม | ❌ **หาย** |
+| F9 | **Total Collecting Cheques** | `cheque_collect_ids` One2many (`dtr.cheque`) + `cheque_collect_amount` (Monetary) | `cheque_id` (ใบเดียว, **โมดูล `od19_accounting_cheque` ทำงานจริง**) | ✅ **มติ rev2: ใช้ `cheque_id` แทน** — ไม่ทำตาราง Collecting Cheques |
 | F10 | **Exchange Rate** | `exchange_rate` (override ได้) | ไม่มี (v19 ใช้ `amount_currency` เป็น native; ไม่มี field อัตราแลกเปลี่ยนที่แก้ได้) | ❌ **หาย** |
 | F11 | **Amount / Net Received** | `amount`, `amount_net` (`amount - amount_wht`), `amount_taxable` | มีแต่ `amount` | ❌ **หาย** |
 
@@ -81,9 +81,9 @@
 | R1 | ฟอร์ม/เมนูรับชำระ **ไม่มี** ช่อง Payer/Payee | ฟอร์ม inbound ไม่ render `od19_payer_id`/`od19_payee_id` |
 | R2 | "Prepare Payment" แสดง **เฉพาะฝั่ง Vendor**; ฝั่ง Customer = Invoice/Receipt | ปุ่มเตรียมจ่ายไม่โผล่ฝั่ง inbound; มีปุ่ม/แท็บ Invoice แทน |
 | R3 | ฟอร์มมี **ตัวเลือกประเภทการเปิดเอกสาร**: ใบกำกับภาษี / ใบรับเงิน | field `od19_receipt_doc_type` (Selection) แสดงฝั่ง inbound |
-| R4 | มี **Notebook แท็บ** ตาม v15: Fees/Charges · Collecting Cheques · WHT · VAT · Invoice · WHT Invoice · WHT Summary | เปิดฟอร์มรับชำระเห็นครบ 7 แท็บ |
-| R5 | มี **แถบผลรวม**: Amount · Total Collecting Cheques · Exchange Rate · WHT Amount · Net Received | ค่าตรงกับเอกสารต้นทาง/บรรทัดที่บันทึก |
-| R6 | รับเช็ค **หลายใบ** ได้ และรวมยอดอัตโนมัติ | เพิ่มบรรทัดเช็ค ≥2 ใบ → Total Collecting Cheques = ผลรวม |
+| R4 | มี **Notebook แท็บ** ตาม v15: Fees/Charges · WHT · VAT · Invoice · WHT Invoice · WHT Summary | เปิดฟอร์มรับชำระเห็นครบ 6 แท็บ |
+| R5 | มี **แถบผลรวม**: Amount · Exchange Rate · WHT Amount · Net Received | ค่าตรงกับเอกสารต้นทาง/บรรทัดที่บันทึก |
+| R6 | รับเช็คได้ **ใบเดียวผ่าน `cheque_id`** (Received Cheque) และพักยอดบนบัญชี Cheque Received | เลือกเช็ค → payment พักบน Cheque Received; ไม่มีตาราง Collecting Cheques |
 | R7 | ลงค่าธรรมเนียม **หลายบรรทัด** ได้ | เพิ่มบรรทัด fee ≥2 → กระทบ liquidity ตามยอดรวม |
 | R8 | ไม่แตะ Odoo core / `third_party/oca/` | diff เฉพาะ `custom_addons/` |
 | R9 | แท็บ **Invoice** ดึง **เอกสารที่เกี่ยวข้องของคู่ค้า** (ใบแจ้งหนี้/ใบกำกับภาษี/ใบรับเงิน) มาให้ **เลือกเอง** — ประเภทเอกสารเป็นเพียงตัวกรองเริ่มต้น ไม่บังคับ | เลือก ใบกำกับภาษี → ตั้งกรองเริ่มต้นเป็นใบกำกับภาษี/ใบแจ้งหนี้; เลือก ใบรับเงิน → ตั้งกรองเป็นใบรับเงิน; แต่ยังเห็น/เลือกเอกสารอื่นที่เกี่ยวข้องได้ทั้งหมด |
@@ -97,8 +97,8 @@
 
 - ถอด Payer/Payee ออกจากฟอร์มรับชำระ
 - ตัวเลือกประเภทเอกสาร (ใบกำกับภาษี / ใบรับเงิน)
-- Notebook 7 แท็บ + แถบผลรวม
-- รับเช็คหลายใบ + Total Collecting Cheques
+- Notebook 6 แท็บ + แถบผลรวม
+- รับเช็คผ่าน `cheque_id` (Received Cheque) — โมดูล `od19_accounting_cheque` เดิม
 - ค่าธรรมเนียมหลายบรรทัด + ผลรวม
 - WHT / VAT ของฝั่งรับ (แสดง + บันทึก)
 
@@ -121,9 +121,9 @@
 |---|---|---|
 | ฟิลด์ยอดรวม + ประเภทเอกสาร | `od19_accounting_features` | `od19_receipt_doc_type`, `od19_amount_net`, `od19_exchange_rate` |
 | ค่าธรรมเนียมหลายบรรทัด | `od19_accounting_payment_fee` | model ใหม่ `od19.payment.fee.line` + `od19_fee_ids` + ผลรวม |
-| เช็คหลายใบ | `od19_accounting_cheque` | model ใหม่ `od19.payment.cheque.collect` + `od19_cheque_collect_ids` + `od19_cheque_collect_amount` |
+| เช็ครับ | `od19_accounting_cheque` | ใช้ `cheque_id` (Received Cheque) เดิมที่มีอยู่แล้ว — **ไม่**สร้างตาราง Collecting Cheques (rev2) |
 | WHT / VAT lines | `od19_accounting_features` | model ใหม่ `od19.payment.wht.line`, `od19.payment.vat.line` |
-| ประกอบฟอร์ม (Notebook 7 แท็บ + totals) | `od19_accounting_payment_voucher_reports` | view orchestration เดียว (จุดเดียวที่จัด layout) |
+| ประกอบฟอร์ม (Notebook 6 แท็บ + totals) | `od19_accounting_payment_voucher_reports` | view orchestration เดียว (จุดเดียวที่จัด layout) |
 | แท็บ Invoice / WHT Invoice / WHT Summary | `od19_accounting_payment_voucher_reports` | ใช้ field ที่คำนวณจากเอกสารต้นทางเดิม (มีอยู่แล้ว: `od19_source_move_ids`, `od19_bill_*`) |
 
 > **เหตุผลที่รวม layout ไว้โมดูลเดียว:** ปัจจุบันมี 4 โมดูลยิง `inherit_id` ใส่ `account.view_account_payment_form` พร้อมกัน เสี่ยง xpath ชนกัน/ลำดับไม่แน่นอน → ให้ `...voucher_reports` เป็นเจ้าของ layout หลัก แล้วโมดูลอื่น "ส่งมอบฟิลด์" เท่านั้น
@@ -142,8 +142,7 @@
 | `od19_wht_amount` | Monetary (compute, store) | both | ผลรวมจาก `od19_wht_line_ids` |
 | `od19_fee_ids` | One2many(`od19.payment.fee.line`) | both | F3, R7 |
 | `od19_fee_amount` | Monetary (compute, store) | both | ผลรวม fee |
-| `od19_cheque_collect_ids` | One2many(`od19.payment.cheque.collect`) | inbound | F9, R6 |
-| `od19_cheque_collect_amount` | Monetary (compute, store) | inbound | "Total Collecting Cheques" |
+| `cheque_id` | Many2one(`account.cheque`) | inbound | F9, R6 — Received Cheque (มีอยู่แล้วใน `od19_accounting_cheque`) |
 | `od19_wht_line_ids` | One2many(`od19.payment.wht.line`) | both | F4 |
 | `od19_vat_line_ids` | One2many(`od19.payment.vat.line`) | both | F5 |
 | `od19_vat_amount` | Monetary (compute, store) | both | ผลรวมจาก `od19_vat_line_ids` (มติ K4: ลงบัญชีจริง) |
@@ -155,7 +154,6 @@
 | โมเดล | ฟิลด์หลัก | อ้างอิง v15 |
 |---|---|---|
 | `od19.payment.fee.line` | `is_profit`, `name`, `account_id`, `analytic_distribution`, `percent`, `amount` | `dtr.payment.fee` |
-| `od19.payment.cheque.collect` | `name` (เลขที่เช็ค), `bank_id`, `bank_branch`, `cheque_date`, `amount`, `journal_id` | `dtr.cheque` |
 | `od19.payment.wht.line` | `tax_id` (`account.withholding.tax`), `income_type`, `pay_amount`, `wht_amount` | `dtr.wht` + `tax_id1/2/3` |
 | `od19.payment.vat.line` | `tax_id`, `base_amount`, `vat_amount`, `invoice_id` | `dtr.vat` |
 
@@ -202,7 +200,7 @@ Vendor Bill --Register Payment (Prepare Payment)--> draft
 ## 8. บัญชีและภาษี (Accounting / Tax)
 
 - **Net Received / Net Paid** = `amount − WHT − Fees` (ทิศทางรับ: เงินเข้าจริงเป็นบวก) → ใช้เป็นยอดของ liquidity line ตามรูปแบบ v15 (`get_payment_amount_net`)
-- **Total Collecting Cheques** = ผลรวม `od19_cheque_collect_ids.amount` → เช็คที่รับจะ park บนบัญชี cheque-received แล้วค่อยนำฝาก (ใช้โครงเดิมของ `od19_accounting_cheque` ที่คำนวณ outstanding account ให้แล้ว)
+- **Received Cheque (`cheque_id`)** → เช็คที่รับจะ park บนบัญชี cheque-received แล้วค่อยนำฝาก (ใช้โครงเดิมของ `od19_accounting_cheque` ที่คำนวณ outstanding account ให้แล้ว) — **rev2: ไม่มีกลไก Collecting Cheques ซ้อน**
 - **WHT** → สร้าง move line ต่อบรรทัด (`_prepare_wht_aml` เทียบ v15): ฝั่งรับใช้ `property_wht_receivable_id` ของคู่ค้า; ฝั่งจ่ายใช้ `property_wht_payable_id`
 - **VAT** → **มติ K4 (2026-11-24): สร้าง move line ต่อบรรทัดจาก `od19_vat_line_ids` และลงบัญชีจริง** (แก้ได้ในสถานะร่าง; readonly เมื่อ post) — ฝั่งรับใช้บัญชี VAT ของคู่ค้า/บริษัทตามผังบัญชี ไม่ซ้ำกับ VAT ที่รับรู้แล้วในใบกำกับภาษี เพราะรับรู้ ณ วันชำระ
 - **Exchange Rate** → **มติ K5 (2026-11-24): แก้ได้ และใช้แปลง `balance` ของ move line ตอน post** (`od19_exchange_rate` override การแปลง core เฉพาะรายการจ่ายนี้) — มีค่าเริ่มต้นจากอัตราของบริษัท ณ วันชำระ; หากปล่อยว่างใช้พฤติกรรม core ตามเดิม
@@ -213,17 +211,17 @@ Vendor Bill --Register Payment (Prepare Payment)--> draft
 
 ดูภาพจำลอง 2 แบบที่ [2026-11-23-od19-payment-receipt-form-mockup.html](file:///c:/odoo-dev/odoo19/docs/superpowers/specs/2026-11-23-od19-payment-receipt-form-mockup.html)
 
-- **แบบ A — กระชับ (แนะนำ):** Header → แถบผลรวม (Totals strip) ใต้ชื่อคู่ค้า → Notebook 7 แท็บ → แท็บแรกคือ Fees/Charges ต่อด้วย Collecting Cheques
+- **แบบ A — กระชับ (แนะนำ):** Header → แถบผลรวม (Totals strip) ใต้ชื่อคู่ค้า → Notebook 6 แท็บ → แท็บแรกคือ Fees/Charges
 - **แบบ B — ตาม v15 เป๊ะ:** วาง WHT/Fees ไว้ในที่เดิมของ v15 ก่อน notebook อื่น, ไม่มี totals strip รวม (ตัวเลขกระจายตามแท็บ)
 
 **รายละเอียดที่ทั้งสองแบบต้องมี**
 
 - ไม่มีช่อง Payer/Payee (R1)
 - มีช่อง **ประเภทการเปิดเอกสาร** (R3)
-- Totals strip: Amount · Total Collecting Cheques · Exchange Rate · WHT · Net Received (R5)
-- Notebook 7 แท็บ: Fees/Charges · Collecting Cheques · WHT · VAT · Invoice · WHT Invoice · WHT Summary (R4)
+- Totals strip: Amount · Exchange Rate · WHT · Net Received (R5)
+- Notebook 6 แท็บ: Fees/Charges · WHT · VAT · Invoice · WHT Invoice · WHT Summary (R4)
 - แท็บ **Invoice** = ตัวเลือกเอกสารที่เกี่ยวข้องของคู่ค้า — เลือกตัดจ่ายได้หลายใบ และ **ไม่กรองตายตัว** ตามประเภทเอกสาร (R9)
-- Cheque รับหลายใบ (grid) + Fees หลายบรรทัด (grid) (R6, R7)
+- Received Cheque (`cheque_id`) 1 ใบ + Fees หลายบรรทัด (grid) (R6, R7)
 
 ---
 
@@ -251,7 +249,7 @@ Vendor Bill --Register Payment (Prepare Payment)--> draft
 | **P0 (ตอนนี้)** | Spec + Mockup 2 แบบ | ผู้ใช้อนุมัติแบบ + ล็อก K1–K6 |
 | P1 | ถอด Payer/Payee ฝั่งรับ + ช่องประเภทเอกสาร + Totals strip | R1, R3, R5 (บางส่วน) |
 | P2 | Notebook แท็บ (โชว์ข้อมูลจากเอกสารต้นทางก่อน) | R4 |
-| P3 | Cheque หลายใบ + Total Collecting Cheques | R6, R5 |
+| P3 | Cheque: Received Cheque (`cheque_id`) | R6, R5 |
 | P4 | Fees หลายบรรทัด + WHT/VAT lines + บันทึกลง journal | R7, R8 |
 | P5 | ฝั่ง Vendor (outbound) ใช้โครงเดียวกัน | parity เต็ม |
 
@@ -267,10 +265,10 @@ Vendor Bill --Register Payment (Prepare Payment)--> draft
 | T2 | ปุ่ม Prepare ไม่โผล่ฝั่ง inbound; โผล่ฝั่ง outbound |
 | T3 | เลือก `od19_receipt_doc_type` = ใบกำกับภาษี / ใบรับเงิน บันทึกได้ |
 | T4 | `od19_amount_net` = `amount − WHT − Fees` ถูกต้องทั้งเครื่องหมาย inbound/outbound |
-| T5 | ใส่เช็ค 2 ใบ (100, 250) → `od19_cheque_collect_amount` = 350 |
+| T5 | เลือก Received Cheque (`cheque_id`) → payment พักยอดบนบัญชี Cheque Received |
 | T6 | ใส่ fee 2 บรรทัด → liquidity line ลดลงตามผลรวม; journal balanced |
 | T7 | WHT line → เกิด move line ที่บัญชี WHT ถูกต้อง และ net ตรง |
-| T8 | เปิด 7 แท็บครบ ไม่มี xpath error ตอน `-u` |
+| T8 | เปิด 6 แท็บครบ ไม่มี xpath error ตอน `-u` |
 | T9 | แท็บ Invoice ดึงเอกสารที่เกี่ยวข้องของคู่ค้าได้ และเลือกตัดจ่ายหลายใบพร้อมกัน |
 | T10 | เลือก ใบรับเงิน → เลขขึ้นต้น `RE<yy><mm>-`; เลือก ใบกำกับภาษี → เลขขึ้นต้น `TI<yy><mm>-` |
 
@@ -297,7 +295,7 @@ Vendor Bill --Register Payment (Prepare Payment)--> draft
 - [ ] R1–R10 ผ่านทั้งหมด (§ 3)
 - [ ] เทสต์ T1–T10 ผ่าน (`-u odoo19_pdev`)
 - [ ] ไม่มี xpath/view error ตอนอัปเดตโมดูล
-- [ ] ฟอร์มรับชำระเปิดได้ แสดง 7 แท็บ + totals strip ครบ
+- [ ] ฟอร์มรับชำระเปิดได้ แสดง 6 แท็บ + totals strip ครบ
 - [ ] แท็บ Invoice แสดงเอกสารที่เกี่ยวข้องของคู่ค้าให้เลือกได้ (R9)
 - [ ] เลือก ใบรับเงิน → เลขขึ้นต้น `RE<yy><mm>-`; เลือก ใบกำกับภาษี → เลขขึ้นต้น `TI<yy><mm>-` (R10)
 - [ ] ฝั่ง Vendor ยังทำงานเดิม (Prepare→Approve→Pay) ไม่พัง
@@ -322,4 +320,4 @@ Vendor Bill --Register Payment (Prepare Payment)--> draft
 - `dtr_taxation/models/account_payment.py` — WHT/VAT/net, `_prepare_wht_aml`, `get_payment_amount_net`
 - `dtr_taxation/view/account_payment_invoice_view.xml` — แท็บ Withholding Tax
 - `dtr_payment_fee/view/account_payment_view.xml` — แท็บ Fees/Charges (`payment_fee_ids`)
-- `dtr_cheque/models/account_payment.py` — `cheque_collect_ids` + `cheque_collect_amount`
+- `dtr_cheque/models/account_payment.py` — `cheque_collect_ids` + `cheque_collect_amount` (v15; **rev2: ไม่ port กลไกนี้** ใช้ `cheque_id` ของ `od19_accounting_cheque` แทน)

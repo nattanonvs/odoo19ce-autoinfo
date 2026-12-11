@@ -29,14 +29,14 @@
                                     <t t-if="job_title"><span t-esc="job_title"/></t>
                                     <t t-if="job_title and department_name"> · </t>
                                     <t t-if="department_name"><span t-esc="department_name"/></t>
-                                    <t t-if="not job_title and not department_name">ยินดีต้อนรับสู่ Employee Portal ของ The Auto-Info</t>
+                                    <t t-if="not job_title and not department_name">Welcome to The Auto-Info Employee Portal</t>
                                 </p>
                             </div>
                         </div>
                         <div class="text-end">
                             <small class="d-block mb-2" style="opacity:0.9;" t-esc="datetime.datetime.now().strftime('%A, %d %B %Y')"/>
                             <a href="/web" class="btn btn-sm od19-portal-back">
-                                <i class="fa fa-th me-1" aria-hidden="true"/>กลับหน้าหลังบ้าน
+                                <i class="fa fa-th me-1" aria-hidden="true"/>Back to Backend
                             </a>
                         </div>
                     </div>
@@ -52,7 +52,7 @@
                                 <div class="od19-day-icon"><i class="fa fa-clock-o" aria-hidden="true"/></div>
                                 <div class="od19-day-body">
                                     <div class="od19-day-value" data-od19-field="attendance">—</div>
-                                    <div class="od19-day-label">ลงเวลาวันนี้</div>
+                                    <div class="od19-day-label">Today's Check-In</div>
                                 </div>
                             </a>
                         </div>
@@ -61,7 +61,7 @@
                                 <div class="od19-day-icon"><i class="fa fa-check-square-o" aria-hidden="true"/></div>
                                 <div class="od19-day-body">
                                     <div class="od19-day-value" data-od19-field="approvals">—</div>
-                                    <div class="od19-day-label">รออนุมัติ</div>
+                                    <div class="od19-day-label">Pending Approvals</div>
                                 </div>
                             </a>
                         </div>
@@ -70,7 +70,7 @@
                                 <div class="od19-day-icon"><i class="fa fa-calendar-check-o" aria-hidden="true"/></div>
                                 <div class="od19-day-body">
                                     <div class="od19-day-value" data-od19-field="next_booking">—</div>
-                                    <div class="od19-day-label">นัดถัดไป</div>
+                                    <div class="od19-day-label">Next Booking</div>
                                 </div>
                             </a>
                         </div>
@@ -79,7 +79,7 @@
                                 <div class="od19-day-icon"><i class="fa fa-plane" aria-hidden="true"/></div>
                                 <div class="od19-day-body">
                                     <div class="od19-day-value" data-od19-field="leave">—</div>
-                                    <div class="od19-day-label">วันลาคงเหลือ</div>
+                                    <div class="od19-day-label">Leave Balance</div>
                                 </div>
                             </a>
                         </div>
@@ -91,11 +91,11 @@
                             <div class="od19-panel">
                                 <h5 class="od19-panel-title">
                                     <i class="fa fa-calendar-o me-2" style="color:var(--od19-primary);" aria-hidden="true"/>
-                                    ตารางของฉัน (My Schedule)
+                                    My Schedule
                                 </h5>
                                 <div id="od19-my-schedule" data-od19-schedule="1">
                                     <p class="text-muted small mb-0">
-                                        <i class="fa fa-spinner fa-spin me-1" aria-hidden="true"/>กำลังโหลดตาราง…
+                                        <i class="fa fa-spinner fa-spin me-1" aria-hidden="true"/>Loading schedule...
                                     </p>
                                 </div>
                             </div>
@@ -104,20 +104,20 @@
                             <div class="od19-panel">
                                 <h5 class="od19-panel-title">
                                     <i class="fa fa-bolt me-2" style="color:var(--od19-secondary);" aria-hidden="true"/>
-                                    ใช้บ่อย (Shortcuts)
+                                    Shortcuts
                                 </h5>
                                 <div class="od19-shortcut-grid">
                                     <a class="od19-shortcut" href="/web#action=hr_attendance.hr_attendance_action">
-                                        <i class="fa fa-clock-o" aria-hidden="true"/><span>ลงเวลา</span>
+                                        <i class="fa fa-clock-o" aria-hidden="true"/><span>Check In</span>
                                     </a>
                                     <a class="od19-shortcut" href="/my/approvals">
-                                        <i class="fa fa-check-square-o" aria-hidden="true"/><span>อนุมัติ</span>
+                                        <i class="fa fa-check-square-o" aria-hidden="true"/><span>Approvals</span>
                                     </a>
-                                    <a class="od19-shortcut" href="/web#action=hr_expense.hr_expense_actions_my_all">
-                                        <i class="fa fa-money" aria-hidden="true"/><span>ค่าใช้จ่าย</span>
+                                    <a class="od19-shortcut" href="/web#action=od19_hr_expense_claim.action_od19_expense_claim_my">
+                                        <i class="fa fa-money" aria-hidden="true"/><span>Expenses</span>
                                     </a>
                                     <a class="od19-shortcut" href="/web#action=od19_meeting_room_booking.action_meeting_room_booking">
-                                        <i class="fa fa-calendar-check-o" aria-hidden="true"/><span>จองห้อง</span>
+                                        <i class="fa fa-calendar-check-o" aria-hidden="true"/><span>Book Room</span>
                                     </a>
                                 </div>
                             </div>
@@ -134,10 +134,10 @@
                                 <div class="card-header bg-white d-flex justify-content-between align-items-center">
                                     <h5 class="mb-0" style="color:var(--od19-dark);font-weight:700;">
                                         <i class="fa fa-bullhorn me-2" style="color:var(--od19-secondary);" aria-hidden="true"/>
-                                        ประกาศล่าสุด (Latest Announcements)
+                                        Latest Announcements
                                     </h5>
                                     <a href="/web#action=od19_announcement.announcement_action"
-                                       class="btn btn-sm btn-outline-primary">ดูทั้งหมด</a>
+                                       class="btn btn-sm btn-outline-primary">View All</a>
                                 </div>
                                 <div class="card-body">
                                     <t t-if="announcements">
@@ -159,7 +159,7 @@
                                         </t>
                                     </t>
                                     <t t-else="">
-                                        <p class="text-muted mb-0">ไม่มีประกาศในขณะนี้</p>
+                                        <p class="text-muted mb-0">No announcements at the moment</p>
                                     </t>
                                 </div>
                             </div>
@@ -173,14 +173,14 @@
                                 <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
                                     <h5 class="mb-0" style="color:var(--od19-dark);font-weight:700;">
                                         <i class="fa fa-calendar-check-o me-2" style="color:var(--od19-primary);" aria-hidden="true"/>
-                                        จองห้องประชุม (Meeting Room Booking)
+                                        Meeting Room Booking
                                     </h5>
-                                    <small class="text-muted">เลือกห้อง กรอกหัวข้อ และเวลา แล้วกดจองได้ทันที</small>
+                                    <small class="text-muted">Select a room, enter a subject and time, then book instantly</small>
                                 </div>
 
                                 <t t-if="booked">
                                     <div class="alert alert-success py-2 mb-3">
-                                        <i class="fa fa-check-circle me-1" aria-hidden="true"/>จองห้องประชุมเรียบร้อยแล้ว เลขที่ <strong t-esc="booked"/>
+                                        <i class="fa fa-check-circle me-1" aria-hidden="true"/>Meeting room booked successfully. Reference No. <strong t-esc="booked"/>
                                     </div>
                                 </t>
                                 <t t-if="booking_error">
@@ -202,30 +202,30 @@
                                                     <span t-attf-class="od19-room-badge od19-badge-#{entry['status']}" t-esc="entry['status_label']"/>
                                                 </div>
                                                 <div class="od19-room-meta">
-                                                    <i class="fa fa-users me-1" aria-hidden="true"/><span t-esc="entry['room'].capacity"/> ที่นั่ง
+                                                    <i class="fa fa-users me-1" aria-hidden="true"/><span t-esc="entry['room'].capacity"/> seats
                                                     <t t-if="entry['room'].floor">
-                                                        <span class="mx-1">·</span><i class="fa fa-building-o me-1" aria-hidden="true"/>ชั้น <span t-esc="entry['room'].floor"/>
+                                                        <span class="mx-1">·</span><i class="fa fa-building-o me-1" aria-hidden="true"/>Floor <span t-esc="entry['room'].floor"/>
                                                     </t>
                                                 </div>
                                                 <div class="od19-room-icons">
-                                                    <i t-if="entry['room'].has_projector" class="fa fa-video-camera" role="img" aria-label="โปรเจคเตอร์" title="โปรเจคเตอร์"/>
-                                                    <i t-if="entry['room'].has_video_conference" class="fa fa-wifi" role="img" aria-label="ประชุมทางไกล" title="ประชุมทางไกล"/>
-                                                    <i t-if="entry['room'].has_whiteboard" class="fa fa-pencil-square-o" role="img" aria-label="ไวท์บอร์ด" title="ไวท์บอร์ด"/>
-                                                    <i t-if="entry['room'].has_display" class="fa fa-television" role="img" aria-label="จอแสดงผล" title="จอแสดงผล"/>
+                                                    <i t-if="entry['room'].has_projector" class="fa fa-video-camera" role="img" aria-label="Projector" title="Projector"/>
+                                                    <i t-if="entry['room'].has_video_conference" class="fa fa-wifi" role="img" aria-label="Video Conference" title="Video Conference"/>
+                                                    <i t-if="entry['room'].has_whiteboard" class="fa fa-pencil-square-o" role="img" aria-label="Whiteboard" title="Whiteboard"/>
+                                                    <i t-if="entry['room'].has_display" class="fa fa-television" role="img" aria-label="Display" title="Display"/>
                                                 </div>
                                                 <div class="od19-room-note">
                                                     <t t-if="entry['status'] == 'busy' and entry['busy_until']">
-                                                        ว่างอีกครั้ง <span t-esc="entry['busy_until']"/>
+                                                        Available again <span t-esc="entry['busy_until']"/>
                                                     </t>
                                                     <t t-elif="entry['status'] == 'reserved' and entry['next_label']">
-                                                        จองถัดไป <span t-esc="entry['next_label']"/>
+                                                        Next booking <span t-esc="entry['next_label']"/>
                                                     </t>
                                                     <t t-else="">
-                                                        พร้อมใช้งาน
+                                                        Available
                                                     </t>
                                                 </div>
                                                 <div class="od19-room-hint">
-                                                    <i class="fa fa-clock-o me-1" aria-hidden="true"/>ดูตารางการใช้ห้อง
+                                                    <i class="fa fa-clock-o me-1" aria-hidden="true"/>View room schedule
                                                 </div>
                                             </a>
                                         </div>
@@ -244,23 +244,23 @@
                                                         <i class="fa fa-calendar-check-o me-2" style="color:var(--od19-primary);" aria-hidden="true"/>
                                                         <span t-esc="entry['room'].name"/>
                                                         <small class="text-muted ms-2">
-                                                            <i class="fa fa-users me-1" aria-hidden="true"/><span t-esc="entry['room'].capacity"/> ที่นั่ง
+                                                            <i class="fa fa-users me-1" aria-hidden="true"/><span t-esc="entry['room'].capacity"/> seats
                                                             <t t-if="entry['room'].floor">
-                                                                · ชั้น <span t-esc="entry['room'].floor"/>
+                                                                · Floor <span t-esc="entry['room'].floor"/>
                                                             </t>
                                                         </small>
                                                     </h5>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"/>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"/>
                                                 </div>
                                                 <div class="modal-body">
                                                     <p class="od19-schedule-note mb-2">
                                                         <i class="fa fa-info-circle me-1" aria-hidden="true"/>
-                                                        แสดงตารางการใช้ห้องย้อนหลัง <span t-esc="booking_window_months"/> เดือน
-                                                        และล่วงหน้า <span t-esc="booking_window_months"/> เดือน
+                                                        Showing room schedules for the past <span t-esc="booking_window_months"/> months
+                                                        and the next <span t-esc="booking_window_months"/> months
                                                     </p>
                                                     <div class="od19-room-schedule" t-att-data-room-id="entry['room'].id">
                                                         <p class="text-muted small mb-0">
-                                                            <i class="fa fa-spinner fa-spin me-1" aria-hidden="true"/>กำลังโหลดตารางการใช้ห้อง…
+                                                            <i class="fa fa-spinner fa-spin me-1" aria-hidden="true"/>Loading room schedule...
                                                         </p>
                                                     </div>
 
@@ -268,16 +268,16 @@
                                                     <form action="/employee-portal/book-room" method="post" class="od19-booking-form mt-3">
                                                         <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                                                         <input type="hidden" name="room_id" t-att-value="entry['room'].id"/>
-                                                        <div class="od19-subheading">จองห้องนี้</div>
+                                                        <div class="od19-subheading">Book This Room</div>
                                                         <div class="row g-2 align-items-end">
                                                             <div class="col-lg-6">
-                                                                <label class="od19-field-label" t-att-for="'od19-bk-name-%s' % entry['room'].id">หัวข้อการประชุม</label>
+                                                                <label class="od19-field-label" t-att-for="'od19-bk-name-%s' % entry['room'].id">Meeting Subject</label>
                                                                 <input type="text" name="name" class="form-control"
                                                                        t-att-id="'od19-bk-name-%s' % entry['room'].id"
-                                                                       placeholder="เช่น ประชุมทีมขาย" required="required"/>
+                                                                       placeholder="e.g. Sales team meeting" required="required"/>
                                                             </div>
                                                             <div class="col-lg-2 col-md-4">
-                                                                <label class="od19-field-label" t-att-for="'od19-bk-date-%s' % entry['room'].id">วันที่</label>
+                                                                <label class="od19-field-label" t-att-for="'od19-bk-date-%s' % entry['room'].id">Date</label>
                                                                 <input type="date" name="booking_date" class="form-control"
                                                                        t-att-id="'od19-bk-date-%s' % entry['room'].id"
                                                                        t-att-value="today.strftime('%Y-%m-%d')"
@@ -286,20 +286,20 @@
                                                                        required="required"/>
                                                             </div>
                                                             <div class="col-lg-2 col-md-4">
-                                                                <label class="od19-field-label" t-att-for="'od19-bk-start-%s' % entry['room'].id">เริ่ม</label>
+                                                                <label class="od19-field-label" t-att-for="'od19-bk-start-%s' % entry['room'].id">Start</label>
                                                                 <input type="time" name="start_time" class="form-control"
                                                                        t-att-id="'od19-bk-start-%s' % entry['room'].id"
                                                                        value="09:00" required="required"/>
                                                             </div>
                                                             <div class="col-lg-2 col-md-4">
-                                                                <label class="od19-field-label" t-att-for="'od19-bk-end-%s' % entry['room'].id">ถึง</label>
+                                                                <label class="od19-field-label" t-att-for="'od19-bk-end-%s' % entry['room'].id">End</label>
                                                                 <input type="time" name="end_time" class="form-control"
                                                                        t-att-id="'od19-bk-end-%s' % entry['room'].id"
                                                                        value="10:00" required="required"/>
                                                             </div>
                                                             <div class="col-lg-12">
                                                                 <button type="submit" class="btn od19-btn-book mt-2">
-                                                                    <i class="fa fa-calendar-plus-o me-1" aria-hidden="true"/>จองห้องนี้
+                                                                    <i class="fa fa-calendar-plus-o me-1" aria-hidden="true"/>Book This Room
                                                                 </button>
                                                             </div>
                                                         </div>
@@ -315,9 +315,9 @@
                                     <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                                     <div class="row g-2 align-items-end">
                                         <div class="col-lg-3 col-md-6">
-                                            <label class="od19-field-label" for="od19-book-room">ห้องประชุม</label>
+                                            <label class="od19-field-label" for="od19-book-room">Meeting Room</label>
                                             <select name="room_id" id="od19-book-room" class="form-control" required="required">
-                                                <option value="">-- เลือกห้อง --</option>
+                                                <option value="">-- Select Room --</option>
                                                 <t t-foreach="rooms" t-as="entry">
                                                     <option t-att-value="entry['room'].id"
                                                             t-att-disabled="entry['status'] == 'busy' or None"
@@ -326,12 +326,12 @@
                                             </select>
                                         </div>
                                         <div class="col-lg-3 col-md-6">
-                                            <label class="od19-field-label" for="od19-book-name">หัวข้อการประชุม</label>
+                                            <label class="od19-field-label" for="od19-book-name">Meeting Subject</label>
                                             <input type="text" name="name" id="od19-book-name" class="form-control"
-                                                   placeholder="เช่น ประชุมทีมขาย" required="required"/>
+                                                   placeholder="e.g. Sales team meeting" required="required"/>
                                         </div>
                                         <div class="col-lg-2 col-md-4">
-                                            <label class="od19-field-label" for="od19-book-date">วันที่</label>
+                                            <label class="od19-field-label" for="od19-book-date">Date</label>
                                             <input type="date" name="booking_date" id="od19-book-date" class="form-control"
                                                    t-att-value="today.strftime('%Y-%m-%d')"
                                                    t-att-min="min_booking_date.strftime('%Y-%m-%d')"
@@ -339,23 +339,23 @@
                                                    required="required"/>
                                         </div>
                                         <div class="col-lg-1 col-md-4">
-                                            <label class="od19-field-label" for="od19-book-start">เริ่ม</label>
+                                            <label class="od19-field-label" for="od19-book-start">Start</label>
                                             <input type="time" name="start_time" id="od19-book-start" class="form-control"
                                                    value="09:00" required="required"/>
                                         </div>
                                         <div class="col-lg-1 col-md-4">
-                                            <label class="od19-field-label" for="od19-book-end">ถึง</label>
+                                            <label class="od19-field-label" for="od19-book-end">End</label>
                                             <input type="time" name="end_time" id="od19-book-end" class="form-control"
                                                    value="10:00" required="required"/>
                                         </div>
                                         <div class="col-lg-2 col-md-6">
-                                            <label class="od19-field-label" for="od19-book-participants">ผู้เข้าร่วม</label>
+                                            <label class="od19-field-label" for="od19-book-participants">Participants</label>
                                             <input type="number" name="participant_count" id="od19-book-participants" class="form-control"
                                                    value="2" min="1"/>
                                         </div>
                                         <div class="col-lg-12">
                                             <button type="submit" class="btn od19-btn-book mt-2">
-                                                <i class="fa fa-calendar-plus-o me-1" aria-hidden="true"/>จองทันที
+                                                <i class="fa fa-calendar-plus-o me-1" aria-hidden="true"/>Book Now
                                             </button>
                                         </div>
                                     </div>
@@ -363,16 +363,16 @@
 
                                 <!-- My upcoming bookings -->
                                 <div t-if="my_bookings" class="mt-4">
-                                    <div class="od19-subheading">การจองของฉัน (My Upcoming Bookings)</div>
+                                    <div class="od19-subheading">My Upcoming Bookings</div>
                                     <div class="table-responsive">
                                         <table class="table table-sm od19-my-bookings mb-0">
                                             <thead>
                                                 <tr>
-                                                    <th>หัวข้อ</th>
-                                                    <th>ห้อง</th>
-                                                    <th>เริ่ม</th>
-                                                    <th>ถึง</th>
-                                                    <th>สถานะ</th>
+                                                    <th>Subject</th>
+                                                    <th>Room</th>
+                                                    <th>Start</th>
+                                                    <th>End</th>
+                                                    <th>Status</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -396,26 +396,26 @@
                         <div class="col-12">
                             <h5 style="color:var(--od19-dark);font-weight:700;margin-bottom:20px;">
                                 <i class="fa fa-th-large me-2" style="color:var(--od19-primary);" aria-hidden="true"/>
-                                เมนูด่วน (Quick Access)
+                                Quick Access
                             </h5>
                         </div>
 
                         <div class="col-12">
-                            <div class="od19-portal-group-title">งานของฉัน (My Work)</div>
+                            <div class="od19-portal-group-title">My Work</div>
                         </div>
                         <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                             <div class="od19-portal-card">
                                 <div class="od19-portal-icon"><i class="fa fa-check-square-o" aria-hidden="true"/></div>
-                                <h5>รายการอนุมัติ</h5>
+                                <h5>Approvals</h5>
                                 <p>Approval Center</p>
-                                <a href="/my/approvals" aria-label="เปิดใช้งาน รายการอนุมัติ">เปิดใช้งาน →</a>
+                                <a href="/my/approvals" aria-label="Open Approvals">Open →</a>
                             </div>
                             <div class="od19-approval-badge d-none" data-od19-approval-summary="/my/approvals/summary">
                                 <small class="text-danger d-block mt-1">
                                     <i class="fa fa-clock-o me-1" aria-hidden="true"/>
-                                    รออนุมัติ <span class="od19-approval-count">0</span> รายการ
+                                    Pending <span class="od19-approval-count">0</span> items
                                     <span class="od19-approval-age d-none">
-                                        (เก่าสุด <span class="od19-approval-max-age">0</span> วัน)
+                                        (Oldest <span class="od19-approval-max-age">0</span> days)
                                     </span>
                                 </small>
                             </div>
@@ -423,89 +423,89 @@
                         <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                             <div class="od19-portal-card">
                                 <div class="od19-portal-icon"><i class="fa fa-money" aria-hidden="true"/></div>
-                                <h5>ค่าใช้จ่าย</h5>
+                                <h5>Expenses</h5>
                                 <p>HR Expense</p>
-                                <a href="/web#action=hr_expense.hr_expense_actions_my_all" aria-label="เปิดใช้งาน ค่าใช้จ่าย">เปิดใช้งาน →</a>
+                                <a href="/web#action=od19_hr_expense_claim.action_od19_expense_claim_my" aria-label="Open Expenses">Open →</a>
                             </div>
                         </div>
                         <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                             <div class="od19-portal-card">
                                 <div class="od19-portal-icon"><i class="fa fa-truck" aria-hidden="true"/></div>
-                                <h5>จัดซื้อ</h5>
+                                <h5>Purchasing</h5>
                                 <p>Purchase Requisition</p>
-                                <a href="/web#action=purchase.purchase_form_action" aria-label="เปิดใช้งาน จัดซื้อ">เปิดใช้งาน →</a>
+                                <a href="/web#action=purchase.purchase_form_action" aria-label="Open Purchasing">Open →</a>
                             </div>
                         </div>
                         <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                             <div class="od19-portal-card">
                                 <div class="od19-portal-icon"><i class="fa fa-calendar-check-o" aria-hidden="true"/></div>
-                                <h5>จองห้องประชุม</h5>
+                                <h5>Meeting Room Booking</h5>
                                 <p>Meeting Room Booking</p>
-                                <a href="/web#action=od19_meeting_room_booking.action_meeting_room_booking" aria-label="เปิดใช้งาน จองห้องประชุม">เปิดใช้งาน →</a>
+                                <a href="/web#action=od19_meeting_room_booking.action_meeting_room_booking" aria-label="Open Meeting Room Booking">Open →</a>
                             </div>
                         </div>
 
                         <div class="col-12">
-                            <div class="od19-portal-group-title">HR &amp; สวัสดิการ (HR &amp; Welfare)</div>
+                            <div class="od19-portal-group-title">HR &amp; Welfare</div>
                         </div>
                         <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                             <div class="od19-portal-card">
                                 <div class="od19-portal-icon"><i class="fa fa-users" aria-hidden="true"/></div>
-                                <h5>ฝ่ายบุคคล</h5>
+                                <h5>HR</h5>
                                 <p>Employee Directory</p>
-                                <a href="/web#action=hr.open_view_employee_list_my" aria-label="เปิดใช้งาน ฝ่ายบุคคล">เปิดใช้งาน →</a>
+                                <a href="/web#action=hr.open_view_employee_list_my" aria-label="Open HR">Open →</a>
                             </div>
                         </div>
                         <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                             <div class="od19-portal-card">
                                 <div class="od19-portal-icon"><i class="fa fa-archive" aria-hidden="true"/></div>
-                                <h5>ยืมอุปกรณ์</h5>
+                                <h5>Equipment Loan</h5>
                                 <p>Asset &amp; Tool Loan</p>
-                                <a href="/web#action=od19_asset_loan.asset_loan_action" aria-label="เปิดใช้งาน ยืมอุปกรณ์">เปิดใช้งาน →</a>
+                                <a href="/web#action=od19_asset_loan.asset_loan_action" aria-label="Open Equipment Loan">Open →</a>
                             </div>
                         </div>
                         <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                             <div class="od19-portal-card">
                                 <div class="od19-portal-icon"><i class="fa fa-bullhorn" aria-hidden="true"/></div>
-                                <h5>ประกาศ</h5>
+                                <h5>Announcements</h5>
                                 <p>Announcements</p>
-                                <a href="/web#action=od19_announcement.announcement_action" aria-label="เปิดใช้งาน ประกาศ">เปิดใช้งาน →</a>
+                                <a href="/web#action=od19_announcement.announcement_action" aria-label="Open Announcements">Open →</a>
                             </div>
                         </div>
 
                         <div class="col-12">
-                            <div class="od19-portal-group-title">ความรู้ &amp; แจ้งปัญหา (Knowledge &amp; Support)</div>
+                            <div class="od19-portal-group-title">Knowledge &amp; Support</div>
                         </div>
                         <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                             <div class="od19-portal-card">
                                 <div class="od19-portal-icon"><i class="fa fa-book" aria-hidden="true"/></div>
-                                <h5>ฐานความรู้</h5>
+                                <h5>Knowledge Base</h5>
                                 <p>Knowledge Base</p>
-                                <a href="/web#action=document_page.action_browse_all_content" aria-label="เปิดใช้งาน ฐานความรู้">เปิดใช้งาน →</a>
+                                <a href="/web#action=document_page.action_browse_all_content" aria-label="Open Knowledge Base">Open →</a>
                             </div>
                         </div>
                         <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                             <div class="od19-portal-card">
                                 <div class="od19-portal-icon"><i class="fa fa-ticket" aria-hidden="true"/></div>
-                                <h5>แจ้งปัญหาภายใน</h5>
+                                <h5>Internal Support</h5>
                                 <p>Internal Issue / Helpdesk</p>
-                                <a href="/web#action=helpdesk_mgmt.helpdesk_ticket_action" aria-label="เปิดใช้งาน แจ้งปัญหาภายใน">เปิดใช้งาน →</a>
+                                <a href="/web#action=helpdesk_mgmt.helpdesk_ticket_action" aria-label="Open Internal Support">Open →</a>
                             </div>
                         </div>
                         <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                             <div class="od19-portal-card">
                                 <div class="od19-portal-icon"><i class="fa fa-bar-chart" aria-hidden="true"/></div>
-                                <h5>แดชบอร์ด</h5>
+                                <h5>Dashboard</h5>
                                 <p>My Dashboard</p>
-                                <a href="/web" aria-label="เปิดใช้งาน แดชบอร์ด">เปิดใช้งาน →</a>
+                                <a href="/web" aria-label="Open Dashboard">Open →</a>
                             </div>
                         </div>
                         <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                             <div class="od19-portal-card">
                                 <div class="od19-portal-icon"><i class="fa fa-book" aria-hidden="true"/></div>
-                                <h5>คู่มือการใช้งาน</h5>
+                                <h5>User Guide</h5>
                                 <p>User Guide</p>
-                                <a href="/web#action=web_tour.tour_action" aria-label="เปิดใช้งาน คู่มือการใช้งาน">เปิดใช้งาน →</a>
+                                <a href="/web#action=web_tour.tour_action" aria-label="Open User Guide">Open →</a>
                             </div>
                         </div>
                     </div>
@@ -515,25 +515,25 @@
                         <div class="col-12">
                             <h5 style="color:var(--od19-dark);font-weight:700;margin-bottom:20px;">
                                 <i class="fa fa-bolt me-2" style="color:var(--od19-secondary);" aria-hidden="true"/>
-                                ทำงานด่วน (Quick Actions)
+                                Quick Actions
                             </h5>
                         </div>
                         <div class="col-md-6 mb-3">
                             <a href="/web#action=helpdesk_mgmt.helpdesk_ticket_action"
                                class="btn btn-primary btn-lg w-100 text-start" style="background:var(--od19-primary);border:none;">
-                                <i class="fa fa-plus-circle me-2" aria-hidden="true"/>แจ้งปัญหาใหม่
+                                <i class="fa fa-plus-circle me-2" aria-hidden="true"/>Report New Issue
                             </a>
                         </div>
                         <div class="col-md-6 mb-3">
                             <a href="/web#action=od19_asset_loan.asset_loan_action"
                                class="btn btn-lg w-100 text-start" style="background:var(--od19-secondary);border:none;color:#2a1a1a;font-weight:600;">
-                                <i class="fa fa-plus-circle me-2" aria-hidden="true"/>ขอยืมอุปกรณ์
+                                <i class="fa fa-plus-circle me-2" aria-hidden="true"/>Request Equipment Loan
                             </a>
                         </div>
                         <div class="col-md-6 mb-3">
                             <a href="/web#action=od19_meeting_room_booking.action_meeting_room_booking"
                                class="btn btn-lg w-100 text-start" style="background:#6b1f1f;border:none;color:#fff;">
-                                <i class="fa fa-calendar-plus-o me-2" aria-hidden="true"/>จองห้องประชุม
+                                <i class="fa fa-calendar-plus-o me-2" aria-hidden="true"/>Book Meeting Room
                             </a>
                         </div>
                     </div>

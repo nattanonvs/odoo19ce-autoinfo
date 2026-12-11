@@ -5,7 +5,7 @@
         <field name="name">od19.iso.management.review.tree</field>
         <field name="model">od19.iso.management.review</field>
         <field name="arch" type="xml">
-            <list string="การทบทวนระบบจัดการ">
+            <list string="Management Review">
                 <field name="name"/>
                 <field name="title"/>
                 <field name="date"/>
@@ -19,14 +19,14 @@
         <field name="name">od19.iso.management.review.form</field>
         <field name="model">od19.iso.management.review</field>
         <field name="arch" type="xml">
-            <form string="การทบทวนระบบจัดการ">
+            <form string="Management Review">
                 <header>
-                    <button name="action_plan" type="object" string="วางแปรยัง" invisible="state != 'draft'"/>
-                    <button name="action_start" type="object" string="เริ่มประชุม" invisible="state != 'planned'"/>
-                    <button name="action_reviewed" type="object" string="ทบทวนแล้ว" invisible="state != 'in_progress'"/>
-                    <button name="action_close" type="object" string="ปิด" class="btn-primary" invisible="state not in ('reviewed','in_progress')"/>
-                    <button name="action_cancel" type="object" string="ยกเลิก" invisible="state in ('closed','cancel')"/>
-                    <button name="action_reset_to_draft" type="object" string="กลับเป็นร่าง" invisible="state not in ('cancel','planned')"/>
+                    <button name="action_plan" type="object" string="Plan" invisible="state != 'draft'"/>
+                    <button name="action_start" type="object" string="Start Meeting" invisible="state != 'planned'"/>
+                    <button name="action_reviewed" type="object" string="Reviewed" invisible="state != 'in_progress'"/>
+                    <button name="action_close" type="object" string="Close" class="btn-primary" invisible="state not in ('reviewed','in_progress')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('closed','cancel')"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state not in ('cancel','planned')"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -46,7 +46,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="ข้อมูลนำเข้า">
+                        <page string="Input Data">
                             <field name="audit_ids" widget="many2many_tags"/>
                             <field name="nc_ids" widget="many2many_tags"/>
                             <field name="input_ids">
@@ -60,7 +60,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="ผลการทบทวน">
+                        <page string="Review Result">
                             <field name="output_summary"/>
                             <field name="decision_ids">
                                 <list>
@@ -74,7 +74,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="รายงานการประชุม">
+                        <page string="Meeting Minutes">
                             <field name="minutes"/>
                         </page>
                     </notebook>

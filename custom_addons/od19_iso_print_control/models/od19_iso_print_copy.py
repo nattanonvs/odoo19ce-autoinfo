@@ -36,23 +36,23 @@ class Od19IsoPrintCopy(models.Model):
     # Identification
     # ------------------------------------------------------------------
     name = fields.Char(
-        string="เลขสำเนา",
+        string="Copy Number",
         compute="_compute_name",
         store=True,
-        help="รูปแบบ {รหัสเอกสาร}/P{ลำดับ 3 หลัก} เช่น FM-PU-12/P001",
+        help="Format {document code}/P{3-digit sequence} e.g. FM-PU-12/P001",
     )
     print_request_id = fields.Many2one(
         "od19.iso.print.request",
-        string="ใบขอพิมพ์",
+        string="Print Request",
         required=True,
         ondelete="cascade",
     )
     document_id = fields.Many2one(
-        "od19.iso.document", string="เอกสาร", required=True, ondelete="cascade"
+        "od19.iso.document", string="Document", required=True, ondelete="cascade"
     )
     department_id = fields.Many2one(
         "hr.department",
-        string="แผนก",
+        string="Department",
         related="document_id.department_id",
         store=True,
         readonly=True,
@@ -60,34 +60,34 @@ class Od19IsoPrintCopy(models.Model):
     revision = fields.Char(
         string="Revision", related="print_request_id.revision", store=True
     )
-    copy_number = fields.Integer(string="ลำดับสำเนา", required=True)
+    copy_number = fields.Integer(string="Copy Sequence", required=True)
     copy_type = fields.Selection(
-        COPY_TYPE, string="ประเภทสำเนา", default="controlled", required=True
+        COPY_TYPE, string="Copy Type", default="controlled", required=True
     )
 
     # ------------------------------------------------------------------
     # Holder / lifecycle dates
     # ------------------------------------------------------------------
-    holder_id = fields.Many2one("res.users", string="ผู้ถือครอง (ภายใน)")
-    holder_name = fields.Char(string="ชื่อผู้ถือครอง (ภายนอก)")
-    holder_dept_id = fields.Many2one("hr.department", string="แผนกผู้ถือครอง")
-    issue_date = fields.Date(string="วันจ่ายสำเนา")
-    return_due_date = fields.Date(string="กำหนดคืน")
-    return_date = fields.Date(string="วันที่คืนจริง")
+    holder_id = fields.Many2one("res.users", string="Holder (Internal)")
+    holder_name = fields.Char(string="Holder Name (External)")
+    holder_dept_id = fields.Many2one("hr.department", string="Owning Department")
+    issue_date = fields.Date(string="Copy Issue Date")
+    return_due_date = fields.Date(string="Return Due Date")
+    return_date = fields.Date(string="Actual Return Date")
     state = fields.Selection(
-        COPY_STATE, string="สถานะ", default=RESERVED, required=True, tracking=True
+        COPY_STATE, string="Status", default=RESERVED, required=True, tracking=True
     )
     replaced_by_id = fields.Many2one(
-        "od19.iso.print.copy", string="แทนที่ด้วย"
+        "od19.iso.print.copy", string="Replaced By"
     )
     replaced_from_id = fields.Many2one(
-        "od19.iso.print.copy", string="แทนที่ฉบับ"
+        "od19.iso.print.copy", string="Supersede Version"
     )
-    reason = fields.Text(string="เหตุผล (ทำลาย/สูญหาย)")
-    stamp_text = fields.Char(string="ข้อความตราประทับ", compute="_compute_stamp_text")
-    qr_payload = fields.Char(string="ข้อมูล QR", compute="_compute_qr_payload")
+    reason = fields.Text(string="Reason (Destroy/Lost)")
+    stamp_text = fields.Char(string="Stamp Text", compute="_compute_stamp_text")
+    qr_payload = fields.Char(string="QR Data", compute="_compute_qr_payload")
     company_id = fields.Many2one(
-        "res.company", string="บริษัท", default=lambda self: self.env.company
+        "res.company", string="Company", default=lambda self: self.env.company
     )
 
     # ------------------------------------------------------------------
@@ -153,42 +153,42 @@ class Od19IsoPrintCopy(models.Model):
         for rec in self:
             if rec.state != RESERVED:
                 raise UserError(
-                    _("จ่ายสำเนาได้เฉพาะสำเนาที่สำรองไว้ (reserved) เท่านั้น")
+                    _("Only reserved copies can be issued")
                 )
             rec.state = ISSUED
             if not rec.issue_date:
                 rec.issue_date = fields.Date.today()
             rec.message_post(
-                body=_("จ่ายสำเนา %s โดย %s") % (rec.name, self.env.user.name)
+                body=_("Copy %s issued by %s") % (rec.name, self.env.user.name)
             )
 
     def action_return(self):
         for rec in self:
             if rec.state != ISSUED:
-                raise UserError(_("คืนได้เฉพาะสำเนาที่จ่ายแล้วเท่านั้น"))
+                raise UserError(_("Only issued copies can be returned"))
             rec.state = RETURNED
             rec.return_date = fields.Date.today()
             rec.message_post(
-                body=_("รับคืนสำเนา %s") % rec.name
+                body=_("Copy %s returned") % rec.name
             )
 
     def action_destroy(self):
         for rec in self:
             if rec.state not in (RESERVED, ISSUED):
                 raise UserError(
-                    _("ทำลายได้เฉพาะสำเนาที่ยังไม่คืน/ไม่ถูกแทนที่")
+                    _("Only copies that are not returned or replaced can be destroyed")
                 )
             rec.state = DESTROYED
-            rec.message_post(body=_("ทำลายสำเนา %s") % rec.name)
+            rec.message_post(body=_("Copy %s destroyed") % rec.name)
 
     def action_mark_lost(self):
         for rec in self:
             if rec.state not in (RESERVED, ISSUED):
                 raise UserError(
-                    _("บันทึกสูญหายได้เฉพาะสำเนาที่ยังไม่คืน/ไม่ถูกแทนที่")
+                    _("Only copies that are not returned or replaced can be marked as lost")
                 )
             rec.state = LOST
-            rec.message_post(body=_("บันทึกสำเนา %s สูญหาย") % rec.name)
+            rec.message_post(body=_("Copy %s marked as lost") % rec.name)
 
     # ------------------------------------------------------------------
     # G1: revision-driven replacement
@@ -214,12 +214,12 @@ class Od19IsoPrintCopy(models.Model):
             "copies_count": len(copies),
             "copy_type": copies[0].copy_type,
             "requester_id": self.env.user.id,
-            "note": _("สร้างอัตโนมัติ: เอกสารเปลี่ยน revision เป็น %s")
+            "note": _("Auto-created: document revision changed to %s")
             % new_revision,
         })
         copies.write({"state": REPLACED})
         request.message_post(
-            body=_("ตรวจพบการเปลี่ยน revision เป็น %s — ต้องพิมพ์แทนสำเนาเดิม %s ใบ")
+            body=_("Revision change detected to %s — %s original copies must be reprinted")
             % (new_revision, len(copies))
         )
         return request
@@ -247,8 +247,8 @@ class Od19IsoPrintCopy(models.Model):
             copy.activity_schedule(
                 "mail.mail_activity_data_todo",
                 user_id=user.id,
-                summary=_("สำเนา %s ค้างคืนเกินกำหนด") % copy.name,
-                note=_("กรุณาคืนสำเนา %s ภายในกำหนด %s")
+                summary=_("Copy %s overdue for return") % copy.name,
+                note=_("Please return copy %s by %s")
                 % (copy.name, copy.return_due_date),
             )
         return True

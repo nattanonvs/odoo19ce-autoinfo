@@ -10,17 +10,17 @@
         <field name="arch" type="xml">
 
             <!-- Partner label follows the direction: the pay-side form shows
-                 "ผู้ขาย / Vendor", the receipt-side shows "ลูกค้า / Customer".
+                 "Vendor", the receipt-side shows "Customer".
                  Core swaps the two partner_id widgets through partner_type
                  (field[1] visible when partner_type='customer', field[2] when
                  'supplier'), so relabelling both keeps each direction correct
                  (C). A translated attribute such as @string may not be used as
                  an inheritance selector, hence the positional [1]/[2]. -->
             <xpath expr="//field[@name='partner_id'][1]" position="attributes">
-                <attribute name="string">ลูกค้า / Customer</attribute>
+                <attribute name="string">Customer</attribute>
             </xpath>
             <xpath expr="//field[@name='partner_id'][2]" position="attributes">
-                <attribute name="string">ผู้ขาย / Vendor</attribute>
+                <attribute name="string">Vendor</attribute>
             </xpath>
 
             <!-- Payer / Payee (K1): hidden on the inbound receipt form, where
@@ -28,14 +28,14 @@
                  (e.g. paying on behalf of another partner). -->
             <xpath expr="//field[@name='partner_id'][2]" position="after">
                 <field name="od19_payer_id"
-                       string="ผู้จ่ายเงิน / Payer"
+                       string="Payer"
                        invisible="payment_type == 'inbound'"/>
                 <field name="od19_payee_id"
-                       string="ผู้รับเงิน / Payee"
+                       string="Payee"
                        invisible="payment_type == 'inbound'"/>
                 <!-- R3: receipt document type drives the RE / TI number series (K8). -->
                 <field name="od19_receipt_doc_type"
-                       string="ประเภทการเปิดเอกสาร / Document type"
+                       string="Document Type"
                        invisible="payment_type != 'inbound'"/>
             </xpath>
             <!-- WHT / VAT detail is composed by the layout owner

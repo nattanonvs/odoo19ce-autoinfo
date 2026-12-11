@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Service Center SD">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B02A2A"/>
+      <stop offset="1" stop-color="#7A1B1B"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <path d="M34 74V60a30 30 0 0 1 60 0v14" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+  <rect x="28" y="70" width="16" height="24" rx="8" fill="#ffffff"/>
+  <rect x="84" y="70" width="16" height="24" rx="8" fill="#ffffff"/>
+  <path d="M92 94v3a9 9 0 0 1-9 9H70" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="67" cy="104" r="6" fill="#ffffff"/>
+</svg>

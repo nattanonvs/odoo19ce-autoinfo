@@ -8,23 +8,23 @@ import { markup } from "@odoo/owl";
  *
  * Walks the employee through the two employee-facing entries that
  * od19_hr_expense_portal adds to the standard Expenses app:
- *  1. "ยื่นใบเบิกค่าใช้จ่าย" — a single-dialog wizard to raise a new expense
+ *  1. "Submit Expense Claim" — a single-dialog wizard to raise a new expense
  *     (category, employee, date, description, amount or mileage, submit now)
- *  2. "ใบเบิกของฉัน" — a personal kanban of the employee's own expenses
+ *  2. "My Expense Claims" — a personal kanban of the employee's own expenses
  */
 registry.category("web_tour.tours").add("od19_hr_expense_portal_tour", {
     url: "/odoo",
     steps: () => [
         ...stepUtils.goToAppSteps(
             "hr_expense.menu_hr_expense_root",
-            markup(_t("มาลองใช้พอร์ทัล <b>เบิกค่าใช้จ่าย</b> ของพนักงานกัน"))
+            markup(_t("Let's explore the employee <b>Expense Claim</b> portal."))
         ),
 
         // --- 1. Quick create wizard ---
         {
-            trigger: navSection("ยื่นใบเบิกค่าใช้จ่าย"),
+            trigger: navSection("Submit Expense Claim"),
             content: markup(_t(
-                "เปิด <b>ยื่นใบเบิกค่าใช้จ่าย</b> เพื่อสร้างใบเบิกใหม่ในหน้าต่างเดียว"
+                "Open <b>Submit Expense Claim</b> to create a new claim in a single dialog."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -32,54 +32,55 @@ registry.category("web_tour.tours").add("od19_hr_expense_portal_tour", {
         {
             trigger: ".o_field_widget[name='expense_category_id']",
             content: markup(_t(
-                "เลือก <b>หมวดค่าใช้จ่าย</b> — ถ้าเป็นหมวดค่าเดินทาง (Mileage) " +
-                "ระบบจะสลับช่องเป็น ระยะทาง × อัตราต่อกิโลเมตรให้อัตโนมัติ"
+                "Choose the <b>Category</b> — if it is a Mileage category, " +
+                "the fields switch automatically to distance × rate per km."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='employee_id']",
-            content: markup(_t("ยืนยัน <b>พนักงาน</b> เจ้าของใบเบิก (ค่าเริ่มต้นคือตัวคุณเอง)")),
+            content: markup(_t("Confirm the <b>Employee</b> who owns the claim (defaults to yourself).")),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='expense_date']",
-            content: markup(_t("ระบุ <b>วันที่</b> ที่เกิดค่าใช้จ่าย")),
+            content: markup(_t("Set the <b>Date</b> the expense was incurred.")),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='description'] input",
-            content: markup(_t("กรอก <b>รายละเอียด</b> ของค่าใช้จ่าย")),
-            run: "edit ค่าเดินทางเข้าพบลูกค้า - เดโม OD19",
+            content: markup(_t("Enter the expense <b>Description</b>.")),
+            run: "edit " + _t("Client Visit - Transportation - OD19 Demo"),
         },
         {
             trigger: ".o_field_widget[name='analytic_account_id']",
             content: markup(_t(
-                "เลือก <b>Analytic Account</b> (บังคับ) เพื่อกำหนดว่าค่าใช้จ่ายนี้ " +
-                "ปันส่วนต้นทุนไปที่โครงการ/แผนกใด"
+                "Select an <b>Analytic Account</b> (required) to allocate this expense's " +
+                "cost to a project or department."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='total_amount']",
             content: markup(_t(
-                "<b>ยอดรวม</b> คำนวณให้เองจากจำนวนเงิน หรือ ระยะทาง × อัตรา ในกรณี Mileage"
+                "The <b>Total</b> is computed automatically from the amount, or from " +
+                "distance × rate for Mileage."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='submit_now']",
             content: markup(_t(
-                "ติ๊ก <b>ส่งอนุมัติทันที</b> เพื่อยื่นขออนุมัติหลังสร้าง " +
-                "หรือเอาออกเพื่อเก็บเป็นฉบับร่างก่อน"
+                "Tick <b>Submit Now</b> to submit for approval after creating, " +
+                "or untick it to keep a draft first."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: "footer button[special='cancel']",
             content: markup(_t(
-                "กด <b>ยกเลิก</b> ที่นี่เพื่อดูขั้นตอนโดยไม่สร้างข้อมูลตัวอย่างจริง " +
-                "(ปุ่ม <b>ยื่นใบเบิก</b> จะสร้างและส่งใบเบิกจริง)"
+                "Click <b>Cancel</b> here to walk through the steps without creating real " +
+                "demo data (the <b>Submit Claim</b> button creates and submits a real claim)."
             )),
             tooltipPosition: "top",
             run: "click",
@@ -87,24 +88,24 @@ registry.category("web_tour.tours").add("od19_hr_expense_portal_tour", {
 
         // --- 2. My Expenses kanban ---
         {
-            trigger: navSection("ใบเบิกของฉัน"),
-            content: markup(_t("เปิด <b>ใบเบิกของฉัน</b> เพื่อดูใบเบิกทั้งหมดของคุณ")),
+            trigger: navSection("My Expense Claims"),
+            content: markup(_t("Open <b>My Expense Claims</b> to see all your claims.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_kanban_view",
             content: markup(_t(
-                "การ์ดแต่ละใบคือหนึ่งใบเบิก จัดกลุ่มตาม <b>สถานะ</b> " +
-                "และแสดงพนักงาน เจ้าของ และคำใบ้การอนุมัติ"
+                "Each card is one claim, grouped by <b>Status</b> and showing " +
+                "the employee, the owner and an approval hint."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_kanban_view",
             content: markup(_t(
-                "จบการแนะนำ <b>พอร์ทัลเบิกค่าใช้จ่าย</b> แล้ว! ยื่นใบเบิกผ่านวิซาร์ด " +
-                "แล้วติดตามสถานะของตัวเองได้จาก <b>ใบเบิกของฉัน</b>"
+                "The <b>Expense Claim portal</b> tour is complete! Submit a claim through " +
+                "the wizard, then track your own status from <b>My Expense Claims</b>."
             )),
             run: "click",
         },

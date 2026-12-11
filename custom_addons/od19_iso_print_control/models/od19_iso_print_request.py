@@ -41,55 +41,55 @@ class Od19IsoPrintRequest(models.Model):
     _rec_name = "name"
 
     name = fields.Char(
-        string="เลขที่ใบขอพิมพ์",
+        string="Print Request Number",
         default="/",
         copy=False,
         readonly=True,
-        help="รูปแบบ PRN{yy}-{NNN} เช่น PRN26-001",
+        help="Format PRN{yy}-{NNN} e.g. PRN26-001",
     )
     document_id = fields.Many2one(
         "od19.iso.document",
-        string="เอกสาร",
+        string="Document",
         required=True,
         ondelete="cascade",
     )
     revision = fields.Char(
         string="Revision (snapshot)",
-        help="revision ของเอกสารที่ขอพิมพ์",
+        help="revision of the document requested for printing",
     )
     request_type = fields.Selection(
-        REQUEST_TYPE, string="ประเภทคำขอ", default=NEW_PRINT, required=True
+        REQUEST_TYPE, string="Request Type", default=NEW_PRINT, required=True
     )
-    copies_count = fields.Integer(string="จำนวนสำเนา", default=1, required=True)
+    copies_count = fields.Integer(string="Number of Copies", default=1, required=True)
     copy_type = fields.Selection(
-        COPY_TYPE, string="ประเภทสำเนา", default="controlled", required=True
+        COPY_TYPE, string="Copy Type", default="controlled", required=True
     )
     distribution_list_id = fields.Many2one(
         "od19.iso.distribution.list",
-        string="ทะเบียนแจกจ่าย",
+        string="Distribution Register",
         ondelete="set null",
     )
     requester_id = fields.Many2one(
         "res.users",
-        string="ผู้ขอ",
+        string="Requester",
         default=lambda self: self.env.user,
         required=True,
     )
     state = fields.Selection(
-        REQUEST_STATE, string="สถานะ", default=DRAFT, required=True, tracking=True
+        REQUEST_STATE, string="Status", default=DRAFT, required=True, tracking=True
     )
-    printed_by_id = fields.Many2one("res.users", string="ผู้พิมพ์ (DCC)")
-    print_date = fields.Datetime(string="เวลาพิมพ์จริง")
+    printed_by_id = fields.Many2one("res.users", string="Printed By (DCC)")
+    print_date = fields.Datetime(string="Actual Print Time")
     copy_ids = fields.One2many(
-        "od19.iso.print.copy", "print_request_id", string="สำเนาที่พิมพ์"
+        "od19.iso.print.copy", "print_request_id", string="Printed Copy"
     )
-    copy_count = fields.Integer(string="จำนวนสำเนาที่สร้าง", compute="_compute_copy_count")
-    note = fields.Text(string="หมายเหตุ")
+    copy_count = fields.Integer(string="Number of Copies Created", compute="_compute_copy_count")
+    note = fields.Text(string="Note")
     company_id = fields.Many2one(
-        "res.company", string="บริษัท", default=lambda self: self.env.company
+        "res.company", string="Company", default=lambda self: self.env.company
     )
     effective_applied = fields.Boolean(
-        string="ประมวลผลการอนุมัติแล้ว", default=False, copy=False
+        string="Approval Processed", default=False, copy=False
     )
 
     @api.depends("copy_ids")
@@ -133,39 +133,39 @@ class Od19IsoPrintRequest(models.Model):
     def action_submit(self):
         for rec in self:
             if rec.state != DRAFT:
-                raise UserError(_("ส่งอนุมัติได้เฉพาะใบขอพิมพ์ที่เป็นฉบับร่าง"))
+                raise UserError(_("Only draft print requests can be submitted for approval"))
             if rec.copies_count <= 0:
-                raise UserError(_("จำนวนสำเนาต้องมากกว่า 0"))
+                raise UserError(_("The number of copies must be greater than 0"))
             rec.state = REVIEW
-            rec.message_post(body=_("ส่งขออนุมัติพิมพ์ %s สำเนา") % rec.copies_count)
+            rec.message_post(body=_("Requested approval to print %s copies") % rec.copies_count)
 
     def action_approve(self):
         for rec in self:
             if rec.state != REVIEW:
-                raise UserError(_("อนุมัติได้เฉพาะใบขอพิมพ์ที่รออนุมัติ"))
+                raise UserError(_("Only print requests awaiting approval can be approved"))
             rec._apply_approval_effect()
             rec.state = APPROVED
             rec.message_post(
-                body=_("อนุมัติการพิมพ์ %s สำเนา") % rec.copies_count
+                body=_("Approved printing of %s copies") % rec.copies_count
             )
 
     def action_mark_printed(self):
         for rec in self:
             if rec.state != APPROVED:
-                raise UserError(_("บันทึกการพิมพ์ได้เฉพาะใบที่อนุมัติแล้ว"))
+                raise UserError(_("Only approved requests can be marked as printed"))
             rec.state = PRINTED
             rec.printed_by_id = self.env.user
             rec.print_date = fields.Datetime.now()
             rec.message_post(
-                body=_("พิมพ์เอกสารจริงโดย %s") % self.env.user.name
+                body=_("Document printed by %s") % self.env.user.name
             )
 
     def action_cancel(self):
         for rec in self:
             if rec.state == PRINTED:
-                raise UserError(_("ไม่สามารถยกเลิกใบขอพิมพ์ที่พิมพ์แล้ว"))
+                raise UserError(_("A print request that has been printed cannot be cancelled"))
             rec.state = CANCELLED
-            rec.message_post(body=_("ยกเลิกใบขอพิมพ์"))
+            rec.message_post(body=_("Print request cancelled"))
 
     def action_reset_draft(self):
         for rec in self:
@@ -193,6 +193,6 @@ class Od19IsoPrintRequest(models.Model):
                 "copy_type": self.copy_type,
             })
         self.message_post(
-            body=_("สร้างสำเนาควบคุม %s ใบสำหรับพิมพ์") % self.copies_count
+            body=_("Created %s controlled copies for printing") % self.copies_count
         )
         return True

@@ -112,7 +112,7 @@ class TestPayableControlGate(AccountTestInvoicingCommon):
     def test_post_blocked_until_approved(self):
         self.env.company.od19_enforce_prepare_approval = True
         payment = self._create_payment()
-        with self.assertRaisesRegex(UserError, "ยังไม่ผ่านการอนุมัติ"):
+        with self.assertRaisesRegex(UserError, "has not been approved"):
             payment.action_post()
         self.assertEqual(payment.state, "draft")
 
@@ -150,7 +150,7 @@ class TestPayableControlGate(AccountTestInvoicingCommon):
     def test_override_requires_reason(self):
         self.env.company.od19_enforce_prepare_approval = True
         payment = self._create_payment()
-        with self.assertRaisesRegex(UserError, "เหตุผล"):
+        with self.assertRaisesRegex(UserError, "override reason"):
             payment.action_od19_override()
         self.assertFalse(payment.od19_approval_override)
 
@@ -169,13 +169,13 @@ class TestPayableControlGate(AccountTestInvoicingCommon):
         payment.od19_override_reason = "urgent payment per management order"
         payment.action_od19_override()
         bodies = " ".join(payment.message_ids.mapped("body"))
-        self.assertIn("Approval Override", bodies)
+        self.assertIn("approval override", bodies)
 
     def test_override_denied_for_non_approver(self):
         clerk = self._create_gate_user("gate_clerk_ovr", ["account.group_account_invoice"])
         payment = self._create_payment()
         payment.od19_override_reason = "x"
-        with self.assertRaisesRegex(UserError, "เฉพาะผู้อนุมัติ"):
+        with self.assertRaisesRegex(UserError, "payment approvers"):
             payment.with_user(clerk).action_od19_override()
 
     # ------------------------------------------------------------------
@@ -186,7 +186,7 @@ class TestPayableControlGate(AccountTestInvoicingCommon):
         maker = self._create_gate_user("gate_maker_sod", ["account.group_account_invoice"])
         payment = self._create_payment()
         self._force_prepared(payment, maker)
-        with self.assertRaisesRegex(UserError, "แยกหน้าที่"):
+        with self.assertRaisesRegex(UserError, "Segregation of Duties"):
             payment.with_user(maker).action_od19_approve()
         self.assertEqual(payment.od19_prepare_state, "prepared")
 

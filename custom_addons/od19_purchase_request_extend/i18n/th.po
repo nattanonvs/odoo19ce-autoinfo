@@ -26,3 +26,97 @@ msgstr "คำขอซื้อ"
 #. module: od19_purchase_request_extend
 msgid "Purchase Request Lines"
 msgstr "รายการคำขอซื้อ"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request.py:0
+msgid "Approved: %s"
+msgstr "คำขอซื้อได้รับการอนุมัติแล้ว: %s"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request.py:0
+msgid "Please specify the Request Reason for requests marked Urgent or Emergency"
+msgstr "กรุณาระบุเหตุผลในการขอซื้อ (Request Reason) สำหรับคำขอที่มีความเร่งด่วน Urgent หรือ Emergency"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request.py:0
+msgid "Purchase Request for Approval: %s"
+msgstr "คำขอซื้อรออนุมัติ: %s"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request.py:0
+msgid "Purchase request pending approval: %s\nRequested by: %s\nPriority: %s\nEstimated: %s %s"
+msgstr "มีใบคำขอซื้อรอการอนุมัติ: %s\nผู้ขอ: %s\nความเร่งด่วน: %s\nประมาณการ: %s %s"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request.py:0
+msgid "Rejected: %s"
+msgstr "คำขอซื้อถูกปฏิเสธ: %s"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request.py:0
+msgid "Your purchase request %s has been approved"
+msgstr "คำขอซื้อ %s ของคุณได้รับการอนุมัติแล้ว"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request.py:0
+msgid "Your purchase request %s has been rejected"
+msgstr "คำขอซื้อ %s ของคุณถูกปฏิเสธ"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request.py:0
+msgid "Budget Year"
+msgstr "ปีงบประมาณ"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/views/purchase_request_views.xml:0
+msgid "Emergency"
+msgstr "ด่วนพิเศษ"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request_line.py:0
+msgid "Line Justification"
+msgstr "เหตุผลรายการ"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/views/purchase_request_views.xml:0
+msgid "Normal"
+msgstr "ปกติ"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request.py:0
+msgid "Priority"
+msgstr "ความเร่งด่วน"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request_line.py:0
+msgid "Related Asset"
+msgstr "Asset ที่เกี่ยวข้อง"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request.py:0
+msgid "Request Reason"
+msgstr "เหตุผลในการขอซื้อ"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request.py:0
+msgid "Requesting Department"
+msgstr "หน่วยงานที่ขอ"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request.py:0
+msgid "Source Issue"
+msgstr "แหล่งที่มาจากแจ้งปัญหา"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/views/purchase_request_views.xml:0
+msgid "Urgent"
+msgstr "ด่วน"
+
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request_line.py:0
+msgid "If this line relates to an existing asset"
+msgstr "ถ้ารายการนี้เกี่ยวข้องกับ asset ที่มีอยู่"
+#. module: od19_purchase_request_extend
+#: code:addons/od19_purchase_request_extend/models/purchase_request.py:0
+msgid "Reason is required"
+msgstr "ต้องระบุเหตุผล"

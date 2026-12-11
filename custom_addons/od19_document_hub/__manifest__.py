@@ -3,7 +3,7 @@
 
 {
     "name": "OD19 Document Hub",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.1",
     "category": "Document Management",
     "summary": "ศูนย์กลาง metadata หมวด และการค้นหาเอกสารแนบ (ir.attachment)",
     "author": "TRAE",
@@ -16,9 +16,11 @@
         "data/od19_document_category_data.xml",
         "views/od19_document_category_views.xml",
         "views/od19_document_retention_policy_views.xml",
+        "views/od19_document_bulk_category_views.xml",
         "views/ir_attachment_views.xml",
         "views/od19_document_hub_menus.xml",
     ],
+    "icon": "/od19_document_hub/static/description/icon.svg",
     "installable": True,
     "application": True,
     "auto_install": False,

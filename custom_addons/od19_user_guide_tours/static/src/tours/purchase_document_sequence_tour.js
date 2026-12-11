@@ -20,17 +20,17 @@ registry.category("web_tour.tours").add("od19_purchase_document_sequence_tour", 
     steps: () => [
         ...stepUtils.goToAppSteps(
             "purchase.menu_purchase_root",
-            markup(_t("มาดูระบบ <b>ออกเลขเอกสาร ISO แยกตามแผนก</b> ของใบสั่งซื้อ ในแอป <b>Purchase</b> กัน"))
+            markup(_t("Let's explore the <b>ISO document numbering by department</b> for purchase orders in the <b>Purchase</b> app."))
         ),
         {
             trigger: navSection("Orders"),
-            content: markup(_t("เปิดเมนู <b>Orders</b>")),
+            content: markup(_t("Open the <b>Orders</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Purchase Orders"),
-            content: markup(_t("เปิด <b>Purchase Orders</b>")),
+            content: markup(_t("Open <b>Purchase Orders</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -38,23 +38,25 @@ registry.category("web_tour.tours").add("od19_purchase_document_sequence_tour", 
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "นี่คือรายการใบสั่งซื้อ — คอลัมน์ <b>Reference</b> จะถูกออกให้อัตโนมัติ " +
-                "โดยอ้างอิงจาก <b>แผนก</b> และ <b>ประเภทการจัดซื้อ</b> เปิดใบสั่งซื้อใดก็ได้เพื่อดูฟิลด์ที่ใช้กำหนด"
+                "This is the purchase order list — the <b>Reference</b> column is generated automatically " +
+                "from the <b>Department</b> and <b>Purchase Type</b>. Open any purchase order to see the " +
+                "fields that control it."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_list_renderer .o_data_row:first td.o_data_cell[name='name']",
-            content: markup(_t("เปิดใบสั่งซื้อใบแรกเพื่อดูรายละเอียด")),
+            content: markup(_t("Open the first purchase order for details.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_field_widget[name='department_id']",
             content: markup(_t(
-                "<b>Department</b> — แผนกของใบสั่งซื้อ เป็นตัวเลือกลำดับเลข (Sequence) ที่จะใช้รัน " +
-                "เช่น แผนก BA, TA, IA หรือ F/DES เพื่อให้ได้เลขเอกสารแยกตามแผนก"
+                "<b>Department</b> — the department of the purchase order selects the running sequence " +
+                "to use, for example the BA, TA, IA or F/DES department, so that document numbers are " +
+                "split by department."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -62,9 +64,9 @@ registry.category("web_tour.tours").add("od19_purchase_document_sequence_tour", 
         {
             trigger: ".o_field_widget[name='od19_purchase_type']",
             content: markup(_t(
-                "<b>Purchase Type</b> — ประเภทการจัดซื้อ: <b>Local</b> ใช้ชุด PB/PT/PI/PF, " +
-                "<b>Indent/Import</b> ใช้ชุด IB/IT/II และ <b>Bulk</b> ใช้ชุด BULK " +
-                "เป็นตัวกำหนดรูปแบบและคำนำหน้าของเลขเอกสาร"
+                "<b>Purchase Type</b> — the purchase type: <b>Local</b> uses the PB/PT/PI/PF series, " +
+                "<b>Indent/Import</b> uses the IB/IT/II series and <b>Bulk</b> uses the BULK series; " +
+                "it determines the format and prefix of the document number."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -73,9 +75,9 @@ registry.category("web_tour.tours").add("od19_purchase_document_sequence_tour", 
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "จบการแนะนำ <b>เลขเอกสารใบสั่งซื้อ</b> แล้ว! เลข Reference จะออกอัตโนมัติจาก " +
-                "<b>แผนก + ประเภทการจัดซื้อ</b> (Local = PB/PT/PI/PF, Indent = IB/IT/II, Bulk = BULK) " +
-                "แยกชุดเลขต่อแผนกเพื่อไม่ให้รหัสชนกัน"
+                "Purchase order document numbering tour complete! The Reference number is generated " +
+                "automatically from the <b>Department + Purchase Type</b> (Local = PB/PT/PI/PF, " +
+                "Indent = IB/IT/II, Bulk = BULK), with a separate number series per department to avoid collisions."
             )),
             run: "click",
         },

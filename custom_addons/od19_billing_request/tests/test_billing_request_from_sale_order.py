@@ -209,3 +209,44 @@ class TestBillingRequestFromSaleOrder(AccountTestInvoicingCommon):
         self.assertTrue(
             self.env.ref("od19_billing_request.view_order_form_od19_billing_request")
         )
+
+    # ------------------------------------------------------------------
+    # Smart Billing button summary (od19_billing_summary_state)
+    # ------------------------------------------------------------------
+    _SUMMARY_FIELDS = [
+        "od19_billing_request_count",
+        "od19_billing_summary_state",
+    ]
+
+    def test_billing_summary_state_none_before_request(self):
+        so = self._confirmed_so([("Service", 3.0, 50.0)])
+
+        self.assertEqual(so.od19_billing_request_count, 0)
+        self.assertEqual(so.od19_billing_summary_state, "none")
+
+    def test_billing_summary_state_follows_requests(self):
+        so = self._confirmed_so([("Service", 3.0, 50.0)])
+
+        _action, request = self._request_from(so)
+        # Non-stored compute reading another model: invalidate before asserting.
+        so.invalidate_recordset(self._SUMMARY_FIELDS)
+        self.assertEqual(so.od19_billing_request_count, 1)
+        self.assertEqual(so.od19_billing_summary_state, "draft")
+
+        request.write({"state": "submitted"})
+        so.invalidate_recordset(self._SUMMARY_FIELDS)
+        self.assertEqual(so.od19_billing_summary_state, "submitted")
+
+        request.write({"state": "invoiced"})
+        so.invalidate_recordset(self._SUMMARY_FIELDS)
+        self.assertEqual(so.od19_billing_summary_state, "invoiced")
+
+    def test_billing_summary_ignores_cancelled_request(self):
+        so = self._confirmed_so([("Service", 3.0, 50.0)])
+
+        _action, request = self._request_from(so)
+        request.write({"state": "cancelled"})
+        so.invalidate_recordset(self._SUMMARY_FIELDS)
+
+        self.assertEqual(so.od19_billing_request_count, 0)
+        self.assertEqual(so.od19_billing_summary_state, "none")

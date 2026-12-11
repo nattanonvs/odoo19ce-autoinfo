@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_department_form_inherit_od19_di_seq" model="ir.ui.view">
+        <field name="name">hr.department.form.inherit.od19.di.seq</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id"
+               ref="od19_purchase_document_sequence.view_department_form_inherit_od19_seq"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='pr_sequence_id']/parent::group/parent::group" position="inside">
+                <group string="Delivery">
+                    <field name="od19_di_sequence_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

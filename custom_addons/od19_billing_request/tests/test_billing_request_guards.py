@@ -1,20 +1,21 @@
 from odoo.exceptions import ValidationError
-from odoo.tests.common import TransactionCase, tagged
+from odoo.tests import tagged
+
+from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 
 @tagged("post_install", "-at_install")
-class TestBillingRequestGuards(TransactionCase):
+class TestBillingRequestGuards(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.customer = cls.env["res.partner"].create({"name": "BR Customer"})
+        cls.customer = cls.partner_a
+        cls.product = cls.product_a
         # ``service`` avoids creating an outgoing delivery picking on confirm
         # (od19_delivery_label requires a DEPT code on those pickings).
-        cls.product = cls.env["product.product"].create(
-            {"name": "BR Widget", "type": "service", "list_price": 50.0}
-        )
+        cls.product.type = "service"
         cls.product.invoice_policy = "order"
-        cls.so = cls.env["sale.order"].create(
+        cls.so = cls.env["sale.order"].sudo().create(
             {
                 "partner_id": cls.customer.id,
                 "order_line": [
@@ -82,3 +83,22 @@ class TestBillingRequestGuards(TransactionCase):
         self.assertAlmostEqual(self.sale_line.qty_invoiced, 10.0)
         with self.assertRaises(ValidationError):
             self._request_with(1.0)
+
+    # P3: actionable line-level messages (Standard §8.2)
+    def test_zero_quantity_message_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self._request_with(0.0)
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this line", message)
+        self.assertIn("Quantity must be greater than zero", message)
+        self.assertIn("Go to Lines", message)
+        self.assertIn("try again", message)
+
+    def test_over_bill_message_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self._request_with(11.0)
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this line", message)
+        self.assertIn("still billable on", message)
+        self.assertIn("Go to Lines", message)
+        self.assertIn("try again", message)

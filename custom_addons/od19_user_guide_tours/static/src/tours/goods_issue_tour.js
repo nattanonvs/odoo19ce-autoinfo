@@ -6,7 +6,7 @@ import { markup } from "@odoo/owl";
 /**
  * OD19 Goods Issue Tour
  *
- * Walks the user through the Thai goods issue (ใบเบิกสินค้า) request that
+ * Walks the user through the goods issue request that
  * extends the OCA stock request workflow with issue type, department,
  * employee and job reference:
  *  1. Open the Stock Requests app
@@ -19,7 +19,7 @@ registry.category("web_tour.tours").add("od19_goods_issue_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "stock_request.menu_stock_request_root",
-            markup(_t("Let's create a <b>Goods Issue</b> request (ใบเบิกสินค้า)."))
+            markup(_t("Let's create a <b>Goods Issue</b> request."))
         ),
 
         {
@@ -29,12 +29,12 @@ registry.category("web_tour.tours").add("od19_goods_issue_tour", {
             run: "click",
         },
         {
-            trigger: navItem("ใบเบิกสินค้า / Goods Issue"),
-            content: markup(_t("Open <b>ใบเบิกสินค้า / Goods Issue</b>.")),
+            trigger: navItem("Goods Issue"),
+            content: markup(_t("Open <b>Goods Issue</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("ใบเบิกสินค้า / Goods Issue"),
+        waitForAction("Goods Issue"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(

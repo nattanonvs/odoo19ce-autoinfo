@@ -47,7 +47,7 @@ registry.category("web_tour.tours").add("od19_sale_report_native_tour", {
             content: markup(_t(
                 "Open the <b>Print</b> action menu (printer icon of the control panel) and pick a " +
                 "report: <b>Sale Order (Classic)</b>, <b>Sale Order (Modern)</b> or any of the Thai " +
-                "variants (มินิมอล, องค์กร, เรียบหรู, ...). Every report is rendered by QWeb, so it " +
+                "variants (Minimal, Corporate, Premium, ...). Every report is rendered by QWeb, so it " +
                 "no longer needs Jasper or jasperstarter."
             )),
             tooltipPosition: "bottom",

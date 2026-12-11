@@ -12,7 +12,7 @@
     <!-- Goods Issue menu under the OCA Stock Requests > Operations menu -->
     <menuitem
         id="menu_od19_goods_issue"
-        name="ใบเบิกสินค้า / Goods Issue"
+        name="Goods Issue"
         parent="stock_request.menu_stock_request_operations"
         action="action_od19_goods_issue"
         groups="stock_request.group_stock_request_user,stock_request.group_stock_request_manager"
@@ -22,7 +22,7 @@
     <!-- Goods Issue Type menu under the OCA Stock Requests > Master Data menu -->
     <menuitem
         id="menu_od19_goods_issue_type"
-        name="ประเภทการเบิก / Issue Types"
+        name="Issue Types"
         parent="stock_request.menu_stock_request_master_data"
         action="action_od19_goods_issue_type"
         groups="stock_request.group_stock_request_manager"

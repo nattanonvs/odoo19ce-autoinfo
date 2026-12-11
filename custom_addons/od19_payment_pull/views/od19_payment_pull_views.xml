@@ -8,7 +8,7 @@
         <field name="name">od19.payment.pull.wizard.form</field>
         <field name="model">od19.payment.pull.wizard</field>
         <field name="arch" type="xml">
-            <form string="ดึงเอกสารตั้งใบสำคัญ / Pull documents into voucher">
+            <form string="Pull documents into voucher">
                 <group>
                     <group>
                         <field name="payment_type" widget="radio"/>
@@ -26,11 +26,9 @@
                     </group>
                 </group>
                 <div class="mb-2 text-muted">
-                    <span class="me-3">เลือก <field name="selected_count" class="oe_inline"/> รายการ
-                        / <field name="selected_count" class="oe_inline"/> selected</span>
-                    <span class="me-3">รวม <field name="selected_amount" class="oe_inline" widget="monetary"/></span>
-                    <span>จะสร้าง <field name="planned_voucher_count" class="oe_inline"/> ใบสำคัญ
-                        / <field name="planned_voucher_count" class="oe_inline"/> voucher(s)</span>
+                    <span class="me-3">Selected: <field name="selected_count" class="oe_inline"/></span>
+                    <span class="me-3">Total: <field name="selected_amount" class="oe_inline" widget="monetary"/></span>
+                    <span>Will create <field name="planned_voucher_count" class="oe_inline"/> voucher(s)</span>
                     <field name="currency_id" invisible="1"/>
                 </div>
                 <field name="line_ids" nolabel="1">
@@ -52,16 +50,16 @@
                 </field>
                 <footer>
                     <button name="action_pull" type="object"
-                            string="ดึงรายการ &amp; สร้างใบสำคัญ / Pull &amp; Create"
+                            string="Pull &amp; Create"
                             class="btn-primary"/>
-                    <button string="ยกเลิก / Cancel" special="cancel" class="btn-secondary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
                 </footer>
             </form>
         </field>
     </record>
 
     <record id="action_od19_payment_pull_wizard_outbound" model="ir.actions.act_window">
-        <field name="name">สร้างใบสำคัญจ่าย (ดึงเอกสาร) / New Voucher (Pull)</field>
+        <field name="name">New Payment Voucher (Pull)</field>
         <field name="res_model">od19.payment.pull.wizard</field>
         <field name="view_mode">form</field>
         <field name="view_id" ref="view_od19_payment_pull_wizard_form"/>
@@ -70,7 +68,7 @@
     </record>
 
     <record id="action_od19_payment_pull_wizard_inbound" model="ir.actions.act_window">
-        <field name="name">สร้างใบสำคัญรับ (ดึงเอกสาร) / New Voucher (Pull)</field>
+        <field name="name">New Receipt Voucher (Pull)</field>
         <field name="res_model">od19.payment.pull.wizard</field>
         <field name="view_mode">form</field>
         <field name="view_id" ref="view_od19_payment_pull_wizard_form"/>
@@ -93,12 +91,12 @@
             <header position="inside">
                 <button name="%(action_od19_payment_pull_wizard_outbound)d"
                         type="action"
-                        string="สร้างใบสำคัญจ่าย (ดึงเอกสาร) / New Voucher (Pull)"
+                        string="New Payment Voucher (Pull)"
                         class="btn-primary"
                         invisible="context.get('default_payment_type') == 'inbound'"/>
                 <button name="%(action_od19_payment_pull_wizard_inbound)d"
                         type="action"
-                        string="สร้างใบสำคัญรับ (ดึงเอกสาร) / New Voucher (Pull)"
+                        string="New Receipt Voucher (Pull)"
                         class="btn-primary"
                         invisible="context.get('default_payment_type') != 'inbound'"/>
             </header>

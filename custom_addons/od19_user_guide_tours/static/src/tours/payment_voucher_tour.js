@@ -8,9 +8,9 @@ import { markup } from "@odoo/owl";
  *
  * Walks the user through the payment voucher / receipt workflow of
  * od19_accounting_payment_voucher_reports:
- *  1. Vendors ▸ Payment Vouchers / ใบสำคัญจ่าย (outbound register)
+ *  1. Vendors ▸ Payment Vouchers (outbound register)
  *  2. The Prepare → Approve → Override gate on the account.payment form
- *  3. Customers ▸ Prepare Receipt / ใบสำคัญรับเงิน (inbound register)
+ *  3. Customers ▸ Prepare Receipt (inbound register)
  *  4. The Accounts Payable Prepare/Approve gate in Settings
  */
 registry.category("web_tour.tours").add("od19_payment_voucher_tour", {
@@ -18,45 +18,45 @@ registry.category("web_tour.tours").add("od19_payment_voucher_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "account.menu_finance",
-            markup(_t("มาเรียนรู้ <b>ใบสำคัญจ่าย / ใบสำคัญรับเงิน</b> พร้อมขั้นตอน เตรียม–อนุมัติ กัน"))
+            markup(_t("Let's learn about <b>Payment Vouchers and Receipt Vouchers</b> together with the Prepare–Approve steps."))
         ),
 
         // --- Payment Vouchers register (Vendors) ---
         {
             trigger: navSection("Vendors"),
-            content: markup(_t("เปิดเมนู <b>Vendors / ผู้ขาย</b>")),
+            content: markup(_t("Open the <b>Vendors</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("Payment Vouchers / ใบสำคัญจ่าย"),
-            content: markup(_t("เปิดทะเบียน <b>ใบสำคัญจ่าย (Payment Vouchers)</b>")),
+            trigger: navItem("Payment Vouchers"),
+            content: markup(_t("Open the <b>Payment Vouchers</b> register.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Payment Vouchers / ใบสำคัญจ่าย"),
+        waitForAction("Payment Vouchers"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "ทะเบียนนี้แสดงใบสำคัญจ่ายทุกสถานะ: <b>ร่าง → เตรียมจ่าย → อนุมัติ → จ่ายแล้ว</b> " +
-                "พร้อมตัวกรอง ยังไม่จ่าย / เตรียมจ่ายแล้ว / อนุมัติแล้ว และปุ่ม " +
-                "<b>พิมพ์ทะเบียน / Print Register</b> ด้านบนของรายการ"
+                "This register shows payment vouchers in every status: <b>Draft → Prepared → Approved → Paid</b>, " +
+                "with the <b>Outstanding</b>, <b>Prepared</b> and <b>Approved</b> filters and a " +
+                "<b>Print Register</b> button above the list."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_list_button_add",
-            content: markup(_t("กด <b>New</b> เพื่อเปิดใบสำคัญจ่ายใหม่")),
+            content: markup(_t("Click <b>New</b> to open a new payment voucher.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_form_statusbar",
             content: markup(_t(
-                "บนใบสำคัญมีปุ่มควบคุม 3 ปุ่ม: <b>เตรียมจ่าย / Prepare</b> (ผู้จัดทำกดเพื่อส่งเรื่อง) " +
-                "→ <b>อนุมัติ / Approve</b> (ผู้อนุมัติกดยืนยัน) และ " +
-                "<b>ข้ามการอนุมัติ / Override</b> (สำหรับหัวหน้างานเมื่อจำเป็น)"
+                "The voucher has 3 control buttons: <b>Prepare</b> (the preparer clicks to submit it), " +
+                "→ <b>Approve</b> (the approver clicks to confirm) and " +
+                "<b>Override</b> (for supervisors when needed)."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -66,13 +66,13 @@ registry.category("web_tour.tours").add("od19_payment_voucher_tour", {
         // --- Payment Receipt register (Customers) ---
         {
             trigger: navSection("Customers"),
-            content: markup(_t("เปิดเมนู <b>Customers / ลูกค้า</b> ฝั่งรับเงิน")),
+            content: markup(_t("Open the <b>Customers</b> menu for the receipt side.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Prepare Receipt"),
-            content: markup(_t("เปิดทะเบียน <b>Prepare Receipt / ใบสำคัญรับเงิน</b>")),
+            content: markup(_t("Open the <b>Prepare Receipt</b> register.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -80,8 +80,8 @@ registry.category("web_tour.tours").add("od19_payment_voucher_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "ใบสำคัญรับเงินคือรายการรับชำระจากลูกค้า (inbound) ใช้ขั้นตอนเตรียม–อนุมัติ " +
-                "แบบเดียวกัน และพิมพ์ใบสำคัญรับเงินได้จากเมนู Print"
+                "The receipt voucher is a customer collection (inbound) entry; it uses the same " +
+                "Prepare–Approve steps and can be printed from the Print menu."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -89,10 +89,10 @@ registry.category("web_tour.tours").add("od19_payment_voucher_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "Payment Voucher tour complete! เปิด/ปิดประตูควบคุมได้ที่ " +
-                "<b>Configuration ▸ Settings</b> หัวข้อ " +
+                "Payment Voucher tour complete! You can turn the control gate on or off in " +
+                "<b>Configuration ▸ Settings</b> under " +
                 "<b>Accounts Payable – Prepare/Approve Gate</b> " +
-                "(บังคับ เตรียม → อนุมัติ ก่อนจ่าย และแยกหน้าที่ผู้จัดทำ–ผู้อนุมัติ)"
+                "(it enforces Prepare → Approve before payment and separates the preparer and approver roles)."
             )),
             run: "click",
         },

@@ -66,15 +66,15 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
 
   <h4>เมนูที่เกี่ยวข้อง</h4>
   <ul>
-    <li><span class="path">คลังสินค้า › ปฏิบัติการ › การรับสินค้า (Receipts)</span></li>
-    <li><span class="path">คลังสินค้า › ปฏิบัติการ › การส่งสินค้า (Deliveries)</span></li>
-    <li><span class="path">คลังสินค้า › ปฏิบัติการ › การโอนภายใน (Internal Transfers)</span></li>
+    <li><span class="path">คลังสินค้า (Inventory) › ปฏิบัติการ (Operations) › การรับสินค้า (Receipts)</span></li>
+    <li><span class="path">คลังสินค้า (Inventory) › ปฏิบัติการ (Operations) › การส่งสินค้า (Deliveries)</span></li>
+    <li><span class="path">คลังสินค้า (Inventory) › ปฏิบัติการ (Operations) › การโอนภายใน (Internal Transfers)</span></li>
     <li>โมดูลนี้ <strong>ไม่มีเมนูใหม่</strong> — เพิ่มฟิลด์/แท็บลงในหน้าเอกสาร picking เดิม</li>
   </ul>
 
   <h4>ขั้นตอนการใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดใบรับ/จ่ายสินค้า</span> — ดูแถวฟิลด์ <span class="pill">พนักงานขาย</span> และ <span class="pill">หัวหน้าแผนก</span> ที่อยู่ถัดจากใบสั่งขาย (Sales Order)</li>
+    <li><span class="stitle">เปิดใบรับ/จ่ายสินค้า</span> — ดูแถวฟิลด์ <span class="pill">พนักงานขาย (Salesperson)</span> และ <span class="pill">หัวหน้าแผนก (Department Manager)</span> ที่อยู่ถัดจากใบสั่งขาย (Sales Order)</li>
     <li><span class="stitle">ให้ระบบเติมข้อมูลอัตโนมัติ</span> — เมื่อผูกกับใบสั่งขาย ระบบจะดึงพนักงานขายจากใบสั่งขาย และหาหัวหน้าแผนกจากแผนกของพนักงานคนนั้นให้อัตโนมัติ</li>
     <li><span class="stitle">กรณีไม่มีใบสั่งขายตรง</span> — ระบบจะเทียบเอกสารต้นทาง (Origin) กับเลขที่ใบสั่งขายเพื่อค้นหาข้อมูลให้</li>
     <li><span class="stitle">เพิ่มบรรทัดเพิ่มเติม</span> — เปิดแท็บ “บรรทัดเพิ่มเติม / Additional Lines” กด “เพิ่มบรรทัด” แล้วกรอกรายละเอียด จำนวน และหน่วย</li>
@@ -95,10 +95,10 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
   <table>
     <thead><tr><th>ฟิลด์ / ปุ่ม</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">พนักงานขาย</span></td><td>พนักงานขายผู้ดูแลเอกสาร เติมอัตโนมัติจากใบสั่งขาย</td></tr>
-      <tr><td><span class="pill">หัวหน้าแผนก</span></td><td>หัวหน้าของพนักงานขาย ดึงจากข้อมูลหน่วยงาน (hr.department)</td></tr>
-      <tr><td><span class="pill">บรรทัดเพิ่มเติม</span></td><td>ตารางรายการเสริมที่ไม่ผูกสต๊อก ประกอบด้วย ชื่อรายการ (Description), จำนวน (Quantity), หน่วย (Unit of Measure), ลำดับ (Sequence)</td></tr>
-      <tr><td><span class="badge b-blue">เพิ่มบรรทัด</span></td><td>เพิ่มรายการในแท็บบรรทัดเพิ่มเติม (พร้อมปุ่มลบบรรทัด)</td></tr>
+      <tr><td><span class="pill">พนักงานขาย (Salesperson)</span></td><td>พนักงานขายผู้ดูแลเอกสาร เติมอัตโนมัติจากใบสั่งขาย</td></tr>
+      <tr><td><span class="pill">หัวหน้าแผนก (Department Manager)</span></td><td>หัวหน้าของพนักงานขาย ดึงจากข้อมูลหน่วยงาน (hr.department)</td></tr>
+      <tr><td><span class="pill">บรรทัดเพิ่มเติม (Additional Lines)</span></td><td>ตารางรายการเสริมที่ไม่ผูกสต๊อก ประกอบด้วย ชื่อรายการ (Description), จำนวน (Quantity), หน่วย (Unit of Measure), ลำดับ (Sequence)</td></tr>
+      <tr><td><span class="badge b-blue">เพิ่มบรรทัด (Add a line)</span></td><td>เพิ่มรายการในแท็บบรรทัดเพิ่มเติม (พร้อมปุ่มลบบรรทัด)</td></tr>
     </tbody>
   </table>
 
@@ -126,10 +126,10 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
 
   <h4>เมนูที่เกี่ยวข้อง</h4>
   <ul>
-    <li><span class="path">คลังสินค้า › FIFO Valuation / มูลค่า FIFO › บันทึกมูลค่า FIFO (FIFO Valuation Records)</span></li>
-    <li><span class="path">คลังสินค้า › FIFO Valuation / มูลค่า FIFO › ประเมิน FIFO ณ วันที่ (FIFO As-Of)</span></li>
-    <li><span class="path">คลังสินค้า › FIFO Valuation / มูลค่า FIFO › ปรับมูลค่ายกมา (BF Revaluation)</span></li>
-    <li><span class="path">การตั้งค่า › บริษัท</span> — ตั้งค่าบัญชีปรับมูลค่าสต๊อก (Stock Revaluation Account)</li>
+    <li><span class="path">คลังสินค้า (Inventory) › มูลค่า FIFO (FIFO Valuation) › บันทึกมูลค่า FIFO (FIFO Valuation Records)</span></li>
+    <li><span class="path">คลังสินค้า (Inventory) › มูลค่า FIFO (FIFO Valuation) › ประเมิน FIFO ณ วันที่ (FIFO As-Of)</span></li>
+    <li><span class="path">คลังสินค้า (Inventory) › มูลค่า FIFO (FIFO Valuation) › ปรับมูลค่ายกมา (BF Revaluation)</span></li>
+    <li><span class="path">การตั้งค่า (Settings) › บริษัท (Company)</span> — ตั้งค่าบัญชีปรับมูลค่าสต๊อก (Stock Revaluation Account)</li>
   </ul>
 
   <h4>ขั้นตอนการใช้งาน</h4>
@@ -164,8 +164,8 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
       <tr><td><span class="pill">ต้นทุนต่อหน่วย (Unit Cost)</span></td><td>ต้นทุนต่อหน่วยแบบ FIFO</td></tr>
       <tr><td><span class="pill">มูลค่ารวม (Total Value)</span></td><td>มูลค่าคงเหลือรวม — มียอดรวมท้ายตาราง</td></tr>
       <tr><td><span class="pill">บริษัท (Company)</span></td><td>แสดงเมื่อเปิดใช้งานหลายบริษัท</td></tr>
-      <tr><td><span class="badge b-blue">FIFO As-Of</span></td><td>วิซาร์ดประเมิน ณ วันที่ — เลือกสินค้า + วันที่</td></tr>
-      <tr><td><span class="badge b-blue">BF Revaluation</span></td><td>วิซาร์ดปรับมูลค่ายกมา — สร้างรายการบัญชี + ปรับราคามาตรฐาน</td></tr>
+      <tr><td><span class="badge b-blue">ประเมิน FIFO ณ วันที่ (FIFO As-Of)</span></td><td>วิซาร์ดประเมิน ณ วันที่ — เลือกสินค้า + วันที่</td></tr>
+      <tr><td><span class="badge b-blue">ปรับมูลค่ายกมา (BF Revaluation)</span></td><td>วิซาร์ดปรับมูลค่ายกมา — สร้างรายการบัญชี + ปรับราคามาตรฐาน</td></tr>
     </tbody>
   </table>
 
@@ -195,8 +195,8 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
 
   <h4>เมนูที่เกี่ยวข้อง</h4>
   <ul>
-    <li><span class="path">คลังสินค้า › การดำเนินงาน (Operations) › Valuation Adjustments</span></li>
-    <li><span class="path">การตั้งค่า › บริษัท</span> — ตั้งค่าบัญชี “Stock Valuation Adjustment Account”</li>
+    <li><span class="path">คลังสินค้า (Inventory) › การดำเนินงาน (Operations) › การปรับมูลค่า (Valuation Adjustments)</span></li>
+    <li><span class="path">การตั้งค่า (Settings) › บริษัท (Company)</span> — ตั้งค่าบัญชี “Stock Valuation Adjustment Account”</li>
   </ul>
 
   <h4>ขั้นตอนการใช้งาน</h4>
@@ -232,13 +232,13 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
     <thead><tr><th>ฟิลด์ / ปุ่ม</th><th>ความหมาย</th></tr></thead>
     <tbody>
       <tr><td><span class="pill">ประเภทการปรับ (Adjustment Type)</span></td><td>เปลี่ยนราคา (Price Change) / ตั้งราคาสูงขึ้น (Write-Up) / ตั้งราคาลดลง (Write-Down)</td></tr>
-      <tr><td><span class="pill">สินค้า · จำนวน · วันที่ปรับ · เหตุผล</span></td><td>ข้อมูลหลักของรายการปรับมูลค่า</td></tr>
+      <tr><td><span class="pill">สินค้า (Product) · จำนวน (Quantity) · วันที่ปรับ (Adjustment Date) · เหตุผล (Reason)</span></td><td>ข้อมูลหลักของรายการปรับมูลค่า</td></tr>
       <tr><td><span class="pill">มูลค่าปัจจุบัน (Current Value)</span></td><td>คำนวณจากราคามาตรฐานต่อหน่วยของสินค้า</td></tr>
       <tr><td><span class="pill">มูลค่าใหม่ (New Value)</span></td><td>มูลค่าต่อหน่วยหลังปรับ</td></tr>
       <tr><td><span class="pill">ส่วนต่างรวม (Total Adjustment)</span></td><td>= (มูลค่าใหม่ − มูลค่าปัจจุบัน) × จำนวน</td></tr>
       <tr><td><span class="pill">ผู้ขอ (Requested By) · ผู้อนุมัติ (Approved By)</span></td><td>ผู้จัดทำและผู้มีอำนาจอนุมัติ (บันทึกอัตโนมัติ)</td></tr>
-      <tr><td><span class="pill">สมุดรายวัน · บัญชีมูลค่าสต๊อก · บัญชีปรับมูลค่า</span></td><td>การตั้งค่าบัญชีที่ใช้สร้างรายการบัญชีปรับมูลค่า</td></tr>
-      <tr><td><span class="badge b-blue">ยืนยัน</span> / <span class="badge b-green">อนุมัติ</span> / <span class="badge b-red">ยกเลิก</span> / <span class="badge b-gray">รีเซ็ตร่าง</span></td><td>ปุ่มเปลี่ยนสถานะของเอกสาร</td></tr>
+      <tr><td><span class="pill">สมุดรายวัน (Journal) · บัญชีมูลค่าสต๊อก (Stock Valuation Account) · บัญชีปรับมูลค่า (Revaluation Account)</span></td><td>การตั้งค่าบัญชีที่ใช้สร้างรายการบัญชีปรับมูลค่า</td></tr>
+      <tr><td><span class="badge b-blue">ยืนยัน (Confirm)</span> / <span class="badge b-green">อนุมัติ (Approve)</span> / <span class="badge b-red">ยกเลิก (Cancel)</span> / <span class="badge b-gray">รีเซ็ตร่าง (Reset to Draft)</span></td><td>ปุ่มเปลี่ยนสถานะของเอกสาร</td></tr>
     </tbody>
   </table>
 
@@ -269,7 +269,7 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
 
   <h4>เมนูที่เกี่ยวข้อง</h4>
   <ul>
-    <li><span class="path">คลังสินค้า › การดำเนินงาน (Operations) › Audit Counts</span></li>
+    <li><span class="path">คลังสินค้า (Inventory) › การดำเนินงาน (Operations) › นับสต๊อกเพื่อตรวจสอบ (Audit Counts)</span></li>
   </ul>
 
   <h4>ขั้นตอนการใช้งาน</h4>
@@ -303,10 +303,10 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
       <tr><td><span class="pill">ที่ตั้ง (Location)</span></td><td>ที่ตั้งที่ทำการนับ</td></tr>
       <tr><td><span class="pill">จำนวนรายการต่าง (Variances)</span></td><td>นับเฉพาะบรรทัดที่มีผลต่าง</td></tr>
       <tr><td><span class="pill">ผู้อนุมัติ (Approved By)</span></td><td>ผู้กดอนุมัติปรับยอด</td></tr>
-      <tr><td><span class="pill">บรรทัดนับ</span></td><td>Quant, สินค้า (อ่านจาก quant), จำนวนตามระบบ (System Qty), จำนวนนับจริง (Counted Qty), ผลต่าง (Variance Qty)</td></tr>
-      <tr><td><span class="badge b-blue">Mark as Counted</span> / <span class="badge b-blue">Submit for Approval</span></td><td>บันทึกว่านับแล้ว / ส่งขออนุมัติ</td></tr>
-      <tr><td><span class="badge b-green">Create Adjustment</span> / <span class="badge b-gray">Mark as Reviewed</span></td><td>อนุมัติปรับยอด / ปิดรอบตรวจทาน</td></tr>
-      <tr><td><span class="badge b-red">Cancel</span> / <span class="badge b-gray">Reset to Scheduled</span></td><td>ยกเลิกรอบนับ / รีเซ็ตกลับเป็นกำหนดรอบ</td></tr>
+      <tr><td><span class="pill">บรรทัดนับ (Count Lines)</span></td><td>Quant, สินค้า (อ่านจาก quant), จำนวนตามระบบ (System Qty), จำนวนนับจริง (Counted Qty), ผลต่าง (Variance Qty)</td></tr>
+      <tr><td><span class="badge b-blue">บันทึกว่านับแล้ว (Mark as Counted)</span> / <span class="badge b-blue">ส่งขออนุมัติ (Submit for Approval)</span></td><td>บันทึกว่านับแล้ว / ส่งขออนุมัติ</td></tr>
+      <tr><td><span class="badge b-green">อนุมัติปรับยอด (Create Adjustment)</span> / <span class="badge b-gray">ปิดรอบตรวจทาน (Mark as Reviewed)</span></td><td>อนุมัติปรับยอด / ปิดรอบตรวจทาน</td></tr>
+      <tr><td><span class="badge b-red">ยกเลิกรอบนับ (Cancel)</span> / <span class="badge b-gray">รีเซ็ตกลับเป็นกำหนดรอบ (Reset to Scheduled)</span></td><td>ยกเลิกรอบนับ / รีเซ็ตกลับเป็นกำหนดรอบ</td></tr>
     </tbody>
   </table>
 
@@ -321,7 +321,7 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
     บรรทัดนับต้องอ้าง quant ใน <strong>ที่ตั้งเดียวกับรอบนับ</strong> และ <strong>นับ quant เดียวกันซ้ำในรอบเดียวไม่ได้</strong> (ระบบตรวจสอบ)
   </div>
   <div class="callout tip">
-    ดูตัวนับ <span class="pill">Variances</span> ก่อนส่งอนุมัติ เพื่อยืนยันว่ามีเฉพาะรายการต่างที่ต้องการปรับจริง
+    ดูตัวนับ <span class="pill">จำนวนรายการต่าง (Variances)</span> ก่อนส่งอนุมัติ เพื่อยืนยันว่ามีเฉพาะรายการต่างที่ต้องการปรับจริง
   </div>
 
   <hr>
@@ -335,7 +335,7 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
 
   <h4>เมนูที่เกี่ยวข้อง</h4>
   <ul>
-    <li><span class="path">คลังสินค้า › การดำเนินงาน (Operations) › Valuation by Lot</span> (มูลค่าตามล็อต)</li>
+    <li><span class="path">คลังสินค้า (Inventory) › การดำเนินงาน (Operations) › มูลค่าตามล็อต (Valuation by Lot)</span> (มูลค่าตามล็อต)</li>
     <li>ฟิลด์เพิ่มในหน้าใบรับ/จ่ายสินค้า และหน้าสินค้า (Product)</li>
     <li>เอกสารอ้างอิง (Reference Document) และวันที่ย้อนหลัง ในรายการเคลื่อนไหว (Stock Move)</li>
   </ul>
@@ -360,7 +360,7 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
       <tr><td><span class="badge b-red">ข้อยกเว้น (Exception)</span></td><td>ใบถูกยกเลิก</td></tr>
     </tbody>
   </table>
-  <p>ประเภทงานคลัง (Flow Class) แสดงเป็นป้าย: <span class="badge b-gray">Receipt</span> <span class="badge b-blue">Delivery</span> <span class="badge b-amber">Transfer</span> <span class="badge b-red">Return</span></p>
+  <p>ประเภทงานคลัง (Flow Class) แสดงเป็นป้าย: <span class="badge b-gray">รับเข้า (Receipt)</span> <span class="badge b-blue">ส่งออก (Delivery)</span> <span class="badge b-amber">โอนย้าย (Transfer)</span> <span class="badge b-red">คืนสินค้า (Return)</span></p>
 
   <h4>ฟิลด์และปุ่มสำคัญ</h4>
   <table>
@@ -370,8 +370,8 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
       <tr><td><span class="pill">สถานะดำเนินงาน (Execution State)</span></td><td>คำนวณอัตโนมัติจากสถานะเอกสาร</td></tr>
       <tr><td><span class="pill">วันที่ย้อนหลัง (Backdate)</span></td><td>กำหนดได้เฉพาะผู้จัดการ</td></tr>
       <tr><td><span class="pill">เอกสารอ้างอิง (Reference Document)</span></td><td>อ้างอิงเอกสารในรายการเคลื่อนไหว</td></tr>
-      <tr><td><span class="pill">ต้องติดตาม (Tracking Required) + สาเหตุ</span></td><td>แสดงเมื่อสินค้าใช้ FIFO ต้องติดตามล็อต/ซีเรียล</td></tr>
-      <tr><td><span class="badge b-blue">Valuation by Lot</span></td><td>รายงานมูลค่าสินค้าตามล็อต (อ่านอย่างเดียว)</td></tr>
+      <tr><td><span class="pill">ต้องติดตาม (Tracking Required) + สาเหตุ (Reason)</span></td><td>แสดงเมื่อสินค้าใช้ FIFO ต้องติดตามล็อต/ซีเรียล</td></tr>
+      <tr><td><span class="badge b-blue">มูลค่าตามล็อต (Valuation by Lot)</span></td><td>รายงานมูลค่าสินค้าตามล็อต (อ่านอย่างเดียว)</td></tr>
     </tbody>
   </table>
 
@@ -402,9 +402,9 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
 
   <h4>เมนูที่เกี่ยวข้อง</h4>
   <ul>
-    <li><span class="path">คลังสินค้า › Reporting › Inventory Accuracy</span></li>
-    <li><span class="path">คลังสินค้า › Reporting › Movement Backlog</span></li>
-    <li><span class="path">คลังสินค้า › Logistics Board</span> (แดชบอร์ด — อยู่บนสุดของเมนู)</li>
+    <li><span class="path">คลังสินค้า (Inventory) › รายงาน (Reporting) › ความแม่นยำของสต๊อก (Inventory Accuracy)</span></li>
+    <li><span class="path">คลังสินค้า (Inventory) › รายงาน (Reporting) › งานค้างเคลื่อนไหว (Movement Backlog)</span></li>
+    <li><span class="path">คลังสินค้า (Inventory) › แดชบอร์ดโลจิสติกส์ (Logistics Board)</span> (แดชบอร์ด — อยู่บนสุดของเมนู)</li>
   </ul>
 
   <h4>ขั้นตอนการใช้งาน</h4>
@@ -418,8 +418,8 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
   <table>
     <thead><tr><th>รายการ</th><th>ลักษณะข้อมูล</th></tr></thead>
     <tbody>
-      <tr><td>Inventory Accuracy</td><td><span class="badge b-gray">อ่านอย่างเดียว</span> — มุมมอง SQL สะท้อนข้อมูลจริง</td></tr>
-      <tr><td>Movement Backlog</td><td><span class="badge b-gray">อ่านอย่างเดียว</span> — มุมมอง SQL สะท้อนข้อมูลจริง</td></tr>
+      <tr><td>Inventory Accuracy</td><td><span class="badge b-gray">อ่านอย่างเดียว (Read-only)</span> — มุมมอง SQL สะท้อนข้อมูลจริง</td></tr>
+      <tr><td>Movement Backlog</td><td><span class="badge b-gray">อ่านอย่างเดียว (Read-only)</span> — มุมมอง SQL สะท้อนข้อมูลจริง</td></tr>
       <tr><td>Logistics Board</td><td>แดชบอร์ดภาพรวมงานคลัง</td></tr>
     </tbody>
   </table>
@@ -428,9 +428,9 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
   <table>
     <thead><tr><th>ตัวชี้วัด</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Inventory Accuracy</span></td><td>ค่าความแม่นยำของยอดสต๊อก</td></tr>
-      <tr><td><span class="pill">Movement Backlog</span></td><td>รายการเคลื่อนไหวที่ค้าง</td></tr>
-      <tr><td><span class="pill">Logistics Board</span></td><td>แดชบอร์ดภาพรวมงานคลัง</td></tr>
+      <tr><td><span class="pill">ความแม่นยำของสต๊อก (Inventory Accuracy)</span></td><td>ค่าความแม่นยำของยอดสต๊อก</td></tr>
+      <tr><td><span class="pill">งานค้างเคลื่อนไหว (Movement Backlog)</span></td><td>รายการเคลื่อนไหวที่ค้าง</td></tr>
+      <tr><td><span class="pill">แดชบอร์ดโลจิสติกส์ (Logistics Board)</span></td><td>แดชบอร์ดภาพรวมงานคลัง</td></tr>
     </tbody>
   </table>
 
@@ -458,8 +458,8 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
 
   <h4>เมนูที่เกี่ยวข้อง</h4>
   <ul>
-    <li><span class="path">ใบขอเบิก (Stock Request) › Operations › ใบเบิกสินค้า / Goods Issue</span></li>
-    <li><span class="path">ใบขอเบิก (Stock Request) › Master Data › ประเภทการเบิก / Issue Types</span></li>
+    <li><span class="path">ใบขอเบิก (Stock Request) › ปฏิบัติการ (Operations) › ใบเบิกสินค้า (Goods Issue)</span></li>
+    <li><span class="path">ใบขอเบิก (Stock Request) › ข้อมูลหลัก (Master Data) › ประเภทการเบิก (Issue Types)</span></li>
   </ul>
 
   <h4>ขั้นตอนการใช้งาน</h4>
@@ -490,9 +490,9 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
       <tr><td><span class="pill">ผู้ขอเบิก (Employee)</span></td><td>พนักงานผู้ยื่นคำขอ</td></tr>
       <tr><td><span class="pill">งาน/โครงการ (Job)</span></td><td>โครงการที่ผูกกับการเบิก</td></tr>
       <tr><td><span class="pill">เหตุผลการเบิก (Issue Reason)</span></td><td>เหตุผลประกอบการเบิก</td></tr>
-      <tr><td><span class="pill">เลขที่เอกสาร</span></td><td>รูปแบบ <code>GI/&lt;รหัสแผนก&gt;/00001</code> แยกต่อแผนก — ไม่มีแผนกใช้ <code>GI/GEN/</code></td></tr>
-      <tr><td><span class="pill">บนใบ picking</span></td><td>เหตุผลการเบิก (Goods Issue Reason), แผนกผู้เบิก (Goods Issue Department)</td></tr>
-      <tr><td><span class="badge b-blue">ใบเบิกสินค้า</span> / <span class="badge b-blue">ใบหยิบสินค้า</span></td><td>ปุ่มพิมพ์เอกสารทั้งสองแบบ</td></tr>
+      <tr><td><span class="pill">เลขที่เอกสาร (Document Number)</span></td><td>รูปแบบ <code>GI/&lt;รหัสแผนก&gt;/00001</code> แยกต่อแผนก — ไม่มีแผนกใช้ <code>GI/GEN/</code></td></tr>
+      <tr><td><span class="pill">บนใบ picking (On Picking)</span></td><td>เหตุผลการเบิก (Goods Issue Reason), แผนกผู้เบิก (Goods Issue Department)</td></tr>
+      <tr><td><span class="badge b-blue">ใบเบิกสินค้า (Goods Issue)</span> / <span class="badge b-blue">ใบหยิบสินค้า (Pick List)</span></td><td>ปุ่มพิมพ์เอกสารทั้งสองแบบ</td></tr>
     </tbody>
   </table>
 
@@ -508,7 +508,7 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
     <strong>เลขที่เอกสารแยกตามแผนก</strong> — ระบบออกรหัสจากรหัสย่อแผนก (3 ตัวอักษรแรก) อัตโนมัติ; แผนกที่ไม่มีรหัสใช้คำว่า <code>GEN</code>
   </div>
   <div class="callout tip">
-    ระบุ <span class="pill">งาน/โครงการ</span> เพื่อเชื่อมต้นทุนการเบิกเข้ากับโครงการ และดูต้นทุนตามโครงการได้ง่ายขึ้น
+    ระบุ <span class="pill">งาน/โครงการ (Job)</span> เพื่อเชื่อมต้นทุนการเบิกเข้ากับโครงการ และดูต้นทุนตามโครงการได้ง่ายขึ้น
   </div>
 
   <div class="handoff out">
@@ -531,7 +531,7 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
 
   <h4>เมนูที่เกี่ยวข้อง</h4>
   <ul>
-    <li><span class="path">การขาย › Product Returns</span> (คืนสินค้า)</li>
+    <li><span class="path">การขาย (Sales) › การคืนสินค้า (Product Returns)</span> (คืนสินค้า)</li>
   </ul>
 
   <h4>ขั้นตอนการใช้งาน</h4>
@@ -563,13 +563,13 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
     <thead><tr><th>ฟิลด์ / ปุ่ม</th><th>ความหมาย</th></tr></thead>
     <tbody>
       <tr><td><span class="pill">เลขที่คืน (Return Number)</span></td><td>รูปแบบ <code>PR-ปี-เลขรัน</code></td></tr>
-      <tr><td><span class="pill">ลูกค้า · สินค้า · ซีเรียล/ล็อต · จำนวน · หน่วย</span></td><td>ข้อมูลหลักของคำขอคืน</td></tr>
+      <tr><td><span class="pill">ลูกค้า (Customer) · สินค้า (Product) · ซีเรียล/ล็อต (Serial/Lot) · จำนวน (Quantity) · หน่วย (Unit)</span></td><td>ข้อมูลหลักของคำขอคืน</td></tr>
       <tr><td><span class="pill">เหตุผลการคืน (Reason)</span></td><td>ชำรุด / สินค้าผิด / เสียหายระหว่างขนส่ง / ไม่ตรงรายละเอียด / เคลมประกัน / อื่น ๆ</td></tr>
-      <tr><td><span class="pill">ใบสั่งขาย · ใบแจ้งหนี้ · ใบเคลมประกัน</span></td><td>เอกสารอ้างอิงที่เกี่ยวข้อง</td></tr>
-      <tr><td><span class="pill">วันที่คืน · ยอดคืนเงิน (Refund Amount)</span></td><td>วันที่และยอดเงินที่คืน</td></tr>
+      <tr><td><span class="pill">ใบสั่งขาย (Sales Order) · ใบแจ้งหนี้ (Invoice) · ใบเคลมประกัน (Insurance Claim)</span></td><td>เอกสารอ้างอิงที่เกี่ยวข้อง</td></tr>
+      <tr><td><span class="pill">วันที่คืน (Return Date) · ยอดคืนเงิน (Refund Amount)</span></td><td>วันที่และยอดเงินที่คืน</td></tr>
       <tr><td><span class="pill">ใบรับคืน (Return Picking) · ใบลดหนี้ (Refund Invoice)</span></td><td>เอกสารที่ระบบสร้างให้ (อ่านอย่างเดียว)</td></tr>
-      <tr><td><span class="badge b-blue">ยืนยัน</span> / <span class="badge b-green">อนุมัติ</span> / <span class="badge b-red">ปฏิเสธ</span></td><td>ปุ่มเปลี่ยนสถานะ</td></tr>
-      <tr><td><span class="badge b-blue">รับคืน</span> / <span class="badge b-green">คืนเงิน</span></td><td>สร้างใบรับสินค้าคืน / สร้างใบลดหนี้</td></tr>
+      <tr><td><span class="badge b-blue">ยืนยัน (Confirm)</span> / <span class="badge b-green">อนุมัติ (Approve)</span> / <span class="badge b-red">ปฏิเสธ (Reject)</span></td><td>ปุ่มเปลี่ยนสถานะ</td></tr>
+      <tr><td><span class="badge b-blue">รับคืน (Receive Return)</span> / <span class="badge b-green">คืนเงิน (Create Refund)</span></td><td>สร้างใบรับสินค้าคืน / สร้างใบลดหนี้</td></tr>
       <tr><td>วิซาร์ด: <span class="pill">ปฏิเสธคำขอ (Reject Return)</span></td><td>เปิดให้ระบุเหตุผลการปฏิเสธ</td></tr>
     </tbody>
   </table>
@@ -584,7 +584,7 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
     ปุ่มรับคืน (Return) ต้องมี <strong>ประเภทงานรับเข้า (Incoming)</strong> และ ที่ตั้งต้นทาง/ปลายทาง ตั้งค่าไว้ครบ มิฉะนั้นระบบจะไม่ให้รับคืน
   </div>
   <div class="callout tip">
-    การคืนเงินอ้างราคาต่อหน่วยจาก <span class="pill">ยอดคืนเงิน</span> ที่ระบุ หรือจากบรรทัดใบแจ้งหนี้ที่ผูกไว้ — ตรวจสอบให้ถูกต้องก่อนกดคืนเงิน
+    การคืนเงินอ้างราคาต่อหน่วยจาก <span class="pill">ยอดคืนเงิน (Refund Amount)</span> ที่ระบุ หรือจากบรรทัดใบแจ้งหนี้ที่ผูกไว้ — ตรวจสอบให้ถูกต้องก่อนกดคืนเงิน
   </div>
 
   <hr>
@@ -598,9 +598,9 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
 
   <h4>เมนูที่เกี่ยวข้อง</h4>
   <ul>
-    <li><span class="path">คลังสินค้า › ปฏิบัติการ › การส่งสินค้า (Deliveries)</span> — เปิดเอกสารแล้วกด Print › ใบปะหน้าสินค้ารอส่ง (FM-PU-12)</li>
+    <li><span class="path">คลังสินค้า (Inventory) › ปฏิบัติการ (Operations) › การส่งสินค้า (Deliveries)</span> — เปิดเอกสารแล้วกด Print › ใบปะหน้าสินค้ารอส่ง (FM-PU-12)</li>
     <li>ฟิลด์เพิ่มในหน้าเอกสาร picking</li>
-    <li><span class="path">พนักงาน › หน่วยงาน (Departments)</span> — ตั้งรหัสแผนก (Code)</li>
+    <li><span class="path">พนักงาน (Employees) › หน่วยงาน (Departments)</span> — ตั้งรหัสแผนก (Code)</li>
   </ul>
 
   <h4>ขั้นตอนการใช้งาน</h4>
@@ -625,10 +625,10 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
     <thead><tr><th>ฟิลด์ / ปุ่ม</th><th>ความหมาย</th></tr></thead>
     <tbody>
       <tr><td><span class="pill">รหัสแผนก (DEPT)</span></td><td>รหัสย่อของหน่วยงาน (Department Code)</td></tr>
-      <tr><td><span class="pill">เหตุผลการส่ง</span></td><td>เคลม / คืนสินค้า / ชำรุด / ในประกัน / ส่งมอบ / เอกสารสำคัญ (เลือกได้หลายข้อ)</td></tr>
+      <tr><td><span class="pill">เหตุผลการส่ง (Delivery Reason)</span></td><td>เคลม / คืนสินค้า / ชำรุด / ในประกัน / ส่งมอบ / เอกสารสำคัญ (เลือกได้หลายข้อ)</td></tr>
       <tr><td><span class="pill">ข้อความเหตุผลรวม (Delivery Reason Display)</span></td><td>ข้อความที่ระบบรวมจากเหตุผลที่เลือกไว้</td></tr>
-      <tr><td><span class="pill">ชื่อผู้ติดต่อ · เบอร์โทร</span></td><td>ข้อมูลผู้ติดต่อปลายทาง</td></tr>
-      <tr><td><span class="pill">รูปแบบเลขอ้างอิง</span></td><td><code>WH/&lt;DEPT&gt;/OUT/00001</code></td></tr>
+      <tr><td><span class="pill">ชื่อผู้ติดต่อ (Contact Person) · เบอร์โทร (Phone)</span></td><td>ข้อมูลผู้ติดต่อปลายทาง</td></tr>
+      <tr><td><span class="pill">รูปแบบเลขอ้างอิง (Reference Number Format)</span></td><td><code>WH/&lt;DEPT&gt;/OUT/00001</code></td></tr>
       <tr><td><span class="badge b-blue">FM-PU-12</span></td><td>ใบพิมพ์ขนาด 148×105 มม. แนวนอน</td></tr>
     </tbody>
   </table>
@@ -668,7 +668,7 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
 
   <h4>เมนูที่เกี่ยวข้อง</h4>
   <ul>
-    <li><span class="path">คลังสินค้า › Reporting › Stock Reports (J-Report OD15)</span> — รวมรายงานทั้งหมด</li>
+    <li><span class="path">คลังสินค้า (Inventory) › รายงาน (Reporting) › Stock Reports (J-Report OD15)</span> — รวมรายงานทั้งหมด</li>
     <li>แบบฟอร์มเอกสาร — เปิดจากตัวเอกสาร (Print) หรือกดปุ่มพิมพ์</li>
     <li>ทุกใบตั้งภาษา (ไทย/อังกฤษ), ชนิดวันที่ (AD/BE) และรูปแบบวันที่ได้</li>
   </ul>
@@ -701,12 +701,12 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
   <table>
     <thead><tr><th>พารามิเตอร์</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">Document Language</span></td><td>ภาษาของเอกสาร: ไทย / อังกฤษ</td></tr>
-      <tr><td><span class="pill">Date Type</span></td><td>ชนิดปี: <em>AD</em> (ค.ศ.) หรือ <em>BE</em> (พ.ศ.)</td></tr>
-      <tr><td><span class="pill">Date Format</span></td><td>รูปแบบวันแสดง (เช่น dd-MM-yyyy)</td></tr>
-      <tr><td><span class="pill">Range / As of Date</span></td><td>ช่วงวันที่ หรือ ณ วันที่ (แล้วแต่รายงาน)</td></tr>
-      <tr><td><span class="pill">Show Employee Name</span></td><td>พิมพ์ชื่อผู้จัดทำ/ผู้ตรวจ/ผู้อนุมัติในช่องลงนาม</td></tr>
-      <tr><td><span class="pill">Show Signature</span></td><td>พิมพ์รูปลายเซ็นในช่องลงนาม</td></tr>
+      <tr><td><span class="pill">ภาษาของเอกสาร (Document Language)</span></td><td>ภาษาของเอกสาร: ไทย / อังกฤษ</td></tr>
+      <tr><td><span class="pill">ชนิดวันที่ (Date Type)</span></td><td>ชนิดปี: <em>AD</em> (ค.ศ.) หรือ <em>BE</em> (พ.ศ.)</td></tr>
+      <tr><td><span class="pill">รูปแบบวันที่ (Date Format)</span></td><td>รูปแบบวันแสดง (เช่น dd-MM-yyyy)</td></tr>
+      <tr><td><span class="pill">ช่วงวันที่ / ณ วันที่ (Range / As of Date)</span></td><td>ช่วงวันที่ หรือ ณ วันที่ (แล้วแต่รายงาน)</td></tr>
+      <tr><td><span class="pill">แสดงชื่อพนักงาน (Show Employee Name)</span></td><td>พิมพ์ชื่อผู้จัดทำ/ผู้ตรวจ/ผู้อนุมัติในช่องลงนาม</td></tr>
+      <tr><td><span class="pill">แสดงลายเซ็น (Show Signature)</span></td><td>พิมพ์รูปลายเซ็นในช่องลงนาม</td></tr>
     </tbody>
   </table>
 

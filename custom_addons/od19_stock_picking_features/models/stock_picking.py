@@ -13,7 +13,7 @@ class StockPicking(models.Model):
     od19_additional_line_ids = fields.One2many(
         "od19.stock.picking.additional.line",
         "picking_id",
-        string="Additional Lines / บรรทัดเพิ่มเติม",
+        string="Additional Lines",
         copy=True,
     )
 
@@ -22,14 +22,14 @@ class StockPicking(models.Model):
     # ------------------------------------------------------------------
     od19_sale_user_id = fields.Many2one(
         "res.users",
-        string="Salesperson / พนักงานขาย",
+        string="Salesperson",
         help="Salesperson copied from the linked sale order. "
         "Resolved automatically from sale_id or origin.",
         tracking=True,
     )
     od19_dept_manager_id = fields.Many2one(
         "res.users",
-        string="Department Manager / หัวหน้าแผนก",
+        string="Department Manager",
         help="Department manager of the salesperson "
         "(hr.department.manager_id.user_id). "
         "Resolved automatically from the salesperson's department.",

@@ -1,0 +1,329 @@
+<!--Part
+id=service_center
+title=ศูนย์บริการ (Service Center / ASC)
+icon=🧰
+sub=แพลตฟอร์มปรับแต่ง "5 มิติ" แบบไม่ต้องเขียนโค้ด (เมนู · ฟิลด์/Label · ดีไซน์ · สูตร · การเชื่อมต่อ) · หน้าจอ Designer · เทมเพลตแผนกสำเร็จรูป TA/SD/ISO/HR/Finance · พอร์ทัลและ KPI Cards · แอปทะเบียน TA Asset Register
+-->
+
+<section class="part" id="service_center">
+
+  <div class="part-head">
+    <h2 class="part-title"><span class="part-icon">🧰</span> ส่วนที่ 19 · ศูนย์บริการ (Service Center / ASC)</h2>
+    <p class="part-sub">
+      <b>Service Center (ASC)</b> คือแพลตฟอร์มกลางของ AutoInfo ที่ให้ผู้ดูแลระบบ<b>ปรับแต่งระบบผ่านหน้าจอ</b>
+      โดยไม่ต้องแก้โค้ด — ปรับได้ <b>5 มิติ</b> ได้แก่ <b>เมนู</b>, <b>ฟิลด์/ป้ายชื่อ (Label)</b>, <b>ดีไซน์</b>,
+      <b>สูตรคำนวณ</b> และ <b>การเชื่อมต่อกับระบบภายนอก</b> · พร้อม <b>เทมเพลตแผนกสำเร็จรูป</b> (TA · SD · ISO · HR · Finance)
+      ให้แต่ละแผนกมีหน้าจอทำงานของตัวเอง · รวมถึงระบบที่เกี่ยวเนื่องคือ <b>ทะเบียน TA Asset Register</b> และงานบริการ ATG
+    </p>
+  </div>
+
+  <nav class="toc mini">
+    <h3>สารบัญส่วนนี้</h3>
+    <ol>
+      <li><a href="#sc-1">Service Center (ASC) คืออะไร</a></li>
+      <li><a href="#sc-2">od19_sc_core — เอนจินกลาง 5 มิติ</a></li>
+      <li><a href="#sc-3">od19_sc_designer — หน้าจอออกแบบ</a></li>
+      <li><a href="#sc-4">เทมเพลตแผนกสำเร็จรูป (TA · SD · ISO · HR · Finance)</a></li>
+      <li><a href="#sc-5">od19_sc_portal — พอร์ทัลบริการ และการ์ด KPI</a></li>
+      <li><a href="#sc-6">ทะเบียน TA Asset Register (od19_ta_asset · od19_ta_service)</a></li>
+      <li><a href="#sc-7">สิทธิ์การใช้งาน และเริ่มต้นใช้งานอย่างรวดเร็ว</a></li>
+    </ol>
+  </nav>
+
+  <div class="handoff in">
+    <p class="hd-head">⬅️ ส่วนนี้รับต่อมาจาก <span class="hd-tag">handoff · in</span></p>
+    <div class="hd-flow">
+      <a href="#service">ส่วนที่ 11 · บริการและหลังการขาย</a><span class="hd-arrow">→</span>
+      <strong>ส่วนนี้ (ส่วนที่ 19)</strong>
+    </div>
+    <p class="hd-note">เมื่อต้องการให้แต่ละแผนก (TA/SD/ISO/HR/Finance) มีหน้าจอติดตามงานบริการของตัวเอง จึงเปิดใช้ Service Center เพื่อจัดเมนู ฟิลด์ และสูตรภาระงานให้เหมาะกับแต่ละแผนก</p>
+  </div>
+
+  <div class="handoff out">
+    <p class="hd-head">➡️ ส่วนนี้ส่งต่อไปยัง <span class="hd-tag">handoff · out</span></p>
+    <div class="hd-flow">
+      <strong>ส่วนนี้ (ส่วนที่ 19)</strong><span class="hd-arrow">→</span>
+      <a href="#security">ส่วนที่ 17 · สิทธิ์และการอนุมัติ</a>
+      <a href="#settings">ส่วนที่ 18 · การตั้งค่า</a>
+    </div>
+    <p class="hd-note">กำหนดผู้ใช้เข้ากลุ่ม <b>Designer</b> เพื่อให้จัดการเทมเพลตได้ และตรวจบทบาท/กลุ่มสิทธิ์ที่เกี่ยวข้องในส่วนที่ 17</p>
+  </div>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-1"><span class="mtag">overview</span> Service Center (ASC) คืออะไร</h3>
+  <p>
+    <b>ASC (AutoInfo Service Center)</b> เป็นแนวคิด “<b>ปรับแต่งเป็นข้อมูล ไม่ใช่โค้ด</b>” — คือแทนที่จะแก้โปรแกรม
+    เพื่อเพิ่มเมนู เพิ่มฟิลด์ เปลี่ยนสี หรือใส่สูตรคำนวณ ผู้ดูแลระบบจะ<b>สร้าง/แก้ข้อมูล</b>ในหน้าจอ
+    แล้วกด <b>Apply</b> ให้ระบบสร้างเมนูและฟิลด์จริงให้อัตโนมัติ (และย้อนกลับได้ด้วย <b>Rollback</b>)
+  </p>
+
+  <h4>ปรับได้ 5 มิติ</h4>
+  <div class="grid two">
+    <div class="tile"><div class="t">🧭 มิติที่ 1 · เมนู (Menu)</div><p>กำหนดโครงเมนู กลุ่มงาน และหน้าต่าง (window) ที่เปิด ผ่าน “โหนดเมนู”</p></div>
+    <div class="tile"><div class="t">🏷️ มิติที่ 2 · ฟิลด์/Label (Field)</div><p>สร้างฟิลด์ใหม่บนโมเดลมาตรฐาน หรือเปลี่ยนชื่อ/ป้าย (Label) ของฟิลด์เดิม</p></div>
+    <div class="tile"><div class="t">🎨 มิติที่ 3 · ดีไซน์ (Design)</div><p>กำหนดตัวแปรสี/ธีม (Design Token) ให้แต่ละแผนกมีเอกลักษณ์ของตัวเอง</p></div>
+    <div class="tile"><div class="t">🧮 มิติที่ 4 · สูตร (Formula)</div><p>ใส่สูตรคำนวณ/กฎบนฟิลด์ — ทำงานตอนบันทึก (on write) หรือตามรอบเวลา (cron)</p></div>
+    <div class="tile"><div class="t">🔌 มิติที่ 5 · การเชื่อมต่อ (Integration)</div><p>ตั้งจุดเชื่อมต่อ API ภายนอก ทั้งส่งออก (outbound) และรับเข้า (inbound)</p></div>
+    <div class="tile"><div class="t">🕘 เสริม · ประวัติเวอร์ชัน (Revision)</div><p>เก็บสแนปช็อตก่อน Apply ทุกครั้ง และกู้คืน (Restore) ได้</p></div>
+  </div>
+
+  <div class="callout note">
+    <strong>ระบบนี้มี 2 แอปที่แยกจากกัน:</strong>
+    <ul>
+      <li><b>Service Center</b> — แอปหลักจากโมดูล <code>od19_sc_core</code> (ทำหน้าที่รวมเมนูของทุกแผนกไว้ใต้รากเดียว)</li>
+      <li><b>TA Asset Register</b> — แอปอิสระจากโมดูล <code>od19_ta_asset</code> (ทะเบียนอุปกรณ์ ATG — ดูหัวข้อ 6)</li>
+    </ul>
+  </div>
+
+  <h4>โครงสร้างเมนูของแอป Service Center</h4>
+  <p>เมนูรากชื่อ <b>Service Center</b> รวมเมนูทั้งหมดไว้ในที่เดียว โดยมีทั้งเมนูสำหรับ <b>ผู้ดูแล/ดีไซเนอร์</b> และเมนู <b>แผนก</b>ที่สร้างจากเทมเพลต:</p>
+  <ul>
+    <li><b>ระดับผู้ดูแล (เห็นเฉพาะกลุ่ม Designer):</b> Designer · Designed Templates · Formulas · Integrations · Revisions · Portal Pages · KPI Cards</li>
+    <li><b>ระดับแผนก (สร้างอัตโนมัติเมื่อ Apply เทมเพลต):</b> TA · SD · ISO · HR · Finance — แต่ละแผนกมีเมนูย่อยของงานติดตามของตัวเอง</li>
+  </ul>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-2"><span class="mtag">od19_sc_core</span> เอนจินกลาง 5 มิติ</h3>
+  <p>
+    <code>od19_sc_core</code> เป็นหัวใจของ ASC — จัดเก็บคำจำกัดความทั้งหมด (เมนู ฟิลด์ ดีไซน์ สูตร และการเชื่อมต่อ)
+    เป็นข้อมูลในโมเดลของตัวเอง แล้วค่อย “สร้างของจริง” (materialize) ลงระบบเมื่อกด Apply
+  </p>
+
+  <h4>โมเดลหลัก</h4>
+  <table>
+    <thead><tr><th>โมเดล</th><th>ใช้ทำอะไร</th><th>ฟิลด์/ปุ่มสำคัญ</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>od19.sc.template</code><br><span class="footnote">Designed Template</span></td>
+        <td>หัวเทมเพลตที่รวม 5 มิติไว้ด้วยกัน (โค้ด · แผนก · หัวเรื่อง/คำโปรย)</td>
+        <td><span class="pill">ชื่อ (Name)</span> · <span class="pill">รหัส (Code)</span> · <span class="pill">แผนก (Department)</span> · <span class="pill">หัวเรื่อง (Header Title)</span> · ปุ่ม <span class="badge b-blue">ดูตัวอย่าง (Preview)</span> <span class="badge b-blue">นำไปใช้ (Apply)</span> <span class="badge b-gray">ย้อนกลับ (Rollback)</span></td>
+      </tr>
+      <tr>
+        <td><code>od19.sc.menu.node</code></td>
+        <td>โหนดเมนูในโครงสร้าง (กลุ่ม/หน้าต่าง/ลิงก์/ไคลเอนต์) ที่จะกลายเป็นเมนูจริง</td>
+        <td><span class="pill">ชื่อ (Name)</span> · <span class="pill">เมนูหลัก (Parent)</span> · <span class="pill">ประเภทเมนู (Menu Type)</span> · <span class="pill">โมเดลเป้าหมาย (Target Model)</span> · <span class="pill">ลำดับ (Sequence)</span></td>
+      </tr>
+      <tr>
+        <td><code>od19.sc.field.def</code></td>
+        <td>นิยามฟิลด์ — สร้างฟิลด์ใหม่ หรือแก้ป้ายชื่อ (Label) ของฟิลด์เดิม</td>
+        <td><span class="pill">โหมด (Mode)</span> (create/existing) · <span class="pill">โมเดลเป้าหมาย (Target Model)</span> · <span class="pill">คำอธิบายฟิลด์ (Field Description)</span> · <span class="pill">ประเภท (Type)</span> · <span class="pill">จำเป็น (Required)</span></td>
+      </tr>
+      <tr>
+        <td><code>od19.sc.design.token</code></td>
+        <td>ตัวแปร CSS (ดีไซน์) เช่น สีหลัก/สีเน้น ของแต่ละแผนก</td>
+        <td><span class="pill">คีย์ (Key)</span> · <span class="pill">ค่า (Value)</span> · <span class="pill">ลำดับ (Sequence)</span></td>
+      </tr>
+      <tr>
+        <td><code>od19.sc.formula</code></td>
+        <td>สูตร/กฎคำนวณบนฟิลด์เป้าหมาย</td>
+        <td><span class="pill">โมเดลเป้าหมาย/ฟิลด์ (Target Model/Field)</span> · <span class="pill">นิพจน์ (Expression)</span> · <span class="pill">ทริกเกอร์ (Trigger)</span> (on write / cron) · ปุ่ม <span class="badge b-blue">ทดสอบ (Test)</span></td>
+      </tr>
+      <tr>
+        <td><code>od19.sc.integration.endpoint</code></td>
+        <td>จุดเชื่อมต่อระบบภายนอก</td>
+        <td><span class="pill">ทิศทาง (Direction)</span> (outbound/inbound) · <span class="pill">URL</span> · <span class="pill">วิธีการ (Method)</span> · <span class="pill">กำหนดการ (Schedule)</span> · ปุ่ม <span class="badge b-blue">ทดสอบการเชื่อมต่อ (Test Connection)</span> <span class="badge b-blue">เรียกใช้ทันที (Run Now)</span></td>
+      </tr>
+      <tr>
+        <td><code>od19.sc.revision</code></td>
+        <td>สแนปช็อตของระบบ ณ ก่อน Apply เพื่อกู้คืนภายหลัง</td>
+        <td><span class="pill">ชื่อ (Name)</span> · <span class="pill">สแนปช็อต (Snapshot)</span> · <span class="pill">หมายเหตุ (Note)</span> · ปุ่ม <span class="badge b-gray">กู้คืน (Restore)</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>เมนู (ระดับผู้ดูแล)</h4>
+  <table>
+    <thead><tr><th>เมนู</th><th>โมเดลที่เปิด</th><th>กลุ่มที่เห็น</th></tr></thead>
+    <tbody>
+      <tr><td><span class="path">ศูนย์บริการ (Service Center) › เทมเพลตที่ออกแบบ (Designed Templates)</span></td><td><code>od19.sc.template</code></td><td>Designer</td></tr>
+      <tr><td><span class="path">ศูนย์บริการ (Service Center) › สูตร (Formulas)</span></td><td><code>od19.sc.formula</code></td><td>Designer</td></tr>
+      <tr><td><span class="path">ศูนย์บริการ (Service Center) › การเชื่อมต่อ (Integrations)</span></td><td><code>od19.sc.integration.endpoint</code></td><td>Designer</td></tr>
+      <tr><td><span class="path">ศูนย์บริการ (Service Center) › ประวัติเวอร์ชัน (Revisions)</span></td><td><code>od19.sc.revision</code></td><td>Designer</td></tr>
+    </tbody>
+  </table>
+
+  <h4>วงจรการปรับแต่ง (ออกแบบ → ใช้งาน)</h4>
+  <div class="flow">
+    <span class="stp">ออกแบบเทมเพลต</span><span class="arrow">→</span>
+    <span class="stp">Preview</span><span class="arrow">→</span>
+    <span class="stp">Apply (เก็บ Revision อัตโนมัติ)</span><span class="arrow">→</span>
+    <span class="stp">ใช้งานจริง</span><span class="arrow">→</span>
+    <span class="stp">Rollback (ถ้าต้องย้อน)</span>
+  </div>
+  <div class="callout tip">
+    <strong>เคล็ดลับ:</strong> ทดลองด้วย <b>Preview</b> ก่อนกด <b>Apply</b> ทุกครั้ง — ระบบจะเก็บ <b>Revision</b> ให้เองโดยอัตโนมัติ
+    จึงย้อนคืนได้เสมอหากผลลัพธ์ไม่เป็นไปตามต้องการ
+  </div>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-3"><span class="mtag">od19_sc_designer</span> หน้าจอออกแบบ (Designer)</h3>
+  <p>
+    <code>od19_sc_designer</code> เป็นหน้าจอแบบเว็บ (OWL) สำหรับ<b>ออกแบบทุกมิติในที่เดียว</b>
+    มีปุ่ม <b>Preview / Apply / Rollback</b>, ปุ่ม<b>ทดสอบสูตร</b> และปุ่ม<b>ทดสอบการเชื่อมต่อ</b>ในตัว
+    โดยทำงานผ่านตัวเชื่อม RPC (<code>od19.sc.designer</code>) ที่คุยกับโมเดลเอนจิน 5 มิติของ <code>od19_sc_core</code>
+  </p>
+  <h4>เมนู</h4>
+  <p><span class="path">ศูนย์บริการ (Service Center) › ดีไซเนอร์ (Designer)</span> (เห็นเฉพาะกลุ่ม <b>Designer</b>)</p>
+  <table>
+    <thead><tr><th>ความสามารถ</th><th>รายละเอียด</th></tr></thead>
+    <tbody>
+      <tr><td>จัดการ 5 มิติ</td><td>แก้เมนู · ฟิลด์/Label · ดีไซน์ · สูตร · การเชื่อมต่อ ผ่านหน้าจอเดียว</td></tr>
+      <tr><td>Preview / Apply / Rollback</td><td>ดูตัวอย่างก่อนใช้จริง · สร้างของจริง · ย้อนคืนจาก Revision</td></tr>
+      <tr><td>ทดสอบสูตร</td><td>ตรวจผลลัพธ์ของสูตรก่อนนำไปใช้จริง</td></tr>
+      <tr><td>ทดสอบการเชื่อมต่อ</td><td>ยิงทดสอบจุดเชื่อมต่อ API ว่าตอบสนองถูกต้อง</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <strong>ข้อควรระวัง:</strong> การ <b>Apply</b> จะสร้างเมนูและฟิลด์จริงลงฐานข้อมูล ควรทดลองใน Pre-UAT (pdev/puat)
+    ก่อนเสมอ และ<a href="#settings">สำรองฐานข้อมูล</a>ตามนโยบายก่อนอัปเดต
+  </div>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-4"><span class="mtag">od19_sc_ta · od19_sc_sd · od19_sc_iso · od19_sc_hr · od19_sc_finance</span> เทมเพลตแผนกสำเร็จรูป</h3>
+  <p>
+    ASC มาพร้อม<b>เทมเพลตแผนก</b> 5 ชุด ที่เตรียมเมนู ฟิลด์ สี ธีม และสูตรไว้ให้แล้ว
+    เมื่อกด <b>Apply</b> ระบบจะสร้างเมนูระดับแผนกใต้ราก <b>Service Center</b> ให้อัตโนมัติ (ตามชื่อแผนก)
+    แล้วติดตั้งเมนูย่อยทั้งหมดของแผนกนั้น
+  </p>
+
+  <table>
+    <thead><tr><th>รหัส</th><th>แผนก</th><th>โมดูล</th><th>โมเดลเอกสารหลัก</th><th>ชื่อหัวเรื่อง (Header)</th></tr></thead>
+    <tbody>
+      <tr><td><code>TA-01</code></td><td>TA</td><td><code>od19_sc_ta</code></td><td><code>maintenance.equipment</code> · <code>maintenance.request</code></td><td>TA Service &amp; Equipment Workload Monitoring</td></tr>
+      <tr><td><code>SD-02</code></td><td>SD</td><td><code>od19_sc_sd</code></td><td><code>helpdesk.ticket</code> · <code>helpdesk.ticket.team</code></td><td>SD Service Desk &amp; Ticket Resolution Monitoring</td></tr>
+      <tr><td><code>ISO-03</code></td><td>ISO</td><td><code>od19_sc_iso</code></td><td><code>od19.iso.document</code> · <code>od19.iso.standard</code></td><td>ISO Document Control &amp; Compliance Monitoring</td></tr>
+      <tr><td><code>HR-04</code></td><td>HR</td><td><code>od19_sc_hr</code></td><td><code>hr.employee</code> · <code>hr.department</code></td><td>HR Service Desk &amp; Workforce Analytics</td></tr>
+      <tr><td><code>FIN-05</code></td><td>Finance</td><td><code>od19_sc_finance</code></td><td><code>account.move</code> · <code>account.journal</code></td><td>Finance Service Desk &amp; Accounting Analytics</td></tr>
+    </tbody>
+  </table>
+
+  <h4>เมนูย่อยมาตรฐานของแต่ละแผนก</h4>
+  <p>เทมเพลตทุกชุดสร้างเมนูย่อยในรูปแบบเดียวกัน คือ <b>ศูนย์งานบริการ (Service Desk)</b> และ <b>ศูนย์ติดตาม (Monitoring)</b>:</p>
+  <table>
+    <thead><tr><th>แผนก</th><th>กลุ่มเมนูที่ 1 — Service Desk</th><th>กลุ่มเมนูที่ 2 — Monitoring</th></tr></thead>
+    <tbody>
+      <tr><td>TA</td><td>Equipment Register · Service Requests · Equipment Categories</td><td>All Service Requests · Customers (Workload Monitoring)</td></tr>
+      <tr><td>SD</td><td>Tickets · Teams · Categories</td><td>All Tickets · Customers (Resolution Monitoring)</td></tr>
+      <tr><td>ISO</td><td>Controlled Documents · Document Categories · ISO Standards</td><td>All Documents · Departments (Compliance Monitoring)</td></tr>
+      <tr><td>HR</td><td>Employees · Departments · Job Positions</td><td>All Employees · Department Analysis (Workforce Analytics)</td></tr>
+      <tr><td>Finance</td><td>Customer Invoices · Vendor Bills · Journals</td><td>All Entries · Payment Analysis (Accounting Analytics)</td></tr>
+    </tbody>
+  </table>
+
+  <h4>ตัวอย่างสิ่งที่แต่ละเทมเพลตเพิ่มให้</h4>
+  <table>
+    <thead><tr><th>แผนก</th><th>ฟิลด์ที่เพิ่ม (ตัวอย่าง)</th><th>สูตรที่ให้มา (ตัวอย่าง)</th></tr></thead>
+    <tbody>
+      <tr><td>TA</td><td>รหัสสินทรัพย์ · เขตบริการ · ระดับความสำคัญ · ช่องทางรับแจ้ง · ชั่วโมง SLA · คะแนนภาระงาน</td><td>คะแนนภาระงาน = ค่าความสำคัญ + 1 + (ชั่วโมงงาน ÷ 8)</td></tr>
+      <tr><td>SD</td><td>ชั่วโมง SLA · ระดับการยกระดับ (Level 1–3) · สาเหตุราก (process/system/human/hardware/external) · คะแนนการแก้ไข</td><td>คะแนนการแก้ไข = ค่าความสำคัญ × 10 + 5 (ถ้าปิดงานแล้ว)</td></tr>
+      <tr><td>ISO</td><td>คะแนนการตรวจทานเอกสาร · ระดับความเสี่ยง · ธงความสอดคล้อง · วันตรวจสอบครั้งถัดไป</td><td>คะแนนตรวจทาน · ป้ายชื่อเอกสาร = รหัส | สถานะ</td></tr>
+      <tr><td>HR</td><td>คะแนนบริการพนักงาน · ขั้นตอนรับพนักงานใหม่ · สิทธิ์รับป้ายเครื่องหมาย · วันทบทวนครั้งถัดไป</td><td>คะแนนบริการ · ป้ายชื่อ = ชื่อ | แผนก</td></tr>
+      <tr><td>Finance</td><td>คะแนนบริการการเงิน · ขั้นตอนอนุมัติเอกสาร · สถานะกระทบยอด · วันทบทวน · ศูนย์ต้นทุนบนสมุดรายวัน</td><td>คะแนนบริการ · ป้ายชื่อ = เลขที่ | คู่ค้า</td></tr>
+    </tbody>
+  </table>
+  <p class="footnote">
+    เทมเพลตทุกชุดยังเตรียม <b>ดีไซน์โทนสี</b> (Design Token) และ <b>จุดเชื่อมต่อ API ภายนอก</b> ตัวอย่างไว้ให้ด้วย
+    (เช่น “Legacy API — Snapshot” สำหรับส่งข้อมูลออก และ “Inbound Webhook” สำหรับรับข้อมูลเข้า)
+  </p>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-5"><span class="mtag">od19_sc_portal</span> พอร์ทัลบริการ และการ์ด KPI</h3>
+  <p>
+    <code>od19_sc_portal</code> ต่อยอด Service Center ให้มี <b>หน้าพอร์ทัล</b> (สำหรับลูกค้า/พนักงานดูแบบ self-service)
+    และ <b>การ์ด KPI</b> ที่ดึงตัวเลขจากเอกสารจริงมาแสดงแบบสรุป
+  </p>
+  <table>
+    <thead><tr><th>โมเดล</th><th>ใช้ทำอะไร</th><th>ฟิลด์สำคัญ</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>od19.sc.portal.page</code></td>
+        <td>หน้าพอร์ทัลที่ผูกกับเทมเพลต และผู้ที่เข้าได้</td>
+        <td><span class="pill">ชื่อ (Name)</span> · <span class="pill">เทมเพลต (Template)</span> · <span class="pill">คำเกริ่นนำ (Intro)</span> · <span class="pill">เผยแพร่ (Published)</span> · <span class="pill">กลุ่มที่อนุญาต (Allowed Groups)</span></td>
+      </tr>
+      <tr>
+        <td><code>od19.sc.portal.kpi</code></td>
+        <td>การ์ด KPI ที่สรุปตัวเลขจากโมเดลเป้าหมาย</td>
+        <td><span class="pill">โมเดลเป้าหมาย (Target Model)</span> · <span class="pill">ตัวกรอง (Filter (Domain))</span> · <span class="pill">การรวมค่า (Aggregate)</span> (count/sum/avg/min/max) · <span class="pill">ฟิลด์ที่ใช้วัด (Measure Field)</span> · <span class="pill">หน่วย (Unit)</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <h4>เมนูและเส้นทาง</h4>
+  <ul>
+    <li><span class="path">ศูนย์บริการ (Service Center) › หน้าพอร์ทัล (Portal Pages)</span> — จัดการหน้าพอร์ทัล (กลุ่ม Designer)</li>
+    <li><span class="path">ศูนย์บริการ (Service Center) › การ์ด KPI (KPI Cards)</span> — จัดการการ์ด KPI (กลุ่ม Designer)</li>
+    <li>พอร์ทัลที่ผู้ใช้เข้าดู: <code>/my/service-center</code> (รายการหน้า) และ <code>/my/service-center/&lt;id&gt;</code> (หน้ารายละเอียด)</li>
+  </ul>
+  <div class="callout note">
+    การมองเห็นหน้าพอร์ทัลถูกคุมด้วย <span class="pill">กลุ่มที่อนุญาต (Allowed Groups)</span> — ถ้าเว้นว่างไว้ ผู้ใช้ทุกคนจะเห็นหน้านั้นได้
+  </div>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-6"><span class="mtag">od19_ta_asset · od19_ta_service</span> ทะเบียน TA Asset Register</h3>
+  <p>
+    <b>TA Asset Register</b> เป็น<b>แอปแยกต่างหาก</b> (เมนูรากชื่อ “TA Asset Register”) สำหรับทะเบียนอุปกรณ์วัดระดับของเหลว (ATG)
+    โดย<b>ไม่สร้างทะเบียนซ้ำ</b> แต่ต่อยอดบนโมเดลมาตรฐาน (อุปกรณ์/คู่ค้า/ตั๋วงาน) — ใช้คู่กับงานบริการ ATG (PM/CM)
+  </p>
+
+  <h4>เมนูหลัก</h4>
+  <table>
+    <thead><tr><th>เมนู</th><th>ใช้ทำอะไร</th></tr></thead>
+    <tbody>
+      <tr><td><span class="path">ทะเบียนสินทรัพย์ ATG (TA Asset Register) › ไซต์และถัง (Plants &amp; Tanks)</span></td><td>ทะเบียนไซต์/คลังของลูกค้า และถังภายในไซต์</td></tr>
+      <tr><td><span class="path">ทะเบียนสินทรัพย์ ATG (TA Asset Register) › อุปกรณ์ ATG (ATG Equipment)</span></td><td>ทะเบียนอุปกรณ์ ATG (ต่อยอดจากอุปกรณ์มาตรฐาน)</td></tr>
+      <tr><td><span class="path">ทะเบียนสินทรัพย์ ATG (TA Asset Register) › บริษัท TA (TA Companies)</span></td><td>ทะเบียนบริษัทลูกค้า TA (พร้อมบทบาท/อุตสาหกรรม)</td></tr>
+      <tr><td><span class="path">ทะเบียนสินทรัพย์ ATG (TA Asset Register) › บริการ (Service)</span></td><td>ตั๋วงานบริการ ATG (Service Tickets) และ “งานของฉัน”</td></tr>
+    </tbody>
+  </table>
+
+  <h4>ข้อมูลที่เก็บ (สรุป)</h4>
+  <table>
+    <thead><tr><th>โมเดล</th><th>ข้อมูลสำคัญ</th></tr></thead>
+    <tbody>
+      <tr><td>ไซต์/คลัง (<code>od19.ta.plant</code>)</td><td>ชื่อ/รหัสไซต์ · เจ้าของ (บริษัท) · จังหวัด · ที่อยู่ · พิกัด · ข้อกำหนดการเข้า · ซอฟต์แวร์/เวอร์ชันระบบเดิม · ชื่อพ้อง (สำหรับจับคู่ข้อมูลเก่า) · ปุ่มดูถัง/ดูอุปกรณ์</td></tr>
+      <tr><td>ถัง (<code>od19.ta.tank</code>)</td><td>ป้ายถัง (Tag) · พื้นที่ (Movement/Offsite/LORRY/C-COT/UTILITY/Other) · ประเภทถัง · สินค้า · ความสูง (มม.) · มี stilling well หรือไม่</td></tr>
+      <tr><td>อุปกรณ์ ATG (ต่อยอด <code>maintenance.equipment</code>)</td><td>ไซต์/ถังที่ติดตั้ง · แหล่งที่มา (จัดหา/ของบุคคลที่สาม) · สถานะ (In Service/Spare/Under Repair/Scrapped) · หน้าที่ · วันที่ติดตั้ง/ถอด · รุ่น · ออปชัน (แรงดันตั้ง/สัญญาณเตือน/SIL 4–20 mA ฯลฯ)</td></tr>
+      <tr><td>บริษัทลูกค้า (ต่อยอด <code>res.partner</code>)</td><td>ประเภทบริษัท (End User/Contractor/Distributor/EPC/Other) · กลุ่มอุตสาหกรรม (Refinery/Petrochem/Terminal/Fuel Marketing/LPG/… ) · รหัสอ้างอิงในระบบเดิม</td></tr>
+      <tr><td>ตั๋วงานบริการ (ต่อยอด <code>helpdesk.ticket</code>)</td><td>ไซต์/ถัง/อุปกรณ์ที่เกี่ยวข้อง · ประเภทงาน (PM/CM/Installation/Calibration/Inspection/Event) · วันที่ทำงาน · สรุปงาน</td></tr>
+    </tbody>
+  </table>
+  <div class="callout tip">
+    ในหน้าฟอร์มของไซต์ ถัง และอุปกรณ์ จะมี<b>ปุ่มลัด (Smart Button) “Tickets”</b> ให้เปิดดูประวัติงานบริการที่ผูกกับรายการนั้นได้ทันที
+  </div>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-7">สิทธิ์การใช้งาน และเริ่มต้นใช้งานอย่างรวดเร็ว</h3>
+  <h4>กลุ่มสิทธิ์ที่เกี่ยวข้อง</h4>
+  <table>
+    <thead><tr><th>โมดูล</th><th>กลุ่ม</th><th>ทำอะไรได้</th></tr></thead>
+    <tbody>
+      <tr><td><code>od19_sc_core</code></td><td><span class="badge b-blue">ดีไซเนอร์ (Designer)</span> (<code>group_sc_designer</code>)</td><td>สร้าง/แก้ไข/ลบ เทมเพลต เมนู ฟิลด์ ดีไซน์ สูตร และการเชื่อมต่อ</td></tr>
+      <tr><td><code>od19_ta_asset</code></td><td><span class="badge b-blue">ผู้ใช้ TA (TA User)</span> (<code>group_od19_ta_user</code>)</td><td>ดู/เพิ่ม/แก้ไข ไซต์ · ถัง · อุปกรณ์ (ลบไม่ได้)</td></tr>
+      <tr><td><code>od19_ta_asset</code></td><td><span class="badge b-green">ผู้จัดการ TA (TA Manager)</span> (<code>group_od19_ta_manager</code>)</td><td>ทำได้ทั้งหมด รวมถึงลบข้อมูล</td></tr>
+      <tr><td><code>od19_ta_service</code></td><td><span class="badge b-blue">ผู้ใช้บริการ TA (TA Service User)</span> (<code>group_od19_ta_service</code>)</td><td>บันทึก/ติดตามงานบริการ ATG (รวมสิทธิ์ TA User + Helpdesk User)</td></tr>
+    </tbody>
+  </table>
+  <p class="footnote">ผู้ใช้ทั่วไป (<code>base.group_user</code>) จะ<b>อ่านได้อย่างเดียว</b>ในโมเดลของ Service Center — การแก้ไขต้องอยู่ในกลุ่ม Designer</p>
+
+  <h4>เริ่มต้นใช้งานอย่างรวดเร็ว (5 ขั้น)</h4>
+  <ol class="steps">
+    <li><span class="stitle">เข้าแอป Service Center</span>
+      กดไอคอนแอป <b>Service Center</b> จาก App Switcher (มุมซ้ายบน)</li>
+    <li><span class="stitle">เปิดหน้าจอ Designer</span>
+      ไปที่ <span class="path">ศูนย์บริการ (Service Center) › ดีไซเนอร์ (Designer)</span> (ต้องมีสิทธิ์กลุ่ม Designer)</li>
+    <li><span class="stitle">เลือก/ปรับเทมเพลตแผนก</span>
+      เลือกเทมเพลตของแผนกที่ต้องการ (TA/SD/ISO/HR/Finance) แล้วปรับเมนู ฟิลด์ สี และสูตรตามต้องการ</li>
+    <li><span class="stitle">กด Preview แล้วกด Apply</span>
+      ตรวจตัวอย่างก่อน — เมื่อพอใจจึงกด <b>Apply</b> ระบบจะสร้างเมนูและฟิลด์จริง และเก็บ <b>Revision</b> ให้อัตโนมัติ</li>
+    <li><span class="stitle">กำหนดสิทธิ์และเปิดพอร์ทัล (ถ้าต้องการ)</span>
+      มอบหมายผู้ใช้เข้ากลุ่มที่เกี่ยวข้อง (ส่วนที่ 17) และตั้ง <span class="path">หน้าพอร์ทัล (Portal Pages)</span> + <span class="path">การ์ด KPI (KPI Cards)</span> เพื่อเปิดพอร์ทัลบริการ</li>
+  </ol>
+
+  <div class="callout warn">
+    <strong>ข้อควรระวัง:</strong> เทมเพลตแผนกจะสร้าง<b>เมนูจริง</b>ในระบบเมื่อกด Apply เท่านั้น (ก่อน Apply จะเป็นเพียงข้อมูล)
+    — และหากต้องการย้อนกลับ ให้ใช้ <b>Rollback</b> จากเมนู <span class="path">ประวัติเวอร์ชัน (Revisions)</span>
+  </div>
+  <div class="callout note">
+    หากไม่เห็นเมนู Service Center หรือเมนูแผนก ให้ตรวจว่า (1) ได้<b>ติดตั้งโมดูล</b>ที่เกี่ยวข้องแล้ว และ (2) บัญชีผู้ใช้อยู่<b>กลุ่ม Designer</b> (สำหรับเมนูผู้ดูแล) หรือได้ Apply เทมเพลตแผนกนั้นแล้ว (สำหรับเมนูแผนก)
+  </div>
+
+</section>

@@ -18,27 +18,27 @@ registry.category("web_tour.tours").add("od19_iso_management_review_tour", {
         ),
 
         {
-            trigger: navSection('การจัดการ ISO'),
-            content: markup(_t("Open the <b>การจัดการ ISO</b> menu.")),
+            trigger: navSection("ISO Management"),
+            content: markup(_t("Open the <b>ISO Management</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-header:text('การทบทวนระบบจัดการ')",
-            content: markup(_t("Open the <b>การทบทวนระบบจัดการ (Management Review)</b> menu.")),
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Management Review")}')`,
+            content: markup(_t("Open the <b>Management Review</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('รายการการทบทวน'),
-            content: markup(_t("Open the <b>รายการการทบทวน</b> list.")),
+            trigger: navItem("Reviews"),
+            content: markup(_t("Open the <b>Reviews</b> list.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         // Switching action is asynchronous: the previous list stays mounted for
         // a few frames, so `.o_list_button_add` would click the *previous*
         // list's "New" button. Wait for the target action to be on screen.
-        waitForAction('การทบทวนระบบจัดการ'),
+        waitForAction("Management Review"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new management review meeting."),
@@ -77,20 +77,20 @@ registry.category("web_tour.tours").add("od19_iso_management_review_tour", {
         // --- Management Review Workflow ---
         {
             trigger: "button[name='action_plan']",
-            content: markup(_t("Click <b>วางแปรยัง</b> (Plan) to schedule the review.")),
+            content: markup(_t("Click <b>Plan</b> to schedule the review.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_start']",
-            content: markup(_t("Click <b>เริ่มประชุม</b> (Start) when the meeting begins.")),
+            content: markup(_t("Click <b>Start</b> when the meeting begins.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_reviewed']",
             content: markup(_t(
-                "Click <b>ทบทวนแล้ว</b> (Reviewed) when all inputs have been discussed " +
+                "Click <b>Reviewed</b> when all inputs have been discussed " +
                 "(audit results, customer feedback, process performance, etc.)."
             )),
             tooltipPosition: "left",
@@ -99,7 +99,7 @@ registry.category("web_tour.tours").add("od19_iso_management_review_tour", {
         {
             trigger: "button[name='action_close']",
             content: markup(_t(
-                "Click <b>ปิด</b> (Close) to finalize the review. " +
+                "Click <b>Close</b> to finalize the review. " +
                 "Decisions and actions should be recorded before closing."
             )),
             tooltipPosition: "left",

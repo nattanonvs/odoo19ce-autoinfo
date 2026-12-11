@@ -35,7 +35,7 @@ class Od19ClaimForm(models.Model):
     )
     template_attachment_id = fields.Many2one(
         "ir.attachment", "ไฟล์แบบฟอร์มต้นแบบ", ondelete="restrict",
-        help="ไฟล์ที่ใช้อัปโหลดไว้ในระบบ เพื่อพิมพ์ออกมาเก็บเป็นหลักฐาน hard copy",
+        help="File uploaded to the system to print out as hard-copy evidence",
     )
     note = fields.Text("หมายเหตุ")
     active = fields.Boolean(default=True)
@@ -59,7 +59,7 @@ class Od19ClaimForm(models.Model):
         """พิมพ์แบบฟอร์ม: บันทึกประวัติการพิมพ์ แล้วเปิดไฟล์ให้พิมพ์เป็น hard copy"""
         self.ensure_one()
         if not self.template_attachment_id:
-            raise UserError(_("ยังไม่มีไฟล์แบบฟอร์มต้นแบบสำหรับพิมพ์"))
+            raise UserError(_("No template form file is available for printing"))
         self.env["od19.claim.form.print"].create({
             "form_id": self.id,
             "printed_by_id": self.env.uid,

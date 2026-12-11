@@ -38,7 +38,7 @@
 
     <menuitem
         id="menu_asset_card_qrcode_report"
-        name="(J-Report OD15) ทะเบียนทรัพย์สิน (QR)"
+        name="(J-Report OD15) Asset Register (QR)"
         parent="account.menu_finance_reports"
         action="action_asset_card_qrcode_report"
         groups="account.group_account_user,account.group_account_manager"

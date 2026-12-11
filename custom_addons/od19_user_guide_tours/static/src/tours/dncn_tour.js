@@ -7,8 +7,8 @@ import { markup } from "@odoo/owl";
  * OD19 Debit Note / Credit Note (DN/CN) Tour
  *
  * Walks the user through:
- *  1. Creating a Debit Note (ใบเพิ่มหนี้) from a posted invoice
- *  2. Creating a Credit Note (ใบลดหนี้) — copies the original lines,
+ *  1. Creating a Debit Note from a posted invoice
+ *  2. Creating a Credit Note — copies the original lines,
  *     reverses the accounting entries and links the original invoice
  *  3. Remastering an invoice (cancel + recreate)
  *  4. Setting DN/CN reasons
@@ -28,8 +28,8 @@ registry.category("web_tour.tours").add("od19_dncn_tour", {
         ...stepUtils.goToAppSteps(
             "account.menu_finance",
             markup(_t(
-                "Let's learn how to create <b>Debit Notes</b> (ใบเพิ่มหนี้), " +
-                "<b>Credit Notes</b> (ใบลดหนี้) and <b>Remaster</b> invoices " +
+                "Let's learn how to create <b>Debit Notes</b>, " +
+                "<b>Credit Notes</b> and <b>Remaster</b> invoices " +
                 "(Odoo 19 has no built-in DN)."
             ))
         ),
@@ -90,7 +90,7 @@ registry.category("web_tour.tours").add("od19_dncn_tour", {
         {
             trigger: "button[name='action_create_debit_note']",
             content: markup(_t(
-                "Click <b>Debit Note</b> (ใบเพิ่มหนี้) to increase the invoice amount " +
+                "Click <b>Debit Note</b> to increase the invoice amount " +
                 "(e.g. additional charges). The lines are copied with a <b>zero price</b> " +
                 "so you can enter the extra charge yourself."
             )),
@@ -108,7 +108,7 @@ registry.category("web_tour.tours").add("od19_dncn_tour", {
         {
             trigger: "button[name='action_create_credit_note']",
             content: markup(_t(
-                "Click <b>Credit Note</b> (ใบลดหนี้). Odoo's own Credit Note button is " +
+                "Click <b>Credit Note</b>. Odoo's own Credit Note button is " +
                 "hidden, so this is the <b>only</b> Credit Note button left. It copies the " +
                 "original lines, <b>reverses the accounting entries</b> and links back to the " +
                 "original invoice — for both customer and vendor documents."

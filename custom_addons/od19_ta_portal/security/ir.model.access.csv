@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_od19_ta_plant_portal,od19.ta.plant.portal,od19_ta_asset.model_od19_ta_plant,base.group_portal,1,0,0,0
+access_od19_ta_tank_portal,od19.ta.tank.portal,od19_ta_asset.model_od19_ta_tank,base.group_portal,1,0,0,0
+access_maintenance_equipment_portal_ta,maintenance.equipment.portal.ta,maintenance.model_maintenance_equipment,base.group_portal,1,0,0,0

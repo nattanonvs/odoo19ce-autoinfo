@@ -8,18 +8,32 @@ class ResConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
     od19_field_hints_enabled = fields.Boolean(
-        string="ข้อความแนะนำในช่องกรอก",
+        string="Field Hint",
         config_parameter="od19_field_hints.enabled",
         default=True,
-        help="แสดงข้อความตัวอย่าง/คำแนะนำ/คำเตือนสีเทาในช่องที่ยังว่างอยู่ "
-        "เป็นเพียงข้อความแสดงผล ไม่ถูกบันทึกเป็นข้อมูลจริง "
-        "(ต้องรีเฟรชหน้าเว็บหลังเปลี่ยนค่า)",
+        help="Show gray sample/hint/warning text in empty fields; it is display-only and not saved as actual data (refresh the web page after changing the value)",
     )
     od19_field_hints_apply_core = fields.Boolean(
-        string="ใช้กับโมดูลมาตรฐาน (Core/OCA) ด้วย",
+        string="Also applies to standard modules (Core/OCA)",
         config_parameter="od19_field_hints.apply_core",
         default=False,
-        help="ถ้าปิด จะแสดงเฉพาะโมดูล od19_* ของเรา",
+        help="If off, only our od19_* modules are shown",
+    )
+    od19_field_hints_required_ux = fields.Boolean(
+        string="Highlight required fields",
+        config_parameter="od19_field_hints.required_ux",
+        default=True,
+        help="Add visual cues to required fields: a 'Required' tag under the label "
+        "(red when empty, faded when filled), a brand-coloured underline while empty, "
+        "a count of empty fields on each tab, and a warning dialog on save that lists "
+        "the fields still empty (refresh the web page after changing the value)",
+    )
+    od19_field_hints_example_hints = fields.Boolean(
+        string="Show example text under fields",
+        config_parameter="od19_field_hints.example_hints",
+        default=False,
+        help="Show example text under input fields, only for fields that define their own "
+        "hint (override) (refresh the web page after changing the value)",
     )
 
     def set_values(self):
@@ -27,7 +41,16 @@ class ResConfigSettings(models.TransientModel):
         # `ir.config_parameter.set_param(key, False)` ลบ parameter ทิ้ง และ
         # `_get_client_config` จะอ่านค่า default "True" เมื่อ parameter หายไป
         # จึงต้องเก็บค่าเป็นสตริง "True"/"False" เพื่อให้การปิดสวิตช์ติดจริง
-        self.env["ir.config_parameter"].sudo().set_param(
+        params = self.env["ir.config_parameter"].sudo()
+        params.set_param(
             "od19_field_hints.enabled",
             "True" if self.od19_field_hints_enabled else "False",
+        )
+        params.set_param(
+            "od19_field_hints.required_ux",
+            "True" if self.od19_field_hints_required_ux else "False",
+        )
+        params.set_param(
+            "od19_field_hints.example_hints",
+            "True" if self.od19_field_hints_example_hints else "False",
         )

@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'User Guide Manual (Full Handbook)',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'category': 'Tools/User Guide',
     'summary': 'Full Odoo 19 handbook served inside the system (single HTML + search)',
     'description': """
 OD19 User Guide Manual
 ======================
 Serves the full AutoInfo Odoo 19 user handbook (all business domains,
-17 parts, 127 modules) as a single searchable HTML page inside the system.
+19 parts, 147 modules) as a single searchable HTML page inside the system.
 
 The handbook is built offline from the modular sources under
 ``docs/od19_user_guide/`` (shell_head.html + parts/*.html + shell_foot.html)

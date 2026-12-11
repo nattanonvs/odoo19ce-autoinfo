@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ข้อเสนอ: รายงานวิเคราะห์ยอดขายตามวันที่ประทับตรา (Stamp Date) — Odoo 19</title>
+<style>
+  :root{
+    --maroon:#9E2424;
+    --maroon-2:#7a1b1b;
+    --ink:#1f2328;
+    --muted:#6b7280;
+    --line:#e6e2dd;
+    --bg:#f6f4f1;
+    --card:#ffffff;
+    --teal:#0f766e;
+    --amber:#b45309;
+    --soft:#faf8f6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Sarabun","Noto Sans Thai",Tahoma,"Segoe UI",sans-serif;
+    line-height:1.65;font-size:15px;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px 80px}
+  header.cover{
+    background:linear-gradient(135deg,#9E2424 0%,#7a1b1b 55%,#4b0f0f 100%);
+    color:#fff;padding:46px 22px 40px;margin-bottom:26px;
+    box-shadow:0 6px 26px rgba(122,27,27,.25);
+  }
+  header.cover .inner{max-width:1080px;margin:0 auto}
+  .kicker{
+    display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+    padding:4px 12px;border-radius:999px;margin-bottom:14px;
+  }
+  header h1{margin:0 0 8px;font-size:27px;line-height:1.35;font-weight:700}
+  header .sub{opacity:.9;font-size:15px;max-width:820px}
+  header .meta{margin-top:18px;font-size:13px;opacity:.85;display:flex;gap:22px;flex-wrap:wrap}
+  section{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:26px 28px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.03);
+  }
+  h2{
+    font-size:19px;margin:0 0 4px;color:var(--maroon);
+    display:flex;align-items:center;gap:10px;
+  }
+  h2 .num{
+    flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:var(--maroon);
+    color:#fff;display:inline-flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:700;
+  }
+  h3{font-size:15.5px;margin:20px 0 8px;color:var(--maroon-2)}
+  p{margin:8px 0}
+  .lead{color:var(--muted);margin:2px 0 16px}
+  table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft);font-weight:600;color:#444}
+  td.c,th.c{text-align:center}
+  td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{
+    display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;
+    background:#f3e9e9;color:var(--maroon);border:1px solid #e6d3d3;margin:2px 3px 2px 0;
+  }
+  .tag.t2{background:#e8f2f1;color:var(--teal);border-color:#cfe6e3}
+  .tag.t3{background:#fdf2e3;color:var(--amber);border-color:#f2ddbd}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .note{
+    background:var(--soft);border-left:4px solid var(--maroon);border-radius:8px;
+    padding:12px 16px;font-size:14px;color:#4a3a3a;margin:14px 0;
+  }
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 6px}
+  @media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{border:1px solid var(--line);border-radius:12px;padding:14px 14px;background:#fff}
+  .kpi .lbl{font-size:12px;color:var(--muted)}
+  .kpi .val{font-size:21px;font-weight:700;color:var(--maroon-2);font-variant-numeric:tabular-nums}
+  .kpi .dt{font-size:11.5px;color:var(--teal)}
+  .mock{
+    border:1px dashed #cbb8b8;border-radius:12px;padding:14px;background:#fff;
+    margin:10px 0;
+  }
+  .mock .bar{
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px;
+  }
+  .chip{
+    font-size:12.5px;border:1px solid var(--line);border-radius:999px;
+    padding:3px 11px;background:#fbfaf9;color:#555;
+  }
+  .chip.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+  .chip.ghost{background:#fff;color:var(--maroon);border-color:#e0cccc}
+  .pt th,.pt td{font-size:13px;padding:6px 9px}
+  .pt thead th{background:#f1e7e7;color:var(--maroon-2)}
+  .pt tbody tr:nth-child(even){background:#fcfbfa}
+  .pt tr.total td{background:#f6f0f0;font-weight:700}
+  .chart{display:flex;align-items:flex-end;gap:26px;height:200px;padding:12px 8px 0;border-bottom:2px solid var(--line)}
+  .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+  .bars{display:flex;gap:5px;align-items:flex-end;height:160px}
+  .b{width:26px;border-radius:5px 5px 0 0}
+  .b.a{background:linear-gradient(180deg,#b23a3a,#8f1f1f)}
+  .b.b{background:linear-gradient(180deg,#3f9e94,#0f766e)}
+  .b.c{background:linear-gradient(180deg,#d59b46,#b45309)}
+  .col .m{font-size:12px;color:var(--muted)}
+  .legend{display:flex;gap:18px;font-size:12.5px;color:#555;margin-top:12px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  ol.steps{counter-reset:s;list-style:none;padding-left:0;margin:12px 0}
+  ol.steps li{position:relative;padding:7px 0 7px 40px;border-bottom:1px dashed var(--line)}
+  ol.steps li:before{
+    counter-increment:s;content:counter(s);
+    position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:50%;
+    background:var(--maroon);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;
+  }
+  .pill{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--maroon);color:#fff}
+  .ok{color:var(--teal);font-weight:700}
+  small.src{color:var(--muted);font-size:12px}
+  code{background:#f2efec;padding:1px 6px;border-radius:5px;font-size:12.5px;color:#5a3a3a}
+  footer.foot{text-align:center;color:var(--muted);font-size:12.5px;padding:10px}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="inner">
+    <span class="kicker">ข้อเสนอการออกแบบ · Odoo 19 CE · AutoInfo</span>
+    <h1>รายงานวิเคราะห์ยอดขายตาม “วันที่ประทับตรา” (Stamp Date)</h1>
+    <div class="sub">
+      รายงานที่ให้ผู้ใช้เลือกมุมมองเวลาได้เองแบบ <b>รายปี · รายไตรมาส · รายเดือน</b>
+      พร้อมมิติ <b>รายแผนก</b> และมิติอื่นที่เหมาะสม (ทีมขาย / พนักงานขาย / ลูกค้า / โครงงาน)
+      โดยยึด “Stamp Date” เป็นเส้นเวลาอ้างอิงหลักของยอดขายที่ยืนยันแล้ว
+    </div>
+    <div class="meta">
+      <span>วันที่เสนอ: 26 พ.ย. 2026</span>
+      <span>สถานะ: รออนุมัติแนวทาง</span>
+      <span>ขอบเขต: Sales → Reporting</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 1 -->
+  <section>
+    <h2><span class="num">1</span> วัตถุประสงค์และแนวคิด</h2>
+    <p class="lead">ทำไมต้องใช้ Stamp Date ไม่ใช่ Order Date</p>
+    <p>
+      ปัจจุบันใบเสนอราคาเมื่อยืนยัน (Confirmed) ระบบจะบันทึก <code>stamp_date</code> อัตโนมัติ
+      (วันที่ตราประทับ CONFIRMED บนเอกสาร) ซึ่งเป็น <b>“วันที่ตกลงจริง”</b> ที่ฝ่ายขายใช้ยืนยันกับลูกค้า
+      ต่างจาก <code>date_order</code> ที่เป็นวันที่เปิดใบเสนอราคา
+    </p>
+    <div class="note">
+      รายงานนี้จึงตอบโจทย์การวิเคราะห์ที่อิง <b>ยอดขายที่ยืนยันแล้วจริง</b> เช่น ฝ่ายขายยืนยันงานเดือนไหน
+      แผนกใดทำได้เท่าไร เทียบปีต่อปี/เดือนต่อเดือนได้อย่างถูกต้อง — และใช้ตรวจสอบย้อนหลังเพื่อการตรวจสอบ (Audit) ได้
+    </div>
+    <div class="grid2">
+      <div>
+        <h3>ประโยชน์ที่ได้รับ</h3>
+        <ul>
+          <li>ดูยอดขายยืนยันแล้วได้ทุกมุมมองเวลา โดยไม่ต้อง export ทำมือ</li>
+          <li>เปรียบเทียบผลงานระหว่างแผนก/ทีม/พนักงานได้ทันที</li>
+          <li>ฐานข้อมูลเดียวกันสำหรับรายงานผู้บริหารและงานตรวจสอบ</li>
+        </ul>
+      </div>
+      <div>
+        <h3>หลักการออกแบบ</h3>
+        <ul>
+          <li>ใช้กลไกมาตรฐาน Odoo (Pivot / Graph / List) — เรียนรู้ง่าย คุ้นเคย</li>
+          <li>ค่าเริ่มต้นอย่างปลอดภัย: นับเฉพาะใบที่ <b>ยืนยันแล้ว และมี Stamp Date</b></li>
+          <li>ทุกตัวเลขกดเจาะดูรายละเอียด (drill-down) ถึงใบสั่งขายได้</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2><span class="num">2</span> แหล่งข้อมูล (Data Source)</h2>
+    <table>
+      <thead><tr><th style="width:34%">องค์ประกอบ</th><th>รายละเอียด</th></tr></thead>
+      <tbody>
+        <tr><td>โมเดลต้นทาง</td><td><code>sale.order</code> (ใบสั่งขาย / ใบเสนอราคา)</td></tr>
+        <tr><td>เงื่อนไขเริ่มต้น</td><td><code>state = 'sale'</code> (ยืนยันแล้ว) และ <code>stamp_date</code> ไม่ว่าง</td></tr>
+        <tr><td>สนามเวลาแกนหลัก</td><td><code>stamp_date</code> (Date) — จากโมดูล <code>od19_sales_confirm_stamp</code></td></tr>
+        <tr><td>โมเดลรายงาน</td><td>มุมมอง SQL แบบอ่านอย่างเดียว (<code>_auto = False</code>) ชื่อ <code>od19.sales.stamp.analysis</code> — รูปแบบเดียวกับรายงานเดิมใน <code>od19_sales_reporting</code></td></tr>
+        <tr><td>สิทธิ์การเข้าถึง</td><td>อ่านอย่างเดียว (read-only) ให้กลุ่มผู้จัดการฝ่ายขาย และผู้จัดการบัญชี</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2><span class="num">3</span> มิติที่จัดกลุ่มได้ (Dimensions) — ลากวางได้เอง</h2>
+    <p class="lead">ผู้ใช้ลากมิติไปเป็น “แถว / คอลัมน์” ได้ตามต้องการ ไม่ต้องเขียนโปรแกรม</p>
+    <table>
+      <thead>
+        <tr><th style="width:24%">มิติ</th><th style="width:20%">แหล่งข้อมูล</th><th>ใช้ตอบคำถาม</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>ช่วงเวลา (แถว/คอลัมน์)</b></td><td><code>stamp_date</code></td><td>ปี → ไตรมาส → เดือน → สัปดาห์ → วัน</td></tr>
+        <tr><td><b>แผนก</b> <span class="tag">ตามที่ขอ</span></td><td><code>department_id</code> (hr.department)</td><td>แผนกใดทำยอดได้เท่าไร</td></tr>
+        <tr><td>ทีมขาย</td><td><code>team_id</code> (crm.team)</td><td>เทียบผลงานระหว่างทีมขาย</td></tr>
+        <tr><td>พนักงานขาย</td><td><code>user_id</code></td><td>ผลงานรายบุคคล / จัดอันดับ</td></tr>
+        <tr><td>ลูกค้า</td><td><code>partner_id</code></td><td>ลูกค้ารายใหญ่ / ลูกค้าประจำ</td></tr>
+        <tr><td>โครงงาน / เลขงาน</td><td><code>od19_project_id</code> → <code>job_no</code></td><td>ยอดขายตามโครงงาน (Job-based)</td></tr>
+        <tr><td>รูปแบบการขาย</td><td><code>od19_sale_mode</code></td><td>งานครั้งเดียว (One-time) vs งานสัญญา (Contract)</td></tr>
+        <tr><td>ผู้ยืนยัน</td><td><code>confirmed_by_id</code></td><td>ใครเป็นผู้ยืนยันใบสั่งขาย</td></tr>
+        <tr><td>ประเทศลูกค้า</td><td><code>partner_id.country_id</code></td><td>สัดส่วนในประเทศ / ต่างประเทศ</td></tr>
+        <tr><td>บริษัท / สกุลเงิน</td><td><code>company_id</code>, <code>currency_id</code></td><td>รองรับหลายบริษัท / หลายสกุลเงิน</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <b>อื่น ๆ ที่เหมาะสม (เสนอเพิ่ม):</b>
+      <span class="tag">ปี/ไตรมาส/เดือน</span>
+      <span class="tag">ทีมขาย</span>
+      <span class="tag">พนักงานขาย</span>
+      <span class="tag">ลูกค้า</span>
+      <span class="tag">โครงงาน/เลขงาน</span>
+      <span class="tag">รูปแบบการขาย</span>
+      <span class="tag">ประเทศลูกค้า</span>
+      — ทั้งหมดอิงจากฟิลด์ที่มีอยู่แล้วในระบบ ไม่ต้องสร้างข้อมูลใหม่
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2><span class="num">4</span> ตัววัด (Measures)</h2>
+    <table>
+      <thead><tr><th style="width:32%">ตัววัด</th><th style="width:26%">ที่มา</th><th>ความหมาย</th></tr></thead>
+      <tbody>
+        <tr><td><b>จำนวนใบสั่งขาย</b></td><td><code>COUNT(*)</code></td><td>จำนวนใบที่ยืนยันแล้ว</td></tr>
+        <tr><td><b>จำนวนลูกค้า</b></td><td><code>COUNT(DISTINCT partner)</code></td><td>จำนวนลูกค้าที่ไม่ซ้ำ</td></tr>
+        <tr><td><b>ยอดก่อนภาษี</b></td><td><code>SUM(amount_untaxed)</code></td><td>ยอดขายสุทธิ (ไม่รวม VAT)</td></tr>
+        <tr><td>ยอดภาษี</td><td><code>SUM(amount_tax)</code></td><td>VAT</td></tr>
+        <tr><td><b>ยอดรวมทั้งสิ้น</b></td><td><code>SUM(amount_total)</code></td><td>ยอดรวมที่รวมภาษี</td></tr>
+        <tr><td>ยอดเฉลี่ยต่อใบ</td><td>คำนวณ AVG ใน Pivot</td><td>ขนาดงานโดยเฉลี่ย</td></tr>
+        <tr><td><span class="tag t2">ทางเลือก</span> กำไรขั้นต้นประเมิน</td><td>จาก Analytic ของโครงงาน</td><td>ดู Rentability รายโครงงาน (เปิด/ปิดได้)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2><span class="num">5</span> การตั้งคาบเวลา (รายปี / รายไตรมาส / รายเดือน)</h2>
+    <p class="lead">กำหนดได้สองวิธี ควบคู่กัน เพื่อความยืดหยุ่นสูงสุด</p>
+    <div class="grid2">
+      <div>
+        <h3>ก. จัดกลุ่มแบบเจาะลึก (Group-by Drill-down)</h3>
+        <p>จัดกลุ่ม <code>stamp_date</code> แล้วกดขยาย <b>ปี → ไตรมาส → เดือน → สัปดาห์ → วัน</b>
+           ได้ในคลิกเดียว เหมาะกับการดูภาพรวมแล้วเจาะลึก</p>
+        <div class="mock" style="padding:10px 12px">
+          <span class="chip on">ปี 2026</span>
+          <span class="chip">ไตรมาส 1</span>
+          <span class="chip">เดือน ม.ค.</span>
+          <span class="chip ghost">+ เพิ่มระดับ</span>
+        </div>
+      </div>
+      <div>
+        <h3>ข. ตัวกรองช่วงเวลาแบบเลือกเร็ว</h3>
+        <p>มีปุ่มเลือกช่วงสำเร็จรูปให้กดครั้งเดียว พร้อมช่องกำหนดเอง</p>
+        <div class="mock" style="padding:10px 12px">
+          <span class="chip">ปีนี้</span>
+          <span class="chip">ไตรมาสนี้</span>
+          <span class="chip">เดือนนี้</span>
+          <span class="chip ghost">ช่วงกำหนดเอง ▾</span>
+        </div>
+      </div>
+    </div>
+    <p><small class="src">หมายเหตุ: การจัดกลุ่มวันที่ใน Pivot/Graph ใช้กลไกมาตรฐานของ Odoo 19 — ไม่ต้องพัฒนาเพิ่ม</small></p>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <h2><span class="num">6</span> ตัวอย่างหน้าจอ (Mockup)</h2>
+    <p class="lead">ข้อมูลตัวอย่างด้านล่างเพื่อสาธิตหน้าตาเท่านั้น (Illustrative — ไม่ใช่ข้อมูลจริง)</p>
+
+    <h3>แถบสรุปตัวเลข (KPI) — เดือน ม.ค.–มี.ค. 2026</h3>
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">ยอดขายยืนยันแล้ว (ก่อน VAT)</div><div class="val">฿ 12,450,000</div><div class="dt">+18.4% เทียบ去年同期</div></div>
+      <div class="kpi"><div class="lbl">จำนวนใบสั่งขาย</div><div class="val">146</div><div class="dt">+9 ใบ</div></div>
+      <div class="kpi"><div class="lbl">ยอดเฉลี่ยต่อใบ</div><div class="val">฿ 85,274</div><div class="dt">+6.1%</div></div>
+      <div class="kpi"><div class="lbl">จำนวนลูกค้า</div><div class="val">93</div><div class="dt">ลูกค้าใหม่ 11 ราย</div></div>
+    </div>
+
+    <h3>ก. มุมมองตารางไขว้ (Pivot) — แถว = แผนก, คอลัมน์ = เดือน</h3>
+    <div class="mock">
+      <div class="bar">
+        <span class="chip on">Pivot</span><span class="chip">Graph</span><span class="chip">List</span>
+        <span style="flex:1"></span>
+        <span class="chip ghost">ดาวน์โหลด Excel ▾</span>
+      </div>
+      <table class="pt">
+        <thead>
+          <tr>
+            <th>แผนก / เดือน (Stamp Date)</th>
+            <th class="r">ม.ค.</th><th class="r">ก.พ.</th><th class="r">มี.ค.</th>
+            <th class="r">รวมไตรมาส 1</th><th class="c">สัดส่วน</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ฝ่ายขายโครงการ</td><td class="r">3,120,000</td><td class="r">2,980,000</td><td class="r">3,410,000</td><td class="r">9,510,000</td><td class="c">76.4%</td></tr>
+          <tr><td>ฝ่ายขายบริการ</td><td class="r">820,000</td><td class="r">910,000</td><td class="r">1,010,000</td><td class="r">2,740,000</td><td class="c">22.0%</td></tr>
+          <tr><td>ฝ่ายขายอุปกรณ์</td><td class="r">60,000</td><td class="r">80,000</td><td class="r">60,000</td><td class="r">200,000</td><td class="c">1.6%</td></tr>
+          <tr class="total"><td>รวมทั้งสิ้น</td><td class="r">4,000,000</td><td class="r">3,970,000</td><td class="r">4,480,000</td><td class="r">12,450,000</td><td class="c">100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>ข. มุมมองกราฟ (Graph) — แนวโน้มยอดขายรายเดือน แยกตามแผนก</h3>
+    <div class="mock">
+      <div class="chart">
+        <div class="col"><div class="bars">
+          <div class="b a" style="height:120px"></div><div class="b b" style="height:34px"></div><div class="b c" style="height:7px"></div>
+        </div><div class="m">ม.ค.</div></div>
+        <div class="col"><div class="bars">
+          <div class="b a" style="height:114px"></div><div class="b b" style="height:38px"></div><div class="b c" style="height:9px"></div>
+        </div><div class="m">ก.พ.</div></div>
+        <div class="col"><div class="bars">
+          <div class="b a" style="height:131px"></div><div class="b b" style="height:42px"></div><div class="b c" style="height:7px"></div>
+        </div><div class="m">มี.ค.</div></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#8f1f1f"></i>ฝ่ายขายโครงการ</span>
+        <span><i style="background:#0f766e"></i>ฝ่ายขายบริการ</span>
+        <span><i style="background:#b45309"></i>ฝ่ายขายอุปกรณ์</span>
+        <span style="color:#888">— สลับเป็นกราฟเส้น/วงกลมได้จากปุ่มด้านบน</span>
+      </div>
+    </div>
+
+    <h3>ค. รายละเอียด (List) — กดตัวเลขใน Pivot แล้วเจาะดูใบสั่งขาย</h3>
+    <div class="mock">
+      <table class="pt">
+        <thead><tr><th>เลขที่</th><th>Stamp Date</th><th>ลูกค้า</th><th>แผนก</th><th>โครงงาน</th><th class="r">ยอดรวม</th></tr></thead>
+        <tbody>
+          <tr><td>PMB26014</td><td>2026-03-08</td><td>บริษัท เอบีซี จำกัด</td><td>ฝ่ายขายโครงการ</td><td>JB26003</td><td class="r">1,240,000</td></tr>
+          <tr><td>PMB26022</td><td>2026-03-15</td><td>บจก. บีซีดี อินดัสทรี</td><td>ฝ่ายขายโครงการ</td><td>JB26007</td><td class="r">980,000</td></tr>
+          <tr><td>SRV26041</td><td>2026-03-19</td><td>หจก. ซีดี ซัพพลาย</td><td>ฝ่ายขายบริการ</td><td>—</td><td class="r">310,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section>
+    <h2><span class="num">7</span> ฟีเจอร์เสริมที่เหมาะกับบริบท (เสนอเพิ่ม)</h2>
+    <table>
+      <thead><tr><th style="width:30%">ฟีเจอร์</th><th>คุณค่าที่ได้</th></tr></thead>
+      <tbody>
+        <tr><td><b>เทียบปีต่อปี / เดือนต่อเดือน</b> (YoY / MoM / QoQ)</td><td>เห็นอัตราการเติบโตทันที ตรงกับรูปแบบรายงานที่ใช้อยู่</td></tr>
+        <tr><td>สัดส่วนผลงาน (%)</td><td>รู้ว่าแต่ละแผนก/ทีมคิดเป็นกี่เปอร์เซ็นต์ของยอดรวม</td></tr>
+        <tr><td>จัดอันดับ Top-N</td><td>ลูกค้า / โครงงาน / พนักงานขาย ที่ทำยอดสูงสุด</td></tr>
+        <tr><td><b>วิเคราะห์ความเร็วการยืนยัน</b> (stamp_date − date_order)</td><td>รู้ว่าฝ่ายขายใช้เวลากี่วันกว่าจะปิดการยืนยัน มองเห็นคอขวด</td></tr>
+        <tr><td><b>ส่งออก Excel หลายชีต</b></td><td>ชีต สรุป / รายเดือน / รายแผนก / รายละเอียด — สะดวกนำไปทำรายงานต่อ</td></tr>
+        <tr><td><span class="tag t3">ทางเลือก</span> รายงาน PDF สรุปรายงวด</td><td>เอกสารสำหรับที่ประชุมผู้บริหาร (QWeb PDF)</td></tr>
+        <tr><td><span class="tag t3">ทางเลือก</span> กระเบื้องบน Dashboard</td><td>ปักตัวเลขสำคัญไว้หน้าแรก (<code>od19_dashboard</code>)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8 -->
+  <section>
+    <h2><span class="num">8</span> แนวทางเทคนิคโดยย่อ</h2>
+    <div class="grid2">
+      <div>
+        <h3>การจัดวางโมดูล <span class="tag">แนะนำ</span></h3>
+        <ul>
+          <li>เพิ่มในโมดูลใหม่ <code>od19_sales_stamp_report</code> เพื่อแยกความรับผิดชอบให้สะอาด
+              (Dependencies: <code>od19_sales_confirm_stamp</code>, <code>od19_quotation_document_sequence</code>, <code>od19_sales_project_context</code>, <code>sales_team</code>, <code>hr</code>)</li>
+          <li><span class="tag t2">ทางเลือก</span> ต่อยอดใน <code>od19_sales_reporting</code> ที่มีอยู่แล้ว</li>
+        </ul>
+      </div>
+      <div>
+        <h3>โครงสร้างภายใน</h3>
+        <ul>
+          <li>โมเดล <code>od19.sales.stamp.analysis</code> (<code>_auto = False</code>) — SQL view เดียว</li>
+          <li>วิว <b>Pivot + Graph + List</b> + Search (ตัวกรอง/จัดกลุ่มสำเร็จรูป)</li>
+          <li>เมนูใต้ <b>Sales → Reporting</b>, สิทธิ์อ่านอย่างเดียว</li>
+          <li>ทดสอบอัตโนมัติ (TDD) ตรวจผลรวม/ตัวกรอง/การจัดกลุ่มแผนก</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section>
+    <h2><span class="num">9</span> แผนส่งมอบ (ตามกระบวนการ S1–S4)</h2>
+    <ol class="steps">
+      <li><span class="pill">S1</span> พัฒนา + ทดสอบผ่าน → อัปเดต <code>odoo19_pdev</code> → deploy ขึ้น release → รีสตาร์ท instance 8070 → ตรวจสอบออนไลน์ → commit</li>
+      <li><span class="pill">S2</span> +24 ชม. ไม่มีคำสั่ง → ติดตั้ง <code>odoo19_puat</code> + push สาขา</li>
+      <li><span class="pill">S3</span> +24 ชม. → เปิด PR (feature → 19.0) รออนุมัติ merge</li>
+      <li><span class="pill">S4</span> หลัง merge +7 วัน → ตรวจไฟล์ตรงกัน → ล้างงานชั่วคราว</li>
+    </ol>
+  </section>
+
+  <!-- 10 -->
+  <section>
+    <h2><span class="num">10</span> ประเด็นที่ขอการยืนยัน</h2>
+    <table>
+      <thead><tr><th style="width:30%">ประเด็น</th><th>ตัวเลือก</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>รูปแบบรายงานหลัก</td>
+          <td><span class="ok">แนะนำ:</span> Pivot + Graph + List ในแอป (ลากวางได้ + ส่งออก Excel) — เสริมด้วย PDF สรุปเป็นทางเลือก</td>
+        </tr>
+        <tr>
+          <td>ขอบเขตที่เริ่มก่อน</td>
+          <td>แกน: ปี/ไตรมาส/เดือน + แผนก + ทีมขาย/พนักงานขาย/ลูกค้า/โครงงาน → ค่อยเพิ่มฟีเจอร์เสริมในเฟสถัดไป</td>
+        </tr>
+        <tr>
+          <td>ที่ตั้งโมดูล</td>
+          <td>โมดูลใหม่ <code>od19_sales_stamp_report</code> (แนะนำ) หรือต่อยอดใน <code>od19_sales_reporting</code></td>
+        </tr>
+        <tr>
+          <td>นับเฉพาะใบยืนยันแล้ว?</td>
+          <td>ใช่ (state = sale และมี stamp_date) — เสนอเป็นค่าเริ่มต้น แต่เปิดให้ปรับได้</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note">
+      เมื่อยืนยันแนวทางแล้ว ผมจะจัดทำข้อกำหนดเชิงเทคนิค (Spec) + แผนทดสอบ แล้วเริ่มพัฒนาในลำดับ S1
+    </div>
+  </section>
+
+  <footer class="foot">
+    เอกสารข้อเสนอออกแบบ · จัดทำโดย AI Agent (TRAE) · 26 พ.ย. 2026 · Odoo 19 CE · AutoInfo
+  </footer>
+</div>
+</body>
+</html>

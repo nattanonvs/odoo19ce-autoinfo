@@ -19,7 +19,7 @@
             <xpath expr="//header" position="inside">
                 <button name="%(action_report_payment_certificate)d"
                         type="action"
-                        string="พิมพ์ใบรับรองแทนใบเสร็จ"
+                        string="Print Payment Certificate"
                         invisible="od19_document_type != 'payment_certificate'"/>
                 <button name="action_receive_cash"
                         string="Receive Cash"
@@ -65,18 +65,22 @@
             </xpath>
 
             <xpath expr="//sheet" position="inside">
-                <group string="เอกสารประกอบ / Document" col="4">
+                <group string="Document" col="4">
                     <field name="od19_document_type"/>
                     <field name="od19_certificate_number"
                            invisible="od19_document_type != 'payment_certificate'"/>
                     <field name="od19_vat_creditable"/>
+                    <field name="od19_supplier_doc_number"/>
+                    <field name="od19_supplier_doc_date"/>
+                    <field name="od19_supplier_tax_id"
+                           invisible="not od19_vat_creditable"/>
                 </group>
-                <group string="Delegation / การมอบหมาย" col="3">
+                <group string="Delegation" col="3">
                     <field name="od19_delegate_approver_id"/>
                     <field name="od19_delegated_by_id" readonly="1"/>
                     <field name="od19_delegation_date" readonly="1"/>
                 </group>
-                <group string="เบี้ยเลี้ยง ม.42(3) / Per Diem" col="4">
+                <group string="Per Diem" col="4">
                     <field name="od19_is_per_diem"/>
                     <field name="od19_per_diem_region"
                            invisible="not od19_is_per_diem"/>
@@ -91,7 +95,7 @@
                     <field name="od19_per_diem_reason"
                            invisible="not od19_is_per_diem"/>
                 </group>
-                <group string="ค่าเดินทาง / Mileage" col="4">
+                <group string="Mileage" col="4">
                     <field name="od19_is_mileage"/>
                     <field name="od19_mileage_distance_km"
                            invisible="not od19_is_mileage"/>
