@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 4 · คลังสินค้า — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 4 · คลังสินค้า<br>Inventory — ทีละหน้าจอ</h1>
+    <h2>รับ–จ่าย–โอน → มูลค่า FIFO → ปรับมูลค่า → นับสต๊อก → ควบคุมงานคลัง → ใบเบิก → คืนสินค้า/RMA → ใบปะหน้า → รายงาน</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอการใช้งานคลังสินค้าครบวงจร พร้อมหมายเลขชี้จุดที่ต้องกด
+      อ้างอิงฟอร์ม เมนู ปุ่ม และฟิลด์ของโมดูล <code>od19_stock_*</code> · <code>od19_inventory_*</code> ·
+      <code>od19_goods_issue</code> · <code>od19_internal_issue</code> · <code>od19_product_return</code> ·
+      <code>od19_delivery_label</code> ที่ติดตั้งในระบบจริง หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 4 · คลังสินค้า</strong></div>
+      <div><span>จำนวนขั้น</span><strong>11 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น โมดูลอ้างอิง และAPI
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของงานคลังสินค้า</h3>
+    <div class="strip">
+      <span class="s">1 เข้าแอปคลัง</span><span class="a">›</span>
+      <span class="s">2 รับสินค้า</span><span class="a">›</span>
+      <span class="s">3 ส่งสินค้า + ใบปะหน้า</span><span class="a">›</span>
+      <span class="s">4 โอนภายใน</span><span class="a">›</span>
+      <span class="s">5 มูลค่า FIFO</span><span class="a">›</span>
+      <span class="s">6 ปรับมูลค่า</span><span class="a">›</span>
+      <span class="s">7 นับสต๊อก</span><span class="a">›</span>
+      <span class="s">8 ควบคุมงานคลัง</span><span class="a">›</span>
+      <span class="s">9 ใบเบิก</span><span class="a">›</span>
+      <span class="s">10 คืนสินค้า/RMA</span><span class="a">›</span>
+      <span class="s">11 รายงาน</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เข้าแอปคลังสินค้า แล้วดูภาพรวมงานคลัง</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › คลังสินค้า (Inventory) › <b>ภาพรวม (Overview)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏭</span> คลังสินค้า</div>
+              <div class="mi active">ภาพรวม</div>
+              <div class="mi">ปฏิบัติการ <span class="mk">2</span></div>
+              <div class="mi">ผลิตภัณฑ์</div>
+              <div class="mi">รายงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คลังสินค้า</span><span>›</span><span class="cur">ภาพรวม</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ภาพรวมงานคลัง (Overview)</div></div>
+              <div class="row three">
+                <div class="grp" style="margin:0"><div class="gt">การรับสินค้า</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">6</div><div class="small muted">รอดำเนินการ</div></div>
+                <div class="grp" style="margin:0"><div class="gt">การส่งสินค้า</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">9</div><div class="small muted">รอดำเนินการ</div></div>
+                <div class="grp" style="margin:0"><div class="gt">โอนภายใน</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">2</div><div class="small muted">รอดำเนินการ</div></div>
+              </div>
+              <div class="grp"><div class="gt">เมนูหลัก</div>
+                <div class="small">ปฏิบัติการ (Operations) › <b>การรับสินค้า (Receipts)</b> · <b>การส่งสินค้า (Deliveries)</b> · <b>การโอนภายใน (Internal Transfers)</b> · การปรับสต๊อก · <b>การปรับมูลค่า (Valuation Adjustments)</b> · นับสต๊อกเพื่อตรวจสอบ</div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>แดชบอร์ด <b>Logistics Board</b> และรายงานจะอยู่ในเมนู <b>รายงาน (Reporting)</b> (แสดงเฉพาะผู้จัดการคลัง) — ดูขั้นที่ 11</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>คลิกตัวสลับแอป แล้วเลือก <b>คลังสินค้า (Inventory)</b></li>
+            <li>เข้าเมนู <b>ปฏิบัติการ (Operations)</b> ซึ่งรวมใบรับ / ใบจ่าย / ใบโอน / การปรับ</li>
+            <li>ใช้ตัวกรองและช่องค้นหาด้านบนเพื่อหางานที่ต้องการ</li>
+          </ol>
+          <div class="tip">แต่ละใบ picking มีป้ายช่วยแยกงาน: <b>ประเภทงานคลัง (Flow Class)</b> = รับเข้า / ส่งออก / โอนย้าย / คืนสินค้า</div>
+          <div class="edge"><b>กรณีปลีกย่อย &amp; ข้อยกเว้น</b> งานด่วน/งานค้างให้ดูที่ป้าย <b>สถานะดำเนินงาน (Execution State)</b> — “ข้อยกเว้น” คือใบที่ถูกยกเลิก</div>
+          <div class="mod">โมดูล: <code>stock</code> (มาตรฐาน) + <code>od19_inventory_execution_control</code> (ป้ายประเภทงาน/สถานะ)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>รับสินค้าเข้าจากการจัดซื้อ</h3>
+          <div class="path">เส้นทาง: คลังสินค้า › <b>ปฏิบัติการ › การรับสินค้า</b> › เปิดใบ <b>WH/IN/00042</b> › กรอกจำนวน › <b>ตรวจสอบ (Validate)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏭</span> คลังสินค้า</div>
+              <div class="mi active">ปฏิบัติการ</div><div class="mi">ผลิตภัณฑ์</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ปฏิบัติการ</span><span>›</span><span>การรับสินค้า</span><span>›</span><span class="cur">WH/IN/00042</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">WH/IN/00042</span> <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn ghost">พิมพ์</span><span class="btn pri"><span class="mk">4</span>&nbsp;ตรวจสอบ (Validate)</span></div>
+              </div>
+              <div class="grp"><div class="gt">ข้อมูลการรับ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ผู้ขาย (From)</div><div class="vv">บริษัท วัสดุก่อสร้างไทย จำกัด</div></div>
+                  <div class="fld"><div class="lb">ต้นทาง</div><div class="vv sel">Vendors</div></div>
+                  <div class="fld"><div class="lb">ปลายทาง</div><div class="vv sel">WH/Stock</div></div>
+                  <div class="fld"><div class="lb">วันที่ตามกำหนด</div><div class="vv">2026-12-15</div></div>
+                  <div class="fld"><div class="lb">เอกสารอ้างอิง (Source)</div><div class="vv">PO00051</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> พนักงานขาย</div><div class="vv">สมชาย (เติมอัตโนมัติ) <span class="mk">2</span></div></div>
+                </div>
+                <div class="row" style="margin-top:8px">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> หัวหน้าแผนก</div><div class="vv">คุณมาลี (BA) <span class="mk">2</span></div></div>
+                </div>
+              </div>
+              <div class="tabs"><span class="tb on">ผลิตภัณฑ์ (Products)</span><span class="tb">บรรทัดเพิ่มเติม (Additional Lines) <span class="mk">3</span></span></div>
+              <table class="lines">
+                <thead><tr><th>สินค้า</th><th>ต้องการ</th><th>รับเข้า (Quantity)</th><th>หน่วย</th></tr></thead>
+                <tbody>
+                  <tr><td>ท่อ PVC 2 นิ้ว</td><td class="num">50</td><td class="num">50</td><td>เส้น</td></tr>
+                  <tr><td>ข้อต่อ PVC 2 นิ้ว</td><td class="num">80</td><td class="num">80</td><td>ชิ้น</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>แท็บ <b>บรรทัดเพิ่มเติม</b> ใช้บันทึกค่าบริการ/ค่าแรงที่ไม่มีรหัสสินค้า — <b>ไม่กระทบยอดสต๊อก</b></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดใบรับสินค้า (Receipt) จากเมนู การรับสินค้า</li>
+            <li>ตรวจฟิลด์ <b>พนักงานขาย</b> / <b>หัวหน้าแผนก</b> ที่ระบบเติมจากใบสั่งซื้อและแผนกอัตโนมัติ</li>
+            <li>ถ้ามีค่าบริการ/ค่าแรง เปิดแท็บ <b>บรรทัดเพิ่มเติม</b> แล้วกด “เพิ่มบรรทัด”</li>
+            <li>กรอก <b>รับเข้า (Quantity)</b> ให้ตรงของจริง แล้วกด <b>ตรวจสอบ (Validate)</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: แท็บ “บรรทัดเพิ่มเติม” จะเป็น <b>อ่านอย่างเดียว</b> เมื่อเอกสารเป็น เสร็จสิ้น (Done) หรือ ยกเลิก (Cancelled)</div>
+          <div class="tip">หัวหน้าแผนกดึงจาก “หัวหน้า (Manager)” ของหน่วยงาน (hr.department) — ถ้าหน่วยงานยังไม่ตั้งหัวหน้า ฟิลด์นี้จะว่าง</div>
+          <div class="mod">โมดูล: <code>od19_stock_picking_features</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>ส่งสินค้าให้ลูกค้า + พิมพ์ใบปะหน้าส่งของ</h3>
+          <div class="path">เส้นทาง: คลังสินค้า › <b>ปฏิบัติการ › การส่งสินค้า</b> › เปิดใบ <b>WH/OUT/00088</b> › ตรวจสอบ › <b>Print › ใบปะหน้าสินค้ารอส่ง (FM-PU-12)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏭</span> คลังสินค้า</div>
+              <div class="mi active">ปฏิบัติการ</div><div class="mi">ผลิตภัณฑ์</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ปฏิบัติการ</span><span>›</span><span>การส่งสินค้า</span><span>›</span><span class="cur">WH/OUT/00088</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">WH/OUT/00088</span></div>
+                <div class="btns"><span class="btn ghost"><span class="mk">5</span>&nbsp;Print › FM-PU-12</span><span class="btn pri">ตรวจสอบ (Validate)</span></div>
+              </div>
+              <div class="statbar"><span class="st on">พร้อม (Ready)</span></div>
+              <div class="grp"><div class="gt">ข้อมูลการส่ง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ลูกค้า</div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> คำสั่งส่งของ (DI)</div><div class="vv">DI/BA/26/00042 <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> รหัสแผนก (DEPT)</div><div class="vv">BA <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> เหตุผลการส่ง</div><div class="vv">ส่งมอบ · เอกสารสำคัญ <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ผู้ติดต่อ</div><div class="vv">คุณสมหมาย · 08x-xxx-xxxx <span class="mk">4</span></div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>สินค้า</th><th>ต้องการ</th><th>ส่ง (Quantity)</th></tr></thead>
+                <tbody>
+                  <tr><td>งานติดตั้งระบบไฟฟ้า เฟส A</td><td class="num">1</td><td class="num">1</td></tr>
+                  <tr><td>อะไหล่ชุดควบคุม</td><td class="num">4</td><td class="num">4</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ผูกกับ <b>คำสั่งส่งของ (DI)</b> ที่ฝ่ายขายแจ้ง — จำนวนถูกตั้งตามที่สั่งไว้</li>
+            <li>ตรวจ <b>รหัสแผนก (DEPT)</b> (ตั้งที่หน่วยงาน)</li>
+            <li>เลือก <b>เหตุผลการส่ง</b> ได้หลายอย่าง (เคลม/คืน/ชำรุด/ในประกัน/ส่งมอบ/เอกสารสำคัญ)</li>
+            <li>กรอก <b>ผู้ติดต่อ</b> และเบอร์โทร</li>
+            <li>กด <b>Print › ใบปะหน้าสินค้ารอส่ง (FM-PU-12)</b> แล้วจึงกด <b>ตรวจสอบ (Validate)</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ส่งไม่ครบจะเกิด <b>ใบส่งของค้าง (Backorder)</b> อัตโนมัติ — ต้องจัดการให้ครบก่อนปิดงาน</div>
+          <div class="tip">ใบปะหน้าพิมพ์ขนาด 148×105 มม. แนวนอน · เลขควบคุมเอกสาร ISO พิมพ์มุมล่างอัตโนมัติ</div>
+          <div class="mod">โมดูล: <code>od19_delivery_label</code> + <code>od19_delivery_instruction</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>โอนสินค้าภายในคลัง (Internal Transfer)</h3>
+          <div class="path">เส้นทาง: คลังสินค้า › <b>ปฏิบัติการ › การโอนภายใน</b> › เปิดใบ <b>WH/INT/0012</b> › ระบุเอกสารอ้างอิง › <b>ตรวจสอบ (Validate)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏭</span> คลังสินค้า</div>
+              <div class="mi active">ปฏิบัติการ</div><div class="mi">ผลิตภัณฑ์</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ปฏิบัติการ</span><span>›</span><span>การโอนภายใน</span><span>›</span><span class="cur">WH/INT/0012</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">WH/INT/0012</span></div><div class="btns"><span class="btn pri">ตรวจสอบ (Validate)</span></div></div>
+              <div class="statbar"><span class="st on">พร้อม (Ready)</span></div>
+              <div class="grp"><div class="gt">ต้นทาง–ปลายทาง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ต้นทาง</div><div class="vv sel">WH/Stock</div></div>
+                  <div class="fld"><div class="lb">ปลายทาง</div><div class="vv sel">WH/Stock/Zone B</div></div>
+                  <div class="fld"><div class="lb">วันที่</div><div class="vv">2026-12-12</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> เอกสารอ้างอิง (Stock Move)</div><div class="vv">ย้ายจัดเก็บตามโซน <span class="mk">3</span></div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>สินค้า</th><th>จำนวน</th><th>ต้นทาง</th></tr></thead>
+                <tbody><tr><td>อะไหล่ชุดควบคุม</td><td class="num">10</td><td>WH/Stock</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดใบโอนภายในจากเมนู การโอนภายใน</li>
+            <li>ระบุ <b>ต้นทาง</b> และ <b>ปลายทาง</b> ให้ถูกต้อง</li>
+            <li>ระบุ <b>เอกสารอ้างอิง</b> ในรายการเคลื่อนไหว (Stock Move)</li>
+            <li>กด <b>ตรวจสอบ (Validate)</b></li>
+          </ol>
+          <div class="edge"><b>กรณีปลีกย่อย</b> การ <b>ลงวันย้อนหลัง (Backdate)</b> ทำได้เฉพาะ <b>ผู้จัดการคลัง</b> และระบบไม่อนุญาตให้ลงวันอนาคต</div>
+          <div class="mod">โมดูล: <code>od19_inventory_execution_control</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>ประเมินมูลค่าสินค้าแบบ FIFO</h3>
+          <div class="path">เส้นทาง: คลังสินค้า › <b>มูลค่า FIFO › ประเมิน FIFO ณ วันที่ (As-Of)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏭</span> คลังสินค้า</div>
+              <div class="mi">ปฏิบัติการ</div><div class="mi active">มูลค่า FIFO</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>มูลค่า FIFO</span><span>›</span><span class="cur">ประเมิน FIFO ณ วันที่</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ประเมิน FIFO ณ วันที่ (FIFO As-Of)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">3</span>&nbsp;ประเมิน</span></div></div>
+              <div class="grp"><div class="gt">เงื่อนไขการประเมิน</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">สินค้า (Product)</div><div class="vv sel">อะไหล่ชุดควบคุม <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb">วันที่ (As-Of Date)</div><div class="vv">2026-12-31</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>สินค้า</th><th>จำนวนคงเหลือ</th><th>ต้นทุน/หน่วย</th><th>มูลค่ารวม</th></tr></thead>
+                <tbody>
+                  <tr><td>อะไหล่ชุดควบคุม</td><td class="num">10</td><td class="num">1,250.00</td><td class="num">12,500.00</td></tr>
+                </tbody>
+              </table>
+              <div class="tot"><span>รวมมูลค่า</span><b>12,500.00</b></div>
+              <div class="alert warn"><span>⚠️</span><span>การ <b>ปรับมูลค่ายกมา (BF Revaluation)</b> ต้องตั้งบัญชี <b>Stock Revaluation Account</b> ที่บริษัทก่อน</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดวิซาร์ด <b>ประเมิน FIFO ณ วันที่ (FIFO As-Of)</b></li>
+            <li>เลือก <b>สินค้า</b> และ <b>วันที่</b></li>
+            <li>กด <b>ประเมิน</b> — ระบบไล่การเคลื่อนไหว FIFO จนถึงวันนั้น</li>
+            <li>ดูผล: <b>จำนวนคงเหลือ · ต้นทุนต่อหน่วย · มูลค่ารวม</b></li>
+          </ol>
+          <div class="tip">Odoo 19 <b>ไม่มี</b> <code>stock.valuation.layer</code> — คำนวณจาก <code>stock.move</code> · รายงาน XLSX ส่งอีเมลอัตโนมัติวันที่ 1 เวลา 08:00</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ปรับมูลค่ายกมาต้องมีสิทธิ์ <code>account.group_account_manager</code> และบัญชีตั้งค่าครบ มิฉะนั้นรายการบัญชีจะไม่สมบูรณ์</div>
+          <div class="mod">โมดูล: <code>od19_stock_fifo</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>ปรับมูลค่าสินค้าคงคลัง (Valuation Adjustment)</h3>
+          <div class="path">เส้นทาง: คลังสินค้า › <b>ปฏิบัติการ › การปรับมูลค่า</b> › กรอกเหตุผล › <b>ยืนยัน (Confirm)</b> › <b>อนุมัติ (Approve)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏭</span> คลังสินค้า</div>
+              <div class="mi active">ปฏิบัติการ</div><div class="mi">ผลิตภัณฑ์</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ปฏิบัติการ</span><span>›</span><span>การปรับมูลค่า</span><span>›</span><span class="cur">VAL/0007</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">VAL/0007</span></div>
+                <div class="btns"><span class="btn ghost">ยืนยัน (Confirm)</span><span class="btn pri"><span class="mk">5</span>&nbsp;อนุมัติ (Approve)</span></div></div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">ยืนยันแล้ว</span><span class="a">→</span><span class="st">เสร็จสิ้น</span></div>
+              <div class="grp"><div class="gt">รายละเอียดการปรับ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ประเภทการปรับ <span class="mk">1</span></div><div class="vv sel">ตั้งราคาลดลง (Write-Down)</div></div>
+                  <div class="fld"><div class="lb">สินค้า</div><div class="vv sel">อะไหล่ชุดควบคุม</div></div>
+                  <div class="fld"><div class="lb">จำนวน</div><div class="vv">10</div></div>
+                  <div class="fld"><div class="lb">วันที่ปรับ</div><div class="vv">2026-12-11</div></div>
+                  <div class="fld"><div class="lb">เหตุผล (Reason) <span class="req">●</span> <span class="mk">2</span></div><div class="vv">ราคาตลาดลดลง</div></div>
+                  <div class="fld"><div class="lb">มูลค่าปัจจุบัน</div><div class="vv">1,250.00</div></div>
+                  <div class="fld"><div class="lb">มูลค่าใหม่ (New Value)</div><div class="vv">1,100.00 <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb">ส่วนต่างรวม</div><div class="vv">-1,500.00</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>การอนุมัติจะ <b>เปลี่ยนราคามาตรฐานทันที</b> และสร้างรายการบัญชีอัตโนมัติ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ประเภทการปรับ</b> (เปลี่ยนราคา / ตั้งราคาสูงขึ้น / ตั้งราคาลดลง)</li>
+            <li>กรอก <b>เหตุผล (Reason)</b> — บังคับ</li>
+            <li>กรอก <b>มูลค่าใหม่</b> ระบบคำนวณ <b>ส่วนต่างรวม</b> ให้</li>
+            <li>กด <b>ยืนยัน (Confirm)</b></li>
+            <li>กด <b>อนุมัติ (Approve)</b> — ผู้จัดการคลังเท่านั้น</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ต้องกรอก <b>มูลค่าใหม่</b> ก่อนกดยืนยัน · อนุมัติจำกัดเฉพาะ <code>stock.group_stock_manager</code></div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ยกเลิกหลังอนุมัติ → ระบบ <b>กลับรายการบัญชี</b> และคืนราคาเดิม (reset กลับเป็นร่างได้) · ทุกครั้งที่อนุมัติบันทึก audit trail ค่าก่อน–หลัง</div>
+          <div class="mod">โมดูล: <code>od19_stock_valuation_adjustment</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>นับสต๊อกเพื่อตรวจสอบ (Audit Count)</h3>
+          <div class="path">เส้นทาง: คลังสินค้า › <b>ปฏิบัติการ › นับสต๊อกเพื่อตรวจสอบ</b> › บันทึกจำนวนนับ › <b>ส่งขออนุมัติ</b> › <b>อนุมัติปรับยอด</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏭</span> คลังสินค้า</div>
+              <div class="mi active">ปฏิบัติการ</div><div class="mi">ผลิตภัณฑ์</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ปฏิบัติการ</span><span>›</span><span>นับสต๊อกเพื่อตรวจสอบ</span><span>›</span><span class="cur">AC/2026/0003</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">AC/2026/0003</span></div>
+                <div class="btns"><span class="btn ghost">บันทึกว่านับแล้ว</span><span class="btn ghost">ส่งขออนุมัติ</span><span class="btn pri"><span class="mk">5</span>&nbsp;อนุมัติปรับยอด</span></div></div>
+              <div class="statbar" style="flex-wrap:wrap">
+                <span class="st on">กำหนดรอบ</span><span class="a">→</span><span class="st">นับแล้ว</span><span class="a">→</span>
+                <span class="st">รออนุมัติ</span><span class="a">→</span><span class="st">ปรับยอดแล้ว</span><span class="a">→</span><span class="st">ตรวจทานแล้ว</span>
+              </div>
+              <div class="grp"><div class="gt">ข้อมูลรอบนับ</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">ที่ตั้ง (Location)</div><div class="vv sel">WH/Stock <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb">จำนวนรายการต่าง (Variances)</div><div class="vv">1</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>สินค้า</th><th>ตามระบบ</th><th>นับจริง <span class="mk">2</span></th><th>ผลต่าง</th></tr></thead>
+                <tbody><tr><td>อะไหล่ชุดควบคุม</td><td class="num">10</td><td class="num">9</td><td class="num">-1</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>สร้างรอบนับ แล้วระบุ <b>ที่ตั้ง</b> และเพิ่มบรรทัดนับ</li>
+            <li>กรอก <b>จำนวนนับจริง</b> — ระบบคำนวณ <b>ผลต่าง (Variance)</b></li>
+            <li>กด <b>บันทึกว่านับแล้ว (Mark as Counted)</b></li>
+            <li>กด <b>ส่งขออนุมัติ (Submit for Approval)</b></li>
+            <li>กด <b>อนุมัติปรับยอด (Create Adjustment)</b> — ผู้จัดการคลังเท่านั้น</li>
+            <li>กด <b>ปิดรอบตรวจทาน (Mark as Reviewed)</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: บรรทัดต้องอ้าง quant ใน <b>ที่ตั้งเดียวกับรอบนับ</b> และ <b>ห้ามนับ quant ซ้ำ</b>ในรอบเดียว</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ยกเลิกรอบนับได้ (รีเซ็ตกลับเป็น “กำหนดรอบ”) · ดูตัวนับ “จำนวนรายการต่าง” ก่อนส่งอนุมัติ เพื่อยืนยันว่าปรับเฉพาะที่ต้องปรับจริง</div>
+          <div class="mod">โมดูล: <code>od19_inventory_audit_count</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>ควบคุมการดำเนินงานคลัง (ประเภทงาน · สถานะ · ลงวันย้อนหลัง)</h3>
+          <div class="path">เส้นทาง: หน้าจอ picking (รับ/จ่าย/โอน) › ดู <b>ประเภทงานคลัง (Flow Class)</b> · <b>สถานะดำเนินงาน</b> › <b>ลงวันย้อนหลัง</b> (ผู้จัดการ) › รายงาน <b>มูลค่าตามล็อต</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏭</span> คลังสินค้า</div>
+              <div class="mi active">ปฏิบัติการ</div><div class="mi">ผลิตภัณฑ์</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ปฏิบัติการ</span><span>›</span><span>การส่งสินค้า</span><span>›</span><span class="cur">WH/OUT/00088</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">WH/OUT/00088</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลดำเนินงาน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ประเภทงานคลัง (Flow Class)</div><div class="vv">ส่งออก (Delivery) <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> สถานะดำเนินงาน</div><div class="vv">พร้อม (Ready) <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> วันที่ย้อนหลัง (Backdate)</div><div class="vv empty">(เฉพาะผู้จัดการ) <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ต้องติดตาม (Tracking Required)</div><div class="vv">FIFO → ต้องระบุล็อต/ซีเรียล <span class="mk">4</span></div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>เมนู <b>มูลค่าตามล็อต (Valuation by Lot)</b> — รายงานอ่านอย่างเดียว (read-only) <span class="mk">5</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ / สังเกต</h4>
+          <ol>
+            <li>ดูป้าย <b>ประเภทงานคลัง</b> — จัดหมวดอัตโนมัติ (รับเข้า/ส่งออก/โอน/คืน)</li>
+            <li>ดู <b>สถานะดำเนินงาน</b> — รอ / พร้อม / เสร็จ / ข้อยกเว้น</li>
+            <li>ลง <b>วันย้อนหลัง</b> ได้เฉพาะ <b>ผู้จัดการคลัง</b></li>
+            <li>สินค้า FIFO ต้อง <b>เปิดติดตามล็อต/ซีเรียล</b> ไม่งั้นบันทึกไม่ได้</li>
+            <li>เปิดรายงาน <b>มูลค่าตามล็อต (Valuation by Lot)</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: <b>ห้ามลงวันอนาคต</b> · การลงวันย้อนหลังกระทบวันที่ลงบัญชี/มูลค่าสต๊อก — ระวังช่วงปิดบัญชี</div>
+          <div class="mod">โมดูล: <code>od19_inventory_execution_control</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>ใบเบิกสินค้า (Goods Issue) → โครงการ</h3>
+          <div class="path">เส้นทาง: <b>ใบขอเบิก (Stock Request)</b> › ปฏิบัติการ › <b>ใบเบิกสินค้า</b> › กรอกข้อมูล › ยืนยัน/อนุมัติ › พิมพ์ ใบเบิก / ใบหยิบ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📦</span> ใบขอเบิก</div>
+              <div class="mi active">ปฏิบัติการ</div><div class="mi">ข้อมูลหลัก</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ใบขอเบิก</span><span>›</span><span>ใบเบิกสินค้า</span><span>›</span><span class="cur">GI/BA/00017</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">GI/BA/00017</span></div>
+                <div class="btns"><span class="btn ghost">ใบเบิกสินค้า</span><span class="btn ghost">ใบหยิบสินค้า</span><span class="btn pri">ยืนยัน</span></div></div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">เปิด</span><span class="a">→</span><span class="st">เสร็จ</span></div>
+              <div class="grp"><div class="gt">ข้อมูลการเบิก</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">แผนกที่ขอเบิก</div><div class="vv">BA (เติมอัตโนมัติ) <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb">ผู้ขอเบิก (Employee)</div><div class="vv">สมชาย</div></div>
+                  <div class="fld"><div class="lb">ประเภทการเบิก (Issue Type)</div><div class="vv sel">เบิกใช้ในโครงการ <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb">งาน/โครงการ (Job)</div><div class="vv sel">โครงการติดตั้ง เฟส A</div></div>
+                  <div class="fld"><div class="lb">เหตุผลการเบิก (Issue Reason)</div><div class="vv">ใช้หน้างานติดตั้ง</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>สินค้า</th><th>จำนวน</th><th>หน่วย</th></tr></thead>
+                <tbody><tr><td>ท่อ PVC 2 นิ้ว</td><td class="num">20</td><td>เส้น</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดใบเบิกสินค้า — <b>แผนกผู้ขอ</b> เติมอัตโนมัติจากแผนกของพนักงานที่ล็อกอิน</li>
+            <li>เลือก <b>งาน/โครงการ</b> · <b>ประเภทการเบิก</b> · กรอก <b>เหตุผลการเบิก</b></li>
+            <li>เพิ่มรายการสินค้าและจำนวน</li>
+            <li>ยืนยัน / อนุมัติ / ดำเนินการ ตามขั้นของใบขอเบิก</li>
+            <li>พิมพ์ <b>ใบเบิกสินค้า (Goods Issue)</b> หรือ <b>ใบหยิบสินค้า (Pick List)</b></li>
+          </ol>
+          <div class="tip">เลขที่ <code>GI/&lt;รหัสแผนก&gt;/</code> แยกตามแผนก (แผนกไม่มีรหัสใช้ <code>GI/GEN/</code>)</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ถ้าไม่ระบุ <b>งาน/โครงการ</b> ต้นทุนวัสดุจะไม่ลงโครงการ — ควรเลือกให้ครบเพื่อดูต้นทุนตามโครงการได้</div>
+          <div class="mod">โมดูล: <code>od19_goods_issue</code> (+ <code>od19_internal_issue</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>คืนสินค้า / RMA (Product Return)</h3>
+          <div class="path">เส้นทาง: การขาย › <b>การคืนสินค้า</b> › สร้างคำขอ › <b>ยืนยัน</b> › <b>อนุมัติ/ปฏิเสธ</b> › <b>รับคืน</b> › <b>คืนเงิน (ใบลดหนี้)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> การขาย</div>
+              <div class="mi">คำสั่ง</div><div class="mi active">การคืนสินค้า</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การขาย</span><span>›</span><span class="cur">การคืนสินค้า</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">PR-2026-0045</span></div>
+                <div class="btns"><span class="btn ghost">ยืนยัน</span><span class="btn ghost">อนุมัติ</span><span class="btn ghost">ปฏิเสธ</span><span class="btn pri"><span class="mk">5</span>&nbsp;รับคืน</span><span class="btn pri"><span class="mk">6</span>&nbsp;คืนเงิน</span></div></div>
+              <div class="statbar" style="flex-wrap:wrap">
+                <span class="st on">ร่าง</span><span class="a">→</span><span class="st">ยืนยัน</span><span class="a">→</span>
+                <span class="st">อนุมัติ</span><span class="a">→</span><span class="st">รับคืนแล้ว</span><span class="a">→</span><span class="st">คืนเงินแล้ว</span>
+              </div>
+              <div class="grp"><div class="gt">รายละเอียดการคืน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ลูกค้า</div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">สินค้า</div><div class="vv sel">อะไหล่ชุดควบคุม</div></div>
+                  <div class="fld"><div class="lb">ซีเรียล/ล็อต</div><div class="vv">LOT-1226-A</div></div>
+                  <div class="fld"><div class="lb">จำนวน</div><div class="vv">1</div></div>
+                  <div class="fld"><div class="lb">เหตุผลการคืน <span class="mk">1</span></div><div class="vv sel">ชำรุด (Damaged)</div></div>
+                  <div class="fld"><div class="lb">วันที่คืน</div><div class="vv">2026-12-14</div></div>
+                  <div class="fld"><div class="lb">ใบสั่งขายอ้างอิง</div><div class="vv">QB26013</div></div>
+                  <div class="fld"><div class="lb">ใบแจ้งหนี้อ้างอิง</div><div class="vv">INV/2026/0088</div></div>
+                  <div class="fld"><div class="lb">ยอดคืนเงิน</div><div class="vv">1,250.00</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>สร้างคำขอคืน — เลือกลูกค้า สินค้า และ <b>เหตุผลการคืน</b> (ชำรุด/สินค้าผิด/เสียหายระหว่างขนส่ง/ไม่ตรงรายละเอียด/เคลมประกัน/อื่น ๆ)</li>
+            <li>ระบุซีเรียล/ล็อต จำนวน และเอกสารอ้างอิง (ใบสั่งขาย/ใบแจ้งหนี้/เคลม)</li>
+            <li>กด <b>ยืนยัน (Confirm)</b></li>
+            <li>กด <b>อนุมัติ (Approve)</b> หรือ <b>ปฏิเสธ (Reject)</b> (ปฏิเสธมีวิซาร์ดให้ระบุเหตุผล)</li>
+            <li>กด <b>รับคืน (Return)</b> — ระบบสร้างใบรับสินค้าเข้าคลัง</li>
+            <li>กด <b>คืนเงิน (Refund)</b> — ระบบสร้างใบลดหนี้</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ปุ่ม <b>รับคืน</b> ต้องมี <b>ประเภทงานรับเข้า (Incoming)</b> และ ที่ตั้งต้นทาง/ปลายทาง ตั้งค่าไว้ครบ</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ยอดคืนอ้างราคาจากใบแจ้งหนี้ที่ผูกไว้หรือ “ยอดคืนเงิน” ที่ระบุ — ตรวจให้ถูกต้องก่อนกดคืนเงิน · เคลมใน/นอกประกันมีเส้นทางต่างกัน</div>
+          <div class="mod">โมดูล: <code>od19_product_return</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>รายงานคลังสินค้าและแดชบอร์ดโลจิสติกส์</h3>
+          <div class="path">เส้นทาง: คลังสินค้า › <b>รายงาน (Reporting)</b> › ความแม่นยำของสต๊อก · งานค้างเคลื่อนไหว · <b>แดชบอร์ด Logistics Board</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏭</span> คลังสินค้า</div>
+              <div class="mi">ปฏิบัติการ</div><div class="mi">ผลิตภัณฑ์</div><div class="mi active">รายงาน</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คลังสินค้า</span><span>›</span><span class="cur">รายงาน</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">รายงานและแดชบอร์ด</div></div>
+              <table class="lines">
+                <thead><tr><th>รายงาน</th><th>ลักษณะข้อมูล</th></tr></thead>
+                <tbody>
+                  <tr><td>ความแม่นยำของสต๊อก (Inventory Accuracy) <span class="mk">1</span></td><td><span class="badge gray">อ่านอย่างเดียว (SQL)</span></td></tr>
+                  <tr><td>งานค้างเคลื่อนไหว (Movement Backlog) <span class="mk">2</span></td><td><span class="badge gray">อ่านอย่างเดียว (SQL)</span></td></tr>
+                  <tr><td>แดชบอร์ดโลจิสติกส์ (Logistics Board) <span class="mk">3</span></td><td>แดชบอร์ดภาพรวมงานคลัง</td></tr>
+                </tbody>
+              </table>
+              <div class="alert warn" style="margin-top:8px"><span>⚠️</span><span>เมนูรายงานทั้งสอง <b>ซ่อนจากผู้ใช้ทั่วไป</b> — แสดงเฉพาะผู้จัดการคลัง (<code>stock.group_stock_manager</code>)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>ความแม่นยำของสต๊อก (Inventory Accuracy)</b></li>
+            <li>เปิด <b>งานค้างเคลื่อนไหว (Movement Backlog)</b></li>
+            <li>เปิด <b>แดชบอร์ด Logistics Board</b> เพื่อดูภาพรวมงานคลัง</li>
+          </ol>
+          <div class="tip">ทั้งสองรายงานเป็น <b>มุมมอง SQL (read-only)</b> สะท้อนข้อมูลจริงทันที ส่งออกได้</div>
+          <div class="mod">โมดูล: <code>od19_inventory_reporting</code> (+ <code>od19_stock_jasper</code> สำหรับแบบพิมพ์)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาคคลังสินค้า)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>รับของไม่ครบ / เกิน</b> รับน้อยกว่าที่สั่ง → ใบรับยังค้าง (Backorder) · รับเกิน → ตรวจกับใบสั่งซื้อและบันทึกส่วนเกินให้ถูกต้อง</div>
+      <div class="ec"><b>ส่งของบางส่วน</b> ส่งไม่ครบตามคำสั่งส่งของ → ระบบตั้งใบส่งของค้าง (Backorder) อัตโนมัติ</div>
+      <div class="ec"><b>ลงวันย้อนหลังช่วงปิดบัญชี</b> ทำได้เฉพาะผู้จัดการ และต้องระวังไม่ให้ทับงวดที่ปิดแล้ว</div>
+      <div class="ec"><b>สินค้า FIFO ยังไม่เปิดติดล็อต</b> ระบบจะไม่ยอมบันทึก — ต้องเปิด “ติดตามล็อต/ซีเรียล” ก่อน</div>
+      <div class="ec"><b>นับสต๊อกมีผลต่าง</b> ต้องส่งขออนุมัติ และให้ผู้จัดการกด “อนุมัติปรับยอด” เท่านั้น</div>
+      <div class="ec"><b>เบิกไม่ผูกโครงการ</b> ต้นทุนวัสดุจะไม่ลงโครงการ — เลือกงาน/โครงการทุกครั้งที่เบิกใช้ในงาน</div>
+      <div class="ec"><b>RMA ใน/นอกประกัน</b> ยอดคืนและใบอ้างอิงต่างกัน — ตรวจ “ยอดคืนเงิน” ให้ตรงก่อนกดคืนเงิน</div>
+      <div class="ec"><b>ยกเลิกหลังปรับมูลค่า</b> ระบบกลับรายการบัญชีและคืนราคาเดิม — ต้องมีสิทธิ์ที่เหมาะสม</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 4 คลังสินค้า</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

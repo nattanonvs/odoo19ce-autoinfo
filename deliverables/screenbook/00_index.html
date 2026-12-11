@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือภาพกระบวนการครบวงจร · AutoInfo Process Screenbook — สารบัญ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition</small>
+    </div>
+    <h1>คู่มือภาพกระบวนการครบวงจร<br>AutoInfo Process Screenbook — ทีละหน้าจอ</h1>
+    <h2>ภาพเดินงานจริงของทุกกระบวนการในระบบ · อ้างอิงฟอร์ม เมนู ปุ่ม และโมดูลที่ติดตั้งจริง</h2>
+    <p class="lede">
+      เอกสารชุดนี้จำลองหน้าจอการใช้งานจริง <strong>ทีละขั้น</strong> แบบเดียวกับ “คู่มือภาพการใช้งานฝั่งขาย”
+      โดยครอบคลุมทุกกระบวนการของระบบ แยกเป็น <strong>18 ภาค</strong> แต่ละภาคแสดงกรอบหน้าต่าง Odoo
+      พร้อมหมายเลขชี้จุดที่ต้องกด · ป้าย “มาตรฐาน/ปรับแต่ง” · และกล่อง <strong>กรณีปลีกย่อย &amp; ข้อยกเว้น</strong>
+      หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ ไม่ใช่ภาพจากระบบที่กำลังรัน
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>18 ภาค · ทุกกระบวนการ</strong></div>
+      <div><span>รูปแบบ</span><strong>ภาพหน้าจอเดินทีละขั้น</strong></div>
+      <div><span>เริ่มจัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านเอกสารนี้</h2>
+    <p>
+      แต่ละหน้าจอแสดงเป็น <strong>กรอบหน้าต่าง Odoo</strong> ทางซ้าย และ <strong>คำอธิบายการทำงาน</strong> ทางขวา
+      โดยหมายเลขวงกลมสีแดงบนหน้าจอจะตรงกับลำดับในรายการคำอธิบายเสมอ ปิดท้ายทุกหน้าจอด้วยกล่อง <strong>กรณีปลีกย่อย &amp; ข้อยกเว้น</strong>
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอกบนหน้าจอ</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> หน้าจอจาก Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ฟิลด์/ปุ่มจากโมดูล custom ของ AutoInfo</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> เงื่อนไขที่ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <!-- ============ INDEX ============ -->
+    <h2 class="sec"><span class="num">≡</span>สารบัญ 18 ภาค</h2>
+    <p class="muted small">แต่ละภาคแสดงพื้นที่หลัก และชุดโมดูลที่ภาคนั้นอ้างอิง · เลข “ส่งต่อ/รับต่อ” ใช้ระบุจุดเชื่อมระหว่างกระบวนการ</p>
+
+    <div class="idx">
+
+      <div class="card">
+        <div class="cnum">1</div>
+        <div>
+          <h4>ลูกค้า &amp; ผู้ติดต่อ</h4>
+          <div class="csub">บทบาทคู่ค้า (ลูกค้า/ผู้ขาย/ขนส่ง) · ผู้ติดต่อรายบุคคล · ฟิลด์ไทย (เลขผู้เสียภาษี/สาขา) · ลำดับเลขเอกสารของคู่ค้า</div>
+          <div class="badges"><span class="badge gray">แผนงาน</span>
+            <span class="muted small"><code>od19_contact_person</code> · <code>od19_contacts_partner_roles</code> · <code>od19_partner_thai_fields</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">2</div>
+        <div>
+          <h4>การขาย (Order-to-Cash)</h4>
+          <div class="csub">ใบเสนอราคา → วงเงินเชื่อ → ยืนยันใบสั่งขาย → ประทับตรา Stamp → หลักฐานวางบิล → แจ้งส่งของ (DI) → ส่งของ → เปิดบิล → ใบแจ้งหนี้/รับชำระ</div>
+          <div class="badges"><span class="badge ok">เสร็จแล้ว</span>
+            <a href="../od19_sales_usage_walkthrough_20261210.html">เปิดเล่มขาย ›</a></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">3</div>
+        <div>
+          <h4>โครงการ &amp; ลงเวลา</h4>
+          <div class="csub">บัญชีวิเคราะห์ · P&amp;L โครงการ · Timesheet วางบิลตามงาน/ชั่วโมง · ผูกโครงการกับใบเสนอราคา</div>
+          <div class="badges"><span class="badge gray">แผนงาน</span>
+            <span class="muted small"><code>od19_project_enhanced</code> · <code>od19_project_analytic</code> · <code>od19_project_timesheet_billing</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">4</div>
+        <div>
+          <h4>คลังสินค้า</h4>
+          <div class="csub">รับ–จ่าย–โอน · มูลค่า FIFO · ปรับมูลค่าสินค้า · นับสต๊อก Audit Count · ควบคุมงานคลัง · ใบเบิก (Goods Issue) · คืนสินค้า/RMA · ใบปะหน้าส่งของ · รายงาน Jasper</div>
+          <div class="badges"><span class="badge info">พร้อมอ่าน (ใหม่)</span>
+            <a href="04_inventory.html">เปิดภาคคลังสินค้า ›</a></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">5</div>
+        <div>
+          <h4>จัดซื้อ–รับของ–จ่ายผู้ขาย</h4>
+          <div class="csub">ใบขอซื้อ · ใบสั่งซื้อ · การแก้ไข (Revision) · เงื่อนไขการซื้อ · รับของไม่ครบ · เทียบราคา · ใบพิมพ์ Jasper</div>
+          <div class="badges"><span class="badge info">พร้อมอ่าน (ใหม่)</span>
+            <a href="05_purchase.html">เปิดภาคจัดซื้อ ›</a></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">6</div>
+        <div>
+          <h4>บัญชี–การเงิน</h4>
+          <div class="csub">ใบกำกับ/ e-Tax · วางบิล · รับ–จ่าย · เงินทดรอง/Advance · Petty Cash · เช็ค · DN/CN · หนี้สงสัยจะสูญ · กระทบยอด · ปิดงวด · Prepayment</div>
+          <div class="badges"><span class="badge info">พร้อมอ่าน (ใหม่)</span>
+            <a href="06_accounting.html">เปิดภาคบัญชี ›</a></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">7</div>
+        <div>
+          <h4>รายงานทางการเงิน</h4>
+          <div class="csub">งบแสดงฐานะการเงิน · งบกำไรขาดทุน · รายงานภาษีไทย · MIS · แบบพิมพ์ Jasper</div>
+          <div class="badges"><span class="badge gray">แผนงาน</span>
+            <span class="muted small"><code>od19_mis_balance_sheet</code> · <code>od19_mis_financial_statements</code> · <code>od19_thai_tax_reports</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">8</div>
+        <div>
+          <h4>บริการหลังการขาย</h4>
+          <div class="csub">บัตรบริการ · สัญญาบริการ · ประกัน · Maintenance · Helpdesk · ใบเคลม · Equipment/Site</div>
+          <div class="badges"><span class="badge gray">แผนงาน</span>
+            <span class="muted small"><code>od19_service_*</code> · <code>od19_helpdesk_extension</code> · <code>od19_claim_document</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">9</div>
+        <div>
+          <h4>ISO / คุณภาพ</h4>
+          <div class="csub">ควบคุมเอกสาร · DAR · ตรวจสอบภายใน · สอบเทียบ · NCR/CAPA · ความเสี่ยง · Supplier Quality · Training · Management Review · ความพึงพอใจลูกค้า</div>
+          <div class="badges"><span class="badge gray">แผนงาน</span>
+            <span class="muted small"><code>od19_iso_*</code> · <code>od19_quality_control</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">10</div>
+        <div>
+          <h4>สินทรัพย์ &amp; ยานพาหนะ</h4>
+          <div class="csub">ทะเบียนสินทรัพย์ · ยืม–คืน · จำหน่าย · Fleet accounting · แจ้งเตือน Fleet · ใบขนส่ง</div>
+          <div class="badges"><span class="badge gray">แผนงาน</span>
+            <span class="muted small"><code>od19_asset_registry</code> · <code>od19_asset_loan</code> · <code>od19_fleet_*</code> · <code>od19_transportation</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">11</div>
+        <div>
+          <h4>HR &amp; ค่าใช้จ่าย</h4>
+          <div class="csub">เงินทดรอง · ใบเบิกค่าใช้จ่าย (Enhanced/Thai/Portal) · ลงเวลา ZKTeco · จองห้องประชุม</div>
+          <div class="badges"><span class="badge gray">แผนงาน</span>
+            <span class="muted small"><code>od19_hr_advance</code> · <code>od19_hr_expense_*</code> · <code>od19_hr_attendance_zkteco</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">12</div>
+        <div>
+          <h4>เอกสาร &amp; ลายเซ็น</h4>
+          <div class="csub">รับเข้า Intake · ดึงเอกสาร Pull · สแกน Scan · ลงนาม Sign · ศูนย์เอกสาร Hub · ลำดับเลขเอกสาร</div>
+          <div class="badges"><span class="badge gray">แผนงาน</span>
+            <span class="muted small"><code>od19_document_intake</code> · <code>od19_document_pull</code> · <code>od19_document_sign</code> · <code>od19_document_hub</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">13</div>
+        <div>
+          <h4>รับพนักงานใหม่ → พร้อมเป็นพนักงานขาย</h4>
+          <div class="csub">เส้นทาง A ของ business flow: เปิดพนักงาน → มอบบทบาท/สิทธิ์ → พร้อมใช้งานในระบบขาย</div>
+          <div class="badges"><span class="badge gray">แผนงาน</span>
+            <span class="muted small">อ้างจาก <code>docs/…/01_business_flow</code> (เส้นทาง A)</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">14</div>
+        <div>
+          <h4>อนุมัติ &amp; สิทธิ์</h4>
+          <div class="csub">ศูนย์อนุมัติ · ด่านตรวจ Validation · บทบาทความปลอดภัย Security Roles · แคตตาล็อกบทบาท</div>
+          <div class="badges"><span class="badge gray">แผนงาน</span>
+            <span class="muted small"><code>od19_approval_center</code> · <code>od19_validation</code> · <code>od19_security_roles</code> · <code>od19_role_catalog</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">15</div>
+        <div>
+          <h4>แดชบอร์ด &amp; AI</h4>
+          <div class="csub">แดชบอร์ดภาพรวม · ผู้ช่วย AI · รายงานวิเคราะห์การขาย</div>
+          <div class="badges"><span class="badge gray">แผนงาน</span>
+            <span class="muted small"><code>od19_dashboard</code> · <code>od19_ai_assistant</code> · <code>od19_sales_reporting</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">16</div>
+        <div>
+          <h4>เว็บไซต์ &amp; พอร์ทัล</h4>
+          <div class="csub">เว็บไซต์ · พอร์ทัลลูกค้า · พอร์ทัล TA · พอร์ทัล Service Center</div>
+          <div class="badges"><span class="badge gray">แผนงาน</span>
+            <span class="muted small"><code>od19_website</code> · <code>od19_sc_portal</code> · <code>od19_ta_portal</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">17</div>
+        <div>
+          <h4>Service Center (SD / HR / ISO / TA)</h4>
+          <div class="csub">แกนกลาง Service Center · เครื่องมือออกแบบ Designer · ศูนย์บริการ 4 ด้าน · การเงิน SC</div>
+          <div class="badges"><span class="badge gray">แผนงาน</span>
+            <span class="muted small"><code>od19_sc_core</code> · <code>od19_sc_designer</code> · <code>od19_sc_sd</code>/<code>_hr</code>/<code>_iso</code>/<code>_ta</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">18</div>
+        <div>
+          <h4>ตั้งค่า &amp; เครื่องมือ</h4>
+          <div class="csub">ตัวกรองแอป · Taskbar · นำทางเว็บ · แจ้งเตือนหลายช่องทาง · ปรับเรตเงินตรา · ฟอนต์ไทย · Barcode/กล้อง · Field hints · ประกาศ</div>
+          <div class="badges"><span class="badge gray">แผนงาน</span>
+            <span class="muted small"><code>od19_apps_filter</code> · <code>od19_app_taskbar</code> · <code>od19_web_navigation</code> · <code>od19_thai_font_support</code></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ EDGE POLICY ============ -->
+    <h2 class="sec"><span class="num">!</span>นโยบายกรณีปลีกย่อย &amp; ข้อยกเว้น</h2>
+    <p class="muted small">ทุกภาคจะปิดท้ายด้วยกล่อง “กรณีปลีกย่อย &amp; ข้อยกเว้น” เพื่อให้คลุมทุกเส้นทางที่เกิดขึ้นได้จริงในระบบ ตัวอย่างประเด็นที่ต้องมีในแต่ละกลุ่มกระบวนการ:</p>
+    <div class="edge-grid">
+      <div class="ec"><b>การขาย</b> ส่งบางส่วน + Backorder · คำสั่งส่งของหลายรอบ/ใบ · ยกเลิก–แก้ไข (Revise) · วงเงินไม่พอ/บัญชีดำ · หลักฐานวางบิลไม่ครบ · คืนสินค้า</div>
+      <div class="ec"><b>คลังสินค้า</b> Receipt/Delivery/Internal Transfer · ลงวันย้อนหลัง (ผู้จัดการ) · FIFO ต้องติดล็อต · Audit Count มีผลต่าง · เบิกให้โครงการ · คืนสินค้า/RMA</div>
+      <div class="ec"><b>จัดซื้อ</b> ขอซื้อเกินวงเงิน · แก้ไขใบสั่งซื้อ (Revision) · รับของไม่ครบ/เกิน · ยกเลิกบางบรรทัด · เทียบราคาผู้ขาย</div>
+      <div class="ec"><b>บัญชี–การเงิน</b> เช็คไม่ผ่าน · DN/CN · หนี้สงสัยจะสูญ · กระทบยอดไม่ครบ · ปิดงวดกลางเดือน · รายการยกมา (Prepayment/Advance)</div>
+      <div class="ec"><b>บริการ/ISO</b> เคลมใน/นอกประกัน · สัญญาหมดอายุ · NCR/CAPA ค้าง · สอบเทียบเกินกำหนด · ทำลายเอกสารควบคุม</div>
+      <div class="ec"><b>HR/เอกสาร</b> ค่าใช้จ่ายไม่อนุมัติ · ลงเวลาแก้ไขย้อนหลัง · สแกนเอกสารซ้ำ · ลงนามครบ/ไม่ครบผู้ลงนาม</div>
+    </div>
+
+    <!-- ============ LINKAGE ============ -->
+    <h2 class="sec"><span class="num">↔</span>ความเชื่อมโยง</h2>
+    <ul>
+      <li><strong>เล่มขาย (ภาค 2)</strong> — ใช้ชุดไฟล์เดิม <a href="../od19_sales_usage_walkthrough_20261210.html">od19_sales_usage_walkthrough</a></li>
+      <li><strong>คู่มือผู้ใช้แบบละเอียด</strong> — <code>docs/od19_user_guide/</code> (18 ส่วน อธิบายเชิงความหมาย/ฟิลด์/สิทธิ์)</li>
+      <li><strong>เส้นทางธุรกิจรวม</strong> — <code>docs/od19_user_guide/parts/01_business_flow.html</code> (เส้นทาง A–G)</li>
+      <li><strong>Screenbook นี้</strong> — เน้น “ภาพหน้าจอเดินทีละขั้น” เพื่อฝึกใช้งาน ไม่ซ้ำกับคู่มือเชิงความหมาย</li>
+    </ul>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook</strong> · เริ่มจัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หมายเหตุ: หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริงในรีโพซิทอรีนี้ ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน · สถานะการติดตั้งโมดูลบนฐานข้อมูลจริงควรตรวจสอบแยก</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
