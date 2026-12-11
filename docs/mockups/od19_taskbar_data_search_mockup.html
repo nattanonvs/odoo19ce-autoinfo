@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>OD19 Taskbar — Data Search (Mockup)</title>
+<style>
+    :root{
+        --mk-accent:#9e2424; --mk-accent2:#6f1a1a;
+        --mk-ink:#1f2430; --mk-muted:#7b8494; --mk-line:rgba(0,0,0,.1);
+        --mk-bg:#eef0f4;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+        font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",Tahoma,sans-serif;
+        background:var(--mk-bg); color:var(--mk-ink); line-height:1.5;
+    }
+
+    /* ---------- แผงควบคุมของ mockup (ไม่ใช่ส่วนของ Odoo) ---------- */
+    .mk_ctl{
+        position:sticky; top:0; z-index:50; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px;
+        padding:10px 16px; background:#15171c; color:#e8eaee; border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .mk_ctl h1{font-size:14px; margin:0; font-weight:600; letter-spacing:.01em}
+    .mk_ctl .mk_tag{
+        font-size:11px; padding:2px 9px; border-radius:999px; border:1px solid rgba(255,255,255,.2);
+        color:#b9c0cc;
+    }
+    .mk_ctl_group{display:flex; align-items:center; gap:8px; font-size:12px; color:#aeb5c0}
+    .mk_seg{display:inline-flex; border:1px solid rgba(255,255,255,.18); border-radius:9px; overflow:hidden}
+    .mk_seg button{
+        border:0; background:transparent; color:#cfd4dc; padding:6px 12px; font:inherit; font-size:12px; cursor:pointer;
+    }
+    .mk_seg button.on{background:var(--mk-accent); color:#fff}
+    .mk_ctl .mk_note{margin-left:auto; font-size:11.5px; color:#8f97a4}
+
+    /* ---------- กรอบจำลองหน้าจอ Odoo ---------- */
+    .mk_wrap{max-width:1120px; margin:24px auto 60px; padding:0 16px}
+    .mk_screen{
+        position:relative; height:640px; border-radius:16px; overflow:hidden;
+        border:1px solid rgba(0,0,0,.16); box-shadow:0 24px 60px rgba(0,0,0,.22); background:#fff;
+        padding-bottom:64px; /* เผื่อที่ให้แถบล่างแบบเดียวกับโมดูลจริง */
+    }
+
+    /* navbar ของ Odoo */
+    .mk_nav{
+        height:46px; display:flex; align-items:center; gap:10px; padding:0 14px;
+        background:#fff; border-bottom:1px solid var(--mk-line);
+    }
+    .mk_nav_app{display:flex; align-items:center; gap:8px; font-weight:600; font-size:14px}
+    .mk_nav_app .mk_badge{
+        width:22px; height:22px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center;
+        background:linear-gradient(180deg,var(--mk-accent),var(--mk-accent2)); color:#fff;
+    }
+    .mk_crumb{color:var(--mk-muted); font-size:12.5px}
+    .mk_crumb b{color:var(--mk-ink); font-weight:600}
+    .mk_nav_spacer{flex:1 1 auto}
+    .mk_nav_sys{display:flex; gap:14px; color:#7b8494; font-size:15px; align-items:center}
+
+    /* เนื้อหา (หน้าปัจจุบัน) */
+    .mk_body{padding:22px 24px 8px; max-width:960px; margin:0 auto}
+    .mk_body h2{font-size:19px; margin:0 0 2px}
+    .mk_body .mk_sub{margin:0 0 16px; color:var(--mk-muted); font-size:13px}
+    .mk_list{border:1px solid var(--mk-line); border-radius:12px; overflow:hidden}
+    .mk_row{display:flex; align-items:center; gap:12px; padding:11px 14px; border-bottom:1px solid var(--mk-line); font-size:13.5px}
+    .mk_row:last-child{border-bottom:0}
+    .mk_row:nth-child(odd){background:#fafbfd}
+    .mk_row .mk_doc{font-weight:600; min-width:120px}
+    .mk_row .mk_cust{color:var(--mk-muted)}
+    .mk_row .mk_amt{margin-left:auto; font-variant-numeric:tabular-nums; font-weight:600}
+    .mk_row .mk_st{font-size:11.5px; padding:2px 8px; border-radius:999px; background:#eef2f7; color:#4a5568}
+
+    /* ================= ด้านล่าง = CSS ยกจากโมดูล od19_app_taskbar ================= */
+    .o_od19_taskbar_root{
+        position:absolute; left:0; right:0; bottom:0; z-index:1040;
+        pointer-events:none; font-size:13px; line-height:1.2;
+        --o_od19_tb_accent:var(--mk-accent); --o_od19_tb_alpha:.95;
+    }
+    .o_od19_tb{
+        pointer-events:auto; display:flex; align-items:center; gap:4px; height:44px;
+        max-width:calc(100% - 24px); margin:0 auto 8px; padding:0 8px;
+        border-radius:16px; border:1px solid rgba(255,255,255,.1);
+        background:linear-gradient(180deg,rgba(34,37,44,.95) 0%,rgba(19,21,26,.97) 100%);
+        box-shadow:0 14px 40px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08);
+        backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); overflow:hidden;
+    }
+    .o_od19_tb_sep{flex:0 0 1px; align-self:stretch; margin:8px 4px; background:rgba(255,255,255,.12)}
+    .o_od19_tb_btn{
+        flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
+        padding:0; border:0; border-radius:10px; color:#e8eaee; background:transparent; cursor:pointer;
+        transition:background-color .12s ease,color .12s ease;
+    }
+    .o_od19_tb_btn:hover{background:rgba(255,255,255,.12)}
+    .o_od19_tb_apps{display:flex; align-items:center; gap:4px; min-width:0; overflow-x:auto; scrollbar-width:none}
+    .o_od19_tb_apps::-webkit-scrollbar{display:none}
+    .o_od19_tb_app{
+        position:relative; flex:0 0 auto; width:38px; height:38px; padding:3px; border:0; border-radius:11px;
+        background:transparent; cursor:pointer; transition:background-color .12s ease, transform .12s ease;
+        display:inline-flex; align-items:center; justify-content:center;
+    }
+    .o_od19_tb_app:hover{background:rgba(255,255,255,.14); transform:translateY(-2px)}
+    .o_od19_tb_app--active{background:rgba(255,255,255,.18)}
+    .o_od19_tb_app--active::after{
+        content:""; position:absolute; left:50%; bottom:1px; width:16px; height:3px; border-radius:2px;
+        transform:translateX(-50%); background:#fff;
+    }
+    .o_od19_tb_icon{
+        width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center;
+        color:#fff; font-size:15px;
+    }
+    .o_od19_tb_tip{
+        position:absolute; left:50%; bottom:calc(100% + 8px); transform:translateX(-50%);
+        padding:4px 8px; border-radius:6px; background:rgba(17,19,24,.96); color:#f3f5f8; font-size:12px;
+        white-space:nowrap; opacity:0; visibility:hidden; transition:opacity .12s ease; pointer-events:none;
+        box-shadow:0 6px 18px rgba(0,0,0,.35);
+    }
+    .o_od19_tb_app:hover .o_od19_tb_tip{opacity:1; visibility:visible}
+    .o_od19_tb_spacer{flex:1 1 auto}
+
+    /* ---------- NEW: ช่องค้นหาข้อมูลบนแถบ (ส่วนที่เสนอใหม่) ---------- */
+    .o_od19_tb_searchbtn{
+        flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
+        border:0; border-radius:10px; color:#e8eaee; background:transparent; cursor:pointer;
+    }
+    .o_od19_tb_searchbtn:hover{background:rgba(255,255,255,.12)}
+    .o_od19_tb_field{
+        flex:0 1 300px; display:flex; align-items:center; gap:8px; height:32px; padding:0 10px 0 11px;
+        border-radius:999px; border:1px solid rgba(255,255,255,.16);
+        background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+        backdrop-filter:blur(6px);
+        transition:border-color .14s ease, background-color .14s ease, box-shadow .14s ease, flex-basis .16s ease;
+    }
+    .o_od19_tb_field:focus-within{
+        border-color:rgba(255,255,255,.42);
+        background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.08));
+        box-shadow:0 0 0 3px rgba(158,36,36,.35);
+    }
+    .o_od19_tb_field .mk_glass_ico{flex:0 0 auto; color:#cfd4dc; display:inline-flex}
+    .o_od19_tb_field input{
+        flex:1 1 auto; min-width:0; border:0; background:transparent; outline:none;
+        color:#f3f5f8; font:inherit; font-size:12.5px;
+    }
+    .o_od19_tb_field input::placeholder{color:#9aa2b1}
+    .o_od19_tb_scope{
+        flex:0 0 auto; font-size:11px; color:#e9d7d7; background:rgba(158,36,36,.5);
+        border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:1px 8px; white-space:nowrap;
+    }
+
+    /* ---------- NEW: พาเนลผลการค้นหา (ลอยเหนือแถบ) ---------- */
+    .o_od19_tb_results{
+        pointer-events:auto; position:absolute; left:50%; bottom:60px; transform:translateX(-50%);
+        width:min(620px,calc(100% - 40px)); max-height:440px; display:flex; flex-direction:column;
+        overflow:hidden; border-radius:16px; background:#fff; color:var(--mk-ink);
+        border:1px solid var(--mk-line); box-shadow:0 24px 60px rgba(0,0,0,.38);
+    }
+    .o_od19_tb_results[hidden]{display:none}
+    .o_res_head{
+        position:relative;
+        flex:0 0 auto; display:flex; align-items:center; gap:10px; padding:12px 14px;
+        border-bottom:1px solid var(--mk-line); background:#f7f8fa;
+    }
+    .o_res_scope{
+        display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600;
+        color:var(--mk-accent); background:#fbeaea; border:1px solid #f0cccc; border-radius:999px; padding:3px 10px;
+    }
+    .o_res_scopepick{
+        display:inline-flex; align-items:center; gap:4px; font-size:12px; color:#5b6270; cursor:pointer; user-select:none;
+    }
+    .o_res_scopepick:hover{color:var(--mk-accent)}
+
+    /* ดรอปดาวน์เปลี่ยนขอบเขต */
+    .o_res_scopemenu{
+        position:absolute; top:44px; left:12px; z-index:6; min-width:190px;
+        display:flex; flex-direction:column; gap:2px; padding:6px;
+        background:#fff; border:1px solid var(--mk-line); border-radius:12px;
+        box-shadow:0 16px 40px rgba(0,0,0,.22);
+    }
+    .o_res_scopemenu[hidden]{display:none}
+    .o_res_scopemenu button{
+        display:flex; align-items:center; gap:9px; border:0; background:transparent;
+        font:inherit; font-size:13px; color:var(--mk-ink); padding:8px 10px; border-radius:9px;
+        cursor:pointer; text-align:left;
+    }
+    .o_res_scopemenu button:hover{background:#f4f1fb}
+    .o_res_dot{width:9px; height:9px; border-radius:50%; flex:0 0 auto}
+    .o_res_scopemenu .tick{margin-left:auto; color:var(--mk-accent); visibility:hidden; font-weight:700}
+    .o_res_scopemenu button.on .tick{visibility:visible}
+    .o_res_head .mk_spacer{flex:1 1 auto}
+    .o_res_hint{font-size:11.5px; color:#9aa2b1}
+    .o_res_body{flex:1 1 auto; overflow-y:auto; padding:6px 0 8px}
+    .o_res_group{padding:8px 14px 2px; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#9aa2b1}
+    .o_res_item{
+        display:flex; align-items:center; gap:11px; padding:8px 14px; cursor:pointer; border:0; width:100%;
+        background:transparent; text-align:left; font:inherit;
+    }
+    .o_res_item:hover, .o_res_item.on{background:#f4f1fb}
+    .o_res_ico{
+        flex:0 0 auto; width:30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center;
+        color:#fff;
+    }
+    .o_res_txt{min-width:0; display:flex; flex-direction:column; gap:1px}
+    .o_res_name{font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+    .o_res_name mark{background:#ffe7a8; color:inherit; border-radius:3px; padding:0 1px}
+    .o_res_meta{font-size:11.5px; color:var(--mk-muted)}
+    .o_res_type{
+        margin-left:auto; flex:0 0 auto; font-size:11px; color:#5b6270; background:#eef2f7; border-radius:999px; padding:2px 9px;
+    }
+    .o_res_idle{padding:26px 18px 30px; text-align:center; color:var(--mk-muted); font-size:12.5px}
+    .o_res_idle b{color:var(--mk-ink)}
+    .o_res_chips{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px}
+    .o_res_chip{
+        font-size:12px; color:#5b6270; background:#f2f4f8; border:1px solid #e3e7ee; border-radius:999px; padding:4px 11px; cursor:pointer;
+    }
+    .o_res_chip:hover{border-color:var(--mk-accent); color:var(--mk-accent)}
+    .o_res_foot{
+        flex:0 0 auto; display:flex; align-items:center; gap:14px; padding:8px 14px;
+        border-top:1px solid var(--mk-line); background:#fafbfd; font-size:11.5px; color:#7b8494;
+    }
+    .o_res_foot .mk_keys{display:inline-flex; gap:6px}
+    .o_res_foot kbd{
+        font:inherit; font-size:11px; background:#fff; border:1px solid #d7dbe3; border-bottom-width:2px;
+        border-radius:5px; padding:1px 6px; color:#4a5568;
+    }
+    .o_res_foot .mk_scope_note{margin-left:auto; color:#9aa2b1}
+
+    .mk_caption{max-width:1120px; margin:14px auto 0; padding:0 16px; font-size:12.5px; color:#6b7280}
+    .mk_caption h3{font-size:13px; margin:18px 0 6px; color:#374151}
+    .mk_caption ul{margin:6px 0 0; padding-left:20px}
+    .mk_caption li{margin:3px 0}
+    .mk_caption code{background:#eef2f7; border-radius:5px; padding:1px 6px; font-size:12px}
+</style>
+</head>
+<body>
+
+<!-- ===================== แผงควบคุม mockup ===================== -->
+<div class="mk_ctl">
+    <h1>OD19 Taskbar — ค้นหาข้อมูลในเมนูปัจจุบัน</h1>
+    <span class="mk_tag">MOCKUP · จำลองเท่านั้น</span>
+
+    <span class="mk_ctl_group">รูปแบบช่องค้นหา
+        <span class="mk_seg" id="mk_variant">
+            <button data-v="inline" class="on">ฝังบนแถบ</button>
+            <button data-v="expand">ปุ่มขยาย</button>
+        </span>
+    </span>
+
+    <span class="mk_ctl_group">เมนูปัจจุบัน (scope)
+        <span class="mk_seg" id="mk_scope">
+            <button data-s="sales" class="on">การขาย</button>
+            <button data-s="accounting">การบัญชี</button>
+            <button data-s="inventory">คลังสินค้า</button>
+        </span>
+    </span>
+
+    <span class="mk_note">พิมพ์ในช่องค้นหาเพื่อดูการกรอง · ไม่ต่อ backend</span>
+</div>
+
+<!-- ===================== กรอบจำลองหน้าจอ ===================== -->
+<div class="mk_wrap">
+    <div class="mk_screen">
+
+        <!-- navbar -->
+        <div class="mk_nav">
+            <div class="mk_nav_app">
+                <span class="mk_badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.55L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg></span>
+                <span id="mk_appname">การขาย</span>
+            </div>
+            <span class="mk_crumb">การขาย / <b id="mk_menu">ใบเสนอราคา</b></span>
+            <span class="mk_nav_spacer"></span>
+            <span class="mk_nav_sys">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>AD</span>
+            </span>
+        </div>
+
+        <!-- เนื้อหาหน้าปัจจุบัน -->
+        <div class="mk_body">
+            <h2 id="mk_page">ใบเสนอราคา</h2>
+            <p class="mk_sub">ตัวอย่างหน้าในเมนูปัจจุบัน — ช่องค้นหาด้านล่างจะค้นเฉพาะข้อมูลที่อยู่ในเมนูนี้</p>
+            <div class="mk_list">
+                <div class="mk_row"><span class="mk_doc">S00042</span><span class="mk_cust">บริษัท สยามเทค จำกัด</span><span class="mk_st">ใบเสนอราคา</span><span class="mk_amt">฿128,400.00</span></div>
+                <div class="mk_row"><span class="mk_doc">S00043</span><span class="mk_cust">บริษัท นอร์ทสตาร์ จำกัด</span><span class="mk_st">ใบเสนอราคา</span><span class="mk_amt">฿54,900.00</span></div>
+                <div class="mk_row"><span class="mk_doc">S00041</span><span class="mk_cust">คุณสมชาย ใจดี</span><span class="mk_st">คำสั่งขาย</span><span class="mk_amt">฿12,300.00</span></div>
+            </div>
+        </div>
+
+        <!-- ===================== แถบล่าง + ผลค้นหา ===================== -->
+        <div class="o_od19_taskbar_root">
+
+            <!-- พาเนลผลการค้นหา (ลอยเหนือแถบ) -->
+            <div class="o_od19_tb_results" id="mk_results">
+                <div class="o_res_head">
+                    <span class="o_res_scope">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        ค้นใน <span id="mk_scope_label">การขาย</span>
+                    </span>
+                    <span class="o_res_scopepick" id="mk_scopepick">
+                        เปลี่ยนขอบเขต
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <div class="o_res_scopemenu" id="mk_scopemenu" hidden>
+                        <button type="button" data-s="sales">
+                            <span class="o_res_dot" style="background:#c0392b"></span> การขาย
+                            <span class="tick">✓</span>
+                        </button>
+                        <button type="button" data-s="accounting">
+                            <span class="o_res_dot" style="background:#2f6f4f"></span> การบัญชี
+                            <span class="tick">✓</span>
+                        </button>
+                        <button type="button" data-s="inventory">
+                            <span class="o_res_dot" style="background:#b7791f"></span> คลังสินค้า
+                            <span class="tick">✓</span>
+                        </button>
+                    </div>
+                    <span class="mk_spacer"></span>
+                    <span class="o_res_hint">Esc เพื่อปิด</span>
+                </div>
+                <div class="o_res_body" id="mk_res_body"></div>
+                <div class="o_res_foot">
+                    <span class="mk_keys"><kbd>↑</kbd><kbd>↓</kbd> เลือก</span>
+                    <span class="mk_keys"><kbd>Enter</kbd> เปิด</span>
+                    <span class="mk_keys"><kbd>Esc</kbd> ปิด</span>
+                    <span class="mk_scope_note">ไม่ค้นข้ามเมนู</span>
+                </div>
+            </div>
+
+            <!-- ตัวแถบ -->
+            <div class="o_od19_tb">
+                <!-- ปุ่มแอปทั้งหมด -->
+                <button type="button" class="o_od19_tb_btn" title="แอปทั้งหมด">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="2"/></svg>
+                </button>
+
+                <span class="o_od19_tb_sep"></span>
+
+                <!-- แอปที่ปักหมุด -->
+                <div class="o_od19_tb_apps">
+                    <button class="o_od19_tb_app o_od19_tb_app--active" title="การขาย">
+                        <span class="o_od19_tb_icon" style="background:linear-gradient(180deg,#c0392b,#8e2318)">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.55L21 8H6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="o_od19_tb_tip">การขาย</span>
+                    </button>
+                    <button class="o_od19_tb_app" title="การบัญชี">
+                        <span class="o_od19_tb_icon" style="background:linear-gradient(180deg,#2f6f4f,#1d4a34)">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#fff" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+                        </span>
+                        <span class="o_od19_tb_tip">การบัญชี</span>
+                    </button>
+                    <button class="o_od19_tb_app" title="คลังสินค้า">
+                        <span class="o_od19_tb_icon" style="background:linear-gradient(180deg,#b7791f,#8a5a14)">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3 3 7.5V17l9 4.5 9-4.5V7.5L12 3Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M3 7.5 12 12l9-4.5M12 12v9" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="o_od19_tb_tip">คลังสินค้า</span>
+                    </button>
+                    <button class="o_od19_tb_app" title="โครงการ">
+                        <span class="o_od19_tb_icon" style="background:linear-gradient(180deg,#3b5bdb,#2a3f9e)">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="6" height="16" rx="1.6" stroke="#fff" stroke-width="2"/><rect x="11" y="4" width="6" height="10" rx="1.6" stroke="#fff" stroke-width="2"/></svg>
+                        </span>
+                        <span class="o_od19_tb_tip">โครงการ</span>
+                    </button>
+                    <button class="o_od19_tb_app" title="บุคคล">
+                        <span class="o_od19_tb_icon" style="background:linear-gradient(180deg,#7048b6,#4f2f8a)">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="#fff" stroke-width="2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M16 11a3 3 0 1 0-1.2-5.7M17 20a5.4 5.4 0 0 0-2-4.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+                        </span>
+                        <span class="o_od19_tb_tip">บุคคล</span>
+                    </button>
+                </div>
+
+                <span class="o_od19_tb_spacer"></span>
+
+                <!-- ซ่อนแถบ -->
+                <button type="button" class="o_od19_tb_btn" title="ซ่อนแถบแอป">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+
+                <span class="o_od19_tb_sep"></span>
+
+                <!-- NEW: ช่องค้นหาข้อมูล (ชิดขวาสุด) — แบบฝังบนแถบ -->
+                <div class="o_od19_tb_field" id="mk_field_inline">
+                    <span class="mk_glass_ico">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </span>
+                    <input type="text" id="mk_input_inline" placeholder="ค้นหาข้อมูลในเมนูนี้…" autocomplete="off"/>
+                </div>
+
+                <!-- NEW: ปุ่มแว่นขยาย (แบบขยาย) -->
+                <button type="button" class="o_od19_tb_searchbtn" id="mk_searchbtn" title="ค้นหา" hidden>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+                <div class="o_od19_tb_field" id="mk_field_expand" style="display:none">
+                    <span class="mk_glass_ico">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </span>
+                    <input type="text" id="mk_input_expand" placeholder="ค้นหาข้อมูลในเมนูนี้…" autocomplete="off"/>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- คำอธิบายประกอบ -->
+    <div class="mk_caption">
+        <h3>สิ่งที่ mockup นี้สาธิต</h3>
+        <ul>
+            <li>ช่องค้นหาอยู่ <b>ชิดขวาสุดของแถบ</b> และมี 2 รูปแบบ: <b>ฝังบนแถบ</b> (เห็นตลอด) และ <b>ปุ่มขยาย</b> (ประหยัดที่) — เลือกได้จากsetting</li>
+            <li>เปลี่ยน scope ได้จาก 2 ที่: แถบควบคุมด้านบน และปุ่ม <b>“เปลี่ยนขอบเขต”</b> (ดรอปดาวน์) ในหัวพาเนล</li>
+            <li>ผลลัพธ์ <b>จัดกลุ่มตามประเภทข้อมูล</b> (ลูกค้า / ใบเสนอราคา / สินค้า …) พร้อมป้ายประเภทและจำนวน</li>
+            <li>มี hint คีย์บอร์ด (↑↓ / Enter / Esc) และหมายเหตุ <code>ไม่ค้นข้ามเมนู</code></li>
+        </ul>
+        <h3>หมายเหตุด้านทรัพยากรระบบ</h3>
+        <ul>
+            <li>ตอน <b>idle</b> (ยังไม่พิมพ์) = ไม่ยิง query เลย — ต้นทุน ~0</li>
+            <li>ตอนพิมพ์ = กรองฝั่ง client ก่อนแบบนี้ใช้ได้เฉพาะข้อมูลที่โหลดมาแล้ว; ของจริงจะยิง 1 คำขอ/ครั้งแบบ debounce + limit ต่อประเภท</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+(function(){
+    "use strict";
+
+    // ---- ข้อมูลจำลอง แยกตามเมนู (scope) ----
+    var DATA = {
+        sales: {
+            label: "การขาย",
+            menu: "ใบเสนอราคา",
+            page: "ใบเสนอราคา",
+            types: [
+                { key:"partner", label:"ลูกค้า",      color:"#3b5bdb", d:"M12 3 21 7.5V17l-9 4.5L3 17V7.5L12 3Z" },
+                { key:"order",   label:"ใบเสนอราคา",   color:"#c0392b", d:"M4 3h16v18l-3-2-3 2-3-2-3 2-4-2V3Z" },
+                { key:"product", label:"สินค้า",       color:"#b7791f", d:"M12 3 3 7.5V17l9 4.5 9-4.5V7.5L12 3Z" },
+                { key:"invoice", label:"ใบแจ้งหนี้",   color:"#2f6f4f", d:"M4 3h16v18H4V3Z" }
+            ],
+            items: [
+                { t:"partner", name:"บริษัท สยามเทค จำกัด",        meta:"ลูกค้า · นครราชสีมา" },
+                { t:"partner", name:"บริษัท นอร์ทสตาร์ จำกัด",      meta:"ลูกค้า · กรุงเทพฯ" },
+                { t:"partner", name:"คุณสมชาย ใจดี",                meta:"ลูกค้ารายย่อย · ขอนแก่น" },
+                { t:"order",   name:"S00042 – สยามเทค",            meta:"ใบเสนอราคา · ฿128,400.00" },
+                { t:"order",   name:"S00043 – นอร์ทสตาร์",          meta:"ใบเสนอราคา · ฿54,900.00" },
+                { t:"order",   name:"S00041 – คุณสมชาย",           meta:"คำสั่งขาย · ฿12,300.00" },
+                { t:"product", name:"เครื่องปรับอากาศ 12,000 BTU", meta:"สินค้า · รหัส ACL-12000" },
+                { t:"product", name:"น้ำยาล้างแอร์",                meta:"สินค้า · รหัส CLN-001" },
+                { t:"product", name:"อะไหล่คอมเพรสเซอร์",          meta:"สินค้า · รหัส CMP-777" },
+                { t:"invoice", name:"INV/2026/0087",                meta:"ใบแจ้งหนี้ · ฿128,400.00" }
+            ]
+        },
+        accounting: {
+            label: "การบัญชี",
+            menu: "ใบแจ้งหนี้ลูกค้า",
+            page: "ใบแจ้งหนี้ลูกค้า",
+            types: [
+                { key:"partner", label:"คู่ค้า",        color:"#3b5bdb", d:"M12 3 21 7.5V17l-9 4.5L3 17V7.5L12 3Z" },
+                { key:"invoice", label:"ใบแจ้งหนี้",    color:"#2f6f4f", d:"M4 3h16v18H4V3Z" },
+                { key:"payment", label:"การรับชำระ",    color:"#7048b6", d:"M3 6h18v12H3z" },
+                { key:"line",    label:"รายการบัญชี",   color:"#b7791f", d:"M4 5h16M4 12h16M4 19h10" }
+            ],
+            items: [
+                { t:"partner", name:"บริษัท การค้าศรีราชา จำกัด", meta:"คู่ค้า · ชลบุรี" },
+                { t:"partner", name:"ร้านเจริญพานิช",             meta:"คู่ค้า · ระยอง" },
+                { t:"invoice", name:"INV/2026/0081",               meta:"ใบแจ้งหนี้ลูกค้า · ฿42,000.00" },
+                { t:"invoice", name:"INV/2026/0082",               meta:"ใบแจ้งหนี้ลูกค้า · ฿7,500.00" },
+                { t:"payment", name:"PAY/2026/0043",               meta:"รับชำระ · ฿42,000.00" },
+                { t:"line",    name:"ค่าบริการซ่อมบำรุง",          meta:"รายการบัญชี · 4100" }
+            ]
+        },
+        inventory: {
+            label: "คลังสินค้า",
+            menu: "สินค้า",
+            page: "สินค้า",
+            types: [
+                { key:"product", label:"สินค้า",       color:"#b7791f", d:"M12 3 3 7.5V17l9 4.5 9-4.5V7.5L12 3Z" },
+                { key:"in",      label:"ใบรับสินค้า",  color:"#2f6f4f", d:"M12 3v12m0 0-4-4m4 4 4-4M4 20h16" },
+                { key:"out",     label:"ใบส่งสินค้า",  color:"#c0392b", d:"M12 3v12m0 0 4-4m-4 4-4-4M4 20h16" },
+                { key:"wh",      label:"คลัง",         color:"#3b5bdb", d:"M3 10 12 4l9 6v10H3z" }
+            ],
+            items: [
+                { t:"product", name:"น้ำยาล้างแอร์ 1 แกลลอน", meta:"สินค้า · CLN-001" },
+                { t:"product", name:"อะไหล่คอมเพรสเซอร์",     meta:"สินค้า · CMP-777" },
+                { t:"in",      name:"WH/IN/00012",            meta:"ใบรับสินค้า · คลังหลัก" },
+                { t:"out",     name:"WH/OUT/00034",           meta:"ใบส่งสินค้า · คลังหลัก" },
+                { t:"wh",      name:"คลังสินค้าหลัก (WH)",    meta:"คลัง · ระยอง" },
+                { t:"wh",      name:"คลังสาขาระยอง",          meta:"คลัง · ระยอง" }
+            ]
+        }
+    };
+
+    var SUGGEST = {
+        sales: ["สยามเทค","เครื่องปรับอากาศ","INV/2026"],
+        accounting: ["ศรีราชา","INV/2026","รับชำระ"],
+        inventory: ["น้ำยา","WH/OUT","คลัง"]
+    };
+
+    var state = { scope:"sales", variant:"inline", query:"" };
+    var el = {
+        results: document.getElementById("mk_results"),
+        resBody: document.getElementById("mk_res_body"),
+        scopeLabel: document.getElementById("mk_scope_label"),
+        scopepick: document.getElementById("mk_scopepick"),
+        scopemenu: document.getElementById("mk_scopemenu"),
+        inputInline: document.getElementById("mk_input_inline"),
+        inputExpand: document.getElementById("mk_input_expand"),
+        fieldInline: document.getElementById("mk_field_inline"),
+        fieldExpand: document.getElementById("mk_field_expand"),
+        searchBtn: document.getElementById("mk_searchbtn"),
+        appname: document.getElementById("mk_appname"),
+        menu: document.getElementById("mk_menu"),
+        page: document.getElementById("mk_page")
+    };
+
+    function icon(d){ return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="'+d+'" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>'; }
+    function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+    function hi(text, q){
+        if(!q) return esc(text);
+        var i = text.toLowerCase().indexOf(q.toLowerCase());
+        if(i < 0) return esc(text);
+        return esc(text.slice(0,i)) + "<mark>" + esc(text.slice(i,i+q.length)) + "</mark>" + esc(text.slice(i+q.length));
+    }
+    function typeMeta(scope,key){
+        var t = DATA[scope].types.filter(function(x){ return x.key===key; })[0];
+        return t || { label:key, color:"#8a93a2", d:"M4 12h16" };
+    }
+
+    function render(){
+        var d = DATA[state.scope];
+        var q = state.query.trim();
+        var active = (document.activeElement === el.inputInline || document.activeElement === el.inputExpand);
+
+        // เปิดพาเนลเมื่อช่องค้นหาได้รับโฟกัส
+        el.results.hidden = !active;
+        el.scopeLabel.textContent = d.label;
+
+        if(!q){
+            var chips = (SUGGEST[state.scope]||[]).map(function(s){
+                return '<button class="o_res_chip" data-q="'+esc(s)+'">'+esc(s)+'</button>';
+            }).join("");
+            el.resBody.innerHTML =
+                '<div class="o_res_idle">พิมพ์เพื่อค้นหาใน <b>'+esc(d.label)+'</b><br>จะค้นเฉพาะข้อมูลที่อยู่ในเมนูนี้'+
+                '<div class="o_res_chips">'+chips+'</div></div>';
+            return;
+        }
+
+        var hits = d.items.filter(function(it){
+            return (it.name + " " + it.meta).toLowerCase().indexOf(q.toLowerCase()) >= 0;
+        });
+
+        if(!hits.length){
+            el.resBody.innerHTML = '<div class="o_res_idle">ไม่พบข้อมูลที่ตรงกับ “<b>'+esc(q)+'</b>” ใน '+esc(d.label)+'</div>';
+            return;
+        }
+
+        // จัดกลุ่มตามประเภท (เรียงตามลำดับ types)
+        var order = d.types.map(function(t){ return t.key; });
+        var groups = {};
+        hits.forEach(function(it){ (groups[it.t] = groups[it.t] || []).push(it); });
+
+        var html = "";
+        order.forEach(function(k){
+            var arr = groups[k];
+            if(!arr) return;
+            var m = typeMeta(state.scope,k);
+            html += '<div class="o_res_group">'+esc(m.label)+' · '+arr.length+'</div>';
+            arr.forEach(function(it){
+                html += '<button class="o_res_item">'+
+                    '<span class="o_res_ico" style="background:'+m.color+'">'+icon(m.d)+'</span>'+
+                    '<span class="o_res_txt">'+
+                        '<span class="o_res_name">'+hi(it.name,q)+'</span>'+
+                        '<span class="o_res_meta">'+esc(it.meta)+'</span>'+
+                    '</span>'+
+                    '<span class="o_res_type">'+esc(m.label)+'</span>'+
+                '</button>';
+            });
+        });
+        el.resBody.innerHTML = html;
+    }
+
+    // ---- เปลี่ยนขอบเขต (ใช้ร่วมทั้งแถบควบคุมด้านบนและดรอปดาวน์ในพาเนล) ----
+    function setScope(s){
+        if(!DATA[s]) return;
+        state.scope = s;
+        [].forEach.call(document.querySelectorAll("#mk_scope button[data-s]"), function(x){ x.classList.toggle("on", x.dataset.s===s); });
+        [].forEach.call(document.querySelectorAll("#mk_scopemenu button[data-s]"), function(x){ x.classList.toggle("on", x.dataset.s===s); });
+        var d = DATA[s];
+        el.appname.textContent = d.label;
+        el.menu.textContent = d.menu;
+        el.page.textContent = d.page;
+        el.inputInline.value = ""; el.inputExpand.value = "";
+        state.query = "";
+        el.scopemenu.hidden = true;
+        render();
+    }
+    document.getElementById("mk_scope").addEventListener("click", function(e){
+        var b = e.target.closest("button[data-s]"); if(b) setScope(b.dataset.s);
+    });
+
+    // ---- ดรอปดาวน์เปลี่ยนขอบเขตในพาเนล ----
+    el.scopepick.addEventListener("click", function(e){
+        e.stopPropagation();
+        el.scopemenu.hidden = !el.scopemenu.hidden;
+    });
+    el.scopemenu.addEventListener("click", function(e){
+        e.stopPropagation();
+        var b = e.target.closest("button[data-s]"); if(b) setScope(b.dataset.s);
+    });
+    document.addEventListener("click", function(){ el.scopemenu.hidden = true; });
+
+    // ---- events: variant ----
+    document.getElementById("mk_variant").addEventListener("click", function(e){
+        var b = e.target.closest("button[data-v]"); if(!b) return;
+        state.variant = b.dataset.v;
+        [].forEach.call(this.children, function(x){ x.classList.toggle("on", x===b); });
+        var inline = state.variant === "inline";
+        el.fieldInline.style.display = inline ? "" : "none";
+        el.fieldExpand.style.display = inline ? "none" : "";
+        el.searchBtn.hidden = inline;
+        if(inline){ el.searchBtn.classList.remove("on"); render(); }
+    });
+
+    // ---- events: search (ทั้งสองโหมดใช้ state เดียวกัน) ----
+    function onInput(e){ state.query = e.target.value; el.inputInline.value = state.query; el.inputExpand.value = state.query; render(); }
+    el.inputInline.addEventListener("input", onInput);
+    el.inputExpand.addEventListener("input", onInput);
+
+    el.inputInline.addEventListener("focus", render);
+    el.inputExpand.addEventListener("focus", render);
+
+    // ปุ่มแว่นขยาย (โหมดขยาย) → คลิกเพื่อเปิดช่อง
+    el.searchBtn.addEventListener("click", function(){
+        var open = el.fieldExpand.style.display !== "none";
+        el.fieldExpand.style.display = open ? "none" : "";
+        if(!open){ el.inputExpand.focus(); }
+        else { render(); }
+    });
+
+    document.addEventListener("keydown", function(e){
+        if(e.key === "Escape"){
+            if(!el.scopemenu.hidden){ el.scopemenu.hidden = true; return; }
+            el.results.hidden = true; el.inputInline.blur(); el.inputExpand.blur();
+        }
+    });
+
+    // chip suggestions
+    el.resBody.addEventListener("click", function(e){
+        var c = e.target.closest(".o_res_chip");
+        if(c){ state.query = c.dataset.q; el.inputInline.value = state.query; el.inputExpand.value = state.query; render(); }
+    });
+
+    // คลิกในพาเนลผลลัพธ์ไม่ให้ blur ปิด
+    el.results.addEventListener("mousedown", function(e){ e.preventDefault(); });
+
+    setScope("sales");
+})();
+</script>
+</body>
+</html>

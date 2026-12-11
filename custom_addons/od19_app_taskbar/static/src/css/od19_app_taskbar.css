@@ -392,6 +392,366 @@ body.o_od19_taskbar_present .o_web_client > .o_action_manager {
     font-size: 13px;
 }
 
+/* ------------------------------------------------ ช่องค้นหาข้อมูลบนแถบ */
+
+.o_od19_tb_spacer {
+    flex: 1 1 auto;
+}
+
+.o_od19_tb_searchbtn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    color: #e8eaee;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.o_od19_tb_searchbtn:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.o_od19_tb_field {
+    flex: 0 1 260px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 8px 0 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.o_od19_tb_field:focus-within {
+    border-color: rgba(255, 255, 255, 0.42);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.08));
+    box-shadow: 0 0 0 3px rgba(158, 36, 36, 0.35);
+}
+
+.o_od19_tb_field_ico {
+    flex: 0 0 auto;
+    color: #cfd4dc;
+    font-size: 12px;
+}
+
+.o_od19_tb_field_input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    outline: none;
+    color: #f3f5f8;
+    font-size: 12.5px;
+}
+
+.o_od19_tb_field_input::placeholder {
+    color: #9aa2b1;
+}
+
+.o_od19_tb_field_clear {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #cfd4dc;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.o_od19_tb_field_clear:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+/* ---------------------------------------------------- พาเนลผลการค้นหา */
+
+.o_od19_tb_results {
+    pointer-events: auto;
+    position: absolute;
+    left: 50%;
+    bottom: 60px;
+    z-index: 4;
+    transform: translateX(-50%);
+    width: min(620px, calc(100vw - 40px));
+    max-height: min(440px, 68vh);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    background: #ffffff;
+    color: #1f2430;
+    /* line-height ที่พอเหมาะกับภาษาไทย (สระ/วรรณยุกต์) — กันตัวอักษรถูกตัด */
+    line-height: 1.5;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+.o_res_head {
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    background: #f7f8fa;
+}
+
+.o_res_scope {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border: 1px solid #f0cccc;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--o_od19_tb_accent);
+    background: #fbeaea;
+}
+
+.o_res_scopepick {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #5b6270;
+    cursor: pointer;
+    user-select: none;
+}
+
+.o_res_scopepick:hover {
+    color: var(--o_od19_tb_accent);
+}
+
+.o_res_scopemenu {
+    position: absolute;
+    top: 44px;
+    left: 12px;
+    z-index: 6;
+    min-width: 190px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+}
+
+.o_res_scopemenu button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #1f2430;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.o_res_scopemenu button:hover {
+    background: #f4f1fb;
+}
+
+.o_res_dot {
+    flex: 0 0 auto;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #c6ccd6;
+}
+
+.o_res_dot--on {
+    background: var(--o_od19_tb_accent);
+}
+
+.o_res_scopemenu .tick {
+    margin-left: auto;
+    color: var(--o_od19_tb_accent);
+    font-weight: 700;
+    visibility: hidden;
+}
+
+.o_res_scopemenu button.on .tick {
+    visibility: visible;
+}
+
+.o_res_scopemenu_empty {
+    padding: 10px;
+    color: #8a93a2;
+    font-size: 12.5px;
+    text-align: center;
+}
+
+.o_res_spacer {
+    flex: 1 1 auto;
+}
+
+.o_res_hint {
+    font-size: 11.5px;
+    color: #9aa2b1;
+}
+
+.o_res_body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 6px 0 8px;
+}
+
+.o_res_group {
+    padding: 8px 14px 2px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #9aa2b1;
+}
+
+.o_res_item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 8px 14px;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.o_res_item:hover,
+.o_res_item.on {
+    background: #f4f1fb;
+}
+
+.o_res_ico {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.o_res_txt {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.o_res_name {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_res_meta {
+    font-size: 11.5px;
+    color: #7b8494;
+}
+
+.o_res_type {
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    color: #5b6270;
+    background: #eef2f7;
+}
+
+.o_res_idle {
+    padding: 26px 18px 30px;
+    text-align: center;
+    color: #7b8494;
+    font-size: 12.5px;
+}
+
+.o_res_idle b {
+    color: #1f2430;
+}
+
+.o_res_foot {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 14px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    background: #fafbfd;
+    font-size: 11.5px;
+    color: #7b8494;
+}
+
+.o_res_keys {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.o_res_foot kbd {
+    padding: 1px 6px;
+    border: 1px solid #d7dbe3;
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #4a5568;
+    font: inherit;
+    font-size: 11px;
+}
+
+.o_res_scope_note {
+    margin-left: auto;
+    color: #9aa2b1;
+}
+
+/* ปุ่มสลับรูปแบบช่องค้นหา (อยู่ในพาเนลเลือกแอป) */
+.o_od19_tb_modesw {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 9px;
+    background: #ffffff;
+    color: #5b6270;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.o_od19_tb_modesw:hover {
+    border-color: var(--o_od19_tb_accent);
+    color: var(--o_od19_tb_accent);
+}
+
 /* ----------------------------------------------------------- responsive */
 
 @media (max-width: 767px) {
