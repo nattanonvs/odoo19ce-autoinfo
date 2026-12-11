@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 {
     "name": "OD19 App Taskbar (แถบแอปแบบ Taskbar)",
-    "version": "19.0.1.0.2",
+    "version": "19.0.1.1.0",
     "summary": "แถบไอคอนแอปด้านล่างจอ สไตล์ Taskbar ของ Windows — "
-    "ผู้ใช้เลือกได้เองว่าจะปักหมุดแอปใดไว้บนแถบ",
+    "ผู้ใช้เลือกได้เองว่าจะปักหมุดแอปใดไว้บนแถบ พร้อมช่องค้นหาข้อมูลในเมนูปัจจุบัน",
     "description": """
 OD19 App Taskbar
 ================
@@ -14,6 +14,10 @@ OD19 App Taskbar
 * ปุ่ม **"แอปทั้งหมด"** เปิดหน้าต่างเลือก/ค้นหาแอป เพื่อปักหมุดหรือถอดหมุด
 * คลิกขวาที่ไอคอน = ถอดหมุดอย่างรวดเร็ว
 * ซ่อน/แสดงแถบได้ และจดจำสถานะไว้ในเบราว์เซอร์
+* **ช่องค้นหาข้อมูล** ชิดขวาของแถบ — ค้นเฉพาะข้อมูลในเมนูปัจจุบัน (ไม่ค้นข้ามเมนู)
+  * รองรับ 2 รูปแบบ: **ฝังบนแถบ** และ **ปุ่มขยาย**
+  * ผลลัพธ์ **จัดกลุ่มตามประเภทข้อมูล** พร้อมป้ายเปลี่ยนขอบเขตการค้นหาได้
+  * กำหนดขอบเขตได้เองที่ Settings ▸ Technical ▸ ขอบเขตการค้นหาแถบแอป
 * รายการที่ปักหมุดเก็บ **แยกตามผู้ใช้** (``res.users.od19_taskbar_apps``)
 
 ไม่แตะ Odoo core — ทำงานผ่าน OWL component + registry ``main_components``
@@ -22,6 +26,11 @@ OD19 App Taskbar
     "category": "Productivity",
     "license": "LGPL-3",
     "depends": ["web"],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/od19_taskbar_search_scope_views.xml",
+    ],
+    "post_init_hook": "post_init_hook",
     "assets": {
         "web.assets_backend": [
             "od19_app_taskbar/static/src/js/od19_app_taskbar.js",
