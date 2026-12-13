@@ -13,6 +13,11 @@
     ค่าเริ่มต้นไม่แตะ PostgreSQL — ฐานข้อมูลยังเปิดให้บริการ/สำรองข้อมูลได้ตามปกติ
     (ใช้ -StopPostgres เมื่อต้องการหยุดทั้งสแตกจริง ๆ เช่นก่อนปิดเครื่อง)
 
+    หมายเหตุ Nginx: ถ้า nginx ถูกสตาร์ทด้วยสิทธิ์ผู้ดูแล (elevated) การ Stop-Process จากเชลล์
+    ปกติจะได้ "Access is denied" — สคริปต์จะเตือนและถือว่าไม่ใช่ fatal (STEP-3 ใช้ nginx ที่รันอยู่ต่อได้
+    เพราะ nginx เป็นเพียง reverse proxy) ถ้าต้องการหยุด nginx ให้จริง ให้รันจากเชลล์ Administrator
+    หรือเพิ่มสวิตช์ -ElevateNginx (จะยกระดับสิทธิ์ผ่าน UAC)
+
     ข้อกำหนดของโปรเจกต์: ให้บริการฐานข้อมูล odoo19_pdev, odoo19_puat และ odoo19_hist
 
 .EXAMPLE
@@ -29,6 +34,7 @@
 param(
     [switch]$StopPostgres,
     [switch]$KeepNginx,
+    [switch]$ElevateNginx,
     [switch]$NoPause
 )
 
@@ -42,6 +48,12 @@ $TotalSteps = 3
 
 function Write-Step([int]$No, [string]$Text) {
     Write-Host "`n[$No/$TotalSteps] $Text" -ForegroundColor Yellow
+}
+
+function Test-Administrator {
+    $id = [Security.Principal.WindowsIdentity]::GetCurrent()
+    $pr = New-Object Security.Principal.WindowsPrincipal($id)
+    return $pr.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 }
 
 function Read-OdooConf {
@@ -155,7 +167,9 @@ if ($KeepNginx) {
     Write-Host "  ข้ามการหยุด Nginx (-KeepNginx)" -ForegroundColor Gray
 } else {
     $nginxProcs = @(Get-Process nginx -ErrorAction SilentlyContinue)
-    if ($nginxProcs.Count -gt 0) {
+    if ($nginxProcs.Count -eq 0) {
+        Write-Host "  ไม่พบ Nginx ที่รันอยู่" -ForegroundColor Gray
+    } else {
         foreach ($proc in $nginxProcs) {
             Write-Host "  kill nginx process PID $($proc.Id)" -ForegroundColor DarkYellow
             Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
@@ -165,15 +179,35 @@ if ($KeepNginx) {
             if (-not (Get-Process nginx -ErrorAction SilentlyContinue)) { break }
             Start-Sleep -Seconds 1
         }
-        $nginxLeft = Get-Process nginx -ErrorAction SilentlyContinue
-        if ($nginxLeft) {
-            Write-Host "  เตือน: ยังมี nginx ค้างอยู่ (PID $(($nginxLeft.Id) -join ', '))" -ForegroundColor Yellow
-            $exitCode = 1
+        $nginxLeft = @(Get-Process nginx -ErrorAction SilentlyContinue)
+
+        # ยังไม่หลุด: สาเหตุที่พบบ่อยที่สุดคือ nginx ถูกสตาร์ทด้วยสิทธิ์ผู้ดูแล (elevated)
+        # แล้วตอบ "Access is denied" ต่อ Stop-Process จากเชลล์ปกติ (-ElevateNginx เพื่อสั่งผ่าน UAC)
+        if ($nginxLeft.Count -gt 0 -and $ElevateNginx -and -not (Test-Administrator)) {
+            Write-Host "  nginx ยังค้าง - ลองหยุดแบบยกระดับสิทธิ์ (จะขึ้นหน้าต่าง UAC)" -ForegroundColor Yellow
+            try {
+                $p = Start-Process -FilePath "taskkill" -ArgumentList "/F", "/IM", "nginx.exe", "/T" `
+                        -Verb RunAs -PassThru -ErrorAction Stop
+                if (-not $p.WaitForExit(20000)) { $p | Stop-Process -Force -ErrorAction SilentlyContinue }
+            } catch {
+                Write-Host "  ยกระดับสิทธิ์ไม่สำเร็จ (UAC ถูกปฏิเสธ): $($_.Exception.Message)" -ForegroundColor Yellow
+            }
+            for ($i = 0; $i -lt 5; $i++) {
+                if (-not (Get-Process nginx -ErrorAction SilentlyContinue)) { break }
+                Start-Sleep -Seconds 1
+            }
+            $nginxLeft = @(Get-Process nginx -ErrorAction SilentlyContinue)
+        }
+
+        if ($nginxLeft.Count -gt 0) {
+            # nginx ค้างอยู่ = เตือนเท่านั้น ไม่นับเป็น fatal
+            # เพราะ STEP-3 มองว่า "nginx รันอยู่แล้ว" ก็เพียงพอสำหรับรีสตาร์ท Odoo (nginx เป็นเพียง reverse proxy ไปยังพอร์ต Odoo)
+            Write-Host "  เตือน: ยังมี nginx ค้างอยู่ (PID $(($nginxLeft.Id) -join ', ')) - ไม่หยุดสแตก Odoo" -ForegroundColor Yellow
+            Write-Host "         สาเหตุที่พบบ่อย: nginx รันด้วยสิทธิ์ผู้ดูแล (elevated)" -ForegroundColor DarkGray
+            Write-Host "         วิธีหยุด: รัน STEP-STOP จากเชลล์ Administrator หรือใช้ -ElevateNginx" -ForegroundColor DarkGray
         } else {
             Write-Host "  Nginx: Stopped" -ForegroundColor Green
         }
-    } else {
-        Write-Host "  ไม่พบ Nginx ที่รันอยู่" -ForegroundColor Gray
     }
 }
 
