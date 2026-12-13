@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"PO-Revision-Date: 2026-12-11 00:00+0000\n"
 "Last-Translator: The Auto-Info Co., Ltd.\n"
 "Language-Team: Thai\n"
 "Language: th\n"
@@ -17,21 +17,75 @@ msgstr ""
 
 #. module: od19_field_hints
 #: code:addons/od19_field_hints/models/res_config_settings.py:0
+msgid "Add visual cues to required fields: a 'Required' tag under the label (red when empty, faded when filled), a brand-coloured underline while empty, a count of empty fields on each tab, and a warning dialog on save that lists the fields still empty (refresh the web page after changing the value)"
+msgstr "เพิ่มสัญญาณภาพให้ช่องที่ต้องกรอก: ป้าย 'บังคับ' ใต้ชื่อช่อง (แดงเมื่อยังว่าง จางลงเมื่อกรอกแล้ว), เส้นใต้สีแบรนด์เมื่อยังว่าง, ตัวเลขจำนวนช่องว่างบนแท็บ และ dialog เตือนตอนบันทึก ระบุช่องที่ยังว่าง (ต้องรีเฟรชหน้าเว็บหลังเปลี่ยนค่า)"
+
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/models/res_config_settings.py:0
 msgid "Also applies to standard modules (Core/OCA)"
 msgstr "ใช้กับโมดูลมาตรฐาน (Core/OCA) ด้วย"
+
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/static/src/js/required_ux.js:0
+msgid "Cannot save yet"
+msgstr "ยังไม่สามารถบันทึกได้"
+
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/static/src/js/required_ux.js:0
+msgid "Close"
+msgstr "ปิด"
+
 #. module: od19_field_hints
 #: code:addons/od19_field_hints/models/res_config_settings.py:0
 msgid "Field Hint"
 msgstr "ข้อความแนะนำในช่องกรอก"
+
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/views/res_config_settings_views.xml:0
+msgid "Field hint text"
+msgstr "ข้อความแนะนำในช่องกรอก"
+
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/static/src/js/required_ux.js:0
+msgid "General information"
+msgstr "ข้อมูลทั่วไป"
+
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/static/src/js/required_ux.js:0
+msgid "Go to first empty field"
+msgstr "ไปที่ช่องแรกที่ว่าง"
+
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/models/res_config_settings.py:0
+msgid "Highlight required fields"
+msgstr "เน้นช่องที่ต้องกรอก (Required)"
+
 #. module: od19_field_hints
 #: code:addons/od19_field_hints/models/res_config_settings.py:0
 msgid "If off, only our od19_* modules are shown"
 msgstr "ถ้าปิด จะแสดงเฉพาะโมดูล od19_* ของเรา"
+
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/models/res_config_settings.py:0
+msgid "Show example text under fields"
+msgstr "แสดงตัวอย่างข้อมูลใต้ช่อง"
+
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/models/res_config_settings.py:0
+msgid "Show example text under input fields, only for fields that define their own hint (override) (refresh the web page after changing the value)"
+msgstr "แสดงข้อความตัวอย่างใต้ช่องกรอก เฉพาะฟิลด์ที่กำหนด hint เอง (override) เท่านั้น (ต้องรีเฟรชหน้าเว็บหลังเปลี่ยนค่า)"
+
 #. module: od19_field_hints
 #: code:addons/od19_field_hints/models/res_config_settings.py:0
 msgid "Show gray sample/hint/warning text in empty fields; it is display-only and not saved as actual data (refresh the web page after changing the value)"
 msgstr "แสดงข้อความตัวอย่าง/คำแนะนำ/คำเตือนสีเทาในช่องที่ยังว่างอยู่ เป็นเพียงข้อความแสดงผล ไม่ถูกบันทึกเป็นข้อมูลจริง (ต้องรีเฟรชหน้าเว็บหลังเปลี่ยนค่า)"
+
 #. module: od19_field_hints
 #: code:addons/od19_field_hints/views/res_config_settings_views.xml:0
 msgid "Show sample/hint/warning text in gray in empty fields; not saved as actual data"
 msgstr "แสดงข้อความตัวอย่าง/คำแนะนำ/คำเตือนเป็นสีเทาในช่องที่ยังว่างอยู่ ไม่บันทึกเป็นข้อมูลจริง"
+
+#. module: od19_field_hints
+#: code:addons/od19_field_hints/static/src/js/required_ux.js:0
+msgid "There are still %(count)s required field(s) not filled in — please complete them before saving."
+msgstr "พบช่องที่ต้องกรอกแต่ยังไม่ได้กรอกอีก %(count)s ช่อง — กรุณากรอกให้ครบก่อนบันทึก"

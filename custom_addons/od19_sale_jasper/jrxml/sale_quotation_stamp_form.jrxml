@@ -1546,7 +1546,7 @@ IF($P{p_language}.toString().equals("thai"),"   ผู้ติดต่อ : ",
 				</frame>
 			</frame>
 			<image hAlign="Center" vAlign="Middle" onErrorType="Blank">
-				<reportElement x="159" y="415" width="237" height="185" uuid="6180c1e8-6a3e-4c69-8099-9d0a2e3c0100"/>
+				<reportElement x="159" y="365" width="237" height="185" uuid="6180c1e8-6a3e-4c69-8099-9d0a2e3c0100"/>
 				<imageExpression><![CDATA[$P{p_StampDir} + "stamp_" + $F{so_id} + ".png"]]></imageExpression>
 			</image>
 		</band>

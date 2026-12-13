@@ -8,6 +8,7 @@
  * ไม่มี: ป้าย "ไม่บังคับ", chip "จำเป็น n/N", สีเขียว "ถูกต้อง"
  */
 import { Component, xml } from "@odoo/owl";
+import { _t } from "@web/core/l10n/translation";
 import { session } from "@web/session";
 import { patch } from "@web/core/utils/patch";
 import { Field, fieldVisualFeedback } from "@web/views/fields/field";
@@ -127,7 +128,7 @@ patch(Notebook.prototype, {
 function getFieldGroupTitle(fieldName) {
     const el = document.querySelector(`.o_field_widget[name="${fieldName}"]`);
     if (!el) {
-        return "ข้อมูลทั่วไป";
+        return _t("General information");
     }
     // หา group separator ที่ใกล้ที่สุด
     const group = el.closest(".o_group");
@@ -151,7 +152,7 @@ function getFieldGroupTitle(fieldName) {
             }
         }
     }
-    return "ข้อมูลทั่วไป";
+    return _t("General information");
 }
 
 function buildMissingGroups(record) {
@@ -174,13 +175,13 @@ function buildMissingGroups(record) {
 
 class MissingFieldsDialog extends Component {
     static template = xml`
-        <Dialog title="'ยังไม่สามารถบันทึกได้'" size="'md'" contentClass="'o_od19_fh_save_dialog'" footer="true">
+        <Dialog title="this.dialogTitle" size="'md'" contentClass="'o_od19_fh_save_dialog'" footer="true">
             <t t-set-slot="header">
                 <span class="o_od19_fh_dialog_ic">!</span>
-                <span>ยังไม่สามารถบันทึกได้</span>
+                <span t-esc="this.dialogTitle"/>
             </t>
             <t t-set-slot="default">
-                <p>พบช่องที่ต้องกรอกแต่ยังไม่ได้กรอกอีก <b><t t-esc="props.total"/></b> ช่อง — กรุณากรอกให้ครบก่อนบันทึก</p>
+                <p t-esc="this.missingMessage"/>
                 <t t-foreach="props.groups" t-as="group" t-key="group.title">
                     <div class="o_od19_fh_miss_grp">
                         <span class="o_od19_fh_miss_grp_ttl"><t t-esc="group.title"/></span>
@@ -195,8 +196,8 @@ class MissingFieldsDialog extends Component {
                 </t>
             </t>
             <t t-set-slot="footer">
-                <button class="btn btn-secondary" t-on-click="() => this.props.close()">ปิด</button>
-                <button class="btn btn-primary" t-on-click="() => this.jumpFirst()">ไปที่ช่องแรกที่ว่าง</button>
+                <button class="btn btn-secondary" t-on-click="() => this.props.close()" t-esc="this.closeLabel"/>
+                <button class="btn btn-primary" t-on-click="() => this.jumpFirst()" t-esc="this.firstLabel"/>
             </t>
         </Dialog>
     `;
@@ -206,6 +207,25 @@ class MissingFieldsDialog extends Component {
         total: { type: Number },
         close: { type: Function },
     };
+
+    get dialogTitle() {
+        return _t("Cannot save yet");
+    }
+
+    get missingMessage() {
+        return _t(
+            "There are still %(count)s required field(s) not filled in — please complete them before saving.",
+            { count: this.props.total }
+        );
+    }
+
+    get closeLabel() {
+        return _t("Close");
+    }
+
+    get firstLabel() {
+        return _t("Go to first empty field");
+    }
 
     jump(fieldName) {
         this.props.close();
