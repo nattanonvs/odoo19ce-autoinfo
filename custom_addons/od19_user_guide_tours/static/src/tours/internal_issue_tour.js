@@ -158,18 +158,18 @@ registry.category("web_tour.tours").add("od19_internal_issue_tour", {
 
         // Track the queue-jump requests queue (shown only when the menu is in the navbar)
         {
-            isActive: [navSection("Queue Jump Requests")],
-            trigger: navSection("Queue Jump Requests"),
+            isActive: [navSection("Queue Jump Request")],
+            trigger: navSection("Queue Jump Request"),
             content: markup(_t("Open the <b>Queue Jump Requests</b> queue to track and approve all requests.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            isActive: [navSection("Queue Jump Requests")],
-            ...waitForAction("Queue Jump Requests"),
+            isActive: [navSection("Queue Jump Request")],
+            ...waitForAction("คำขอแซงคิว"),
         },
         {
-            isActive: [navSection("Queue Jump Requests")],
+            isActive: [navSection("Queue Jump Request")],
             trigger: ".o_list_renderer",
             content: markup(_t(
                 "Each request shows its <b>State</b> (Draft → Waiting for the department head → Waiting for the team lead → Approved/Rejected/Expired), " +

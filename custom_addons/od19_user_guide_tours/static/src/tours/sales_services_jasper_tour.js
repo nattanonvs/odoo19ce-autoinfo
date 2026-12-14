@@ -30,7 +30,13 @@ registry.category("web_tour.tours").add("od19_sales_services_jasper_tour", {
 
         // --- (J-Report OD15) Product Return Form ---
         {
-            trigger: navSection("Product Returns"),
+            trigger: navSection("Orders"),
+            content: markup(_t("Open the <b>Orders</b> menu.")),
+            tooltipPosition: "bottom",
+            run: "click",
+        },
+        {
+            trigger: navItem("Product Returns"),
             content: markup(_t("From the Sales app, open the <b>Product Returns</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",

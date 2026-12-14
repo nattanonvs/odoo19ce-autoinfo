@@ -88,8 +88,8 @@ registry.category("web_tour.tours").add("od19_hr_expense_portal_tour", {
 
         // --- 2. My Expenses kanban ---
         {
-            trigger: navSection("My Expense Claims"),
-            content: markup(_t("Open <b>My Expense Claims</b> to see all your claims.")),
+            trigger: navSection("My Claims"),
+            content: markup(_t("Open <b>My Claims</b> to see all your claims.")),
             tooltipPosition: "bottom",
             run: "click",
         },

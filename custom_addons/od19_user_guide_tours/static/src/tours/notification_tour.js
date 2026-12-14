@@ -21,8 +21,8 @@ registry.category("web_tour.tours").add("od19_notification_tour", {
 
         // --- Notification Channels ---
         {
-            trigger: navSection("Notifications"),
-            content: markup(_t("Open the <b>Notifications</b> menu.")),
+            trigger: navSection("OD19 Tools"),
+            content: markup(_t("Open the <b>OD19 Tools</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -57,8 +57,8 @@ registry.category("web_tour.tours").add("od19_notification_tour", {
 
         // --- Notification Preferences ---
         {
-            trigger: navSection("Notifications"),
-            content: markup(_t("Reopen the <b>Notifications</b> menu.")),
+            trigger: navSection("OD19 Tools"),
+            content: markup(_t("Reopen the <b>OD19 Tools</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -128,8 +128,8 @@ registry.category("web_tour.tours").add("od19_notification_tour", {
         // "Queue" is a child item of the top-level "Notifications" section,
         // so we first open the section, then click the item.
         {
-            trigger: navSection("Notifications"),
-            content: markup(_t("Open the <b>Notifications</b> menu.")),
+            trigger: navSection("OD19 Tools"),
+            content: markup(_t("Open the <b>OD19 Tools</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },

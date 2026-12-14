@@ -18,7 +18,13 @@ registry.category("web_tour.tours").add("od19_product_return_tour", {
         ),
 
         {
-            trigger: navSection('Product Returns'),
+            trigger: navSection('Orders'),
+            content: markup(_t("Open the <b>Orders</b> menu.")),
+            tooltipPosition: "bottom",
+            run: "click",
+        },
+        {
+            trigger: navItem('Product Returns'),
             content: markup(_t("Open the <b>Product Returns</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",

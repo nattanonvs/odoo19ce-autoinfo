@@ -26,20 +26,20 @@ registry.category("web_tour.tours").add("od19_iso_training_tour", {
             run: "click",
         },
         {
-            trigger: `.dropdown-menu .dropdown-header:text('${_t("Training &amp; Competence")}')`,
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Training and Competency")}')`,
             content: markup(_t("Open the <b>Training &amp; Competence</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("Training Courses"),
+            trigger: navItem("Training Course"),
             content: markup(_t("Open <b>Training Courses</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         // The action switch is asynchronous; wait for the target list before
         // clicking "New" so the record lands in the right model.
-        waitForAction("Training Courses"),
+        waitForAction("หลักสูตรการฝึกอบรม"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new training course."),
@@ -87,18 +87,18 @@ registry.category("web_tour.tours").add("od19_iso_training_tour", {
             run: "click",
         },
         {
-            trigger: `.dropdown-menu .dropdown-header:text('${_t("Training &amp; Competence")}')`,
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Training and Competency")}')`,
             content: markup(_t("Open the <b>Training &amp; Competence</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("Competences"),
+            trigger: navItem("Competency/Skill"),
             content: markup(_t("Open <b>Competences</b> to define required skills.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Competences"),
+        waitForAction("ความสามารถ/ทักษะ"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new competence/skill."),
@@ -121,18 +121,18 @@ registry.category("web_tour.tours").add("od19_iso_training_tour", {
             run: "click",
         },
         {
-            trigger: `.dropdown-menu .dropdown-header:text('${_t("Training &amp; Competence")}')`,
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Training and Competency")}')`,
             content: markup(_t("Open the <b>Training &amp; Competence</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("Employee Competence Matrix"),
+            trigger: navItem("Employee Competency Table"),
             content: markup(_t("Open <b>Employee Competence Matrix</b> to assign competences to employees.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Employee Competence Matrix"),
+        waitForAction("ตารางความสามารถพนักงาน"),
 
         {
             trigger: ".o_list_renderer",

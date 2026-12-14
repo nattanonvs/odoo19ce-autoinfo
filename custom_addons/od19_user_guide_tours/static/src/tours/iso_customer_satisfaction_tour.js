@@ -32,14 +32,14 @@ registry.category("web_tour.tours").add("od19_iso_customer_satisfaction_tour", {
             run: "click",
         },
         {
-            trigger: navItem('Surveys'),
+            trigger: navItem('Satisfaction Questionnaire'),
             content: markup(_t("Open <b>Surveys</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         // The action switch is asynchronous; wait for the target list before
         // clicking "New" so the record lands in the right model.
-        waitForAction('Customer Satisfaction'),
+        waitForAction('ความพึงพอใจลูกค้า'),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new customer satisfaction survey."),
@@ -95,7 +95,7 @@ registry.category("web_tour.tours").add("od19_iso_customer_satisfaction_tour", {
             run: "click",
         },
         {
-            trigger: navItem('Periodic Reports'),
+            trigger: navItem('Periodic Report'),
             content: markup(_t(
                 "Open <b>Periodic Reports</b> to aggregate satisfaction scores " +
                 "and analyze trends over time."
@@ -103,7 +103,7 @@ registry.category("web_tour.tours").add("od19_iso_customer_satisfaction_tour", {
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction('Customer Satisfaction Periodic Report'),
+        waitForAction('รายงานความพึงพอใจรายงวด'),
 
         {
             trigger: ".o_list_renderer",
