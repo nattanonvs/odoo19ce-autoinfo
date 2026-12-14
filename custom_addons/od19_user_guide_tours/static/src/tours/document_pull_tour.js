@@ -26,7 +26,7 @@ registry.category("web_tour.tours").add("od19_document_pull_tour", {
             run: "click",
         },
         {
-            trigger: navItem("GRNI"),
+            trigger: navItem("GRNI (Received Not Invoiced)"),
             content: markup(_t(
                 "Open <b>GRNI</b> — the report of received products that the vendor has not " +
                 "billed yet."

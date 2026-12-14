@@ -1,6 +1,6 @@
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
-import { stepUtils, navSection } from "@od19_user_guide_tours/tours/tour_utils";
+import { stepUtils, navSection, navItem } from "@od19_user_guide_tours/tours/tour_utils";
 import { markup } from "@odoo/owl";
 
 /**
@@ -23,7 +23,13 @@ registry.category("web_tour.tours").add("od19_knowledge_tour", {
         ),
 
         {
-            trigger: navSection("Articles"),
+            trigger: navSection("Content"),
+            content: markup(_t("Open the <b>Content</b> menu.")),
+            tooltipPosition: "bottom",
+            run: "click",
+        },
+        {
+            trigger: navItem("Articles"),
             content: markup(_t("Open the <b>Articles</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",

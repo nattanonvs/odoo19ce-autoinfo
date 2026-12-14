@@ -19,20 +19,20 @@ registry.category("web_tour.tours").add("od19_iso_document_control_tour", {
 
         // --- Configuration: Standards ---
         {
-            trigger: navSection("Configuration"),
+            trigger: navSection("Settings"),
             content: markup(_t("Open the <b>Configuration</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("ISO Standards"),
+            trigger: navItem("ISO Standard"),
             content: markup(_t("Open <b>ISO Standards</b> to define ISO standards (e.g. ISO 9001, ISO 14001).")),
             tooltipPosition: "bottom",
             run: "click",
         },
         // The action switch is asynchronous; wait for the target list before
         // clicking "New" so the record lands in the right model.
-        waitForAction("ISO Standards"),
+        waitForAction("มาตรฐาน ISO"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new ISO standard."),
@@ -54,18 +54,18 @@ registry.category("web_tour.tours").add("od19_iso_document_control_tour", {
 
         // --- Document Categories ---
         {
-            trigger: navSection("Configuration"),
+            trigger: navSection("Settings"),
             content: markup(_t("Open the <b>Configuration</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("Document Categories"),
+            trigger: navItem("Document Type"),
             content: markup(_t("Open <b>Document Categories</b> to define document categories.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Document Categories"),
+        waitForAction("ประเภทเอกสาร"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new document category."),
@@ -93,12 +93,12 @@ registry.category("web_tour.tours").add("od19_iso_document_control_tour", {
             run: "click",
         },
         {
-            trigger: navItem("Controlled Documents"),
+            trigger: navItem("Controlled Document"),
             content: markup(_t("Open <b>Controlled Documents</b> to create a controlled document.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Controlled Documents"),
+        waitForAction("เอกสารควบคุม"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new controlled document."),

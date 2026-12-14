@@ -29,7 +29,7 @@ registry.category("web_tour.tours").add("od19_document_hub_tour", {
 
         // --- Document Library (central library) ---
         {
-            trigger: navSection("Document Library"),
+            trigger: navSection("Central Document Hub"),
             content: markup(_t(
                 "Open <b>Document Library</b>, the central library that lists every stored document."
             )),
@@ -38,7 +38,7 @@ registry.category("web_tour.tours").add("od19_document_hub_tour", {
         },
         // Opening a menu entry switches the action asynchronously: waiting for
         // the breadcrumb guarantees the new list is really on screen.
-        waitForAction("Document Library"),
+        waitForAction("คลังเอกสารกลาง"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
@@ -60,14 +60,14 @@ registry.category("web_tour.tours").add("od19_document_hub_tour", {
 
         // --- Document Categories ---
         {
-            trigger: navSection("Document Categories"),
+            trigger: navSection("Document Category"),
             content: markup(_t(
                 "Open <b>Document Categories</b> to organise documents into a category tree."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Document Categories"),
+        waitForAction("หมวดหมู่เอกสาร"),
         {
             trigger: ".o_list_button_add",
             content: markup(_t("Click <b>New</b> to add a category.")),
@@ -91,14 +91,14 @@ registry.category("web_tour.tours").add("od19_document_hub_tour", {
 
         // --- Retention Policies ---
         {
-            trigger: navSection("Retention Policies"),
+            trigger: navSection("Retention Policy"),
             content: markup(_t(
                 "Open <b>Retention Policies</b> to define how long each document type is kept."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Retention Policies"),
+        waitForAction("นโยบายการเก็บรักษา"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(

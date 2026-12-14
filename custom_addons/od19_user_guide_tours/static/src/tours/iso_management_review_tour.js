@@ -30,7 +30,7 @@ registry.category("web_tour.tours").add("od19_iso_management_review_tour", {
             run: "click",
         },
         {
-            trigger: navItem("Reviews"),
+            trigger: navItem("Review Line"),
             content: markup(_t("Open the <b>Reviews</b> list.")),
             tooltipPosition: "bottom",
             run: "click",
@@ -38,7 +38,7 @@ registry.category("web_tour.tours").add("od19_iso_management_review_tour", {
         // Switching action is asynchronous: the previous list stays mounted for
         // a few frames, so `.o_list_button_add` would click the *previous*
         // list's "New" button. Wait for the target action to be on screen.
-        waitForAction("Management Review"),
+        waitForAction("การทบทวนระบบจัดการ"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new management review meeting."),

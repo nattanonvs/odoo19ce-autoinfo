@@ -19,7 +19,7 @@ registry.category("web_tour.tours").add("od19_sales_retention_tour", {
             markup(_t("Let's track <b>Sales Retentions</b>."))
         ),
         {
-            trigger: navSection("Retentions"),
+            trigger: navSection("Contracts"),
             content: markup(_t("Open the <b>Retentions</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",

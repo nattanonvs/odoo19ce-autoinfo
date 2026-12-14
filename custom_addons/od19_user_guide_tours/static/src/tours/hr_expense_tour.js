@@ -25,14 +25,14 @@ registry.category("web_tour.tours").add("od19_hr_expense_tour", {
 
         // --- Single entry point: the expense claim ---
         {
-            trigger: navSection("My Expense Claims"),
+            trigger: navSection("My Claims"),
             content: markup(_t(
-                "Open <b>My Expense Claims</b> — the single place to file and follow an expense claim."
+                "Open <b>My Claims</b> — the single place to file and follow an expense claim."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("My Expense Claims"),
+        waitForAction("ใบเบิกของฉัน"),
         {
             trigger: ".o-kanban-button-new",
             content: _t("Create a new expense claim."),

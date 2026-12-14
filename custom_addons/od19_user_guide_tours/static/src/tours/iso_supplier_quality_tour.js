@@ -32,7 +32,7 @@ registry.category("web_tour.tours").add("od19_iso_supplier_quality_tour", {
             run: "click",
         },
         {
-            trigger: navItem("Supplier Evaluations"),
+            trigger: navItem("Supplier Assessment"),
             content: markup(_t("Open <b>Supplier Evaluations</b>.")),
             tooltipPosition: "bottom",
             run: "click",
@@ -41,7 +41,7 @@ registry.category("web_tour.tours").add("od19_iso_supplier_quality_tour", {
         // a few frames, so `.o_list_button_add` would click the *previous*
         // list's "New" button (creating a document-control record instead).
         // Wait for the target action to be on screen first.
-        waitForAction("Supplier Evaluations"),
+        waitForAction("การประเมินผู้จำหน่าย"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new supplier evaluation."),

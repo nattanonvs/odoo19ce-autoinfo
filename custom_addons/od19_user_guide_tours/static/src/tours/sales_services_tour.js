@@ -24,7 +24,7 @@ registry.category("web_tour.tours").add("od19_sales_services_tour", {
 
         // --- My Service Tickets ---
         {
-            trigger: navSection("Sales Services"),
+            trigger: navSection("After-Sales"),
             content: markup(_t("Open the <b>Sales Services</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
@@ -50,7 +50,7 @@ registry.category("web_tour.tours").add("od19_sales_services_tour", {
 
         // --- All Service Tickets ---
         {
-            trigger: navSection("Sales Services"),
+            trigger: navSection("After-Sales"),
             content: markup(_t("Reopen the <b>Sales Services</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",

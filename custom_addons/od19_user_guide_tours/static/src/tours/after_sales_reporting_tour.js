@@ -21,7 +21,7 @@ registry.category("web_tour.tours").add("od19_after_sales_reporting_tour", {
 
         // --- After-Sales Dashboard ---
         {
-            trigger: navSection("After-Sales Reporting"),
+            trigger: navSection("After-Sales"),
             content: markup(_t("Open the <b>After-Sales Reporting</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
@@ -44,7 +44,7 @@ registry.category("web_tour.tours").add("od19_after_sales_reporting_tour", {
 
         // --- Service Tickets KPI ---
         {
-            trigger: navSection("After-Sales Reporting"),
+            trigger: navSection("After-Sales"),
             content: markup(_t("Re-open <b>After-Sales Reporting</b>.")),
             tooltipPosition: "bottom",
             run: "click",

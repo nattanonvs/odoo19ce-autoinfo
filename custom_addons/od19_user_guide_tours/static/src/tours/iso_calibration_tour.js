@@ -26,13 +26,13 @@ registry.category("web_tour.tours").add("od19_iso_calibration_tour", {
             run: "click",
         },
         {
-            trigger: `.dropdown-menu .dropdown-header:text('${_t("Calibration")}')`,
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Equipment Calibration")}')`,
             content: markup(_t("Open the <b>Calibration</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("Measuring Equipment"),
+            trigger: navItem("Measuring & Calibration Equipment"),
             content: markup(_t("Open <b>Measuring Equipment</b>.")),
             tooltipPosition: "bottom",
             run: "click",
@@ -77,13 +77,13 @@ registry.category("web_tour.tours").add("od19_iso_calibration_tour", {
             run: "click",
         },
         {
-            trigger: `.dropdown-menu .dropdown-header:text('${_t("Calibration")}')`,
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Equipment Calibration")}')`,
             content: markup(_t("Open the <b>Calibration</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("Calibration Records"),
+            trigger: navItem("Calibration Record"),
             content: markup(_t("Open <b>Calibration Records</b>.")),
             tooltipPosition: "bottom",
             run: "click",
