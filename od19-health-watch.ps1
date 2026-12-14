@@ -14,7 +14,7 @@
       - ทนต่อความล้มเหลวของตัวเอง: เขียน heartbeat ทุกครั้งที่รัน (dead-man switch)
       - กันสัญญาณซ้ำ (dedup) ด้วย fingerprint + ช่วงเวลา cooldown
 
-    การตรวจในรอบเดียว (7 อย่าง ตามสเปก P1)
+    การตรวจในรอบเดียว (8 อย่าง ตามสเปก P1)
       1. TCP/HTTP : http_port ตอบ HTTP 200 ที่ /web/login, longpolling, db_port, :80
       2. Service  : postgresql-x64-16, Nginx (:80)
       3. Scheduled Task : ผลรันล่าสุด + อายุการรันล่าสุดของงานหลัก (Auto Start / Backup / DDNS)
@@ -22,6 +22,8 @@
       5. ดิสก์     : เตือน < -DiskWarnGB, วิกฤต < -DiskCritGB
       6. Backup   : ล่าสุดเกิน -BackupWarnHours = เตือน, เกิน -BackupCritDays = วิกฤต
       7. Dead-man : เขียน heartbeat ของตัวเองทุกครั้งที่รัน
+      8. DB Sync  : เทียบฟิลด์ custom (od19_*) ใน ir_model_fields กับคอลัมน์จริงในทุก DB ที่ตรง dbfilter
+                   (จับเคส deploy โค้ดแต่ -u ขาดบาง DB → UndefinedColumn)
 
     ผลลัพธ์
       - logs\health\health-watch.log   : บันทึกการรันแบบอ่านง่าย
@@ -74,7 +76,7 @@ param(
 
 $ErrorActionPreference = 'Continue'
 $sep = '=' * 64
-$script:Version = '1.0.0'
+$script:Version = '1.1.0'
 $script:AgentId = 'trae-od19_monitor'
 
 $now      = Get-Date
@@ -353,6 +355,89 @@ if (Test-Path -LiteralPath $backupDir) {
     }
 } else {
     Add-Finding -Id 'backup:dir' -Level 'WARN' -Detail ("backup dir not found: {0}" -f $backupDir)
+}
+
+# ---------------------------------------------------------------- 8. DB Schema Sync (custom fields vs physical columns)
+#
+# จับ desync แบบที่เกิดขึ้นจริง: โค้ดโมดูลถูก deploy แต่ -u ไม่ได้รันในบาง DB
+# ทำให้ฟิลด์ที่ลงทะเบียนใน ir_model_fields ไม่มีคอลัมน์จริงในตาราง
+# (เช่น od19_last_mileage_odometer บน hr.employee ขาดใน odoo19_hist)
+#
+# เทคนิค: อ่าน dbfilter จาก odoo.conf, ดึงรายการ DB ที่ match,
+#         ต่อ PostgreSQL ด้วย psql (trust auth บน loopback),
+#         สอบถามฟิลด์ custom (ชื่อขึ้นต้นด้วย od19_) ที่ store=true
+#         แต่ไม่มีคอลัมน์ใน information_schema.columns
+#         อ่านอย่างเดียว (SELECT) ไม่แตะข้อมูลธุรกิจ
+
+if (-not $Quiet) { Write-Host "`n[8] DB Schema Sync (custom fields)" -ForegroundColor Yellow }
+
+$dbFilter = if ($conf['dbfilter']) { $conf['dbfilter'] } else { '^odoo19_' }
+$dbHost   = if ($conf['db_host'])   { $conf['db_host'] }   else { 'localhost' }
+$dbPort   = if ($conf['db_port'])   { [int]$conf['db_port'] } else { 5432 }
+$dbUser   = if ($conf['db_user'])   { $conf['db_user'] }   else { 'odoo' }
+
+$psqlCmd = Get-Command psql -ErrorAction SilentlyContinue
+if (-not $psqlCmd) {
+    Add-Finding -Id 'db:sync' -Level 'WARN' -Detail 'psql not found on PATH; skipped schema sync check'
+} else {
+    $allDbs = @()
+    try {
+        $allDbs = @(& $psqlCmd.Source -U $dbUser -h $dbHost -p $dbPort -d postgres `
+            -tAc "SELECT datname FROM pg_database WHERE datname NOT IN ('template0','template1','postgres') ORDER BY datname;" 2>$null)
+    } catch { }
+
+    $targetDbs = @($allDbs | Where-Object { $_ -and ($_ -match $dbFilter) })
+
+    # SQL: ค้นฟิลด์ custom ที่ store=true แต่ขาดคอลัมน์จริง
+    #   - ไม่รวม binary (เก็บใน ir_attachment ไม่ใช่คอลัมน์)
+    #   - ไม่รวม many2many/one2many (ไม่มีคอลัมน์ตรง)
+    #   - ไม่รวมโมเดล _unknown และตารางที่ไม่มีอยู่จริง
+    $schemaQuery = @"
+WITH stored AS (
+  SELECT f.model, f.name, replace(f.model,'.','_') AS tbl
+  FROM ir_model_fields f
+  WHERE f.store = true
+    AND f.ttype NOT IN ('binary','many2many','one2many')
+    AND f.model NOT IN ('_unknown','')
+    AND f.name LIKE 'od19_%'
+)
+SELECT s.model, s.name AS field, s.tbl
+FROM stored s
+WHERE EXISTS (SELECT 1 FROM information_schema.tables t WHERE t.table_schema='public' AND t.table_name = s.tbl)
+  AND NOT EXISTS (
+    SELECT 1 FROM information_schema.columns c
+    WHERE c.table_schema='public' AND c.table_name = s.tbl AND c.column_name = s.name
+  )
+ORDER BY s.model, s.name;
+"@
+
+    $totalMissing = 0
+    $driftDbs = New-Object System.Collections.Generic.List[string]
+    foreach ($db in $targetDbs) {
+        $out = & $psqlCmd.Source -U $dbUser -h $dbHost -p $dbPort -d $db -tAc $schemaQuery 2>&1
+        if ($LASTEXITCODE -ne 0) { continue }   # DB ไม่ใช่ Odoo (ไม่มี ir_model_fields) — ข้าม
+        $missing = @($out | Where-Object { $_ -is [string] -and $_.Trim() -ne '' })
+        if ($missing.Count -gt 0) {
+            $totalMissing += $missing.Count
+            $driftDbs.Add($db) | Out-Null
+            if (-not $Quiet) {
+                foreach ($m in ($missing | Select-Object -First 5)) {
+                    Write-Host ("      ! {0}: {1}" -f $db, $m) -ForegroundColor DarkRed
+                }
+                if ($missing.Count -gt 5) {
+                    Write-Host ("      ... and {0} more in {1}" -f ($missing.Count - 5), $db) -ForegroundColor DarkRed
+                }
+            }
+        }
+    }
+
+    if ($targetDbs.Count -eq 0) {
+        Add-Finding -Id 'db:sync' -Level 'WARN' -Detail ("no databases matched dbfilter '{0}'" -f $dbFilter)
+    } elseif ($totalMissing -gt 0) {
+        Add-Finding -Id 'db:sync' -Level 'CRIT' -Detail ("{0} missing column(s) for custom fields in: {1}" -f $totalMissing, ($driftDbs -join ', '))
+    } else {
+        Add-Finding -Id 'db:sync' -Level 'OK' -Detail ("all custom fields have columns ({0} DBs: {1})" -f $targetDbs.Count, ($targetDbs -join ', '))
+    }
 }
 
 # ---------------------------------------------------------------- simulate
