@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.10.0.final using JasperReports Library version 6.10.0-unknown  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="GeneralLedger" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="8f72a463-64e4-4b71-ab9c-a3e1e7e0679e">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="GeneralLedger" whenNoDataType="AllSectionsNoDetail" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="8f72a463-64e4-4b71-ab9c-a3e1e7e0679e">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Autoinfo_DB.xml"/>
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="0"/>
@@ -246,6 +246,7 @@ $V{T_bal}.add($F{debit}).subtract($F{credit})]]></variableExpression>
 		<groupHeader>
 			<band height="19">
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<printWhenExpression><![CDATA[$V{REPORT_COUNT}.intValue() > 0]]></printWhenExpression>
 				<frame>
 					<reportElement x="0" y="0" width="800" height="19" uuid="014b9ece-f4f3-4f1a-ae5c-680083ce5684">
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -285,6 +286,7 @@ $V{T_bal}.add($F{debit}).subtract($F{credit})]]></variableExpression>
 		<groupFooter>
 			<band height="20">
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<printWhenExpression><![CDATA[$V{REPORT_COUNT}.intValue() > 0]]></printWhenExpression>
 				<textField>
 					<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="453" y="0" width="76" height="20" backcolor="#FFFFFF" uuid="8acebcc1-17c0-4ffc-8c53-c4908b1d0c07">
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -375,6 +377,7 @@ $V{T_bal}.add($F{debit}).subtract($F{credit})]]></variableExpression>
 		<groupExpression><![CDATA[$F{account_code}]]></groupExpression>
 		<groupHeader>
 			<band height="22">
+				<printWhenExpression><![CDATA[$V{REPORT_COUNT}.intValue() > 0]]></printWhenExpression>
 				<componentElement>
 					<reportElement x="0" y="0" width="799" height="22" uuid="9a120309-3acd-4db9-a120-5061eb778cf9">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
@@ -537,7 +540,7 @@ $V{T_bal}.add($F{debit}).subtract($F{credit})]]></variableExpression>
 				</textElement>
 				<textFieldExpression><![CDATA["รายงานบัญชีแยกประเภท"]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="0" width="799" height="30" uuid="c22cec27-bf27-415a-bd30-a0406d381862">
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
@@ -1035,6 +1038,15 @@ $V{T_bal}.add($F{debit}).subtract($F{credit})]]></variableExpression>
 	<summary>
 		<band height="55">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<staticText>
+				<reportElement x="0" y="5" width="800" height="25" uuid="a1f4c9d2-7b3e-4c58-9d21-6f0a8e2b4c71">
+					<printWhenExpression><![CDATA[$V{REPORT_COUNT}.intValue() == 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="TH Sarabun New" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ไม่พบข้อมูลที่ตรงกับเงื่อนไขที่เลือก]]></text>
+			</staticText>
 		</band>
 	</summary>
 </jasperReport>

@@ -37,7 +37,9 @@ class GeneralLedgerReport(models.TransientModel):
     )
 
     p_From_Date = fields.Date(
-        string="From Date", required=True, default=fields.Date.context_today
+        string="From Date",
+        required=True,
+        default=lambda self: self._default_from_date(),
     )
     p_To_Date = fields.Date(
         string="To Date", required=True, default=fields.Date.context_today
@@ -82,6 +84,18 @@ class GeneralLedgerReport(models.TransientModel):
         relation="od19_general_ledger_report_analytic_rel",
         string="Analytic Accounts",
     )
+
+    def _default_from_date(self):
+        """Default the "From Date" to the start of the current fiscal year.
+
+        Both dates used to default to today, so opening the wizard on a day
+        without entries produced an empty dataset (a blank report).  Starting
+        at the fiscal-year opener gives a range that normally contains the
+        period's movements.
+        """
+        today = fields.Date.context_today(self)
+        company = self.company_id or self.env.company
+        return company.compute_fiscalyear_dates(today)["date_from"]
 
     def get_locale(self):
         return self.locale
