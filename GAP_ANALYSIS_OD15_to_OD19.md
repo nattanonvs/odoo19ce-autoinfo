@@ -575,12 +575,12 @@
 
 **Workcondition:** ใช้ได้กับ vendor bill ที่มีการจ่ายเงินแล้ว
 
-**OD19 Coverage:** ❌ ไม่มี
+**OD19 Coverage:** ✅ มีแล้ว (อัปเดต 2026-12-15)
 
 **Gaps:**
 | ฟีเจอร์ | สถานะ | ข้อเสนอใน OD19 |
 |---------|--------|----------------|
-| payment_number computed field บน vendor bill | ❌ | เพิ่ม compute field `od19_payment_number` บน account.move ที่ดึง name ของ account.payment ที่ผูกกับ invoice ผ่าน reconciliation |
+| payment_number computed field บน vendor bill | ✅ | มีแล้ว: compute field `od19_payment_number` บน `account.move` ดึง name ของ `account.payment` / ใบลดหนี้ที่ผูกกับบิลผ่าน reconciliation (`matched_payment_ids`, `line_ids.full_reconcile_id`) แสดงทั้งบน**ฟอร์ม** และเพิ่มเป็นคอลัมน์ **"Payment Number"** บน**ลิสต์ Bills** ทุกวันนี้ (view `account.invoice.list.od19.payment.number` ใน `od19_accounting_features/views/account_move_views.xml`) |
 
 ---
 
@@ -612,6 +612,35 @@
 **OD19 Coverage:** ❌ ไม่มี (แต่ OD19 อาจไม่มีปัญหาเดียวกันเพราะโครงสร้างต่างกัน)
 
 **Gaps:** ไม่จำเป็นต้องนำไปใช้ใน OD19 ถ้าไม่มีปัญหาเดียวกัน
+
+---
+
+### 3.9 จุดต่างเชิงระบบ — รูปแบบการแสดงวันที่ (Date display format)
+
+**บริบท:** ผู้ใช้รายงานว่าหน้าจอ **บัญชี (Accounting)** ของ OD15 แสดงวันที่เป็น **วัน/เดือน/ปี (dd/mm/yyyy)**
+ครบทุกหน้าจอ (เช่น ลิสต์ Bills/Invoices, ฟิลด์ `invoice_date`, `invoice_date_due`, `date`) แต่ OD19 แสดงเป็น **เดือน/วัน/ปี (mm/dd/yyyy)**
+
+**สาเหตุที่แท้จริง:** ไม่ใช่ความต่างระดับโค้ดหรือ view แต่เป็น **ค่า locale ของภาษา** —
+รูปแบบวันที่ทั้ง backend มาจากฟิลด์ `res.lang.date_format` ของภาษาที่ผู้ใช้รันอยู่ (`en_US`)
+
+| ประเด็น | OD15 (ฐานเดิม) | OD19 (ค่าเริ่มต้น) |
+|---------|----------------|--------------------|
+| ภาษาที่ผู้ใช้ภายในใช้ | `en_US` | `en_US` |
+| `res.lang.date_format` | `%m/%d/%Y` (ถูกแก้ไว้) | `%m/%d/%Y` (ค่า default ของ Odoo) |
+| การแสดงผลจริง | dd/mm/yyyy (จากการตั้งค่า locale) | mm/dd/yyyy |
+
+> ⚠️ ข้อสังเกต: ค่า `%m/%d/%Y` ของ `en_US` เป็นค่า default เท่ากันทั้งสองเวอร์ชัน ดังนั้น "ความต่าง" ที่เห็น
+> เกิดจาก **การตั้งค่า locale ในฐานข้อมูล OD15 ที่ถูกปรับไว้** ไม่ใช่โค้ด — การย้ายระบบจึงต้องพกค่านี้ไปด้วย
+
+**OD19 Coverage:** ✅ แก้แล้ว (2026-12-15)
+
+**การแก้ใน OD19:**
+| งาน | รายละเอียด |
+|-----|-----------|
+| บังคับค่า locale กลาง | โมดูล `od19_ui_defaults` เพิ่ม `models/res_lang.py` method `_od19_apply_date_format()` ที่ตั้ง `res.lang.date_format = '%d/%m/%Y'` ให้ภาษากลาง (`en_US`) |
+| ทำไมต้องใช้ `<function>` | record `res.lang` ถูกสร้างตอนสร้างฐานข้อมูล ไม่มี external id จึง override ด้วย data record ไม่ได้ — ต้องเรียกผ่าน `<function model="res.lang" name="_od19_apply_date_format"/>` ใน `data/ui_defaults.xml` (idempotent, re-apply ทุก install/upgrade) |
+
+**ผลลัพธ์:** ทุกโมดูล (บัญชี, การขาย, การซื้อ, โครงการ ฯลฯ) แสดงวันที่เป็น **วัน/เดือน/ปี** ตรงกับฐานข้อมูล OD15 เดิม
 
 ---
 
