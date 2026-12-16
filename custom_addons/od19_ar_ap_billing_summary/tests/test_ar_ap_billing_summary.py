@@ -1,7 +1,8 @@
 from odoo import fields
-from odoo.tests.common import TransactionCase
+from odoo.tests.common import TransactionCase, new_test_user, tagged
 
 
+@tagged("post_install", "-at_install")
 class TestArApBillingSummary(TransactionCase):
     @classmethod
     def setUpClass(cls):
@@ -9,6 +10,30 @@ class TestArApBillingSummary(TransactionCase):
         cls.Summary = cls.env["od19.ar.ap.billing.summary"]
         cls.customer = cls.env["res.partner"].create({"name": "AR/AP Test Customer"})
         cls.vendor = cls.env["res.partner"].create({"name": "AR/AP Test Vendor"})
+        # Fixtures for the department / job type breakdowns.
+        cls.project_department = cls.env["hr.department"].create(
+            {"name": "AR/AP Project Dept"}
+        )
+        cls.sales_department = cls.env["hr.department"].create(
+            {"name": "AR/AP Sales Dept"}
+        )
+        # A dedicated salesperson with exactly one employee, so the
+        # "no project -> salesperson's department" fallback is deterministic
+        # and does not pick up whatever demo employee is on the admin user.
+        cls.sales_user = new_test_user(
+            cls.env, login="od19_ar_ap_billing_sales"
+        )
+        cls.env["hr.employee"].create({
+            "name": "AR/AP Salesperson",
+            "user_id": cls.sales_user.id,
+            "department_id": cls.sales_department.id,
+        })
+        cls.customer_project = cls.env["project.project"].create({
+            "name": "AR/AP Test Project",
+            "job_no": "JBT26-0001",
+            "od19_department_id": cls.project_department.id,
+            "od19_project_type": "job",
+        })
         cls.sale_product = cls.env["product.product"].create({
             "name": "AR/AP Test Service",
             "type": "service",
@@ -24,15 +49,17 @@ class TestArApBillingSummary(TransactionCase):
         # confirmed PO would show nothing to bill until goods are received.
         cls.purchase_product.purchase_method = "purchase"
 
-    def _create_confirmed_sale(self):
-        order = self.env["sale.order"].create({
+    def _create_confirmed_sale(self, **overrides):
+        values = {
             "partner_id": self.customer.id,
             "order_line": [(0, 0, {
                 "product_id": self.sale_product.id,
                 "product_uom_qty": 2.0,
                 "price_unit": 100.0,
             })],
-        })
+        }
+        values.update(overrides)
+        order = self.env["sale.order"].create(values)
         order.action_confirm()
         return order
 
@@ -45,6 +72,11 @@ class TestArApBillingSummary(TransactionCase):
                 "price_unit": 50.0,
             })],
         })
+        # ``button_confirm`` is gated by the procurement approval flow
+        # (od19_purchase_procurement_core): a purchase order must be approved
+        # before it can be confirmed.
+        order.action_od19_submit_for_approval()
+        order.action_od19_approve()
         order.button_confirm()
         return order
 
@@ -165,6 +197,12 @@ class TestArApBillingSummary(TransactionCase):
         ], limit=1)
         self.assertTrue(bill, "The purchase order should have generated a vendor bill")
         bill.invoice_date = fields.Date.today()
+        # The Thai purchase-tax localization (l10n_th_account_tax) requires a
+        # tax invoice number and date on vendor bills before posting.
+        bill.tax_invoice_ids.write({
+            "tax_invoice_number": "TEST-TINV-001",
+            "tax_invoice_date": bill.invoice_date,
+        })
         bill.action_post()
         bill.invalidate_recordset()
         total = bill.amount_total
@@ -178,3 +216,76 @@ class TestArApBillingSummary(TransactionCase):
         self.assertEqual(len(row), 1)
         self.assertAlmostEqual(row.amount_paid, total / 2.0, places=2)
         self.assertAlmostEqual(row.amount_unpaid, total / 2.0, places=2)
+
+    def test_department_and_job_type_from_project(self):
+        order = self._create_confirmed_sale(
+            od19_project_id=self.customer_project.id
+        )
+        row = self.Summary.search([
+            ("document_type", "=", "sale"),
+            ("order_id", "=", order.id),
+        ])
+        self.assertEqual(len(row), 1)
+        self.assertEqual(row.department_id, self.project_department)
+        self.assertEqual(row.project_type, "job")
+        self.assertEqual(row.job_no, "JBT26-0001")
+        self.assertEqual(row.job_type_code, "JBT")
+
+    def test_department_falls_back_to_salesperson(self):
+        order = self._create_confirmed_sale(user_id=self.sales_user.id)
+        row = self.Summary.search([
+            ("document_type", "=", "sale"),
+            ("order_id", "=", order.id),
+        ])
+        self.assertEqual(len(row), 1)
+        self.assertEqual(row.department_id, self.sales_department)
+        self.assertFalse(row.project_type)
+        self.assertFalse(row.job_type_code)
+
+    def test_wizard_generates_department_lines(self):
+        order = self._create_confirmed_sale(
+            od19_project_id=self.customer_project.id
+        )
+        wizard = self.env["od19.ar.ap.billing.summary.wizard"].create({
+            "document_type": "sale",
+            "granularity": "department",
+            "department_ids": [(6, 0, [self.project_department.id])],
+        })
+        wizard.action_generate()
+        self.assertTrue(wizard.line_ids)
+        line = wizard.line_ids[0]
+        self.assertIn(self.project_department.name, line.group_label)
+        self.assertEqual(line.document_count, 1)
+        self.assertAlmostEqual(line.amount_to_invoice, 200.0, places=2)
+
+    def test_wizard_generates_job_type_lines(self):
+        self._create_confirmed_sale(od19_project_id=self.customer_project.id)
+        wizard = self.env["od19.ar.ap.billing.summary.wizard"].create({
+            "document_type": "sale",
+            "granularity": "job_type",
+            "job_type_code": "JBT",
+        })
+        wizard.action_generate()
+        self.assertTrue(wizard.line_ids)
+        self.assertTrue(
+            all("JBT" in line.group_label for line in wizard.line_ids)
+        )
+
+    def test_export_xlsx_creates_attachment(self):
+        self._create_confirmed_sale(
+            od19_project_id=self.customer_project.id
+        )
+        wizard = self.env["od19.ar.ap.billing.summary.wizard"].create({
+            "document_type": "sale",
+            "granularity": "department",
+            "department_ids": [(6, 0, [self.project_department.id])],
+        })
+        action = wizard.action_export_xlsx()
+        self.assertEqual(action["type"], "ir.actions.act_url")
+        attachment = self.env["ir.attachment"].search([
+            ("res_model", "=", "od19.ar.ap.billing.summary.wizard"),
+            ("res_id", "=", wizard.id),
+        ], limit=1)
+        self.assertTrue(attachment)
+        self.assertTrue(attachment.name.endswith(".xlsx"))
+        self.assertTrue(attachment.datas)

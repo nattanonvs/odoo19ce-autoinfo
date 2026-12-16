@@ -1,6 +1,6 @@
 {
     "name": "OD19 AR / AP Billing Summary",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "author": "TRAE",
     "summary": "Compare billable sale and purchase amounts in one place",
     "depends": [
@@ -8,6 +8,9 @@
         "purchase",
         "account",
         "od19_dashboard",
+        # Provides sale.order.od19_project_id and (transitively) the project
+        # department / job number / project type used by the summary view.
+        "od19_sales_project_context",
     ],
     "data": [
         "security/ir.model.access.csv",

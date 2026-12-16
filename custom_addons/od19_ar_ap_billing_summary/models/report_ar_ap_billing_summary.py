@@ -14,7 +14,10 @@ class ReportArApBillingSummary(models.Model):
     * ``amount_unpaid``    - gross amount still due on the linked invoices
 
     The model is a SQL view; group by ``partner_id`` or ``date_order`` to get
-    the partner and period roll-ups without a second query.
+    the partner and period roll-ups without a second query. Sales rows also
+    carry the linked customer project's ``department_id``, ``project_type``,
+    ``job_no`` and ``job_type_code`` (e.g. JB / SB / PMT); when an order has no
+    project the department falls back to the salesperson's own department.
 
     The billing zone (``amount_total`` / ``amount_invoiced`` /
     ``amount_to_invoice``) is untaxed so sales and purchases are comparable.
@@ -43,6 +46,25 @@ class ReportArApBillingSummary(models.Model):
     date_order = fields.Date(string="Order Date", readonly=True)
     state = fields.Char(string="Status", readonly=True)
     invoice_status = fields.Char(string="Billing Status", readonly=True)
+    department_id = fields.Many2one(
+        "hr.department", string="Department", readonly=True,
+    )
+    project_type = fields.Selection(
+        [
+            ("job", "Job"),
+            ("pm", "Preventive Maintenance"),
+            ("service", "Service"),
+            ("sale", "Sales"),
+        ],
+        string="Project Type",
+        readonly=True,
+    )
+    job_no = fields.Char(string="Job Number", readonly=True)
+    job_type_code = fields.Char(
+        string="Job Type",
+        readonly=True,
+        help="Leading code of the job number, e.g. JB / SB / PMT.",
+    )
     amount_total = fields.Float(
         string="Order Total", readonly=True, aggregator="sum",
     )
@@ -171,18 +193,43 @@ class ReportArApBillingSummary(models.Model):
                     so.date_order::date AS date_order,
                     so.state AS state,
                     so.invoice_status AS invoice_status,
+                    COALESCE(
+                        pp.od19_department_id,
+                        sales_dept.department_id
+                    ) AS department_id,
+                    pp.od19_project_type AS project_type,
+                    pp.job_no AS job_no,
+                    substring(pp.job_no from '^[A-Za-z]+') AS job_type_code,
                     COALESCE(SUM(sol.price_subtotal), 0.0) AS amount_total,
                     COALESCE(SUM(sol.untaxed_amount_invoiced), 0.0) AS amount_invoiced,
                     COALESCE(SUM(sol.untaxed_amount_to_invoice), 0.0) AS amount_to_invoice,
                     COALESCE(MAX(sale_bill_alloc.amount_paid), 0.0) AS amount_paid,
                     COALESCE(MAX(sale_bill_alloc.amount_unpaid), 0.0) AS amount_unpaid
                 FROM sale_order so
+                LEFT JOIN project_project pp ON pp.id = so.od19_project_id
+                LEFT JOIN LATERAL (
+                    -- Fallback owning department: the salesperson's employee
+                    -- department. Odoo 19 keeps it on the employee's current
+                    -- hr.version, not on hr_employee directly.
+                    SELECT v.department_id AS department_id
+                    FROM hr_employee e
+                    JOIN hr_version v ON v.id = e.current_version_id
+                    WHERE e.user_id = so.user_id
+                        AND v.department_id IS NOT NULL
+                    ORDER BY e.id
+                    LIMIT 1
+                ) sales_dept ON TRUE
                 LEFT JOIN sale_order_line sol
                     ON sol.order_id = so.id
                     AND sol.display_type IS NULL
                 LEFT JOIN sale_bill_alloc ON sale_bill_alloc.order_id = so.id
                 WHERE so.state IN ('sale', 'done')
-                GROUP BY so.id
+                GROUP BY
+                    so.id,
+                    pp.od19_department_id,
+                    pp.od19_project_type,
+                    pp.job_no,
+                    sales_dept.department_id
 
                 UNION ALL
 
@@ -197,6 +244,10 @@ class ReportArApBillingSummary(models.Model):
                     po.date_order::date AS date_order,
                     po.state AS state,
                     po.invoice_status AS invoice_status,
+                    NULL::integer AS department_id,
+                    NULL::varchar AS project_type,
+                    NULL::varchar AS job_no,
+                    NULL::varchar AS job_type_code,
                     COALESCE(SUM(pol.price_subtotal), 0.0) AS amount_total,
                     COALESCE(SUM(
                         CASE

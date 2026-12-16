@@ -11,15 +11,18 @@
                         <field name="date_from"/>
                         <field name="date_to"/>
                         <field name="document_type"/>
+                        <field name="department_ids" widget="many2many_tags"/>
                     </group>
                     <group>
                         <field name="granularity"/>
+                        <field name="job_type_code"/>
                         <field name="company_ids" widget="many2many_tags"/>
                         <field name="partner_ids" widget="many2many_tags"/>
                     </group>
                 </group>
                 <footer>
                     <button name="action_generate" string="Generate" type="object" class="btn-primary"/>
+                    <button name="action_export_xlsx" string="Export Excel" type="object" class="btn-secondary"/>
                     <button string="Close" class="btn-secondary" special="cancel"/>
                 </footer>
                 <field name="line_ids" readonly="1">
