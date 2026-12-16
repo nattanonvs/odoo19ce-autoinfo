@@ -1,6 +1,6 @@
 {
     "name": "Asset Loan Management",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Internal Operations",
     "summary": "Tool/equipment loan management on top of maintenance + assets",
     "description": """
@@ -21,6 +21,7 @@ Manage internal tool/equipment loans:
         "account_asset_management",
         "od19_notification_multi_channel",
         "od19_asset_registry",
+        "od19_validation",
     ],
     "data": [
         "security/asset_loan_security.xml",
