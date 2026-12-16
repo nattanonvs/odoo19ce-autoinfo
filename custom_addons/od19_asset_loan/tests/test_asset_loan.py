@@ -65,6 +65,39 @@ class TestAssetLoan(TransactionCase):
         with self.assertRaises(UserError):
             loan.action_confirm()
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side, actionable messages)
+    # ------------------------------------------------------------------
+    def test_confirm_without_lines_message_is_actionable(self):
+        loan = self.Loan.create(
+            {
+                "borrower_id": self.partner.id,
+                "loan_date": fields.Date.today(),
+            }
+        )
+        with self.assertRaises(UserError) as ctx:
+            loan.action_confirm()
+        message = str(ctx.exception)
+        self.assertIn("Cannot confirm this asset loan", message)
+        self.assertIn("Loan Lines", message)
+        self.assertIn("equipment", message)
+
+    def test_confirm_when_not_draft_reports_current_state(self):
+        loan = self._create_loan()
+        loan.action_confirm()
+        with self.assertRaises(UserError) as ctx:
+            loan.action_confirm()
+        self.assertIn("'borrowed'", str(ctx.exception))
+
+    def test_double_borrow_message_is_actionable(self):
+        loan1 = self._create_loan()
+        loan1.action_confirm()
+        with self.assertRaises(UserError) as ctx:
+            self._create_loan()
+        message = str(ctx.exception)
+        self.assertIn("already on loan", message)
+        self.assertIn("Return it first", message)
+
     def test_confirm_sets_borrowed(self):
         loan = self._create_loan()
         loan.action_confirm()
