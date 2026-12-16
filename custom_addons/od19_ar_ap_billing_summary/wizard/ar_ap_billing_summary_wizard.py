@@ -45,7 +45,7 @@ class ArApBillingSummaryWizard(models.TransientModel):
     department_ids = fields.Many2many("hr.department", string="Departments")
     job_type_code = fields.Char(
         string="Job Type",
-        help="Filter to a single job number code, e.g. JB / SB / PMT.",
+        help="Filter to a single job number code, e.g. JB, SB or PMT.",
     )
     line_ids = fields.One2many(
         "od19.ar.ap.billing.summary.wizard.line",

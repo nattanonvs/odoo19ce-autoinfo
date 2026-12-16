@@ -63,7 +63,7 @@ class ReportArApBillingSummary(models.Model):
     job_type_code = fields.Char(
         string="Job Type",
         readonly=True,
-        help="Leading code of the job number, e.g. JB / SB / PMT.",
+        help="Leading code of the job number, e.g. JB, SB or PMT.",
     )
     amount_total = fields.Float(
         string="Order Total", readonly=True, aggregator="sum",

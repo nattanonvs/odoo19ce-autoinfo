@@ -14,8 +14,8 @@ class AccountMove(models.Model):
     od19_counted_in_order_settlement = fields.Boolean(
         string="Counted",
         compute="_compute_od19_counted_in_order_settlement",
-        help="Posted documents are counted in the order's Collected / "
-        "Outstanding figures. Draft and cancelled ones are not.",
+        help="Posted documents are counted in the order's collected and "
+        "outstanding figures. Draft and cancelled ones are not.",
     )
 
     @api.depends("state")
