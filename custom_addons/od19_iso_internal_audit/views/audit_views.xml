@@ -6,7 +6,7 @@
         <field name="name">od19.iso.audit.program.tree</field>
         <field name="model">od19.iso.audit.program</field>
         <field name="arch" type="xml">
-            <list string="แผนการตรวจสอบประจำปี">
+            <list string="Annual Audit Plan">
                 <field name="name"/>
                 <field name="year"/>
                 <field name="state"/>
@@ -19,10 +19,10 @@
         <field name="name">od19.iso.audit.program.form</field>
         <field name="model">od19.iso.audit.program</field>
         <field name="arch" type="xml">
-            <form string="แผนการตรวจสอบประจำปี">
+            <form string="Annual Audit Plan">
                 <header>
-                    <button name="action_approve" type="object" string="อนุมัติ" class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_close" type="object" string="ปิด" invisible="state != 'approved'"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_close" type="object" string="Close" invisible="state != 'approved'"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -41,7 +41,7 @@
                         <field name="scope" colspan="2"/>
                     </group>
                     <notebook>
-                        <page string="การตรวจสอบ">
+                        <page string="Review">
                             <field name="audit_ids">
                                 <list>
                                     <field name="name"/>
@@ -52,7 +52,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="หมายเหตุ">
+                        <page string="Note">
                             <field name="note"/>
                         </page>
                     </notebook>
@@ -73,7 +73,7 @@
         <field name="name">od19.iso.audit.tree</field>
         <field name="model">od19.iso.audit</field>
         <field name="arch" type="xml">
-            <list string="การตรวจสอบภายใน">
+            <list string="Internal Audit">
                 <field name="name"/>
                 <field name="title"/>
                 <field name="audit_type"/>
@@ -90,15 +90,15 @@
         <field name="name">od19.iso.audit.form</field>
         <field name="model">od19.iso.audit</field>
         <field name="arch" type="xml">
-            <form string="การตรวจสอบภายใน">
+            <form string="Internal Audit">
                 <header>
-                    <button name="action_plan" type="object" string="วางแผน" invisible="state != 'draft'"/>
-                    <button name="action_start" type="object" string="เริ่มตรวจสอบ" invisible="state != 'planned'"/>
-                    <button name="action_report" type="object" string="รายงานผล" invisible="state != 'in_progress'"/>
-                    <button name="action_follow_up" type="object" string="ติดตามผล" invisible="state not in ('report','follow_up')"/>
-                    <button name="action_close" type="object" string="ปิดการตรวจสอบ" class="btn-primary" invisible="state not in ('report','follow_up')"/>
-                    <button name="action_cancel" type="object" string="ยกเลิก" invisible="state in ('closed','cancel')"/>
-                    <button name="action_reset_to_draft" type="object" string="กลับเป็นร่าง" invisible="state not in ('cancel','planned')"/>
+                    <button name="action_plan" type="object" string="Plan" invisible="state != 'draft'"/>
+                    <button name="action_start" type="object" string="Start Review" invisible="state != 'planned'"/>
+                    <button name="action_report" type="object" string="Result Report" invisible="state != 'in_progress'"/>
+                    <button name="action_follow_up" type="object" string="Follow-Up" invisible="state not in ('report','follow_up')"/>
+                    <button name="action_close" type="object" string="Close Review" class="btn-primary" invisible="state not in ('report','follow_up')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('closed','cancel')"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state not in ('cancel','planned')"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -127,7 +127,7 @@
                         <field name="conclusion"/>
                     </group>
                     <notebook>
-                        <page string="ผลการตรวจสอบ (Findings)">
+                        <page string="Audit Findings">
                             <field name="finding_ids">
                                 <list>
                                     <field name="name"/>
@@ -139,7 +139,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="สรุปผล">
+                        <page string="Summary">
                             <field name="summary"/>
                             <field name="report_date"/>
                             <field name="follow_up_date"/>
@@ -163,7 +163,7 @@
         <field name="name">od19.iso.audit.finding.tree</field>
         <field name="model">od19.iso.audit.finding</field>
         <field name="arch" type="xml">
-            <list string="ผลการตรวจสอบ">
+            <list string="Audit Finding">
                 <field name="name"/>
                 <field name="audit_id"/>
                 <field name="severity"/>
@@ -179,12 +179,12 @@
         <field name="name">od19.iso.audit.finding.form</field>
         <field name="model">od19.iso.audit.finding</field>
         <field name="arch" type="xml">
-            <form string="ผลการตรวจสอบ">
+            <form string="Audit Finding">
                 <header>
-                    <button name="action_in_progress" type="object" string="กำลังแก้ไข" invisible="status != 'open'"/>
-                    <button name="action_verify" type="object" string="ตรวจสอบ" invisible="status != 'in_progress'"/>
-                    <button name="action_close" type="object" string="ปิด" invisible="status != 'verified'"/>
-                    <button name="action_open" type="object" string="เปิดใหม่" invisible="status == 'open'"/>
+                    <button name="action_in_progress" type="object" string="In Progress" invisible="status != 'open'"/>
+                    <button name="action_verify" type="object" string="Check" invisible="status != 'in_progress'"/>
+                    <button name="action_close" type="object" string="Close" invisible="status != 'verified'"/>
+                    <button name="action_open" type="object" string="Reopen" invisible="status == 'open'"/>
                     <field name="status" widget="statusbar"/>
                 </header>
                 <sheet>

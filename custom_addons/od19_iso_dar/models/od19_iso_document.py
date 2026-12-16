@@ -9,10 +9,10 @@ class IsoDocument(models.Model):
     _inherit = "od19.iso.document"
 
     dar_ids = fields.One2many(
-        "od19.iso.dar", "document_id", string="ใบคำขอ DAR"
+        "od19.iso.dar", "document_id", string="DAR Request"
     )
     dar_count = fields.Integer(
-        string="จำนวนใบ DAR", compute="_compute_dar_count"
+        string="Number of DAR Forms", compute="_compute_dar_count"
     )
 
     @api.depends("dar_ids")

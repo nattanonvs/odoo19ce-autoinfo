@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        กลุ่มสิทธิของ Service Center (ASC permission catalog)
+
+        ใช้ 2 หน้าที่:
+          1) กั้น *เมนู* ของแต่ละแผนก (ir.ui.menu.group_ids ← od19.sc.template.menu_group_ids)
+          2) เป็น "ตัวเลือก" ในแท็บ สิทธิ ของ Service Designer (อนาคต)
+
+        การกำหนดสมาชิก:
+          * Administrator (base.group_system) ได้ทุกกลุ่มอัตโนมัติ (implied_ids ด้านล่าง)
+          * ผู้ใช้ทั่วไป: กำหนดอัตโนมัติจากแผนกของพนักงาน ผ่าน
+            res.users._od19_sync_sc_permission_groups() (จับคู่ชื่อ/รหัสแผนก)
+            และซ่อมแซมด้วย cron รายวัน
+
+        หมายเหตุ: กั้น "ข้อมูล" (record) ใช้กลุ่มกลาง group_od19_department_scope
+        (= "Department Only") ในชั้น od19_security_roles ไม่ใช่กลุ่มในไฟล์นี้
+    -->
+
+    <!-- ===== แผนกที่มีอยู่จริง ===== -->
+    <record id="group_od19_sc_ta" model="res.groups">
+        <field name="name">TA — Terminal Automation</field>
+        <field name="privilege_id" ref="res_groups_privilege_sc"/>
+        <field name="comment">เข้าถึงพื้นที่งานของแผนก TA (Terminal Automation)</field>
+    </record>
+
+    <record id="group_od19_sc_fin_acc" model="res.groups">
+        <field name="name">Financial and Accounting</field>
+        <field name="privilege_id" ref="res_groups_privilege_sc"/>
+        <field name="comment">เข้าถึงพื้นที่งานของ HR และ Finance (การเงินและบัญชี)</field>
+    </record>
+
+    <record id="group_od19_sc_iso_user" model="res.groups">
+        <field name="name">ISO User</field>
+        <field name="privilege_id" ref="res_groups_privilege_sc"/>
+        <field name="comment">ใช้งานพื้นที่ ISO (อ่าน/ใช้งานระบบ ISO)</field>
+    </record>
+
+    <record id="group_od19_sc_iso_manager" model="res.groups">
+        <field name="name">ISO Manager</field>
+        <field name="privilege_id" ref="res_groups_privilege_sc"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_od19_sc_iso_user'))]"/>
+        <field name="comment">จัดการพื้นที่ ISO (เพิ่มจาก ISO User)</field>
+    </record>
+
+    <record id="group_od19_sc_sd" model="res.groups">
+        <field name="name">SD — Service Desk</field>
+        <field name="privilege_id" ref="res_groups_privilege_sc"/>
+        <field name="comment">เข้าถึงพื้นที่งาน SD (Service Desk) — ยังคงกติกาความเป็นส่วนตัวของ Helpdesk</field>
+    </record>
+
+    <record id="group_od19_sc_service" model="res.groups">
+        <field name="name">Service</field>
+        <field name="privilege_id" ref="res_groups_privilege_sc"/>
+        <field name="comment">เข้าถึงพื้นที่งาน Service (ตามแผนกเจ้าของ content)</field>
+    </record>
+
+    <!-- ===== จองไว้สำหรับอนาคต ===== -->
+    <record id="group_od19_sc_ba" model="res.groups">
+        <field name="name">BA — Business Analysis</field>
+        <field name="privilege_id" ref="res_groups_privilege_sc"/>
+        <field name="comment">จองไว้สำหรับอนาคต (Business Analysis)</field>
+    </record>
+
+    <record id="group_od19_sc_ia" model="res.groups">
+        <field name="name">IA — Internal Audit</field>
+        <field name="privilege_id" ref="res_groups_privilege_sc"/>
+        <field name="comment">จองไว้สำหรับอนาคต (Internal Audit)</field>
+    </record>
+
+    <record id="group_od19_sc_des" model="res.groups">
+        <field name="name">DES — Design</field>
+        <field name="privilege_id" ref="res_groups_privilege_sc"/>
+        <field name="comment">จองไว้สำหรับอนาคต (Design)</field>
+    </record>
+
+    <!-- ===== Administrator ได้ทุกกลุ่ม SC อัตโนมัติ ===== -->
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[
+            Command.link(ref('group_od19_sc_ta')),
+            Command.link(ref('group_od19_sc_fin_acc')),
+            Command.link(ref('group_od19_sc_iso_manager')),
+            Command.link(ref('group_od19_sc_sd')),
+            Command.link(ref('group_od19_sc_service')),
+            Command.link(ref('group_od19_sc_ba')),
+            Command.link(ref('group_od19_sc_ia')),
+            Command.link(ref('group_od19_sc_des')),
+        ]"/>
+    </record>
+</odoo>

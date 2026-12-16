@@ -44,6 +44,14 @@ class ProjectProject(models.Model):
         string="Contractors",
         domain="[('od19_is_contractor', '=', True)]",
     )
+    od19_analytic_link_id = fields.Many2one(
+        "account.analytic.account",
+        string="Analytic Account",
+        related="account_id",
+        readonly=True,
+        help="Read-only copy of the project analytic account, rendered as a "
+             "clickable link under the project name on the form.",
+    )
 
     _job_no_unique = models.Constraint(
         "unique(job_no)",
@@ -51,17 +59,24 @@ class ProjectProject(models.Model):
     )
 
     @api.depends("job_no", "name")
+    @api.depends_context("od19_project_name_only")
     def _compute_display_name(self):
-        """Render every project reference as '(Job No) Project Name'.
+        """Render a project reference as '(Job No) Project Name'.
 
         The web client renders and searches relational fields through
         display_name, so overriding it here updates every many2one dropdown
         that links to project.project (sale, purchase, analytic, delivery,
         ...) at once. Combined with ``_rec_names_search`` it also lets users
         find a project by its job number, not only by its name.
+
+        A field can opt into a name-only rendering by carrying the
+        ``od19_project_name_only`` context key (e.g. the sale order's
+        "Customer Project" field), so the readable name and the project
+        number can be shown in separate fields without duplicating the link.
         """
+        name_only = self.env.context.get("od19_project_name_only")
         for project in self:
-            if project.job_no:
+            if project.job_no and not name_only:
                 project.display_name = (
                     f"({project.job_no}) {project.name or ''}".rstrip()
                 )

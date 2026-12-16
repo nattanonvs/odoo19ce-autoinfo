@@ -17,14 +17,14 @@ class Od19ScPortalPage(models.Model):
     name = fields.Char(required=True, translate=True)
     template_id = fields.Many2one(
         "od19.sc.template", required=True, ondelete="restrict", index=True,
-        help="เทมเพลตที่ออกแบบไว้ใน Service Center (ให้หัวข้อและชุดดีไซน์)")
-    intro = fields.Html(help="คำอธิบายสั้น ๆ ที่แสดงเหนือการ์ดรายงาน")
+        help="Template designed in Service Center (provides the topic and design set)")
+    intro = fields.Html(help="Short description shown above the report card")
     sequence = fields.Integer(default=10)
     is_published = fields.Boolean(
-        default=True, help="เผยแพร่ให้ผู้ใช้พอร์ทัลเห็น")
+        default=True, help="Publish visible to portal users")
     group_ids = fields.Many2many(
         "res.groups", string="Visible to Groups",
-        help="ถ้าเว้นว่าง = ผู้ใช้พอร์ทัลทุกคนเห็นได้")
+        help="If blank = visible to all portal users")
     active = fields.Boolean(default=True)
 
     kpi_ids = fields.One2many("od19.sc.portal.kpi", "page_id", string="KPI Cards")

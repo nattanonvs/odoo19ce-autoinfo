@@ -8,9 +8,7 @@ class ResCompany(models.Model):
     _inherit = "res.company"
 
     enable_supplier_quality_block = fields.Boolean(
-        string="บล็อก PO จากผู้จำหน่ายที่ไม่ผ่านเกณฑ์",
+        string="Block PO from non-qualified vendors",
         default=True,
-        help="ถ้าเปิดใช้งาน ระบบจะไม่อนุญาตให้สร้าง PO "
-        "กับผู้จำหน่ายที่สถานะเป็น disqualified, suspended หรือ rejected "
-        "เว้นแต่ผู้จัดการจะยืนยัน override พร้อมเหตุผล",
+        help="If enabled, the system will not allow creating POs with vendors whose status is disqualified, suspended, or rejected unless the manager confirms an override with a reason",
     )

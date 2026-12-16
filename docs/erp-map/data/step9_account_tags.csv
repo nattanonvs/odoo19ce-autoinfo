@@ -1,0 +1,30 @@
+tag,applicability,n_accounts
+EBITDA / CAPEX (Fixed Asset Additions),accounts,9
+EBITDA / Exceptional Expense (Below EBITDA),accounts,4
+EBITDA / Exceptional Income (Below EBITDA),accounts,4
+EBITDA / Financial Debt,accounts,6
+EBITDA / Interest Expense,accounts,3
+EBITDA / Interest Income,accounts,1
+EBITDA / M&A Adj: Owner Salary,accounts,0
+EBITDA / M&A Adj: Personal Expenses,accounts,0
+EBITDA / M&A Adj: Related Rent,accounts,0
+EBITDA / Normalization Expense (Adjustments),accounts,0
+EBITDA / Normalization Income (Adjustments),accounts,0
+EBITDA / Taxes,accounts,1
+EBITDA / Working Capital,accounts,66
+Financing Activities,accounts,0
+Investing & Extraordinary Activities,accounts,0
+Operating Activities,accounts,0
+1. Sales amount,taxes,0
+10. Excess tax payment carried forward from last period,taxes,0
+2. Less sales subject to 0% tax rate,taxes,0
+3. Less exempted sales,taxes,0
+5. Output tax,taxes,0
+6. Purchase amount that is entitled to deduction of input tax from output tax in tax computation,taxes,0
+7. Input tax (according to invoice of purchase amount in 6.),taxes,0
+Income PND3,taxes,0
+Income PND53,taxes,0
+PND3,taxes,0
+PND53,taxes,0
+SUR3,taxes,0
+SUR53,taxes,0

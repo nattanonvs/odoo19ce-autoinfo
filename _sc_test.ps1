@@ -13,12 +13,32 @@ $Port    = 8091
 $Log     = Join-Path $Root '_sc_test_run.log'
 
 $addons = @(
-    'C:\odoo-dev\od19_sc\custom_addons',
     'C:\odoo-dev\odoo19\custom_addons',
     "$Root\addons",
     "$Root\odoo\addons",
+    'C:\odoo-dev\odoo19\third_party\oca\contract',
+    'C:\odoo-dev\odoo19\third_party\oca\account-financial-tools',
     'C:\odoo-dev\odoo19\third_party\oca\helpdesk',
-    'C:\odoo-dev\odoo19\third_party\oca\server-backend'
+    'C:\odoo-dev\odoo19\third_party\oca\server-backend',
+    'C:\odoo-dev\odoo19\third_party\oca\server-tools',
+    'C:\odoo-dev\odoo19\third_party\oca\server-ux',
+    'C:\odoo-dev\odoo19\third_party\oca\product-attribute',
+    'C:\odoo-dev\odoo19\third_party\oca\purchase-workflow',
+    'C:\odoo-dev\odoo19\third_party\oca\stock-logistics-request',
+    'C:\odoo-dev\odoo19\third_party\oca\reporting-engine',
+    'C:\odoo-dev\odoo19\third_party\oca\knowledge',
+    'C:\odoo-dev\odoo19\third_party\oca\website',
+    'C:\odoo-dev\odoo19\third_party\oca\currency',
+    'C:\odoo-dev\odoo19\third_party\oca\account-invoicing',
+    'C:\odoo-dev\odoo19\third_party\oca\account-financial-reporting',
+    'C:\odoo-dev\odoo19\third_party\oca\account-reconcile',
+    'C:\odoo-dev\odoo19\third_party\oca\account-analytic',
+    'C:\odoo-dev\odoo19\third_party\oca\mis-builder',
+    'C:\odoo-dev\odoo19\third_party\oca\tier-validation',
+    'C:\odoo-dev\odoo19\third_party\oca\sale-blanket',
+    'C:\odoo-dev\odoo19\third_party\oca\sale-workflow',
+    'C:\odoo-dev\odoo19\third_party\oca\l10n-thailand',
+    'C:\odoo-dev\odoo19\third_party\oca\server-env'
 ) -join ','
 
 $args = @(

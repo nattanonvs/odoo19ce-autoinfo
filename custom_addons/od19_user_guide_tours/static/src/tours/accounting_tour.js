@@ -81,9 +81,9 @@ registry.category("web_tour.tours").add("od19_accounting_tour", {
         },
         {
             // od19_accounting_payment_voucher_reports renames the core
-            // Vendors ▸ Payments menu to "รายการจ่ายทั้งหมด / All Payments",
+            // Vendors ▸ Payments menu to "All Payments",
             // so the strict-label navItem() must target that new label.
-            trigger: navItem("รายการจ่ายทั้งหมด / All Payments"),
+            trigger: navItem("All Payments"),
             content: markup(_t(
                 "Open <b>All Payments</b> to record vendor/customer payments with <b>Withholding Tax (WHT)</b>."
             )),
@@ -329,7 +329,7 @@ registry.category("web_tour.tours").add("od19_accounting_tour", {
             trigger: ".dropdown-menu .dropdown-item:contains('NPAE Financial Statement')",
             content: markup(_t(
                 "At the end of the year, file the <b>NPAE financial statement</b> " +
-                "(งบการเงินตามแบบ NPAE) with the Revenue Department."
+                "with the Revenue Department."
             )),
             tooltipPosition: "bottom",
             run: "click",

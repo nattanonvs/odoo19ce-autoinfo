@@ -1,20 +1,21 @@
 from odoo.exceptions import ValidationError
-from odoo.tests.common import TransactionCase, tagged
+from odoo.tests import tagged
+
+from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 
 @tagged("post_install", "-at_install")
-class TestBillingRequestGuards(TransactionCase):
+class TestBillingRequestGuards(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.customer = cls.env["res.partner"].create({"name": "BR Customer"})
+        cls.customer = cls.partner_a
+        cls.product = cls.product_a
         # ``service`` avoids creating an outgoing delivery picking on confirm
         # (od19_delivery_label requires a DEPT code on those pickings).
-        cls.product = cls.env["product.product"].create(
-            {"name": "BR Widget", "type": "service", "list_price": 50.0}
-        )
+        cls.product.type = "service"
         cls.product.invoice_policy = "order"
-        cls.so = cls.env["sale.order"].create(
+        cls.so = cls.env["sale.order"].sudo().create(
             {
                 "partner_id": cls.customer.id,
                 "order_line": [

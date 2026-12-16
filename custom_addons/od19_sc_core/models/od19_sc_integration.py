@@ -23,12 +23,12 @@ class Od19ScIntegrationEndpoint(models.Model):
     method = fields.Selection(
         [("GET", "GET"), ("POST", "POST"), ("PUT", "PUT")], default="POST")
 
-    headers = fields.Text(help="JSON object ของ HTTP headers")
+    headers = fields.Text(help="JSON object of HTTP headers")
     payload_template = fields.Text(
-        help="JSON ของ body — ถ้าไม่ใช่ JSON จะถือเป็นนิพจน์ Python ที่ประเมินด้วย safe_eval")
+        help="JSON of the body - if not JSON, it is treated as a Python expression evaluated with safe_eval")
     auth_token_param = fields.Char(
-        help="ชื่อ ir.config_parameter ที่เก็บ token (ค่า token ไม่เก็บในเทมเพลต)")
-    mapping_model = fields.Char(help="โมเดลที่ใช้เป็นบริบทในการประเมิน payload")
+        help="Name of the ir.config_parameter storing the token (the token value is not stored in the template)")
+    mapping_model = fields.Char(help="Model used as context for evaluating the payload")
 
     schedule = fields.Boolean(string="Run on schedule")
     cron_interval_number = fields.Integer(default=24)

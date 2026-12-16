@@ -11,26 +11,26 @@ class StockPickingAdditionalLine(models.Model):
 
     picking_id = fields.Many2one(
         "stock.picking",
-        string="Transfer / ใบโอนสินค้า",
+        string="Transfer",
         required=True,
         ondelete="cascade",
         index=True,
     )
     name = fields.Char(
-        string="Description / คำอธิบาย",
+        string="Description",
         required=True,
     )
     quantity = fields.Float(
-        string="Quantity / จำนวน",
+        string="Quantity",
         default=1.0,
         digits="Product Unit of Measure",
     )
     product_uom_id = fields.Many2one(
         "uom.uom",
-        string="Unit of Measure / หน่วยนับ",
+        string="Unit of Measure",
     )
     sequence = fields.Integer(
-        string="Sequence / ลำดับ",
+        string="Sequence",
         default=10,
         help="Determines the display order of the additional lines.",
     )

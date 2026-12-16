@@ -27,16 +27,15 @@ class AccountPayment(models.Model):
     od19_fee_ids = fields.One2many(
         comodel_name="od19.payment.fee.line",
         inverse_name="payment_id",
-        string="ค่าธรรมเนียม / Fees",
+        string="Fees",
         copy=True,
     )
     od19_fee_amount = fields.Monetary(
-        string="ค่าธรรมเนียมรวม / Total Fees",
+        string="Total Fees",
         currency_field="currency_id",
         compute="_compute_od19_fee_amount",
         store=True,
-        help="ผลรวมค่าธรรมเนียมจาก od19_fee_ids "
-        "(ถ้าไม่มีบรรทัด ใช้ค่าเดิม fee_amount).",
+        help="Total fees from od19_fee_ids (if there are no lines, use the existing fee_amount).",
     )
 
     @api.depends("od19_fee_ids.amount", "fee_amount")

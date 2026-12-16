@@ -31,7 +31,7 @@ class PrepaymentForm(models.TransientModel):
         string="Date Type",
         default="AD",
         required=True,
-        help="AD = คริสตศักราช\nBE = พุทธศักราช",
+        help="AD = Christian Era\nBE = Buddhist Era",
     )
     date_format = fields.Selection(
         [(value, value) for value in DATE_FORMATS],
@@ -42,12 +42,12 @@ class PrepaymentForm(models.TransientModel):
     p_EName = fields.Boolean(
         string="Show Employee Name",
         default=True,
-        help="พิมพ์ชื่อผู้จัดทำ / ผู้ตรวจสอบ / ผู้อนุมัติ ในช่องลงนาม",
+        help="Print the preparer, reviewer and approver names in the signature block",
     )
     p_ESignature = fields.Boolean(
         string="Show Signature",
         default=True,
-        help="พิมพ์รูปลายเซ็นพนักงานในช่องลงนาม",
+        help="Print the employee signature image in the signature field",
     )
 
     def get_partner_ids_for_send_by_email(self):

@@ -143,3 +143,16 @@ msgstr "ชื่อในใบกำกับภาษี"
 #: model:ir.model.fields,field_description:od19_partner_thai_fields.field_res_users__tax_name
 msgid "Tax Name"
 msgstr "ชื่อทางภาษี"
+
+#. module: od19_partner_thai_fields
+#: code:addons/od19_partner_thai_fields/models/res_partner.py:0
+msgid "District or Khet of the Thai address."
+msgstr "District (อำเภอ) or Khet (เขต) of the Thai address."
+#. module: od19_partner_thai_fields
+#: code:addons/od19_partner_thai_fields/models/res_partner.py:0
+msgid "Name as shown on tax invoice. If empty, the partner name is used."
+msgstr "Name as shown on tax invoice (ใบกำกับภาษี). If empty, the partner name is used."
+#. module: od19_partner_thai_fields
+#: code:addons/od19_partner_thai_fields/models/res_partner.py:0
+msgid "Sub-district or Khwaeng of the Thai address."
+msgstr "Sub-district (ตำบล) or Khwaeng (แขวง) of the Thai address."

@@ -16,15 +16,13 @@ class IrActionsReport(models.Model):
 
     od19_iso_document_id = fields.Many2one(
         "od19.iso.document",
-        string="ISO Document (เลขที่กำกับ)",
-        help="เอกสารควบคุม ISO ที่เกี่ยวข้องกับรายงานนี้ "
-        "จะแสดงเลขที่กำกับ (เช่น FM-PU-12) ที่มุมล่างของรายงาน",
+        string="ISO Document",
+        help="The ISO controlled document related to this report; its reference number (e.g. FM-PU-12) is shown at the bottom corner of the report",
     )
     od19_iso_show_footer = fields.Boolean(
-        string="แสดงเลขที่กำกับ ISO ที่ท้ายรายงาน",
+        string="Show the ISO reference number at the end of the report",
         default=True,
-        help="ถ้าเปิดใช้งาน จะแสดงเลขที่กำกับเอกสาร ISO "
-        "ที่มุมซ้ายล่างและมุมขวาล่างของรายงาน",
+        help="If enabled, show the ISO document control number at the bottom-left and bottom-right corners of the report",
     )
 
     def _get_rendering_context(self, report, docids, data):

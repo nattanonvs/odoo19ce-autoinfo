@@ -58,8 +58,8 @@
 	,(SELECT e.name FROM hr_employee e WHERE e.user_id = so.user_id LIMIT 1) AS sale_name
 	,pn.ref AS customer_code
 	,pn.complete_name AS customer_name
-	,COALESCE(pn.name,'') AS customer_contact
-	,COALESCE(pn.phone,'') AS customer_phone
+	,COALESCE(NULLIF(cp.name,''), pn.name, '') AS customer_contact
+	,COALESCE(NULLIF(cp.phone,''), pn.phone, '') AS customer_phone
 	,COALESCE(pn.fax,'') AS customer_fax
 	,COALESCE(pn.vat,'') AS customer_tax
 	,COALESCE(pn.branch_code,'') AS customer_branch
@@ -141,6 +141,7 @@ LEFT JOIN company_address_header_report c ON c.id = so.company_id
 LEFT JOIN res_partner pn ON pn.id = so.partner_id
 LEFT JOIN res_partner pn1 ON pn1.id = so.partner_shipping_id
 LEFT JOIN res_partner pn2 ON pn2.id = so.partner_invoice_id
+LEFT JOIN res_partner cp ON cp.id = so.od19_contact_person_id
 LEFT JOIN uom_uom pu ON pu.id = sl.product_uom_id
 $P!{p_Where}
 ORDER BY so.id, sl.sequence, sl.id]]>
@@ -649,9 +650,8 @@ ORDER BY so.id, sl.sequence, sl.id]]>
 						<paragraph leftIndent="7"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{partner_invoice_address2}
-/*IF($P{p_language}.toString().equals("thai"),"เบอร์โทร  : ","Tel :  " ) + $F{customer_phone}+ 
-IF($P{p_language}.toString().equals("thai"),"   เบอร์โทรสาร  : ","   Fax :  " )  + $F{customer_fax}+
-IF($P{p_language}.toString().equals("thai"),"   ผู้ติดต่อ : ","   Contact :  " )  +$F{customer_contact}*/]]></textFieldExpression>
++ "\n" + IF($P{p_language}.toString().equals("thai"),"ผู้ติดต่อ : ","Contact : ") + $F{customer_contact}
++ "\n" + IF($P{p_language}.toString().equals("thai"),"เบอร์โทร  : ","Tel :  ") + $F{customer_phone}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="100" y="25" width="320" height="89" uuid="53da1aaf-e5a5-4369-9fc2-06f6dcd9cc78">

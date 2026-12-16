@@ -89,7 +89,7 @@ class PettyCashTransaction(models.Model):
             ("payment_certificate",
              "ใบรับรองแทนใบเสร็จรับเงิน / Payment Certificate"),
         ],
-        string="ประเภทเอกสาร / Document Type",
+        string="Document Type",
         default="tax_invoice",
         required=True,
         tracking=True,
@@ -100,16 +100,16 @@ class PettyCashTransaction(models.Model):
         ),
     )
     od19_certificate_number = fields.Char(
-        string="เลขที่ใบรับรอง / Certificate No",
+        string="Certificate No",
         copy=False,
         help="Running number printed on the payment certificate.",
     )
     od19_payee_name = fields.Char(
-        string="ผู้รับเงิน / Payee",
+        string="Payee",
         help="Person who received the petty cash, printed on the certificate.",
     )
     od19_vat_creditable = fields.Boolean(
-        string="ภาษีซื้อหักได้ / Input VAT Creditable",
+        string="Input VAT Creditable",
         compute="_compute_od19_vat_creditable",
         store=True,
         help="Unticked for a payment certificate: the payee does not charge "

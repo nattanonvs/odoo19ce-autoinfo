@@ -43,7 +43,7 @@
 
     <menuitem
         id="menu_book_value_report"
-        name="(J-Report OD15) มูลค่าตามบัญชี"
+        name="(J-Report OD15) Carrying Amount"
         parent="account.menu_finance_reports"
         action="action_book_value_report"
         groups="account.group_account_user,account.group_account_manager"

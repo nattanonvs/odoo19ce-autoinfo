@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 19 · ส่วนที่ 4 กระทบยอด &amp; ปิดงวด — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook · ภาค 19 ส่วนที่ 4</small>
+    </div>
+    <h1>ส่วนที่ 4 · การกระทบยอด &amp; ปิดงวด<br>Reconcile &amp; Closing — ทีละหน้าจอ</h1>
+    <h2>หน้าจอกระทบยอด (OCA) → Period Clearing → VAT Clearing (ภ.พ.30) → WHT Clearing → Suspense / Intercompany Clearing → Bring Forward (ยกยอด)</h2>
+    <p class="lede">
+      ส่วนนี้คือ <b>งานปิดงวดของการเงิน</b> — เกลี่ยยอดค้างให้ตรง จับคู่ภาษี และยกยอดข้ามปีงบ
+      ระบบใช้หน้าจอกระทบยอดจาก OCA (<code>account_reconcile_oca</code>) ผ่านโมดูล <code>od19_accounting_reconcile_ui</code>
+      และตัวช่วยเกลี่ยยอด (Clearing Wizard) จาก <code>od19_accounting_features</code> พร้อมตัวช่วยยกยอด
+      <code>od19_accounting_bring_forward</code> หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 19 · ส่วนที่ 4 (Reconcile)</strong></div>
+      <div><span>จำนวนขั้น</span><strong>6 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านส่วนนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิงของแต่ละขั้น
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน / OCA</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom ของ AutoInfo</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางในส่วนที่ 4 (ทำตามลำดับ)</h3>
+    <div class="strip">
+      <span class="s">1 หน้าจอกระทบยอด</span><span class="a">›</span>
+      <span class="s">2 Period Clearing</span><span class="a">›</span>
+      <span class="s">3 VAT Clearing</span><span class="a">›</span>
+      <span class="s">4 WHT Clearing</span><span class="a">›</span>
+      <span class="s">5 Suspense/Intercompany</span><span class="a">›</span>
+      <span class="s">6 Bring Forward</span>
+    </div>
+
+    <p class="muted small" style="margin-top:10px">← กลับไป <a href="19c_sequences.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 3 (ลำดับเลขเอกสาร)</a> · <a href="19_setup_index.html" style="color:var(--odoo-primary);font-weight:600">สารบัญภาค 19</a></p>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เปิดหน้าจอกระทบยอด (OCA Reconcile UI)</h3>
+          <div class="path">เส้นทาง: บัญชี › <b>บัญชี (Accounting)</b> › <b>กระทบยอด (Reconcile)</b> › เลือกบัญชี › จับคู่รายการ › บันทึก (Reconcile)</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔗</span> บัญชี</div>
+              <div class="mi active">กระทบยอด</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span class="cur">กระทบยอด (Reconcile)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">หน้าจอกระทบยอด (account_reconcile_oca) <span class="badge gray">มาตรฐาน</span> <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง UI</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">3</span>&nbsp;กระทบยอด (Reconcile)</span></div></div>
+              <div class="grp"><div class="gt">เลือกบัญชีที่จะเกลี่ย</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">บัญชี (Account) <span class="mk">1</span></div><div class="vv sel">113100 ลูกหนี้การค้า</div></div>
+                  <div class="fld"><div class="lb">คู่ค้า (Partner) <span class="mk">2</span></div><div class="vv sel">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">ยอดคงเหลือ (Balance)</div><div class="vv">฿ 125,400.00</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>วันที่</th><th>เลขที่</th><th>รายการ</th><th>เดบิต</th><th>เครดิต</th></tr></thead>
+                <tbody>
+                  <tr><td>01/12/2568</td><td>INV/2568/0042</td><td>ใบแจ้งหนี้</td><td class="num">125,400.00</td><td class="num">–</td></tr>
+                  <tr><td>08/12/2568</td><td>BNK1/2568/0110</td><td>รับชำระเงิน</td><td class="num">–</td><td class="num">125,400.00</td></tr>
+                </tbody>
+              </table>
+              <div class="alert ok" style="margin-top:8px"><span>✅</span><span>เมื่อยอดเดบิต = เครดิต ระบบจะเปิดปุ่ม <b>กระทบยอด (Reconcile)</b> ให้กดยืนยัน <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>บัญชี › กระทบยอด</b> แล้วเลือก <b>บัญชี</b> ที่ต้องการเกลี่ย (เช่น ลูกหนี้/เจ้าหนี้)</li>
+            <li>เลือก <b>คู่ค้า</b> เพื่อกรองรายการเฉพาะราย</li>
+            <li>จับคู่รายการที่ตรงกัน (ใบแจ้งหนี้ ↔ ใบเสร็จรับเงิน)</li>
+            <li>เมื่อยอดตรง กด <b>กระทบยอด (Reconcile)</b> เพื่อปิดรายการ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ต้องมีสิทธิ์ <b>นักบัญชี (Accountant)</b> ขึ้นไปจึงเปิดหน้าจอกระทบยอดได้</div>
+          <div class="tip">หน้าจอ OCA นี้เปิดอัตโนมัติเมื่อติดตั้ง <code>od19_accounting_reconcile_ui</code> (auto_install)</div>
+          <div class="mod">โมดูล: <code>od19_accounting_reconcile_ui</code> (depends <code>account_reconcile_oca</code> · <code>od19_accounting_features</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>เกลี่ยยอดรายงวด (Period Clearing)</h3>
+          <div class="path">เส้นทาง: บัญชี › การบันทึก › <b>Period Clearing</b> › เลือกบัญชี/งวด › โหลดรายการค้าง › เกลี่ย</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">การบันทึก</div>
+              <div class="mi">Period Clearing</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>การบันทึก</span><span>›</span><span class="cur">Period Clearing</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ตัวช่วยเกลี่ยยอดรายงวด <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost"><span class="mk">2</span>&nbsp;โหลดรายการค้าง (Load Open Items)</span><span class="btn pri">เกลี่ย (Reconcile)</span></div></div>
+              <div class="grp"><div class="gt">ขอบเขตที่เกลี่ย</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">บัญชี (Account) <span class="mk">1</span></div><div class="vv sel">บัญชีที่ต้องเกลี่ยรายงวด</div></div>
+                  <div class="fld"><div class="lb">ตั้งแต่วันที่ – ถึงวันที่</div><div class="vv sel">01/12/2568 – 31/12/2568</div></div>
+                  <div class="fld"><div class="lb">คู่ค้า (ถ้าเจาะจง)</div><div class="vv empty">ทั้งหมด (ไม่เจาะจง)</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ตัวช่วยนี้ <b>โหลดรายการค้างทั้งหมดของงวด</b> แล้วจับคู่ให้ — นักบัญชีตรวจก่อนกดยืนยันทุกครั้ง <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>บัญชี › การบันทึก › Period Clearing</b></li>
+            <li>เลือก <b>บัญชี</b> และ <b>ช่วงวันที่</b> (เช่น รายเดือน)</li>
+            <li>กด <b>โหลดรายการค้าง (Load Open Items)</b> ให้ระบบดึงรายการมา</li>
+            <li>ตรวจผลจับคู่ แล้วกด <b>เกลี่ย (Reconcile)</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: รายการที่จะเกลี่ยต้องเป็น <b>บัญชีที่เปิด Allow Reconciliation</b> — บัญชีอื่นเกลี่ยไม่ได้</div>
+          <div class="tip">เมนู Period/VAT/WHT/Suspense Clearing อยู่ใต้ <b>บัญชี › การบันทึก</b> และเห็นเฉพาะกลุ่มนักบัญชี/ผู้จัดการ</div>
+          <div class="mod">โมดูล: <code>od19_accounting_features</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>กระทบยอดภาษีมูลค่าเพิ่ม (VAT Clearing · ภ.พ.30)</h3>
+          <div class="path">เส้นทาง: บัญชี › การบันทึก › <b>VAT Clearing</b> › เลือกงวดภาษี › โหลดรายการ › เกลี่ยชำระ/ขอคืน</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">การบันทึก</div>
+              <div class="mi">VAT Clearing</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>การบันทึก</span><span>›</span><span class="cur">VAT Clearing (ภ.พ.30)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">กระทบยอด VAT (ภ.พ.30) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost"><span class="mk">2</span>&nbsp;โหลดรายการภาษี</span><span class="btn pri">เกลี่ยชำระ/ขอคืน</span></div></div>
+              <div class="grp"><div class="gt">งวดภาษี</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">งวด (Period) <span class="mk">1</span></div><div class="vv sel">ธันวาคม 2568</div></div>
+                  <div class="fld"><div class="lb">VAT ขาย (Output)</div><div class="vv">฿ 84,000.00</div></div>
+                  <div class="fld"><div class="lb">VAT ซื้อ (Input)</div><div class="vv">฿ 63,700.00</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>รายการ</th><th>บัญชี</th><th>ยอด</th></tr></thead>
+                <tbody>
+                  <tr><td>VAT ขายค้างชำระ</td><td>215100</td><td class="num">84,000.00</td></tr>
+                  <tr><td>VAT ซื้อรอเรียกคืน</td><td>216100</td><td class="num">63,700.00</td></tr>
+                  <tr><td><b>ภาษีที่ต้องนำส่ง</b></td><td>215200</td><td class="num">20,300.00</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>ตัวช่วยนี้จะเกลี่ย VAT ขาย-ซื้อ เข้าบัญชี <b>ชำระ/ขอคืน</b> ให้ยอดนำส่งเหลือตามที่ต้องยื่น ภ.พ.30 <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>VAT Clearing</b> แล้วเลือก <b>งวดภาษี</b></li>
+            <li>กด <b>โหลดรายการภาษี</b> ให้ระบบดึง VAT ขาย/ซื้อของงวด</li>
+            <li>ตรวจยอดภาษีที่ต้องนำส่ง (ขาย − ซื้อ)</li>
+            <li>กด <b>เกลี่ยชำระ/ขอคืน</b> เพื่อปิดยอด VAT ของงวด</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ถ้าบัญชี VAT (ขาย/ซื้อ/ชำระ/ขอคืน) ไม่ได้ผูกไว้ (ส่วนที่ 2) ตัวช่วยนี้จะใช้ไม่ได้</div>
+          <div class="tip">ควรกระทบยอด VAT ให้เสร็จ <b>ก่อนยื่น ภ.พ.30</b> ทุกงวด เพื่อให้ยอดในระบบตรงกับแบบยื่น</div>
+          <div class="mod">โมดูล: <code>od19_accounting_features</code> (+ <code>l10n_th_account_tax</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>กระทบยอดภาษีหัก ณ ที่จ่าย (WHT Clearing · ภ.ง.ด.53)</h3>
+          <div class="path">เส้นทาง: บัญชี › การบันทึก › <b>WHT Clearing</b> › เลือกงวด/ประเภทเงินได้ › โหลดรายการ › เกลี่ยนำส่ง</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">การบันทึก</div>
+              <div class="mi">WHT Clearing</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>การบันทึก</span><span>›</span><span class="cur">WHT Clearing (ภ.ง.ด.53)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">กระทบยอด WHT <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost"><span class="mk">2</span>&nbsp;โหลดรายการ WHT</span><span class="btn pri">เกลี่ยนำส่ง</span></div></div>
+              <div class="grp"><div class="gt">งวด / ประเภทเงินได้</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">งวด (Period) <span class="mk">1</span></div><div class="vv sel">ธันวาคม 2568</div></div>
+                  <div class="fld"><div class="lb">ประเภทเงินได้</div><div class="vv sel">ค่าเช่า · บริการ · ขนส่ง (แยกบัญชี)</div></div>
+                  <div class="fld"><div class="lb">ยอดนำส่งรวม</div><div class="vv">฿ 8,450.00</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>บัญชี WHT ค้างจ่าย</th><th>ประเภทเงินได้</th><th>ยอด</th></tr></thead>
+                <tbody>
+                  <tr><td>217100</td><td>ค่าบริการ 3%</td><td class="num">6,000.00</td></tr>
+                  <tr><td>217110</td><td>ค่าเช่า 5%</td><td class="num">2,450.00</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>เกลี่ยบัญชี WHT ค้างจ่ายเข้าบัญชี <b>นำส่ง</b> เพื่อให้ยอดที่ต้องยื่น ภ.ง.ด.53 ตรงกับที่หักไว้จริง <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>WHT Clearing</b> แล้วเลือก <b>งวด</b> และ <b>ประเภทเงินได้</b></li>
+            <li>กด <b>โหลดรายการ WHT</b> ให้ระบบดึงยอดหัก ณ ที่จ่ายของงวด</li>
+            <li>ตรวจยอดนำส่งแยกตามประเภทเงินได้</li>
+            <li>กด <b>เกลี่ยนำส่ง</b> เพื่อปิดยอด WHT ของงวด</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ถ้าไม่ผูกบัญชี WHT ค้างจ่าย/ชำระ (ส่วนที่ 2) จะกระทบยอดไม่ได้</div>
+          <div class="tip">ควรกระทบยอด WHT <b>ก่อนนำส่งทุกงวด</b> เพื่อให้ยอดใน ภ.ง.ด.53 ตรงกับที่หักจริง</div>
+          <div class="mod">โมดูล: <code>od19_accounting_features</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>เกลี่ยบัญชีพัก (Suspense) และระหว่างบริษัท (Intercompany)</h3>
+          <div class="path">เส้นทาง: บัญชี › การบันทึก › <b>Suspense Clearing</b> › โหลดรายการพัก › จับคู่คู่ค้า › เกลี่ย › ปิดยอด</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">การบันทึก</div>
+              <div class="mi">Suspense Clearing</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>การบันทึก</span><span>›</span><span class="cur">Suspense Clearing</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">เกลี่ยบัญชีพัก / ระหว่างบริษัท <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost"><span class="mk">1</span>&nbsp;โหลดรายการพัก</span><span class="btn pri">เกลี่ย (Reconcile)</span></div></div>
+              <div class="grp"><div class="gt">บัญชีพักและคู่ค้าปลายทาง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">บัญชีพัก (Suspense) <span class="mk">1</span></div><div class="vv sel">119900 / 219900</div></div>
+                  <div class="fld"><div class="lb">คู่ค้าปลายทาง <span class="mk">2</span></div><div class="vv sel">เลือกคู่ค้าที่ถูกต้อง</div></div>
+                  <div class="fld"><div class="lb">ระหว่างบริษัท (ถ้ามี)</div><div class="vv sel">บัญชี Intercompany</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>เป้าหมายคือ <b>เคลียร์บัญชีพักให้เป็นศูนย์</b> ทุกสิ้นงวด — ยอดพักที่ค้างมากเกินไปคือสัญญาณว่างานบันทึกมีปัญหา <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>Suspense Clearing</b> แล้วกด <b>โหลดรายการพัก</b></li>
+            <li>จับคู่แต่ละรายการกับ <b>คู่ค้าปลายทาง</b> ที่ถูกต้อง</li>
+            <li>ถ้ามีบริษัทในเครือ เกลี่ย <b>บัญชีระหว่างบริษัท</b> ให้ตรงกันทั้งสองฝั่ง</li>
+            <li>กด <b>เกลี่ย (Reconcile)</b> จนยอดพักเป็นศูนย์</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: บัญชีพัก <b>ต้องเปิด Allow Reconciliation</b> — ถ้าไม่เปิดจะเกลี่ยไม่ได้</div>
+          <div class="tip">บัญชีพักควร “ผ่านไปผ่านมา” เท่านั้น — ถ้าค้างข้ามเดือนบ่อย ควรย้อนหาช่องว่างของกระบวนการบันทึก</div>
+          <div class="mod">โมดูล: <code>od19_accounting_features</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>ยกยอดข้ามปีงบ (Bring Forward)</h3>
+          <div class="path">เส้นทาง: บัญชี › ปิดงวด › <b>Bring Forward</b> › เลือกงวดต้นทาง/ปลายทาง › <b>คำนวณ (Compute)</b> › ตรวจ › โพสต์</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">ปิดงวด</div>
+              <div class="mi">Bring Forward</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>ปิดงวด</span><span>›</span><span class="cur">Bring Forward (ยกยอด)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ยกยอด (Bring Forward) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost"><span class="mk">2</span>&nbsp;คำนวณ (Compute)</span><span class="btn"><span class="mk">3</span>&nbsp;รวบรวมเอกสาร (Gather Documents)</span><span class="btn pri"><span class="mk">4</span>&nbsp;โพสต์ (Post)</span></div></div>
+              <div class="grp"><div class="gt">งวดต้นทาง – ปลายทาง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">จากงวด (From) <span class="mk">1</span></div><div class="vv sel">01/01/2568 – 31/12/2568</div></div>
+                  <div class="fld"><div class="lb">ไปงวด (To)</div><div class="vv sel">01/01/2569 – 31/12/2569</div></div>
+                  <div class="fld"><div class="lb">สมุดรายวันยกยอด</div><div class="vv sel">BF (ทั่วไป)</div></div>
+                </div>
+              </div>
+              <div class="alert bad"><span>⛔</span><span>โพสต์ได้เมื่อ <b>ทุกเอกสารในงวดต้นทางลงบัญชีแล้ว</b> และ <b>ยอดเดบิต = เครดิต</b> เท่านั้น — งวดต้องเรียงลำดับถูก <span class="mk">5</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>Bring Forward</b> แล้วเลือก <b>งวดต้นทาง – ปลายทาง</b></li>
+            <li>กด <b>คำนวณ (Compute)</b> ให้ระบบคำนวณยอดยกมา</li>
+            <li>กด <b>รวบรวมเอกสาร (Gather Documents)</b> เพื่อดึงเอกสารที่เกี่ยวข้อง</li>
+            <li>ตรวจความถูกต้อง แล้วกด <b>โพสต์ (Post)</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: โพสต์ไม่ได้ถ้า <b>ยังมีเอกสารไม่ลงบัญชี</b> หรือ <b>ยอดไม่สมดุล</b> หรือ <b>งวดเรียงลำดับผิด</b></div>
+          <div class="tip">Bring Forward คือด่านสุดท้ายก่อนปิดงบ — ต้อง<b>กระทบยอดทุกอย่างให้เสร็จก่อน</b> จึงจะยกยอดได้ถูกต้อง</div>
+          <div class="mod">โมดูล: <code>od19_accounting_bring_forward</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ส่วนที่ 4 กระทบยอด &amp; ปิดงวด)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>ห้าม Go-Live หากยังไม่ยกยอด/อนุมัติบัญชี</b> การกระทบยอดและ Bring Forward เป็นด่านขัดขวางหลัก — ต้องเสร็จก่อนประกาศเปิดใช้งานจริง</div>
+      <div class="ec"><b>เกลี่ยได้เฉพาะบัญชีที่เปิด Reconcile</b> ถ้าบัญชีไม่ได้เปิด Allow Reconciliation จะจับคู่/เกลี่ยไม่ได้ — ต้องตั้งค่าที่ผังบัญชีก่อน</div>
+      <div class="ec"><b>Bring Forward โพสต์ได้เมื่อสมดุลเท่านั้น</b> ต้องให้ทุกเอกสารในงวดต้นทางลงบัญชีครบ และยอดเดบิต = เครดิต — งวดต้องเรียงลำดับถูก</div>
+      <div class="ec"><b>บัญชีพักต้องเคลียร์เป็นศูนย์ทุกสิ้นงวด</b> ยอดพักค้างมากคือสัญญาณปัญหาการบันทึก — ไม่ใช่บัญชีถาวร</div>
+      <div class="ec"><b>กระทบยอด VAT/WHT ก่อนยื่นภาษี</b> ทำให้ยอดในระบบตรงกับแบบ ภ.พ.30/ภ.ง.ด.53 ที่ยื่นจริงทุกงวด</div>
+      <div class="ec"><b>ระวังการเกลี่ยผิดงวด</b> การยกยอด/เกลี่ยที่ข้ามงวดผิด อาจทำให้รายงานงบผิด — ควรสำรองฐานข้อมูลก่อนทำ Bring Forward</div>
+    </div>
+
+    <p class="muted small" style="margin-top:18px">
+      ← กลับ <a href="19c_sequences.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 3 (ลำดับเลขเอกสาร)</a>
+      &nbsp;|&nbsp; ไปต่อ → <a href="19e_users_roles.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 5 · ผู้ใช้ · บทบาท · สิทธิ์ ›</a>
+      &nbsp;|&nbsp; <a href="19_setup_index.html" style="color:var(--odoo-primary);font-weight:600">สารบัญภาค 19</a>
+    </p>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 19 ส่วนที่ 4 การกระทบยอด &amp; ปิดงวด</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

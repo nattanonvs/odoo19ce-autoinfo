@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 19 · การตั้งค่าและเตรียมระบบให้พร้อมใช้งาน — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 19 · การตั้งค่าและเตรียมระบบให้พร้อมใช้งาน<br>Setup &amp; Go-Live Readiness — ทีละหน้าจอ</h1>
+    <h2>ตั้งค่าบริษัท → ผังบัญชี (COA) → สมุดรายวัน/ภาษี/บัญชีควบคุม → ลำดับเลขเอกสาร (Sequence) → กระทบยอด/ปิดงวด (Reconcile) → ผู้ใช้·บทบาท·สิทธิ์ → เมนูเทคนิคทั้งหมด</h2>
+    <p class="lede">
+      ภาคนี้คือ <b>คู่มือเตรียมระบบก่อนเปิดใช้งานจริง</b> สำหรับผู้ดูแลระบบ (Admin / ผู้จัดการระบบ) และเป็น
+      <b>จุดเริ่มต้นรายบทบาท</b> ของพนักงานทุกคน ครอบคลุมทุกอย่างที่ต้อง “ตั้งค่าก่อน” จึงจะเริ่มงานได้จริง
+      ตั้งแต่ข้อมูลบริษัทและท้องถิ่นไทย (ปี พ.ศ. / ฟอนต์ Sarabun) การเตรียมผังบัญชีและบัญชีควบคุม
+      การตั้งสมุดรายวัน·ภาษี·บัญชีที่บังคับมิติวิเคราะห์ (Analytic) การวางลำดับเลขเอกสาร (C/V · PR/PO · DI/BRI · โครงการ)
+      จนถึงการกระทบยอดและปิดงวด ปิดท้ายด้วย <b>ผู้ใช้·บทบาท·สิทธิ์</b> และ <b>เมนูเทคนิคทั้งหมด</b>
+      หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ อ้างอิงโมดูลที่ติดตั้งจริงในรีโพซิทอรี
+      (<code>od19_security_roles</code> · <code>od19_role_catalog</code> · <code>od19_accounting_features</code> · <code>od19_document_sequence</code> · <code>od19_thai_localization_base</code>)
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 19 · ตั้งค่า &amp; เตรียมระบบ</strong></div>
+      <div><span>จำนวนส่วน</span><strong>7 ส่วน (แยกไฟล์ตาม flow)</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      ภาคนี้แบ่งเป็น <b>7 ส่วน</b> แยกไฟล์ตาม flow การตั้งค่า ส่วนนี้คือ <b>สารบัญและเช็กลิสต์ความพร้อม</b>
+      ให้ทำตามลำดับ 1 → 7 เพราะแต่ละส่วนต้องอาศัยผลของส่วนก่อนหน้า (เช่น ผังบัญชีต้องเสร็จก่อนตั้งบัญชีควบคุม)
+      แต่ละส่วนมีหน้าจอจำลอง + หมายเลขชี้จุด + กล่องกรณีปลีกย่อย
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอกบนหน้าจอ</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน / l10n_th</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom ของ AutoInfo</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> เงื่อนไขที่ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางเตรียมระบบ (ทำตามลำดับ)</h3>
+    <div class="strip">
+      <span class="s">1 ข้อมูลบริษัท &amp; ผังบัญชี</span><span class="a">›</span>
+      <span class="s">2 สมุดรายวัน · ภาษี · บัญชีควบคุม</span><span class="a">›</span>
+      <span class="s">3 ลำดับเลขเอกสาร</span><span class="a">›</span>
+      <span class="s">4 กระทบยอด &amp; ปิดงวด</span><span class="a">›</span>
+      <span class="s">5 ผู้ใช้ · บทบาท · สิทธิ์</span><span class="a">›</span>
+      <span class="s">6 เมนูเทคนิค</span><span class="a">›</span>
+      <span class="s">7 ตรวจความพร้อมก่อน Go-Live</span>
+    </div>
+
+    <!-- ============ INDEX ============ -->
+    <h2 class="sec"><span class="num">≡</span>สารบัญ 7 ส่วน</h2>
+    <p class="muted small">แต่ละส่วนแยกไฟล์ตาม flow · ป้าย “ผู้ดูแลระบบ” = ต้องมีสิทธิ์ Settings · ป้าย “ทุกคน” = พนักงานทั่วไปอ่านเพื่อเริ่มใช้งาน</p>
+
+    <div class="idx">
+
+      <div class="card">
+        <div class="cnum">1</div>
+        <div>
+          <h4>ฐานรากระบบ: ข้อมูลบริษัท &amp; ผังบัญชี (COA)</h4>
+          <div class="csub">ข้อมูลนิติบุคคล · เลขผู้เสียภาษี/สาขา · สกุลเงิน THB · ปีพุทธศักราช (พ.ศ.) · ฟอนต์ Sarabun · แม่แบบผังบัญชีไทย · บัญชีควบคุมที่ต้องมี</div>
+          <div class="badges"><span class="badge info">พร้อมอ่าน (ใหม่)</span>
+            <a href="19a_foundation.html">เปิดส่วนที่ 1 ›</a>
+            <span class="muted small"><code>l10n_th</code> · <code>od19_thai_localization_base</code> · <code>od19_thai_font_support</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">2</div>
+        <div>
+          <h4>การตั้งค่าบัญชี: สมุดรายวัน · ภาษี · บัญชีควบคุม</h4>
+          <div class="csub">สมุดรายวัน (บัญชีเริ่มต้นไม่ซ้ำ) · บัญชี VAT/WHT/Suspense · Require Vendor Bill · Bring Forward Journal · บัญชีเช็ค · เหตุผล DN/CN · บัญชีที่บังคับ Analytic</div>
+          <div class="badges"><span class="badge info">พร้อมอ่าน (ใหม่)</span>
+            <a href="19b_accounting_config.html">เปิดส่วนที่ 2 ›</a>
+            <span class="muted small"><code>od19_accounting_features</code> · <code>od19_accounting_cheque</code> · <code>od19_accounting_analytic_require</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">3</div>
+        <div>
+          <h4>ลำดับเลขเอกสาร (Sequence)</h4>
+          <div class="csub">รูปแบบรหัส · ปี/เดือน · no_gap · C/V คู่ค้า · PR/PO ตามแผนก · DI/BRI · JOB/PM/Service ของโครงการ · บัญชี/การเงิน</div>
+          <div class="badges"><span class="badge info">พร้อมอ่าน (ใหม่)</span>
+            <a href="19c_sequences.html">เปิดส่วนที่ 3 ›</a>
+            <span class="muted small"><code>od19_document_sequence</code> · <code>od19_partner_document_sequence</code> · <code>od19_purchase_document_sequence</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">4</div>
+        <div>
+          <h4>การกระทบยอด &amp; ปิดงวด (Reconcile)</h4>
+          <div class="csub">หน้าจอกระทบยอด (OCA) · Period Clearing · VAT Clearing (ภ.พ.30) · WHT Clearing · Suspense/Intercompany · Bring Forward (ยกยอด)</div>
+          <div class="badges"><span class="badge info">พร้อมอ่าน (ใหม่)</span>
+            <a href="19d_reconcile.html">เปิดส่วนที่ 4 ›</a>
+            <span class="muted small"><code>od19_accounting_reconcile_ui</code> · <code>od19_accounting_bring_forward</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">5</div>
+        <div>
+          <h4>ผู้ใช้ · บทบาท · สิทธิ์ (Users &amp; Roles)</h4>
+          <div class="csub">2 ชั้นสิทธิ์ · กลุ่มความปลอดภัยกลาง · แคตตาล็อกบทบาทธุรกิจ (~44 บทบาท) · การมอบหมายบทบาท · แผนกของผู้ใช้ (Department Mirror) · รหัสย่อพนักงานขาย</div>
+          <div class="badges"><span class="badge info">พร้อมอ่าน (ใหม่)</span>
+            <a href="19e_users_roles.html">เปิดส่วนที่ 5 ›</a>
+            <span class="muted small"><code>od19_security_roles</code> · <code>od19_role_catalog</code></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">6</div>
+        <div>
+          <h4>เมนูเทคนิคทั้งหมด (Technical Menus)</h4>
+          <div class="csub">เมนู Settings ▸ Technical ทุกกลุ่ม · Sequences/External IDs · Models/Fields · Scheduled Actions (cron) · Server Actions · Views/Menu Items · Groups/Access Rights/Record Rules · System Parameters · Developer Mode</div>
+          <div class="badges"><span class="badge info">พร้อมอ่าน (ใหม่)</span>
+            <a href="19f_technical.html">เปิดส่วนที่ 6 ›</a>
+            <span class="muted small"><code>base</code> · เครื่องมือผู้ดูแลทุกตัว</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cnum">7</div>
+        <div>
+          <h4>ตรวจความพร้อมก่อน Go-Live + จุดเริ่มต้นรายบทบาท</h4>
+          <div class="csub">เช็กลิสต์ 7 ด้าน · ด่านบังคับที่ห้ามข้าม · สิ่งที่พนักงานแต่ละบทบาทต้องทำในวันแรก (First-login)</div>
+          <div class="badges"><span class="badge ok">อยู่ในหน้านี้</span>
+            <span class="muted small">ดูหัวข้อด้านล่าง ↓</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ READINESS CHECKLIST ============ -->
+    <h2 class="sec"><span class="num">✓</span>เช็กลิสต์ความพร้อมก่อน Go-Live</h2>
+    <p class="muted small">ติ๊กให้ครบทั้ง 7 ด้านก่อนประกาศ “เปิดใช้งานจริง” · ช่อง “ด่านบังคับ” คือสิ่งที่ระบบจะบล็อกการทำงานจริงถ้าไม่ผ่าน</p>
+
+    <table class="lines">
+      <thead><tr><th style="width:52px">#</th><th>สิ่งที่ต้องเสร็จ</th><th>ตรวจที่ไหน</th><th>สถานะ</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>ข้อมูลบริษัท + ท้องถิ่นไทย (ปี พ.ศ. · ฟอนต์ Sarabun · THB)</td><td>Settings ▸ Companies ▸ Company</td><td><span class="badge ok">ต้องเสร็จ</span></td></tr>
+        <tr><td>B</td><td>ผังบัญชี (COA) + บัญชีควบคุมครบทุกตัวที่ตั้งค่าไว้</td><td>Accounting ▸ Configuration ▸ Chart of Accounts</td><td><span class="badge bad">ด่านบังคับ</span></td></tr>
+        <tr><td>C</td><td>สมุดรายวันครบ · บัญชีเริ่มต้นของแต่ละสมุดไม่ซ้ำ</td><td>Accounting ▸ Configuration ▸ Journals</td><td><span class="badge bad">ด่านบังคับ</span></td></tr>
+        <tr><td>D</td><td>บัญชีควบคุม VAT/WHT/Suspense/Cheque/มิตินิเคราะห์ ผูกครบ</td><td>Settings ▸ Accounting · Company ▸ Accounting tab</td><td><span class="badge bad">ด่านบังคับ</span></td></tr>
+        <tr><td>E</td><td>ลำดับเลขเอกสารครบทุกชนิด (C/V · PR/PO · DI/BRI · โครงการ)</td><td>Settings ▸ Technical ▸ Sequences</td><td><span class="badge ok">ต้องเสร็จ</span></td></tr>
+        <tr><td>F</td><td>ผู้ใช้ + บทบาท + แผนก ครบทุกคน · รหัสย่อพนักงานขายตั้งแล้ว</td><td>Settings ▸ Users &amp; Companies ▸ Users</td><td><span class="badge bad">ด่านบังคับ</span></td></tr>
+        <tr><td>G</td><td>ตรวจเครื่องมือเทคนิค (cron · parameters · runtime guard) ทำงานปกติ</td><td>Settings ▸ Technical</td><td><span class="badge ok">ตรวจก่อนเปิด</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="alert bad" style="margin-top:12px"><span>⛔</span><span><b>ห้าม Go-Live</b> หากยอดยกมา (Bring Forward) และการอนุมัติทางบัญชียังไม่เสร็จ — ระบบถือว่าการกระทบยอด/ยกยอดเป็นตัวขัดขวางหลัก</span></div>
+
+    <!-- ============ PER-ROLE START ============ -->
+    <h2 class="sec"><span class="num">👤</span>จุดเริ่มต้นของพนักงานแต่ละบทบาท (First-login)</h2>
+    <p class="muted small">หลังผู้ดูแลตั้งค่าครบแล้ว พนักงานแต่ละคนควรตรวจสิ่งต่อไปนี้ในวันแรก · บทบาทอ้างจากแคตตาล็อก <code>od19_role_catalog</code></p>
+
+    <div class="idx">
+      <div class="card"><div class="cnum">ขาย</div><div>
+        <h4>พนักงานขาย / ผู้จัดการขาย</h4>
+        <div class="csub">ตรวจว่ารหัสย่อ (<code>od19_initials</code>) ตั้งแล้ว · โปรเจกต์ขายมีลำดับของตัวเอง · ส่วนลด (Discount) เปิดให้กรอก · เห็นข้อมูลเฉพาะแผนกตน</div>
+        <div class="badges"><span class="muted small"><code>role_sales_user</code> · <code>role_sales_manager</code></span></div>
+      </div></div>
+
+      <div class="card"><div class="cnum">จัดซื้อ</div><div>
+        <h4>เจ้าหน้าที่ / ผู้จัดการจัดซื้อ</h4>
+        <div class="csub">ตรวจลำดับ PR/PO ของแผนกตน · ประเภทการซื้อ (Local/Indent/Bulk) · ผังแผนกมีรหัสแล้ว</div>
+        <div class="badges"><span class="muted small"><code>role_purchase_user</code> · <code>role_purchase_manager</code></span></div>
+      </div></div>
+
+      <div class="card"><div class="cnum">คลัง</div><div>
+        <h4>เจ้าหน้าที่ / ผู้จัดการคลัง</h4>
+        <div class="csub">ตรวจคลังเริ่มต้นและประเภทงานรับ–จ่าย · กล้องสแกนบาร์โค้ด (อนุญาตสิทธิ์กล้อง) · เบิกสินค้า (Goods Issue)</div>
+        <div class="badges"><span class="muted small"><code>role_warehouse_user</code> · <code>role_warehouse_manager</code></span></div>
+      </div></div>
+
+      <div class="card"><div class="cnum">บัญชี</div><div>
+        <h4>นักบัญชี / ผู้จัดการการเงิน</h4>
+        <div class="csub">ตรวจผังบัญชี · สมุดรายวัน · บัญชีควบคุม VAT/WHT/Suspense · เริ่มกระทบยอด/ปิดงวดได้</div>
+        <div class="badges"><span class="muted small"><code>role_accountant</code> · <code>role_finance_manager</code></span></div>
+      </div></div>
+
+      <div class="card"><div class="cnum">เทคนิค</div><div>
+        <h4>ช่างเทคนิค / ที่ปรึกษาบริการ</h4>
+        <div class="csub">ตรวจเมนู Service Center (SD/TA) · ทะเบียนอุปกรณ์ (Equipment) · ใบเคลม · Helpdesk · เห็นเฉพาะงานในแผนกตน</div>
+        <div class="badges"><span class="muted small"><code>role_service_advisor</code> · <code>role_qc_inspector</code></span></div>
+      </div></div>
+
+      <div class="card"><div class="cnum">HR</div><div>
+        <h4>เจ้าหน้าที่ / ผู้จัดการบุคคล</h4>
+        <div class="csub">ตรวจแผนก (hr.department) และรหัสแผนก · ตั้งค่าเครื่องลงเวลา ZKTeco · ใบเบิกค่าใช้จ่าย</div>
+        <div class="badges"><span class="muted small"><code>role_hr_user</code> · <code>role_hr_manager</code></span></div>
+      </div></div>
+
+      <div class="card"><div class="cnum">ISO</div><div>
+        <h4>ผู้ควบคุมเอกสาร / ผู้ตรวจประเมิน</h4>
+        <div class="csub">ตรวจทะเบียนเอกสารควบคุม · แผนตรวจประจำปี · การสอบเทียบ · NCR/CAPA</div>
+        <div class="badges"><span class="muted small"><code>role_document_controller</code> · <code>role_internal_auditor</code></span></div>
+      </div></div>
+
+      <div class="card"><div class="cnum">แอดมิน</div><div>
+        <h4>ผู้จัดการระบบ (Technician / System Manager)</h4>
+        <div class="csub">ดู <b>เมนูเทคนิคทั้งหมด</b> (ส่วนที่ 6) · จัดการผู้ใช้/บทบาท · ตรวจ cron และ System Parameters</div>
+        <div class="badges"><span class="muted small"><code>role_system_manager</code> · <code>role_access_administrator</code></span></div>
+      </div></div>
+    </div>
+
+    <!-- ============ EDGE ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (การเตรียมระบบ)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>ห้ามลบบัญชีที่เคยใช้งาน</b> ถ้าเลิกใช้บัญชี ให้ตั้ง <code>active=False</code> (เก็บไว้) ไม่ใช่ลบ — เพื่อรักษาความถูกต้องของรายการย้อนหลัง</div>
+      <div class="ec"><b>บัญชีเริ่มต้นของสมุดธนาคารห้ามซ้ำ</b> ใน Odoo 19 สมุดธนาคารแต่ละเล่มต้องมี <code>default_account_id</code> ที่ไม่ซ้ำกัน ไม่งั้นบันทึกไม่ผ่าน</div>
+      <div class="ec"><b>ปี พ.ศ. เป็นค่าต่อบริษัท</b> ถ้ามีหลายบริษัท ต้องเปิด “Use Buddhist Year” ให้ครบทุกบริษัท</div>
+      <div class="ec"><b>ต้องดัมพ์ฐานข้อมูลก่อนอัปเดตทุกครั้ง</b> ก่อนรันสคริปต์อัปเดต/ติดตั้งโมดูล ต้องสำรองข้อมูลก่อนเสมอ</div>
+      <div class="ec"><b>รายการที่ยืนยัน/ลงบัญชีแล้วแก้ไม่ได้</b> ใบสั่งซื้อที่ยืนยันแล้วหรือใบแจ้งหนี้ที่ลงบัญชีแล้ว ต้องเปลี่ยนกลับเป็นร่างก่อนแก้ไข</div>
+      <div class="ec"><b>เอกสารที่ออกเลขแล้วไม่ทับ</b> ลำดับแบบ <code>no_gap</code> (เช่น WHT/VAT) ห้ามมีเลขข้ามหรือซ้ำ ต้องปล่อยให้ระบบรันเอง</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 19 การตั้งค่าและเตรียมระบบให้พร้อมใช้งาน</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

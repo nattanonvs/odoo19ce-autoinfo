@@ -8,20 +8,20 @@ class HelpdeskRoutingRule(models.Model):
     _description = "Internal Issue Routing Rule"
     _order = "sequence, id"
 
-    name = fields.Char(string="ชื่อกฎ", required=True)
+    name = fields.Char(string="Rule Name", required=True)
     keyword = fields.Char(
-        string="คำสำคัญ",
+        string="Keywords",
         required=True,
-        help="ค้นหาแบบไม่สนตัวพิมพ์ในชื่อเรื่อง + รายละเอียด",
+        help="Case-insensitive search in subject + details",
     )
     issue_stream = fields.Selection(
         ISSUE_STREAM_SELECTION,
-        string="ประเภทเรื่อง",
-        help="ปล่อยว่าง = ใช้กับทุกประเภท",
+        string="Issue Type",
+        help="Leave blank = applies to all types",
     )
-    team_id = fields.Many2one(comodel_name="helpdesk.ticket.team", string="ทีมปลายทาง")
+    team_id = fields.Many2one(comodel_name="helpdesk.ticket.team", string="Destination Team")
     category_id = fields.Many2one(
-        comodel_name="helpdesk.ticket.category", string="หมวดปลายทาง"
+        comodel_name="helpdesk.ticket.category", string="Destination Category"
     )
     sequence = fields.Integer(default=10)
     active = fields.Boolean(default=True)

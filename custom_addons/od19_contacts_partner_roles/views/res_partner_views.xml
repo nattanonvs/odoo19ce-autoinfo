@@ -10,6 +10,9 @@
                     <field name="od19_is_commercial_customer"/>
                     <field name="od19_is_project_owner" invisible="not is_company"/>
                     <field name="od19_is_contractor" invisible="not is_company"/>
+                    <field name="od19_default_contact_id" invisible="not is_company"/>
+                    <field name="od19_contact_role" invisible="not parent_id"/>
+                    <field name="od19_is_contact_active" invisible="not parent_id"/>
                 </group>
             </xpath>
         </field>

@@ -19,3 +19,184 @@ msgstr ""
 #: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
 msgid "Score '%s' must be between 0 and %.2f"
 msgstr "คะแนน '%s' ต้องอยู่ระหว่าง 0 ถึง %.2f"
+
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Achieved Score"
+msgstr "คะแนนที่ได้"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Action Taken"
+msgstr "การดำเนินการที่ทำแล้ว"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Assessment Line"
+msgstr "รายการประเมิน"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Average Score"
+msgstr "คะแนนเฉลี่ย"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/views/customer_satisfaction_views.xml:0
+msgid "Cancel"
+msgstr "ยกเลิก"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/views/customer_satisfaction_views.xml:0
+msgid "Close"
+msgstr "ปิด"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Close Date"
+msgstr "วันที่ปิด"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Comment"
+msgstr "ความคิดเห็น"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Complaint"
+msgstr "เรื่องร้องเรียน"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/views/customer_satisfaction_views.xml:0
+msgid "Completed"
+msgstr "เสร็จสิ้น"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Contact"
+msgstr "ผู้ติดต่อ"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Customer"
+msgstr "ลูกค้า"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/views/customer_satisfaction_views.xml:0
+msgid "Customer Satisfaction"
+msgstr "ความพึงพอใจลูกค้า"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Date"
+msgstr "วันที่"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Duration"
+msgstr "ระยะเวลา"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "From Date"
+msgstr "จากวันที่"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Group"
+msgstr "กลุ่ม"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Improvement Plan"
+msgstr "แผนการปรับปรุง"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Improvement Suggestion"
+msgstr "ข้อเสนอแนะปรับปรุง"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Max Score"
+msgstr "คะแนนเต็ม"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Method"
+msgstr "วิธีการ"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Number"
+msgstr "เลขที่"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Number of Questionnaires"
+msgstr "จำนวนแบบสอบถาม"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Overall Satisfaction Level"
+msgstr "ระดับความพึงพอใจโดยรวม"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Period"
+msgstr "งวด"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/views/menu.xml:0
+msgid "Periodic Report"
+msgstr "รายงานรายงวด"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/views/customer_satisfaction_views.xml:0
+msgid "Periodic Satisfaction Report"
+msgstr "รายงานความพึงพอใจรายงวด"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Positive Feedback"
+msgstr "ข้อเสนอแนะเชิงบวก"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Questionnaire"
+msgstr "แบบสอบถาม"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Recommend to Others"
+msgstr "แนะนำให้ผู้อื่น"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/views/customer_satisfaction_views.xml:0
+msgid "Replied"
+msgstr "ตอบกลับแล้ว"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Report Name"
+msgstr "ชื่อรายงาน"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/views/customer_satisfaction_views.xml:0
+msgid "Reset to Draft"
+msgstr "กลับเป็นร่าง"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Responsible"
+msgstr "ผู้รับผิดชอบ"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/views/customer_satisfaction_views.xml:0
+msgid "Result Summary and Improvement Plan"
+msgstr "สรุปผลและแผนการปรับปรุง"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/views/menu.xml:0
+msgid "Satisfaction Questionnaire"
+msgstr "แบบสอบถามความพึงพอใจ"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/views/customer_satisfaction_views.xml:0
+msgid "Send Questionnaire"
+msgstr "ส่งแบบสอบถาม"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Sequence"
+msgstr "ลำดับ"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Status"
+msgstr "สถานะ"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Subject"
+msgstr "หัวข้อ"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/views/customer_satisfaction_views.xml:0
+msgid "Suggestions and Actions"
+msgstr "ข้อเสนอแนะและการดำเนินการ"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Summary"
+msgstr "สรุปผล"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "To Date"
+msgstr "ถึงวันที่"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "Total Score"
+msgstr "คะแนนรวม"
+#. module: od19_iso_customer_satisfaction
+#: code:addons/od19_iso_customer_satisfaction/models/customer_satisfaction.py:0
+msgid "e.g. Q1/2569, 6-month cycle"
+msgstr "เช่น Q1/2569, รอบ 6 เดือน"

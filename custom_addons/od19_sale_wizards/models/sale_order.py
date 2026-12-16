@@ -23,7 +23,7 @@ class SaleOrder(models.Model):
             ))
         return {
             "type": "ir.actions.act_window",
-            "name": _("Change Delivery Date / เปลี่ยนวันที่จัดส่ง"),
+            "name": _("Change Delivery Date"),
             "res_model": "od19.sale.change.delivery.date",
             "view_mode": "form",
             "target": "new",

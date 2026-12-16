@@ -1,0 +1,460 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* od19_delivery_instruction
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 10:00+0700\n"
+"PO-Revision-Date: 2026-12-09 10:00+0700\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_delivery_instruction
+#: model:ir.model.fields,field_description:od19_delivery_instruction.field_od19_delivery_instruction__name
+msgid "Number"
+msgstr "เลขที่"
+
+#. module: od19_delivery_instruction
+#: model:ir.model.fields,field_description:od19_delivery_instruction.field_od19_delivery_instruction__state
+msgid "Status"
+msgstr "สถานะ"
+
+#. module: od19_delivery_instruction
+msgid "Draft"
+msgstr "ฉบับร่าง"
+
+#. module: od19_delivery_instruction
+msgid "Submitted"
+msgstr "ส่งคำสั่งแล้ว"
+
+#. module: od19_delivery_instruction
+msgid "Received"
+msgstr "รับทราบแล้ว"
+
+#. module: od19_delivery_instruction
+msgid "In Progress"
+msgstr "กำลังดำเนินการ"
+
+#. module: od19_delivery_instruction
+msgid "Partially Completed"
+msgstr "ส่งเสร็จบางส่วน"
+
+#. module: od19_delivery_instruction
+msgid "Completed"
+msgstr "เสร็จสิ้น"
+
+#. module: od19_delivery_instruction
+msgid "On Hold"
+msgstr "พักไว้"
+
+#. module: od19_delivery_instruction
+msgid "Cancelled"
+msgstr "ยกเลิก"
+
+#. module: od19_delivery_instruction
+msgid "Instruction Date"
+msgstr "วันที่สั่ง"
+
+#. module: od19_delivery_instruction
+msgid "Requested Delivery Date"
+msgstr "วันที่ต้องการส่ง"
+
+#. module: od19_delivery_instruction
+msgid "Priority"
+msgstr "ความสำคัญ"
+
+#. module: od19_delivery_instruction
+msgid "Low"
+msgstr "ต่ำ"
+
+#. module: od19_delivery_instruction
+msgid "Normal"
+msgstr "ปกติ"
+
+#. module: od19_delivery_instruction
+msgid "High"
+msgstr "สูง"
+
+#. module: od19_delivery_instruction
+msgid "Sales Order"
+msgstr "ใบสั่งขาย"
+
+#. module: od19_delivery_instruction
+msgid "Customer"
+msgstr "ลูกค้า"
+
+#. module: od19_delivery_instruction
+msgid "Delivery Address"
+msgstr "ที่อยู่จัดส่ง"
+
+#. module: od19_delivery_instruction
+msgid "Project"
+msgstr "โครงการ"
+
+#. module: od19_delivery_instruction
+msgid "Salesperson"
+msgstr "พนักงานขาย"
+
+#. module: od19_delivery_instruction
+msgid "Assigned Admin"
+msgstr "ผู้ดูแลที่มอบหมาย"
+
+#. module: od19_delivery_instruction
+msgid "Received By"
+msgstr "ผู้รับคำสั่ง"
+
+#. module: od19_delivery_instruction
+msgid "Received At"
+msgstr "รับเมื่อ"
+
+#. module: od19_delivery_instruction
+msgid "Delivery Contact"
+msgstr "ผู้ติดต่อจัดส่ง"
+
+#. module: od19_delivery_instruction
+msgid "Delivery Instruction"
+msgstr "คำสั่งส่งของ"
+
+#. module: od19_delivery_instruction
+msgid "Billing Instruction"
+msgstr "คำสั่งเปิดบิล"
+
+#. module: od19_delivery_instruction
+msgid "Remark"
+msgstr "หมายเหตุ"
+
+#. module: od19_delivery_instruction
+msgid "Lines"
+msgstr "รายการ"
+
+#. module: od19_delivery_instruction
+msgid "Transfers"
+msgstr "ใบส่งของ"
+
+#. module: od19_delivery_instruction
+msgid "Billing Requests"
+msgstr "คำขอเปิดบิล"
+
+#. module: od19_delivery_instruction
+msgid "Previous Instruction"
+msgstr "คำสั่งก่อนหน้า"
+
+#. module: od19_delivery_instruction
+msgid "Next Instructions"
+msgstr "คำสั่งถัดไป"
+
+#. module: od19_delivery_instruction
+msgid "Cancellation Reason"
+msgstr "เหตุผลการยกเลิก"
+
+#. module: od19_delivery_instruction
+msgid "Hold Reason"
+msgstr "เหตุผลการพัก"
+
+#. module: od19_delivery_instruction
+msgid "Sales Order Line"
+msgstr "บรรทัดใบสั่งขาย"
+
+#. module: od19_delivery_instruction
+msgid "Product"
+msgstr "สินค้า"
+
+#. module: od19_delivery_instruction
+msgid "Unit"
+msgstr "หน่วย"
+
+#. module: od19_delivery_instruction
+msgid "Ordered Qty"
+msgstr "จำนวนที่สั่ง"
+
+#. module: od19_delivery_instruction
+msgid "Instructed Qty"
+msgstr "จำนวนที่สั่งส่ง"
+
+#. module: od19_delivery_instruction
+msgid "Previously Instructed"
+msgstr "สั่งส่งไปแล้วก่อนหน้า"
+
+#. module: od19_delivery_instruction
+msgid "Delivered Qty"
+msgstr "จำนวนที่ส่งแล้ว"
+
+#. module: od19_delivery_instruction
+msgid "Remaining"
+msgstr "คงเหลือ"
+
+#. module: od19_delivery_instruction
+msgid "Billing Intent"
+msgstr "เจตนาการเปิดบิล"
+
+#. module: od19_delivery_instruction
+msgid "Bill on Delivered"
+msgstr "เปิดบิลเมื่อส่ง"
+
+#. module: od19_delivery_instruction
+msgid "Bill on Complete"
+msgstr "เปิดบิลเมื่อส่งครบ"
+
+#. module: od19_delivery_instruction
+msgid "Bill Now"
+msgstr "เปิดบิลทันที"
+
+#. module: od19_delivery_instruction
+msgid "Hold Billing"
+msgstr "พักการเปิดบิล"
+
+#. module: od19_delivery_instruction
+msgid "On Hand"
+msgstr "คงเหลือในคลัง"
+
+#. module: od19_delivery_instruction
+msgid "Incoming"
+msgstr "กำลังเข้า"
+
+#. module: od19_delivery_instruction
+msgid "Expected On"
+msgstr "คาดว่าจะถึง"
+
+#. module: od19_delivery_instruction
+msgid "Short Supply"
+msgstr "สินค้าไม่พอ"
+
+#. module: od19_delivery_instruction
+msgid "Note"
+msgstr "หมายเหตุ"
+
+#. module: od19_delivery_instruction
+msgid "Stock Move"
+msgstr "การเคลื่อนไหวสต็อก"
+
+#. module: od19_delivery_instruction
+msgid "Transfer"
+msgstr "ใบส่งของ"
+
+#. module: od19_delivery_instruction
+msgid "Remaining to Instruct"
+msgstr "คงเหลือที่ยังไม่สั่ง"
+
+#. module: od19_delivery_instruction
+msgid "Delivery Status"
+msgstr "สถานะการส่ง"
+
+#. module: od19_delivery_instruction
+msgid "No Instruction"
+msgstr "ยังไม่มีคำสั่ง"
+
+#. module: od19_delivery_instruction
+msgid "Partially Delivered"
+msgstr "ส่งบางส่วน"
+
+#. module: od19_delivery_instruction
+msgid "Fully Delivered"
+msgstr "ส่งครบแล้ว"
+
+#. module: od19_delivery_instruction
+msgid "Delivery Instructions"
+msgstr "คำสั่งส่งของ"
+
+#. module: od19_delivery_instruction
+msgid "Delivery Instruction Line"
+msgstr "บรรทัดคำสั่งส่งของ"
+
+#. module: od19_delivery_instruction
+msgid "Delivery Instruction Line multi-company"
+msgstr "บรรทัดคำสั่งส่งของหลายบริษัท"
+
+#. module: od19_delivery_instruction
+msgid "Submit"
+msgstr "ส่งคำสั่ง"
+
+#. module: od19_delivery_instruction
+msgid "Receive"
+msgstr "รับทราบ"
+
+#. module: od19_delivery_instruction
+msgid "Start Delivery"
+msgstr "เริ่มดำเนินการ"
+
+#. module: od19_delivery_instruction
+msgid "Apply to Transfers"
+msgstr "ปรับใช้กับใบส่งของ"
+
+#. module: od19_delivery_instruction
+msgid "Mark Completed"
+msgstr "ทำเครื่องหมายเสร็จสิ้น"
+
+#. module: od19_delivery_instruction
+msgid "Create Billing Request"
+msgstr "สร้างคำขอเปิดบิล"
+
+#. module: od19_delivery_instruction
+msgid "New Billing Request"
+msgstr "คำขอเปิดบิลใหม่"
+
+#. module: od19_delivery_instruction
+msgid "Hold"
+msgstr "พักไว้"
+
+#. module: od19_delivery_instruction
+msgid "Resume"
+msgstr "ดำเนินการต่อ"
+
+#. module: od19_delivery_instruction
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#. module: od19_delivery_instruction
+msgid "Reset to Draft"
+msgstr "กลับเป็นฉบับร่าง"
+
+#. module: od19_delivery_instruction
+msgid "Revise"
+msgstr "แก้ไขใหม่"
+
+#. module: od19_delivery_instruction
+msgid "Confirm"
+msgstr "ยืนยัน"
+
+#. module: od19_delivery_instruction
+msgid "Discard"
+msgstr "ปิด"
+
+#. module: od19_delivery_instruction
+msgid "To Fulfill"
+msgstr "รอดำเนินการ"
+
+#. module: od19_delivery_instruction
+msgid "All Instructions"
+msgstr "คำสั่งทั้งหมด"
+
+#. module: od19_delivery_instruction
+#: model_terms:ir.ui.view,arch_db:od19_delivery_instruction.view_order_form_inherit_od19_delivery_instruction
+msgid "Delivery &amp; Billing"
+msgstr "การส่ง &amp; การเปิดบิล"
+
+#. module: od19_delivery_instruction
+msgid "Create Delivery Instruction"
+msgstr "สร้างคำสั่งส่งของ"
+
+#. module: od19_delivery_instruction
+msgid "Instructions"
+msgstr "คำสั่ง"
+
+#. module: od19_delivery_instruction
+msgid "Billing"
+msgstr "การเปิดบิล"
+
+#. module: od19_delivery_instruction
+msgid "Delivery"
+msgstr "การส่ง"
+
+#. module: od19_delivery_instruction
+msgid "Revision History"
+msgstr "ประวัติการแก้ไข"
+
+#. module: od19_delivery_instruction
+msgid "Hold / Cancel"
+msgstr "พัก / ยกเลิก"
+
+#. module: od19_delivery_instruction
+msgid "Delivery Instruction: Block Over-Stock"
+msgstr "คำสั่งส่งของ: ห้ามสั่งเกินสต็อก"
+
+#. module: od19_delivery_instruction
+msgid "Delivery Instruction: Require Assigned Admin"
+msgstr "คำสั่งส่งของ: บังคับระบุผู้ดูแล"
+
+#. module: od19_delivery_instruction
+msgid "Delivery Instruction multi-company"
+msgstr "คำสั่งส่งของหลายบริษัท"
+
+#. module: od19_delivery_instruction
+msgid "Delivery Instruction User"
+msgstr "ผู้ใช้คำสั่งส่งของ"
+
+#. module: od19_delivery_instruction
+msgid "Delivery Instruction Admin"
+msgstr "ผู้ดูแลคำสั่งส่งของ"
+
+#. module: od19_delivery_instruction
+msgid "Create a Delivery Instruction"
+msgstr "สร้างคำสั่งส่งของ"
+
+#. module: od19_delivery_instruction
+msgid "Draft Instruction"
+msgstr "ฉบับร่าง"
+
+#. module: od19_delivery_instruction
+msgid "Start"
+msgstr "เริ่ม"
+
+#. module: od19_delivery_instruction
+msgid "A reason is required to hold an instruction."
+msgstr "ต้องระบุเหตุผลก่อนพักคำสั่ง"
+
+#. module: od19_delivery_instruction
+msgid "A reason is required to cancel an instruction."
+msgstr "ต้องระบุเหตุผลก่อนยกเลิกคำสั่ง"
+
+#. module: od19_delivery_instruction
+msgid "Only a draft instruction can be submitted."
+msgstr "ส่งได้เฉพาะคำสั่งที่เป็นฉบับร่างเท่านั้น"
+
+#. module: od19_delivery_instruction
+msgid "Only a submitted instruction can be received."
+msgstr "รับทราบได้เฉพาะคำสั่งที่ส่งแล้วเท่านั้น"
+
+#. module: od19_delivery_instruction
+msgid "Only a submitted or received instruction can be started."
+msgstr "เริ่มดำเนินการได้เฉพาะคำสั่งที่ส่งแล้วหรือรับทราบแล้วเท่านั้น"
+
+#. module: od19_delivery_instruction
+msgid "Only a held instruction can be resumed."
+msgstr "ดำเนินการต่อได้เฉพาะคำสั่งที่ถูกพักไว้เท่านั้น"
+
+#. module: od19_delivery_instruction
+msgid "Only a cancelled or held instruction can be reset to draft."
+msgstr "กลับเป็นฉบับร่างได้เฉพาะคำสั่งที่ถูกยกเลิกหรือพักไว้เท่านั้น"
+
+#. module: od19_delivery_instruction
+msgid "Cannot reset to draft because a transfer has already been completed."
+msgstr "ไม่สามารถกลับเป็นฉบับร่างได้ เพราะมีใบส่งของที่เสร็จสิ้นแล้ว"
+
+#. module: od19_delivery_instruction
+msgid ""
+"Cannot submit this delivery instruction because it has no line with an "
+"instructed quantity. Add at least one line with a quantity greater than "
+"zero and try again."
+msgstr ""
+"ไม่สามารถส่งคำสั่งส่งของนี้ได้ เพราะไม่มีรายการที่ระบุจำนวนสั่งส่ง "
+"กรุณาเพิ่มอย่างน้อย 1 รายการที่มีจำนวนมากกว่าศูนย์แล้วลองอีกครั้ง"
+
+#. module: od19_delivery_instruction
+msgid "Instructed quantity cannot be negative."
+msgstr "จำนวนที่สั่งส่งต้องไม่ติดลบ"
+
+#. module: od19_delivery_instruction
+msgid ""
+"Select a sales order line for any line with an instructed quantity."
+msgstr "ต้องเลือกบรรทัดใบสั่งขายสำหรับรายการที่มีจำนวนสั่งส่ง"
+
+#. module: od19_delivery_instruction
+msgid ""
+"The sales order line must belong to the same sales order as the delivery "
+"instruction."
+msgstr "บรรทัดใบสั่งขายต้องอยู่ในใบสั่งขายเดียวกับคำสั่งส่งของ"
+
+#. module: od19_delivery_instruction
+msgid "A sales order line can only appear once per delivery instruction."
+msgstr "บรรทัดใบสั่งขายหนึ่งบรรทัดปรากฏได้เพียงครั้งเดียวต่อคำสั่งส่งของ"
+
+#. module: od19_delivery_instruction
+msgid "Explain why this instruction is held or cancelled..."
+msgstr "อธิบายเหตุผลที่พักหรือยกเลิกคำสั่งนี้..."

@@ -45,23 +45,23 @@ class IsoAuditProgram(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "name desc"
 
-    name = fields.Char(string="ชื่อแผนการตรวจสอบ", required=True, tracking=True)
-    year = fields.Integer(string="ปี", required=True, default=fields.Date.today().year, tracking=True)
+    name = fields.Char(string="Audit Plan Name", required=True, tracking=True)
+    year = fields.Integer(string="Year", required=True, default=fields.Date.today().year, tracking=True)
     standard_ids = fields.Many2many(
-        "od19.iso.standard", string="มาตรฐาน ISO", tracking=True,
+        "od19.iso.standard", string="ISO Standard", tracking=True,
     )
-    scope = fields.Text(string="ขอบเขตการตรวจสอบ", tracking=True)
+    scope = fields.Text(string="Audit Scope", tracking=True)
     state = fields.Selection(
         [("draft", "ร่าง"), ("approved", "อนุมัติแล้ว"), ("closed", "ปิด")],
-        string="สถานะ", default="draft", required=True, tracking=True,
+        string="Status", default="draft", required=True, tracking=True,
     )
     audit_ids = fields.One2many(
-        "od19.iso.audit", "program_id", string="การตรวจสอบ",
+        "od19.iso.audit", "program_id", string="Review",
     )
     company_id = fields.Many2one(
-        "res.company", string="บริษัท", default=lambda self: self.env.company,
+        "res.company", string="Company", default=lambda self: self.env.company,
     )
-    note = fields.Text(string="หมายเหตุ")
+    note = fields.Text(string="Note")
 
     def action_approve(self):
         for program in self:
@@ -92,48 +92,48 @@ class IsoAudit(models.Model):
     _order = "date_planned desc"
 
     name = fields.Char(
-        string="เลขที่การตรวจสอบ", required=True, tracking=True,
+        string="Review Number", required=True, tracking=True,
         default=lambda self: self.env["ir.sequence"].next_by_code("od19.iso.audit") or "/",
     )
-    title = fields.Char(string="หัวข้อการตรวจสอบ", required=True, tracking=True)
+    title = fields.Char(string="Audit Topic", required=True, tracking=True)
     program_id = fields.Many2one(
-        "od19.iso.audit.program", string="แผนการตรวจสอบ", ondelete="restrict", tracking=True,
+        "od19.iso.audit.program", string="Audit Plan", ondelete="restrict", tracking=True,
     )
     standard_ids = fields.Many2many(
-        "od19.iso.standard", string="มาตรฐาน ISO", tracking=True,
+        "od19.iso.standard", string="ISO Standard", tracking=True,
     )
-    audit_type = fields.Selection(AUDIT_TYPE, string="ประเภทการตรวจสอบ", required=True, tracking=True)
+    audit_type = fields.Selection(AUDIT_TYPE, string="Audit Type", required=True, tracking=True)
     state = fields.Selection(
-        AUDIT_STATUS, string="สถานะ", default="draft", required=True, tracking=True, copy=False,
+        AUDIT_STATUS, string="Status", default="draft", required=True, tracking=True, copy=False,
     )
-    date_planned = fields.Date(string="วันที่วางแผน", required=True, tracking=True)
-    date_start = fields.Date(string="วันที่เริ่ม", tracking=True)
-    date_end = fields.Date(string="วันที่สิ้นสุด", tracking=True)
+    date_planned = fields.Date(string="Planned Date", required=True, tracking=True)
+    date_start = fields.Date(string="Start Date", tracking=True)
+    date_end = fields.Date(string="End Date", tracking=True)
     lead_auditor_id = fields.Many2one(
-        "res.users", string="หัวหน้าผู้ตรวจสอบ", required=True, tracking=True,
+        "res.users", string="Lead Auditor", required=True, tracking=True,
     )
     auditor_ids = fields.Many2many(
-        "res.users", string="ผู้ตรวจสอบ", tracking=True,
+        "res.users", string="Auditor", tracking=True,
     )
     auditee_department_id = fields.Many2one(
-        "hr.department", string="แผนกที่ถูกตรวจสอบ", required=True, tracking=True,
+        "hr.department", string="Audited Department", required=True, tracking=True,
     )
-    process_audited = fields.Char(string="กระบวนการที่ตรวจสอบ", tracking=True)
-    iso_clauses = fields.Char(string="ข้อ ISO ที่ตรวจสอบ", tracking=True)
-    scope = fields.Text(string="ขอบเขต", tracking=True)
-    criteria = fields.Text(string="เกณฑ์การตรวจสอบ", tracking=True)
+    process_audited = fields.Char(string="Audited Process", tracking=True)
+    iso_clauses = fields.Char(string="Audited ISO Clause", tracking=True)
+    scope = fields.Text(string="Scope", tracking=True)
+    criteria = fields.Text(string="Audit Criteria", tracking=True)
     finding_ids = fields.One2many(
-        "od19.iso.audit.finding", "audit_id", string="ผลการตรวจสอบ (Findings)",
+        "od19.iso.audit.finding", "audit_id", string="Audit Findings",
     )
-    summary = fields.Text(string="สรุปผลการตรวจสอบ")
+    summary = fields.Text(string="Audit Result Summary")
     conclusion = fields.Selection(
         [("conforming", "สอดคล้อง"), ("nonconforming", "ไม่สอดคล้อง"), ("partial", "สอดคล้องบางส่วน")],
-        string="ผลสรุป", tracking=True,
+        string="Summary", tracking=True,
     )
-    report_date = fields.Date(string="วันที่รายงาน", tracking=True)
-    follow_up_date = fields.Date(string="วันที่ติดตามผล", tracking=True)
-    close_date = fields.Date(string="วันที่ปิดการตรวจสอบ", tracking=True)
-    attachment_ids = fields.Many2many("ir.attachment", string="ไฟล์แนบ")
+    report_date = fields.Date(string="Report Date", tracking=True)
+    follow_up_date = fields.Date(string="Follow-up Date", tracking=True)
+    close_date = fields.Date(string="Audit Close Date", tracking=True)
+    attachment_ids = fields.Many2many("ir.attachment", string="Attachment")
 
     def _od19_gate_specs(self):
         """Required data per audit stage, with Where / How-to-fix (Tier-2)."""
@@ -280,24 +280,24 @@ class IsoAuditFinding(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "audit_id, id"
 
-    name = fields.Char(string="หัวข้อ", required=True, tracking=True)
+    name = fields.Char(string="Subject", required=True, tracking=True)
     audit_id = fields.Many2one(
-        "od19.iso.audit", string="การตรวจสอบ", required=True, ondelete="cascade", tracking=True,
+        "od19.iso.audit", string="Review", required=True, ondelete="cascade", tracking=True,
     )
-    severity = fields.Selection(FINDING_SEVERITY, string="ระดับ", required=True, tracking=True)
+    severity = fields.Selection(FINDING_SEVERITY, string="Level", required=True, tracking=True)
     status = fields.Selection(
-        FINDING_STATUS, string="สถานะ", default="open", required=True, tracking=True,
+        FINDING_STATUS, string="Status", default="open", required=True, tracking=True,
     )
-    iso_clause = fields.Char(string="ข้อ ISO", tracking=True)
-    requirement = fields.Text(string="ข้อกำหนด", tracking=True)
-    evidence = fields.Text(string="หลักฐาน", tracking=True)
-    description = fields.Text(string="รายละเอียด", tracking=True)
-    correct_action = fields.Text(string="การแก้ไข (Corrective Action)")
-    root_cause = fields.Text(string="สาเหตุที่แท้จริง")
-    responsible_id = fields.Many2one("res.users", string="ผู้รับผิดชอบ", tracking=True)
-    due_date = fields.Date(string="วันกำหนด", tracking=True)
-    verification_date = fields.Date(string="วันที่ตรวจสอบ", tracking=True)
-    close_date = fields.Date(string="วันที่ปิด", tracking=True)
+    iso_clause = fields.Char(string="ISO Clause", tracking=True)
+    requirement = fields.Text(string="Requirement", tracking=True)
+    evidence = fields.Text(string="Evidence", tracking=True)
+    description = fields.Text(string="Details", tracking=True)
+    correct_action = fields.Text(string="Corrective Action")
+    root_cause = fields.Text(string="Root Cause")
+    responsible_id = fields.Many2one("res.users", string="Responsible", tracking=True)
+    due_date = fields.Date(string="Due Date", tracking=True)
+    verification_date = fields.Date(string="Audit Date", tracking=True)
+    close_date = fields.Date(string="Close Date", tracking=True)
 
     def _od19_gate_specs(self):
         """Required data per finding stage, with Where / How-to-fix (Tier-2)."""

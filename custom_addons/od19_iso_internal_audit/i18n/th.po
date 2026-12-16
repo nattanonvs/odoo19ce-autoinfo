@@ -66,3 +66,228 @@ msgid ""
 msgstr ""
 "ข้อบกพร่อง '%(title)s' (การตรวจสอบ %(audit)s) เกินกำหนดมาแล้ว "
 "%(days)s วัน (วันครบกำหนด: %(due)s)"
+
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "Annual Audit Plan"
+msgstr "แผนการตรวจสอบประจำปี"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "Approve"
+msgstr "อนุมัติ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Attachment"
+msgstr "ไฟล์แนบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audit Close Date"
+msgstr "วันที่ปิดการตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audit Criteria"
+msgstr "เกณฑ์การตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audit Date"
+msgstr "วันที่ตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "Audit Finding"
+msgstr "ผลการตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audit Findings"
+msgstr "ผลการตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audit Plan"
+msgstr "แผนการตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audit Plan Name"
+msgstr "ชื่อแผนการตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audit Result Summary"
+msgstr "สรุปผลการตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audit Scope"
+msgstr "ขอบเขตการตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audit Topic"
+msgstr "หัวข้อการตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audit Type"
+msgstr "ประเภทการตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audited Department"
+msgstr "แผนกที่ถูกตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audited ISO Clause"
+msgstr "ข้อ ISO ที่ตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Audited Process"
+msgstr "กระบวนการที่ตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Auditor"
+msgstr "ผู้ตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "Cancel"
+msgstr "ยกเลิก"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "Check"
+msgstr "ตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "Close"
+msgstr "ปิด"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Close Date"
+msgstr "วันที่ปิด"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "Close Review"
+msgstr "ปิดการตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Company"
+msgstr "บริษัท"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Corrective Action"
+msgstr "การแก้ไข"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Details"
+msgstr "รายละเอียด"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Due Date"
+msgstr "วันกำหนด"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "End Date"
+msgstr "วันที่สิ้นสุด"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Evidence"
+msgstr "หลักฐาน"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "Follow-Up"
+msgstr "ติดตามผล"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Follow-up Date"
+msgstr "วันที่ติดตามผล"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "ISO Clause"
+msgstr "ข้อ ISO"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "ISO Standard"
+msgstr "มาตรฐาน ISO"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "In Progress"
+msgstr "กำลังแก้ไข"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "Internal Audit"
+msgstr "การตรวจสอบภายใน"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Lead Auditor"
+msgstr "หัวหน้าผู้ตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Level"
+msgstr "ระดับ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Note"
+msgstr "หมายเหตุ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "Plan"
+msgstr "วางแผน"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Planned Date"
+msgstr "วันที่วางแผน"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "Reopen"
+msgstr "เปิดใหม่"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Report Date"
+msgstr "วันที่รายงาน"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Requirement"
+msgstr "ข้อกำหนด"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "Reset to Draft"
+msgstr "กลับเป็นร่าง"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Responsible"
+msgstr "ผู้รับผิดชอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "Result Report"
+msgstr "รายงานผล"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Review"
+msgstr "การตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Review Number"
+msgstr "เลขที่การตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Root Cause"
+msgstr "สาเหตุที่แท้จริง"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Scope"
+msgstr "ขอบเขต"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Start Date"
+msgstr "วันที่เริ่ม"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+msgid "Start Review"
+msgstr "เริ่มตรวจสอบ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Status"
+msgstr "สถานะ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Subject"
+msgstr "หัวข้อ"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Summary"
+msgstr "ผลสรุป"
+#. module: od19_iso_internal_audit
+#: code:addons/od19_iso_internal_audit/models/audit.py:0
+msgid "Year"
+msgstr "ปี"

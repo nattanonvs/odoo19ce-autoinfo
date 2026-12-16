@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ข้อเสนอปรับปรุง — รายงานบัญชีแยกประเภท (General Ledger) OD19</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#9E2424; --maroon-soft:#c76b6b; --ink:#1f2430; --muted:#8b93a3;
+    --line:#e7eaef; --bg:#f6f7f9; --card:#fff;
+    --new:#0f7b4f; --new-bg:#e8f6ef; --warn:#a15a00; --warn-bg:#fdf3e4;
+    --blue:#3f6fb5; --blue-bg:#eef3fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 20px 72px;font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;
+       background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
+  .wrap{max-width:1180px;margin:0 auto}
+  .banner{background:#2b1c1c;color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;
+          display:flex;gap:10px;align-items:center;margin-bottom:22px}
+  .banner b{color:#ffcfcf;font-weight:600}
+  h1{font-size:23px;font-weight:700;margin:0 0 4px}
+  h1 .sub{display:block;font-size:13.5px;font-weight:400;color:var(--muted);margin-top:6px}
+  h2{font-size:17px;font-weight:700;color:var(--maroon);margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+  h2 .n{display:inline-flex;width:24px;height:24px;border-radius:7px;background:var(--maroon);color:#fff;
+        font-size:13px;align-items:center;justify-content:center;font-weight:700}
+  .lead{color:#4a5261;margin:0 0 8px}
+
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+  @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;
+        box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .mini .k{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px}
+  .mini .t{font-weight:700;font-size:14.5px;margin-bottom:4px}
+  .mini .d{font-size:13px;color:#5a6373}
+  .mini .badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:20px;margin-top:8px}
+  .b-new{background:var(--new-bg);color:var(--new)}
+  .b-warn{background:var(--warn-bg);color:var(--warn)}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+         box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px rgba(16,24,40,.05);margin-top:12px}
+  .panel > header{padding:12px 18px;border-bottom:1px solid var(--line);
+      background:linear-gradient(180deg,#fff,#fbfcfd);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .panel > header h3{margin:0;font-size:15px;font-weight:700;color:var(--maroon)}
+  .tag{font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:2px 10px;white-space:nowrap}
+
+  .wiz{padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:760px){.wiz{grid-template-columns:1fr}}
+  .fld{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:6px 0;border-bottom:1px dashed #eef0f4}
+  .fld:last-child{border-bottom:0}
+  .fld .lbl{color:#3a4250;font-size:13.5px}
+  .fld .val{font-size:13px;color:#5a6373;background:#f4f6f9;border:1px solid var(--line);border-radius:7px;
+            padding:2px 10px;min-width:120px;text-align:right}
+  .fld .val.new{background:var(--new-bg);border-color:#bfe4d1;color:var(--new);font-weight:600}
+  .fld .val.keep{background:#fff}
+  .legendrow{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#5a6373;margin:8px 0 0}
+  .legendrow span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .d-new{background:var(--new)}.d-keep{background:#c7ccd6}.d-warn{background:var(--warn)}
+
+  /* ---- Report mock ---- */
+  .paper{margin:16px 0 0;background:#fff;border:1px solid #dfe3ea;border-radius:8px;padding:22px 24px 26px;
+         box-shadow:0 12px 30px rgba(16,24,40,.08)}
+  .rep-top{display:flex;justify-content:space-between;font-size:11.5px;color:#444}
+  .rep-title{text-align:center;margin:6px 0 10px}
+  .rep-title .co{font-size:16px;font-weight:700}
+  .rep-title .nm{font-size:15px;font-weight:700;margin-top:4px}
+  .rep-title .line{font-size:12.5px;margin-top:3px;color:#2a2f3a}
+  .rep-title .line b{font-weight:700}
+  .sortline{font-size:12.5px;margin:8px 0 12px}
+  table.rep{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+  table.rep th,table.rep td{padding:5px 6px;border-bottom:1px solid #eef0f4;vertical-align:top;text-align:left}
+  table.rep thead th{font-weight:700;background:#f4f7fb;border-bottom:1.5px solid #cdd6e2;white-space:nowrap;font-size:11px}
+  table.rep td.amt,table.rep th.amt{text-align:right;white-space:nowrap}
+  tr.acct td{background:#eaf1fb;font-weight:700;font-size:12px;border-bottom:1px solid #cdd6e2;border-top:1px solid #cdd6e2}
+  tr.bal td{background:#fbfcfe;color:#3a4250;font-style:italic}
+  tr.sub td{font-weight:700;background:#f6f8fb;border-top:1px solid #d8dde6;border-bottom:1px solid #d8dde6}
+  tr.grand td{font-weight:700;background:#fbeeee;color:var(--maroon);border-top:2px solid var(--maroon-soft);font-size:12.5px}
+  .colnew{background:#f4fbf7}
+  th .mark{display:block;font-size:9.5px;color:var(--new);font-weight:700;letter-spacing:.02em}
+
+  .notes{padding:6px 18px 18px}
+  .notes ol{margin:8px 0 0;padding-left:22px}
+  .notes li{margin:7px 0}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:20px;margin-right:6px}
+  .p-must{background:#fde7e7;color:#9E2424}.p-decide{background:var(--warn-bg);color:var(--warn)}.p-ok{background:var(--new-bg);color:var(--new)}
+
+  table.map{width:100%;border-collapse:collapse;font-size:13px}
+  table.map th,table.map td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.map thead th{background:#fafbfc;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+  table.map code{background:#f2f4f8;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px;color:#334}
+  .st{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:20px;white-space:nowrap}
+  .st-have{background:var(--new-bg);color:var(--new)}
+  .st-show{background:var(--blue-bg);color:var(--blue)}
+  .st-open{background:var(--warn-bg);color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <b>ข้อเสนอ (Proposal)</b>
+    <span>ยึดตามภาพอ้างอิง 2 ภาพ — รายงานบัญชีแยกประเภท (General Ledger) · โมดูล <code>od19_reporting_jasper</code> · ยังไม่แก้โค้ด รออนุมัติ</span>
+  </div>
+
+  <h1>ปรับการแสดงข้อมูล "รายงานบัญชีแยกประเภท" ให้ครอบคลุม
+    <span class="sub">จาก <b>9 คอลัมน์</b> เป็น <b>11 คอลัมน์ + โครงสร้างยอดยกมา/ยกไป/ยอดรวมต่อบัญชี/รวมทั้งสิ้น</b> · อ้างอิงไฟล์ general_ledger.jrxml + wizard/general_ledger.py</span>
+  </h1>
+
+  <!-- 1. สรุปสิ่งที่เสนอ -->
+  <h2><span class="n">1</span> สรุปสิ่งที่เสนอ (4 ด้าน)</h2>
+  <div class="cards">
+    <div class="mini">
+      <div class="k">ด้านที่ 1</div>
+      <div class="t">เพิ่มคอลัมน์ข้อมูล</div>
+      <div class="d">สมุดรายวัน (journal), เลขประจำตัวผู้เสียภาษี และสาขาของคู่ค้า</div>
+      <span class="badge b-new">ข้อมูลมีในระบบแล้ว</span>
+    </div>
+    <div class="mini">
+      <div class="k">ด้านที่ 2</div>
+      <div class="t">ยอดยกมา / ยกไป</div>
+      <div class="d">แสดง Balance Forward หัวบัญชี และคงเหลือยกไป ท้ายบัญชี</div>
+      <span class="badge b-new">มี Subdataset คำนวณไว้แล้ว</span>
+    </div>
+    <div class="mini">
+      <div class="k">ด้านที่ 3</div>
+      <div class="t">ยอดรวมต่อบัญชี + รวมทั้งสิ้น</div>
+      <div class="d">ผลรวม เดบิต/เครดิต/คงเหลือ แยกรายบัญชี และยอดรวมท้ายรายงาน</div>
+      <span class="badge b-new">มี Variable คำนวณไว้แล้ว</span>
+    </div>
+    <div class="mini">
+      <div class="k">ด้านที่ 4</div>
+      <div class="t">ปรับรูปแบบการอ่าน</div>
+      <div class="d">หัวบัญชีเด่นชัด, สลับสีบรรทัด, ตัดบรรทัดอัตโนมัติสำหรับข้อความยาว</div>
+      <span class="badge b-warn">ปรับ Layout</span>
+    </div>
+  </div>
+
+  <!-- 2. wizard -->
+  <h2><span class="n">2</span> หน้าต่างตัวกรอง (Wizard) — ก่อน / หลัง</h2>
+  <p class="lead">เพิ่มตัวเลือกช่วยควบคุมความ "ครอบคลุม" ของรายงาน โดยของเดิมทั้งหมดยังคงอยู่</p>
+  <div class="panel">
+    <header><h3>general.ledger.report — ตัวเลือกก่อนออกรายงาน</h3><span class="tag">Accounting › Reporting</span></header>
+    <div class="wiz">
+      <div>
+        <div class="fld"><span class="lbl">From Date</span><span class="val keep">01-01-2569</span></div>
+        <div class="fld"><span class="lbl">To Date</span><span class="val keep">15-12-2569</span></div>
+        <div class="fld"><span class="lbl">Target Moves</span><span class="val keep">เฉพาะที่ผ่านรายการแล้ว</span></div>
+        <div class="fld"><span class="lbl">Sorting</span><span class="val keep">รหัสบัญชี</span></div>
+        <div class="fld"><span class="lbl">Date Format / Calendars Year</span><span class="val keep">dd-MM-yyyy · พ.ศ.</span></div>
+        <div class="fld"><span class="lbl">Account / Journal / Analytic</span><span class="val keep">ทั้งหมด</span></div>
+      </div>
+      <div>
+        <div class="fld"><span class="lbl">แสดงยอดยกมา (Balance Forward)</span><span class="val new">เปิด</span></div>
+        <div class="fld"><span class="lbl">แสดงยอดรวมต่อบัญชี</span><span class="val new">เปิด</span></div>
+        <div class="fld"><span class="lbl">แสดงยอดรวมทั้งสิ้น</span><span class="val new">เปิด</span></div>
+        <div class="fld"><span class="lbl">แสดงเลขภาษี / สาขา คู่ค้า</span><span class="val new">เปิด</span></div>
+        <div class="fld"><span class="lbl">แสดงสมุดรายวัน</span><span class="val new">เปิด</span></div>
+        <div class="fld"><span class="lbl">บัญชีที่ไม่มีการเคลื่อนไหว</span><span class="val new">แสดงเฉพาะมียอด</span></div>
+      </div>
+    </div>
+    <div class="notes" style="padding-top:0">
+      <div class="legendrow">
+        <span><i class="dot d-keep"></i> คงเดิม</span>
+        <span><i class="dot d-new"></i> เพิ่มใหม่</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. report mock -->
+  <h2><span class="n">3</span> ตัวอย่างรายงานหลังปรับปรุง (Mockup)</h2>
+  <p class="lead">คอลัมน์พื้นเขียว / มีป้าย NEW = ของใหม่ · ใช้ข้อมูลตัวอย่างตามภาพอ้างอิง</p>
+
+  <div class="paper">
+    <div class="rep-top">
+      <div>วัน-เวลาพิมพ์ : 15-12-2569 22:02:20<br>พิมพ์โดย : NAOWARAT DAENGARAM</div>
+      <div style="text-align:right">หน้าที่ 1 of 1</div>
+    </div>
+    <div class="rep-title">
+      <div class="co">บริษัท ออโต้อินโฟ จำกัด</div>
+      <div class="nm">รายงานบัญชีแยกประเภท</div>
+      <div class="line">จากวันที่ <b>01-01-2569</b> ถึงวันที่ <b>15-12-2569</b></div>
+      <div class="line"><b>Accounts :</b> ทั้งหมด &nbsp;·&nbsp; <b>Journals :</b> ทั้งหมด &nbsp;·&nbsp; <b>Target Moves :</b> เฉพาะที่ผ่านรายการแล้ว</div>
+      <div class="line"><b>Analytic Accounts :</b> ทั้งหมด</div>
+      <div class="line"><b>จัดเรียงข้อมูลตาม :</b> รหัสบัญชี</div>
+    </div>
+    <div class="sortline">หน่วย : บาท</div>
+
+    <table class="rep">
+      <thead>
+        <tr>
+          <th style="width:66px">วันที่เอกสาร</th>
+          <th style="width:104px">เลขที่เอกสาร</th>
+          <th style="width:78px">เลขที่ Voucher</th>
+          <th style="width:70px">สมุดรายวัน<span class="mark">NEW</span></th>
+          <th style="width:110px">เอกสารอ้างอิง</th>
+          <th>รายละเอียด/คำอธิบาย</th>
+          <th style="width:104px">ชื่อคู่ค้า</th>
+          <th style="width:92px">เลขผู้เสียภาษี<span class="mark">NEW</span></th>
+          <th style="width:52px">สาขา<span class="mark">NEW</span></th>
+          <th class="amt" style="width:78px">เดบิต</th>
+          <th class="amt" style="width:78px">เครดิต</th>
+          <th class="amt" style="width:92px">คงเหลือ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- ===== บัญชี 1 ===== -->
+        <tr class="acct"><td colspan="12">1130.01 &nbsp; เช็ค</td></tr>
+        <tr class="bal"><td>15-12-2569</td><td></td><td></td><td></td><td></td><td>ยอดยกมา (Balance Forward)</td><td></td><td></td><td></td><td class="amt">0.00</td><td class="amt">0.00</td><td class="amt">0.00</td></tr>
+        <tr>
+          <td>15-12-2569</td><td>INV/2026/00649</td><td>—</td><td>ACX</td><td>เลข PO 1234</td>
+          <td>เลข PO 1234 - INV/2026/00649</td><td>บางจาก ศรีราชา</td><td>0105xxxxxxxxx</td><td>00000</td>
+          <td class="amt">321,000.00</td><td class="amt">0.00</td><td class="amt">321,000.00</td>
+        </tr>
+        <tr>
+          <td>15-12-2569</td><td>PBNK1/2026/00009</td><td>—</td><td>BNK1</td><td>Manual Payment: INV/2026/00649</td>
+          <td>Manual Payment: INV/2026/00649</td><td>บางจาก ศรีราชา</td><td>0105xxxxxxxxx</td><td>00000</td>
+          <td class="amt">0.00</td><td class="amt">321,000.00</td><td class="amt">0.00</td>
+        </tr>
+        <tr>
+          <td>15-12-2569</td><td>Cheque บางจาก 2026/0009</td><td>—</td><td>BNK1</td><td>Cheque #Cheque บางจาก 2026/0009</td>
+          <td>Customer Cheque Received: Cheque บางจาก 2026/0009</td><td>บางจาก ศรีราชา</td><td>0105xxxxxxxxx</td><td>00000</td>
+          <td class="amt">0.00</td><td class="amt">321,000.00</td><td class="amt">(321,000.00)</td>
+        </tr>
+        <tr class="sub"><td colspan="9">รวมบัญชี 1130.01</td><td class="amt">321,000.00</td><td class="amt">642,000.00</td><td class="amt">(321,000.00)</td></tr>
+        <tr class="bal"><td>15-12-2569</td><td colspan="9">ยอดยกไป (Balance Carried Forward)</td><td class="amt">321,000.00</td><td class="amt">642,000.00</td><td class="amt">(321,000.00)</td></tr>
+
+        <!-- ===== บัญชี 2 ===== -->
+        <tr class="acct"><td colspan="12">1131-01 &nbsp; เงินทดรองจ่าย-พนักงาน</td></tr>
+        <tr class="bal"><td>15-12-2569</td><td colspan="9">ยอดยกมา (Balance Forward)</td><td class="amt">50,000.00</td><td class="amt">0.00</td><td class="amt">50,000.00</td></tr>
+        <tr>
+          <td>08-12-2569</td><td>TRV/2026/0012</td><td>—</td><td>EXP</td><td>ADV-2026-012</td>
+          <td>เบิกทดรองจ่าย เดินทางต่างจังหวัด</td><td>สมชาย ใจดี</td><td>1103xxxxxxxxx</td><td>00000</td>
+          <td class="amt">12,500.00</td><td class="amt">0.00</td><td class="amt">62,500.00</td>
+        </tr>
+        <tr>
+          <td>12-12-2569</td><td>CLR/2026/0007</td><td>—</td><td>EXP</td><td>CLR-2026-007</td>
+          <td>เคลียร์ทดรองจ่าย พร้อมค่าใช้จ่าย</td><td>สมชาย ใจดี</td><td>1103xxxxxxxxx</td><td>00000</td>
+          <td class="amt">0.00</td><td class="amt">9,800.00</td><td class="amt">52,700.00</td>
+        </tr>
+        <tr class="sub"><td colspan="9">รวมบัญชี 1131-01</td><td class="amt">62,500.00</td><td class="amt">9,800.00</td><td class="amt">52,700.00</td></tr>
+        <tr class="bal"><td>15-12-2569</td><td colspan="9">ยอดยกไป (Balance Carried Forward)</td><td class="amt">62,500.00</td><td class="amt">9,800.00</td><td class="amt">52,700.00</td></tr>
+
+        <!-- ===== รวมทั้งสิ้น ===== -->
+        <tr class="grand"><td colspan="9">รวมทั้งสิ้น (Grand Total)</td><td class="amt">383,500.00</td><td class="amt">651,800.00</td><td class="amt">(268,300.00)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 4. mapping -->
+  <h2><span class="n">4</span> ตารางแมปคอลัมน์ → แหล่งข้อมูล (Odoo 19)</h2>
+  <p class="lead">ยืนยันได้ว่า <b>ข้อมูลส่วนที่เพิ่มมีอยู่ใน query แล้ว</b> — งานหลักคือ "นำมาแสดง" ไม่ใช่ "ดึงใหม่"</p>
+  <div class="panel">
+    <table class="map">
+      <thead>
+        <tr><th style="width:200px">คอลัมน์ในรายงาน</th><th style="width:270px">แหล่งข้อมูล (Odoo 19)</th><th>สถานะ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>วันที่เอกสาร</td><td><code>account_move_line.date</code></td><td><span class="st st-have">มีอยู่</span></td></tr>
+        <tr><td>เลขที่เอกสาร</td><td><code>account_move.name</code></td><td><span class="st st-have">มีอยู่</span></td></tr>
+        <tr><td>เลขที่ Voucher</td><td>(ยังไม่มี field ต้นทางใน v19)</td><td><span class="st st-open">ต้องตัดสินใจ</span></td></tr>
+        <tr><td>สมุดรายวัน <b>NEW</b></td><td><code>account_journal.code</code> → <code>journal_name</code></td><td><span class="st st-show">มีข้อมูล ยังไม่แสดง</span></td></tr>
+        <tr><td>เอกสารอ้างอิง</td><td><code>account_move.ref</code></td><td><span class="st st-have">มีอยู่</span></td></tr>
+        <tr><td>รายละเอียด/คำอธิบาย</td><td><code>account_move_line.name</code></td><td><span class="st st-have">มีอยู่</span></td></tr>
+        <tr><td>ชื่อคู่ค้า</td><td><code>res_partner.name</code></td><td><span class="st st-have">มีอยู่</span></td></tr>
+        <tr><td>เลขประจำตัวผู้เสียภาษี <b>NEW</b></td><td><code>res_partner.vat</code> → <code>partner_vat</code></td><td><span class="st st-show">มีข้อมูล ยังไม่แสดง</span></td></tr>
+        <tr><td>สาขา <b>NEW</b></td><td><code>res_partner.branch_code</code> → <code>partner_branch_code</code></td><td><span class="st st-show">มีข้อมูล ยังไม่แสดง</span></td></tr>
+        <tr><td>เดบิต / เครดิต</td><td><code>aml.debit</code> / <code>aml.credit</code></td><td><span class="st st-have">มีอยู่</span></td></tr>
+        <tr><td>คงเหลือ</td><td>variable <code>v_Balance_Accum</code></td><td><span class="st st-have">มีอยู่</span></td></tr>
+        <tr><td>ยอดยกมา (Balance Forward)</td><td>subdataset <code>V_T_Bal</code> (ผลรวมก่อน From Date)</td><td><span class="st st-have">มีอยู่</span></td></tr>
+        <tr><td>ยอดรวมต่อบัญชี</td><td><code>v_Group_Debit / v_Group_Credit / v_Group_Balance</code></td><td><span class="st st-have">มีอยู่</span></td></tr>
+        <tr><td>รวมทั้งสิ้น (Grand Total)</td><td><code>v_Total_Debit / v_Total_Credit</code></td><td><span class="st st-have">มีอยู่</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 5. notes -->
+  <h2><span class="n">5</span> ประเด็นที่ต้องตัดสินใจก่อนลงมือ</h2>
+  <div class="panel">
+    <div class="notes">
+      <ol>
+        <li><span class="pill p-decide">ตัดสินใจ</span> <b>คอลัมน์ "เลขที่ Voucher"</b> — ปัจจุบันเว้นว่างโดยตั้งใจ (ฟิลด์ <code>voucher_running_no</code> ไม่มีใน Odoo 19). ต้องการให้: (ก) ตัดคอลัมน์ออก, (ข) ใช้ <code>account_move.name</code> แทน, หรือ (ค) คงไว้ (ว่าง) เพื่อให้ตรงภาพเดิม?</li>
+        <li><span class="pill p-decide">ตัดสินใจ</span> <b>เลขประจำตัวผู้เสียภาษี / สาขา</b> — จะแสดงเป็น <b>คอลัมน์แยก</b> (ตารางกว้างขึ้น ~900pt) หรือ <b>ซ้อนบรรทัดใต้ชื่อคู่ค้า</b> (คงความกว้างกระดาษเดิม)?</li>
+        <li><span class="pill p-must">ข้อกำหนด</span> ใน v19 <code>partner_vat</code> / <code>branch_code</code> อาจว่างในหลายเรคคอร์ด — จะแสดงค่าว่าง หรือใส่ "—" ?</li>
+        <li><span class="pill p-ok">เทคนิค</span> การแบ่งหน้า: ให้หัวคอลัมน์พิมพ์ซ้ำทุกหน้า และ <b>ไม่ตัดกลุ่มบัญชีขาดกลางหน้า</b> (แต่ละบัญชีเริ่มหน้าใหม่ได้เมื่อจำเป็น)</li>
+        <li><span class="pill p-ok">ตรวจสอบ</span> ยอดต้องกระทบยอด: ยกมา + เดบิต − เครดิต = ยกไป ต่อบัญชี และผลรวมทุกบัญชี = รวมทั้งสิ้น</li>
+      </ol>
+      <p style="color:var(--muted);font-size:12.5px;margin-top:14px">
+        * นี่เป็นข้อเสนอ/mockup เท่านั้น — ยังไม่แก้ไฟล์ <code>general_ledger.jrxml</code> หรือ <code>general_ledger.py</code> · เมื่อยืนยันแนวทางแล้วจะดำเนินการตามขั้นตอน S1 (pdev) ตามกฎ AGENTS.md ต่อไป
+      </p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

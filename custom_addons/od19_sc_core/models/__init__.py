@@ -5,3 +5,6 @@ from . import od19_sc_design_token
 from . import od19_sc_formula
 from . import od19_sc_integration
 from . import od19_sc_revision
+from . import od19_sc_right_rule
+from . import ir_model_access
+from . import res_users

@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== LINE VIEWS ==================== -->
+    <record id="view_od19_delivery_instruction_line_list" model="ir.ui.view">
+        <field name="name">od19.delivery.instruction.line.list</field>
+        <field name="model">od19.delivery.instruction.line</field>
+        <field name="arch" type="xml">
+            <list string="Instruction Lines" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="sale_line_id"
+                       domain="[('order_id', '=', parent.sale_order_id), ('display_type', '=', False)]"
+                       options="{'no_create': True}"/>
+                <field name="product_id" readonly="1"/>
+                <field name="ordered_qty" readonly="1"/>
+                <field name="qty_prev_instructed" readonly="1"/>
+                <field name="qty_instructed" sum="Instructed"/>
+                <field name="qty_delivered" readonly="1"/>
+                <field name="qty_remaining" readonly="1"/>
+                <field name="billing_intent"/>
+                <field name="od19_supply_on_hand_qty" readonly="1" optional="hide"/>
+                <field name="od19_supply_incoming_qty" readonly="1" optional="hide"/>
+                <field name="od19_supply_short" readonly="1" optional="show"/>
+                <field name="note"/>
+                <field name="product_uom_id" groups="uom.group_uom" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ==================== FORM ==================== -->
+    <record id="view_od19_delivery_instruction_form" model="ir.ui.view">
+        <field name="name">od19.delivery.instruction.form</field>
+        <field name="model">od19.delivery.instruction</field>
+        <field name="arch" type="xml">
+            <form string="Delivery Instruction">
+                <header>
+                    <button name="action_submit" type="object" string="Submit"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_receive" type="object" string="Receive"
+                            class="btn-primary" invisible="state != 'submitted'"/>
+                    <button name="action_start" type="object" string="Start Delivery"
+                            invisible="state not in ['submitted', 'received']"/>
+                    <button name="action_apply_to_transfers" type="object"
+                            string="Apply to Transfers"
+                            invisible="state not in ['submitted', 'received', 'in_progress', 'partially_completed']"/>
+                    <button name="action_complete" type="object" string="Mark Completed"
+                            invisible="state in ['draft', 'completed', 'cancelled']"/>
+                    <button name="action_od19_create_billing_request" type="object"
+                            string="Create Billing Request"
+                            invisible="state not in ['partially_completed', 'completed']"/>
+                    <button name="action_hold" type="object" string="Hold"
+                            invisible="state in ['draft', 'completed', 'cancelled', 'on_hold']"/>
+                    <button name="action_resume" type="object" string="Resume"
+                            invisible="state != 'on_hold'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ['completed', 'cancelled']"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state not in ['on_hold', 'cancelled']"/>
+                    <button name="action_revise" type="object" string="Revise"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,received,in_progress,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="action_od19_view_transfers"
+                                class="oe_stat_button" icon="fa-truck"
+                                invisible="picking_count == 0">
+                            <field name="picking_count" widget="statinfo" string="Transfers"/>
+                        </button>
+                        <button type="object" name="action_od19_view_billing_requests"
+                                class="oe_stat_button" icon="fa-usd"
+                                invisible="billing_request_count == 0">
+                            <field name="billing_request_count" widget="statinfo" string="Billing"/>
+                        </button>
+                        <button type="object" name="action_od19_create_billing_request"
+                                class="oe_stat_button" icon="fa-plus"
+                                string="New Billing Request"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="sale_order_id"
+                                   options="{'no_create': True}"
+                                   readonly="state != 'draft'"/>
+                            <field name="partner_id"/>
+                            <field name="partner_shipping_id"
+                                   options="{'no_create': True}"
+                                   groups="account.group_delivery_invoice_address"/>
+                            <field name="project_id"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="instruction_date"/>
+                            <field name="requested_delivery_date" required="state != 'draft'"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="salesperson_id"/>
+                            <field name="assigned_admin_id"/>
+                            <field name="received_by_id" invisible="not received_by_id"/>
+                            <field name="received_at" invisible="not received_at"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines" name="lines">
+                            <field name="line_ids" nolabel="1"
+                                   readonly="state != 'draft'"
+                                   context="{'default_instruction_id': id}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="sale_line_id"
+                                           domain="[('order_id', '=', parent.sale_order_id), ('display_type', '=', False)]"
+                                           options="{'no_create': True}"/>
+                                    <field name="product_id" readonly="1"/>
+                                    <field name="ordered_qty" readonly="1"/>
+                                    <field name="qty_prev_instructed" readonly="1"/>
+                                    <field name="qty_instructed" sum="Instructed"/>
+                                    <field name="qty_delivered" readonly="1"/>
+                                    <field name="qty_remaining" readonly="1"/>
+                                    <field name="billing_intent"/>
+                                    <field name="od19_supply_on_hand_qty" readonly="1" optional="hide"/>
+                                    <field name="od19_supply_incoming_qty" readonly="1" optional="hide"/>
+                                    <field name="od19_supply_short" readonly="1" optional="show"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Instructions" name="instructions">
+                            <group>
+                                <field name="delivery_contact"/>
+                                <field name="delivery_note"
+                                       placeholder="Delivery instruction for the admin team..."/>
+                                <field name="billing_note"
+                                       placeholder="Billing instruction for the accounting team..."/>
+                                <field name="remark"/>
+                            </group>
+                        </page>
+                        <page string="Transfers" name="transfers"
+                              invisible="picking_count == 0">
+                            <field name="picking_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="partner_id"/>
+                                    <field name="scheduled_date"/>
+                                    <field name="state"/>
+                                    <field name="origin"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Billing" name="billing"
+                              invisible="billing_request_count == 0">
+                            <field name="billing_request_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="partner_id"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Revision History" name="revision"
+                              invisible="not previous_instruction_id and not next_instruction_ids">
+                            <group>
+                                <field name="previous_instruction_id"/>
+                            </group>
+                            <field name="next_instruction_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="instruction_date"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Hold / Cancel" name="reasons"
+                              invisible="not hold_reason and not cancel_reason">
+                            <group>
+                                <field name="hold_reason" invisible="not hold_reason"/>
+                                <field name="cancel_reason" invisible="not cancel_reason"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ==================== LIST ==================== -->
+    <record id="view_od19_delivery_instruction_list" model="ir.ui.view">
+        <field name="name">od19.delivery.instruction.list</field>
+        <field name="model">od19.delivery.instruction</field>
+        <field name="arch" type="xml">
+            <list string="Delivery Instructions"
+                  decoration-danger="state == 'cancelled'"
+                  decoration-warning="state == 'on_hold'"
+                  decoration-success="state == 'completed'">
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <field name="instruction_date"/>
+                <field name="requested_delivery_date"/>
+                <field name="salesperson_id"/>
+                <field name="assigned_admin_id" optional="show"/>
+                <field name="priority" widget="priority" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state in ['submitted', 'received', 'in_progress']"
+                       decoration-warning="state == 'on_hold'"
+                       decoration-success="state == 'completed'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ==================== KANBAN ==================== -->
+    <record id="view_od19_delivery_instruction_kanban" model="ir.ui.view">
+        <field name="name">od19.delivery.instruction.kanban</field>
+        <field name="model">od19.delivery.instruction</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <field name="requested_delivery_date"/>
+                <field name="priority"/>
+                <field name="assigned_admin_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="priority" widget="priority"/>
+                        </div>
+                        <div><field name="partner_id"/></div>
+                        <div class="text-muted">
+                            <field name="sale_order_id"/>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span><i class="fa fa-calendar me-1"/><field name="requested_delivery_date"/></span>
+                            <span><field name="assigned_admin_id"/></span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ==================== SEARCH ==================== -->
+    <record id="view_od19_delivery_instruction_search" model="ir.ui.view">
+        <field name="name">od19.delivery.instruction.search</field>
+        <field name="model">od19.delivery.instruction</field>
+        <field name="arch" type="xml">
+            <search string="Delivery Instructions">
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <field name="assigned_admin_id"/>
+                <field name="salesperson_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="To Fulfill" name="to_fulfill"
+                        domain="[('state', 'in', ['submitted', 'received', 'in_progress'])]"/>
+                <filter string="On Hold" name="on_hold" domain="[('state', '=', 'on_hold')]"/>
+                <filter string="Completed" name="completed" domain="[('state', '=', 'completed')]"/>
+                <separator/>
+                <filter string="My Instructions" name="my"
+                        domain="[('salesperson_id', '=', uid)]"/>
+                <filter string="Assigned to Me" name="mine"
+                        domain="[('assigned_admin_id', '=', uid)]"/>
+                <filter string="High Priority" name="high"
+                        domain="[('priority', '=', 'high')]"/>
+                <filter string="Due Today" name="due_today"
+                        domain="[('requested_delivery_date', '&lt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Salesperson" name="group_salesperson"
+                            context="{'group_by': 'salesperson_id'}"/>
+                    <filter string="Assigned Admin" name="group_admin"
+                            context="{'group_by': 'assigned_admin_id'}"/>
+                    <filter string="Customer" name="group_partner"
+                            context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ==================== ACTIONS ==================== -->
+    <record id="action_od19_delivery_instruction" model="ir.actions.act_window">
+        <field name="name">Delivery Instructions</field>
+        <field name="res_model">od19.delivery.instruction</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_od19_delivery_instruction_search"/>
+        <field name="context">{'search_default_to_fulfill': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a Delivery Instruction</p>
+            <p>Sales issues a Delivery Instruction to tell the inventory team what,
+                how much, and when to deliver. Open a sales order and use
+                "Create Delivery Instruction".</p>
+        </field>
+    </record>
+
+    <record id="action_od19_delivery_instruction_all" model="ir.actions.act_window">
+        <field name="name">All Instructions</field>
+        <field name="res_model">od19.delivery.instruction</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_od19_delivery_instruction_search"/>
+    </record>
+
+    <record id="action_od19_delivery_instruction_hold" model="ir.actions.act_window">
+        <field name="name">On Hold</field>
+        <field name="res_model">od19.delivery.instruction</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('state', '=', 'on_hold')]</field>
+        <field name="search_view_id" ref="view_od19_delivery_instruction_search"/>
+        <field name="context">{'search_default_on_hold': 1}</field>
+    </record>
+
+</odoo>

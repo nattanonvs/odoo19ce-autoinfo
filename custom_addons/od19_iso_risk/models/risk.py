@@ -79,66 +79,66 @@ class IsoRisk(models.Model):
     _order = "risk_score desc, id"
 
     name = fields.Char(
-        string="รหัส", required=True, tracking=True,
+        string="Code", required=True, tracking=True,
         default=lambda self: self.env["ir.sequence"].next_by_code("od19.iso.risk") or "/",
     )
-    title = fields.Char(string="หัวข้อ", required=True, tracking=True)
-    risk_type = fields.Selection(RISK_TYPE, string="ประเภท", required=True, tracking=True)
-    category = fields.Selection(RISK_CATEGORY, string="กลุ่ม", required=True, tracking=True)
-    standard_ids = fields.Many2many("od19.iso.standard", string="มาตรฐาน ISO", tracking=True)
-    iso_clause = fields.Char(string="ข้อ ISO", tracking=True)
-    department_id = fields.Many2one("hr.department", string="แผนก", tracking=True)
-    process = fields.Char(string="กระบวนการที่เกี่ยวข้อง", tracking=True)
+    title = fields.Char(string="Subject", required=True, tracking=True)
+    risk_type = fields.Selection(RISK_TYPE, string="Type", required=True, tracking=True)
+    category = fields.Selection(RISK_CATEGORY, string="Group", required=True, tracking=True)
+    standard_ids = fields.Many2many("od19.iso.standard", string="ISO Standard", tracking=True)
+    iso_clause = fields.Char(string="ISO Clause", tracking=True)
+    department_id = fields.Many2one("hr.department", string="Department", tracking=True)
+    process = fields.Char(string="Related Process", tracking=True)
     state = fields.Selection(
-        RISK_STATUS, string="สถานะ", default="draft", required=True, tracking=True, copy=False,
+        RISK_STATUS, string="Status", default="draft", required=True, tracking=True, copy=False,
     )
 
     # Description
-    description = fields.Text(string="รายละเอียด", required=True, tracking=True)
-    cause = fields.Text(string="สาเหตุ", tracking=True)
-    consequence = fields.Text(string="ผลกระทบ", tracking=True)
+    description = fields.Text(string="Details", required=True, tracking=True)
+    cause = fields.Text(string="Cause", tracking=True)
+    consequence = fields.Text(string="Impact", tracking=True)
 
     # Risk analysis (likelihood x severity = score)
-    likelihood = fields.Selection(LIKELIHOOD_LEVEL, string="ความเป็นไปได้", tracking=True)
-    severity = fields.Selection(SEVERITY_LEVEL, string="ความรุนแรง", tracking=True)
+    likelihood = fields.Selection(LIKELIHOOD_LEVEL, string="Feasibility", tracking=True)
+    severity = fields.Selection(SEVERITY_LEVEL, string="Severity", tracking=True)
     risk_score = fields.Integer(
-        string="คะแนนความเสี่ยง", compute="_compute_risk_score", store=True, tracking=True,
+        string="Risk Score", compute="_compute_risk_score", store=True, tracking=True,
     )
     risk_level = fields.Selection(
-        RISK_LEVEL, string="ระดับความเสี่ยง", compute="_compute_risk_level", store=True, tracking=True,
+        RISK_LEVEL, string="Risk Level", compute="_compute_risk_level", store=True, tracking=True,
     )
 
     # Risk evaluation
-    risk_owner_id = fields.Many2one("res.users", string="ผู้รับผิดชอบความเสี่ยง", tracking=True)
+    risk_owner_id = fields.Many2one("res.users", string="Risk Owner", tracking=True)
     risk_appetite = fields.Selection(
         [("accept", "ยอมรับ"), ("treat", "ต้องดำเนินการ")],
-        string="การตัดสินใจ", tracking=True,
+        string="Decision", tracking=True,
     )
 
     # Treatment
-    treatment_type = fields.Selection(TREATMENT_TYPE, string="วิธีการดำเนินการ", tracking=True)
-    treatment_plan = fields.Text(string="แผนการดำเนินการ", tracking=True)
-    treatment_responsible_id = fields.Many2one("res.users", string="ผู้รับผิดชอบดำเนินการ", tracking=True)
-    due_date = fields.Date(string="วันกำหนด", tracking=True)
-    treatment_done_date = fields.Date(string="วันดำเนินการเสร็จ", tracking=True)
+    treatment_type = fields.Selection(TREATMENT_TYPE, string="Procedure", tracking=True)
+    treatment_plan = fields.Text(string="Action Plan", tracking=True)
+    treatment_responsible_id = fields.Many2one("res.users", string="Action Owner", tracking=True)
+    due_date = fields.Date(string="Due Date", tracking=True)
+    treatment_done_date = fields.Date(string="Processing Completion Date", tracking=True)
 
     # Monitoring
-    residual_likelihood = fields.Selection(LIKELIHOOD_LEVEL, string="ความเป็นไปได้หลังดำเนินการ", tracking=True)
-    residual_severity = fields.Selection(SEVERITY_LEVEL, string="ความรุนแรงหลังดำเนินการ", tracking=True)
+    residual_likelihood = fields.Selection(LIKELIHOOD_LEVEL, string="Feasibility After Action", tracking=True)
+    residual_severity = fields.Selection(SEVERITY_LEVEL, string="Severity After Action", tracking=True)
     residual_score = fields.Integer(
-        string="คะแนนหลังดำเนินการ", compute="_compute_residual_score", store=True, tracking=True,
+        string="Score After Action", compute="_compute_residual_score", store=True, tracking=True,
     )
     effectiveness = fields.Selection(
         [("effective", "มีประสิทธิภาพ"), ("partially", "บางส่วน"), ("ineffective", "ไม่มีประสิทธิภาพ")],
-        string="ประสิทธิภาพ", tracking=True,
+        string="Performance", tracking=True,
     )
 
-    review_date = fields.Date(string="วันที่ตรวจทานครั้งถัดไป", tracking=True)
-    close_date = fields.Date(string="วันที่ปิด", tracking=True)
-    note = fields.Text(string="หมายเหตุ")
-    attachment_ids = fields.Many2many("ir.attachment", string="ไฟล์แนบ")
+    review_date = fields.Date(string="Next Review Date", tracking=True)
+    close_date = fields.Date(string="Close Date", tracking=True)
+    note = fields.Text(string="Note")
+    attachment_ids = fields.Many2many("ir.attachment", string="Attachment")
 
-    action_ids = fields.One2many("od19.iso.risk.action", "risk_id", string="รายการดำเนินการ")
+    action_ids = fields.One2many("od19.iso.risk.action", "risk_id", string="Action Items")
 
     @api.depends("likelihood", "severity")
     def _compute_risk_score(self):
@@ -388,19 +388,19 @@ class IsoRiskAction(models.Model):
     _description = "ISO Risk Action Plan Item"
     _order = "sequence, id"
 
-    sequence = fields.Integer(string="ลำดับ", default=10)
+    sequence = fields.Integer(string="Sequence", default=10)
     risk_id = fields.Many2one(
-        "od19.iso.risk", string="ความเสี่ยง/โอกาส", required=True, ondelete="cascade",
+        "od19.iso.risk", string="Risk & Opportunity", required=True, ondelete="cascade",
     )
-    action = fields.Char(string="การดำเนินการ", required=True)
-    responsible_id = fields.Many2one("res.users", string="ผู้รับผิดชอบ")
-    due_date = fields.Date(string="วันกำหนด")
-    done_date = fields.Date(string="วันเสร็จ")
+    action = fields.Char(string="Action", required=True)
+    responsible_id = fields.Many2one("res.users", string="Responsible")
+    due_date = fields.Date(string="Due Date")
+    done_date = fields.Date(string="Completion Date")
     status = fields.Selection(
         [("pending", "รอ"), ("in_progress", "กำลังทำ"), ("done", "เสร็จ")],
-        string="สถานะ", default="pending",
+        string="Status", default="pending",
     )
-    note = fields.Text(string="หมายเหตุ")
+    note = fields.Text(string="Note")
 
     def action_in_progress(self):
         self.write({"status": "in_progress"})

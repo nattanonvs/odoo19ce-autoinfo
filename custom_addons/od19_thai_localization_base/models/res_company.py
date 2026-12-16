@@ -13,7 +13,7 @@ class ResCompany(models.Model):
 
     # Thai Buddhist Era (BE) year flag for reports
     l10n_th_buddhist_year = fields.Boolean(
-        string="Use Buddhist Year (พ.ศ.)",
+        string="Use Buddhist Year (B.E.)",
         default=True,
         help="If enabled, dates in Thai reports will use the Buddhist Era year "
         "(e.g., 2568 instead of 2025).",

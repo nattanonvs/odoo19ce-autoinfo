@@ -7,7 +7,7 @@
         <field name="name">od19.purchase.trade.discount.form</field>
         <field name="model">od19.purchase.trade.discount</field>
         <field name="arch" type="xml">
-            <form string="Trade Discount / ส่วนลดพิเศษ">
+            <form string="Trade Discount">
                 <group>
                     <field name="purchase_order_id"/>
                     <field name="discount_type"/>
@@ -15,7 +15,7 @@
                 </group>
                 <footer>
                     <button name="action_apply_discount"
-                            string="Apply Discount / ใช้ส่วนลด"
+                            string="Apply Discount"
                             type="object"
                             class="oe_highlight"/>
                     <button special="cancel" string="Cancel" class="oe_link"/>

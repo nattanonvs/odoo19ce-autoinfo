@@ -6,7 +6,7 @@
         <field name="name">od19.iso.customer.satisfaction.tree</field>
         <field name="model">od19.iso.customer.satisfaction</field>
         <field name="arch" type="xml">
-            <list string="ความพึงพอใจลูกค้า" decoration-success="overall_score >= 4" decoration-warning="overall_score >= 3 and overall_score &lt; 4" decoration-danger="overall_score &lt; 3">
+            <list string="Customer Satisfaction" decoration-success="overall_score >= 4" decoration-warning="overall_score >= 3 and overall_score &lt; 4" decoration-danger="overall_score &lt; 3">
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="date"/>
@@ -23,13 +23,13 @@
         <field name="name">od19.iso.customer.satisfaction.form</field>
         <field name="model">od19.iso.customer.satisfaction</field>
         <field name="arch" type="xml">
-            <form string="ความพึงพอใจลูกค้า">
+            <form string="Customer Satisfaction">
                 <header>
-                    <button name="action_sent" type="object" string="ส่งแบบสอบถาม" invisible="status != 'draft'"/>
-                    <button name="action_complete" type="object" string="ตอบกลับแล้ว" invisible="status not in ('draft','sent')"/>
-                    <button name="action_close" type="object" string="ปิด" class="btn-primary" invisible="status not in ('sent','completed')"/>
-                    <button name="action_cancel" type="object" string="ยกเลิก" invisible="status in ('completed','cancelled')"/>
-                    <button name="action_reset_to_draft" type="object" string="กลับเป็นร่าง" invisible="status not in ('cancelled','sent')"/>
+                    <button name="action_sent" type="object" string="Send Questionnaire" invisible="status != 'draft'"/>
+                    <button name="action_complete" type="object" string="Replied" invisible="status not in ('draft','sent')"/>
+                    <button name="action_close" type="object" string="Close" class="btn-primary" invisible="status not in ('sent','completed')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="status in ('completed','cancelled')"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="status not in ('cancelled','sent')"/>
                     <field name="status" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -51,7 +51,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="รายการประเมิน">
+                        <page string="Assessment Line">
                             <field name="item_ids">
                                 <list>
                                     <field name="sequence" widget="handle"/>
@@ -63,7 +63,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="ข้อเสนอแนะและการดำเนินการ">
+                        <page string="Suggestions and Actions">
                             <group>
                                 <field name="positive_feedback" colspan="2"/>
                                 <field name="improvement" colspan="2"/>
@@ -89,7 +89,7 @@
         <field name="name">od19.iso.csat.period.report.tree</field>
         <field name="model">od19.iso.csat.period.report</field>
         <field name="arch" type="xml">
-            <list string="รายงานความพึงพอใจรายงวด">
+            <list string="Periodic Satisfaction Report">
                 <field name="name"/>
                 <field name="period"/>
                 <field name="date_from"/>
@@ -105,9 +105,9 @@
         <field name="name">od19.iso.csat.period.report.form</field>
         <field name="model">od19.iso.csat.period.report</field>
         <field name="arch" type="xml">
-            <form string="รายงานความพึงพอใจรายงวด">
+            <form string="Periodic Satisfaction Report">
                 <header>
-                    <button name="action_done" type="object" string="เสร็จสิ้น" invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_done" type="object" string="Completed" invisible="state != 'draft'" class="btn-primary"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -124,7 +124,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="แบบสอบถาม">
+                        <page string="Questionnaire">
                             <field name="survey_ids">
                                 <list>
                                     <field name="name"/>
@@ -135,7 +135,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="สรุปผลและแผนการปรับปรุง">
+                        <page string="Result Summary and Improvement Plan">
                             <group>
                                 <field name="summary" colspan="2"/>
                                 <field name="action_plan" colspan="2"/>

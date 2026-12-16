@@ -17,7 +17,7 @@
                         icon="fa-book"
                         invisible="not od19_voucher_count">
                     <field name="od19_voucher_count" widget="statinfo"
-                           string="ใบสำคัญจ่าย/รับ"/>
+                           string="Payment Vouchers"/>
                 </button>
             </xpath>
             <xpath expr="//field[@name='invoice_origin']" position="after">

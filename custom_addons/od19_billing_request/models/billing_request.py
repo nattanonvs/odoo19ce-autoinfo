@@ -19,11 +19,11 @@ class Od19BillingRequest(models.Model):
     _order = "date_request desc, id desc"
 
     name = fields.Char(
-        string="Number / เลขที่คำขอ", default="/", copy=False, readonly=True
+        string="Number", default="/", copy=False, readonly=True
     )
     direction = fields.Selection(
-        [("ar", "AR - ลูกหนี้ / Customer"), ("ap", "AP - เจ้าหนี้ / Vendor")],
-        string="Direction / ทิศทาง",
+        [("ar", "Customer"), ("ap", "Vendor")],
+        string="Direction",
         required=True,
         default="ar",
         tracking=True,
@@ -36,37 +36,37 @@ class Od19BillingRequest(models.Model):
             ("rejected", "Rejected"),
             ("cancelled", "Cancelled"),
         ],
-        string="Status / สถานะ",
+        string="Status",
         default="draft",
         required=True,
         copy=False,
         tracking=True,
     )
     date_request = fields.Date(
-        string="Request Date / วันที่แจ้ง",
+        string="Request Date",
         default=fields.Date.context_today,
         required=True,
     )
-    note = fields.Text(string="Note / หมายเหตุ")
+    note = fields.Text(string="Note")
 
     # --- ผู้แจ้ง ---
     requested_by_id = fields.Many2one(
         "res.users",
-        string="Requested By / ผู้แจ้ง",
+        string="Requested By",
         default=lambda self: self.env.user,
         required=True,
         tracking=True,
     )
     requested_employee_id = fields.Many2one(
         "hr.employee",
-        string="Requested Employee / พนักงานผู้แจ้ง",
+        string="Requested Employee",
         compute="_compute_requester_info",
         store=True,
         readonly=False,
     )
     department_id = fields.Many2one(
         "hr.department",
-        string="Department / แผนก",
+        string="Department",
         compute="_compute_requester_info",
         store=True,
         readonly=False,
@@ -81,7 +81,7 @@ class Od19BillingRequest(models.Model):
     # in the chatter through ``origin_model``/``partner_id`` instead.
     origin_ref = fields.Reference(
         selection="_selection_origin_ref",
-        string="Origin / เอกสารต้นทาง",
+        string="Origin",
     )
     origin_model = fields.Char(
         string="Origin Model",
@@ -90,7 +90,7 @@ class Od19BillingRequest(models.Model):
     )
     partner_id = fields.Many2one(
         "res.partner",
-        string="Partner / คู่ค้า",
+        string="Partner",
         compute="_compute_origin_info",
         store=True,
         readonly=False,
@@ -112,15 +112,15 @@ class Od19BillingRequest(models.Model):
     )
     target_move_id = fields.Many2one(
         "account.move",
-        string="Target Invoice/Bill / เอกสารปลายทาง",
+        string="Target Invoice/Bill",
         readonly=True,
         copy=False,
     )
 
     # --- นโยบาย AR ---
     ar_billing_mode = fields.Selection(
-        [("direct", "Direct / ออกบิลเลย"), ("two_step", "Two Step / วางบิลก่อน")],
-        string="AR Billing Mode / โหมดวางบิล AR",
+        [("direct", "Direct"), ("two_step", "Two Step")],
+        string="AR Billing Mode",
         compute="_compute_ar_billing_mode",
         store=True,
         readonly=False,
@@ -128,19 +128,19 @@ class Od19BillingRequest(models.Model):
 
     # --- ต้นฉบับจริง (AP) ---
     original_received = fields.Boolean(
-        string="Original Document Received / รับต้นฉบับจริงแล้ว", tracking=True
+        string="Original Document Received", tracking=True
     )
-    original_received_date = fields.Date(string="Original Received Date / วันที่รับต้นฉบับ")
+    original_received_date = fields.Date(string="Original Received Date")
     original_received_by_id = fields.Many2one(
-        "res.users", string="Original Received By / ผู้รับต้นฉบับ"
+        "res.users", string="Original Received By"
     )
 
-    reject_reason = fields.Text(string="Reject Reason / เหตุผลที่ตีกลับ")
+    reject_reason = fields.Text(string="Reject Reason")
     line_ids = fields.One2many(
-        "od19.billing.request.line", "request_id", string="Lines / รายการ"
+        "od19.billing.request.line", "request_id", string="Lines"
     )
     evidence_ids = fields.One2many(
-        "od19.billing.evidence", "billing_request_id", string="Evidence / หลักฐาน"
+        "od19.billing.evidence", "billing_request_id", string="Evidence"
     )
     evidence_ok = fields.Boolean(
         string="Evidence Ready", compute="_compute_evidence_ok"
@@ -152,9 +152,9 @@ class Od19BillingRequest(models.Model):
     @api.model
     def _selection_origin_ref(self):
         return [
-            ("stock.picking", _("Transfer / ใบรับ-ส่งสินค้า")),
-            ("sale.order", _("Sale Order / ใบสั่งขาย")),
-            ("purchase.order", _("Purchase Order / ใบสั่งซื้อ")),
+            ("stock.picking", _("Transfer")),
+            ("sale.order", _("Sale Order")),
+            ("purchase.order", _("Purchase Order")),
         ]
 
     @api.model
@@ -168,7 +168,10 @@ class Od19BillingRequest(models.Model):
         for request in self:
             employee = request._od19_employee_for_user(request.requested_by_id)
             request.requested_employee_id = employee
-            request.department_id = employee.department_id if employee else False
+            # Keep an explicitly chosen department (it also drives the
+            # document number); only derive it when still empty.
+            if not request.department_id:
+                request.department_id = employee.department_id if employee else False
 
     @api.depends("origin_ref")
     def _compute_origin_model(self):
@@ -215,22 +218,71 @@ class Od19BillingRequest(models.Model):
     # Sequence
     # ------------------------------------------------------------------
     @api.model
-    def _od19_get_billing_request_sequence(self, direction):
-        """Return (creating on demand) the sequence for the given direction."""
+    def _od19_department_code(self, department):
+        """Department code used as the document-number segment (``GEN`` if none)."""
+        if department and department.code:
+            return department.code.strip().upper()
+        return "GEN"
+
+    @api.model
+    def _od19_billing_request_department(self, vals):
+        """Resolve the department that should number a new billing request."""
+        if vals.get("department_id"):
+            return self.env["hr.department"].browse(vals["department_id"]).exists()
+        user = self.env.user
+        if vals.get("requested_by_id"):
+            user = (
+                self.env["res.users"].browse(vals["requested_by_id"]).exists() or user
+            )
+        employee = self._od19_employee_for_user(user)
+        return employee.department_id if employee else self.env["hr.department"]
+
+    @api.model
+    def _od19_get_billing_request_sequence(self, direction, department=None):
+        """Return (creating on demand) the sequence for the given direction.
+
+        The sequence is scoped to ``department`` so its prefix carries the
+        department code (``BRI/<DEPT>/<AR|AP>/``) and every request stays
+        traceable to the department that raised it. A sequence created here is
+        linked back on the department for reuse; without a department the
+        shared ``GEN`` sequence is used.
+        """
+        direction = direction or "ar"
         sequence_model = self.env["ir.sequence"].sudo()
-        code = "od19.billing.request.%s" % (direction or "ar")
-        prefix = "BRI/%s/" % (direction or "ar").upper()
+        if department:
+            linked = (
+                department.od19_bri_ar_sequence_id
+                if direction == "ar"
+                else department.od19_bri_ap_sequence_id
+            )
+            if linked:
+                return linked
+        dept_code = self._od19_department_code(department)
+        code = "od19.billing.request.%s.%s" % (dept_code.lower(), direction)
+        prefix = "BRI/%s/%s/" % (dept_code, direction.upper())
+        name = "Billing Request %s %s" % (dept_code, direction.upper())
         sequence = sequence_model.search([("code", "=", code)], limit=1)
-        if not sequence:
+        if sequence:
+            if sequence.prefix != prefix:
+                sequence.write({"prefix": prefix, "name": name})
+        else:
             sequence = sequence_model.create(
                 {
-                    "name": "Billing Request %s" % (direction or "ar").upper(),
+                    "name": name,
                     "code": code,
                     "prefix": prefix,
                     "padding": 5,
                     "company_id": False,
                 }
             )
+        if department:
+            field_name = (
+                "od19_bri_ar_sequence_id"
+                if direction == "ar"
+                else "od19_bri_ap_sequence_id"
+            )
+            if not department[field_name]:
+                department.sudo().write({field_name: sequence.id})
         return sequence
 
     @api.model_create_multi
@@ -248,12 +300,17 @@ class Od19BillingRequest(models.Model):
         documents stay aligned; every other origin keeps the running sequence.
         """
         direction = vals.get("direction") or "ar"
+        department = self._od19_billing_request_department(vals)
         reference = self._od19_origin_transfer_reference(vals.get("origin_ref"))
         if reference:
-            name = self._od19_format_transfer_name(reference, direction.upper())
+            name = self._od19_format_transfer_name(
+                reference, direction.upper(), self._od19_department_code(department)
+            )
             if name:
                 return self._od19_unique_name(name)
-        return self._od19_get_billing_request_sequence(direction).next_by_id()
+        return self._od19_get_billing_request_sequence(
+            direction, department
+        ).next_by_id()
 
     @api.model
     def _od19_origin_transfer_reference(self, origin_ref):
@@ -269,17 +326,16 @@ class Od19BillingRequest(models.Model):
         return picking.name
 
     @api.model
-    def _od19_format_transfer_name(self, reference, direction):
+    def _od19_format_transfer_name(self, reference, direction, dept_code):
         """Format a transfer reference as a billing-request number.
 
-        ``WH/IA/IN/00008`` -> ``BRI/AP/WII/00008``: the direction, the first
-        letter of every reference segment, then the transfer's own number.
+        ``WH/IA/OUT/00008`` -> ``BRI/IA/AP/00008``: the department code, the
+        direction, then the transfer's own number.
         """
         parts = [part for part in reference.split("/") if part]
         if len(parts) < 2:
             return False
-        initials = "".join(part[0] for part in parts[:-1]).upper()
-        return "BRI/%s/%s/%s" % (direction, initials, parts[-1])
+        return "BRI/%s/%s/%s" % (dept_code, direction, parts[-1])
 
     @api.model
     def _od19_unique_name(self, name):
@@ -306,12 +362,12 @@ class Od19BillingRequest(models.Model):
             return [
                 {
                     "model": "purchase.order",
-                    "label": _("Purchase Order / ใบสั่งซื้อ"),
+                    "label": _("Purchase Order"),
                     "domain": partner_domain + [("state", "in", ("purchase", "done"))],
                 },
                 {
                     "model": "stock.picking",
-                    "label": _("Receipt / ใบรับของ"),
+                    "label": _("Receipt"),
                     "domain": partner_domain
                     + [("picking_type_code", "=", "incoming"), ("state", "=", "done")],
                 },
@@ -319,12 +375,12 @@ class Od19BillingRequest(models.Model):
         return [
             {
                 "model": "sale.order",
-                "label": _("Sale Order / ใบสั่งขาย"),
+                "label": _("Sale Order"),
                 "domain": partner_domain + [("state", "=", "sale")],
             },
             {
                 "model": "stock.picking",
-                "label": _("Delivery / ใบส่งของ"),
+                "label": _("Delivery"),
                 "domain": partner_domain
                 + [("picking_type_code", "=", "outgoing"), ("state", "=", "done")],
             },
@@ -563,7 +619,7 @@ class Od19BillingRequest(models.Model):
                 date_deadline=fields.Date.context_today(self),
                 summary=_("Billing Request %s awaiting billing") % self.name,
                 note=_(
-                    "คำขอเปิดบิล %(name)s (%(direction)s) รอการออกบิลโดยบัญชี"
+                    "Billing Request %(name)s (%(direction)s) awaiting billing by the accounting team"
                 )
                 % {"name": self.name, "direction": self.direction.upper()},
                 user_id=user.id,

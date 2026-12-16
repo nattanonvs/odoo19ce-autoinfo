@@ -40,30 +40,30 @@
          Menus
     ============================================================ -->
     <menuitem id="menu_iso_print_reporting"
-              name="รายงานการพิมพ์"
+              name="Print Report"
               parent="od19_iso_document_control.menu_iso_document_control"
               sequence="70"/>
 
     <menuitem id="menu_iso_print_register_report"
-              name="ทะเบียนพิมพ์"
+              name="Print Register"
               parent="menu_iso_print_reporting"
               action="action_iso_print_register_report"
               sequence="10"/>
 
     <menuitem id="menu_iso_distribution_report"
-              name="ทะเบียนแจกจ่าย"
+              name="Distribution Register"
               parent="menu_iso_print_reporting"
               action="action_iso_distribution_report"
               sequence="20"/>
 
     <menuitem id="menu_iso_copy_overdue_report"
-              name="สำเนาค้างคืน"
+              name="Outstanding Copy"
               parent="menu_iso_print_reporting"
               action="action_iso_copy_overdue_report"
               sequence="30"/>
 
     <menuitem id="menu_iso_print_configuration"
-              name="ตั้งค่า ISO Print"
+              name="ISO Print Settings"
               parent="od19_iso_document_control.menu_iso_configuration"
               sequence="90"/>
 

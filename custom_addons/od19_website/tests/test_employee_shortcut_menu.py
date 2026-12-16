@@ -34,7 +34,9 @@ class TestEmployeePortalGuideCard(HttpCase):
         # HttpCase patches the credential check, so only the login must exist.
         self.authenticate(tester.login, "test")
 
-        html = self.url_open("/employee-portal").text
+        # The website resolves the language from the URL prefix, not a query
+        # string, so the Thai page lives at /th/employee-portal.
+        html = self.url_open("/th/employee-portal").text
 
         self.assertIn("คู่มือการใช้งาน", html)
         self.assertIn("/web#action=web_tour.tour_action", html)

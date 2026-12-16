@@ -31,9 +31,9 @@ class IsoTrainingCourse(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "date desc"
 
-    name = fields.Char(string="ชื่อหลักสูตร", required=True, tracking=True)
-    code = fields.Char(string="รหัสหลักสูตร", tracking=True)
-    description = fields.Text(string="รายละเอียด", tracking=True)
+    name = fields.Char(string="Course Name", required=True, tracking=True)
+    code = fields.Char(string="Course Code", tracking=True)
+    description = fields.Text(string="Details", tracking=True)
     course_type = fields.Selection(
         [
             ("internal", "ภายในองค์กร"),
@@ -41,31 +41,31 @@ class IsoTrainingCourse(models.Model):
             ("online", "ออนไลน์"),
             ("on_job", "งานจริง (On-the-job)"),
         ],
-        string="ประเภทการฝึก", required=True, default="internal", tracking=True,
+        string="Training Type", required=True, default="internal", tracking=True,
     )
-    iso_clause = fields.Char(string="ข้อ ISO", tracking=True)
-    standard_ids = fields.Many2many("od19.iso.standard", string="มาตรฐาน ISO", tracking=True)
-    trainer_id = fields.Many2one("res.partner", string="ผู้สอน", tracking=True)
-    trainer_internal_id = fields.Many2one("hr.employee", string="ผู้สอน (ภายใน)", tracking=True)
-    date = fields.Date(string="วันที่จัด", required=True, tracking=True)
-    duration = fields.Float(string="ระยะเวลา (ชม.)", tracking=True)
-    location = fields.Char(string="สถานที่", tracking=True)
-    max_participants = fields.Integer(string="จำนวนผู้เข้าร่วมสูงสุด", default=0, tracking=True)
+    iso_clause = fields.Char(string="ISO Clause", tracking=True)
+    standard_ids = fields.Many2many("od19.iso.standard", string="ISO Standard", tracking=True)
+    trainer_id = fields.Many2one("res.partner", string="Instructor", tracking=True)
+    trainer_internal_id = fields.Many2one("hr.employee", string="Instructor (Internal)", tracking=True)
+    date = fields.Date(string="Date Prepared", required=True, tracking=True)
+    duration = fields.Float(string="Duration (hrs.)", tracking=True)
+    location = fields.Char(string="Location", tracking=True)
+    max_participants = fields.Integer(string="Maximum Number of Attendees", default=0, tracking=True)
     state = fields.Selection(
-        COURSE_STATUS, string="สถานะ", default="draft", required=True, tracking=True, copy=False,
+        COURSE_STATUS, string="Status", default="draft", required=True, tracking=True, copy=False,
     )
 
     participant_ids = fields.One2many(
-        "od19.iso.training.participant", "course_id", string="ผู้เข้าร่วม",
+        "od19.iso.training.participant", "course_id", string="Attendee",
     )
     competency_ids = fields.Many2many(
-        "od19.iso.competence", string="ความสามารถที่พัฒนา", tracking=True,
+        "od19.iso.competence", string="Developed Competency", tracking=True,
     )
 
-    materials = fields.Text(string="สื่อการสอน", tracking=True)
-    evaluation_method = fields.Text(string="วิธีประเมินผล", tracking=True)
-    conclusion = fields.Text(string="สรุปผล", tracking=True)
-    attachment_ids = fields.Many2many("ir.attachment", string="ไฟล์แนบ")
+    materials = fields.Text(string="Teaching Materials", tracking=True)
+    evaluation_method = fields.Text(string="Evaluation Method", tracking=True)
+    conclusion = fields.Text(string="Summary", tracking=True)
+    attachment_ids = fields.Many2many("ir.attachment", string="Attachment")
 
     # ------------------------------------------------------------------
     # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
@@ -122,23 +122,23 @@ class IsoTrainingParticipant(models.Model):
     _order = "course_id, id"
 
     course_id = fields.Many2one(
-        "od19.iso.training.course", string="หลักสูตร", required=True, ondelete="cascade", tracking=True,
+        "od19.iso.training.course", string="Course", required=True, ondelete="cascade", tracking=True,
     )
-    employee_id = fields.Many2one("hr.employee", string="พนักงาน", required=True, tracking=True)
+    employee_id = fields.Many2one("hr.employee", string="Employee", required=True, tracking=True)
     department_id = fields.Many2one(
-        "hr.department", string="แผนก", related="employee_id.department_id", store=True,
+        "hr.department", string="Department", related="employee_id.department_id", store=True,
     )
-    attended = fields.Boolean(string="เข้าร่วม", default=True, tracking=True)
-    attendance_date = fields.Date(string="วันที่เข้าร่วม", tracking=True)
-    pre_test_score = fields.Float(string="คะแนนก่อนฝึก", tracking=True)
-    post_test_score = fields.Float(string="คะแนนหลังฝึก", tracking=True)
-    passed = fields.Boolean(string="ผ่านการประเมิน", tracking=True)
-    competence_level_before = fields.Selection(COMPETENCE_LEVEL, string="ระดับก่อนฝึก", tracking=True)
-    competence_level_after = fields.Selection(COMPETENCE_LEVEL, string="ระดับหลังฝึก", tracking=True)
-    certificate_issued = fields.Boolean(string="ออกใบประกาศ", default=False, tracking=True)
-    certificate_date = fields.Date(string="วันที่ออกใบประกาศ", tracking=True)
-    certificate_no = fields.Char(string="เลขที่ใบประกาศ", tracking=True)
-    note = fields.Text(string="หมายเหตุ", tracking=True)
+    attended = fields.Boolean(string="Join", default=True, tracking=True)
+    attendance_date = fields.Date(string="Join Date", tracking=True)
+    pre_test_score = fields.Float(string="Pre-training Score", tracking=True)
+    post_test_score = fields.Float(string="Post-Training Score", tracking=True)
+    passed = fields.Boolean(string="Assessment Passed", tracking=True)
+    competence_level_before = fields.Selection(COMPETENCE_LEVEL, string="Pre-Training Level", tracking=True)
+    competence_level_after = fields.Selection(COMPETENCE_LEVEL, string="Post-Training Level", tracking=True)
+    certificate_issued = fields.Boolean(string="Issue Certificate", default=False, tracking=True)
+    certificate_date = fields.Date(string="Certificate Issue Date", tracking=True)
+    certificate_no = fields.Char(string="Certificate Number", tracking=True)
+    note = fields.Text(string="Note", tracking=True)
 
 
 class IsoCompetence(models.Model):
@@ -150,9 +150,9 @@ class IsoCompetence(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "name"
 
-    name = fields.Char(string="ความสามารถ/ทักษะ", required=True, tracking=True)
-    code = fields.Char(string="รหัส", tracking=True)
-    description = fields.Text(string="รายละเอียด", tracking=True)
+    name = fields.Char(string="Competency/Skill", required=True, tracking=True)
+    code = fields.Char(string="Code", tracking=True)
+    description = fields.Text(string="Details", tracking=True)
     category = fields.Selection(
         [
             ("technical", "ทักษะทางเทคนิค"),
@@ -163,12 +163,12 @@ class IsoCompetence(models.Model):
             ("iso", "ISO"),
             ("other", "อื่นๆ"),
         ],
-        string="กลุ่ม", tracking=True,
+        string="Group", tracking=True,
     )
-    iso_clause = fields.Char(string="ข้อ ISO", tracking=True)
-    active = fields.Boolean(string="ใช้งาน", default=True)
+    iso_clause = fields.Char(string="ISO Clause", tracking=True)
+    active = fields.Boolean(string="Active", default=True)
     employee_competence_ids = fields.One2many(
-        "od19.iso.employee.competence", "competence_id", string="พนักงานที่มีความสามารถนี้",
+        "od19.iso.employee.competence", "competence_id", string="Employees with this competency",
     )
 
 
@@ -182,22 +182,22 @@ class IsoEmployeeCompetence(models.Model):
     _rec_name = "competence_id"
 
     employee_id = fields.Many2one(
-        "hr.employee", string="พนักงาน", required=True, ondelete="cascade", tracking=True,
+        "hr.employee", string="Employee", required=True, ondelete="cascade", tracking=True,
     )
     department_id = fields.Many2one(
-        "hr.department", string="แผนก", related="employee_id.department_id", store=True,
+        "hr.department", string="Department", related="employee_id.department_id", store=True,
     )
     competence_id = fields.Many2one(
-        "od19.iso.competence", string="ความสามารถ", required=True, ondelete="cascade", tracking=True,
+        "od19.iso.competence", string="Capability", required=True, ondelete="cascade", tracking=True,
     )
-    level = fields.Selection(COMPETENCE_LEVEL, string="ระดับ", required=True, default="1", tracking=True)
-    valid_from = fields.Date(string="มีผลตั้งแต่", tracking=True)
-    valid_to = fields.Date(string="หมดอายุ", tracking=True)
+    level = fields.Selection(COMPETENCE_LEVEL, string="Level", required=True, default="1", tracking=True)
+    valid_from = fields.Date(string="Effective From", tracking=True)
+    valid_to = fields.Date(string="Expired", tracking=True)
     source_course_id = fields.Many2one(
-        "od19.iso.training.course", string="มาจากหลักสูตร", tracking=True,
+        "od19.iso.training.course", string="From Course", tracking=True,
     )
-    assessor_id = fields.Many2one("hr.employee", string="ผู้ประเมิน", tracking=True)
-    note = fields.Text(string="หมายเหตุ", tracking=True)
+    assessor_id = fields.Many2one("hr.employee", string="Evaluator", tracking=True)
+    note = fields.Text(string="Note", tracking=True)
 
     # ------------------------------------------------------------------
     # Cron: competence expiry reminders

@@ -11,26 +11,26 @@ class Od19BillingRequestLine(models.Model):
 
     request_id = fields.Many2one(
         "od19.billing.request",
-        string="Request / คำขอ",
+        string="Request",
         required=True,
         ondelete="cascade",
         index=True,
     )
     sequence = fields.Integer(default=10)
     product_id = fields.Many2one(
-        "product.product", string="Product / สินค้า", required=True
+        "product.product", string="Product", required=True
     )
-    name = fields.Char(string="Description / รายละเอียด")
-    product_uom_id = fields.Many2one("uom.uom", string="UoM / หน่วย")
+    name = fields.Char(string="Description")
+    product_uom_id = fields.Many2one("uom.uom", string="UoM")
     quantity = fields.Float(
-        string="Quantity / จำนวน",
+        string="Quantity",
         default=1.0,
         digits="Product Unit of Measure",
         required=True,
     )
-    price_unit = fields.Float(string="Unit Price / ราคาต่อหน่วย", digits="Product Price")
+    price_unit = fields.Float(string="Unit Price", digits="Product Price")
     discount = fields.Float(string="Discount (%)", digits="Discount")
-    tax_ids = fields.Many2many("account.tax", string="Taxes / ภาษี")
+    tax_ids = fields.Many2many("account.tax", string="Taxes")
 
     # ลิงก์บรรทัดต้นทาง
     sale_line_id = fields.Many2one("sale.order.line", string="Sale Order Line")
@@ -43,26 +43,26 @@ class Od19BillingRequestLine(models.Model):
 
     # ผลลัพธ์หลังออกบิล
     target_line_id = fields.Many2one(
-        "account.move.line", string="Target Line / บรรทัดปลายทาง", readonly=True
+        "account.move.line", string="Target Line", readonly=True
     )
 
     qty_ordered = fields.Float(
-        string="Ordered Qty / จำนวนตามต้นทาง",
+        string="Ordered Qty",
         compute="_compute_quantities",
         digits="Product Unit of Measure",
     )
     qty_already_requested = fields.Float(
-        string="Already Requested / แจ้งแล้ว",
+        string="Already Requested",
         compute="_compute_quantities",
         digits="Product Unit of Measure",
     )
     qty_invoiced = fields.Float(
-        string="Invoiced / ออกบิลแล้ว",
+        string="Invoiced",
         compute="_compute_quantities",
         digits="Product Unit of Measure",
     )
     remaining_to_bill = fields.Float(
-        string="Remaining to Bill / คงเหลือที่เปิดบิลได้",
+        string="Remaining to Bill",
         compute="_compute_quantities",
         digits="Product Unit of Measure",
     )

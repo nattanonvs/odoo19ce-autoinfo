@@ -9,18 +9,16 @@ class IsoDocumentCategory(models.Model):
     _description = "ISO Document Category"
     _order = "prefix"
 
-    name = fields.Char(string="ประเภทเอกสาร", required=True)
+    name = fields.Char(string="Document Type", required=True)
     prefix = fields.Char(
-        string="คำนำหน้า",
+        string="Prefix",
         required=True,
-        help="คำนำหน้ารหัสเอกสาร เช่น FM, PM, WI, REC, MANUAL",
+        help="Document Code Prefix, e.g. FM, PM, WI, REC, MANUAL",
     )
     use_sequence = fields.Boolean(
-        string="ใช้เลขคุม",
+        string="Use Control Number",
         default=True,
-        help="เปิด = สร้างรหัสอัตโนมัติ (คำนำหน้า-แผนก-ลำดับ) "
-        "ปิด = ไม่สร้างรหัสอัตโนมัติ (เช่น บันทึก/คู่มือระบบ/นโยบาย) "
-        "โดยยังใช้คำนำหน้าได้ในภายหลังหากเปิดกลับ",
+        help="On = auto-generate code (prefix-department-sequence); Off = do not auto-generate code (e.g. memo/system manual/policy), but the prefix can still be used later if turned back on",
     )
-    description = fields.Text(string="คำอธิบาย")
-    active = fields.Boolean(string="ใช้งาน", default=True)
+    description = fields.Text(string="Description")
+    active = fields.Boolean(string="Active", default=True)

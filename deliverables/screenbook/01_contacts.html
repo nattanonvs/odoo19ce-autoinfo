@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 1 · ลูกค้า &amp; ผู้ติดต่อ — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 1 · ลูกค้า &amp; ผู้ติดต่อ<br>Contacts &amp; Partner Roles — ทีละหน้าจอ</h1>
+    <h2>สร้างคู่ค้า → มอบบทบาทคู่ค้า → เพิ่มผู้ติดต่อรายบุคคล → ฟิลด์ไทย (เลขผู้เสียภาษี/สาขา) → ลำดับเลขเอกสารคู่ค้า → ใช้ผู้ติดต่อในเอกสาร → ค้นหาและตรวจสอบ</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอข้อมูลหลักของ “คู่ค้า (Contacts)” ทีละขั้น พร้อมหมายเลขชี้จุดที่ต้องกด
+      อ้างอิงฟอร์ม ฟิลด์ และปุ่มของโมดูล <code>od19_contact_person</code> ·
+      <code>od19_contacts_partner_roles</code> · <code>od19_partner_thai_fields</code> ·
+      <code>od19_partner_document_sequence</code> ที่ติดตั้งในระบบจริง
+      หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 1 · ลูกค้า &amp; ผู้ติดต่อ</strong></div>
+      <div><span>จำนวนขั้น</span><strong>11 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น โมดูลอ้างอิง และป้ายกำกับมาตรฐาน/ปรับแต่ง
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของงานข้อมูลคู่ค้า</h3>
+    <div class="strip">
+      <span class="s">1 เข้าแอปผู้ติดต่อ</span><span class="a">›</span>
+      <span class="s">2 สร้างคู่ค้า</span><span class="a">›</span>
+      <span class="s">3 บทบาทลูกค้า</span><span class="a">›</span>
+      <span class="s">4 เจ้าของ/ผู้รับเหมา</span><span class="a">›</span>
+      <span class="s">5 ผู้ติดต่อรายบุคคล</span><span class="a">›</span>
+      <span class="s">6 ผู้ติดต่อเริ่มต้น</span><span class="a">›</span>
+      <span class="s">7 ฟิลด์ไทย</span><span class="a">›</span>
+      <span class="s">8 ที่อยู่ไทย/อังกฤษ</span><span class="a">›</span>
+      <span class="s">9 ลำดับเลขเอกสาร</span><span class="a">›</span>
+      <span class="s">10 ใช้ในเอกสาร</span><span class="a">›</span>
+      <span class="s">11 ค้นหา/ตรวจสอบ</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>สร้างคู่ค้าใหม่ (บริษัท) ในแอปผู้ติดต่อ</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › ผู้ติดต่อ (Contacts) › <b>คู่ค้า (Contacts)</b> › <b>สร้าง (New)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> ผู้ติดต่อ</div>
+              <div class="mi active">คู่ค้า</div>
+              <div class="mi">การกำหนดค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ผู้ติดต่อ</span><span>›</span><span>คู่ค้า</span><span>›</span><span class="cur">สร้างใหม่</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สร้างคู่ค้าใหม่ (New Contact)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ประเภทคู่ค้า</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">ประเภท (Type) <span class="mk">1</span></div><div class="vv sel">บริษัท (Company)</div></div>
+                  <div class="fld"><div class="lb">ผู้ติดต่อหลัก (Contact)</div><div class="vv empty">-</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ข้อมูลบริษัท</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อบริษัท (Company Name) <span class="mk">2</span></div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">โทรศัพท์ (Phone) <span class="mk">3</span></div><div class="vv">02-123-4567</div></div>
+                  <div class="fld"><div class="lb">อีเมล (Email) <span class="mk">3</span></div><div class="vv">contact@siam-construct.co.th</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>โทรศัพท์/อีเมล/มือถือ อย่างน้อย 1 ช่อง ถือเป็น <b>ช่องทางติดต่อ</b> — จำเป็นเมื่อจะตั้งเป็นลูกค้าทางการค้า</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือกประเภทเป็น <b>บริษัท (Company)</b> เมื่อต้องการลงทะเบียนเป็นนิติบุคคล</li>
+            <li>กรอก <b>ชื่อบริษัท (Company Name)</b> ให้ตรงกับที่จดทะเบียน</li>
+            <li>กรอก <b>โทรศัพท์/อีเมล</b> อย่างน้อยหนึ่งช่อง (ช่องทางติดต่อ)</li>
+            <li>กด <b>บันทึก (Save)</b></li>
+          </ol>
+          <div class="tip">เข้าถึงได้จากตัวสลับแอปมุมซ้ายบน › เลือกแอป <b>ผู้ติดต่อ (Contacts)</b> แล้วเลือกเมนู <b>คู่ค้า</b></div>
+          <div class="mod">โมดูล: <code>contacts</code> (มาตรฐาน) + <code>od19_contacts_partner_roles</code> (บทบาทคู่ค้า)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>มอบบทบาท “ลูกค้าทางการค้า” (Commercial Customer)</h3>
+          <div class="path">เส้นทาง: ฟอร์มคู่ค้า › แท็บ <b>การขายและการซื้อ (Sales &amp; Purchases)</b> › กลุ่ม <b>บทบาทคู่ค้า (Partner Roles)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> ผู้ติดต่อ</div>
+              <div class="mi active">คู่ค้า</div>
+              <div class="mi">การกำหนดค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คู่ค้า</span><span>›</span><span class="cur">บริษัท สยาม ก่อสร้าง จำกัด</span>
+              <span class="sp"></span><span class="ctl">✏ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บริษัท สยาม ก่อสร้าง จำกัด</div>
+                <div class="btns"><span class="btn ghost">บันทึก (Save)</span></div></div>
+              <div class="tabs"><span class="tb on"><span class="mk">1</span>&nbsp;การขายและการซื้อ</span><span class="tb">บัญชี</span><span class="tb">ผู้ติดต่อ</span></div>
+              <div class="grp"><div class="gt">บทบาทคู่ค้า (Partner Roles)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ลูกค้าทางการค้า <span class="mk">2</span></div><div class="vv">☑ Commercial Customer</div></div>
+                  <div class="fld"><div class="lb"><span class="badge gray">มาตรฐาน</span> ผู้ขาย (Vendor)</div><div class="vv empty">☐</div></div>
+                  <div class="fld"><div class="lb">ช่องทางติดต่อ (Contact Channel) <span class="mk">3</span></div><div class="vv">มีโทรศัพท์ + อีเมล</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ถ้าติ๊กลูกค้าทางการค้าแล้ว <b>ไม่มีช่องทางติดต่อ</b> ระบบจะไม่ให้บันทึก</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดแท็บ <b>การขายและการซื้อ (Sales &amp; Purchases)</b> ของฟอร์มคู่ค้า</li>
+            <li>ติ๊ก <b>ลูกค้าทางการค้า (Commercial Customer)</b> เพื่อระบุว่าคู่ค้ารายนี้เป็นลูกค้า</li>
+            <li>ยืนยันว่ามี <b>ช่องทางติดต่อ</b> (โทรศัพท์/อีเมล/มือถือ) อย่างน้อยหนึ่งช่อง</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: “Commercial customers must have at least one contact channel.” — ลูกค้าทางการค้าต้องมีช่องทางติดต่อเสมอ</div>
+          <div class="mod">โมดูล: <code>od19_contacts_partner_roles</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>มอบบทบาท “เจ้าของโครงการ” และ “ผู้รับเหมา”</h3>
+          <div class="path">เส้นทาง: ฟอร์มคู่ค้า › แท็บ <b>การขายและการซื้อ</b> › กลุ่ม <b>บทบาทคู่ค้า (Partner Roles)</b> › ติ๊กบทบาทเพิ่ม</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> ผู้ติดต่อ</div>
+              <div class="mi active">คู่ค้า</div>
+              <div class="mi">การกำหนดค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คู่ค้า</span><span>›</span><span class="cur">บริษัท อีสาน อุตสาหกรรม จำกัด</span>
+              <span class="sp"></span><span class="ctl">✏ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บริษัท อีสาน อุตสาหกรรม จำกัด</div>
+                <div class="btns"><span class="btn ghost">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">บทบาทคู่ค้า (Partner Roles)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> เจ้าของโครงการ (Project end-user) <span class="mk">1</span></div><div class="vv">☑</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ผู้รับเหมา (Contractor) <span class="mk">2</span></div><div class="vv">☑</div></div>
+                  <div class="fld"><div class="lb">เป็นบริษัท (Is a Company) <span class="mk">3</span></div><div class="vv">☑ บริษัท</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>เจ้าของโครงการและผู้รับเหมา <b>ต้องเป็นบริษัท</b> — ถ้าเลือกเป็นบุคคล ระบบจะไม่ให้บันทึก</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ติ๊ก <b>เจ้าของโครงการ (Project end-user)</b> เมื่อคู่ค้าเป็นเจ้าของงานปลายทาง</li>
+            <li>ติ๊ก <b>ผู้รับเหมา (Contractor)</b> เมื่อคู่ค้าเป็นผู้รับเหมาช่วง</li>
+            <li>ยืนยันว่าคู่ค้าเป็น <b>บริษัท</b> (บทบาททั้งสองเป็นบริษัทเท่านั้น)</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: “Project owners must be companies.” / “Contractors must be companies.”</div>
+          <div class="tip">บทบาทเหล่านี้ถูกใช้เลือก “เจ้าของโครงการ/ผู้รับเหมา” ในฟอร์มโครงการ (ภาค 3) — ตั้งบทบาทให้ถูกก่อนเปิดโครงการ</div>
+          <div class="mod">โมดูล: <code>od19_contacts_partner_roles</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>เพิ่มผู้ติดต่อรายบุคคล (Contact Person) และกำหนดบทบาทผู้ติดต่อ</h3>
+          <div class="path">เส้นทาง: ฟอร์มคู่ค้า › แท็บ <b>ผู้ติดต่อ (Contacts)</b> › <b>เพิ่มผู้ติดต่อ (Add a contact)</b> › กำหนด <b>บทบาทผู้ติดต่อ (Contact Role)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> ผู้ติดต่อ</div>
+              <div class="mi active">คู่ค้า</div>
+              <div class="mi">การกำหนดค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คู่ค้า</span><span>›</span><span class="cur">บริษัท สยาม ก่อสร้าง จำกัด</span>
+              <span class="sp"></span><span class="ctl">✏ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บริษัท สยาม ก่อสร้าง จำกัด</div>
+                <div class="btns"><span class="btn ghost">บันทึก (Save)</span></div></div>
+              <div class="tabs"><span class="tb">การขายและการซื้อ</span><span class="tb">บัญชี</span><span class="tb on"><span class="mk">1</span>&nbsp;ผู้ติดต่อ (Contacts)</span></div>
+              <div class="grp"><div class="gt">ผู้ติดต่อของคู่ค้า</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">เพิ่มผู้ติดต่อ (Add a contact) <span class="mk">2</span></div><div class="vv sel">คุณสมชาย (Contact)</div></div>
+                  <div class="fld"><div class="lb">ประเภท (Type) <span class="mk">3</span></div><div class="vv sel">ผู้ติดต่อ (Contact)</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> บทบาทผู้ติดต่อ (Contact Role) <span class="mk">4</span></div><div class="vv sel">การขาย (Sales)</div></div>
+                  <div class="fld"><div class="lb">โทรศัพท์ (Phone)</div><div class="vv">08x-xxx-xxxx</div></div>
+                  <div class="fld"><div class="lb">อีเมล (Email)</div><div class="vv">somchai@siam-construct.co.th</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>บทบาทผู้ติดต่อเลือกได้: การขาย · จัดซื้อ · บัญชี · โลจิสติกส์ · โครงการ · ช่างเทคนิค · ผู้บริหาร · อื่น ๆ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดแท็บ <b>ผู้ติดต่อ (Contacts)</b> ของคู่ค้า</li>
+            <li>กด <b>เพิ่มผู้ติดต่อ (Add a contact)</b> เพื่อสร้างบุคคลภายใต้คู่ค้า</li>
+            <li>ตั้งประเภทเป็น <b>ผู้ติดต่อ (Contact)</b> (รายบุคคล)</li>
+            <li>เลือก <b>บทบาทผู้ติดต่อ (Contact Role)</b> เช่น การขาย (Sales)</li>
+          </ol>
+          <div class="tip">ผู้ติดต่อรายบุคคลจะเกาะอยู่ใต้คู่ค้า (parent) — ใช้เป็น “ผู้ติดต่อ” บนเอกสารขาย/ซื้อ/ใบโอนได้</div>
+          <div class="mod">โมดูล: <code>od19_contacts_partner_roles</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>ตั้งผู้ติดต่อเริ่มต้น (Default Contact) และสถานะใช้งานของช่องทาง</h3>
+          <div class="path">เส้นทาง: ฟอร์มคู่ค้า › แท็บ <b>การขายและการซื้อ</b> › ตั้ง <b>ผู้ติดต่อเริ่มต้น (Default Contact)</b> · ติ๊ก <b>ใช้งานอยู่ (Active Contact)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> ผู้ติดต่อ</div>
+              <div class="mi active">คู่ค้า</div>
+              <div class="mi">การกำหนดค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คู่ค้า</span><span>›</span><span class="cur">บริษัท สยาม ก่อสร้าง จำกัด</span>
+              <span class="sp"></span><span class="ctl">✏ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บริษัท สยาม ก่อสร้าง จำกัด</div>
+                <div class="btns"><span class="btn ghost">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">การเลือกผู้ติดต่ออัตโนมัติ</div>
+                <div class="row">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ผู้ติดต่อเริ่มต้น (Default Contact) <span class="mk">1</span></div><div class="vv sel">คุณสมชาย</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ใช้งานอยู่ (Active Contact) <span class="mk">2</span></div><div class="vv">☑ ใช้งาน</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ผู้ติดต่อเริ่มต้นต้องเป็น <b>ผู้ติดต่อของคู่ค้ารายนี้</b> เท่านั้น (ไม่ใช่คู่ค้าอื่น) <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ผู้ติดต่อเริ่มต้น (Default Contact)</b> ที่ระบบจะใช้เติมบนเอกสารโดยอัตโนมัติ</li>
+            <li>ติ๊ก <b>ใช้งานอยู่ (Active Contact)</b> เพื่อให้ผู้ติดต่อถูกเลือกอัตโนมัติ (ยกเว้น = ไม่ถูกเลือก)</li>
+            <li>ตรวจว่าผู้ติดต่อเริ่มต้นเป็นผู้ติดต่อของคู่ค้ารายนี้จริง</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: “Default contact must be a contact person of this partner.”</div>
+          <div class="tip">การเลือก “ใช้งานอยู่” ช่วยกันผู้ติดต่อที่ลาออก/ไม่ใช้แล้วไม่ให้ถูกดึงไปใช้บนเอกสาร</div>
+          <div class="mod">โมดูล: <code>od19_contacts_partner_roles</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>กรอกฟิลด์ไทย: เลขผู้เสียภาษี · ชื่อผู้เสียภาษี · รหัสสาขา</h3>
+          <div class="path">เส้นทาง: ฟอร์มคู่ค้า (ข้อมูลหลัก) › ฟิลด์ <b>เลขประจำตัวผู้เสียภาษี</b> › <b>ชื่อผู้เสียภาษี (Tax Name)</b> › <b>รหัสสาขา (Branch Code)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> ผู้ติดต่อ</div>
+              <div class="mi active">คู่ค้า</div>
+              <div class="mi">การกำหนดค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คู่ค้า</span><span>›</span><span class="cur">บริษัท สยาม ก่อสร้าง จำกัด</span>
+              <span class="sp"></span><span class="ctl">✏ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บริษัท สยาม ก่อสร้าง จำกัด</div>
+                <div class="btns"><span class="btn ghost">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลภาษี (ไทย)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge gray">มาตรฐาน</span> เลขประจำตัวผู้เสียภาษี (Tax ID) <span class="mk">1</span></div><div class="vv">0105558123456</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ชื่อผู้เสียภาษี (Tax Name) <span class="mk">2</span></div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> รหัสสาขา (Branch Code) <span class="mk">3</span></div><div class="vv">00000</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>รหัสสาขา 5 หลัก — ใช้ <b>00000</b> สำหรับสำนักงานใหญ่ · ชื่อผู้เสียภาษีใช้เมื่อชื่อบนใบกำกับภาษีต่างจากชื่อคู่ค้า</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กรอก <b>เลขประจำตัวผู้เสียภาษี (Tax ID)</b> 13 หลัก</li>
+            <li>กรอก <b>ชื่อผู้เสียภาษี (Tax Name)</b> ที่จะแสดงบนใบกำกับภาษี (เว้นว่าง = ใช้ชื่อคู่ค้า)</li>
+            <li>กรอก <b>รหัสสาขา (Branch Code)</b> 5 หลัก (สำนักงานใหญ่ = 00000)</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: รหัสสาขาต้องเป็น <b>ตัวเลข 5 หลัก</b>เท่านั้น</div>
+          <div class="mod">โมดูล: <code>od19_partner_thai_fields</code> · <code>l10n_th</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>กรอกที่อยู่ไทย (ตำบล/อำเภอ) ชื่อ–ที่อยู่ภาษาอังกฤษ และแฟกซ์</h3>
+          <div class="path">เส้นทาง: ฟอร์มคู่ค้า (ข้อมูลหลัก) › <b>ตำบล/อำเภอ</b> › <b>ชื่อ–ที่อยู่ภาษาอังกฤษ</b> › <b>แฟกซ์</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> ผู้ติดต่อ</div>
+              <div class="mi active">คู่ค้า</div>
+              <div class="mi">การกำหนดค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คู่ค้า</span><span>›</span><span class="cur">บริษัท สยาม ก่อสร้าง จำกัด</span>
+              <span class="sp"></span><span class="ctl">✏ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บริษัท สยาม ก่อสร้าง จำกัด</div>
+                <div class="btns"><span class="btn ghost">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ที่อยู่ (ไทย / อังกฤษ)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ตำบล/แขวง (Subdistrict) <span class="mk">1</span></div><div class="vv">แขวงคลองเตย</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> อำเภอ/เขต (Amphoe) <span class="mk">2</span></div><div class="vv">เขตคลองเตย</div></div>
+                  <div class="fld"><div class="lb">จังหวัด (City)</div><div class="vv">กรุงเทพมหานคร</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ชื่อภาษาอังกฤษ (English Name) <span class="mk">3</span></div><div class="vv">Siam Construction Co., Ltd.</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ที่อยู่ภาษาอังกฤษ (English Address) <span class="mk">4</span></div><div class="vv">99/1 Khlong Toei, Bangkok 10110</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> แฟกซ์ (Fax) <span class="mk">5</span></div><div class="vv">02-123-4568</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ชื่อ–ที่อยู่ภาษาอังกฤษใช้พิมพ์เอกสารสองภาษา (ไทย–อังกฤษ) — เว้นว่างได้ถ้าไม่ต้องใช้</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กรอก <b>ตำบล/แขวง (Subdistrict)</b></li>
+            <li>กรอก <b>อำเภอ/เขต (Amphoe)</b></li>
+            <li>กรอก <b>ชื่อภาษาอังกฤษ (English Name)</b></li>
+            <li>กรอก <b>ที่อยู่ภาษาอังกฤษ (English Address)</b></li>
+            <li>กรอก <b>แฟกซ์ (Fax)</b></li>
+          </ol>
+          <div class="tip">จังหวัดใช้ฟิลด์ <b>City (จังหวัด)</b> มาตรฐาน · ส่วนตำบล/อำเภอ/ภาษาอังกฤษเป็นฟิลด์ไทยที่เพิ่มเข้ามา</div>
+          <div class="mod">โมดูล: <code>od19_partner_thai_fields</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>ลำดับเลขเอกสารคู่ค้า (ลูกค้า C#### · ผู้ขาย V####)</h3>
+          <div class="path">เส้นทาง: ฟอร์มคู่ค้า (ข้อมูลหลัก) › ติ๊ก <b>ลูกค้า (Customer)</b> / <b>ผู้ขาย (Supplier)</b> › ระบบออก <b>รหัสอ้างอิง (Reference)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> ผู้ติดต่อ</div>
+              <div class="mi active">คู่ค้า</div>
+              <div class="mi">การกำหนดค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คู่ค้า</span><span>›</span><span class="cur">บริษัท สยาม ก่อสร้าง จำกัด</span>
+              <span class="sp"></span><span class="ctl">✏ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บริษัท สยาม ก่อสร้าง จำกัด</div>
+                <div class="btns"><span class="btn ghost">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">บทบาทและรหัสอ้างอิง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge gray">มาตรฐาน</span> ลูกค้า (Customer) <span class="mk">1</span></div><div class="vv">☑ ลูกค้า</div></div>
+                  <div class="fld"><div class="lb"><span class="badge gray">มาตรฐาน</span> ผู้ขาย (Supplier) <span class="mk">2</span></div><div class="vv empty">☐</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> รหัสอ้างอิง (Reference) <span class="mk">3</span></div><div class="vv">C0001</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ติ๊กลูกค้า → ออกรหัส <b>C####</b> · ติ๊กผู้ขาย → ออกรหัส <b>V####</b> (เว้นติ๊กทั้งคู่ = รหัสอ้างอิงกำหนดเอง)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ติ๊ก <b>ลูกค้า (Customer)</b> เพื่อออกรหัสอ้างอิงลูกค้า</li>
+            <li>ติ๊ก <b>ผู้ขาย (Supplier)</b> เมื่อคู่ค้าเป็นผู้ขาย (ซื้อของ/บริการ)</li>
+            <li>ตรวจ <b>รหัสอ้างอิง (Reference)</b> ที่ระบบออกรูปแบบ C0001 / V0001</li>
+          </ol>
+          <div class="tip">รหัสอ้างอิงแยกชุดเลขลูกค้า/ผู้ขายอัตโนมัติ — คู่ค้าที่เป็นทั้งลูกค้าและผู้ขายจะได้รหัสตามบทบาทที่ใช้</div>
+          <div class="mod">โมดูล: <code>od19_partner_document_sequence</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>ใช้ผู้ติดต่อบนเอกสาร (ใบสั่งขาย / ใบสั่งซื้อ / ใบโอน / ใบแจ้งหนี้)</h3>
+          <div class="path">เส้นทาง: การขาย › <b>ใบสั่งขาย</b> › เลือกลูกค้า › ระบบเติม <b>ผู้ติดต่อ (Contact Person)</b> จากผู้ติดต่อเริ่มต้น</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> การขาย</div>
+              <div class="mi active">คำสั่ง</div>
+              <div class="mi">การออกใบแจ้งหนี้</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การขาย</span><span>›</span><span>ใบสั่งขาย</span><span>›</span><span class="cur">QB26013</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">QB26013</span></div>
+                <div class="btns"><span class="btn pri">ยืนยัน (Confirm)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลลูกค้า</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ลูกค้า (Customer)</div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ผู้ติดต่อ (Contact Person) <span class="mk">1</span></div><div class="vv">คุณสมชาย</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> เบอร์โทรผู้ติดต่อ <span class="mk">2</span></div><div class="vv">08x-xxx-xxxx</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> อีเมลผู้ติดต่อ <span class="mk">3</span></div><div class="vv">somchai@siam-construct.co.th</div></div>
+                </div>
+              </div>
+              <div class="alert ok"><span>✅</span><span>เมื่อเลือก “ลูกค้า” ระบบเติม <b>ผู้ติดต่อ</b> เบอร์ และอีเมลให้อัตโนมัติจาก “ผู้ติดต่อเริ่มต้น”</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจ/เลือก <b>ผู้ติดต่อ (Contact Person)</b> บนเอกสาร</li>
+            <li>ดู <b>เบอร์โทรผู้ติดต่อ</b> ที่อ้างจากผู้ติดต่อโดยตรง</li>
+            <li>ดู <b>อีเมลผู้ติดต่อ</b> ที่อ้างจากผู้ติดต่อโดยตรง</li>
+          </ol>
+          <div class="tip">ฟิลด์ผู้ติดต่อมีทั้งบนใบสั่งขาย ใบสั่งซื้อ ใบโอน (picking) และใบแจ้งหนี้ — ใช้ผู้ติดต่อคนเดียวกันได้ทั้งระบบ</div>
+          <div class="mod">โมดูล: <code>od19_contact_person</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>ค้นหาและกรองคู่ค้าตามบทบาท</h3>
+          <div class="path">เส้นทาง: ผู้ติดต่อ › <b>คู่ค้า (Contacts)</b> › ใช้ <b>ตัวกรอง (Filters)</b> “ลูกค้าทางการค้า (Commercial Customers)”</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> ผู้ติดต่อ</div>
+              <div class="mi active">คู่ค้า</div>
+              <div class="mi">การกำหนดค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ผู้ติดต่อ</span><span>›</span><span class="cur">คู่ค้า</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">คู่ค้า (Contacts)</div>
+                <div class="btns"><span class="btn ghost">🔍 ค้นหา</span><span class="btn ghost">▾ ตัวกรอง</span></div></div>
+              <div class="grp"><div class="gt">ค้นหา</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">ช่องค้นหา (Search) <span class="mk">1</span></div><div class="vv">สยาม</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ตัวกรอง: ลูกค้าทางการค้า (Commercial Customers) <span class="mk">2</span></div><div class="vv sel">เปิดใช้งาน</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>คู่ค้า</th><th>อ้างอิง</th><th>บทบาท</th></tr></thead>
+                <tbody>
+                  <tr><td>บริษัท สยาม ก่อสร้าง จำกัด <span class="mk">3</span></td><td>C0001</td><td>ลูกค้าทางการค้า</td></tr>
+                  <tr><td>บริษัท อีสาน อุตสาหกรรม จำกัด</td><td>C0012</td><td>เจ้าของโครงการ · ผู้รับเหมา</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>พิมพ์คำค้นใน <b>ช่องค้นหา</b> (ชื่อ/อ้างอิง/ผู้ติดต่อ)</li>
+            <li>เลือกตัวกรอง <b>ลูกค้าทางการค้า (Commercial Customers)</b></li>
+            <li>เปิดรายชื่อผลลัพธ์เพื่อดูคู่ค้าที่ตรงเงื่อนไข</li>
+          </ol>
+          <div class="tip">ตัวกรอง “Commercial Customers” เป็นตัวกรองที่โมดูลเพิ่มให้ กรองเฉพาะคู่ค้าที่ติ๊กลูกค้าทางการค้า</div>
+          <div class="mod">โมดูล: <code>od19_contacts_partner_roles</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>อ่านข้อจำกัด/ข้อความเตือน เมื่อข้อมูลไม่ครบ</h3>
+          <div class="path">เส้นทาง: ฟอร์มคู่ค้า › พยายามบันทึกเมื่อข้อมูลไม่ครบ › ระบบแสดง <b>ข้อความเตือน (Validation)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> ผู้ติดต่อ</div>
+              <div class="mi active">คู่ค้า</div>
+              <div class="mi">การกำหนดค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คู่ค้า</span><span>›</span><span class="cur">สร้างใหม่</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สร้างคู่ค้าใหม่ (New Contact)</div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="alert bad"><span>⛔</span><span>Commercial customers must have at least one contact channel. <span class="mk">1</span></span></div>
+              <div class="alert bad"><span>⛔</span><span>Branch Code must be exactly 5 digits (ได้รับ: 0000) <span class="mk">2</span></span></div>
+              <div class="alert bad"><span>⛔</span><span>Default contact must be a contact person of this partner. <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ / สังเกต</h4>
+          <ol>
+            <li>ถ้าติ๊กลูกค้าทางการค้าแต่ไม่มีช่องทางติดต่อ → ข้อความ “ต้องมีช่องทางติดต่อ”</li>
+            <li>ถ้ารหัสสาขาไม่ใช่ 5 หลัก → ข้อความ “รหัสสาขาต้องเป็น 5 หลัก”</li>
+            <li>ถ้าผู้ติดต่อเริ่มต้นไม่ใช่ผู้ติดต่อของคู่ค้า → ข้อความ “ต้องเป็นผู้ติดต่อของคู่ค้ารายนี้”</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ระบบบล็อกการบันทึกจนกว่าจะแก้ข้อมูลให้ผ่านทุกข้อ</div>
+          <div class="tip">อ่านข้อความเตือนให้ครบ แล้วแก้ทีละจุด — มักเกิดจากการ copy คู่ค้าที่มีข้อมูลไม่ครบ</div>
+          <div class="mod">โมดูล: <code>od19_contacts_partner_roles</code> · <code>od19_partner_thai_fields</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาคลูกค้า &amp; ผู้ติดต่อ)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>คู่ค้าเป็นทั้งลูกค้าและผู้ขาย</b> ติ๊กได้ทั้ง Customer และ Supplier — รหัสอ้างอิงออกรหัสแรกที่ใช้ก่อน ให้ตรวจความสอดคล้องของเอกสาร</div>
+      <div class="ec"><b>ลูกค้าทางการค้าไม่มีช่องทางติดต่อ</b> ระบบไม่ให้บันทึก — ต้องกรอกโทรศัพท์/อีเมล/มือถืออย่างน้อยหนึ่งช่องก่อน</div>
+      <div class="ec"><b>เจ้าของโครงการ/ผู้รับเหมาไม่ใช่บริษัท</b> ระบบบล็อก (ต้องเป็นบริษัทเท่านั้น) — แยกบุคคลออกเป็นผู้ติดต่อ</div>
+      <div class="ec"><b>รหัสสาขาไม่ครบ 5 หลัก</b> บันทึกไม่ผ่าน — ใช้ 00000 สำหรับสำนักงานใหญ่</div>
+      <div class="ec"><b>ผู้ติดต่อเริ่มต้นผิดคน/ต่างคู่ค้า</b> ระบบบล็อก — ตั้งผู้ติดต่อเริ่มต้นจากผู้ติดต่อของคู่ค้ารายนั้นเท่านั้น</div>
+      <div class="ec"><b>ผู้ติดต่อถูกปิดใช้งาน (ไม่ติ๊ก Active)</b> จะไม่ถูกเลือกอัตโนมัติบนเอกสาร — เอกสารเก่ายังอ้างผู้ติดต่อเดิมได้</div>
+      <div class="ec"><b>ชื่อบนใบกำกับภาษีไม่ตรงชื่อคู่ค้า</b> ใช้ฟิลด์ Tax Name ให้ตรงกับที่จดทะเบียนภาษี มิฉะนั้นใบกำกับผิด</div>
+      <div class="ec"><b>เปลี่ยนชื่อ–บทบาทคู่ค้าที่มีเอกสารอ้างอยู่</b> ทำได้ แต่ควรระวังรหัสอ้างอิง/เอกสารเดิม เพื่อไม่ให้ข้อมูลอ้างอิงสับสน</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 1 ลูกค้า &amp; ผู้ติดต่อ</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

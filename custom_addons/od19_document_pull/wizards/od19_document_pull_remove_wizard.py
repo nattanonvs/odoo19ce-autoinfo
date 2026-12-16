@@ -12,37 +12,37 @@ class Od19DocumentPullRemoveWizard(models.TransientModel):
     _description = "OD19 Document Pull Remove Wizard"
 
     res_model = fields.Char(
-        string="Destination Model / โมเดลปลายทาง", required=True
+        string="Destination Model", required=True
     )
     res_id = fields.Integer(
-        string="Destination ID / รหัสเอกสารปลายทาง", required=True
+        string="Destination ID", required=True
     )
     state = fields.Selection(
         selection=[
-            ("choose", "Choose the source / เลือกเอกสารต้นทาง"),
-            ("confirm", "Confirm the removal / ยืนยันการลบ"),
+            ("choose", "Choose the source"),
+            ("confirm", "Confirm the removal"),
         ],
-        string="Step / ขั้นตอน",
+        string="Step",
         default="choose",
         required=True,
     )
     source_ids = fields.One2many(
         comodel_name="od19.document.pull.remove.source",
         inverse_name="wizard_id",
-        string="Source Documents / เอกสารต้นทาง",
+        string="Source Documents",
     )
     source_type_filter = fields.Selection(
         selection="_od19_source_type_selection",
-        string="Pull Type / ประเภทการดึง",
+        string="Pull Type",
         default="all",
     )
     source_line_ids = fields.One2many(
         comodel_name="od19.document.pull.remove.line",
         inverse_name="wizard_id",
-        string="Lines to remove / รายการที่จะลบ",
+        string="Lines to remove",
     )
     remove_summary = fields.Char(
-        string="Summary / สรุป",
+        string="Summary",
         compute="_compute_remove_summary",
     )
 

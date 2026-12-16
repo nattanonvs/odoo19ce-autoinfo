@@ -11,7 +11,7 @@
 | Owner | Program lead |
 | Reviewer | Technical supervisor |
 | Approvers | Business owner; Technical supervisor |
-| Last updated | 2026-11-02 |
+| Last updated | 2026-12-08 |
 | Review cadence | Update whenever a child spec is created, approved, or resequenced |
 | Validator expectation | Keep this file present at the manifest path |
 
@@ -75,7 +75,7 @@ The dashboard/reporting enablement specs are **not** domain waves in the Wave 0�
 | --- | --- | --- | --- | --- |
 | Internal Operations / reporting enablement | W6-DASH-FORMULA-RULES | [2026-10-16-odoo19-dashboard-formula-and-status-rules-design.md](../../../specs/2026-10-16-odoo19-dashboard-formula-and-status-rules-design.md) | Implemented | Extends module `od19_dashboard`; implements the Wave 0 reporting baseline, no domain-wave scope |
 | Internal Operations / reporting enablement | W6-DASH-PHASE2 | [2026-10-16-odoo19-dashboard-phase2-presentation-design.md](../../../specs/2026-10-16-odoo19-dashboard-phase2-presentation-design.md) | Implemented — phase 2 continuation of W6-DASH-FORMULA-RULES | Adds visibility/alert rules, conditional formatting, formula library, cross-source widgets |
-| Internal Operations / reporting enablement | W6-DASH-PHASE3 | [2026-10-22-odoo19-dashboard-phase3-completion-design.md](../../../specs/2026-10-22-odoo19-dashboard-phase3-completion-design.md) | Draft — phase 3 continuation of W6-DASH-PHASE2 | `check_access()` cleanup, After-Sales verify closure, per-domain boards (Finance/Logistics/HR), blueprint/KPI doc sync |
+| Internal Operations / reporting enablement | W6-DASH-PHASE3 | [2026-10-22-odoo19-dashboard-phase3-completion-design.md](../../../specs/2026-10-22-odoo19-dashboard-phase3-completion-design.md) | Implemented — phase 3 continuation of W6-DASH-PHASE2 | `check_access()` cleanup, After-Sales verify closure, per-domain boards (Finance/Logistics/HR), blueprint/KPI doc sync — ตรวจสอบบนดิสก์ 2026-12-08 |
 
 ## Wave Sequencing Notes
 

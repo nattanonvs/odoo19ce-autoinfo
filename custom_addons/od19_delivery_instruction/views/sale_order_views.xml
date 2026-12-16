@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Stat button + Delivery & Billing tab on the Sales Order form -->
+    <record id="view_order_form_inherit_od19_delivery_instruction" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.od19.delivery.instruction</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="object"
+                        name="action_od19_delivery_smart"
+                        invisible="od19_delivery_instruction_count == 0 and state != 'sale'">
+                    <field name="od19_delivery_summary_state"
+                           widget="od19_delivery_button"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Delivery &amp; Billing" name="od19_delivery_billing">
+                    <group>
+                        <group>
+                            <field name="od19_delivery_summary_state" widget="badge"
+                                   decoration-info="od19_delivery_summary_state in ['draft', 'in_progress']"
+                                   decoration-warning="od19_delivery_summary_state in ['hold', 'partial']"
+                                   decoration-success="od19_delivery_summary_state == 'done'"/>
+                        </group>
+                        <group>
+                            <button name="action_od19_create_delivery_instruction"
+                                    type="object"
+                                    string="Create Delivery Instruction"
+                                    class="btn-primary"
+                                    invisible="state not in ['sale']"/>
+                        </group>
+                    </group>
+                    <field name="od19_delivery_instruction_ids" readonly="1"
+                           context="{'default_sale_order_id': id}">
+                        <list default_order="instruction_date desc, id desc"
+                              decoration-warning="state == 'on_hold'"
+                              decoration-success="state == 'completed'">
+                            <field name="name"/>
+                            <field name="instruction_date"/>
+                            <field name="requested_delivery_date"/>
+                            <field name="salesperson_id"/>
+                            <field name="assigned_admin_id"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//field[@name='qty_delivered']" position="after">
+                <field name="od19_instructed_qty" optional="hide"/>
+                <field name="od19_remaining_to_instruct" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

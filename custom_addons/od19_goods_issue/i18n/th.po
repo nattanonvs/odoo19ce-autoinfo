@@ -1,0 +1,82 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_goods_issue
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_goods_issue
+#: code:addons/od19_goods_issue/models/goods_issue_type.py:0
+msgid "Active"
+msgstr "ใช้งาน"
+
+#. module: od19_goods_issue
+#: code:addons/od19_goods_issue/models/goods_issue_type.py:0
+msgid "Code"
+msgstr "รหัส"
+
+#. module: od19_goods_issue
+#: code:addons/od19_goods_issue/models/goods_issue_type.py:0
+msgid "Company"
+msgstr "บริษัท"
+
+#. module: od19_goods_issue
+#: code:addons/od19_goods_issue/models/goods_issue_type.py:0
+msgid "Description"
+msgstr "รายละเอียด"
+
+#. module: od19_goods_issue
+#: code:addons/od19_goods_issue/views/goods_issue_menus.xml:0
+msgid "Goods Issue"
+msgstr "ใบเบิกสินค้า"
+
+#. module: od19_goods_issue
+#: code:addons/od19_goods_issue/views/stock_request_order_views.xml:0
+msgid "Goods Issue Info"
+msgstr "ข้อมูลการเบิก"
+
+#. module: od19_goods_issue
+#: code:addons/od19_goods_issue/models/stock_picking.py:0
+msgid "Issue Reason"
+msgstr "เหตุผลการเบิก"
+
+#. module: od19_goods_issue
+#: code:addons/od19_goods_issue/models/stock_request_order.py:0
+msgid "Issue Type"
+msgstr "ประเภทการเบิก"
+
+#. module: od19_goods_issue
+#: code:addons/od19_goods_issue/views/goods_issue_menus.xml:0
+msgid "Issue Types"
+msgstr "ประเภทการเบิก"
+
+#. module: od19_goods_issue
+#: code:addons/od19_goods_issue/models/stock_request_order.py:0
+msgid "Job"
+msgstr "งาน/โครงการ"
+
+#. module: od19_goods_issue
+#: code:addons/od19_goods_issue/models/stock_request_order.py:0
+msgid "Requested By (Employee)"
+msgstr "ผู้ขอเบิก"
+
+#. module: od19_goods_issue
+#: code:addons/od19_goods_issue/models/stock_picking.py:0
+msgid "Requesting Department"
+msgstr "แผนกที่ขอเบิก"
+
+#. module: od19_goods_issue
+#: code:addons/od19_goods_issue/models/goods_issue_type.py:0
+msgid "Type Name"
+msgstr "ชื่อประเภท"
+

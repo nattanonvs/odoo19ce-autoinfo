@@ -25,27 +25,23 @@ msgstr "%(source)s ไม่ใช่เอกสารต้นทางที�
 
 #. module: od19_document_pull
 #: model:ir.model.fields.selection,name:od19_document_pull.selection__od19_document_pull_wizard__mode__all_order
-msgid "All lines (document order) / ทั้งหมดตามลำดับเอกสาร"
-msgstr "ทั้งหมดตามลำดับเอกสาร / All lines (document order)"
+msgid "All lines (document order)"
+msgstr "ทั้งหมดตามลำดับเอกสาร"
 
 #. module: od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_document_pull_wizard_form
-msgid ""
-"All lines are pulled in document order. Choose\n"
-"                    \"Select lines\" to pick individual lines."
-msgstr ""
-"ระบบจะดึงทุกรายการตามลำดับเอกสาร หากต้องการเลือกรายบรรทัด\n"
-"                    ให้เลือก \"เลือกรายบรรทัด\""
+msgid "All lines are pulled in document order. Choose\n                    \"Select lines\" to pick individual lines."
+msgstr "ระบบจะดึงทุกรายการตามลำดับเอกสาร หากต้องการเลือกรายบรรทัด\n                    ให้เลือก \"เลือกรายบรรทัด\""
 
 #. module: od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_document_pull_remove_wizard_form
-msgid "Back / ย้อนกลับ"
-msgstr "ย้อนกลับ / Back"
+msgid "Back"
+msgstr "ย้อนกลับ"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard_line__qty_to_pull
-msgid "Billable Qty / จำนวนที่วางบิลได้"
-msgstr "จำนวนที่วางบิลได้ / Billable Qty"
+msgid "Billable Qty"
+msgstr "จำนวนที่วางบิลได้"
 
 #. module: od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_document_pull_remove_wizard_form
@@ -55,18 +51,18 @@ msgstr "ยกเลิก"
 
 #. module: od19_document_pull
 #: model:ir.model.fields.selection,name:od19_document_pull.selection__od19_document_pull_remove_wizard__state__choose
-msgid "Choose the source / เลือกเอกสารต้นทาง"
-msgstr "เลือกเอกสารต้นทาง / Choose the source"
+msgid "Choose the source"
+msgstr "เลือกเอกสารต้นทาง"
 
 #. module: od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_document_pull_remove_wizard_form
-msgid "Confirm Removal / ยืนยันการลบ"
-msgstr "ยืนยันการลบ / Confirm Removal"
+msgid "Confirm Removal"
+msgstr "ยืนยันการลบ"
 
 #. module: od19_document_pull
 #: model:ir.model.fields.selection,name:od19_document_pull.selection__od19_document_pull_remove_wizard__state__confirm
-msgid "Confirm the removal / ยืนยันการลบ"
-msgstr "ยืนยันการลบ / Confirm the removal"
+msgid "Confirm the removal"
+msgstr "ยืนยันการลบ"
 
 #. module: od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_document_pull_remove_wizard_form
@@ -93,20 +89,20 @@ msgstr "สร้างเมื่อ"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard_line__name
-msgid "Description / รายละเอียด"
-msgstr "รายละเอียด / Description"
+msgid "Description"
+msgstr "รายละเอียด"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_wizard__res_id
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard__res_id
-msgid "Destination ID / รหัสเอกสารปลายทาง"
-msgstr "รหัสเอกสารปลายทาง / Destination ID"
+msgid "Destination ID"
+msgstr "รหัสเอกสารปลายทาง"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_wizard__res_model
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard__res_model
-msgid "Destination Model / โมเดลปลายทาง"
-msgstr "โมเดลปลายทาง / Destination Model"
+msgid "Destination Model"
+msgstr "โมเดลปลายทาง"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_account_move__display_name
@@ -131,19 +127,19 @@ msgstr "เอกสาร %(name)s จะถูกลบรายการจ�
 
 #. module: od19_document_pull
 #: model:ir.actions.act_window,name:od19_document_pull.action_od19_grni_report
-msgid "GRNI (Received Not Invoiced) / ของรับแล้วยังไม่วางบิล"
-msgstr "ของรับแล้วยังไม่วางบิล / GRNI (Received Not Invoiced)"
+msgid "GRNI (Received Not Invoiced)"
+msgstr "ของรับแล้วยังไม่วางบิล"
 
 #. module: od19_document_pull
 #: model:ir.ui.menu,name:od19_document_pull.menu_od19_grni_report
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_grni_report_list
-msgid "GRNI / ของรับแล้วยังไม่วางบิล"
-msgstr "ของรับแล้วยังไม่วางบิล / GRNI"
+msgid "GRNI"
+msgstr "ของรับแล้วยังไม่วางบิล"
 
 #. module: od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_grni_report_list
-msgid "GRNI Qty / คงค้าง"
-msgstr "คงค้าง / GRNI Qty"
+msgid "GRNI Qty"
+msgstr "คงค้าง"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_account_move__id
@@ -163,8 +159,8 @@ msgstr "ID"
 #. odoo-python
 #: code:addons/od19_document_pull/wizards/od19_document_pull_remove_wizard.py:0
 #: code:addons/od19_document_pull/wizards/od19_document_pull_wizard.py:0
-msgid "Invoice/Bill / ใบแจ้งหนี้/ใบวางบิล"
-msgstr "ใบแจ้งหนี้/ใบวางบิล / Invoice/Bill"
+msgid "Invoice/Bill"
+msgstr "ใบแจ้งหนี้/ใบวางบิล"
 
 #. module: od19_document_pull
 #: model:ir.model,name:od19_document_pull.model_account_move
@@ -196,18 +192,18 @@ msgstr "แก้ไขล่าสุดเมื่อ"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_line__name
-msgid "Line / รายการ"
-msgstr "รายการ / Line"
+msgid "Line"
+msgstr "รายการ"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard__line_ids
-msgid "Lines / รายการ"
-msgstr "รายการ / Lines"
+msgid "Lines"
+msgstr "รายการ"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_wizard__source_line_ids
-msgid "Lines to remove / รายการที่จะลบ"
-msgstr "รายการที่จะลบ / Lines to remove"
+msgid "Lines to remove"
+msgstr "รายการที่จะลบ"
 
 #. module: od19_document_pull
 #. odoo-python
@@ -215,8 +211,8 @@ msgstr "รายการที่จะลบ / Lines to remove"
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_move_form_od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_document_pull_remove_wizard_form
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_order_form_od19_document_pull
-msgid "Manage/Remove Source / จัดการ/ลบเอกสารต้นทาง"
-msgstr "จัดการ/ลบเอกสารต้นทาง / Manage/Remove Source"
+msgid "Manage/Remove Source"
+msgstr "จัดการ/ลบเอกสารต้นทาง"
 
 #. module: od19_document_pull
 #: model_terms:ir.actions.act_window,help:od19_document_pull.action_od19_grni_report
@@ -261,8 +257,8 @@ msgstr "รายการในวิซาร์ดดึงเอกสาร
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard__partner_id
-msgid "Partner / คู่ค้า"
-msgstr "คู่ค้า / Partner"
+msgid "Partner"
+msgstr "คู่ค้า"
 
 #. module: od19_document_pull
 #. odoo-python
@@ -279,8 +275,8 @@ msgstr "กรุณาเลือกเอกสารต้นทางที
 #. module: od19_document_pull
 #. odoo-python
 #: code:addons/od19_document_pull/models/account_move.py:0
-msgid "Previous Vendor Bill / ใบวางบิลเดิม"
-msgstr "ใบวางบิลเดิม / Previous Vendor Bill"
+msgid "Previous Vendor Bill"
+msgstr "ใบวางบิลเดิม"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,help:od19_document_pull.field_account_move_line__od19_source_move_line_id
@@ -290,8 +286,8 @@ msgstr "บรรทัดใบวางบิลเดิมที่เป็
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_line__product_id
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard_line__product_id
-msgid "Product / สินค้า"
-msgstr "สินค้า / Product"
+msgid "Product"
+msgstr "สินค้า"
 
 #. module: od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_document_pull_wizard_form
@@ -304,26 +300,18 @@ msgstr "ดึงรายการ"
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_move_form_od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_document_pull_wizard_form
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_order_form_od19_document_pull
-msgid "Pull Lines from Source / ดึงรายการจากเอกสารต้นทาง"
-msgstr "ดึงรายการจากเอกสารต้นทาง / Pull Lines from Source"
+msgid "Pull Lines from Source"
+msgstr "ดึงรายการจากเอกสารต้นทาง"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard__mode
-msgid "Pull Mode / โหมดการดึง"
-msgstr "โหมดการดึง / Pull Mode"
+msgid "Pull Mode"
+msgstr "โหมดการดึง"
 
 #. module: od19_document_pull
 #: model:ir.model,name:od19_document_pull.model_purchase_order
 msgid "Purchase Order"
 msgstr "ใบสั่งซื้อ"
-
-#. module: od19_document_pull
-#. odoo-python
-#: code:addons/od19_document_pull/models/account_move.py:0
-#: code:addons/od19_document_pull/wizards/od19_document_pull_remove_wizard.py:0
-#: code:addons/od19_document_pull/wizards/od19_document_pull_wizard.py:0
-msgid "Purchase Order / ใบสั่งซื้อ"
-msgstr "ใบสั่งซื้อ / Purchase Order"
 
 #. module: od19_document_pull
 #: model:ir.model,name:od19_document_pull.model_purchase_order_line
@@ -335,45 +323,42 @@ msgstr "ไลน์คำสั่งซื้อ"
 #: code:addons/od19_document_pull/models/purchase_order.py:0
 #: code:addons/od19_document_pull/wizards/od19_document_pull_remove_wizard.py:0
 #: code:addons/od19_document_pull/wizards/od19_document_pull_wizard.py:0
-msgid "Purchase Request / ใบขอซื้อ"
-msgstr "ใบขอซื้อ / Purchase Request"
+msgid "Purchase Request"
+msgstr "ใบขอซื้อ"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_line__quantity
-msgid "Quantity / จำนวน"
-msgstr "จำนวน / Quantity"
+msgid "Quantity"
+msgstr "จำนวน"
 
 #. module: od19_document_pull
 #. odoo-python
 #: code:addons/od19_document_pull/models/account_move.py:0
-msgid "Receipt/Delivery / ใบรับ-ใบส่งของ"
-msgstr "ใบรับ-ใบส่งของ / Receipt/Delivery"
+msgid "Receipt/Delivery"
+msgstr "ใบรับ-ใบส่งของ"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,help:od19_document_pull.field_account_move_line__od19_source_picking_id
-msgid ""
-"Receipt / delivery the quantity of this line was pulled from (style B: bill "
-"by receipt / delivery)."
-msgstr ""
-"ใบรับ/ใบส่งที่ใช้เป็นต้นทางของจำนวนในรายการนี้ (สไตล์ B: วางบิลตามใบรับ/ใบส่ง)"
+msgid "Receipt / delivery the quantity of this line was pulled from (style B: bill by receipt / delivery)."
+msgstr "ใบรับ/ใบส่งที่ใช้เป็นต้นทางของจำนวนในรายการนี้ (สไตล์ B: วางบิลตามใบรับ/ใบส่ง)"
 
 #. module: od19_document_pull
 #. odoo-python
 #: code:addons/od19_document_pull/models/account_move.py:0
 #: code:addons/od19_document_pull/wizards/od19_document_pull_remove_wizard.py:0
 #: code:addons/od19_document_pull/wizards/od19_document_pull_wizard.py:0
-msgid "Sale Order / ใบสั่งขาย"
-msgstr "ใบสั่งขาย / Sale Order"
+msgid "Sale Order"
+msgstr "ใบสั่งขาย"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard_line__selected
-msgid "Select / เลือก"
-msgstr "เลือก / Select"
+msgid "Select"
+msgstr "เลือก"
 
 #. module: od19_document_pull
 #: model:ir.model.fields.selection,name:od19_document_pull.selection__od19_document_pull_wizard__mode__select
-msgid "Select lines / เลือกรายบรรทัด"
-msgstr "เลือกรายบรรทัด / Select lines"
+msgid "Select lines"
+msgstr "เลือกรายบรรทัด"
 
 #. module: od19_document_pull
 #. odoo-python
@@ -383,13 +368,13 @@ msgstr "รายการที่เลือกต้องมาจากเ
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard_line__source_name
-msgid "Source / เอกสารต้นทาง"
-msgstr "เอกสารต้นทาง / Source"
+msgid "Source"
+msgstr "เอกสารต้นทาง"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_account_move_line__od19_source_move_line_id
-msgid "Source Bill Line / บรรทัดใบวางบิลต้นทาง"
-msgstr "บรรทัดใบวางบิลต้นทาง / Source Bill Line"
+msgid "Source Bill Line"
+msgstr "บรรทัดใบวางบิลต้นทาง"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_account_move_line__od19_source_pull_label
@@ -398,57 +383,53 @@ msgstr "บรรทัดใบวางบิลต้นทาง / Source Bi
 #: model:ir.model.fields,field_description:od19_document_pull.field_purchase_order_line__od19_pull_source_label
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_move_form_od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_order_form_od19_document_pull
-msgid "Source Document / เอกสารต้นทาง"
-msgstr "เอกสารต้นทาง / Source Document"
+msgid "Source Document"
+msgstr "เอกสารต้นทาง"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_account_bank_statement_line__od19_pull_source_label
 #: model:ir.model.fields,field_description:od19_document_pull.field_account_move__od19_pull_source_label
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_wizard__source_ids
 #: model:ir.model.fields,field_description:od19_document_pull.field_purchase_order__od19_pull_source_label
-msgid "Source Documents / เอกสารต้นทาง"
-msgstr "เอกสารต้นทาง / Source Documents"
+msgid "Source Documents"
+msgstr "เอกสารต้นทาง"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard_line__res_id
-msgid "Source Line ID / รหัสบรรทัดต้นทาง"
-msgstr "รหัสบรรทัดต้นทาง / Source Line ID"
+msgid "Source Line ID"
+msgstr "รหัสบรรทัดต้นทาง"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard_line__res_model
-msgid "Source Model / โมเดลต้นทาง"
-msgstr "โมเดลต้นทาง / Source Model"
+msgid "Source Model"
+msgstr "โมเดลต้นทาง"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_account_move_line__od19_source_picking_id
-msgid "Source Picking / ใบรับ-ส่งต้นทาง"
-msgstr "ใบรับ-ส่งต้นทาง / Source Picking"
+msgid "Source Picking"
+msgstr "ใบรับ-ส่งต้นทาง"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_source__source_ref
-msgid "Source Reference / อ้างอิงเอกสารต้นทาง"
-msgstr "อ้างอิงเอกสารต้นทาง / Source Reference"
+msgid "Source Reference"
+msgstr "อ้างอิงเอกสารต้นทาง"
 
 #. module: od19_document_pull
 #. odoo-python
 #: code:addons/od19_document_pull/models/od19_document_pull_mixin.py:0
 #, python-format
-msgid ""
-"Source document lines can only be managed on a draft document (current "
-"state: %(state)s)."
-msgstr ""
-"จัดการรายการจากเอกสารต้นทางได้เฉพาะเอกสารที่ยังเป็นฉบับร่าง "
-"(สถานะปัจจุบัน: %(state)s)"
+msgid "Source document lines can only be managed on a draft document (current state: %(state)s)."
+msgstr "จัดการรายการจากเอกสารต้นทางได้เฉพาะเอกสารที่ยังเป็นฉบับร่าง (สถานะปัจจุบัน: %(state)s)"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_wizard__state
-msgid "Step / ขั้นตอน"
-msgstr "ขั้นตอน / Step"
+msgid "Step"
+msgstr "ขั้นตอน"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_wizard__remove_summary
-msgid "Summary / สรุป"
-msgstr "สรุป / Summary"
+msgid "Summary"
+msgstr "สรุป"
 
 #. module: od19_document_pull
 #. odoo-python
@@ -459,11 +440,8 @@ msgstr "ไม่พบเอกสารปลายทางแล้ว"
 #. module: od19_document_pull
 #. odoo-python
 #: code:addons/od19_document_pull/models/od19_document_pull_mixin.py:0
-msgid ""
-"The selected source document does not match this document (check the partner"
-" or the state)."
-msgstr ""
-"เอกสารต้นทางที่เลือกไม่ตรงกับเอกสารนี้ (โปรดตรวจสอบคู่ค้าหรือสถานะ)"
+msgid "The selected source document does not match this document (check the partner or the state)."
+msgstr "เอกสารต้นทางที่เลือกไม่ตรงกับเอกสารนี้ (โปรดตรวจสอบคู่ค้าหรือสถานะ)"
 
 #. module: od19_document_pull
 #. odoo-python
@@ -482,22 +460,58 @@ msgstr "ไม่มีรายการให้ดึงจากเอกส
 #. odoo-python
 #: code:addons/od19_document_pull/wizards/od19_document_pull_remove_wizard.py:0
 #: code:addons/od19_document_pull/wizards/od19_document_pull_wizard.py:0
-msgid "Transfer / ใบรับ-ส่งสินค้า"
-msgstr "ใบรับ-ส่งสินค้า / Transfer"
+msgid "Transfer"
+msgstr "ใบรับ-ส่งสินค้า"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard_line__price_unit
-msgid "Unit Price / ราคาต่อหน่วย"
-msgstr "ราคาต่อหน่วย / Unit Price"
+msgid "Unit Price"
+msgstr "ราคาต่อหน่วย"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard_line__product_uom_id
-msgid "UoM / หน่วย"
-msgstr "หน่วย / UoM"
+msgid "UoM"
+msgstr "หน่วย"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_line__wizard_id
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_source__wizard_id
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard_line__wizard_id
-msgid "Wizard / วิซาร์ด"
-msgstr "วิซาร์ด / Wizard"
+msgid "Wizard"
+msgstr "วิซาร์ด"
+
+#. module: od19_document_pull
+msgid "All Types"
+msgstr "ทุกประเภท"
+
+#. module: od19_document_pull
+msgid "Pull Type"
+msgstr "ประเภทการดึง"
+
+#. module: od19_document_pull
+msgid "Source Document ID"
+msgstr "รหัสเอกสารต้นทาง"
+
+#. module: od19_document_pull
+msgid "Document Type"
+msgstr "ประเภทเอกสาร"
+
+#. module: od19_document_pull
+msgid "Remaining Lines"
+msgstr "รายการที่ดึงได้"
+
+#. module: od19_document_pull
+msgid "Manage Source"
+msgstr "จัดการต้นทาง"
+
+#. module: od19_document_pull
+msgid "OD19 Document Pull Source"
+msgstr "เอกสารต้นทางดึงข้อมูล OD19"
+
+#. module: od19_document_pull
+msgid "Please select only one source document."
+msgstr "กรุณาเลือกเอกสารต้นทางเพียง 1 เอกสาร"
+
+#. module: od19_document_pull
+msgid "Sequence"
+msgstr "ลำดับ"

@@ -11,7 +11,7 @@ class Od19AiMessage(models.Model):
 
     chat_id = fields.Many2one(
         "od19.ai.chat",
-        string="บทสนทนา",
+        string="Chat",
         required=True,
         ondelete="cascade",
         index=True,
@@ -23,14 +23,14 @@ class Od19AiMessage(models.Model):
             ("system", "ระบบ"),
             ("tool", "เครื่องมือ"),
         ],
-        string="บทบาท",
+        string="Role",
         required=True,
         default="user",
     )
-    content = fields.Text(string="เนื้อหา", required=True)
+    content = fields.Text(string="Content", required=True)
     author_id = fields.Many2one(
         "res.users",
-        string="ผู้ส่ง",
+        string="Sender",
         default=lambda self: self.env.user,
         readonly=True,
     )

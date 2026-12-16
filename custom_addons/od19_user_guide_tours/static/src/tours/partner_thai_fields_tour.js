@@ -8,70 +8,70 @@ import { markup } from "@odoo/owl";
  *
  * Walks the user through the Thai-specific fields that
  * od19_partner_thai_fields adds to the standard partner form:
- *  - tax_name, branch_code           (next to VAT — ใบกำกับภาษี / รหัสสาขา)
- *  - od19_subdistrict, od19_amphoe    (next to City — ตำบล/อำเภอ)
- *  - name_en, fax                     (next to Website — ชื่อ/แฟกซ์)
+ *  - tax_name, branch_code           (next to VAT — tax invoice / branch code)
+ *  - od19_subdistrict, od19_amphoe    (next to City — subdistrict / amphoe)
+ *  - name_en, fax                     (next to Website — name / fax)
  */
 registry.category("web_tour.tours").add("od19_partner_thai_fields_tour", {
     url: "/odoo",
     steps: () => [
         ...stepUtils.goToAppSteps(
             "contacts.menu_contacts",
-            markup(_t("มาดูฟิลด์ภาษาไทยสำหรับคู่ค้าในแอป <b>Contacts</b> กัน"))
+            markup(_t("Let's look at the Thai fields for partners in the <b>Contacts</b> app."))
         ),
         {
             trigger: ".o_list_renderer",
-            content: markup(_t("นี่คือลิสต์คู่ค้าทั้งหมด — เปิดรายการใดก็ได้เพื่อดูฟิลด์ภาษาไทย")),
+            content: markup(_t("This is the full list of partners — open any record to see the Thai fields.")),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_list_renderer .o_data_row:first td.o_data_cell[name='complete_name']",
-            content: markup(_t("เปิดคู่ค้ารายแรกเพื่อดูรายละเอียด")),
+            content: markup(_t("Open the first partner to view the details.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_field_widget[name='tax_name']",
             content: markup(_t(
-                "<b>Tax Invoice Name</b> — ชื่อที่ใช้พิมพ์บนใบกำกับภาษี " +
-                "หากเว้นว่างระบบจะใช้ชื่อคู่ค้าแทน"
+                "<b>Tax Invoice Name</b> — the name printed on the tax invoice. " +
+                "If left empty, the partner name is used instead."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='branch_code']",
             content: markup(_t(
-                "<b>Branch Code</b> — รหัสสาขา 5 หลักสำหรับรายงานภาษี " +
-                "(ใช้ <b>00000</b> สำหรับสำนักงานใหญ่)"
+                "<b>Branch Code</b> — the 5-digit branch code for tax reports " +
+                "(use <b>00000</b> for the head office)."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='od19_subdistrict']",
-            content: markup(_t("<b>ตำบล/แขวง</b> (Subdistrict / Tambon) ที่อยู่คู่ค้า")),
+            content: markup(_t("<b>Subdistrict</b> (Tambon) — the partner's address.")),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='od19_amphoe']",
-            content: markup(_t("<b>อำเภอ/เขต</b> (Amphoe / District) ของที่อยู่")),
+            content: markup(_t("<b>District</b> (Amphoe) — part of the address.")),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='name_en']",
-            content: markup(_t("<b>ชื่อภาษาอังกฤษ</b> สำหรับการติดต่อหรือจัดส่งระหว่างประเทศ")),
+            content: markup(_t("<b>English name</b> for international contact or shipping.")),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='fax']",
-            content: markup(_t("<b>แฟกซ์</b> ของคู่ค้า (ฟิลด์มาตรฐานที่เปิดใช้ในโมดูลนี้)")),
+            content: markup(_t("<b>Fax</b> of the partner (a standard field enabled by this module).")),
             tooltipPosition: "bottom",
         },
         ...stepUtils.discardForm(),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "จบการแนะนำ <b>ฟิลด์ภาษาไทยของคู่ค้า</b> แล้ว! กรอก Tax Name, Branch Code, " +
-                "ตำบล/อำเภอ และชื่อภาษาอังกฤษ เพื่อให้เอกสารภาษาไทยและใบกำกับภาษีถูกต้องครบถ้วน"
+                "That's the <b>partner Thai fields</b> tour! Fill in Tax Name, Branch Code, " +
+                "subdistrict/district and the English name so Thai documents and tax invoices are accurate and complete."
             )),
             run: "click",
         },

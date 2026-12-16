@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 6 · บัญชี–การเงิน — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 6 · บัญชี–การเงิน<br>Accounting &amp; Finance — ทีละหน้าจอ</h1>
+    <h2>ใบกำกับ/e-Tax → วางบิล (AR/AP) → รับ–จ่ายชำระ + เช็ค → เงินทดรอง → Petty Cash → DN/CN → หนี้สงสัยจะสูญ → กระทบยอด–ปิดงวด</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจองานบัญชี–การเงินครบวงจร พร้อมหมายเลขชี้จุดที่ต้องกด
+      อ้างอิงฟอร์ม เมนู ปุ่ม และฟิลด์ของโมดูล <code>od19_etax_invoice</code> ·
+      <code>od19_billing_request</code> · <code>od19_accounting_features</code> ·
+      <code>od19_accounting_advance</code> · <code>od19_accounting_cheque</code> ·
+      <code>od19_accounting_petty_cash</code> · <code>od19_accounting_dncn</code> ·
+      <code>od19_accounting_doubtful_debt</code> · <code>od19_accounting_prepayment</code> ·
+      <code>od19_accounting_operational_closure</code>
+      ที่ติดตั้งในระบบจริง หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 6 · บัญชี–การเงิน</strong></div>
+      <div><span>จำนวนขั้น</span><strong>11 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิงของแต่ละหน้าจอ
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของงานบัญชี–การเงิน</h3>
+    <div class="strip">
+      <span class="s">1 เข้าแอปบัญชี</span><span class="a">›</span>
+      <span class="s">2 ออก e-Tax</span><span class="a">›</span>
+      <span class="s">3 ลงนาม–ส่ง RD</span><span class="a">›</span>
+      <span class="s">4 วางบิลผู้ขาย (AP)</span><span class="a">›</span>
+      <span class="s">5 วางบิลลูกค้า (AR)</span><span class="a">›</span>
+      <span class="s">6 รับ–จ่าย + เช็ค</span><span class="a">›</span>
+      <span class="s">7 เงินทดรอง</span><span class="a">›</span>
+      <span class="s">8 Petty Cash</span><span class="a">›</span>
+      <span class="s">9 DN/CN/Remaster</span><span class="a">›</span>
+      <span class="s">10 หนี้สงสัยจะสูญ</span><span class="a">›</span>
+      <span class="s">11 กระทบยอด–ปิดงวด</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เข้าแอปบัญชี แล้วดูภาพรวมงานการเงิน</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › บัญชี (Accounting) › <b>แดชบอร์ด</b> / ใบแจ้งหนี้–ใบวางบิล</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">แดชบอร์ด</div>
+              <div class="mi">ลูกค้า</div>
+              <div class="mi">ผู้ขาย</div>
+              <div class="mi">การบัญชี</div>
+              <div class="mi">การรายงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span class="cur">แดชบอร์ด</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ภาพรวมงานการเงิน (Accounting Dashboard)</div></div>
+              <div class="row three">
+                <div class="grp" style="margin:0"><div class="gt">ใบแจ้งหนี้ค้างชำระ</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">18</div><div class="small muted">฿ 1,240,000</div></div>
+                <div class="grp" style="margin:0"><div class="gt">ใบวางบิลผู้ขายค้างจ่าย</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">9</div><div class="small muted">฿ 486,500</div></div>
+                <div class="grp" style="margin:0"><div class="gt">รอวางบิล (Queue)</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">4</div><div class="small muted">Billing Requests</div></div>
+              </div>
+              <div class="grp"><div class="gt">เมนูหลัก</div>
+                <div class="small"><b>ลูกค้า (Customers)</b> › ใบแจ้งหนี้ · <b>ผู้ขาย (Vendors)</b> › ใบวางบิล · <b>การบัญชี (Accounting)</b> › กระทบยอด/ปิดงวด · <b>แดชบอร์ด e-Tax / Billing Requests</b> · การตั้งค่า</div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>งานวางบิลทั้ง AR/AP รวมอยู่ในแอป <b>Billing Requests</b> แยกจากเมนูใบแจ้งหนี้มาตรฐาน (ดูขั้นที่ 4–5)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>คลิกตัวสลับแอป แล้วเลือก <b>บัญชี (Accounting)</b></li>
+            <li>ตรวจ 3 กลุ่มงาน: <b>ลูกค้า</b>, <b>ผู้ขาย</b> และ <b>การบัญชี</b></li>
+            <li>เปิด <b>แดชบอร์ด</b> เพื่อดูยอดค้างชำระและคิวรอวางบิล</li>
+          </ol>
+          <div class="tip">งานวางบิล AR/AP มีแอปแยกชื่อ <b>Billing Requests</b> · งาน e-Tax อยู่ใต้เมนู <b>บัญชี (การเงิน) › e-Tax Invoice</b></div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ยอดบนแดชบอร์ดเป็นยอดตาม “สถานะการชำระ” จริง — ใบที่จ่าย/รับชำระบางส่วนจะยังคงค้างในยอดจนกว่าจะครบ</div>
+          <div class="mod">โมดูล: <code>account</code> (มาตรฐาน) + <code>od19_accounting_features</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>ออก e-Tax Invoice / e-Receipt จากใบแจ้งหนี้ลูกค้า</h3>
+          <div class="path">เส้นทาง: บัญชี › ลูกค้า › เปิดใบแจ้งหนี้ › ปุ่ม <b>สร้างเอกสาร e-Tax</b> › เลือกประเภท › <b>บันทึก</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi">แดชบอร์ด</div><div class="mi active">ลูกค้า</div><div class="mi">ผู้ขาย</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ลูกค้า</span><span>›</span><span class="cur">INV/2569/00187</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">INV/2569/00187</span> <span class="badge gray">ใบแจ้งหนี้ลูกค้า</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;สร้างเอกสาร e-Tax</span></div>
+              </div>
+              <div class="grp"><div class="gt">เอกสาร e-Tax (ขมธอ.3-2560)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ประเภทเอกสาร <span class="req">*</span></div><div class="vv sel">ใบกำกับภาษี (Tax Invoice) <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> เลขที่อ้างอิง</div><div class="vv">INV/2569/00187 <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> วันเวลาออก</div><div class="vv">2026-12-11 14:20</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ใบรับรองลงนาม</div><div class="vv empty">— ใช้ค่าเริ่มต้นของบริษัท —</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>เอกสาร e-Tax ต้องอ้าง <b>ใบแจ้งหนี้ลูกค้า / ใบลดหนี้ / ใบเสร็จ (out_invoice / out_refund / out_receipt)</b> เท่านั้น</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดใบแจ้งหนี้ลูกค้า แล้วกด <b>สร้างเอกสาร e-Tax</b></li>
+            <li>เลือก <b>ประเภทเอกสาร</b> (ใบกำกับภาษี / ใบเสร็จ / ใบลดหนี้ ฯลฯ)</li>
+            <li>ระบบเติม <b>เลขที่อ้างอิง</b> จากเลขใบแจ้งหนี้ (แก้ได้ ไม่เกิน 35 ตัวอักษร)</li>
+            <li>เลือก <b>ใบรับรองลงนาม</b> หรือเว้นว่างเพื่อใช้ค่าบริษัท</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ต้องเปิดใช้ e-Tax ที่บริษัทก่อน — ถ้าปิดอยู่จะสร้างเอกสารไม่ได้ · เอกสารอ้างเฉพาะใบแจ้งหนี้ขายเท่านั้น</div>
+          <div class="tip">ระบบตั้งเลขที่อ้างอิงเอกสาร e-Tax ให้ไม่ซ้ำต่อ (ประเภทเอกสาร + บริษัท) เพื่อกันการออกซ้ำ</div>
+          <div class="mod">โมดูล: <code>od19_etax_invoice</code> (<code>od19.etax.document</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>สร้าง XML → ลงนาม (XAdES-BES) → PDF → ส่งกรมสรรพากร</h3>
+          <div class="path">เส้นทาง: เอกสาร e-Tax › <b>สร้าง XML</b> › <b>ลงนาม</b> › <b>สร้าง PDF</b> › <b>ส่ง RD</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> บัญชี</div>
+              <div class="mi active">e-Tax Invoice</div><div class="mi">เอกสาร e-Tax</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>e-Tax Invoice</span><span>›</span><span>เอกสาร e-Tax</span><span>›</span><span class="cur">INV/2569/00187</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">INV/2569/00187</span> <span class="badge bad">ด่านบังคับพร้อมออก</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;สร้าง XML</span><span class="btn"><span class="mk">2</span>&nbsp;ลงนาม</span><span class="btn ghost"><span class="mk">3</span>&nbsp;สร้าง PDF</span><span class="btn ghost"><span class="mk">4</span>&nbsp;ส่ง RD</span></div>
+              </div>
+              <div class="statbar"><span class="st">ฉบับร่าง</span><span class="a">›</span><span class="st on">สร้าง XML แล้ว</span><span class="a">›</span><span class="st done">ลงนามแล้ว</span></div>
+              <div class="grp"><div class="gt">ตรวจความพร้อมก่อนออก</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">เลขภาษีบริษัท (ผู้ออก)</div><div class="vv">01055xxxxxxx <span class="badge ok">ผ่าน</span></div></div>
+                  <div class="fld"><div class="lb">เลขภาษีลูกค้า (ผู้ซื้อ)</div><div class="vv">01055xxxxxxx <span class="badge ok">ผ่าน</span></div></div>
+                  <div class="fld"><div class="lb">บรรทัดสินค้าที่ออกบิลได้</div><div class="vv">3 บรรทัด <span class="badge ok">ผ่าน</span></div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ผลการลงนาม</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ลายนิ้วมือ XML (SHA-512)</div><div class="vv">a1f9…c73b</div></div>
+                  <div class="fld"><div class="lb">ลงนามเมื่อ</div><div class="vv">2026-12-11 14:22</div></div>
+                  <div class="fld"><div class="lb">ผู้ลงนาม (Subject)</div><div class="vv">CN=AutoInfo Co.,Ltd.</div></div>
+                </div>
+              </div>
+              <div class="alert bad"><span>🔒</span><span>ถ้าขาดรายการใด ระบบจะรวบรวม “ทุกรายการที่ขาด” แล้วแจ้งครั้งเดียว (ตรวจฝั่งเซิร์ฟเวอร์ ข้ามผ่าน RPC/นำเข้าไม่ได้)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กด <b>สร้าง XML</b> — ระบบสร้าง XML ตามผัง ขมธอ.3-2560</li>
+            <li>กด <b>ลงนาม</b> — เซ็นด้วย XAdES-BES และเก็บผลลายนิ้วมือ</li>
+            <li>กด <b>สร้าง PDF</b> — รวมไฟล์ลงนามเป็น PDF พร้อมแนบ</li>
+            <li>กด <b>ส่ง RD</b> — ส่งต่อกรมสรรพากร</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ออกเอกสารได้เมื่อมีครบ 3 อย่าง — <b>เลขภาษีบริษัท</b>, <b>เลขภาษีลูกค้า</b>, <b>บรรทัดที่ออกบิลได้ ≥ 1</b> (เอกสารบางประเภทไม่ต้องมีผู้ซื้อ)</div>
+          <div class="tip">ลำดับสถานะ: ฉบับร่าง → สร้าง XML → ลงนาม → (PHY) PDF · แก้ไขได้ตราบที่ยังไม่ลงนาม</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ใบลดหนี้/ใบเพิ่มหนี้ (DN/CN) จะอ้าง “เอกสาร e-Tax ต้นฉบับ” — ต้องออกจากใบลดหนี้ที่ผูกใบเดิม (ดูขั้นที่ 9)</div>
+          <div class="mod">โมดูล: <code>od19_etax_invoice</code> (XML builder · signer · validator · RD gateway)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>วางบิลผู้ขาย (AP) ผ่าน Billing Request</h3>
+          <div class="path">เส้นทาง: แอป <b>Billing Requests</b> › สร้าง › ทิศทาง = <b>ผู้ขาย (Vendor)</b> › ดึงจาก PO/ใบรับ › แนบหลักฐาน › <b>ส่ง</b> › <b>สร้างเอกสาร</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> Billing Requests</div>
+              <div class="mi active">คำขอวางบิล</div><div class="mi">คิววางบิล</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คำขอวางบิล</span><span>›</span><span class="cur">BRI/BA/AP/00031</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">BRI/BA/AP/00031</span> <span class="badge gray">ทิศทาง: ผู้ขาย (AP)</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;ส่ง</span><span class="btn"><span class="mk">2</span>&nbsp;สร้างเอกสาร</span></div>
+              </div>
+              <div class="statbar"><span class="st on">ฉบับร่าง</span><span class="a">›</span><span class="st">ส่งแล้ว</span><span class="a">›</span><span class="st done">วางบิลแล้ว</span></div>
+              <div class="grp"><div class="gt">ต้นทาง &amp; ต้นฉบับ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ต้นทาง (Origin)</div><div class="vv">ใบสั่งซื้อ PB256912-0007 <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb">ผู้ขาย (Partner)</div><div class="vv">บริษัท วัสดุก่อสร้างไทย จำกัด</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ได้ต้นฉบับแล้ว</div><div class="vv sel">✓ รับต้นฉบับแล้ว <span class="mk">4</span></div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">หลักฐานแนบ (Evidence)</div>
+                <table class="lines">
+                  <thead><tr><th>เอกสาร</th><th>ประเภท</th><th>ตรวจแล้ว</th></tr></thead>
+                  <tbody>
+                    <tr><td>ใบกำกับภาษีผู้ขาย INV-2569-1187</td><td>ใบกำกับภาษี</td><td><span class="badge ok">✓</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="alert bad"><span>🔒</span><span>การสร้างใบวางบิล (AP) ต้องมี <b>ต้นฉบับ</b> + <b>หลักฐานที่ตรวจแล้ว ≥ 1</b> มิฉะนั้นถูกบล็อก</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กด <b>ส่ง</b> — ระบบตรวจบรรทัดและหลักฐาน แล้วแจ้งทีมบัญชี</li>
+            <li>ทีมบัญชีกด <b>สร้างเอกสาร</b> — เกิดใบวางบิลผู้ขาย (account.move)</li>
+            <li>ดึงบรรทัดจาก <b>ต้นทาง</b> (ใบสั่งซื้อ/ใบรับของ) ด้วยกลไกดึงเอกสาร</li>
+            <li>ติ๊ก <b>ได้ต้นฉบับแล้ว</b> และแนบ <b>หลักฐาน</b> ให้ผ่านการตรวจ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: AP ต้องมี <b>ต้นฉบับ</b> (ถ้าบริษัทบังคับ) และ <b>หลักฐานตรวจแล้ว</b> · ส่งได้เฉพาะสถานะฉบับร่าง · สร้างเอกสารได้เฉพาะสถานะ “ส่งแล้ว” และต้องยังไม่มีเอกสารปลายทาง</div>
+          <div class="tip">1 คำขอ = 1 ต้นทาง = 1 ใบวางบิล (มีตัวล็อกกันสร้างซ้ำ) · บรรทัดที่วางบิลครบแล้วจะไม่ถูกดึงซ้ำ</div>
+          <div class="mod">โมดูล: <code>od19_billing_request</code> (<code>od19.billing.request</code>, direction=ap)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>วางบิลลูกค้า (AR) — โหมดตรง / สองขั้น + หลักฐาน</h3>
+          <div class="path">เส้นทาง: Billing Requests › สร้าง › ทิศทาง = <b>ลูกค้า (Customer)</b> › ตรวจ <b>โหมดวางบิล AR</b> › แนบหลักฐาน › <b>ส่ง</b> › <b>สร้างเอกสาร</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> Billing Requests</div>
+              <div class="mi active">คำขอวางบิล</div><div class="mi">คิววางบิล</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คำขอวางบิล</span><span>›</span><span class="cur">BRI/BA/AR/00044</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">BRI/BA/AR/00044</span> <span class="badge gray">ทิศทาง: ลูกค้า (AR)</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;ส่ง</span><span class="btn"><span class="mk">2</span>&nbsp;สร้างเอกสาร</span></div>
+              </div>
+              <div class="statbar"><span class="st on">ฉบับร่าง</span><span class="a">›</span><span class="st">ส่งแล้ว</span><span class="a">›</span><span class="st done">วางบิลแล้ว</span></div>
+              <div class="grp"><div class="gt">นโยบายวางบิล AR</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ต้นทาง (Origin)</div><div class="vv">ใบส่งของ WH/OUT/00088 <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3f1">ปรับแต่ง</span> โหมดวางบิล AR</div><div class="vv sel">สองขั้น (Two Step) <span class="mk">4</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3f1">ปรับแต่ง</span> หลักฐานพร้อม</div><div class="vv"><span class="badge ok">✓ พร้อม</span> <span class="mk">5</span></div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>โหมด <b>ตรง (Direct)</b> ออกใบแจ้งหนี้ทันที · โหมด <b>สองขั้น (Two Step)</b> แยกการยืนยันหลักฐานกับการออกบิล</span></div>
+              <div class="alert bad"><span>🔒</span><span>ถ้าบริษัทตั้งค่า “บังคับหลักฐานสำหรับ AR” — ส่งคำขอโดยไม่มีหลักฐานตรวจแล้วจะถูกบล็อก</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กด <b>ส่ง</b> — ตรวจว่ามีบรรทัดและหลักฐาน (ถ้าบริษัทบังคับ)</li>
+            <li>กด <b>สร้างเอกสาร</b> — เกิดใบแจ้งหนี้ลูกค้า</li>
+            <li>เลือก <b>ต้นทาง</b> (ใบสั่งขาย/ใบส่งของ) ให้ระบบดึงบรรทัดที่ยังไม่วางบิล</li>
+            <li>ตรวจ <b>โหมดวางบิล AR</b> — ตรง หรือ สองขั้น (ดึงจากใบสั่งขาย/คู่ค้า/บริษัท)</li>
+            <li>ยืนยัน <b>หลักฐานพร้อม</b> (มีเอกสารที่ตรวจแล้วอย่างน้อย 1)</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ถ้าบริษัทตั้ง “บังคับหลักฐาน AR” ต้องมีหลักฐานตรวจแล้วก่อนส่ง · กันการดึงบรรทัดซ้ำข้ามคำขอด้วยสถานะที่ยังถือสิทธิ์</div>
+          <div class="tip">เลขคำขอออกตาม <b>หน่วยงาน + ทิศทาง</b> เช่น BRI/BA/AR/00044 (BA = แผนก) · ใบที่เปิดจากใบส่งของจะลอกเลขใบส่งของ</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> วางบิลบางส่วนได้ — บรรทัดที่วางบิลครบจะถูกตัดออกจากรายการให้ดึงครั้งถัดไปอัตโนมัติ</div>
+          <div class="mod">โมดูล: <code>od19_billing_request</code> (direction=ar, ar_billing_mode)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>รับ–จ่ายชำระ และจัดการเช็ค (Cheque)</h3>
+          <div class="path">เส้นทาง: ใบวางบิล/ใบแจ้งหนี้ › <b>ลงทะเบียนการชำระเงิน</b> · หรือ บัญชี › <b>เช็ค (Cheques)</b> › ยืนยัน › นำฝาก › เคลียร์</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">💳</span> บัญชี</div>
+              <div class="mi active">เช็ค</div><div class="mi">ลูกค้า</div><div class="mi">ผู้ขาย</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>เช็ค</span><span>›</span><span class="cur">CN-000123</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">CN-000123</span> <span class="badge gray">เช็ครับจากลูกค้า</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;ยืนยัน</span><span class="btn"><span class="mk">2</span>&nbsp;นำฝาก</span><span class="btn ghost"><span class="mk">3</span>&nbsp;เคลียร์</span></div>
+              </div>
+              <div class="statbar"><span class="st on">ยืนยันแล้ว</span><span class="a">›</span><span class="st">นำฝากแล้ว</span><span class="a">›</span><span class="st done">เคลียร์แล้ว</span></div>
+              <div class="grp"><div class="gt">ข้อมูลเช็ค</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ประเภทเช็ค</div><div class="vv">รับจากลูกค้า (Customer) <span class="mk">4</span></div></div>
+                  <div class="fld"><div class="lb">เลขที่เช็ค / ธนาคาร</div><div class="vv">004512 · ธ.ไทยพาณิชย์</div></div>
+                  <div class="fld"><div class="lb">จำนวนเงิน</div><div class="vv">฿ 58,000.00</div></div>
+                  <div class="fld"><div class="lb">สั่งจ่าย (A/C Payee)</div><div class="vv sel">✓ ระบุชื่อผู้รับ</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>เช็คเด้ง (Bounced) เปลี่ยนสถานะได้จากหน้าเดียวกัน เพื่อตามเส้นทางเดินเงินกลับ (ดูกรณีปลีกย่อย)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กด <b>ยืนยัน</b> — รับเช็คเข้าสมุดเช็ค</li>
+            <li>กด <b>นำฝาก</b> (เช็ครับ) — เกิดรายการเงินนำฝาก</li>
+            <li>กด <b>เคลียร์</b> — เมื่อธนาคารยืนยันการตัดบัญชี</li>
+            <li>ตรวจ <b>ประเภทเช็ค</b> และห้ามจำนวนเงินเป็น 0 ยกเว้นสถานะ “พร้อมใช้ (Available)”</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: สถานะเช็คเดินเป็นขั้น — พร้อมใช้ → ฉบับร่าง → ยืนยัน → รอสั่งจ่าย → นำฝาก → เคลียร์ → จ่ายแล้ว (สลับข้ามขั้นไม่ได้)</div>
+          <div class="tip">มีสมุดเช็ค (Cheque Book) สำหรับออกและพิมพ์เช็ค พร้อมแบบพิมพ์เช็คแยกจากรายงานเงิน</div>
+          <div class="edge"><b>กรณีปลีกย่อย — เช็คเด้ง</b> ตั้งสถานะ “เด้ง” (Bounced) แล้วต้องเดินเรื่องตามลูกหนี้ใหม่ · เช็คเปล่าที่คืนเข้าสมุดจะกลับเป็น “พร้อมใช้”</div>
+          <div class="mod">โมดูล: <code>account_payment</code> (มาตรฐาน) + <code>od19_accounting_cheque</code> (<code>account.cheque</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>เงินทดรอง / Advance (มัดจำ–หลักประกัน–ล่วงหน้า)</h3>
+          <div class="path">เส้นทาง: บัญชี › <b>เงินทดรอง (Advances)</b> › สร้าง › เลือก Type/Kind › <b>บันทึก</b> › <b>ลงบัญชี</b> › <b>กระทบยอด</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">💰</span> บัญชี</div>
+              <div class="mi active">เงินทดรอง</div><div class="mi">การบัญชี</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>เงินทดรอง</span><span>›</span><span class="cur">ADV/2569/0009</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">ADV/2569/0009</span> <span class="badge gray">เงินทดรอง</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;ลงบัญชี</span><span class="btn"><span class="mk">2</span>&nbsp;กระทบยอด</span></div>
+              </div>
+              <div class="statbar"><span class="st on">ฉบับร่าง</span><span class="a">›</span><span class="st">ลงบัญชีแล้ว</span><span class="a">›</span><span class="st done">กระทบยอดแล้ว</span></div>
+              <div class="grp"><div class="gt">รายละเอียดเงินทดรอง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ประเภท <span class="req">*</span></div><div class="vv sel">ผู้ขาย (Supplier Advance) <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb">ลักษณะเงินทดรอง <span class="req">*</span></div><div class="vv sel">มัดจำเสียภาษี (Deposit) <span class="mk">4</span></div></div>
+                  <div class="fld"><div class="lb">คู่ค้า (Partner)</div><div class="vv">บริษัท วัสดุก่อสร้างไทย จำกัด</div></div>
+                  <div class="fld"><div class="lb">จำนวนเงิน</div><div class="vv">฿ 30,000.00</div></div>
+                  <div class="fld"><div class="lb">VAT (เมื่อเป็นมัดจำเสียภาษี)</div><div class="vv">7% · ฿ 2,100.00</div></div>
+                  <div class="fld"><div class="lb">WHT (เมื่อเป็นผู้ขาย)</div><div class="vv">— ไม่มี —</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ยอดที่ใช้แล้ว vs คงเหลือ จะคำนวณให้ — ใช้ “กระทบยอด” เพื่อตัดเงินทดรองกับบิลปลายทาง</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กด <b>ลงบัญชี</b> — บันทึก Dr/Cr ตามบัญชีเงินทดรองที่ตั้งไว้</li>
+            <li>กด <b>กระทบยอด</b> — ตัดเงินทดรองกับเอกสารปลายทาง</li>
+            <li>เลือก <b>ประเภท</b>: ลูกค้า (รับล่วงหน้า) / ผู้ขาย (จ่ายล่วงหน้า)</li>
+            <li>เลือก <b>ลักษณะ</b>: มัดจำเสียภาษี · หลักประกัน (คืนได้) · เงินล่วงหน้า</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: มัดจำเสียภาษี (Deposit) คิด VAT ตอนรับ/จ่าย (ประมวลรัษฎากร ม.79) · ต้องมีบัญชีเงินทดรองและคู่ค้าก่อนลงบัญชี</div>
+          <div class="tip">“เงินล่วงหน้า (Prepayment)” ไม่มีผล VAT ทันที · “หลักประกัน (Security)” คืนได้และไม่เสีย VAT</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> คืนเงินทดรองหรือโอนเป็นเครดิตบิล — ใช้ยอดคงเหลือที่คำนวณอัตโนมัติเป็นตัวตั้ง</div>
+          <div class="mod">โมดูล: <code>od19_accounting_advance</code> (<code>account.advance</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>เงินทดรองจ่ายย่อย (Petty Cash) + ใบรับรองแทนใบเสร็จ</h3>
+          <div class="path">เส้นทาง: บัญชี › <b>เงินทดรองจ่ายย่อย</b> › กองทุน › บันทึกใช้จ่าย › <b>เติมเงินคืนกองทุน</b> › พิมพ์ใบรับรองแทนใบเสร็จ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧰</span> บัญชี</div>
+              <div class="mi active">เงินทดรองจ่ายย่อย</div><div class="mi">การบัญชี</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>เงินทดรองจ่ายย่อย</span><span>›</span><span class="cur">PC-สำนักงานใหญ่</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">PC-สำนักงานใหญ่</span> <span class="badge gray">กองทุนเงินสดย่อย</span></div>
+                <div class="btns"><span class="btn pri">บันทึกใช้จ่าย</span><span class="btn"><span class="mk">1</span>&nbsp;เติมเงินคืนกองทุน</span></div>
+              </div>
+              <div class="grp"><div class="gt">สถานะกองทุน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">วงเงินกองทุน</div><div class="vv">฿ 20,000.00</div></div>
+                  <div class="fld"><div class="lb">ใช้ไปแล้ว</div><div class="vv">฿ 12,450.00</div></div>
+                  <div class="fld"><div class="lb">คงเหลือ</div><div class="vv">฿ 7,550.00</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>วันที่</th><th>รายการ</th><th>หมวด</th><th>จำนวน</th></tr></thead>
+                <tbody>
+                  <tr><td>2026-12-08</td><td>ค่าอาหารรับรองลูกค้า</td><td>ค่ารับรอง</td><td class="num">1,250.00</td></tr>
+                  <tr><td>2026-12-09</td><td>ค่าแท็กซี่ส่งเอกสาร</td><td>ค่าเดินทาง</td><td class="num">480.00</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info"><span>ℹ️</span><span>รายการที่ไม่มีใบเสร็จตัวจริง พิมพ์ <b>ใบรับรองแทนใบเสร็จรับเงิน</b> แนบแทนได้</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>บันทึก <b>ใช้จ่าย</b> แต่ละครั้งพร้อมหมวดและหลักฐาน</li>
+            <li>กด <b>เติมเงินคืนกองทุน</b> — คืนวงเงินให้ครบ</li>
+            <li>พิมพ์ <b>ใบรับรองแทนใบเสร็จรับเงิน</b> สำหรับรายการที่ไม่มีใบเสร็จ</li>
+          </ol>
+          <div class="tip">ระบบติดตามวงเงิน/ใช้ไป/คงเหลือของแต่ละกองทุนให้อัตโนมัติ</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ใช้เกินวงเงินกองทุน หรือเติมเงินไม่ตรงยอดที่ใช้ไป — ต้องปรับปรุงเอกสารให้ตรงก่อนปิดรอบ</div>
+          <div class="mod">โมดูล: <code>od19_accounting_petty_cash</code> (กองทุน · รายการ · ใบรับรองแทนใบเสร็จ)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>ออกใบลดหนี้ / ใบเพิ่มหนี้ / ใบแทน (DN · CN · Remaster)</h3>
+          <div class="path">เส้นทาง: เปิดใบแจ้งหนี้ › ปุ่ม <b>สร้างใบเพิ่มหนี้</b> / <b>สร้างใบลดหนี้</b> / <b>ออกใบแทน</b> › ระบุ <b>เหตุผล</b> › <b>ลงบัญชี</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">➖</span> บัญชี</div>
+              <div class="mi">ลูกค้า</div><div class="mi">ผู้ขาย</div><div class="mi active">การบัญชี</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span class="cur">RINV/2569/0003</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">RINV/2569/0003</span> <span class="badge warn">ใบลดหนี้ (Credit Note)</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">3</span>&nbsp;ลงบัญชี</span></div>
+              </div>
+              <div class="grp"><div class="gt">รายละเอียดการปรับปรุง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ประเภทการปรับปรุง</div><div class="vv">ใบลดหนี้ (CN) <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> เหตุผล <span class="req">*</span></div><div class="vv sel">สินค้าชำรุด <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb">อ้างใบเดิม (Parent)</div><div class="vv">INV/2569/00187</div></div>
+                </div>
+              </div>
+              <div class="alert bad"><span>🔒</span><span>ลงบัญชี DN/CN <b>ต้องระบุเหตุผล</b> มิฉะนั้นระบบบล็อก (ทั้งตอนบันทึกและตอนลงบัญชี)</span></div>
+              <table class="lines">
+                <thead><tr><th>รายการ</th><th>จำนวน</th><th>มูลค่า</th></tr></thead>
+                <tbody>
+                  <tr><td>ท่อ PVC 2 นิ้ว (ชำรุด 5 เส้น)</td><td class="num">5</td><td class="num">-425.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กดปุ่มสร้างตามประเภท: <b>ใบเพิ่มหนี้ (DN)</b> / <b>ใบลดหนี้ (CN)</b> / <b>ใบแทน (Remaster)</b></li>
+            <li>เลือก <b>เหตุผล</b> ให้ตรงกับรายการปรับปรุง</li>
+            <li>กด <b>ลงบัญชี</b> — ระบบบันทึกบัญชีและผูกกับใบเดิม</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: เอกสาร DN/CN ต้องมี <b>เหตุผล</b> ทุกใบทั้งตอนบันทึกและตอนลงบัญชี · สามารถดู “ใบเดิม” ได้ด้วยปุ่มอ้างอิงต้นทาง</div>
+          <div class="tip">ใบแทน (Remaster) อ้างเลขเอกสารเดิมเพื่อออกใหม่แทนฉบับที่ยกเลิก</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> เมื่อออกใบลดหนี้แล้วต้องออก e-Tax ใบลดหนี้ที่อ้างเอกสารต้นฉบับตามลำดับ (ดูขั้นที่ 3)</div>
+          <div class="mod">โมดูล: <code>od19_accounting_dncn</code> (<code>dncn</code> = dn/cn/re · <code>account.move.dncn.reason</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>ตั้งค่าเผื่อ / ตัดหนี้สงสัยจะสูญ</h3>
+          <div class="path">เส้นทาง: บัญชี › <b>หนี้สงสัยจะสูญ</b> › รายงานอายุหนี้ (Aging) › สร้าง <b>ตั้งค่าเผื่อ</b> › หรือ <b>ตัดหนี้สูญ</b> (ต้องมีเหตุผล+หลักฐาน+อนุมัติ)</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧮</span> บัญชี</div>
+              <div class="mi active">หนี้สงสัยจะสูญ</div><div class="mi">การรายงาน</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>หนี้สงสัยจะสูญ</span><span>›</span><span class="cur">ตัดหนี้สูญ</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t">วิซาร์ดตัดหนี้สูญ (Write-off)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">3</span>&nbsp;ตัดหนี้สูญ</span></div>
+              </div>
+              <div class="grp"><div class="gt">ช่วงอายุหนี้ &amp; การตั้งเผื่อ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ช่วงอายุหนี้ (Aging Bucket)</div><div class="vv">เกิน 360 วัน <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb">อัตราตั้งเผื่อ</div><div class="vv">100%</div></div>
+                  <div class="fld"><div class="lb">ลูกหนี้คงค้าง</div><div class="vv">฿ 86,400.00</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ตัดหนี้สูญ — หลักฐาน &amp; สายอนุมัติ</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">เหตุผล <span class="req">*</span></div><div class="vv sel">ตามหมายศาล/ฟ้องล้มละลาย <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb">หลักฐานแนบ <span class="req">*</span></div><div class="vv">เอกสารศาล.pdf</div></div>
+                </div>
+              </div>
+              <div class="alert bad"><span>🔒</span><span>ต้องมี <b>เหตุผล + หลักฐาน</b> และ <b>สายอนุมัติ (ผู้จัดการบัญชี)</b> ก่อนตัดบัญชี</span></div>
+              <div class="alert info"><span>ℹ️</span><span>เกณฑ์ทางภาษี (ม.65 ทวิ (9)) และทางบัญชีอาจต่างกัน — ระบบแยกเอกสารกำกับไว้</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>รายงานอายุหนี้ (Aging)</b> เพื่อดูลูกหนี้คงค้างตามช่วง</li>
+            <li>สร้างเอกสาร <b>ตั้งค่าเผื่อหนี้สงสัยจะสูญ</b> (Dr ค่าใช้จ่าย / Cr ค่าเผื่อ)</li>
+            <li>ตัดหนี้สูญผ่านวิซาร์ด — ระบุเหตุผลและแนบหลักฐาน</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ตัดหนี้สูญต้องมี <b>เหตุผล</b> + <b>หลักฐานแนบ</b> + ผ่าน <b>สายอนุมัติ</b> (เฉพาะผู้จัดการบัญชี)</div>
+          <div class="tip">ตั้งช่วงอายุหนี้และอัตราตั้งเผื่อได้ที่การตั้งค่าบริษัท · มีรายงานลูกหนี้คงค้างและใบสำคัญตัดหนี้สูญ</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ตัดหนี้บางส่วน หรือกลับรายการเมื่อลูกหนี้ชำระตามหลัง — ใช้เอกสารตั้งเผื่อ/กลับรายการกำกับ</div>
+          <div class="mod">โมดูล: <code>od19_accounting_doubtful_debt</code> (aging · provision · write-off)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>กระทบยอด–ปิดงวด · ล้าง VAT/WHT · เตรียมจ่าย · ปิดงาน</h3>
+          <div class="path">เส้นทาง: บัญชี › <b>การบัญชี</b> › ตัวช่วย <b>กระทบยอดปิดงวด</b> / <b>ล้าง VAT (ภ.พ.30)</b> / <b>ล้าง WHT</b> · <b>เตรียมจ่าย (Prepare Payments)</b> · <b>ปิดงวด (Lock Date)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔒</span> บัญชี</div>
+              <div class="mi">ลูกค้า</div><div class="mi">ผู้ขาย</div><div class="mi active">การบัญชี</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การบัญชี</span><span>›</span><span class="cur">กระทบยอดปิดงวด</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ตัวช่วยปิดงวด (Period Close Wizards)</div></div>
+              <div class="grp"><div class="gt">กระทบยอดปิดงวด (Period Clearing)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">บัญชีควบคุม</div><div class="vv">ลูกหนี้/เจ้าหนี้ · ธนาคาร · Suspense</div></div>
+                  <div class="fld"><div class="lb">ช่วงเวลา</div><div class="vv sel">12/2569 <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb">ล้างยอดคงค้าง</div><div class="vv"><span class="mk">2</span> กระทบยอด</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">กระทบยอด VAT / WHT</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">ล้าง VAT (ภ.พ.30)</div><div class="vv">ตั้ง entry ไปบัญชี VAT ค้างจ่าย <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb">ล้าง WHT</div><div class="vv">รวบรวม WHT ค้างนำส่ง <span class="mk">4</span></div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ปิดงวด &amp; ปิดงาน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">Prepare Payments</div><div class="vv">กลุ่มใบวางบิล (account.billing) <span class="mk">5</span></div></div>
+                  <div class="fld"><div class="lb">ล็อกงวด (Lock Date)</div><div class="vv">2026-12-31 <span class="mk">6</span></div></div>
+                  <div class="fld"><div class="lb">สถานะปิดงานเอกสาร</div><div class="vv">จ่ายครบ (Paid) <span class="mk">7</span></div></div>
+                </div>
+              </div>
+              <div class="alert bad"><span>🔒</span><span>ล็อกงวดแล้วจะลงรายการย้อนหลังในช่วงที่ล็อกไม่ได้ — ต้องปลดล็อกโดยมีสิทธิ์เท่านั้น</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ช่วงเวลา (Period)</b> ที่จะปิด</li>
+            <li>กด <b>กระทบยอด</b> เพื่อล้างยอดคงค้างของบัญชีควบคุม</li>
+            <li>กด <b>ล้าง VAT (ภ.พ.30)</b> — ตั้งรายการปิดภาษีขาย/ซื้อของงวด</li>
+            <li>กด <b>ล้าง WHT</b> — รวบรวมภาษีหัก ณ ที่จ่ายคงนำส่ง</li>
+            <li>ใช้ <b>Prepare Payments</b> — รวมใบวางบิลเป็นชุดเตรียมจ่าย</li>
+            <li>ตั้ง <b>ล็อกงวด (Lock Date)</b> เมื่อปิดรอบ</li>
+            <li>ตรวจ <b>สถานะปิดงาน</b> รายเอกสาร (ฉบับร่าง/ลงบัญชี/จ่ายบางส่วน/จ่ายครบ)</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ลงรายการย้อนหลังในงวดที่ล็อกไม่ได้ · Prepare Payments อ้างกลุ่มใบวางบิลเท่านั้น (1 ใบวางบิล = 1 ชุดเตรียมจ่าย)</div>
+          <div class="tip">ตัวช่วยทั้งหมดล้างยอดของ <b>บัญชีควบคุม</b> (AR/AP · ธนาคาร · Suspense · VAT/WHT) ของงวดที่เลือก พร้อมกระทบยอดให้อัตโนมัติ</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ปิดงวดกลางเดือน · กระทบยอดไม่ครบยอด · เอกสารค้างจ่ายบางส่วน — ระบบคงสถานะ “จ่ายบางส่วน” ไว้จนกว่าจะครบ</div>
+          <div class="mod">โมดูล: <code>od19_accounting_features</code> · <code>od19_accounting_prepayment</code> · <code>od19_accounting_operational_closure</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาคบัญชี–การเงิน)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>ออก e-Tax ไม่ได้</b> ขาดเลขภาษีบริษัท/ลูกค้า หรือไม่มีบรรทัดที่ออกบิลได้ — ระบบรวบรวมทุกรายการที่ขาดแล้วแจ้งครั้งเดียว</div>
+      <div class="ec"><b>วางบิลซ้ำ</b> 1 คำขอ = 1 ต้นทาง = 1 ใบวางบิล · ระบบมีตัวล็อกกันสร้างเอกสารปลายทางซ้ำ และข้ามบรรทัดที่วางบิลครบแล้ว</div>
+      <div class="ec"><b>AP ไม่มีต้นฉบับ</b> ถ้าบริษัทบังคับรับต้นฉบับ ต้องติ๊ก “ได้ต้นฉบับแล้ว” และแนบหลักฐานตรวจแล้วก่อนสร้างใบวางบิล</div>
+      <div class="ec"><b>เช็คเด้ง</b> เปลี่ยนสถานะเป็น “เด้ง” แล้วเดินเรื่องตามลูกหนี้ใหม่ · เช็คเปล่าที่คืนเข้าสมุดกลับเป็น “พร้อมใช้”</div>
+      <div class="ec"><b>เงินทดรองส่วนเกิน/คืนเงิน</b> ใช้ยอดคงเหลือที่คำนวณอัตโนมัติเป็นตัวตั้งกระทบยอดหรือคืนเป็นเครดิตบิล</div>
+      <div class="ec"><b>DN/CN ไม่ใส่เหตุผล</b> ทั้งตอนบันทึกและตอนลงบัญชีถูกบล็อก — ต้องเลือกเหตุผลก่อนลงบัญชี</div>
+      <div class="ec"><b>ตัดหนี้สูญไม่ครบ</b> ต้องมีเหตุผล + หลักฐานแนบ + สายอนุมัติ (ผู้จัดการบัญชี) · ตัดบางส่วน/กลับรายการได้</div>
+      <div class="ec"><b>ปิดงวดกลางเดือน / กระทบยอดไม่ครบ</b> ล็อกงวดห้ามลงย้อนหลัง · เอกสารค้างจ่ายบางส่วนคงสถานะ “จ่ายบางส่วน” จนครบ</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 6 บัญชี–การเงิน</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

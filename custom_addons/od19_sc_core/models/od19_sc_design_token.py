@@ -9,7 +9,7 @@ class Od19ScDesignToken(models.Model):
     _order = "template_id, sequence, id"
 
     template_id = fields.Many2one("od19.sc.template", required=True, ondelete="cascade")
-    key = fields.Char(required=True, help="ชื่อตัวแปร CSS เช่น --sc-primary")
-    value = fields.Char(required=True, help="ค่าของตัวแปร เช่น #7c5cff หรือ 8px")
+    key = fields.Char(required=True, help="CSS variable name, e.g. --sc-primary")
+    value = fields.Char(required=True, help="Variable value, e.g. #7c5cff or 8px")
     sequence = fields.Integer(default=10)
     active = fields.Boolean(default=True)

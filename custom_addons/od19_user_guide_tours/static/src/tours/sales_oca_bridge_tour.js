@@ -23,26 +23,26 @@ registry.category("web_tour.tours").add("od19_sales_oca_bridge_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "sale.sale_menu_root",
-            markup(_t("มาเรียนรู้ <b>สะพานเชื่อม OCA</b> ที่เพิ่มอยู่บนใบสั่งขายกัน"))
+            markup(_t("Let's learn about the <b>OCA bridge</b> added on the sale order."))
         ),
 
         // --- Sales → Orders → Quotations ---
         {
             trigger: navSection("Orders"),
-            content: markup(_t("เปิดเมนู <b>Orders</b> ในแอป Sales")),
+            content: markup(_t("Open the <b>Orders</b> menu in the Sales app.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Quotations"),
-            content: markup(_t("เลือก <b>Quotations</b> เพื่อเปิดรายการใบเสนอราคา")),
+            content: markup(_t("Select <b>Quotations</b> to open the quotation list.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         waitForAction("Quotations"),
         {
             trigger: ".o_list_renderer .o_data_row:first .o_data_cell:first",
-            content: markup(_t("เปิดใบเสนอราคาใดก็ได้หนึ่งรายการ")),
+            content: markup(_t("Open any quotation.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -51,7 +51,7 @@ registry.category("web_tour.tours").add("od19_sales_oca_bridge_tour", {
         {
             trigger: ".o_notebook .nav-link:contains('Other Info')",
             content: markup(_t(
-                "ฟิลด์ของ OCA Bridge อยู่ในแท็บ <b>Other Info</b> เปิดแท็บนี้เพื่อดูข้อมูลเชื่อมโยง"
+                "The OCA bridge fields are on the <b>Other Info</b> tab; open it to see the linked information."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -59,8 +59,8 @@ registry.category("web_tour.tours").add("od19_sales_oca_bridge_tour", {
         {
             trigger: ".o_field_widget[name='delivery_status']",
             content: markup(_t(
-                "ในกลุ่ม <b>OCA Bridge (Required Now)</b> ฟิลด์ <b>Delivery Status</b> แสดงสถานะการส่งมอบ " +
-                "ที่เชื่อมมาจากความสามารถของ OCA delivery-state"
+                "In the <b>OCA Bridge (Required Now)</b> group, the <b>Delivery Status</b> field shows the " +
+                "delivery state brought in from the OCA delivery-state feature."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -68,7 +68,7 @@ registry.category("web_tour.tours").add("od19_sales_oca_bridge_tour", {
         {
             trigger: ".o_field_widget[name='current_revision_id']",
             content: markup(_t(
-                "<b>Current Revision</b> แสดง revision ปัจจุบันของใบสั่งขาย (จาก OCA sale order revision)"
+                "<b>Current Revision</b> shows the current revision of the sale order (from OCA sale order revision)."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -76,7 +76,8 @@ registry.category("web_tour.tours").add("od19_sales_oca_bridge_tour", {
         {
             trigger: ".o_field_widget[name='main_exception_id']",
             content: markup(_t(
-                "<b>Main Exception</b> แสดงข้อยกเว้นหลักที่ระบบตรวจพบบนใบสั่งขาย (จาก OCA sale exception)"
+                "<b>Main Exception</b> shows the main exception detected by the system on the sale order " +
+                "(from OCA sale exception)."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -84,7 +85,7 @@ registry.category("web_tour.tours").add("od19_sales_oca_bridge_tour", {
         {
             trigger: ".o_field_widget[name='exceptions_summary']",
             content: markup(_t(
-                "<b>Exceptions Summary</b> สรุปข้อยกเว้นทั้งหมดที่อาจบล็อกการยืนยันคำสั่งขาย"
+                "<b>Exceptions Summary</b> summarizes all the exceptions that may block the sale order confirmation."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -92,7 +93,8 @@ registry.category("web_tour.tours").add("od19_sales_oca_bridge_tour", {
         {
             trigger: ".o_field_widget[name='blanket_order_id']",
             content: markup(_t(
-                "<b>Blanket Order</b> อ้างถึงคำสั่งซื้อ/สัญญาแบบเหมาที่ใบสั่งขายนี้อ้างอิง (จาก OCA blanket order)"
+                "<b>Blanket Order</b> refers to the blanket purchase order/contract this sale order is " +
+                "linked to (from OCA blanket order)."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -100,9 +102,10 @@ registry.category("web_tour.tours").add("od19_sales_oca_bridge_tour", {
         {
             trigger: ".o_form_statusbar",
             content: markup(_t(
-                "ส่วน <b>การอนุมัติ</b>: วงเงินอนุมัติถูกกำหนด <b>ต่อบริษัท</b> ใน Settings → Companies " +
-                "(<b>Sale Order Manager Approval Threshold</b> และ <b>Sale Order Director Approval Threshold</b>) " +
-                "ใบสั่งขายที่ยอดถึงวงเงินจะเข้าสถานะ <b>Waiting Approval</b> ก่อนจึงจะยืนยันได้"
+                "<b>Approval</b> section: approval thresholds are configured <b>per company</b> in " +
+                "Settings → Companies (<b>Sale Order Manager Approval Threshold</b> and " +
+                "<b>Sale Order Director Approval Threshold</b>); a sale order that reaches the threshold " +
+                "enters the <b>Waiting Approval</b> state before it can be confirmed."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -112,8 +115,9 @@ registry.category("web_tour.tours").add("od19_sales_oca_bridge_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "จบการแนะนำ <b>OCA Bridge</b> แล้ว! ใบสั่งขายมีฟิลด์เชื่อมสถานะการส่งมอบ, revision, ข้อยกเว้น " +
-                "และคำสั่งซื้อแบบเหมา ส่วนวงเงินอนุมัติตั้งค่าได้ที่ Settings → Companies"
+                "OCA Bridge tour complete! The sale order carries fields linked to the delivery status, " +
+                "revision, exceptions and blanket order; the approval thresholds are configured in " +
+                "Settings → Companies."
             )),
             run: "click",
         },

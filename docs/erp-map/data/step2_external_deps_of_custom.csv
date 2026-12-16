@@ -1,0 +1,120 @@
+module,author,category_id,origin
+account_analytic_parent,"Matmoz d.o.o., Luxim d.o.o., Deneroteam, ForgeFlow, Tecnativa, CorporateHub, Odoo Community Association (OCA)",124,OCA
+account_analytic_tag,"Tecnativa, Odoo Community Association (OCA)",43,OCA
+account_asset_management,"Noviat, Odoo Community Association (OCA)",124,OCA
+account_billing,"Ecosoft, Odoo Community Association (OCA)",43,OCA
+account_chart_update,"Tecnativa, BCIM, Okia, Odoo Community Association (OCA)",1,OCA
+account_check_deposit,"Akretion, Tecnativa, Odoo Community Association (OCA)",1,OCA
+account_ebitda_report,"Acysos S.L., Odoo Community Association (OCA)",44,OCA
+account_financial_report,"Camptocamp,initOS GmbH,redCOR AG,ForgeFlow,Odoo Community Association (OCA)",107,OCA
+account_fiscal_position_vat_check,"Akretion,Odoo Community Association (OCA)",125,OCA
+account_fiscal_year,"Agile Business Group, Camptocamp SA, Odoo Community Association (OCA)",1,OCA
+account_invoice_constraint_chronology,"Odoo Community Association (OCA), ACSONE SA/NV, CorporateHub",1,OCA
+account_invoice_merge,"Elico Corp,Odoo Community Association (OCA)",156,OCA
+account_invoice_pricelist,"GRAP,Therp BV,Tecnativa,Odoo Community Association (OCA)",124,OCA
+account_invoice_refund_link,"Pexego, Tecnativa, Odoo Community Association (OCA)",124,OCA
+account_invoice_transmit_method,"Akretion, Odoo Community Association (OCA)",2,OCA
+account_invoice_triple_discount,"QubiQ, Tecnativa, GRAP, Odoo Community Association (OCA)",124,OCA
+account_lock_date_update,"ACSONE SA/NV, Odoo Community Association (OCA)",33,OCA
+account_move_name_sequence,"Akretion,Vauxoo,Odoo Community Association (OCA)",1,OCA
+account_move_template,"Agile Business Group, Aurium Technologies, Vauxoo, ForgeFlow, Akretion, Odoo Community Association (OCA)",2,OCA
+account_netting,"Tecnativa, Odoo Community Association (OCA)",124,OCA
+account_reconcile_analytic_tag,"Tecnativa, Odoo Community Association (OCA)",1,OCA
+account_reconcile_oca,"CreuBlanca,Dixmit,Odoo Community Association (OCA)",33,OCA
+auditlog,"ABF OSIELL, Odoo Community Association (OCA)",6,OCA
+auto_backup,"Yenthe Van Ginneken, Agile Business Group, Grupo ESOC Ingenieria de Servicios, LasLabs, AdaptiveCity, Odoo Community Association (OCA)",6,OCA
+base_comment_template,"Camptocamp, Odoo Community Association (OCA)",107,OCA
+base_exception,"Akretion, Sodexis, Camptocamp,
+    ACSONE SA/NV, Odoo Community Association (OCA)",88,OCA
+base_export_manager,"Tecnativa, LasLabs, Ursa Information Systems, brain-tec AG, Odoo Community Association (OCA)",89,OCA
+base_external_dbsource,"Daniel Reis, LasLabs, Odoo Community Association (OCA)",6,OCA
+base_kanban_stage,"LasLabs, Odoo Community Association (OCA)",90,OCA
+base_revision,"Agile Business Group,Dreambits,Camptocamp,Akretion,Serpent Consulting Services Pvt. Ltd.,Ecosoft,Odoo Community Association (OCA)",6,OCA
+base_search_fuzzy,"bloopark systems GmbH & Co. KG, ForgeFlow, Serpent CS, Odoo Community Association (OCA)",33,OCA
+base_tier_validation,"ForgeFlow, Odoo Community Association (OCA)",6,OCA
+base_tier_validation_forward,"Ecosoft,Odoo Community Association (OCA)",6,OCA
+base_user_role,"ABF OSIELL, Odoo Community Association (OCA)",6,OCA
+bi_sql_editor,"GRAP,Odoo Community Association (OCA)",107,OCA
+contract,"Tecnativa, ACSONE SA/NV, Odoo Community Association (OCA)",168,OCA
+currency_rate_update,"Camptocamp, CorporateHub, Odoo Community Association (OCA)",154,OCA
+database_cleanup,"Therp BV,Odoo Community Association (OCA)",6,OCA
+date_range,"ACSONE SA/NV, Odoo Community Association (OCA)",33,OCA
+document_knowledge,"OpenERP SA,MONK Software, Tecnativa, ForgeFlow, Odoo Community Association (OCA)",127,OCA
+document_page,"OpenERP SA, Odoo Community Association (OCA)",128,OCA
+document_page_approval,"Savoir-faire Linux, Odoo Community Association (OCA)",128,OCA
+document_page_tag,"Therp BV, Odoo Community Association (OCA)",128,OCA
+document_url,"Tecnativa, Odoo Community Association (OCA)",6,OCA
+helpdesk_mgmt,"AdaptiveCity, Tecnativa, ForgeFlow, C2i Change 2 Improve, Domatix, Factor Libre, SDi Soluciones, Odoo Community Association (OCA)",131,OCA
+hr_expense_tier_validation,"Ecosoft, Odoo Community Association (OCA)",21,OCA
+kpi,"Savoir-faire Linux, Gray Matter Logic, Odoo Community Association (OCA)",133,OCA
+l10n_th_account_tax,"Ecosoft, Odoo Community Association (OCA)",119,OCA
+l10n_th_amount_to_text,"Ecosoft, Odoo Community Association (OCA)",117,OCA
+l10n_th_base_sequence,"Sansiri Tanachutiwat, Ecosoft, Odoo Community Association (OCA)",6,OCA
+l10n_th_base_utils,"Ecosoft, Odoo Community Association (OCA)",6,OCA
+mis_builder,"ACSONE SA/NV, Odoo Community Association (OCA)",107,OCA
+mis_builder_budget,"ACSONE SA/NV, Odoo Community Association (OCA)",33,OCA
+mis_builder_cash_flow,"ADHOC SA, Odoo Community Association (OCA)",33,OCA
+purchase_allowed_product,"Akretion, Odoo Community Association (OCA)",124,OCA
+purchase_order_type,"Camptocamp, Odoo Community Association (OCA)",141,OCA
+purchase_request,"ForgeFlow, Odoo Community Association (OCA)",141,OCA
+purchase_request_tier_validation,"ForgeFlow, Odoo Community Association (OCA)",141,OCA
+report_py3o,"XCG Consulting, ACSONE SA/NV, Odoo Community Association (OCA)",107,OCA
+report_wkhtmltopdf_param,"Avoin.Systems, ForgeFlow, Odoo Community Association (OCA)",14,OCA
+report_xml,"Tecnativa, Odoo Community Association (OCA), Avoin.Systems",107,OCA
+sale_automatic_workflow,"Akretion, Camptocamp, Sodexis, Odoo Community Association (OCA)",92,OCA
+sale_blanket_order,"Acsone SA/NV, Odoo Community Association (OCA)",93,OCA
+sale_cancel_reason,"Camptocamp,Odoo Community Association (OCA)",93,OCA
+sale_company_currency,"Camptocamp, Odoo Community Association (OCA) ",93,OCA
+sale_delivery_state,"Akretion, Odoo Community Association (OCA)",94,OCA
+sale_exception,"Akretion, Sodexis, Camptocamp, Odoo Community Association (OCA)",95,OCA
+sale_order_revision,"Agile Business Group,Dreambits,Camptocamp,Akretion,Serpent Consulting Services Pvt. Ltd.,Ecosoft,Odoo Community Association (OCA)",100,OCA
+sale_order_type,"Grupo Vermon,AvanzOSC,Tecnativa,Agile Business Group,Niboo,Odoo Community Association (OCA)",92,OCA
+sale_product_set,"Anybox, Odoo Community Association (OCA)",10,OCA
+sale_stock_picking_blocking,"ForgeFlow, Odoo Community Association (OCA)",10,OCA
+server_action_mass_edit,"Serpent Consulting Services Pvt. Ltd., Tecnativa, GRAP, Iván Todorovich, Odoo Community Association (OCA)",6,OCA
+sql_request_abstract,"GRAP,Akretion,Odoo Community Association (OCA)",6,OCA
+stock_request,"ForgeFlow, Odoo Community Association (OCA)",104,OCA
+website_google_tag_manager,"ABF OSIELL, Tecnativa, Odoo Community Association (OCA)",34,OCA
+account,Odoo S.A.,2,ODOO_STD
+account_fleet,Odoo S.A.,2,ODOO_STD
+account_payment,Odoo S.A.,2,ODOO_STD
+analytic,Odoo S.A.,2,ODOO_STD
+barcodes,Odoo S.A.,9,ODOO_STD
+base,Odoo S.A.,4,ODOO_STD
+base_automation,Odoo S.A.,11,ODOO_STD
+base_setup,Odoo S.A.,4,ODOO_STD
+calendar,Odoo S.A.,13,ODOO_STD
+delivery,Odoo S.A.,17,ODOO_STD
+fleet,Odoo S.A.,22,ODOO_STD
+hr,Odoo S.A.,23,ODOO_STD
+hr_attendance,Odoo S.A.,24,ODOO_STD
+hr_expense,Odoo S.A.,25,ODOO_STD
+hr_holidays,Odoo S.A.,26,ODOO_STD
+mail,Odoo S.A.,53,ODOO_STD
+maintenance,Odoo S.A.,54,ODOO_STD
+portal,Odoo S.A.,4,ODOO_STD
+product,Odoo S.A.,11,ODOO_STD
+product_expiry,Odoo S.A.,9,ODOO_STD
+project,Odoo S.A.,63,ODOO_STD
+project_stock,Odoo S.A.,63,ODOO_STD
+purchase,Odoo S.A.,58,ODOO_STD
+purchase_requisition,Odoo S.A.,58,ODOO_STD
+purchase_stock,Odoo S.A.,58,ODOO_STD
+repair,Odoo S.A.,9,ODOO_STD
+sale,Odoo S.A.,11,ODOO_STD
+sale_management,Odoo S.A.,11,ODOO_STD
+sale_purchase,Odoo S.A.,11,ODOO_STD
+sale_stock,Odoo S.A.,11,ODOO_STD
+sale_timesheet,Odoo S.A.,11,ODOO_STD
+sales_team,Odoo S.A.,11,ODOO_STD
+spreadsheet_dashboard,Odoo S.A.,67,ODOO_STD
+stock,Odoo S.A.,9,ODOO_STD
+stock_account,Odoo S.A.,9,ODOO_STD
+stock_landed_costs,Odoo S.A.,9,ODOO_STD
+web,Odoo S.A.,4,ODOO_STD
+web_tour,Odoo S.A.,4,ODOO_STD
+website,Odoo S.A.,71,ODOO_STD
+website_blog,Odoo S.A.,71,ODOO_STD
+website_crm,Odoo S.A.,71,ODOO_STD
+website_hr_recruitment,Odoo S.A.,71,ODOO_STD
+l10n_th,Almacom (http://almacom.co.th/),37,OTHER

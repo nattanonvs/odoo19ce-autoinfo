@@ -10,26 +10,26 @@ import { markup } from "@odoo/owl";
  * revision the internal queues are dedicated sections of the single Helpdesk app,
  * so the tour walks the whole cycle:
  *  1. Open the Helpdesk app and the "IT Support" queue
- *  2. Report a ticket: subject, description, ประเภทเรื่อง (issue stream),
- *     ผู้แจ้ง (reported by), visibility and the emergency flag — the team is
+ *  2. Report a ticket: subject, description, issue stream,
+ *     reported by, visibility and the emergency flag — the team is
  *     routed automatically from the issue stream / routing rules
- *  3. Read the "ความเป็นธรรม & คิว" tab: the fair-queue score (impact x urgency),
+ *  3. Read the "Fairness & Queue" tab: the fair-queue score (impact x urgency),
  *     the computed priority, the queue position and the consent / Knowledge-Base
  *     handoff
  *  4. Save the ticket and take it with "Assign to me"
- *  5. Follow your own reported issues from the "เรื่องของฉัน" (my issues) queue
+ *  5. Follow your own reported issues from the "My Issues" queue
  */
 registry.category("web_tour.tours").add("od19_internal_helpdesk_tour", {
     url: "/odoo",
     steps: () => [
         ...stepUtils.goToAppSteps(
             "helpdesk_mgmt.helpdesk_ticket_main_menu",
-            markup(_t("มาดูขั้นตอนการจัดการตั๋ว <b>Internal Helpdesk</b> กัน"))
+            markup(_t("Let's see how to manage <b>Internal Helpdesk</b> tickets."))
         ),
 
         {
             trigger: navSection("IT Support"),
-            content: markup(_t("เปิดคิว <b>IT Support</b> — คิวงานไอที/ระบบขององค์กร")),
+            content: markup(_t("Open the <b>IT Support</b> queue — the organization's IT/systems work queue.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -37,116 +37,116 @@ registry.category("web_tour.tours").add("od19_internal_helpdesk_tour", {
         {
             trigger: ".o_list_renderer, .o_kanban_view",
             content: markup(_t(
-                "รายการเรื่องภายในแสดง <b>ประเภทเรื่อง</b>, <b>ตำแหน่งในคิว</b>, " +
-                "<b>การมองเห็น</b> และธง <b>ฉุกเฉิน</b> — ใช้ตัวกรอง " +
-                "<em>ฉุกเฉิน / สาธารณะ / เฉพาะแผนก / ส่วนตัว</em> ที่เมนู <b>ตัวกรอง</b> เพื่อเจาะดูเรื่องที่ต้องการ"
+                "The internal issue list shows <b>Issue Stream</b>, <b>Queue Position</b>, " +
+                "<b>Visibility</b> and the <b>Emergency</b> flag — use the " +
+                "<em>Emergency / Public / Department / Private</em> filters in the <b>Filters</b> menu to drill into the issues you need."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_list_button_add, .o-kanban-button-new",
-            content: markup(_t("กด <b>สร้าง</b> เพื่อแจ้งเรื่องใหม่")),
+            content: markup(_t("Click <b>New</b> to report a new issue.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_field_widget[name='name'] input",
-            content: markup(_t("กรอก <b>หัวข้อ</b> ของเรื่อง")),
-            run: "edit เครื่องพิมพ์ชั้น 3 ใช้งานไม่ได้",
+            content: markup(_t("Enter the issue <b>Subject</b>.")),
+            run: "edit " + _t("Printer on the 3rd floor is not working"),
         },
         {
             trigger: ".o_field_widget[name='description'] .odoo-editor-editable",
-            content: markup(_t("<b>รายละเอียด</b> เป็นฟิลด์บังคับ — อธิบายอาการของปัญหาให้ชัดเจน")),
+            content: markup(_t("<b>Description</b> is required — describe the symptoms of the problem clearly.")),
             tooltipPosition: "bottom",
-            run: "editor เครื่องพิมพ์ชั้น 3 ไม่ตอบสนองเมื่อสั่งพิมพ์จากระบบ ERP",
+            run: "editor " + _t("Printer on the 3rd floor does not respond when printing from the ERP system"),
         },
         {
             trigger: ".o_field_widget[name='issue_stream']",
             content: markup(_t(
-                "เลือก <b>ประเภทเรื่อง</b> — ไอที/ระบบ, ข้อเสนอแนะปรับปรุง, คุณภาพ/ISO (CAPA) " +
-                "หรือ <em>ไม่แน่ใจ</em> (ระบบจะส่งเข้าทีม Triage)"
+                "Select the <b>Issue Stream</b> — IT/Systems, Improvement Suggestion, Quality/ISO (CAPA) " +
+                "or <em>Not sure</em> (the system routes it to the Triage team)."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='reported_by_id']",
             content: markup(_t(
-                "<b>ผู้แจ้ง (Reported by)</b> — ค่าเริ่มต้นคือผู้ใช้ปัจจุบัน " +
-                "กำหนดว่าเรื่องนี้จะอยู่ในคิว <b>เรื่องของฉัน</b> ของใคร"
+                "<b>Reported by</b> — defaults to the current user; " +
+                "it determines whose <b>My Issues</b> queue this issue appears in."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='visibility']",
             content: markup(_t(
-                "กำหนด <b>การมองเห็น</b>: สาธารณะ (ทุกคน) / เฉพาะแผนก (จะปรากฏช่อง <em>แผนกที่มองเห็น</em>) " +
-                "/ ส่วนตัว (เฉพาะผู้แจ้งและผู้รับผิดชอบ)"
+                "Set the <b>Visibility</b>: Public (everyone) / Department (a <em>Visible Department</em> field appears) " +
+                "/ Private (only the reporter and the assignee)."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='emergency']",
             content: markup(_t(
-                "ติ๊ก <b>ฉุกเฉิน (Emergency)</b> เพื่อแจ้งเตือนทุกช่องทางทันที " +
-                "(รวมหัวหน้าทีมเจ้าของเรื่องและหัวหน้าทีม Triage)"
+                "Tick <b>Emergency</b> to notify every channel immediately " +
+                "(including the owning team's lead and the Triage team's lead)."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='team_id']",
             content: markup(_t(
-                "ทีมถูกกำหนดให้ <b>อัตโนมัติ</b> ตามประเภทเรื่องและกฎการส่งเรื่อง " +
-                "(เรื่องที่ไม่ระบุประเภทจะเข้าทีม Triage)"
+                "The team is set <b>automatically</b> from the issue stream and the routing rules " +
+                "(unclassified issues go to the Triage team)."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='priority']",
             content: markup(_t(
-                "<b>ความสำคัญ</b> คำนวณอัตโนมัติจาก <em>ผลกระทบ × ความเร่งด่วน</em> " +
-                "(ผู้จัดการปรับได้พร้อมบันทึก audit)"
+                "<b>Priority</b> is computed automatically from <em>Impact × Urgency</em> " +
+                "(managers can override it with an audit note)."
             )),
             tooltipPosition: "bottom",
         },
         {
-            trigger: ".o_notebook .nav-link:contains('ความเป็นธรรม')",
-            content: markup(_t("เปิดแท็บ <b>ความเป็นธรรม &amp; คิว</b> เพื่อให้คะแนนและดูตำแหน่งในคิว")),
+            trigger: `.o_notebook .nav-link:contains('${_t("Fairness")}')`,
+            content: markup(_t("Open the <b>Fairness &amp; Queue</b> tab to score the issue and read its queue position.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_field_widget[name='impact']",
-            content: markup(_t("ให้คะแนน <b>ผลกระทบ</b> — เฉพาะตัวเอง / หลายแผนก / กระทบทั้งบริษัท")),
+            content: markup(_t("Score the <b>Impact</b> — Just me / Several departments / Company-wide.")),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='urgency']",
             content: markup(_t(
-                "ให้คะแนน <b>ความเร่งด่วน</b> — ไม่กระทบ / มีผลแต่มีงานแทนชั่วคราว / หยุดงานทันที"
+                "Score the <b>Urgency</b> — No impact / Affects work but a workaround exists / Work stops immediately."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='queue_position']",
             content: markup(_t(
-                "ดู <b>ตำแหน่งในคิว</b> และ <b>งานก่อนหน้า</b> — คิวเรียงตามความสำคัญ " +
-                "แล้วจึงตามลำดับคิว/รหัสเรื่อง (FIFO) อย่างเป็นธรรม"
+                "See the <b>Queue Position</b> and <b>Jobs Ahead</b> — the queue is ordered by priority, " +
+                "then fairly by queue/ticket sequence (FIFO)."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='consent_state']",
             content: markup(_t(
-                "<b>สถานะการยินยอม</b> — ปกติเป็น <em>ยินยอม (เข้าคิว)</em> " +
-                "และมีช่อง <em>เปิดให้ขอแซงคิวถึง</em> กำหนดช่วงเวลาที่กดขอแซงคิวได้"
+                "<b>Consent State</b> — normally <em>Consented (queued)</em>; " +
+                "the <em>Queue-jump open until</em> field sets the window during which a queue jump can be requested."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='kb_converted']",
             content: markup(_t(
-                "เมื่อแนวทางแก้ไขมีค่า ให้ทำเครื่องหมาย <b>แปลงเป็น KB</b> " +
-                "และอ้างอิงบทความคลังความรู้ในช่อง <em>อ้างอิงบทความ KB</em>"
+                "When the fix is valuable, tick <b>Convert to KB</b> " +
+                "and reference a knowledge-base article in the <em>KB Article Reference</em> field."
             )),
             tooltipPosition: "bottom",
         },
@@ -154,25 +154,25 @@ registry.category("web_tour.tours").add("od19_internal_helpdesk_tour", {
         {
             isActive: ["button[name='assign_to_me']:visible"],
             trigger: "button[name='assign_to_me']:visible",
-            content: markup(_t("กด <b>Assign to me</b> เพื่อรับเรื่องนี้ไปดูแล")),
+            content: markup(_t("Click <b>Assign to me</b> to take this issue.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         ...stepUtils.discardForm(),
 
         {
-            trigger: navSection("เรื่องของฉัน"),
-            content: markup(_t("เปิดคิว <b>เรื่องของฉัน</b> — รวมเรื่องที่คุณเป็นผู้แจ้ง")),
+            trigger: navSection("My Issues"),
+            content: markup(_t("Open the <b>My Issues</b> queue — every issue you reported.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("เรื่องของฉัน"),
+        waitForAction("My Issues"),
         {
             trigger: ".o_list_view, .o_kanban_view",
             content: markup(_t(
-                "จบการแนะนำ <b>Internal Helpdesk</b> แล้ว! แจ้งเรื่อง → ระบบส่งเข้าทีมตามประเภท " +
-                "→ รับเรื่องด้วย <b>Assign to me</b> → ติดตามจาก <b>เรื่องของฉัน</b> " +
-                "และติดตาม/อนุมัติคำขอแซงคิวได้ที่คิว <b>คำขอแซงคิว</b>"
+                "That's the <b>Internal Helpdesk</b> tour! Report an issue → the system routes it to a team by stream " +
+                "→ take it with <b>Assign to me</b> → follow it from <b>My Issues</b>, " +
+                "and track/approve queue jumps in the <b>Queue Jump Requests</b> queue."
             )),
             run: "click",
         },

@@ -1,0 +1,193 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_ai_assistant
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_assistant.py:0
+#: code:addons/od19_ai_assistant/models/od19_ai_chat.py:0
+msgid "Please enter a question first"
+msgstr "กรุณากรอกคำถามก่อน"
+
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_capability.py:0
+msgid "Model %s is not in the allowed list"
+msgstr "โมเดล %s ไม่อยู่ในรายการที่อนุญาต"
+
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_capability.py:0
+msgid "The current mode does not allow creating draft records"
+msgstr "โหมดปัจจุบันไม่อนุญาตให้สร้างเอกสารร่าง"
+
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/views/od19_ai_chat_views.xml:0
+msgid "AI Assistant"
+msgstr "ผู้ช่วย AI"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/views/od19_ai_chat_views.xml:0
+msgid "AI Assistant Chat"
+msgstr "แชทผู้ช่วย AI"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_users.py:0
+msgid "AI Assistant Mode"
+msgstr "โหมดผู้ช่วย AI"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "AI Assistant Mode (System Default)"
+msgstr "โหมดผู้ช่วย AI (ดีฟอลต์ระบบ)"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_users.py:0
+msgid "AI Assistant working mode for this user; the default references the system default in the settings page"
+msgstr "โหมดการทำงานของผู้ช่วย AI สำหรับผู้ใช้รายนี้ ค่าเริ่มต้นอ้างอิงจากดีฟอลต์ของระบบในหน้าตั้งค่า"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "AI Base URL"
+msgstr "ที่อยู่ AI"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/views/res_config_settings_views.xml:0
+msgid "AI Endpoint"
+msgstr "ปลายทาง AI"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "AI Model"
+msgstr "โมเดล AI"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "AI Provider"
+msgstr "ผู้ให้บริการ AI"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "API Key"
+msgstr "คีย์ API"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "Can be left blank if using Ollama running on-premises"
+msgstr "เว้นว่างได้หากใช้ Ollama ที่ทำงานภายในเครื่อง"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_message.py:0
+msgid "Chat"
+msgstr "บทสนทนา"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_message.py:0
+msgid "Content"
+msgstr "เนื้อหา"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/views/od19_ai_chat_views.xml:0
+msgid "Conversation History"
+msgstr "ประวัติการสนทนา"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "Creativity of the response; the lower it is, the more it adheres to real data and gives consistent results. Recommended 0.1-0.3 for accounting/ERP data tasks (0 = most deterministic)"
+msgstr "ค่าความสร้างสรรค์ของคำตอบ ยิ่งต่ำยิ่งยึดตามข้อมูลจริงและให้ผลสม่ำเสมอ แนะนำ 0.1–0.3 สำหรับงานข้อมูลบัญชี/ERP (0 = แน่นอนที่สุด)"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "Default AI Assistant mode for new users: read_only = read data only; read_draft = read + propose document drafts (must always confirm before actually creating)"
+msgstr "โหมดเริ่มต้นของผู้ช่วย AI สำหรับผู้ใช้ใหม่ read_only = อ่านข้อมูลเท่านั้น; read_draft = อ่าน + เสนอร่างเอกสาร (ต้องยืนยันก่อนสร้างจริงเสมอ)"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "Define the primary role/persona of the AI Assistant (analytical and accuracy guidance is always added automatically)"
+msgstr "กำหนดบทบาท/บุคลิกหลักของผู้ช่วย AI (แนวทางการตอบด้านการวิเคราะห์และความถูกต้องจะถูกเพิ่มให้อัตโนมัติเสมอ)"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "Endpoint supporting the OpenAI API, e.g. http://localhost:11434/v1 (Ollama), https://api.groq.com/openai/v1 (Groq)."
+msgstr "ปลายทางที่รองรับ OpenAI API เช่น http://localhost:11434/v1 (Ollama), https://api.groq.com/openai/v1 (Groq)."
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/views/res_config_settings_views.xml:0
+msgid "Endpoints supporting the OpenAI API and running free/locally: Ollama, Groq, Google Gemini, OpenRouter, Mistral ..."
+msgstr "ปลายทางที่รองรับ OpenAI API และทำงานฟรี/ภายในเครื่อง: Ollama, Groq, Google Gemini, OpenRouter, Mistral ..."
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_tool_log.py:0
+msgid "Equipment"
+msgstr "เครื่องมือ"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_tool_log.py:0
+msgid "Error"
+msgstr "ข้อผิดพลาด"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_chat.py:0
+msgid "Message"
+msgstr "ข้อความ"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_chat.py:0
+msgid "Model Used"
+msgstr "โมเดลที่ใช้"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "Model name served by the endpoint, e.g. qwen2.5:7b, typhoon, llama3.1, gemini-2.0-flash."
+msgstr "ชื่อโมเดลที่ปลายทางให้บริการ เช่น qwen2.5:7b, typhoon, llama3.1, gemini-2.0-flash."
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_chat.py:0
+msgid "Next Question"
+msgstr "คำถามถัดไป"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_chat.py:0
+msgid "Number of Messages"
+msgstr "จำนวนข้อความ"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_tool_log.py:0
+msgid "Parameter"
+msgstr "พารามิเตอร์"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_chat.py:0
+msgid "Questioner"
+msgstr "ผู้ถาม"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "Response Temperature"
+msgstr "อุณหภูมิการตอบ"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_message.py:0
+msgid "Role"
+msgstr "บทบาท"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "Select a provider to auto-fill the address (Base URL) and default model, then edit as needed. Ollama runs free/on-premises; Groq offers a free cloud quota"
+msgstr "เลือกผู้ให้บริการเพื่อเติมที่อยู่ (Base URL) และโมเดลเริ่มต้นให้ อัตโนมัติ แล้วแก้ไขได้ตามต้องการ Ollama ทำงานฟรี/ในเครื่อง ส่วน Groq มีโควตาฟรีบนคลาวด์"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_message.py:0
+msgid "Sender"
+msgstr "ผู้ส่ง"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/views/od19_ai_chat_views.xml:0
+msgid "Submit"
+msgstr "ส่ง"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_tool_log.py:0
+msgid "Success"
+msgstr "สำเร็จ"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_tool_log.py:0
+msgid "Summary"
+msgstr "สรุปผล"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "System Prompt"
+msgstr "คำสั่งระบบ"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_tool_log.py:0
+msgid "Time (milliseconds)"
+msgstr "เวลา (มิลลิวินาที)"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/res_config_settings.py:0
+msgid "Timeout (seconds)"
+msgstr "หมดเวลา (วินาที)"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_tool_log.py:0
+msgid "Type"
+msgstr "ประเภท"
+#. module: od19_ai_assistant
+#: code:addons/od19_ai_assistant/models/od19_ai_tool_log.py:0
+msgid "User"
+msgstr "ผู้ใช้"

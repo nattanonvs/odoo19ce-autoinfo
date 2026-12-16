@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 9 · ISO / คุณภาพ — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 9 · ISO / คุณภาพ<br>ISO 9001 Quality Management — ทีละหน้าจอ</h1>
+    <h2>ควบคุมเอกสาร → DAR → ควบคุมการพิมพ์/แจกจ่าย → ความเสี่ยง → NC/CAPA → ตรวจสอบภายใน → สอบเทียบ → ฝึกอบรม → คุณภาพผู้จำหน่าย → ความพึงพอใจ → ทบทวนผู้บริหาร → แผนงานประจำปี/รายงาน</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอการใช้งานระบบคุณภาพตามมาตรฐาน ISO 9001/14001/45001 พร้อมหมายเลขชี้จุดที่ต้องกด
+      อ้างอิงฟอร์ม เมนู ปุ่ม และฟิลด์ของโมดูล <code>od19_iso_document_control</code> · <code>od19_iso_dar</code> ·
+      <code>od19_iso_print_control</code> · <code>od19_iso_risk</code> · <code>od19_iso_nonconformity</code> ·
+      <code>od19_iso_internal_audit</code> · <code>od19_iso_calibration</code> · <code>od19_iso_training</code> ·
+      <code>od19_iso_supplier_quality</code> · <code>od19_iso_customer_satisfaction</code> ·
+      <code>od19_iso_management_review</code> · <code>od19_iso_annual_plan</code> · <code>od19_iso_reporting</code> ·
+      <code>od19_quality_control</code> ที่ติดตั้งในระบบจริง หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 9 · ISO / คุณภาพ</strong></div>
+      <div><span>จำนวนขั้น</span><strong>12 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น โมดูลอ้างอิง และจุดเชื่อมกับงานบริการ/จัดซื้อ
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของระบบคุณภาพ ISO</h3>
+    <div class="strip">
+      <span class="s">1 เข้าแอป ISO</span><span class="a">›</span>
+      <span class="s">2 ควบคุมเอกสาร</span><span class="a">›</span>
+      <span class="s">3 ใบ DAR</span><span class="a">›</span>
+      <span class="s">4 ควบคุมการพิมพ์</span><span class="a">›</span>
+      <span class="s">5 ความเสี่ยง</span><span class="a">›</span>
+      <span class="s">6 NC/CAPA</span><span class="a">›</span>
+      <span class="s">7 ตรวจสอบภายใน</span><span class="a">›</span>
+      <span class="s">8 สอบเทียบ</span><span class="a">›</span>
+      <span class="s">9 ฝึกอบรม</span><span class="a">›</span>
+      <span class="s">10 คุณภาพผู้จำหน่าย</span><span class="a">›</span>
+      <span class="s">11 ความพึงพอใจ</span><span class="a">›</span>
+      <span class="s">12 ทบทวนผู้บริหาร/รายงาน</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เข้าแอปการจัดการ ISO แล้วดูแผนงานทั้งปี</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › การจัดการ ISO (ISO Management) › <b>แผนงาน ISO ประจำปี (Annual ISO Plan)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> การจัดการ ISO</div>
+              <div class="mi active">แผนงานประจำปี</div>
+              <div class="mi">ควบคุมเอกสาร <span class="mk">1</span></div>
+              <div class="mi">การจัดการ ISO</div>
+              <div class="mi">รายงาน ISO</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การจัดการ ISO</span><span>›</span><span class="cur">แผนงาน ISO ประจำปี</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ตารางแผนงานทั้งปี (Annual Plan Table)</div></div>
+              <table class="lines">
+                <thead><tr><th>กิจกรรม ISO</th><th>ความถี่</th><th>ม.ค.–มี.ค.</th><th>เม.ย.–มิ.ย.</th><th>ก.ค.–ก.ย. <span class="mk">2</span></th><th>ต.ค.–ธ.ค.</th></tr></thead>
+                <tbody>
+                  <tr><td>ตรวจภายใน (Internal Audit)</td><td>ครึ่งปี</td><td><span class="badge ok">เสร็จ</span></td><td>—</td><td><span class="badge info">กำลังทำ</span></td><td>—</td></tr>
+                  <tr><td>ทบทวนฝ่ายบริหาร (Management Review)</td><td>ครึ่งปี</td><td><span class="badge ok">เสร็จ</span></td><td>—</td><td><span class="badge gray">วางแผน</span></td><td>—</td></tr>
+                  <tr><td>สอบเทียบ (Calibration)</td><td>รายปี</td><td>—</td><td>—</td><td>—</td><td><span class="badge bad">เลยกำหนด</span></td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>ทุกโมดูลชุด ISO เกาะอยู่กับแอปแม่ <b>ISO Management</b> — เมนูย่อยรวมความเสี่ยง/CAPA/ฝึกอบรม/สอบเทียบ/ผู้จำหน่าย/ความพึงพอใจ <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เข้าเมนู <b>ควบคุมเอกสาร (Document Control)</b> เพื่อเริ่มงานเอกสาร</li>
+            <li>ดูตารางเมทริกซ์ 12 เดือน ว่ากิจกรรมใด <b>กำลังทำ / วางแผน / เลยกำหนด</b></li>
+            <li>จำว่าโมดูล ISO ทั้งหมดอยู่ในแอป <b>การจัดการ ISO</b> เดียวกัน</li>
+          </ol>
+          <div class="tip">สถานะในช่องเดือนรวมจาก “กำหนดการรายเดือน” ให้อัตโนมัติ — ถ้าเดือนนั้นมีหลายรายการจะแสดงสถานะที่ด่วนที่สุด</div>
+          <div class="mod">โมดูล: <code>od19_iso_annual_plan</code> (ภาพรวมตารางทั้งปี)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>ควบคุมเอกสาร ISO (Document Control) — วงจรอนุมัติ 4 ชั้น</h3>
+          <div class="path">เส้นทาง: การจัดการ ISO › <b>ควบคุมเอกสาร › เอกสารควบคุม</b> › สร้างใหม่ › ส่งตรวจทาน → ตรวจทานผ่าน → อนุมัติ → <b>อนุมัติสุดท้าย</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> การจัดการ ISO</div>
+              <div class="mi active">ควบคุมเอกสาร</div><div class="mi">การจัดการ ISO</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การจัดการ ISO</span><span>›</span><span>ควบคุมเอกสาร</span><span>›</span><span class="cur">FM-PU-012</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">FM-PU-012</span> <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn ghost">ส่งตรวจทาน (Send for Review)</span><span class="btn ghost">ตรวจทานผ่าน</span><span class="btn pri"><span class="mk">5</span>&nbsp;อนุมัติสุดท้าย</span></div></div>
+              <div class="statbar" style="flex-wrap:wrap">
+                <span class="st on">ร่าง</span><span class="a">→</span><span class="st">รอตรวจทาน</span><span class="a">→</span>
+                <span class="st">รออนุมัติ</span><span class="a">→</span><span class="st">รออนุมัติสุดท้าย</span><span class="a">→</span><span class="st done">อนุมัติแล้ว</span>
+              </div>
+              <div class="grp"><div class="gt">ข้อมูลเอกสารควบคุม</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">รหัสเอกสาร (Document Code)</div><div class="vv">FM-PU-012 (สร้างอัตโนมัติ)</div></div>
+                  <div class="fld"><div class="lb">ชื่อเอกสาร (Document Name) <span class="mk">1</span></div><div class="vv">แบบฟอร์มตรวจรับสินค้า</div></div>
+                  <div class="fld"><div class="lb">ประเภทเอกสาร (Document Type)</div><div class="vv sel">แบบฟอร์ม (Form) · ใช้เลขคุม</div></div>
+                  <div class="fld"><div class="lb">แผนก (Department)</div><div class="vv sel">จัดซื้อ (PU)</div></div>
+                  <div class="fld"><div class="lb">มาตรฐาน ISO</div><div class="vv sel">ISO 9001 · ข้อ 7.5</div></div>
+                  <div class="fld"><div class="lb">แก้ไขครั้งที่ (Revision)</div><div class="vv">00</div></div>
+                  <div class="fld"><div class="lb">ผู้ตรวจทาน / ผู้อนุมัติ <span class="mk">2</span></div><div class="vv">คุณมาลี · คุณสมชาย</div></div>
+                  <div class="fld"><div class="lb">ผู้อนุมัติสุดท้าย (Final Approver) <span class="mk">3</span></div><div class="vv">คุณวิชัย (QMR)</div></div>
+                  <div class="fld"><div class="lb">วันที่มีผล (Effective Date)</div><div class="vv">2026-12-15</div></div>
+                  <div class="fld"><div class="lb">ไฟล์เอกสาร <span class="mk">4</span></div><div class="vv">FM-PU-012_ตรวจรับ_Rev.00.pdf</div></div>
+                  <div class="fld"><div class="lb">รูปแบบชื่อไฟล์ (File Name Format)</div><div class="vv">{รหัส}_{ชื่อ}_Rev.{rev}</div></div>
+                  <div class="fld"><div class="lb">ระบบวันที่ / รูปแบบวันที่</div><div class="vv">พ.ศ. · วว/ดด/ปปปป</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ปุ่มอนุมัติ/ตรวจทานใช้ได้เฉพาะ <b>ผู้ใช้ที่ถูกกำหนดไว้ในขั้นนั้น</b> (เว้นแต่ System Administrator)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กรอกชื่อเอกสาร เลือก <b>ประเภทเอกสาร</b> แผนก และข้อ ISO ที่เกี่ยวข้อง</li>
+            <li>กำหนด <b>ผู้ตรวจทาน</b> และ <b>ผู้อนุมัติ</b></li>
+            <li>กำหนด <b>ผู้อนุมัติสุดท้าย (Final Approver)</b> ให้ครบ</li>
+            <li>แนบไฟล์ (ระบบเปลี่ยนชื่อเป็น {รหัส}_{ชื่อ}_Rev.{rev}) แล้วกด <b>ส่งตรวจทาน</b></li>
+            <li>ไล่วงจรอนุมัติ 4 ชั้น: ตรวจทานผ่าน → อนุมัติ → <b>อนุมัติสุดท้าย</b> เป็น “อนุมัติแล้ว”</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: รหัสเอกสารที่ออกแล้ว <b>ห้ามแก้ด้วยมือ</b> — ระบบสร้างใหม่ให้เองเมื่อเปลี่ยนประเภท/แผนก</div>
+          <div class="tip">เอกสารใช้กฎขอบเขตแผนก — ผู้ใช้เห็นเฉพาะเอกสารของแผนกตัวเองและเอกสารที่ยังไม่ระบุแผนก (fail-safe)</div>
+          <div class="mod">โมดูล: <code>od19_iso_document_control</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>ออกใบคำขอ DAR (Document Action Request)</h3>
+          <div class="path">เส้นทาง: การจัดการ ISO › <b>ควบคุมเอกสาร › ใบคำขอ DAR</b> › เลือกประเภทคำขอ + เอกสารอ้างอิง › ส่งตรวจทาน › อนุมัติ 4 ชั้น</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> การจัดการ ISO</div>
+              <div class="mi active">ควบคุมเอกสาร</div><div class="mi">การจัดการ ISO</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การจัดการ ISO</span><span>›</span><span>ควบคุมเอกสาร</span><span>›</span><span class="cur">DC26-001</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">DC26-001</span></div>
+                <div class="btns"><span class="btn ghost">ส่งตรวจทาน (Send for Review)</span><span class="btn pri"><span class="mk">5</span>&nbsp;ปิดใบ (Close Document)</span></div></div>
+              <div class="statbar" style="flex-wrap:wrap">
+                <span class="st on">ร่าง</span><span class="a">→</span><span class="st">รอตรวจทาน</span><span class="a">→</span>
+                <span class="st">รออนุมัติ</span><span class="a">→</span><span class="st">รออนุมัติสุดท้าย</span><span class="a">→</span><span class="st done">อนุมัติแล้ว</span>
+              </div>
+              <div class="grp"><div class="gt">รายละเอียดใบ DAR</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ประเภทคำขอ (Request Type) <span class="mk">1</span></div><div class="vv sel">แก้ไข / เพิ่ม Revision (revise)</div></div>
+                  <div class="fld"><div class="lb">เอกสารอ้างอิง (Reference) <span class="mk">2</span></div><div class="vv sel">FM-PU-012</div></div>
+                  <div class="fld"><div class="lb">ประเภทเอกสาร</div><div class="vv sel">แบบฟอร์ม (Form)</div></div>
+                  <div class="fld"><div class="lb">แผนก</div><div class="vv sel">จัดซื้อ (PU)</div></div>
+                  <div class="fld"><div class="lb">มาตรฐาน ISO</div><div class="vv sel">ISO 9001</div></div>
+                  <div class="fld"><div class="lb">เหตุผล / รายละเอียด</div><div class="vv">เพิ่มช่องตรวจจำนวนตามจริง</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">รายการเปลี่ยนแปลง (Change Lines) <span class="mk">3</span></div>
+                <table class="lines">
+                  <thead><tr><th>หัวข้อที่เปลี่ยน</th><th>ค่าเดิม</th><th>ค่าใหม่</th></tr></thead>
+                  <tbody><tr><td>ช่องตรวจรับ</td><td>จำนวนสั่ง</td><td>จำนวนนับจริง <span class="mk">4</span></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ประเภทคำขอ</b> — ใหม่ / revise / เลิกใช้ / ขอสำเนาควบคุม / ขอสำเนาไม่ควบคุม / อื่น ๆ</li>
+            <li>เลือก <b>เอกสารอ้างอิง</b> (บังคับสำหรับ revise/obsolete/copy)</li>
+            <li>เพิ่ม <b>รายการเปลี่ยนแปลง</b> และทะเบียนสำเนาตามความเหมาะสม</li>
+            <li>กำหนดผู้ตรวจทาน/ผู้อนุมัติ/ผู้อนุมัติสุดท้าย แล้วกด <b>ส่งตรวจทาน</b></li>
+            <li>เมื่ออนุมัติสุดท้าย ระบบทำ “ผลอัตโนมัติ” ต่อเอกสารต้นทางครั้งเดียว แล้วกด <b>ปิดใบ (Close Document)</b></li>
+          </ol>
+          <div class="tip">ใบ DAR ลงทะเบียนเป็นแหล่งอนุมัติใน Approval Center ลำดับ 45 พร้อม SLA 5 วัน</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ประเภท revise จะ <b>คงสถานะอนุมัติเดิม</b> ของเอกสารไว้ และเพิ่มเลข Revision ให้</div>
+          <div class="mod">โมดูล: <code>od19_iso_dar</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>ควบคุมการพิมพ์และแจกจ่ายสำเนา (Print &amp; Distribution Control)</h3>
+          <div class="path">เส้นทาง: การจัดการ ISO › <b>ควบคุมเอกสาร › รายงานการพิมพ์</b> › ขออนุมัติพิมพ์ › อนุมัติ › จ่ายสำเนา › ติดตามคืน</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> การจัดการ ISO</div>
+              <div class="mi active">ควบคุมเอกสาร</div><div class="mi">การจัดการ ISO</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การจัดการ ISO</span><span>›</span><span>ควบคุมเอกสาร</span><span>›</span><span class="cur">ทะเบียนพิมพ์</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ใบขออนุมัติพิมพ์เอกสาร (Print Request)</div>
+                <div class="btns"><span class="btn ghost">อนุมัติ (Approve)</span><span class="btn pri"><span class="mk">4</span>&nbsp;พิมพ์แล้ว (Printed)</span></div></div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">รอตรวจ</span><span class="a">→</span><span class="st">อนุมัติ</span><span class="a">→</span><span class="st done">พิมพ์แล้ว</span></div>
+              <div class="grp"><div class="gt">รายละเอียดการขอพิมพ์</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">เอกสาร ISO (ISO Document) <span class="mk">1</span></div><div class="vv sel">FM-PU-012 Rev.00</div></div>
+                  <div class="fld"><div class="lb">ประเภทการขอพิมพ์ <span class="mk">2</span></div><div class="vv sel">พิมพ์ใหม่ (New Print)</div></div>
+                  <div class="fld"><div class="lb">จำนวนสำเนา (Number of Copies)</div><div class="vv">5</div></div>
+                  <div class="fld"><div class="lb">ประเภทสำเนา (Copy Type)</div><div class="vv sel">ควบคุม (Controlled)</div></div>
+                  <div class="fld"><div class="lb">เลขกำกับสำเนา (ออกให้เอง) <span class="mk">3</span></div><div class="vv">PRN26-014</div></div>
+                  <div class="fld"><div class="lb">ผู้รับสำเนา</div><div class="vv">คลังสินค้า · ฝ่ายตรวจรับ</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ทะเบียนแจกจ่าย / สำเนาค้างคืน</div>
+                <div class="small">สำเนาควบคุม: จ่าย 3 · คืนแล้ว 1 · ค้างคืน 2 · ทำลาย 0 · สูญหาย 0 <span class="mk">5</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>เอกสาร ISO</b> และ Revision ที่จะพิมพ์</li>
+            <li>เลือก <b>ประเภทการขอพิมพ์</b> — ใหม่ / ซ้ำ / เปลี่ยนตาม Revision</li>
+            <li>ผู้ควบคุมเอกสาร (DCC) อนุมัติ — ระบบออก <b>เลขกำกับสำเนา</b></li>
+            <li>ใช้วิซาร์ดจ่ายสำเนา ระบุผู้รับแต่ละฉบับ แล้วกด <b>พิมพ์แล้ว</b></li>
+            <li>ติดตาม <b>สำเนาค้างคืน</b> (cron เตือนเมื่อเกินกำหนดคืน)</li>
+          </ol>
+          <div class="tip">โมดูลมีรายงาน “ตราประทับสำเนา + QR” สำหรับติดบนสำเนาควบคุม เพื่อสแกนตรวจสอบที่มาได้</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> เมื่อเอกสารออก Revision ใหม่ ระบบตั้งสำเนาเก่าเป็น <b>ถูกแทนที่</b> และสร้างใบขอพิมพ์แบบ “เปลี่ยนตาม Revision” ให้อัตโนมัติ</div>
+          <div class="mod">โมดูล: <code>od19_iso_print_control</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>บริหารความเสี่ยงและโอกาส (Risk &amp; Opportunity)</h3>
+          <div class="path">เส้นทาง: การจัดการ ISO › <b>ความเสี่ยงและโอกาส</b> › วิเคราะห์โอกาส×ความรุนแรง › วางแผนจัดการ › เฝ้าดู › <b>ปิด</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> การจัดการ ISO</div>
+              <div class="mi active">การจัดการ ISO</div><div class="mi">แผนงานประจำปี</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การจัดการ ISO</span><span>›</span><span>ความเสี่ยงและโอกาส</span><span>›</span><span class="cur">RSK/2026/0008</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">RSK/2026/0008</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">5</span>&nbsp;ปิด (Close)</span></div></div>
+              <div class="statbar" style="flex-wrap:wrap">
+                <span class="st on">ร่าง</span><span class="a">→</span><span class="st">ระบุแล้ว</span><span class="a">→</span><span class="st">วิเคราะห์แล้ว</span><span class="a">→</span>
+                <span class="st">ประเมินแล้ว</span><span class="a">→</span><span class="st">กำลังดำเนินการ</span><span class="a">→</span><span class="st">เฝ้าดู</span><span class="a">→</span><span class="st done">ปิด</span>
+              </div>
+              <div class="grp"><div class="gt">ข้อมูลความเสี่ยง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ประเภท (Type) <span class="mk">1</span></div><div class="vv sel">ความเสี่ยง (Risk)</div></div>
+                  <div class="fld"><div class="lb">กลุ่ม (Group)</div><div class="vv sel">กระบวนการ (Process)</div></div>
+                  <div class="fld"><div class="lb">หัวข้อ</div><div class="vv">ผู้ขายซีลล่าช้า ทำให้งานซ่อมไม่ทัน SLA</div></div>
+                  <div class="fld"><div class="lb">ความเป็นไปได้ (Feasibility) <span class="mk">2</span></div><div class="vv">4</div></div>
+                  <div class="fld"><div class="lb">ความรุนแรง (Severity)</div><div class="vv">4</div></div>
+                  <div class="fld"><div class="lb">คะแนนความเสี่ยง (Risk Score)</div><div class="vv">16 → <span class="badge warn">สูง (High)</span> <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb">การตัดสินใจ (Decision)</div><div class="vv sel">ต้องดำเนินการ</div></div>
+                  <div class="fld"><div class="lb">วิธีการดำเนินการ (Procedure) <span class="mk">4</span></div><div class="vv sel">ลด (Reduce) — เพิ่มผู้ขายสำรอง</div></div>
+                  <div class="fld"><div class="lb">วันครบกำหนด</div><div class="vv">2026-12-25</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>งานประจำรายวันแจ้งผู้รับผิดชอบเมื่อแผนจัดการใกล้ครบกำหนดใน 7 วัน และเมื่อเกินกำหนด</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ประเภท (Type)</b> — ความเสี่ยง / โอกาส และกลุ่ม</li>
+            <li>กรอก <b>ความเป็นไปได้</b> และ <b>ความรุนแรง</b> (สเกล 1–5)</li>
+            <li>ระบบคำนวณ <b>คะแนนความเสี่ยง (Risk Score)</b> และระดับให้ (≥20 วิกฤต · 12–19 สูง · 6–11 ปานกลาง · &lt;6 ต่ำ)</li>
+            <li>เลือก <b>วิธีการดำเนินการ</b> — หลีกเลี่ยง/ลด/โอน/ยอมรับ (หรือใช้ประโยชน์/เพิ่ม/แบ่งปัน สำหรับโอกาส)</li>
+            <li>บันทึกผลคงเหลือ (residual) แล้วกด <b>ปิด (Close)</b></li>
+          </ol>
+          <div class="mod">โมดูล: <code>od19_iso_risk</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>ความไม่สอดคล้องและ CAPA (Nonconformity)</h3>
+          <div class="path">เส้นทาง: การจัดการ ISO › <b>ไม่สอดคล้อง / CAPA</b> › เปิดรายการ › วิเคราะห์สาเหตุ › แก้ไข/ป้องกัน › ตรวจสอบผล › <b>ปิด</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> การจัดการ ISO</div>
+              <div class="mi active">การจัดการ ISO</div><div class="mi">ควบคุมเอกสาร</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การจัดการ ISO</span><span>›</span><span>ไม่สอดคล้อง / CAPA</span><span>›</span><span class="cur">NC/2026/0014</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">NC/2026/0014</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">5</span>&nbsp;ปิด (Close)</span></div></div>
+              <div class="statbar" style="flex-wrap:wrap">
+                <span class="st on">ร่าง</span><span class="a">→</span><span class="st">เปิด</span><span class="a">→</span><span class="st">วิเคราะห์สาเหตุ</span><span class="a">→</span>
+                <span class="st">ดำเนินการแก้ไข</span><span class="a">→</span><span class="st">ตรวจสอบผล</span><span class="a">→</span><span class="st done">ปิด</span>
+              </div>
+              <div class="grp"><div class="gt">รายละเอียดความไม่สอดคล้อง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ระดับ <span class="mk">1</span></div><div class="vv sel">หลัก (Major)</div></div>
+                  <div class="fld"><div class="lb">แหล่งที่มา (Source) <span class="mk">2</span></div><div class="vv sel">ร้องเรียนลูกค้า</div></div>
+                  <div class="fld"><div class="lb">การตรวจสอบที่เชื่อมโยง</div><div class="vv">AUD/2026/0003</div></div>
+                  <div class="fld"><div class="lb">การแก้ไขทันที (Correction) / กักกัน <span class="mk">3</span></div><div class="vv">กักกันซีลล็อต SN-XYZ-0007</div></div>
+                  <div class="fld"><div class="lb">วิธีวิเคราะห์สาเหตุ</div><div class="vv sel">5 Whys</div></div>
+                  <div class="fld"><div class="lb">สาเหตุที่แท้จริง (Root Cause)</div><div class="vv">ผู้ขายเปลี่ยนซัพพลายเออร์ยาง</div></div>
+                  <div class="fld"><div class="lb">การแก้ไข (Corrective) / ป้องกัน (Preventive) <span class="mk">4</span></div><div class="vv">เพิ่มข้อกำหนดตรวจขาเข้า + ผู้ขายสำรอง</div></div>
+                  <div class="fld"><div class="lb">วันกำหนดเสร็จ (Due Date)</div><div class="vv">2026-12-20</div></div>
+                  <div class="fld"><div class="lb">วันที่ตรวจสอบ (Audit Date)</div><div class="vv">2026-12-22</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือกระดับ (รอง/หลัก/ร้ายแรง) และ <b>แหล่งที่มา</b> พร้อมเชื่อมการตรวจสอบ</li>
+            <li>บันทึก <b>การแก้ไขทันที (Correction)</b> และการกักกัน (Containment)</li>
+            <li>เลือก <b>วิธีวิเคราะห์สาเหตุ</b> (5 Whys / Fishbone / FMEA) และกรอก Root Cause</li>
+            <li>ระบุ <b>การแก้ไข (Corrective)</b> และ <b>การป้องกัน (Preventive)</b> พร้อมผู้รับผิดชอบ/วันครบกำหนด</li>
+            <li>กรอกวิธี/ผล/วันที่ตรวจสอบ แล้วกด <b>ปิด (Close)</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ปิดไม่ได้ถ้ายังไม่กรอกวันตรวจสอบ และวันดำเนินการต้องไม่หลังวันกำหนดเสร็จ</div>
+          <div class="mod">โมดูล: <code>od19_iso_nonconformity</code> (+ <code>od19_quality_control</code> ออก NC จาก QC)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>การตรวจสอบภายใน (Internal Audit)</h3>
+          <div class="path">เส้นทาง: การจัดการ ISO › <b>การตรวจสอบภายใน</b> › แผนการตรวจสอบประจำปี › สร้างการตรวจสอบ › เริ่ม › บันทึกผล › <b>รายงานผล</b> › ปิด</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> การจัดการ ISO</div>
+              <div class="mi active">การตรวจสอบภายใน</div><div class="mi">การจัดการ ISO</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การจัดการ ISO</span><span>›</span><span>การตรวจสอบภายใน</span><span>›</span><span class="cur">AUD/2026/0003</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">AUD/2026/0003</span></div>
+                <div class="btns"><span class="btn ghost">เริ่ม</span><span class="btn pri"><span class="mk">5</span>&nbsp;รายงานผล</span></div></div>
+              <div class="statbar" style="flex-wrap:wrap">
+                <span class="st on">ร่าง</span><span class="a">→</span><span class="st">วางแผนแล้ว</span><span class="a">→</span><span class="st">กำลังดำเนินการ</span><span class="a">→</span>
+                <span class="st">รายงานผล</span><span class="a">→</span><span class="st">ติดตามผล</span><span class="a">→</span><span class="st done">ปิดการตรวจสอบ</span>
+              </div>
+              <div class="grp"><div class="gt">ข้อมูลการตรวจสอบ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ประเภท (Type) <span class="mk">1</span></div><div class="vv sel">กระบวนการ (Process)</div></div>
+                  <div class="fld"><div class="lb">แผนการตรวจสอบประจำปี</div><div class="vv sel">แผนตรวจ 2026</div></div>
+                  <div class="fld"><div class="lb">แผนกที่ถูกตรวจ</div><div class="vv sel">บริการหลังการขาย</div></div>
+                  <div class="fld"><div class="lb">หัวหน้าผู้ตรวจสอบ <span class="mk">2</span></div><div class="vv">คุณมาลี</div></div>
+                  <div class="fld"><div class="lb">ผู้ตรวจสอบ</div><div class="vv">คุณอารีย์ · คุณสมชาย</div></div>
+                  <div class="fld"><div class="lb">มาตรฐาน ISO</div><div class="vv sel">ISO 9001</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ผลการตรวจสอบ (Findings) <span class="mk">3</span></div>
+                <table class="lines">
+                  <thead><tr><th>ข้อบกพร่อง</th><th>ระดับ</th><th>สถานะ</th></tr></thead>
+                  <tbody>
+                    <tr><td>บันทึกการสอบเทียบไม่ลงวันที่</td><td>รอง</td><td><span class="badge info">กำลังแก้ไข</span></td></tr>
+                    <tr><td>ไม่มีหลักฐานการฝึกอบรมช่างใหม่</td><td>หลัก</td><td><span class="badge gray">เปิด</span> <span class="mk">4</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ปีของแผนต้องอยู่ 2000–2100 และวันที่เริ่มต้องไม่หลังวันที่สิ้นสุด</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ประเภท</b> (ระบบ/กระบวนการ/ผลิตภัณฑ์/การปฏิบัติตาม) และแผนการตรวจสอบ</li>
+            <li>กำหนด <b>หัวหน้าผู้ตรวจสอบ</b> และผู้ตรวจสอบ</li>
+            <li>เพิ่ม <b>ผลการตรวจสอบ (Findings)</b> — รอง/หลัก/ข้อสังเกต/โอกาสปรับปรุง</li>
+            <li>ติดตามแก้ไขข้อบกพร่อง (สถานะ Open → In Progress → Reviewed → Close)</li>
+            <li>กด <b>รายงานผล</b> แล้ว <b>ปิดการตรวจสอบ</b></li>
+          </ol>
+          <div class="mod">โมดูล: <code>od19_iso_internal_audit</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>การสอบเทียบเครื่องมือวัด (Calibration)</h3>
+          <div class="path">เส้นทาง: การจัดการ ISO › <b>การสอบเทียบเครื่องมือ</b> › ขึ้นทะเบียนเครื่องมือ › บันทึกการสอบเทียบ › ผ่าน/ไม่ผ่าน</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> การจัดการ ISO</div>
+              <div class="mi active">การจัดการ ISO</div><div class="mi">การตรวจสอบภายใน</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การจัดการ ISO</span><span>›</span><span>การสอบเทียบเครื่องมือ</span><span>›</span><span class="cur">CAL-0021</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">CAL-0021</span></div>
+                <div class="btns"><span class="btn ghost">ไม่ผ่าน (Fail)</span><span class="btn pri"><span class="mk">4</span>&nbsp;ผ่าน (Pass)</span></div></div>
+              <div class="statbar"><span class="st on">ตารางสอบเทียบ</span><span class="a">→</span><span class="st">กำลังสอบเทียบ</span><span class="a">→</span><span class="st done">ผ่าน / ไม่ผ่าน</span></div>
+              <div class="grp"><div class="gt">เครื่องมือวัด</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">รหัสเครื่องมือ <span class="mk">1</span></div><div class="vv">MC-0032</div></div>
+                  <div class="fld"><div class="lb">ยี่ห้อ / รุ่น</div><div class="vv">Mitutoyo · 500-196</div></div>
+                  <div class="fld"><div class="lb">หมายเลขซีเรียล</div><div class="vv">MM-88213</div></div>
+                  <div class="fld"><div class="lb">ช่วงสอบเทียบ (วัน) <span class="mk">2</span></div><div class="vv">365</div></div>
+                  <div class="fld"><div class="lb">สอบเทียบล่าสุด / ครั้งต่อไป</div><div class="vv">2026-12-10 / 2027-12-10</div></div>
+                  <div class="fld"><div class="lb">สถานะ</div><div class="vv"><span class="badge ok">สอบเทียบแล้ว</span></div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">บันทึกการสอบเทียบ <span class="mk">3</span></div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ประเภท</div><div class="vv sel">ภายนอก (External)</div></div>
+                  <div class="fld"><div class="lb">ช่างสอบเทียบ / ห้อง</div><div class="vv">คุณวิชัย · ห้อง QC</div></div>
+                  <div class="fld"><div class="lb">ค่าก่อน / หลังสอบเทียบ</div><div class="vv">0.03 / 0.00 มม.</div></div>
+                  <div class="fld"><div class="lb">ความถูกต้อง (Accuracy)</div><div class="vv sel">อยู่ในเกณฑ์</div></div>
+                  <div class="fld"><div class="lb">เลขที่ใบรับรอง</div><div class="vv">CERT-2026-120</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ขึ้นทะเบียนเครื่องมือ (รหัส/ยี่ห้อ/ซีเรียล/แผนก/ผู้รับผิดชอบ)</li>
+            <li>กำหนด <b>ช่วงสอบเทียบ (วัน)</b> — ระบบคำนวณครั้งต่อไปและสถานะให้</li>
+            <li>สร้าง <b>บันทึกการสอบเทียบ</b> ระบุประเภท/ห้อง/ช่าง และค่าก่อน/หลัง</li>
+            <li>กด <b>ผ่าน (Pass)</b> — ระบบอัปเดตวันสอบเทียบล่าสุดของเครื่องมือให้เอง (หรือ <b>ไม่ผ่าน</b> พร้อมเลขใบรับรอง)</li>
+          </ol>
+          <div class="tip">สถานะเครื่องมือ: ใช้งาน · สอบเทียบแล้ว · ใกล้หมดอายุ (≤30 วัน) · หมดอายุ · พักใช้งาน · เลิกใช้</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> cron รายวันเตือนเครื่องมือที่ถึงกำหนดสอบเทียบภายใน 7 วัน และตั้งสถานะ “หมดอายุ” สำหรับเครื่องที่เลยกำหนด</div>
+          <div class="mod">โมดูล: <code>od19_iso_calibration</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>การฝึกอบรมและความสามารถ (Training &amp; Competence)</h3>
+          <div class="path">เส้นทาง: การจัดการ ISO › <b>การฝึกอบรมและความสามารถ</b> › สร้างหลักสูตร › วางแผน › เริ่มจัดฝึก › บันทึกผู้เข้าร่วม/ประเมิน › จบหลักสูตร</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> การจัดการ ISO</div>
+              <div class="mi active">การจัดการ ISO</div><div class="mi">การจัดการ ISO</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การจัดการ ISO</span><span>›</span><span>การฝึกอบรมและความสามารถ</span><span>›</span><span class="cur">TRN/2026/0006</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">TRN/2026/0006</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">5</span>&nbsp;จบหลักสูตร</span></div></div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">วางแผนแล้ว</span><span class="a">→</span><span class="st">กำลังจัดฝึก</span><span class="a">→</span><span class="st done">จบหลักสูตร</span></div>
+              <div class="grp"><div class="gt">ข้อมูลหลักสูตร</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อหลักสูตร <span class="mk">1</span></div><div class="vv">การตรวจสอบคุณภาพขาเข้า</div></div>
+                  <div class="fld"><div class="lb">ประเภท <span class="mk">2</span></div><div class="vv sel">ภายใน (Internal)</div></div>
+                  <div class="fld"><div class="lb">ผู้สอน / วันจัด</div><div class="vv">คุณมาลี · 2026-12-14</div></div>
+                  <div class="fld"><div class="lb">ระยะเวลา</div><div class="vv">6 ชั่วโมง</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ผู้เข้าร่วมและประเมิน <span class="mk">3</span></div>
+                <table class="lines">
+                  <thead><tr><th>พนักงาน</th><th>แผนก</th><th>คะแนนก่อน/หลัง</th><th>ระดับความสามารถ</th></tr></thead>
+                  <tbody>
+                    <tr><td>สมชาย ใจดี</td><td>บริการ</td><td class="num">40 / 85</td><td>2 → 4 <span class="mk">4</span></td></tr>
+                    <tr><td>อารีย์ สุขใจ</td><td>จัดซื้อ</td><td class="num">45 / 90</td><td>2 → 5</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ติ๊ก <b>ออกใบประกาศ</b> พร้อมวันที่/เลขที่ใบประกาศก่อนจบหลักสูตร</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>สร้างหลักสูตร ระบุชื่อหลักสูตร ประเภท ผู้สอน และวันจัด</li>
+            <li>เลือก <b>ประเภท</b> — ภายใน (Internal) / ภายนอก / ออนไลน์ / งานจริง</li>
+            <li>เพิ่มผู้เข้าร่วม บันทึกการเข้าร่วมและ <b>คะแนนก่อน/หลังฝึก</b></li>
+            <li>บันทึก <b>ระดับความสามารถก่อน/หลัง</b> (สเกล 1 เริ่มต้น – 5 เชี่ยวชาญ)</li>
+            <li>ติ๊กออกใบประกาศ แล้วกด <b>จบหลักสูตร</b></li>
+          </ol>
+          <div class="tip">cron รายวันเตือนล่วงหน้า 30 วันเมื่อ “ความสามารถของพนักงาน” ใกล้หมดอายุ — ระดับ 1 = เริ่มต้น ถึง 5 = เชี่ยวชาญ</div>
+          <div class="mod">โมดูล: <code>od19_iso_training</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>คุณภาพผู้จำหน่าย และรายชื่อผู้จำหน่ายที่อนุมัติ (ASL)</h3>
+          <div class="path">เส้นทาง: การจัดการ ISO › <b>คุณภาพผู้จำหน่าย</b> › การประเมินผู้จำหน่าย › ให้คะแนนถ่วงน้ำหนัก › <b>เสร็จสิ้น</b> › รายชื่อผู้จำหน่ายที่อนุมัติ (ASL)</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> การจัดการ ISO</div>
+              <div class="mi active">การจัดการ ISO</div><div class="mi">การจัดการ ISO</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การจัดการ ISO</span><span>›</span><span>คุณภาพผู้จำหน่าย</span><span>›</span><span class="cur">SEV-0042</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">SEV-0042</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">5</span>&nbsp;เสร็จสิ้น</span></div></div>
+              <div class="grp"><div class="gt">การประเมินผู้จำหน่าย</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ผู้จำหน่าย <span class="mk">1</span></div><div class="vv sel">บริษัท วัสดุก่อสร้างไทย จำกัด</div></div>
+                  <div class="fld"><div class="lb">ประเภทการประเมิน <span class="mk">2</span></div><div class="vv sel">ประจำ (Periodic)</div></div>
+                  <div class="fld"><div class="lb">คะแนนรวม (ถ่วงน้ำหนัก)</div><div class="vv">86% → <span class="badge ok">เกรด B</span> <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb">ผลการประเมิน (สถานะผู้จำหน่าย) <span class="mk">4</span></div><div class="vv sel">ได้รับอนุมัติ (Approved)</div></div>
+                  <div class="fld"><div class="lb">วันประเมินครั้งถัดไป</div><div class="vv">2027-12-11 (อัปเดตที่คู่ค้าให้)</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">เกณฑ์การประเมิน</div>
+                <table class="lines">
+                  <thead><tr><th>กลุ่มเกณฑ์</th><th>น้ำหนัก (%)</th><th>คะแนนที่ได้</th></tr></thead>
+                  <tbody>
+                    <tr><td>คุณภาพ (Quality)</td><td class="num">40</td><td class="num">90</td></tr>
+                    <tr><td>จัดส่ง (Delivery)</td><td class="num">30</td><td class="num">82</td></tr>
+                    <tr><td>ราคา (Price)</td><td class="num">30</td><td class="num">85</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="alert bad"><span>⛔</span><span>กลไกบล็อกการสั่งซื้อ: ถ้าสถานะเป็น ตัดสิทธิ์/ระงับ/ไม่อนุมัติ จะสร้าง PO ไม่ได้ เว้นแต่ Purchase Manager ติ๊ก “ยืนยัน override” + เหตุผล</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ผู้จำหน่าย (บริษัท)</b> และประเภทการประเมิน (ครั้งแรก/ประจำ/ซ้ำ/พิเศษ)</li>
+            <li>เพิ่มเกณฑ์พร้อมกลุ่มและ <b>น้ำหนัก (%)</b></li>
+            <li>ระบบคำนวณ <b>คะแนนรวม/เปอร์เซ็นต์</b> และ <b>เกรด A–F</b> ให้ (≥90 A · 80–89 B · 70–79 C · 60–69 D · &lt;60 F)</li>
+            <li>เลือก <b>ผลการประเมิน (สถานะผู้จำหน่าย)</b> เช่น ได้รับอนุมัติ / อนุมัติมีเงื่อนไข</li>
+            <li>กด <b>เสร็จสิ้น</b> — ระบบอัปเดตสถานะผู้จำหน่ายและวันประเมินถัดไปที่คู่ค้า</li>
+          </ol>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ผู้จำหน่ายที่สถานะ ตัดสิทธิ์/ระงับ/ไม่อนุมัติ จะถูกบล็อกการสร้าง/แก้ไข PO — override ได้เฉพาะ Purchase Manager พร้อมเหตุผล</div>
+          <div class="mod">โมดูล: <code>od19_iso_supplier_quality</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>ความพึงพอใจลูกค้า (Customer Satisfaction)</h3>
+          <div class="path">เส้นทาง: การจัดการ ISO › <b>ความพึงพอใจลูกค้า</b> › แบบสอบถามความพึงพอใจ › กรอกรายการประเมิน › ส่งแล้ว › ตอบกลับแล้ว › ปิด + รายงานรายงวด</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> การจัดการ ISO</div>
+              <div class="mi active">การจัดการ ISO</div><div class="mi">รายงาน ISO</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การจัดการ ISO</span><span>›</span><span>ความพึงพอใจลูกค้า</span><span>›</span><span class="cur">CSAT/2026/0009</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">CSAT/2026/0009</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">5</span>&nbsp;ปิด (Close)</span></div></div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">ส่งแล้ว</span><span class="a">→</span><span class="st done">ตอบกลับแล้ว</span></div>
+              <div class="grp"><div class="gt">ข้อมูลแบบสอบถาม</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ลูกค้า <span class="mk">1</span></div><div class="vv">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">วิธีการ <span class="mk">2</span></div><div class="vv sel">แบบสอบถาม (Online)</div></div>
+                  <div class="fld"><div class="lb">ระยะเวลา</div><div class="vv">Q1/2569</div></div>
+                  <div class="fld"><div class="lb">คะแนนรวม (Total Score) <span class="mk">3</span></div><div class="vv">4.2 / 5.0</div></div>
+                  <div class="fld"><div class="lb">แนะนำให้ผู้อื่น</div><div class="vv sel">ใช่</div></div>
+                  <div class="fld"><div class="lb">ข้อเสนอแนะ/เรื่องร้องเรียน <span class="mk">4</span></div><div class="vv">อยากให้แจ้งนัดซ่อมล่วงหน้าไวขึ้น</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">รายการประเมิน</div>
+                <table class="lines">
+                  <thead><tr><th>กลุ่ม</th><th>คะแนนเต็ม</th><th>คะแนนที่ได้</th></tr></thead>
+                  <tbody>
+                    <tr><td>คุณภาพ (Quality)</td><td class="num">5</td><td class="num">4</td></tr>
+                    <tr><td>บริการ (Service)</td><td class="num">5</td><td class="num">4</td></tr>
+                    <tr><td>จัดส่ง (Delivery)</td><td class="num">5</td><td class="num">5</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ลูกค้า</b> วิธีที่สอบถาม และระยะเวลา</li>
+            <li>เลือก <b>วิธีการ</b> — แบบสอบถาม / สัมภาษณ์ / ประชุม / ออนไลน์</li>
+            <li>เพิ่มรายการประเมินพร้อมคะแนนเต็ม/คะแนนที่ได้ ระบบคิด <b>คะแนนรวม</b> เป็นสเกล 5</li>
+            <li>บันทึกข้อเสนอแนะเชิงบวก/ปรับปรุง/เรื่องร้องเรียน</li>
+            <li>กดส่งแล้ว → ตอบกลับแล้ว → <b>ปิด</b> แล้วสร้างรายงานรายงวด</li>
+          </ol>
+          <div class="tip">รายงานรายงวดคำนวณจำนวนแบบสอบถามและคะแนนเฉลี่ยให้เป็นบันทึกสำหรับการทบทวนผู้บริหาร</div>
+          <div class="mod">โมดูล: <code>od19_iso_customer_satisfaction</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 12 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">12</div>
+        <div>
+          <h3>การทบทวนโดยผู้บริหาร (Management Review) และแดชบอร์ด ISO</h3>
+          <div class="path">เส้นทาง: การจัดการ ISO › <b>การทบทวนระบบจัดการ</b> › สร้างการทบทวน › รวบรวมข้อมูลนำเข้า › บันทึกผลลัพธ์ › <b>ปิด</b> · ดู <b>แดชบอร์ด ISO</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">✅</span> การจัดการ ISO</div>
+              <div class="mi active">การจัดการ ISO</div><div class="mi">แดชบอร์ด ISO</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การจัดการ ISO</span><span>›</span><span>การทบทวนระบบจัดการ</span><span>›</span><span class="cur">MR/2026/0002</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">MR/2026/0002</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">5</span>&nbsp;ปิด (Close)</span></div></div>
+              <div class="statbar" style="flex-wrap:wrap">
+                <span class="st on">ร่าง</span><span class="a">→</span><span class="st">วางแผนแล้ว</span><span class="a">→</span><span class="st">กำลังประชุม</span><span class="a">→</span>
+                <span class="st">ทบทวนแล้ว</span><span class="a">→</span><span class="st done">ปิด</span>
+              </div>
+              <div class="grp"><div class="gt">การทบทวนระบบจัดการ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">หัวข้อ / วันที่ <span class="mk">1</span></div><div class="vv">ทบทวนระบบคุณภาพ ครึ่งปี 2569</div></div>
+                  <div class="fld"><div class="lb">ประธานการประชุม / ผู้เข้าร่วม <span class="mk">2</span></div><div class="vv">คุณวิชัย (QMR) · 6 ท่าน</div></div>
+                  <div class="fld"><div class="lb">การตรวจสอบที่เชื่อมโยง</div><div class="vv">AUD/2026/0003</div></div>
+                  <div class="fld"><div class="lb">ไม่สอดคล้องที่เชื่อมโยง</div><div class="vv">NC/2026/0014</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ข้อมูลนำเข้า (Inputs) <span class="mk">3</span></div>
+                <div class="small">นโยบาย · เป้าหมาย · ผลตรวจสอบ · NC · ความพึงพอใจลูกค้า · ประสิทธิภาพกระบวนการ · ความเสี่ยง · ทรัพยากร · ปัจจัยภายนอก</div>
+              </div>
+              <div class="grp"><div class="gt">การตัดสินใจและการดำเนินการ (Outputs) <span class="mk">4</span></div>
+                <table class="lines">
+                  <thead><tr><th>ประเภท</th><th>รายละเอียด</th><th>วันติดตามผล</th></tr></thead>
+                  <tbody><tr><td>ปรับปรุง (Improvement)</td><td>เพิ่มผู้ขายสำรองซีล</td><td>2027-01-15</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>สร้างการทบทวน ระบุหัวข้อ วันที่ ประธาน และผู้เข้าร่วม</li>
+            <li>กรอก <b>ประธาน/ผู้เข้าร่วม</b> แขกและเชื่อมการตรวจสอบ/NC ที่เกี่ยวข้อง</li>
+            <li>เพิ่มหัวข้อ <b>ข้อมูลนำเข้า (Inputs)</b> ให้ครบทุกด้าน</li>
+            <li>บันทึก <b>การตัดสินใจและการดำเนินการ (Outputs)</b> พร้อมวันติดตามผล</li>
+            <li>กด <b>ปิด (Close)</b> แล้วเปิด <b>แดชบอร์ด ISO</b> เพื่อดู KPI รวม</li>
+          </ol>
+          <div class="tip">แดชบอร์ด ISO (ISO Control Board) สรุปงานค้างรออนุมัติ คำขอที่ใช้งานอยู่ เอกสารขึ้นทะเบียน และจุดเฝ้าระวัง</div>
+          <div class="mod">โมดูล: <code>od19_iso_management_review</code> + <code>od19_iso_reporting</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาค ISO / คุณภาพ)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>อนุมัติเอกสารไม่ครบชั้น</b> เอกสารที่ไม่ผ่านผู้อนุมัติสุดท้ายจะไม่เป็น “อนุมัติแล้ว” — ปุ่มแต่ละชั้นใช้ได้เฉพาะผู้ที่ถูกกำหนดไว้</div>
+      <div class="ec"><b>ขอสำเนาไม่ระบุเอกสารอ้างอิง</b> ประเภท revise/obsolete/copy บังคับต้องเลือกเอกสารอ้างอิงก่อนบันทึก มิฉะนั้นบันทึกไม่ได้</div>
+      <div class="ec"><b>ทำลาย/แทนที่สำเนา</b> เมื่อออก Revision ใหม่ ระบบตั้งสำเนาเก่าเป็น “ถูกแทนที่” และออกใบขอพิมพ์เปลี่ยนตาม Revision ให้อัตโนมัติ</div>
+      <div class="ec"><b>NC/CAPA ค้าง</b> ปิดรายการไม่ได้ถ้าไม่กรอกวันตรวจสอบ และวันดำเนินการต้องไม่หลังวันกำหนดเสร็จ — cron เตือนเมื่อใกล้/เกินกำหนด</div>
+      <div class="ec"><b>สอบเทียบเกินกำหนด</b> เครื่องมือที่เลยกำหนดจะถูกตั้งสถานะ “หมดอายุ” อัตโนมัติ และแจ้งเตือนล่วงหน้า 7 วัน</div>
+      <div class="ec"><b>ผู้จำหน่ายถูกระงับ</b> การสร้าง/แก้ไข PO จากผู้จำหน่ายที่ตัดสิทธิ์/ระงับ/ไม่อนุมัติ ถูกบล็อก — override ได้เฉพาะ Purchase Manager พร้อมเหตุผล</div>
+      <div class="ec"><b>ความสามารถหมดอายุ</b> “ความสามารถของพนักงาน” ที่หมดอายุจะถูกแจ้งเตือนล่วงหน้า 30 วัน ให้วางแผนอบรมซ้ำ</div>
+      <div class="ec"><b>แผนตรวจสอบนอกช่วง</b> ปีของแผนการตรวจสอบต้องอยู่ 2000–2100 และวันที่เริ่มต้องไม่หลังวันที่สิ้นสุด</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 9 ISO / คุณภาพ</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

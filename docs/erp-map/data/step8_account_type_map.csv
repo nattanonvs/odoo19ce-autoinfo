@@ -1,0 +1,16 @@
+account_type,n_accounts
+expense,155
+asset_current,51
+liability_current,44
+asset_fixed,42
+expense_direct_cost,32
+asset_cash,23
+income,20
+expense_depreciation,19
+liability_payable,18
+asset_non_current,16
+income_other,14
+equity,12
+asset_receivable,11
+liability_non_current,6
+equity_unaffected,1

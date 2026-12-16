@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <menuitem id="menu_iso_customer_satisfaction" name="ความพึงพอใจลูกค้า"
+    <menuitem id="menu_iso_customer_satisfaction" name="Customer Satisfaction"
               parent="od19_iso_document_control.menu_iso_management"
               sequence="110"/>
 
-    <menuitem id="menu_iso_csat" name="แบบสอบถามความพึงพอใจ"
+    <menuitem id="menu_iso_csat" name="Satisfaction Questionnaire"
               parent="menu_iso_customer_satisfaction"
               action="action_iso_csat"
               sequence="10"/>
 
-    <menuitem id="menu_iso_csat_period" name="รายงานรายงวด"
+    <menuitem id="menu_iso_csat_period" name="Periodic Report"
               parent="menu_iso_customer_satisfaction"
               action="action_iso_csat_period"
               sequence="20"/>

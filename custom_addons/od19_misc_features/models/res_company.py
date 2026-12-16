@@ -6,17 +6,17 @@ class ResCompany(models.Model):
     _inherit = "res.company"
 
     od19_logo_iso = fields.Binary(
-        string="ISO Logo (โลโก้ ISO)",
+        string="ISO Logo",
         help="ISO certification logo to be displayed on reports and documents.",
         attachment=True,
     )
     od19_email_sales = fields.Char(
-        string="Document E-mail: Sales (อีเมลเอกสารฝ่ายขาย)",
+        string="Document E-mail: Sales",
         default="sales@auto-info.co.th",
         help="E-mail address printed on documents coming from sales (e.g. quotations, sales orders).",
     )
     od19_email_accounts = fields.Char(
-        string="Document E-mail: Accounting (อีเมลเอกสารฝ่ายบัญชี)",
+        string="Document E-mail: Accounting",
         default="accounts@auto-info.co.th",
         help="E-mail address printed on documents coming from purchase, inventory and accounting.",
     )

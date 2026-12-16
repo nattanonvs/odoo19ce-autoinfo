@@ -9,12 +9,12 @@ class StockRequestOrder(models.Model):
 
     od19_issue_type_id = fields.Many2one(
         comodel_name="od19.goods.issue.type",
-        string="ประเภทการเบิก / Issue Type",
+        string="Issue Type",
         tracking=True,
     )
     department_id = fields.Many2one(
         comodel_name="hr.department",
-        string="แผนกที่ขอเบิก / Requesting Department",
+        string="Requesting Department",
         compute="_compute_department_id",
         store=True,
         readonly=False,
@@ -23,7 +23,7 @@ class StockRequestOrder(models.Model):
     )
     od19_employee_id = fields.Many2one(
         comodel_name="hr.employee",
-        string="ผู้ขอเบิก / Requested By (Employee)",
+        string="Requested By (Employee)",
         compute="_compute_od19_employee_id",
         store=True,
         readonly=False,
@@ -31,11 +31,11 @@ class StockRequestOrder(models.Model):
     )
     od19_job_id = fields.Many2one(
         comodel_name="project.project",
-        string="งาน/โครงการ / Job",
+        string="Job",
         tracking=True,
     )
     od19_reason = fields.Text(
-        string="เหตุผลการเบิก / Issue Reason",
+        string="Issue Reason",
         tracking=True,
     )
 

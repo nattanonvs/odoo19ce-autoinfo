@@ -19,7 +19,7 @@ class Od19PaymentWhtLine(models.Model):
 
     payment_id = fields.Many2one(
         comodel_name="account.payment",
-        string="ชำระเงิน / Payment",
+        string="Payment",
         required=True,
         ondelete="cascade",
         index=True,
@@ -38,34 +38,34 @@ class Od19PaymentWhtLine(models.Model):
     )
     tax_id = fields.Many2one(
         comodel_name="account.withholding.tax",
-        string="ประเภทหัก ณ ที่จ่าย / WHT Type",
+        string="WHT Type",
         check_company=True,
     )
     account_id = fields.Many2one(
         comodel_name="account.account",
         related="tax_id.account_id",
-        string="บัญชีหัก ณ ที่จ่าย / WHT Account",
+        string="WHT Account",
         store=True,
         readonly=True,
     )
     income_type = fields.Selection(
         related="tax_id.wht_cert_income_type",
-        string="ประเภทเงินได้ / Type of Income",
+        string="Type of Income",
         store=True,
         readonly=False,
     )
     pay_amount = fields.Monetary(
-        string="ยอดเงินได้ / Income Amount",
+        string="Income Amount",
         currency_field="currency_id",
-        help="ฐานเงินได้ที่นำมาหักภาษี ณ ที่จ่าย.",
+        help="Income base used to compute the withholding tax.",
     )
     wht_amount = fields.Monetary(
-        string="ยอดหัก ณ ที่จ่าย / WHT Amount",
+        string="WHT Amount",
         currency_field="currency_id",
         compute="_compute_wht_amount",
         store=True,
         readonly=False,
-        help="ยอดภาษีหัก ณ ที่จ่าย (แก้ไขได้ — มติ K4/K5).",
+        help="Withholding tax amount (editable — decision K4/K5).",
     )
 
     @api.depends("tax_id", "pay_amount", "currency_id")

@@ -17,28 +17,28 @@ registry.category("web_tour.tours").add("od19_payment_fee_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "account.menu_finance",
-            markup(_t("มาเรียนรู้การบันทึก <b>ค่าธรรมเนียมการจ่าย (Payment Fee)</b> กัน"))
+            markup(_t("Let's learn how to record the <b>Payment Fee</b>."))
         ),
 
         // --- Open a vendor payment ---
         {
             trigger: navSection("Vendors"),
-            content: markup(_t("เปิดเมนู <b>Vendors / ผู้ขาย</b>")),
+            content: markup(_t("Open the <b>Vendors</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             // od19_accounting_payment_voucher_reports renames the core
-            // Vendors ▸ Payments menu to "รายการจ่ายทั้งหมด / All Payments".
-            trigger: navItem("รายการจ่ายทั้งหมด / All Payments"),
-            content: markup(_t("เปิด <b>รายการจ่ายทั้งหมด / All Payments</b>")),
+            // Vendors ▸ Payments menu to "All Payments".
+            trigger: navItem("All Payments"),
+            content: markup(_t("Open <b>All Payments</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         waitForAction("Vendor Payments"),
         {
             trigger: ".o_list_button_add",
-            content: markup(_t("กด <b>New</b> เพื่อสร้างรายการจ่ายใหม่")),
+            content: markup(_t("Click <b>New</b> to create a payment.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -46,36 +46,37 @@ registry.category("web_tour.tours").add("od19_payment_fee_tour", {
         // --- Amount + fee ---
         {
             trigger: ".o_field_widget[name='amount'] input",
-            content: markup(_t("กรอก <b>จำนวนเงิน</b> ที่จ่าย")),
+            content: markup(_t("Enter the <b>Amount</b> to pay.")),
             run: "edit 10000",
         },
         {
             trigger: ".o_field_widget[name='fee_amount'] input",
             content: markup(_t(
-                "ช่อง <b>Payment Fee / ค่าธรรมเนียม</b> ใช้บันทึกค่าธรรมเนียมธนาคาร " +
-                "หรือส่วนต่างที่ถูกหักจากยอดจ่าย"
+                "The <b>Payment Fee</b> field records the bank charge " +
+                "or the difference deducted from the payment amount."
             )),
             run: "edit 100",
         },
         {
             trigger: ".o_field_widget[name='fee_account_id'] input",
             content: markup(_t(
-                "เมื่อกรอกค่าธรรมเนียมแล้ว ต้องเลือก <b>บัญชีค่าธรรมเนียม (Fee Account)</b> " +
-                "ซึ่งเป็นบัญชีประเภทค่าใช้จ่าย — ระบบจะสร้างรายการค่าธรรมเนียมให้อัตโนมัติ"
+                "After entering the fee, select the <b>Fee Account</b> — " +
+                "an expense-type account — and the fee lines are created automatically."
             )),
             run: "click",
         },
         {
             trigger: ".o-autocomplete--dropdown-menu a.dropdown-item:not(.o_loading)",
-            content: markup(_t("เลือกบัญชีค่าใช้จ่ายสำหรับค่าธรรมเนียม")),
+            content: markup(_t("Select the expense account for the fee.")),
             run: "click",
         },
         ...stepUtils.discardForm(),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "Payment Fee tour complete! ตั้งยอดจ่าย → ใส่ <b>ค่าธรรมเนียม</b> → " +
-                "เลือก <b>บัญชีค่าธรรมเนียม</b> แล้วระบบจะแยกค่าธรรมเนียมออกจากยอดเงินต้นให้เอง"
+                "Payment Fee tour complete! Set the payment amount → enter the <b>Fee</b> → " +
+                "select the <b>Fee Account</b>, and the fee is split out of the principal " +
+                "amount automatically."
             )),
             run: "click",
         },

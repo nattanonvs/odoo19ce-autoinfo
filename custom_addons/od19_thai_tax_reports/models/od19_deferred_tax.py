@@ -58,7 +58,7 @@ class Od19DeferredTaxWorksheet(models.Model):
         string="Reporting Date",
         required=True,
         default=fields.Date.context_today,
-        help="วันที่รายงาน (ปกติคือวันสิ้นรอบระยะเวลาบัญชี)",
+        help="Report Date (normally the accounting period end date)",
     )
     state = fields.Selection(
         [("draft", "Draft"), ("posted", "Posted")],
@@ -78,8 +78,7 @@ class Od19DeferredTaxWorksheet(models.Model):
         string="Previous Worksheet",
         domain="[('company_id', '=', company_id), "
         "('state', '=', 'posted'), ('id', '!=', id)]",
-        help="งวดก่อนที่ Post แล้ว ใช้เป็นยอดยกมาเพื่อคำนวณส่วนเคลื่อนไหว "
-        "(เว้นว่างได้หากเป็นงวดแรก)",
+        help="Previous posted period, used as the opening balance to compute movements (leave blank if this is the first period)",
     )
     journal_entry_id = fields.Many2one(
         "account.move",
@@ -94,13 +93,13 @@ class Od19DeferredTaxWorksheet(models.Model):
         string="Opening DTA",
         compute="_compute_totals",
         currency_field="currency_id",
-        help="ยอดสินทรัพย์ภาษีรอตัดบัญชียกมาจากงวดก่อน",
+        help="Deferred tax asset brought forward from the previous period",
     )
     opening_dtl = fields.Monetary(
         string="Opening DTL",
         compute="_compute_totals",
         currency_field="currency_id",
-        help="ยอดหนี้สินภาษีรอตัดบัญชียกมาจากงวดก่อน",
+        help="Deferred tax liability brought forward from the previous period",
     )
     total_dta = fields.Monetary(
         string="Closing DTA",
@@ -118,7 +117,7 @@ class Od19DeferredTaxWorksheet(models.Model):
         string="Net Deferred Tax",
         compute="_compute_totals",
         currency_field="currency_id",
-        help="บวก = สุทธิเป็นสินทรัพย์ (net DTA), ลบ = สุทธิเป็นหนี้สิน (net DTL)",
+        help="Positive = net asset (net DTA), negative = net liability (net DTL)",
     )
     movement_dta = fields.Monetary(
         string="Movement DTA",
@@ -134,7 +133,7 @@ class Od19DeferredTaxWorksheet(models.Model):
         string="Deferred Tax Expense",
         compute="_compute_totals",
         currency_field="currency_id",
-        help="ค่าใช้จ่ายภาษีรอตัดบัญชีของงวด (movement DTL - movement DTA)",
+        help="Deferred tax expense for the period (movement DTL - movement DTA)",
     )
 
     dta_account_id = fields.Many2one(
@@ -211,22 +210,22 @@ class Od19DeferredTaxWorksheet(models.Model):
         """รับรู้ส่วนเคลื่อนไหวของภาษีรอตัดบัญชีเป็นรายการสมุดรายวัน"""
         self.ensure_one()
         if self.state != "draft":
-            raise UserError(self.env._("รายการนี้ถูกบันทึกบัญชีไปแล้ว"))
+            raise UserError(self.env._("This entry has already been posted"))
 
         company = self.company_id
         move, dtl_amount, dta_amount = self._prepare_journal_entry()
         if not move:
             raise UserError(
                 self.env._(
-                    "ยังไม่มีการตั้งค่าบัญชีภาษีเงินได้รอตัดบัญชี "
-                    "(สินทรัพย์/หนี้สิน/ค่าใช้จ่าย) สำหรับบริษัท %s "
-                    "กรุณาตั้งค่าในหน้าตั้งค่าบริษัทก่อน",
+                    "Deferred tax accounts (asset/liability/expense) are not "
+                    "configured for company %s. Please configure them in the "
+                    "company settings first",
                     company.display_name,
                 )
             )
         if not dtl_amount and not dta_amount:
             raise UserError(
-                self.env._("ไม่มีการเปลี่ยนแปลงของภาษีรอตัดบัญชีในงวดนี้")
+                self.env._("There is no change in deferred tax for this period")
             )
 
         move.action_post()
@@ -239,8 +238,8 @@ class Od19DeferredTaxWorksheet(models.Model):
         )
         self.message_post(
             body=self.env._(
-                "บันทึกบัญชีภาษีรอตัดบัญชี (TAS 12) — หนี้สินเพิ่ม/ลด %(dtl)s, "
-                "สินทรัพย์เพิ่ม/ลด %(dta)s",
+                "Deferred tax entry (TAS 12) — liability change %(dtl)s, "
+                "asset change %(dta)s",
                 dtl=dtl_amount,
                 dta=dta_amount,
             )
@@ -265,7 +264,7 @@ class Od19DeferredTaxWorksheet(models.Model):
             if movement_dtl > 0:
                 lines.append(
                     (0, 0, {
-                        "name": self.env._("หนี้สินภาษีเงินได้รอตัดบัญชีเพิ่มขึ้น"),
+                        "name": self.env._("Deferred tax liability increased"),
                         "account_id": dtl_account.id,
                         "credit": movement_dtl,
                     })
@@ -273,7 +272,7 @@ class Od19DeferredTaxWorksheet(models.Model):
             else:
                 lines.append(
                     (0, 0, {
-                        "name": self.env._("หนี้สินภาษีเงินได้รอตัดบัญชีลดลง"),
+                        "name": self.env._("Deferred tax liability decreased"),
                         "account_id": dtl_account.id,
                         "debit": -movement_dtl,
                     })
@@ -283,7 +282,7 @@ class Od19DeferredTaxWorksheet(models.Model):
             if movement_dta > 0:
                 lines.append(
                     (0, 0, {
-                        "name": self.env._("สินทรัพย์ภาษีเงินได้รอตัดบัญชีเพิ่มขึ้น"),
+                        "name": self.env._("Deferred tax asset increased"),
                         "account_id": dta_account.id,
                         "debit": movement_dta,
                     })
@@ -291,7 +290,7 @@ class Od19DeferredTaxWorksheet(models.Model):
             else:
                 lines.append(
                     (0, 0, {
-                        "name": self.env._("สินทรัพย์ภาษีเงินได้รอตัดบัญชีลดลง"),
+                        "name": self.env._("Deferred tax asset decreased"),
                         "account_id": dta_account.id,
                         "credit": -movement_dta,
                     })
@@ -301,7 +300,7 @@ class Od19DeferredTaxWorksheet(models.Model):
         if deferred_expense > 0:
             lines.append(
                 (0, 0, {
-                    "name": self.env._("ค่าใช้จ่ายภาษีเงินได้รอตัดบัญชี"),
+                    "name": self.env._("Deferred tax expense"),
                     "account_id": expense_account.id,
                     "debit": deferred_expense,
                 })
@@ -309,7 +308,7 @@ class Od19DeferredTaxWorksheet(models.Model):
         elif deferred_expense < 0:
             lines.append(
                 (0, 0, {
-                    "name": self.env._("รายได้ภาษีเงินได้รอตัดบัญชี"),
+                    "name": self.env._("Deferred tax income"),
                     "account_id": expense_account.id,
                     "credit": -deferred_expense,
                 })
@@ -377,18 +376,18 @@ class Od19DeferredTaxLine(models.Model):
     carrying_amount = fields.Monetary(
         string="Carrying Amount",
         currency_field="currency_id",
-        help="มูลค่าตามบัญชี (accounting base)",
+        help="Accounting Base",
     )
     tax_base = fields.Monetary(
         string="Tax Base",
         currency_field="currency_id",
-        help="ฐานภาษี (tax base)",
+        help="Tax Base",
     )
     difference = fields.Monetary(
         string="Temporary Difference",
         compute="_compute_difference",
         currency_field="currency_id",
-        help="มูลค่าตามบัญชี - ฐานภาษี",
+        help="Accounting Base - Tax Base",
     )
     difference_type = fields.Selection(
         [
@@ -408,7 +407,7 @@ class Od19DeferredTaxLine(models.Model):
         string="Deferred Tax",
         compute="_compute_deferred_tax",
         currency_field="currency_id",
-        help="ผลต่างชั่วคราว (ค่าสัมบูรณ์) x อัตราภาษี",
+        help="Temporary difference (absolute value) x tax rate",
     )
 
     @api.depends("carrying_amount", "tax_base")

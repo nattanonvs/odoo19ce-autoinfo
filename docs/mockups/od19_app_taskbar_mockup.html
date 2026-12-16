@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>OD19 App Taskbar — Mockup</title>
+<style>
+    :root{
+        --mk-red:#b02a2a; --mk-red2:#7a1b1b;
+        --mk-ink:#1f2430; --mk-line:rgba(0,0,0,.1);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    body{
+        font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif;
+        background:#eef0f4; color:var(--mk-ink);
+        padding-bottom:56px; /* เผื่อที่ให้แถบด้านล่าง (แบบเดียวกับโมดูลจริง) */
+    }
+
+    /* ---------- เปลือกเลียนแบบ Odoo Backend ---------- */
+    .mk_nav{
+        position:sticky; top:0; z-index:30;
+        height:46px; display:flex; align-items:center; gap:10px;
+        padding:0 14px; background:#fff; border-bottom:1px solid var(--mk-line);
+    }
+    .mk_nav_app{display:flex; align-items:center; gap:8px; font-weight:600}
+    .mk_nav_app .mk_ico{width:22px;height:22px;border-radius:6px;display:block;object-fit:contain}
+    .mk_nav_spacer{flex:1 1 auto}
+    .mk_nav_sys{display:flex; gap:14px; color:#7b8494; font-size:15px}
+    .mk_brand{
+        position:absolute; right:14px; top:6px;
+        font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+        color:#9aa2b1; border:1px dashed #c7ccd6; border-radius:999px;
+        padding:2px 10px; background:#f8f9fb;
+    }
+
+    .mk_home{padding:26px 22px 40px; max-width:1100px; margin:0 auto}
+    .mk_home h1{font-size:20px; margin:0 0 4px}
+    .mk_home .mk_sub{margin:0 0 20px; color:#7b8494; font-size:13px}
+    .mk_cards{
+        display:grid; gap:14px;
+        grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    }
+    .mk_card{
+        display:flex; flex-direction:column; align-items:center; gap:10px;
+        padding:18px 12px; background:#fff; border:1px solid var(--mk-line);
+        border-radius:14px; text-align:center; cursor:pointer;
+        transition:box-shadow .15s ease, transform .15s ease, border-color .15s ease;
+    }
+    .mk_card:hover{transform:translateY(-2px); box-shadow:0 10px 26px rgba(0,0,0,.1); border-color:rgba(176,42,42,.4)}
+    .mk_card .mk_ico{width:56px;height:56px;border-radius:14px;object-fit:contain}
+    .mk_card span{font-size:13px;font-weight:500}
+
+    .mk_hint{
+        margin-top:22px; padding:12px 14px; border-radius:12px;
+        background:#fff8f0; border:1px solid #f2d9b8; color:#7a5320; font-size:13px;
+    }
+
+    /* ================= ด้านล่าง = CSS ยกจากโมดูล od19_app_taskbar ================= */
+    .o_od19_taskbar_root{
+        position:fixed; left:0; right:0; bottom:0; z-index:1040;
+        pointer-events:none; font-size:13px; line-height:1.2;
+    }
+    .o_od19_tb{
+        pointer-events:auto; display:flex; align-items:center; gap:4px;
+        height:44px; max-width:calc(100vw - 24px); margin:0 auto 8px; padding:0 8px;
+        border-radius:16px; border:1px solid rgba(255,255,255,.1);
+        background:linear-gradient(180deg,rgba(34,37,44,.95) 0%,rgba(19,21,26,.97) 100%);
+        box-shadow:0 14px 40px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08);
+        backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); overflow:hidden;
+    }
+    .o_od19_tb_sep{flex:0 0 1px; align-self:stretch; margin:8px 4px; background:rgba(255,255,255,.12)}
+    .o_od19_tb_btn{
+        flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+        width:34px; height:34px; padding:0; border:0; border-radius:10px;
+        color:#e8eaee; background:transparent; cursor:pointer;
+        transition:background-color .12s ease,color .12s ease;
+    }
+    .o_od19_tb_btn:hover{background:rgba(255,255,255,.12)}
+    .o_od19_tb_apps{display:flex; align-items:center; gap:4px; min-width:0; overflow-x:auto; scrollbar-width:none}
+    .o_od19_tb_apps::-webkit-scrollbar{display:none}
+    .o_od19_tb_app{
+        position:relative; flex:0 0 auto; width:38px; height:38px; padding:3px;
+        border:0; border-radius:11px; background:transparent; cursor:pointer;
+        transition:background-color .12s ease, transform .12s ease;
+    }
+    .o_od19_tb_app:hover{background:rgba(255,255,255,.14); transform:translateY(-2px)}
+    .o_od19_tb_app--active{background:rgba(255,255,255,.18)}
+    .o_od19_tb_app--active::after{
+        content:""; position:absolute; left:50%; bottom:1px; width:16px; height:3px;
+        border-radius:2px; transform:translateX(-50%); background:#fff;
+    }
+    .o_od19_tb_icon{width:100%; height:100%; object-fit:contain; border-radius:8px; display:block}
+    .o_od19_tb_tip{
+        position:absolute; left:50%; bottom:calc(100% + 8px); transform:translateX(-50%);
+        padding:4px 8px; border-radius:6px; background:rgba(17,19,24,.96); color:#f3f5f8;
+        font-size:12px; white-space:nowrap; opacity:0; visibility:hidden;
+        transition:opacity .12s ease; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.35);
+    }
+    .o_od19_tb_app:hover .o_od19_tb_tip{opacity:1; visibility:visible}
+    .o_od19_tb_hint{padding:0 10px; color:#aeb5c0; font-size:12px; white-space:nowrap}
+
+    .o_od19_tb_show{
+        pointer-events:auto; position:absolute; right:14px; bottom:14px;
+        width:42px; height:42px; display:inline-flex; align-items:center; justify-content:center;
+        border:1px solid rgba(255,255,255,.14); border-radius:12px; color:#fff;
+        background:linear-gradient(180deg,#b02a2a 0%,#7a1b1b 100%);
+        box-shadow:0 10px 26px rgba(0,0,0,.4); cursor:pointer; transition:transform .12s ease;
+    }
+    .o_od19_tb_show:hover{transform:translateY(-2px)}
+
+    .o_od19_tb_backdrop{position:fixed; inset:0; z-index:0; background:rgba(15,18,25,.28)}
+    .o_od19_tb_picker{
+        pointer-events:auto; position:fixed; left:50%; bottom:60px; z-index:3;
+        transform:translateX(-50%); width:min(880px,calc(100vw - 40px));
+        max-height:min(620px,74vh); display:flex; flex-direction:column; overflow:hidden;
+        border:1px solid var(--mk-line); border-radius:16px; background:#fff; color:var(--mk-ink);
+        box-shadow:0 24px 60px rgba(0,0,0,.38);
+    }
+    .o_od19_tb_picker_head{
+        flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px;
+        padding:14px 16px; border-bottom:1px solid rgba(0,0,0,.08); background:#f7f8fa;
+    }
+    .o_od19_tb_picker_title{font-size:15px; font-weight:600}
+    .o_od19_tb_search{
+        flex:1 1 auto; max-width:300px; height:34px; padding:0 12px;
+        border:1px solid rgba(0,0,0,.15); border-radius:9px; font-size:13px; color:var(--mk-ink); background:#fff;
+    }
+    .o_od19_tb_search:focus{outline:none; border-color:var(--mk-red); box-shadow:0 0 0 3px rgba(176,42,42,.14)}
+    .o_od19_tb_grid{
+        flex:1 1 auto; overflow-y:auto; display:grid;
+        grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px; padding:14px 16px 18px;
+    }
+    .o_od19_tb_tile{
+        position:relative; display:flex; border:1px solid rgba(0,0,0,.09);
+        border-radius:12px; background:#fff; overflow:hidden;
+        transition:border-color .12s ease, box-shadow .12s ease;
+    }
+    .o_od19_tb_tile:hover{border-color:rgba(176,42,42,.5); box-shadow:0 6px 18px rgba(0,0,0,.09)}
+    .o_od19_tb_tile--pinned{border-color:rgba(176,42,42,.55); background:#fdf5f5}
+    .o_od19_tb_tile_open{
+        flex:1 1 auto; display:flex; align-items:center; gap:10px; min-width:0;
+        padding:10px 34px 10px 10px; border:0; background:transparent; cursor:pointer; text-align:left;
+    }
+    .o_od19_tb_tile_icon{flex:0 0 auto; width:30px; height:30px; border-radius:7px; object-fit:contain}
+    .o_od19_tb_tile_label{min-width:0; font-size:13px; font-weight:500; color:var(--mk-ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+    .o_od19_tb_pin{
+        position:absolute; top:6px; right:6px; width:24px; height:24px;
+        display:inline-flex; align-items:center; justify-content:center; padding:0;
+        border:0; border-radius:7px; background:transparent; cursor:pointer; transition:background-color .12s ease;
+    }
+    .o_od19_tb_pin:hover{background:rgba(0,0,0,.08)}
+    .o_od19__pinned{color:var(--mk-red)}
+    .o_od19__unpinned{color:#b6bcc6; transform:rotate(45deg)}
+    .o_od19_tb_noresult{grid-column:1/-1; padding:30px 0; text-align:center; color:#8a93a2; font-size:13px}
+
+    @media (max-width:767px){
+        .o_od19_tb{height:42px; border-radius:12px; max-width:calc(100vw - 12px)}
+        .o_od19_tb_hint{display:none}
+        body{padding-bottom:54px}
+        .o_od19_tb_picker{width:calc(100vw - 16px); bottom:56px}
+    }
+</style>
+</head>
+<body>
+
+<header class="mk_nav">
+    <div class="mk_nav_app">
+        <span id="mkNavIcon"></span>
+        <span id="mkNavName">หน้าแรก</span>
+    </div>
+    <span class="mk_nav_spacer"></span>
+    <div class="mk_nav_sys">&#128276; &#128172; &#128100;</div>
+    <span class="mk_brand">mockup · ไอคอนจริง · ครบ 39 แอป</span>
+</header>
+
+<main class="mk_home">
+    <h1>หน้าแรก</h1>
+    <p class="mk_sub">แถบไอคอนด้านล่างคือแถบแอปแบบ Taskbar — ผู้ใช้เลือกเองว่าจะปักหมุดแอปใด (รวมแอปทั้งหมด 39 รายการ ไอคอนดึงจากไฟล์จริงของแต่ละแอป)</p>
+    <div class="mk_cards" id="mkCards"></div>
+    <div class="mk_hint">
+        <b>ลองเล่นได้:</b> กดปุ่ม <b>กริด (ซ้ายสุดของแถบ)</b> เพื่อเปิดหน้าต่าง “แอปทั้งหมด” &middot;
+        กดไอคอน <b>หมุด &#128204;</b> ที่มุมขวาบนของแต่ละการ์ดเพื่อปัก/ถอดหมุด &middot;
+        <b>คลิกซ้าย</b> ไอคอนบนแถบเพื่อเปิดแอป &middot; <b>คลิกขวา</b> ที่ไอคอนบนแถบเพื่อถอดหมุด &middot;
+        ปุ่ม <b>&#8964; (ขวาสุด)</b> ซ่อนแถบ
+    </div>
+</main>
+
+<!-- ==================== Taskbar ==================== -->
+<div class="o_od19_taskbar_root">
+    <button type="button" class="o_od19_tb_show" id="mkShow" title="แสดงแถบแอป" hidden>&#9638;</button>
+
+    <div class="o_od19_tb" id="mkBar">
+        <button type="button" class="o_od19_tb_btn" id="mkAllApps" title="แอปทั้งหมด">&#9638;</button>
+        <span class="o_od19_tb_sep"></span>
+        <div class="o_od19_tb_apps" id="mkPinned"></div>
+        <span class="o_od19_tb_sep"></span>
+        <button type="button" class="o_od19_tb_btn" id="mkHide" title="ซ่อนแถบแอป">&#8964;</button>
+    </div>
+
+    <div class="o_od19_tb_backdrop" id="mkBackdrop" hidden></div>
+
+    <div class="o_od19_tb_picker" id="mkPicker">
+        <div class="o_od19_tb_picker_head">
+            <span class="o_od19_tb_picker_title">แอปทั้งหมด</span>
+            <input type="text" class="o_od19_tb_search" id="mkSearch" placeholder="ค้นหาแอป..."/>
+        </div>
+        <div class="o_od19_tb_grid" id="mkGrid"></div>
+    </div>
+</div>
+
+<script>
+(function () {
+    // ---------- ไอคอน: ใช้ไฟล์จริงของแต่ละแอป (relative path จากรากโปรเจกต์) ----------
+    function icon(app, cls) {
+        return '<img class="' + (cls || "mk_ico") + '" src="' + app.icon + '" alt="' + app.name + '">';
+    }
+
+    // ---------- แอปทั้งหมด 39 รายการ = root menu จริงทุกตัวของ DB odoo19_pdev ----------
+    // ไอคอนแต่ละตัวชี้ไปยัง "ไฟล์ไอคอนจริง" ที่แอปนั้นใช้งาน (ตาม web_icon ของเมนูใน DB)
+    const APPS = [
+        // ============ แอป OD19 (custom) ============
+        { id: 1,  name: "ศูนย์เอกสาร",        icon: "custom_addons/od19_document_hub/static/description/icon.svg" },
+        { id: 2,  name: "ผู้ช่วย AI",         icon: "custom_addons/od19_ai_assistant/static/description/icon.svg" },
+        { id: 3,  name: "Service Center",    icon: "custom_addons/od19_sc_core/static/description/icon.svg" },
+        { id: 4,  name: "TA Asset Register", icon: "custom_addons/od19_ta_asset/static/description/icon.svg" },
+        { id: 5,  name: "Signing",           icon: "custom_addons/od19_document_sign/static/description/icon.svg" },
+        { id: 6,  name: "ISO Management",    icon: "custom_addons/od19_iso_document_control/static/description/icon.svg" },
+        { id: 7,  name: "ประกาศ",             icon: "custom_addons/od19_announcement/static/description/icon.svg" },
+        { id: 8,  name: "คำขอเปิดบิล",         icon: "custom_addons/od19_billing_request/static/description/icon.svg" },
+        { id: 9,  name: "User Guide",        icon: "custom_addons/od19_user_guide_tours/static/description/icon.svg" },
+        { id: 10, name: "คำขอซื้อ",            icon: "custom_addons/od19_purchase_request_extend/static/description/icon.png" },
+        { id: 11, name: "System Health",     icon: "addons/web/static/img/default_icon_app.png" },
+
+        // ============ แอปมาตรฐาน Odoo ============
+        { id: 12, name: "แชท",                icon: "addons/mail/static/description/icon.png" },
+        { id: 13, name: "CRM",               icon: "addons/crm/static/description/icon.png" },
+        { id: 14, name: "การขาย",              icon: "addons/sale_management/static/description/icon.png" },
+        { id: 15, name: "การบัญชี",             icon: "addons/account/static/description/icon.png" },
+        { id: 16, name: "คลังสินค้า",           icon: "addons/stock/static/description/icon.png" },
+        { id: 17, name: "สั่งซื้อ",              icon: "addons/purchase/static/description/icon.png" },
+        { id: 18, name: "โปรเจกต์",             icon: "addons/project/static/description/icon.png" },
+        { id: 19, name: "To-do",             icon: "addons/project_todo/static/description/icon.png" },
+        { id: 20, name: "การขนส่ง",            icon: "addons/fleet/static/description/icon.png" },
+        { id: 21, name: "พนักงาน",             icon: "addons/hr/static/description/icon.png" },
+        { id: 22, name: "รายจ่าย",              icon: "addons/hr_expense/static/description/icon.png" },
+        { id: 23, name: "ซ่อมแซม",             icon: "addons/repair/static/description/icon.png" },
+        { id: 24, name: "Helpdesk",          icon: "third_party/oca/helpdesk/helpdesk_mgmt/static/description/icon.png" },
+        { id: 25, name: "การลา",               icon: "addons/hr_holidays/static/description/icon.png" },
+        { id: 26, name: "การลงเวลางาน",        icon: "addons/hr_attendance/static/description/icon.png" },
+        { id: 27, name: "การรับสมัคร",          icon: "addons/hr_recruitment/static/description/icon.png" },
+        { id: 28, name: "ใบบันทึกเวลา",         icon: "addons/hr_timesheet/static/description/icon_timesheet.png" },
+        { id: 29, name: "ปฏิทิน",              icon: "addons/calendar/static/description/icon.png" },
+        { id: 30, name: "การติดต่อ",            icon: "addons/contacts/static/description/icon.png" },
+        { id: 31, name: "ความรู้",              icon: "third_party/oca/knowledge/document_knowledge/static/description/icon.png" },
+        { id: 32, name: "แดชบอร์ด",            icon: "addons/spreadsheet_dashboard/static/description/icon.png" },
+        { id: 33, name: "ซ่อมบำรุง",            icon: "addons/maintenance/static/description/icon.png" },
+        { id: 34, name: "เว็บไซต์",              icon: "addons/website/static/description/icon.png" },
+        { id: 35, name: "ตัวติดตามลิงก์",        icon: "addons/utm/static/description/icon.png" },
+        { id: 36, name: "Stock Requests",    icon: "third_party/oca/stock-logistics-request/stock_request/static/description/icon.png" },
+        { id: 37, name: "ทดสอบ",              icon: "odoo/addons/base/static/description/exception.png" },
+        { id: 38, name: "แอป",                icon: "odoo/addons/base/static/description/modules.png" },
+        { id: 39, name: "การตั้งค่า",            icon: "odoo/addons/base/static/description/settings.png" }
+    ];
+
+    const state = {
+        pinned: [1, 2, 3, 4],   // ค่าเริ่มต้น: ศูนย์เอกสาร, ผู้ช่วย AI, Service Center, TA Asset Register
+        current: 1,
+        hidden: false,
+        open: true,             // เปิดหน้าต่างเลือกแอปไว้ให้เห็นตั้งแต่แรก
+        search: ""
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const byId = (id) => APPS.find((a) => a.id === id);
+
+    const elCards = $("mkCards");
+    const elPinned = $("mkPinned");
+    const elGrid = $("mkGrid");
+    const elPicker = $("mkPicker");
+    const elBackdrop = $("mkBackdrop");
+    const elBar = $("mkBar");
+    const elShow = $("mkShow");
+    const elNavIcon = $("mkNavIcon");
+    const elNavName = $("mkNavName");
+
+    function renderNav() {
+        const app = byId(state.current);
+        elNavIcon.innerHTML = app ? icon(app, "mk_ico") : "";
+        elNavName.textContent = app ? app.name : "หน้าแรก";
+    }
+
+    function renderCards() {
+        elCards.innerHTML = APPS.map((a) =>
+            '<div class="mk_card" data-open="' + a.id + '">' + icon(a, "mk_ico")
+            + '<span>' + a.name + '</span></div>'
+        ).join("");
+    }
+
+    function renderBar() {
+        elPinned.innerHTML = state.pinned.map((id) => {
+            const a = byId(id);
+            if (!a) return "";
+            const active = id === state.current ? " o_od19_tb_app--active" : "";
+            return '<button type="button" class="o_od19_tb_app' + active + '" data-pin="' + id + '" title="' + a.name + '">'
+                + icon(a, "o_od19_tb_icon")
+                + '<span class="o_od19_tb_tip">' + a.name + '</span></button>';
+        }).join("") || '<span class="o_od19_tb_hint">คลิกปุ่มซ้ายเพื่อเลือกแอปที่จะปักหมุดไว้บนแถบ</span>';
+    }
+
+    function renderPicker() {
+        const q = state.search.trim().toLowerCase();
+        const list = APPS.filter((a) => !q || a.name.toLowerCase().includes(q));
+        elGrid.innerHTML = list.length
+            ? list.map((a) => {
+                const pinned = state.pinned.includes(a.id);
+                return '<div class="o_od19_tb_tile' + (pinned ? " o_od19_tb_tile--pinned" : "") + '">'
+                    + '<button type="button" class="o_od19_tb_tile_open" data-open="' + a.id + '">'
+                    + icon(a, "o_od19_tb_tile_icon")
+                    + '<span class="o_od19_tb_tile_label">' + a.name + '</span></button>'
+                    + '<button type="button" class="o_od19_tb_pin" data-pin="' + a.id + '" title="' + (pinned ? "ถอดหมุด" : "ปักหมุดขึ้นแถบ") + '">'
+                    + '<span class="' + (pinned ? "o_od19__pinned" : "o_od19__unpinned") + '" style="font-size:15px">&#128204;</span></button>'
+                    + '</div>';
+            }).join("")
+            : '<div class="o_od19_tb_noresult">ไม่พบแอปที่ตรงกับคำค้น</div>';
+    }
+
+    function renderVisibility() {
+        elBar.hidden = state.hidden;
+        elShow.hidden = !state.hidden;
+        document.body.style.paddingBottom = state.hidden ? "0px" : "56px";
+        elPicker.hidden = !state.open;
+        elBackdrop.hidden = !state.open;
+    }
+
+    function renderAll() {
+        renderNav(); renderBar(); renderPicker(); renderVisibility();
+    }
+
+    // ---------- actions ----------
+    function openApp(id) {
+        state.current = id;
+        state.open = false;
+        renderAll();
+    }
+    function togglePin(id) {
+        const i = state.pinned.indexOf(id);
+        if (i === -1) state.pinned.push(id); else state.pinned.splice(i, 1);
+        renderAll();
+    }
+    function toggleAllApps() {
+        state.open = !state.open;
+        if (!state.open) { state.search = ""; $("mkSearch").value = ""; }
+        renderAll();
+    }
+    function toggleHidden() {
+        state.hidden = !state.hidden;
+        renderAll();
+    }
+
+    // ---------- events (แบบ event delegation) ----------
+    document.addEventListener("click", (ev) => {
+        const openTarget = ev.target.closest("[data-open]");
+        const pinTarget = ev.target.closest("[data-pin]");
+        if (pinTarget) {
+            ev.stopPropagation();
+            togglePin(Number(pinTarget.dataset.pin));
+            return;
+        }
+        if (openTarget) {
+            ev.stopPropagation();
+            openApp(Number(openTarget.dataset.open));
+            return;
+        }
+    });
+    // คลิกขวาที่ไอคอนบนแถบ = ถอดหมุด
+    elPinned.addEventListener("contextmenu", (ev) => {
+        const app = ev.target.closest("[data-pin]");
+        if (!app) return;
+        ev.preventDefault();
+        togglePin(Number(app.dataset.pin));
+    });
+    $("mkAllApps").addEventListener("click", toggleAllApps);
+    $("mkHide").addEventListener("click", toggleHidden);
+    $("mkShow").addEventListener("click", toggleHidden);
+    elBackdrop.addEventListener("click", toggleAllApps);
+    elPicker.addEventListener("click", (ev) => ev.stopPropagation());
+    $("mkSearch").addEventListener("input", (ev) => { state.search = ev.target.value; renderPicker(); });
+
+    renderCards();
+    renderAll();
+})();
+</script>
+</body>
+</html>

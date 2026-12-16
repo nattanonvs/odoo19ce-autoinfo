@@ -10,7 +10,7 @@
     </record>
 
     <menuitem id="menu_od19_iso_dar_summary"
-              name="รายงานสรุป DAR"
+              name="DAR Summary Report"
               parent="od19_iso_document_control.menu_iso_document_control"
               action="action_od19_iso_dar_summary"
               sequence="40"/>

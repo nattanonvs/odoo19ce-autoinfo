@@ -46,20 +46,20 @@ class Od19AccountWhtClearWizard(models.TransientModel):
 
     _name = "od19.account.wht.clear.wizard"
     _inherit = ["od19.clear.wizard.mixin"]
-    _description = "WHT Clearing (ภาษีหัก ณ ที่จ่าย)"
+    _description = "WHT Clearing"
 
     wht_account_ids = fields.Many2many(
         comodel_name="account.account",
         relation="od19_wht_clear_account_rel",
         column1="wizard_id",
         column2="account_id",
-        string="WHT Payable (ภาษีหัก ณ ที่จ่ายค้างจ่าย)",
+        string="WHT Payable",
         domain="[('reconcile', '=', True), ('company_ids', 'in', company_id)]",
         default=lambda self: self.env.company.od19_wht_payable_account_ids.ids,
     )
     settlement_account_id = fields.Many2one(
         comodel_name="account.account",
-        string="WHT to Remit (ภาษีหัก ณ ที่จ่ายนำส่ง)",
+        string="WHT to Remit",
         domain="[('account_type', 'in', ('liability_current', 'liability_payable')),"
         " ('company_ids', 'in', company_id)]",
         default=lambda self: self.env.company.od19_wht_settlement_account_id.id,
@@ -67,8 +67,8 @@ class Od19AccountWhtClearWizard(models.TransientModel):
     od19_post_settlement = fields.Boolean(
         string="Create Settlement Entry",
         default=True,
-        help="เปิดเพื่อตั้งรายการปิดงวดโอนยอดภาษีหัก ณ ที่จ่ายไปบัญชีนำส่ง "
-        "ปิดเพื่อกระทบยอด (reconcile) เท่านั้น",
+        help="Enable to post a settlement entry that transfers the withholding "
+        "tax payable to the remit account. Disable to reconcile only.",
     )
     wht_balance = fields.Monetary(
         string="WHT Payable Balance",
@@ -98,7 +98,7 @@ class Od19AccountWhtClearWizard(models.TransientModel):
         self.ensure_one()
         if not self.od19_post_settlement:
             return False
-        reference = self.env._("WHT Clearing (ภาษีหัก ณ ที่จ่าย)")
+        reference = self.env._("WHT Clearing")
         line_commands = []
         total = 0.0
         for account in self.wht_account_ids:
@@ -119,8 +119,8 @@ class Od19AccountWhtClearWizard(models.TransientModel):
         if not self.settlement_account_id:
             raise UserError(
                 self.env._(
-                    "กรุณาเลือกบัญชีภาษีหัก ณ ที่จ่ายนำส่ง (WHT to Remit) "
-                    "ก่อนล้างยอด"
+                    "Please select a WHT to Remit account before "
+                    "clearing the balance."
                 )
             )
         line_commands.append(

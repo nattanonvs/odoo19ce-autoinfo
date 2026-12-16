@@ -1,0 +1,386 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_thai_tax_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/account_move.py:0
+msgid ""
+"Cannot issue the full tax invoice %(name)s because items required by Section "
+"86/4 are missing:\n"
+"- %(items)s"
+msgstr ""
+"ไม่สามารถออกใบกำกับภาษีเต็มรูป %(name)s ได้ เนื่องจากขาดรายการตามมาตรา 86/4:\n"
+"- %(items)s"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "This entry has already been posted"
+msgstr "รายการนี้ถูกบันทึกบัญชีไปแล้ว"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid ""
+"Deferred tax accounts (asset/liability/expense) are not configured for "
+"company %s. Please configure them in the company settings first"
+msgstr ""
+"ยังไม่มีการตั้งค่าบัญชีภาษีเงินได้รอตัดบัญชี (สินทรัพย์/หนี้สิน/ค่าใช้จ่าย) "
+"สำหรับบริษัท %s กรุณาตั้งค่าในหน้าตั้งค่าบริษัทก่อน"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "There is no change in deferred tax for this period"
+msgstr "ไม่มีการเปลี่ยนแปลงของภาษีรอตัดบัญชีในงวดนี้"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid ""
+"Deferred tax entry (TAS 12) — liability change %(dtl)s, asset change %(dta)s"
+msgstr ""
+"บันทึกบัญชีภาษีรอตัดบัญชี (TAS 12) — หนี้สินเพิ่ม/ลด %(dtl)s, สินทรัพย์เพิ่ม/ลด "
+"%(dta)s"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Deferred tax liability increased"
+msgstr "หนี้สินภาษีเงินได้รอตัดบัญชีเพิ่มขึ้น"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Deferred tax liability decreased"
+msgstr "หนี้สินภาษีเงินได้รอตัดบัญชีลดลง"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Deferred tax asset increased"
+msgstr "สินทรัพย์ภาษีเงินได้รอตัดบัญชีเพิ่มขึ้น"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Deferred tax asset decreased"
+msgstr "สินทรัพย์ภาษีเงินได้รอตัดบัญชีลดลง"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Deferred tax expense"
+msgstr "ค่าใช้จ่ายภาษีเงินได้รอตัดบัญชี"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Deferred tax income"
+msgstr "รายได้ภาษีเงินได้รอตัดบัญชี"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_ewht_submission.py:0
+msgid ""
+"This submission has already been acknowledged by the bank and cannot be "
+"resubmitted"
+msgstr "รายการนำส่งนี้ธนาคารตอบรับแล้ว ไม่สามารถนำส่งซ้ำได้"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_ewht_submission.py:0
+msgid "Please select the withholding tax entries to submit first"
+msgstr "กรุณาเลือกรายการหัก ณ ที่จ่ายที่ต้องการนำส่งก่อน"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_ewht_submission.py:0
+msgid ""
+"Submitted %(count)s withholding tax entries via %(channel)s — result: "
+"%(state)s"
+msgstr ""
+"นำส่งรายการหัก ณ ที่จ่าย %(count)s รายการผ่านช่องทาง %(channel)s — ผลลัพธ์: "
+"%(state)s"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/account_move_line.py:0
+msgid "VAT Deductible"
+msgstr "ภาษีซื้อหักได้"
+
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Account used to record deferred income tax assets (TAS 12)"
+msgstr "บัญชีที่ใช้บันทึกสินทรัพย์ภาษีเงินได้รอตัดบัญชี"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Account used to record deferred income tax expense/income (TAS 12)"
+msgstr "บัญชีที่ใช้บันทึกค่าใช้จ่าย/รายได้ภาษีเงินได้รอตัดบัญชี"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Account used to record deferred income tax liabilities (TAS 12)"
+msgstr "บัญชีที่ใช้บันทึกหนี้สินภาษีเงินได้รอตัดบัญชี"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Accounting Base"
+msgstr "มูลค่าตามบัญชี"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Accounting Base - Tax Base"
+msgstr "มูลค่าตามบัญชี - ฐานภาษี"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Base URL of the bank's e-Withholding Tax service"
+msgstr "Base URL ของบริการ e-Withholding Tax ของธนาคาร"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Base Unit (THB)"
+msgstr "หน่วยฐาน (บาท)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/od19_stamp_duty_views.xml:0
+msgid "Company"
+msgstr "บริษัท"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/res_config_settings_views.xml:0
+msgid "Corporate income tax rate used to calculate deferred income tax (default 20%)"
+msgstr "อัตราภาษีเงินได้นิติบุคคลที่ใช้คำนวณภาษีเงินได้รอตัดบัญชี (ค่าเริ่มต้น 20%)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Corporate income tax rate used to calculate deferred tax (default 20%)"
+msgstr "อัตราภาษีเงินได้นิติบุคคลที่ใช้คำนวณภาษีรอตัดบัญชี (ค่าเริ่มต้น 20%)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Counterparty"
+msgstr "คู่สัญญา"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Counterparty Related to the Instrument"
+msgstr "คู่สัญญาที่เกี่ยวข้องกับตราสาร"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Deferred Income Tax Rate (%)"
+msgstr "อัตราภาษีเงินได้รอตัดบัญชี (%)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/menus.xml:0
+msgid "Deferred Tax (TAS 12)"
+msgstr "Deferred Tax (TAS 12 — ภาษีเงินได้รอตัดบัญชี)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Deferred Tax Asset Account (DTA)"
+msgstr "บัญชีสินทรัพย์ภาษีเงินได้รอตัดบัญชี"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Deferred Tax Expense Account"
+msgstr "บัญชีค่าใช้จ่ายภาษีเงินได้รอตัดบัญชี"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Deferred Tax Liability Account (DTL)"
+msgstr "บัญชีหนี้สินภาษีเงินได้รอตัดบัญชี"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Deferred tax asset brought forward from the previous period"
+msgstr "ยอดสินทรัพย์ภาษีรอตัดบัญชียกมาจากงวดก่อน"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Deferred tax expense for the period (movement DTL - movement DTA)"
+msgstr "ค่าใช้จ่ายภาษีรอตัดบัญชีของงวด"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Deferred tax journal"
+msgstr "สมุดรายวันภาษีเงินได้รอตัดบัญชี"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Deferred tax liability brought forward from the previous period"
+msgstr "ยอดหนี้สินภาษีรอตัดบัญชียกมาจากงวดก่อน"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/res_config_settings_views.xml:0
+msgid "Define the accounts and journal for recording deferred tax entries"
+msgstr "กำหนดบัญชีและสมุดรายวันสำหรับบันทึกรายการภาษีเงินได้รอตัดบัญชี"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/od19_stamp_duty_views.xml:0
+msgid "Draft"
+msgstr "ร่าง"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/od19_stamp_duty_views.xml:0
+msgid "Duty Calculation"
+msgstr "การคำนวณอากร"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Duty Payable (THB)"
+msgstr "อากรที่ต้องชำระ (บาท)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Duty Rate (THB)"
+msgstr "อัตราอากร (บาท)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Duty cap per instrument (0 = unlimited)"
+msgstr "เพดานอากรต่อตราสาร 1 ฉบับ (0 = ไม่จำกัด)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/res_config_settings_views.xml:0
+msgid "File withholding tax electronically through the bank, which relays it to the Revenue Department."
+msgstr "File withholding tax (ภาษีหัก ณ ที่จ่าย) electronically through the bank, which relays it to the Revenue Department."
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Instrument Date"
+msgstr "วันที่ตราสาร"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Instrument Number"
+msgstr "เลขที่ตราสาร"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Instrument Type"
+msgstr "ลักษณะแห่งตราสาร"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Instrument Type No. per Stamp Duty Rate Table (1-28)"
+msgstr "ลำดับลักษณะแห่งตราสารตามบัญชีอัตราอากรแสตมป์ (1-28)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Instrument Value (THB)"
+msgstr "มูลค่าแห่งตราสาร (บาท)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Instrument type name per the stamp duty rate table"
+msgstr "ชื่อประเภทตราสารตามบัญชีอัตราอากรแสตมป์"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Item No."
+msgstr "ลักษณะที่"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Journal used to record deferred income tax entries (leave blank; the system uses the first general journal)"
+msgstr "สมุดรายวันสำหรับบันทึกรายการภาษีเงินได้รอตัดบัญชี (เว้นว่างได้ ระบบจะใช้สมุดรายวันทั่วไปลำดับแรก)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Line Number"
+msgstr "เลขที่รายการ"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Maximum Duty (THB)"
+msgstr "อากรสูงสุด (บาท)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Memo"
+msgstr "บันทึกช่วยจำ"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Mock responds within the system and is the default until the bank's API contract is available; Live sends data to the real endpoint"
+msgstr "Mock ตอบกลับภายในระบบและเป็นค่าเริ่มต้น จนกว่าจะได้ API contract ของธนาคาร ส่วน Live จะส่งข้อมูลไปยัง endpoint จริง"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/menus.xml:0
+msgid "NPAE Financial Statement"
+msgstr "NPAE Financial Statement (งบการเงินตามแบบ NPAE)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Note"
+msgstr "หมายเหตุ"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Positive = net asset (net DTA), negative = net liability (net DTL)"
+msgstr "บวก = สุทธิเป็นสินทรัพย์ (net DTA), ลบ = สุทธิเป็นหนี้สิน (net DTL)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Previous posted period, used as the opening balance to compute movements (leave blank if this is the first period)"
+msgstr "งวดก่อนที่ Post แล้ว ใช้เป็นยอดยกมาเพื่อคำนวณส่วนเคลื่อนไหว (เว้นว่างได้หากเป็นงวดแรก)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Rate Format"
+msgstr "รูปแบบอัตรา"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Reference value used to compute duty (rent/service fee/loan amount)"
+msgstr "มูลค่าที่ใช้อ้างอิงในการคำนวณอากร (ค่าเช่า/สินจ้าง/ยอดเงินกู้)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Remit e-Withholding Tax via the bank for this company"
+msgstr "นำส่งภาษีหัก ณ ที่จ่ายอิเล็กทรอนิกส์ผ่านธนาคาร สำหรับบริษัทนี้"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Report Date (normally the accounting period end date)"
+msgstr "วันที่รายงาน (ปกติคือวันสิ้นรอบระยะเวลาบัญชี)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/od19_stamp_duty_views.xml:0
+msgid "Reset to Draft"
+msgstr "กลับเป็นร่าง"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Service Provider ID issued by the bank to this company"
+msgstr "รหัสผู้ให้บริการ (Service Provider ID) ที่ธนาคารออกให้กับบริษัทนี้"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/menus.xml:0
+msgid "Stamp Duty"
+msgstr "Stamp Duty (อากรแสตมป์)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/od19_stamp_duty_views.xml:0
+msgid "Stamp Duty Closed"
+msgstr "ปิดอากรแล้ว"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/od19_stamp_duty_views.xml:0
+msgid "Stamp Duty Line"
+msgstr "รายการอากรแสตมป์"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/od19_stamp_duty_views.xml:0
+msgid "Stamp Duty Rate Table"
+msgstr "บัญชีอัตราอากรแสตมป์"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/menus.xml:0
+msgid "Stamp Duty Rates"
+msgstr "Stamp Duty Rates (บัญชีอัตราอากรแสตมป์)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/menus.xml:0
+msgid "Stamp Duty Register"
+msgstr "Stamp Duty Register (ทะเบียนอากรแสตมป์)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/menus.xml:0
+msgid "Stamp Duty Report"
+msgstr "Stamp Duty Report (รายงานทะเบียนอากรแสตมป์)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Stamp duty per base unit, or a fixed duty per instrument"
+msgstr "จำนวนอากรต่อหนึ่งหน่วยฐาน หรืออากรคงที่ต่อฉบับ"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Status"
+msgstr "สถานะ"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Tax Base"
+msgstr "ฐานภาษี"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/account_move.py:0
+msgid "Tax Document Type"
+msgstr "ประเภทเอกสารทางภาษี"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_deferred_tax.py:0
+msgid "Temporary difference (absolute value) x tax rate"
+msgstr "ผลต่างชั่วคราว (ค่าสัมบูรณ์) x อัตราภาษี"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/od19_stamp_duty.py:0
+msgid "Unit of the instrument value to which the rate applies, e.g. 1,000 THB or 2,000 THB"
+msgstr "หน่วยของมูลค่าตราสารที่ใช้อัตรา เช่น 1,000 บาท หรือ 2,000 บาท"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/account_move_line.py:0
+msgid "Untick when the input VAT on this line is not deductible (Section 82/5 of the Thai Revenue Code), e.g. entertainment, passenger cars with fewer than 10 seats, or private expenses.\nNon-creditable input VAT cannot be refunded/offset against output VAT and must be recorded as a cost/expense of the business"
+msgstr "Untick when the input VAT on this line is not deductible (Section 82/5 of the Thai Revenue Code), e.g. entertainment, passenger cars with fewer than 10 seats, or private expenses.\nภาษีซื้อต้องห้ามไม่สามารถขอคืน/หักลบกับภาษีขายได้ ต้องบันทึกเป็น ต้นทุน/ค่าใช้จ่ายของกิจการ"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/menus.xml:0
+msgid "VAT Purchase Register"
+msgstr "VAT Purchase Register (สมุดรายการภาษีซื้อ)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/menus.xml:0
+msgid "VAT Sales Register"
+msgstr "VAT Sales Register (สมุดรายการภาษีขาย)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "Validate full tax invoice items (Section 86/4)"
+msgstr "ตรวจสอบรายการใบกำกับภาษีเต็มรูป (ม.86/4)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/views/menus.xml:0
+msgid "WHT Register"
+msgstr "WHT Register (สมุดภาษีหัก ณ ที่จ่าย)"
+#. module: od19_thai_tax_reports
+#: code:addons/od19_thai_tax_reports/models/res_company.py:0
+msgid "When enabled, the system verifies that the full-form output tax invoice (sold to a legal entity with a tax identification number) contains all 8 required items under Section 86/4 of the Revenue Code before allowing the document to be posted"
+msgstr "เมื่อเปิดใช้งาน ระบบจะตรวจสอบว่าใบกำกับภาษีขายเต็มรูป (ขายให้นิติบุคคลที่มีเลขประจำตัวผู้เสียภาษี) มีรายการครบทั้ง 8 ข้อ ตามมาตรา 86/4 แห่งประมวลรัษฎากร ก่อนอนุญาตให้ Post เอกสาร"

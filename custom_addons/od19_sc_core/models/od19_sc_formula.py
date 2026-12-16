@@ -16,11 +16,11 @@ class Od19ScFormula(models.Model):
 
     template_id = fields.Many2one("od19.sc.template", required=True, ondelete="cascade")
     name = fields.Char(required=True, translate=True)
-    target_model = fields.Char(required=True, help="โมเดลที่ใช้คำนวณ เช่น helpdesk.ticket")
-    target_field = fields.Char(required=True, help="ฟิลด์ปลายทางที่จะเก็บค่าที่คำนวณได้")
+    target_model = fields.Char(required=True, help="Model used for calculation e.g. helpdesk.ticket")
+    target_field = fields.Char(required=True, help="Destination field to store the computed value")
     expression = fields.Text(
         required=True,
-        help="นิพจน์ Python — ตัวแปร 'record' คือเรคคอร์ดปัจจุบัน, 'env' คือ environment")
+        help="Python expression - the 'record' variable is the current record, 'env' is the environment")
     trigger = fields.Selection(
         [("on_write", "On create / edit"), ("cron", "Scheduled")],
         default="on_write", required=True)

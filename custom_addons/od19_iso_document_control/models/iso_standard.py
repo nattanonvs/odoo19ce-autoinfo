@@ -9,7 +9,7 @@ class IsoStandard(models.Model):
     _description = "ISO Standard"
     _order = "code"
 
-    name = fields.Char(string="ชื่อมาตรฐาน", required=True)
-    code = fields.Char(string="รหัส", required=True, help="เช่น ISO 9001:2015")
-    active = fields.Boolean(string="ใช้งาน", default=True)
-    description = fields.Text(string="คำอธิบาย")
+    name = fields.Char(string="Standard Name", required=True)
+    code = fields.Char(string="Code", required=True, help="e.g. ISO 9001:2015")
+    active = fields.Boolean(string="Active", default=True)
+    description = fields.Text(string="Description")

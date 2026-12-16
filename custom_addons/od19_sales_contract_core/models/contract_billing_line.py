@@ -12,7 +12,7 @@ class Od19ContractBillingLine(models.Model):
         "od19.sales.contract", required=True, ondelete="cascade", index=True
     )
     sequence = fields.Integer(
-        default=10, help="Installment number (งวดที่) used to enforce order."
+        default=10, help="Installment number used to enforce order."
     )
     line_type = fields.Selection(
         [

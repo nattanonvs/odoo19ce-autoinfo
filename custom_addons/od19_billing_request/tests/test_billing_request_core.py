@@ -5,12 +5,13 @@ from odoo.tests.common import TransactionCase, tagged
 class TestBillingRequestCore(TransactionCase):
     def test_create_ar_request_gets_sequence(self):
         request = self.env["od19.billing.request"].create({"direction": "ar"})
-        self.assertTrue(request.name.startswith("BRI/AR/"))
+        # No department context -> the shared "GEN" sequence is used.
+        self.assertTrue(request.name.startswith("BRI/GEN/AR/"))
         self.assertEqual(request.state, "draft")
 
     def test_create_ap_request_gets_sequence(self):
         request = self.env["od19.billing.request"].create({"direction": "ap"})
-        self.assertTrue(request.name.startswith("BRI/AP/"))
+        self.assertTrue(request.name.startswith("BRI/GEN/AP/"))
 
     def test_move_type_follows_direction(self):
         ar = self.env["od19.billing.request"].create({"direction": "ar"})

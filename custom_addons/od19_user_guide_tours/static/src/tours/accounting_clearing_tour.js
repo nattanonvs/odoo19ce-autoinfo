@@ -9,9 +9,9 @@ import { markup } from "@odoo/owl";
  * Walks the user through the four clearing wizards of od19_accounting_features,
  * all reachable from Accounting ▸ Accounting Entries:
  *  - Period Clearing          (period-end open items)
- *  - VAT Clearing (ภ.พ.30)    (output/input VAT settlement)
+ *  - VAT Clearing             (output/input VAT settlement)
  *  - WHT Clearing             (withholding tax settlement)
- *  - Suspense / Intercompany  (บัญชีพัก / intercompany)
+ *  - Suspense / Intercompany  (suspense account / intercompany)
  *
  * Every wizard opens with target="new", so there is no breadcrumb: the tour
  * waits for the dialog itself instead of using waitForAction().
@@ -55,7 +55,7 @@ registry.category("web_tour.tours").add("od19_accounting_clearing_tour", {
             run: "click",
         },
 
-        // --- VAT Clearing (ภ.พ.30) ---
+        // --- VAT Clearing ---
         {
             trigger: navSection("Accounting Entries"),
             content: markup(_t("Reopen the <b>Accounting Entries</b> menu.")),
@@ -63,8 +63,8 @@ registry.category("web_tour.tours").add("od19_accounting_clearing_tour", {
             run: "click",
         },
         {
-            trigger: navItem("VAT Clearing (ภ.พ.30)"),
-            content: markup(_t("Open <b>VAT Clearing (ภ.พ.30)</b>.")),
+            trigger: navItem("VAT Clearing"),
+            content: markup(_t("Open <b>VAT Clearing</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -94,8 +94,8 @@ registry.category("web_tour.tours").add("od19_accounting_clearing_tour", {
             run: "click",
         },
         {
-            trigger: navItem("WHT Clearing (ภาษีหัก ณ ที่จ่าย)"),
-            content: markup(_t("Open <b>WHT Clearing (ภาษีหัก ณ ที่จ่าย)</b>.")),
+            trigger: navItem("WHT Clearing"),
+            content: markup(_t("Open <b>WHT Clearing</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -125,8 +125,8 @@ registry.category("web_tour.tours").add("od19_accounting_clearing_tour", {
             run: "click",
         },
         {
-            trigger: navItem("Suspense / Intercompany Clearing (บัญชีพัก)"),
-            content: markup(_t("Open <b>Suspense / Intercompany Clearing (บัญชีพัก)</b>.")),
+            trigger: navItem("Suspense / Intercompany Clearing"),
+            content: markup(_t("Open <b>Suspense / Intercompany Clearing</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },

@@ -10,7 +10,7 @@
                 <field name="od19_logo_iso"
                        widget="image"
                        class="img-fluid"
-                       help="ISO certification logo (โลโก้ ISO)"/>
+                       help="ISO certification logo"/>
             </xpath>
             <xpath expr="//field[@name='email']" position="after">
                 <field name="od19_email_sales"

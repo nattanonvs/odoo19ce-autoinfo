@@ -18,7 +18,7 @@
                 <field name="name_en" placeholder="English Name"/>
                 <field name="fax" placeholder="Fax"/>
             </xpath>
-            <xpath expr="//field[@name='comment']" position="before">
+            <xpath expr="//field[@name='comment']" position="after">
                 <field name="address_en" placeholder="English Address"/>
             </xpath>
         </field>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup C — Professional Control Workspace · OD19 Validation Standard</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#9E2424; --maroon-soft:#c76b6b; --ink:#1f2430; --muted:#8b93a3;
+    --line:#e7eaef; --bg:#eef0f4; --card:#ffffff;
+    --ok:#2F855A; --warn:#B7791F; --err:#C0392B; --info:#2B6CB0; --missing:#C05621;
+    --chatter:#71639e;
+    --okbg:#eefaf2; --warnbg:#fdf7e8; --errbg:#fdeeee; --missbg:#fdf1e6; --infobg:#eef4fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px 16px 68px;font-family:"Sarabun","Noto Sans Thai",Tahoma,system-ui,sans-serif;
+       background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+  .wrap{max-width:1240px;margin:0 auto}
+  .banner{background:#2b1c1c;color:#fff;border-radius:10px;padding:11px 16px;font-size:13px;
+          display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .banner b{color:#ffcfcf;font-weight:600}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .meta .chip{font-size:11.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);background:#fff;border-radius:20px;padding:3px 11px}
+  .lang{display:flex;gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;margin-left:auto}
+  .lang button{border:0;background:transparent;font:inherit;font-size:12px;font-weight:600;color:var(--muted);padding:4px 14px;cursor:pointer}
+  .lang button.on{background:var(--maroon);color:#fff}
+  h1{font-size:20px;font-weight:700;margin:0 0 2px}
+  .note{font-size:12.5px;color:var(--muted)}
+  h2{font-size:14.5px;font-weight:700;color:var(--maroon);margin:0}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+        box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);overflow:hidden;margin-bottom:20px}
+  .navbar{display:flex;align-items:center;gap:10px;padding:7px 14px;background:var(--chatter);color:#fff;font-size:12.5px}
+  .navbar .app{font-weight:600}.navbar .spacer{flex:1}
+  .navbar .ic{width:17px;height:17px;border-radius:4px;background:rgba(255,255,255,.22)}
+  .crumb{padding:9px 16px 0;font-size:12px;color:var(--muted)} .crumb b{color:var(--ink)}
+  .statusflow{display:flex;gap:5px;flex-wrap:wrap;padding:10px 16px 4px}
+  .statusflow span{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;border:1px solid var(--line);color:var(--muted);background:#fff}
+  .statusflow .on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+
+  .body{padding:14px 16px 18px}
+
+  /* ---------- CONTROL HEADER STRIP (Option C signature: dense, data-first) ---------- */
+  .ctlhead{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  @media(max-width:820px){.ctlhead{grid-template-columns:repeat(2,1fr)}}
+  .tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+  .tile .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+  .tile .v{font-size:17px;font-weight:700;margin-top:5px;font-variant-numeric:tabular-nums}
+  .tile .v small{font-size:12px;font-weight:500;color:var(--muted)}
+  .tile.good .v{color:var(--ok)} .tile.bad .v{color:var(--err)} .tile.warn .v{color:var(--warn)}
+  .tile.dual{background:#fbfcfd}
+
+  /* ---------- gate / workflow control panel ---------- */
+  .gatebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;
+           padding:11px 14px;margin-bottom:14px;background:linear-gradient(180deg,#fff,#fbfcfd)}
+  .gatestat{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600}
+  .gatestat .dot{width:10px;height:10px;border-radius:50%}
+  .dot.err{background:var(--err);box-shadow:0 0 0 4px var(--errbg)}
+  .dot.ok{background:var(--ok);box-shadow:0 0 0 4px var(--okbg)}
+  .gatesep{width:1px;height:22px;background:var(--line)}
+  .gatelegend{font-size:12px;color:var(--muted)}
+  .gatelegend code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#f2f4f7;border:1px solid var(--line);border-radius:5px;padding:0 5px}
+
+  /* ---------- error summary (dense, grouped) ---------- */
+  .errsum{background:var(--errbg);border:1px solid #f0c2c2;border-left:4px solid var(--err);border-radius:9px;padding:11px 14px;margin-bottom:14px}
+  .errsum h3{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--err);display:flex;gap:7px;align-items:center}
+  .errsum .grp{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;margin:8px 0 3px}
+  .errsum ul{margin:0;padding-left:18px} .errsum li{font-size:12.5px;margin:3px 0}
+  .errsum a{color:var(--err);text-decoration:underline;font-weight:600}
+  .errsum .where{color:var(--muted);font-weight:400}
+
+  /* ---------- two column: form + control panel ---------- */
+  .layouts{display:grid;grid-template-columns:1fr 300px;gap:18px}
+  @media(max-width:940px){.layouts{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+  .panel header{padding:10px 13px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;
+                display:flex;justify-content:space-between;align-items:center;background:#fbfcfd}
+  .panel .row{display:flex;gap:9px;align-items:flex-start;padding:9px 13px;border-bottom:1px solid var(--line);font-size:12.5px}
+  .panel .row:last-child{border-bottom:0}
+  .panel .row .st{font-size:14px;line-height:1.2}
+  .panel .row .nm{font-weight:600;color:var(--ink);line-height:1.3}
+  .panel .row .sb{font-size:11px;margin-top:1px;color:var(--muted)}
+  .r-ok .st{color:var(--ok)} .r-err .st{color:var(--err)} .r-miss .st{color:var(--missing)} .r-warn .st{color:var(--warn)}
+  .r-err .sb{color:var(--err)} .r-miss .sb{color:var(--missing)} .r-warn .sb{color:var(--warn)} .r-ok .sb{color:var(--ok)}
+  .panel .foot{padding:10px 13px;font-size:11.5px;color:var(--muted);background:#fbfcfd;border-top:1px solid var(--line)}
+
+  /* ---------- compact form fields ---------- */
+  .sect{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+  .sect:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .sect .shead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .sect .shead .ttl{font-size:13px;font-weight:600}
+  .sect .shead .badge{margin-left:auto;font-size:11px;font-weight:600;padding:2px 9px;border-radius:20px}
+  .badge.ok{background:var(--okbg);color:var(--ok);border:1px solid #bfe6cd}
+  .badge.err{background:var(--errbg);color:var(--err);border:1px solid #f0c2c2}
+  .badge.miss{background:var(--missbg);color:var(--missing);border:1px solid #f2cba6}
+  .badge.warn{background:var(--warnbg);color:var(--warn);border:1px solid #efdca6}
+
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px 18px}
+  @media(max-width:760px){.grid3{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.grid3{grid-template-columns:1fr}}
+  .field{margin-bottom:7px}
+  .field label{display:block;font-size:12px;font-weight:500;color:var(--ink);margin-bottom:2px}
+  .req{color:var(--maroon);font-weight:700;margin-left:2px}
+  .ctl{width:100%;font:inherit;font-size:13px;font-weight:400;color:var(--ink);border:1px solid var(--line);
+       border-radius:6px;padding:5px 8px;background:#fff}                 /* row ≈ 28px = Compact */
+  .ctl:focus{outline:2px solid var(--maroon-soft);border-color:var(--maroon-soft)}
+  .ctl[readonly]{background:#f7f8fa;color:var(--muted)}
+  .help{font-size:11px;font-style:italic;color:var(--muted);margin-top:2px}
+  .err{font-size:11.5px;font-weight:500;color:var(--err);margin-top:2px}
+  .miss .ctl{border-color:var(--missing);background:var(--missbg)}
+  .bad .ctl{border-color:var(--err);background:var(--errbg)}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  thead th{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;background:#fafbfc}
+  td.amt,th.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .flag{display:inline-block;font-size:10.5px;font-weight:600;border-radius:20px;padding:1px 8px;border:1px solid transparent;white-space:nowrap}
+  .flag.ok{background:var(--okbg);color:var(--ok);border-color:#bfe6cd}
+  .flag.err{background:var(--errbg);color:var(--err);border-color:#f0c2c2}
+  .flag.miss{background:var(--missbg);color:var(--missing);border-color:#f2cba6}
+  .flag.warn{background:var(--warnbg);color:var(--warn);border-color:#efdca6}
+  .rowbad{background:#fdf3f3} .rowmiss{background:#fdf6ee}
+
+  .chatter{border-top:1px solid var(--line);background:#fbfcfd;padding:10px 16px;font-size:12.5px;color:var(--muted)}
+  .chatter .who{color:var(--ink);font-weight:600}
+  .actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);background:#fbfcfd}
+  .btn{font:inherit;font-size:13.5px;font-weight:600;border-radius:7px;padding:8px 16px;cursor:pointer;border:1px solid transparent}
+  .btn.primary{background:var(--maroon);color:#fff}
+  .btn.outline{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn.ghost{background:transparent;color:var(--muted)}
+  .btn[disabled]{background:#eceef1;color:#a6adba;border-color:#e2e5ea;cursor:not-allowed}
+  .hint-block{margin-left:auto;font-size:11.5px;color:var(--muted);max-width:420px;text-align:right}
+  .hint-block.blocked{color:var(--err);font-weight:500}
+
+  .spec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:20px}
+  .spec table{font-size:12.5px}
+  .spec td:first-child{width:190px;color:var(--muted);font-weight:600;border-bottom:1px dashed var(--line)}
+  .swatch{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.08)}
+  .k{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#f2f4f7;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#384152}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <b data-th="แบบร่าง (DRAFT)" data-en="DRAFT">แบบร่าง (DRAFT)</b>
+    <span data-th="Option C — Professional Control Workspace · งานควบคุมบัญชี · Readiness + Error Summary + Line Status + Workflow Control · อ้างอิง OD19 Validation Standard §10"
+          data-en="Option C — Professional Control Workspace · accounting control · Readiness + Error Summary + Line Status + Workflow Control · ref OD19 Validation Standard §10">Option C — Professional Control Workspace · งานควบคุมบัญชี · Readiness + Error Summary + Line Status + Workflow Control · อ้างอิง OD19 Validation Standard §10</span>
+  </div>
+
+  <div class="meta">
+    <span class="chip">account.advance</span>
+    <span class="chip" data-th="บุคลิก: เจ้าหน้าที่บัญชี / ผู้อนุมัติ" data-en="Persona: Accountant / Approver">บุคลิก: เจ้าหน้าที่บัญชี / ผู้อนุมัติ</span>
+    <span class="chip" data-th="ความหนาแน่น: Compact 24–28px" data-en="Density: Compact 24–28px">ความหนาแน่น: Compact 24–28px</span>
+    <div class="lang">
+      <button id="btnTH" class="on" onclick="setLang('th')">ไทย</button>
+      <button id="btnEN" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <h1 data-th="รายการจ่ายล่วงหน้า — Professional Control Workspace" data-en="Advance Payment — Professional Control Workspace">รายการจ่ายล่วงหน้า — Professional Control Workspace</h1>
+  <div class="note" data-th="แนวคิด: ข้อมูลหนาแน่น จัดกลุ่มชัด · Workflow Control Panel แสดง Pre-Gate ที่ server บังคับ · Error Summary · Line Status ระดับบรรทัด · ควบคุมเงิน/ภาษีได้ครบโดยไม่รกตา"
+       data-en="Concept: dense, well-grouped data · a Workflow Control panel showing server-enforced Pre-Gates · error summary · line-level status · full money/tax control without visual noise.">แนวคิด: ข้อมูลหนาแน่น จัดกลุ่มชัด · Workflow Control Panel แสดง Pre-Gate ที่ server บังคับ · Error Summary · Line Status ระดับบรรทัด · ควบคุมเงิน/ภาษีได้ครบโดยไม่รกตา</div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="navbar"><span class="ic"></span><span class="app">Accounting</span><span class="spacer"></span><span class="ic"></span><span class="ic"></span><span class="ic"></span></div>
+    <div class="crumb">Accounting / <span data-th="จ่ายล่วงหน้า" data-en="Advances">จ่ายล่วงหน้า</span> / <b>ADV/2026/00128</b></div>
+    <div class="statusflow"><span class="on">Draft</span><span>Posted</span><span>Paid</span><span>Closed</span></div>
+
+    <div class="body">
+      <!-- dense KPI header -->
+      <div class="ctlhead">
+        <div class="tile"><div class="l" data-th="คู่ค้า" data-en="Partner">คู่ค้า</div><div class="v" style="font-size:14px">บริษัท ออโต้ อินโฟ จำกัด</div></div>
+        <div class="tile"><div class="l" data-th="ยอดจ่ายล่วงหน้า" data-en="Advance amount">ยอดจ่ายล่วงหน้า</div><div class="v">250,000.00 <small>THB</small></div></div>
+        <div class="tile dual warn"><div class="l" data-th="ภาษีที่เกี่ยวข้อง" data-en="Related tax">ภาษีที่เกี่ยวข้อง</div><div class="v" style="font-size:14px">VAT 7% <small>· ยังไม่ยืนยันบัญชีภาษี</small></div></div>
+        <div class="tile bad"><div class="l" data-th="สถานะความพร้อม" data-en="Readiness">สถานะความพร้อม</div><div class="v">✕ 2 <small data-th="จุดต้องแก้" data-en="errors">จุดต้องแก้</small></div></div>
+      </div>
+
+      <!-- Workflow gate control bar -->
+      <div class="gatebar">
+        <div class="gatestat"><span class="dot err"></span><span data-th="PRE-GATE บังคับ (Server)" data-en="Pre-Gate enforced (Server)">PRE-GATE บังคับ (Server)</span></div>
+        <div class="gatesep"></div>
+        <div class="gatelegend" data-th="ต้องผ่าน: partner · journal · amount&gt;0 · tax account (ถ้ามี VAT) ก่อนกด Post"
+             data-en="Required: partner · journal · amount&gt;0 · tax account (if VAT) before Post">ต้องผ่าน: <code>partner</code> · <code>journal</code> · <code>amount&gt;0</code> · <code>tax account</code> <span data-th="(ถ้ามี VAT) ก่อนกด Post" data-en="(if VAT) before Post">(ถ้ามี VAT) ก่อนกด Post</span></div>
+        <div class="gatesep"></div>
+        <div class="gatelegend" data-th="🔒 ทำงานทั้ง UI และ RPC/Import (กัน Bypass)" data-en="🔒 enforced on UI and RPC/Import (anti-bypass)">🔒 ทำงานทั้ง UI และ RPC/Import (กัน Bypass)</div>
+      </div>
+
+      <!-- Error summary (grouped by section, compact) -->
+      <div class="errsum">
+        <h3>⛔ <span data-th="ไม่สามารถ Post ได้ — พบ 2 จุดที่ต้องแก้" data-en="Cannot Post — 2 items must be fixed">ไม่สามารถ Post ได้ — พบ 2 จุดที่ต้องแก้</span></h3>
+        <div class="grp" data-th="ส่วน ข้อมูลบัญชี" data-en="Accounting section">ส่วน ข้อมูลบัญชี</div>
+        <ul>
+          <li><a href="#f_journal">สมุดรายวัน (Journal)</a> <span class="where">— <span data-th="ยังไม่เลือก · ต้องระบุก่อน Post" data-en="not selected · required before Post">ยังไม่เลือก · ต้องระบุก่อน Post</span></span></li>
+          <li><a href="#f_taxacct">บัญชีภาษี (Tax Account)</a> <span class="where">— <span data-th="มี VAT แต่ยังไม่ผูกบัญชีภาษี" data-en="VAT present but no tax account linked">มี VAT แต่ยังไม่ผูกบัญชีภาษี</span></span></li>
+        </ul>
+      </div>
+
+      <div class="layouts">
+        <!-- ============ COMPACT FORM ============ -->
+        <div>
+          <div class="sect">
+            <div class="shead"><span class="ttl" data-th="ข้อมูลคู่ค้า" data-en="Partner">ข้อมูลคู่ค้า</span><span class="badge ok">✓ <span data-th="พร้อม" data-en="Ready">พร้อม</span></span></div>
+            <div class="grid3">
+              <div class="field">
+                <label><span data-th="คู่ค้า" data-en="Partner">คู่ค้า</span><span class="req">*</span></label>
+                <input class="ctl" value="บริษัท ออโต้ อินโฟ จำกัด">
+                <div class="help" data-th="บังคับตั้งแต่สร้างเอกสาร (A)" data-en="Required from creation (A).">บังคับตั้งแต่สร้างเอกสาร (A)</div>
+              </div>
+              <div class="field">
+                <label><span data-th="อ้างอิง" data-en="Reference">อ้างอิง</span></label>
+                <input class="ctl" value="PO-2026-0451">
+              </div>
+              <div class="field">
+                <label><span data-th="วันที่" data-en="Date">วันที่</span><span class="req">*</span></label>
+                <input class="ctl" value="25/11/2026" readonly>
+              </div>
+            </div>
+          </div>
+
+          <div class="sect">
+            <div class="shead"><span class="ttl" data-th="ข้อมูลบัญชี" data-en="Accounting">ข้อมูลบัญชี</span><span class="badge err">✕ <span data-th="ต้องแก้ 2" data-en="2 errors">ต้องแก้ 2</span></span></div>
+            <div class="grid3">
+              <div class="field miss" id="f_journal">
+                <label><span data-th="สมุดรายวัน (Journal)" data-en="Journal">สมุดรายวัน (Journal)</span><span class="req">*</span></label>
+                <input class="ctl" value="" placeholder="">
+                <div class="err">⧗ <span data-th="ต้องระบุก่อนกด Post (Workflow Required — C)" data-en="Required before Post (Workflow Required — C).">ต้องระบุก่อนกด Post (Workflow Required — C)</span></div>
+              </div>
+              <div class="field miss" id="f_taxacct">
+                <label><span data-th="บัญชีภาษีซื้อ" data-en="Input tax account">บัญชีภาษีซื้อ</span><span class="req">*</span></label>
+                <input class="ctl" value="" placeholder="">
+                <div class="err">⧗ <span data-th="บังคับเมื่อมี VAT — กรุณาเลือกบัญชีภาษีซื้อ" data-en="Required when VAT is present.">บังคับเมื่อมี VAT — กรุณาเลือกบัญชีภาษีซื้อ</span></div>
+              </div>
+              <div class="field">
+                <label><span data-th="ยอดเงิน" data-en="Amount">ยอดเงิน</span><span class="req">*</span></label>
+                <input class="ctl amt" value="250,000.00" style="text-align:right">
+              </div>
+            </div>
+          </div>
+
+          <!-- Lines with line-level status -->
+          <div class="sect">
+            <div class="shead"><span class="ttl" data-th="รายการ" data-en="Lines">รายการ</span><span class="badge warn">⚠ <span data-th="ควรตรวจ 1" data-en="1 to review">ควรตรวจ 1</span></span></div>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:30px">#</th>
+                  <th data-th="คำอธิบาย" data-en="Description">คำอธิบาย</th>
+                  <th data-th="บัญชี" data-en="Account">บัญชี</th>
+                  <th data-th="ภาษี" data-en="Tax">ภาษี</th>
+                  <th class="amt" data-th="จำนวน" data-en="Amount">จำนวน</th>
+                  <th data-th="สถานะบรรทัด" data-en="Line status">สถานะบรรทัด</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>01</td>
+                  <td data-th="มัดจำสินค้าตาม PO-2026-0451" data-en="Goods deposit per PO-2026-0451">มัดจำสินค้าตาม PO-2026-0451</td>
+                  <td>1500-01</td>
+                  <td>VAT7</td>
+                  <td class="amt">200,000.00</td>
+                  <td><span class="flag ok">✓ <span data-th="พร้อม" data-en="Ready">พร้อม</span></span></td>
+                </tr>
+                <tr class="rowmiss">
+                  <td>02</td>
+                  <td data-th="ค่าขนส่งล่วงหน้า" data-en="Freight prepaid">ค่าขนส่งล่วงหน้า</td>
+                  <td data-th="— ยังไม่ระบุ —" data-en="— not set —">— ยังไม่ระบุ —</td>
+                  <td>VAT7</td>
+                  <td class="amt">50,000.00</td>
+                  <td><span class="flag err">✕ <span data-th="ต้องแก้: บัญชี" data-en="Error: account">ต้องแก้: บัญชี</span></span></td>
+                </tr>
+                <tr>
+                  <td>03</td>
+                  <td data-th="ค่าดำเนินการ" data-en="Handling fee">ค่าดำเนินการ</td>
+                  <td>5100-02</td>
+                  <td data-th="ไม่มี" data-en="None">ไม่มี</td>
+                  <td class="amt">0.00</td>
+                  <td><span class="flag warn">⚠ <span data-th="ควรตรวจ: 0.00" data-en="Review: 0.00">ควรตรวจ: 0.00</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ============ CONTROL PANEL ============ -->
+        <aside class="rail">
+          <div class="panel" style="margin-bottom:12px">
+            <header><span data-th="สถานะความพร้อมเอกสาร" data-en="Document readiness">สถานะความพร้อมเอกสาร</span><span class="badge err" style="margin-left:0">2/4</span></header>
+            <div class="row r-ok"><span class="st">✓</span><div><div class="nm" data-th="ข้อมูลคู่ค้า" data-en="Partner">ข้อมูลคู่ค้า</div><div class="sb" data-th="พร้อม" data-en="Ready">พร้อม</div></div></div>
+            <div class="row r-err"><span class="st">✕</span><div><div class="nm" data-th="สมุดรายวัน" data-en="Journal">สมุดรายวัน</div><div class="sb" data-th="ต้องแก้ · ว่าง" data-en="Error · missing">ต้องแก้ · ว่าง</div></div></div>
+            <div class="row r-err"><span class="st">✕</span><div><div class="nm" data-th="บัญชีภาษี" data-en="Tax account">บัญชีภาษี</div><div class="sb" data-th="ต้องแก้ · ว่าง" data-en="Error · missing">ต้องแก้ · ว่าง</div></div></div>
+            <div class="row r-warn"><span class="st">⚠</span><div><div class="nm" data-th="รายการ 03 = 0.00" data-en="Line 03 = 0.00">รายการ 03 = 0.00</div><div class="sb" data-th="ควรตรวจก่อน Post" data-en="Review before Post">ควรตรวจก่อน Post</div></div></div>
+            <div class="foot">⛔ <span data-th="Post ถูกบล็อก — ห้ามดำเนินต่อ" data-en="Post is blocked — cannot proceed">Post ถูกบล็อก — ห้ามดำเนินต่อ</span></div>
+          </div>
+
+          <div class="panel" style="margin-bottom:12px">
+            <header><span data-th="ผลตรวจ Pre-Gate (Server)" data-en="Server Pre-Gate result">ผลตรวจ Pre-Gate (Server)</span></header>
+            <div class="row r-ok"><span class="st">✓</span><div><div class="nm">partner_id</div><div class="sb" data-th="มีค่า" data-en="present">มีค่า</div></div></div>
+            <div class="row r-ok"><span class="st">✓</span><div><div class="nm">amount &gt; 0</div><div class="sb" data-th="ผ่าน" data-en="pass">ผ่าน</div></div></div>
+            <div class="row r-err"><span class="st">✕</span><div><div class="nm">journal_id</div><div class="sb" data-th="ไม่ผ่าน" data-en="fail">ไม่ผ่าน</div></div></div>
+            <div class="row r-err"><span class="st">✕</span><div><div class="nm">tax_account_id</div><div class="sb" data-th="ไม่ผ่าน (มี VAT)" data-en="fail (VAT present)">ไม่ผ่าน (มี VAT)</div></div></div>
+            <div class="foot" data-th="Pre-Gate นี้ทำงานที่ server → กันการ bypass ผ่าน import/API/RPC (ตาม OD19 Standard §6)" data-en="These Pre-Gates run server-side → anti-bypass for import/API/RPC (per OD19 Standard §6).">Pre-Gate นี้ทำงานที่ server → กันการ bypass ผ่าน import/API/RPC (ตาม OD19 Standard §6)</div>
+          </div>
+
+          <div class="panel">
+            <header><span data-th="Audit Trail" data-en="Audit Trail">Audit Trail</span></header>
+            <div class="row"><div><div class="nm" data-th="สร้างโดย" data-en="Created by">สร้างโดย</div><div class="sb">ณัฐพล (บัญชี) · 25/11/2026 10:40</div></div></div>
+            <div class="row"><div><div class="nm" data-th="แก้ไขล่าสุด" data-en="Last edited">แก้ไขล่าสุด</div><div class="sb">ณัฐพล (บัญชี) · 25/11/2026 11:05</div></div></div>
+            <div class="row"><div><div class="nm" data-th="อนุมัติ" data-en="Approved">อนุมัติ</div><div class="sb" data-th="ยังไม่อนุมัติ" data-en="Not yet approved">ยังไม่อนุมัติ</div></div></div>
+            <div class="foot" data-th="หากแก้ไขหลังอนุมัติ ระบบจะบังคับ Re-approve" data-en="Editing after approval forces re-approval.">หากแก้ไขหลังอนุมัติ ระบบจะบังคับ Re-approve</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="chatter">
+      <span class="who" data-th="บันทึกกิจกรรม" data-en="Activity">บันทึกกิจกรรม</span> ·
+      <span data-th="ณัฐพล (บัญชี) สร้างและแก้ไข · Post ยังถูกบล็อก (journal + tax account ไม่ผ่าน Pre-Gate)"
+            data-en="Nattapon (Accounting) created &amp; edited · Post still blocked (journal + tax account failed Pre-Gate)">ณัฐพล (บัญชี) สร้างและแก้ไข · Post ยังถูกบล็อก (journal + tax account ไม่ผ่าน Pre-Gate)</span>
+    </div>
+
+    <!-- Workflow control: both states shown -->
+    <div class="actions">
+      <button class="btn primary" disabled>⛔ <span data-th="Post (บันทึกบัญชี)" data-en="Post">Post</span></button>
+      <button class="btn outline" data-th="Save Draft" data-en="Save Draft">Save Draft</button>
+      <button class="btn outline">✓ <span data-th="Post — (ตัวอย่างเมื่อผ่านแล้ว)" data-en="Post — (enabled example)">Post — ตัวอย่างเมื่อผ่านแล้ว</span></button>
+      <button class="btn ghost" data-th="Reset to Draft" data-en="Reset to Draft">Reset to Draft</button>
+      <div class="hint-block blocked">⛔ <span data-th="ปุ่ม Post ถูกบล็อกที่ Server: journal_id และ tax_account_id ไม่ผ่าน Pre-Gate" data-en="Post is server-blocked: journal_id and tax_account_id failed the Pre-Gate.">ปุ่ม Post ถูกบล็อกที่ Server: journal_id และ tax_account_id ไม่ผ่าน Pre-Gate</span></div>
+    </div>
+  </div>
+
+  <!-- ready state example -->
+  <div class="card">
+    <div class="crumb">Accounting / <span data-th="จ่ายล่วงหน้า" data-en="Advances">จ่ายล่วงหน้า</span> / <b>ADV/2026/00127</b></div>
+    <div class="statusflow"><span class="on">Draft</span><span>Posted</span><span>Paid</span><span>Closed</span></div>
+    <div class="body">
+      <div class="gatebar">
+        <div class="gatestat"><span class="dot ok"></span><span data-th="PRE-GATE ผ่านครบ — พร้อม Post" data-en="All Pre-Gates passed — ready to Post">PRE-GATE ผ่านครบ — พร้อม Post</span></div>
+        <div class="gatesep"></div>
+        <div class="gatelegend">partner ✓ · journal ✓ · amount&gt;0 ✓ · tax account ✓</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary">✓ <span data-th="Post (บันทึกบัญชี)" data-en="Post">Post</span></button>
+      <button class="btn outline" data-th="Save Draft" data-en="Save Draft">Save Draft</button>
+      <div class="hint-block" style="color:var(--ok)">✓ <span data-th="ปุ่มพร้อมดำเนินการ: ผ่าน Pre-Gate ฝั่ง Server แล้ว" data-en="Enabled: server Pre-Gates passed.">ปุ่มพร้อมดำเนินการ: ผ่าน Pre-Gate ฝั่ง Server แล้ว</span></div>
+    </div>
+  </div>
+
+  <!-- spec -->
+  <div class="spec">
+    <h2 data-th="ข้อมูลจำเพาะของแนวทาง C (Design Tokens)" data-en="Option C — Design Tokens">ข้อมูลจำเพาะของแนวทาง C (Design Tokens)</h2>
+    <table>
+      <tr><td data-th="แนวคิด" data-en="Concept">แนวคิด</td>
+          <td data-th="ข้อมูลหนาแน่น · Workflow Control Panel · Pre-Gate ที่ server · Error Summary · Line Status · Audit" data-en="Dense data · Workflow Control panel · server Pre-Gate · error summary · line status · audit.">ข้อมูลหนาแน่น · Workflow Control Panel · Pre-Gate ที่ server · Error Summary · Line Status · Audit</td></tr>
+      <tr><td data-th="ฟอนต์" data-en="Typography">ฟอนต์</td>
+          <td><span class="k">Sarabun / "Noto Sans Thai"</span> · <span class="k">Tahoma</span> fallback</td></tr>
+      <tr><td data-th="ขนาด/น้ำหนัก" data-en="Size / Weight">ขนาด/น้ำหนัก</td>
+          <td data-th="Label 12px/500 · Field 13px/400 · Help 11px/400 italic · Section 13px/600 · KPI 17px/700"
+              data-en="Label 12px/500 · Field 13px/400 · Help 11px/400 italic · Section 13px/600 · KPI 17px/700">Label 12px/500 · Field 13px/400 · Help 11px/400 italic · Section 13px/600 · KPI 17px/700</td></tr>
+      <tr><td data-th="ระยะห่าง" data-en="Spacing">ระยะห่าง</td>
+          <td data-th="Field gap 7px · Section 12px · Panel กว้าง 300px" data-en="Field gap 7px · Section 12px · panel width 300px">Field gap 7px · Section 12px · Panel กว้าง 300px</td></tr>
+      <tr><td data-th="Required Indicator" data-en="Required Indicator">Required Indicator</td>
+          <td><span class="req">*</span> Maroon #9E2424 + <span data-th="แยกสี field ที่เป็น Workflow Required (C) ด้วยพื้นหลังส้มอ่อน" data-en="Workflow Required (C) fields use a soft orange fill.">แยกสี field ที่เป็น Workflow Required (C) ด้วยพื้นหลังส้มอ่อน</span></td></tr>
+      <tr><td data-th="สี" data-en="Colors">สี</td>
+          <td><span class="swatch" style="background:#9E2424"></span>#9E2424 · <span class="swatch" style="background:#B7791F"></span>#B7791F · <span class="swatch" style="background:#C0392B"></span>#C0392B · <span class="swatch" style="background:#2F855A"></span>#2F855A · <span class="swatch" style="background:#C05621"></span>#C05621 · <span class="swatch" style="background:#2B6CB0"></span>#2B6CB0</td></tr>
+      <tr><td data-th="ไอคอน" data-en="Icons">ไอคอน</td><td>✓ · ⚠ · ✕ · ⧗ · 🔒 <span data-th="(🔒 = server-enforced gate)" data-en="(🔒 = server-enforced gate)">(🔒 = server-enforced gate)</span></td></tr>
+      <tr><td data-th="ความหนาแน่น" data-en="Density">ความหนาแน่น</td>
+          <td data-th="Compact 24–28px (เหมาะกับตาราง/บัญชี) · จัดกลุ่มด้วย Panel ไม่ให้รก" data-en="Compact 24–28px (tables/accounting) · grouped into panels to avoid noise.">Compact 24–28px (เหมาะกับตาราง/บัญชี) · จัดกลุ่มด้วย Panel ไม่ให้รก</td></tr>
+      <tr><td data-th="Feedback ที่ใช้" data-en="Feedback levels">Feedback ที่ใช้</td>
+          <td>L1 · L2 · L3 · L4 · L5 + Pre-Gate result <span data-th="(แสดงผลการ gate ให้ผู้ตรวจเห็นตรง ๆ)" data-en="(shows gate result explicitly)">(แสดงผลการ gate ให้ผู้ตรวจเห็นตรง ๆ)</span></td></tr>
+      <tr><td data-th="เหมาะกับ" data-en="Best for">เหมาะกับ</td>
+          <td data-th="Accounting / Approver / Admin · Post · Pay · Approve · ISO Review" data-en="Accounting / Approver / Admin · Post · Pay · Approve · ISO Review">Accounting / Approver / Admin · Post · Pay · Approve · ISO Review</td></tr>
+    </table>
+  </div>
+
+  <div class="note" data-th="※ หน้าจำลองเพื่อการออกแบบ · ยังไม่แก้ไขโค้ด · ข้อความทั้งหมดต้องเป็น EN msgid + th.po (ทดสอบด้วยปุ่ม ไทย/EN)"
+       data-en="※ Design mockup only · no code changed · all strings become EN msgid + th.po (test with the ไทย/EN toggle).">※ หน้าจำลองเพื่อการออกแบบ · ยังไม่แก้ไขโค้ด · ข้อความทั้งหมดต้องเป็น EN msgid + th.po (ทดสอบด้วยปุ่ม ไทย/EN)</div>
+
+</div>
+<script>
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-th]').forEach(function(el){
+      var v = el.getAttribute('data-'+l);
+      if(v!==null) el.innerHTML = v;
+    });
+    document.querySelectorAll('.lang button').forEach(function(b){b.classList.remove('on');});
+    document.getElementById(l==='th'?'btnTH':'btnEN').classList.add('on');
+  }
+</script>
+</body>
+</html>

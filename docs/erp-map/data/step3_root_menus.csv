@@ -1,0 +1,40 @@
+module,id,name,icon,action,children
+account,132,Accounting,"account,static/description/icon.png",,10
+base,1,Settings,"base,static/description/settings.png",,7
+base,15,Apps,"base,static/description/modules.png",,4
+base,16,Tests,"base,static/description/exception.png",,0
+calendar,487,Calendar,"calendar,static/description/icon.png",,3
+contacts,495,Contacts,"contacts,static/description/icon.png",,2
+crm,529,CRM,"crm,static/description/icon.png",,5
+document_knowledge,482,Knowledge,"document_knowledge,static/description/icon.png",,3
+fleet,331,Fleet,"fleet,static/description/icon.png",,3
+helpdesk_mgmt,434,Helpdesk,"helpdesk_mgmt,static/description/icon.png",,11
+hr,352,Employees,"hr,static/description/icon.png",,8
+hr_attendance,665,Attendances,"hr_attendance,static/description/icon.png",,6
+hr_expense,370,ค่าใช้จ่าย,"hr_expense,static/description/icon.png","ir.actions.act_window,1429",12
+hr_holidays,677,Time Off,"hr_holidays,static/description/icon.png",,5
+hr_recruitment,579,Recruitment,"hr_recruitment,static/description/icon.png",,3
+hr_timesheet,934,Timesheets,"hr_timesheet,static/description/icon_timesheet.png",,4
+mail,85,Discuss,"mail,static/description/icon.png","ir.actions.client,131",5
+maintenance,512,Maintenance,"maintenance,static/description/icon.png",,6
+od19_ai_assistant,962,ผู้ช่วย AI,"od19_ai_assistant,static/description/icon.svg",,2
+od19_announcement,606,Announcements,"od19_announcement,static/description/icon.svg",,1
+od19_billing_request,929,Billing Requests,"od19_billing_request,static/description/icon.svg",,2
+od19_document_hub,966,ศูนย์เอกสาร,"od19_document_hub,static/description/icon.svg",,9
+od19_document_sign,711,Signing,"od19_document_sign,static/description/icon.svg",,2
+od19_iso_document_control,608,ISO Management,"od19_iso_document_control,static/description/icon.svg",,7
+od19_sc_core,1032,Service Center,"od19_sc_core,static/description/icon.svg",,12
+od19_system_monitor,1062,System Health,,,8
+od19_ta_asset,1024,TA Asset Register,"od19_ta_asset,static/description/icon.svg",,4
+od19_user_guide_tours,663,User Guide,"od19_user_guide_tours,static/description/icon.svg",,2
+project,306,Project,"project,static/description/icon.png",,7
+project_todo,325,To-do,"project_todo,static/description/icon.png","ir.actions.act_window,564",0
+purchase,278,Purchase,"purchase,static/description/icon.png",,4
+purchase_request,458,Purchase Requests,"od19_purchase_request_extend,static/description/icon.png",,1
+repair,417,Repairs,"repair,static/description/icon.png",,4
+sale,193,Sales,"sale_management,static/description/icon.png",,8
+spreadsheet_dashboard,185,Dashboards,"spreadsheet_dashboard,static/description/icon.png","ir.actions.client,314",6
+stock,237,Inventory,"stock,static/description/icon.png",,8
+stock_request,728,Stock Requests,"stock_request,static/description/icon.png",,3
+utm,79,Link Tracker,"utm,static/description/icon.png",,1
+website,555,Website,"website,static/description/icon.png",,5

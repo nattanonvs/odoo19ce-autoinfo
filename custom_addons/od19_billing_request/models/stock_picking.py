@@ -46,12 +46,15 @@ class StockPicking(models.Model):
         if not direction:
             raise UserError(
                 _(
-                    "สร้างคำขอเปิดบิลได้เฉพาะใบส่งของ (outgoing) หรือใบรับของ "
-                    "(incoming) เท่านั้น"
+                    "A billing request can only be created for a delivery "
+                    "(outgoing) or a receipt (incoming)."
                 )
             )
         if self.state != "done":
-            raise UserError(_("ต้องยืนยันการโอนให้เสร็จก่อนจึงจะเปิดคำขอเปิดบิลได้"))
+            raise UserError(
+                _("The transfer must be completed before a billing request "
+                  "can be opened.")
+            )
         request = self.env["od19.billing.request"].create(
             {
                 "direction": direction,
@@ -64,7 +67,7 @@ class StockPicking(models.Model):
             request._od19_pull_apply(self, moves)
         return {
             "type": "ir.actions.act_window",
-            "name": _("Billing Request / คำขอเปิดบิล"),
+            "name": _("Billing Request"),
             "res_model": "od19.billing.request",
             "res_id": request.id,
             "view_mode": "form",

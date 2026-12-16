@@ -7,6 +7,12 @@ from odoo.tests.common import TransactionCase
 class TestAfterSalesReporting(TransactionCase):
     def setUp(self):
         super().setUp()
+        # Dedicated company so the report SQL views (grouped by company_id)
+        # only aggregate the records created by these tests, instead of
+        # counting pre-existing data already present in the database.
+        self.company = self.env["res.company"].create(
+            {"name": "After-Sales Report Co"}
+        )
         self.partner = self.env["res.partner"].create(
             {"name": "After-Sales Report Customer"}
         )
@@ -43,6 +49,7 @@ class TestAfterSalesReporting(TransactionCase):
                 {
                     "partner_id": self.partner.id,
                     "product_id": self.product.id,
+                    "company_id": self.company.id,
                     "claim_type": "warranty",
                     "description": f"Report claim {index}",
                 }
@@ -51,6 +58,7 @@ class TestAfterSalesReporting(TransactionCase):
             {
                 "partner_id": self.partner.id,
                 "product_id": self.product.id,
+                "company_id": self.company.id,
                 "claim_type": "warranty",
                 "description": "Report claim done",
             }
@@ -58,10 +66,18 @@ class TestAfterSalesReporting(TransactionCase):
         done_claim.write({"state": "done"})
 
         draft_rows = self.env["od19.report.after.sales.warranty.claim"].search(
-            [("claim_type", "=", "warranty"), ("state", "=", "draft")]
+            [
+                ("claim_type", "=", "warranty"),
+                ("state", "=", "draft"),
+                ("company_id", "=", self.company.id),
+            ]
         )
         done_rows = self.env["od19.report.after.sales.warranty.claim"].search(
-            [("claim_type", "=", "warranty"), ("state", "=", "done")]
+            [
+                ("claim_type", "=", "warranty"),
+                ("state", "=", "done"),
+                ("company_id", "=", self.company.id),
+            ]
         )
 
         self.assertEqual(sum(draft_rows.mapped("claim_count")), 2)
@@ -114,6 +130,7 @@ class TestAfterSalesReporting(TransactionCase):
     def test_qc_kpi_reports_pass_rate_and_nonconformities(self):
         base_vals = {
             "inspection_type": "incoming",
+            "company_id": self.company.id,
             "product_id": self.product.id,
             "qty_tested": 10.0,
         }
@@ -121,7 +138,10 @@ class TestAfterSalesReporting(TransactionCase):
         self.env["od19.qc.inspection"].create(dict(base_vals, qty_accepted=8.0))
 
         rows = self.env["od19.report.after.sales.qc.inspection"].search(
-            [("inspection_type", "=", "incoming")]
+            [
+                ("inspection_type", "=", "incoming"),
+                ("company_id", "=", self.company.id),
+            ]
         )
         pass_rows = rows.filtered(lambda row: row.result == "pass")
         fail_rows = rows.filtered(lambda row: row.result == "fail")

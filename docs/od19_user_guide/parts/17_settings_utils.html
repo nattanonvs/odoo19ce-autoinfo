@@ -63,11 +63,11 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   </p>
   <h4>จุดตั้งค่า</h4>
   <p>
-    เปิดฟอร์มตั้งค่า: <span class="path">แอป “การตั้งค่า” › ทั่วไป › Thai Localization</span>
+    เปิดฟอร์มตั้งค่า: <span class="path">แอป “การตั้งค่า” (Settings) › ทั่วไป (General Settings) › การแปลท้องถิ่นไทย (Thai Localization)</span>
     จะเห็นหัวข้อ “Use Buddhist Year (พ.ศ.)”
   </p>
   <ol class="steps">
-    <li><span class="stitle">เปิดฟอร์มตั้งค่าบริษัท</span> ไปที่ <span class="path">การตั้งค่า › ทั่วไป</span> แล้วเลื่อนลงหาแถบ “Thai Localization”</li>
+    <li><span class="stitle">เปิดฟอร์มตั้งค่าบริษัท</span> ไปที่ <span class="path">การตั้งค่า (Settings) › ทั่วไป (General Settings)</span> แล้วเลื่อนลงหาแถบ “Thai Localization”</li>
     <li><span class="stitle">ติ๊ก/ถอด “Use Buddhist Year (พ.ศ.)”</span> ตามต้องการ (ค่าเริ่มต้นเปิดอยู่) แล้วกดบันทึก</li>
     <li><span class="stitle">ตรวจผลในรายงาน</span> เปิดรายงานไทยฉบับใดก็ได้ — ปีในวันที่จะแสดงเป็น พ.ศ. (เช่น 2568 แทน 2025)</li>
   </ol>
@@ -158,7 +158,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   </table>
   <h4>ขั้นตอนการกรอก</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดหน้าคู่ค้า</span> <span class="path">แอป “ผู้ติดต่อ” › เลือกคู่ค้า (หรือสร้างใหม่)</span></li>
+    <li><span class="stitle">เปิดหน้าคู่ค้า</span> <span class="path">แอป “ผู้ติดต่อ” (Contacts) › เลือกคู่ค้า (หรือสร้างใหม่)</span></li>
     <li><span class="stitle">กรอกเลขผู้เสียภาษี (VAT)</span> แล้วกรอก “Tax Invoice Name” และ “Branch Code” ต่อจากช่อง VAT</li>
     <li><span class="stitle">กรอกที่อยู่ไทย</span> กรอกตำบล/แขวง และอำเภอ/เขตที่อยู่ถัดจากช่อง City</li>
     <li><span class="stitle">กรอกข้อมูลภาษาอังกฤษ</span> เพิ่ม English Name, Fax และ English Address</li>
@@ -268,7 +268,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   <ol class="steps">
     <li><span class="stitle">เปิดฟอร์มที่เคยกรอกค้างไว้</span> ระบบจะตรวจพบว่ามีร่างเดิมบันทึกไว้</li>
     <li><span class="stitle">เลือกจากแบนเนอร์ด้านบน</span> จะเห็นข้อความ “พบร่างที่บันทึกไว้ — กู้คืนหรือทิ้ง?”</li>
-    <li><span class="stitle">กด “กู้คืน”</span> เพื่อนำค่ากลับเข้าฟอร์ม หรือ <span class="badge b-gray">ทิ้ง</span> เพื่อลบร่างนั้น</li>
+    <li><span class="stitle">กด “กู้คืน”</span> เพื่อนำค่ากลับเข้าฟอร์ม หรือ <span class="badge b-gray">ทิ้ง (Discarded)</span> เพื่อลบร่างนั้น</li>
     <li><span class="stitle">บันทึกฟอร์มตามปกติ</span> เมื่อบันทึกสำเร็จ ระบบจะล้างร่างให้อัตโนมัติ</li>
   </ol>
   <h4>ฟิลด์/ค่าที่เกี่ยวข้อง</h4>
@@ -278,12 +278,12 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
       <tr><td>โมเดลที่เปิดใช้เป็นค่าเริ่มต้น</td><td><code>sale.order</code>, <code>purchase.order</code>, <code>purchase.request</code>, <code>account.analytic.line</code></td></tr>
       <tr><td>ระยะหน่วงก่อนบันทึกร่าง</td><td>2 วินาที (debounce)</td></tr>
       <tr><td>อายุร่าง</td><td>7 วัน (จากนั้นระบบจะลบให้อัตโนมัติผ่าน cron รายวัน)</td></tr>
-      <tr><td>สถานะร่าง</td><td><span class="badge b-blue">ใช้งาน</span> · <span class="badge b-green">บันทึกจริงแล้ว</span> · <span class="badge b-gray">ทิ้ง</span> · <span class="badge b-gray">หมดอายุ</span></td></tr>
+      <tr><td>สถานะร่าง</td><td><span class="badge b-blue">ใช้งาน (Active)</span> · <span class="badge b-green">บันทึกจริงแล้ว (Applied)</span> · <span class="badge b-gray">ทิ้ง (Discarded)</span> · <span class="badge b-gray">หมดอายุ (Expired)</span></td></tr>
     </tbody>
   </table>
   <h4>จุดตั้งค่า</h4>
   <p>
-    ผู้ดูแลระบบดูรายการร่างทั้งหมดได้ที่ <span class="path">การตั้งค่า › Offline Drafts</span>
+    ผู้ดูแลระบบดูรายการร่างทั้งหมดได้ที่ <span class="path">การตั้งค่า (Settings) › ร่างอัตโนมัติ (Offline Drafts)</span>
     (เฉพาะกลุ่มผู้ดูแลระบบ)
   </p>
   <div class="callout danger">
@@ -311,7 +311,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   </table>
   <h4>จุดตั้งค่า</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดการตั้งค่า</span> ไปที่ <span class="path">การตั้งค่า › ทั่วไป › ข้อความแนะนำในช่องกรอก</span></li>
+    <li><span class="stitle">เปิดการตั้งค่า</span> ไปที่ <span class="path">การตั้งค่า (Settings) › ทั่วไป (General Settings) › ข้อความแนะนำในช่องกรอก (Field Hints)</span></li>
     <li><span class="stitle">เปิด/ปิดสวิตช์</span> ติ๊ก “ข้อความแนะนำในช่องกรอก” เพื่อเปิดใช้งาน (ค่าเริ่มต้นเปิด)</li>
     <li><span class="stitle">เลือกขอบเขต</span> ติ๊ก “ใช้กับโมดูลมาตรฐาน (Core/OCA) ด้วย” หากต้องการให้แสดงกับทุกโมดูล (ค่าเริ่มต้นปิด = แสดงเฉพาะโมดูล <code>od19_*</code>)</li>
     <li><span class="stitle">รีเฟรชหน้าเว็บ</span> เพื่อให้ค่าที่เปลี่ยนมีผล</li>
@@ -344,7 +344,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
     <li>ช่อง “ส่วนลด (Discount)” เปิดใช้งานไว้เป็นค่าเริ่มต้นในใบเสนอราคา/ใบสั่งขาย</li>
   </ul>
   <div class="callout note">
-    โมดูลนี้จะจัดเรียงเมนูใหม่ให้อัตโนมัติทุกครั้งที่<span class="path">อัปเดตโมดูล</span> ดังนั้นการเรียงที่ปรับไว้จะไม่ถูกทับกลับเป็นค่าเดิม
+    โมดูลนี้จะจัดเรียงเมนูใหม่ให้อัตโนมัติทุกครั้งที่<span class="path">อัปเดตโมดูล (Update Modules)</span> ดังนั้นการเรียงที่ปรับไว้จะไม่ถูกทับกลับเป็นค่าเดิม
   </div>
   <div class="callout warn">
     การเปลี่ยนชื่อ/ย้ายเมนูเป็นการตั้งค่าระดับระบบ (Global) — มีผลกับ<b>ผู้ใช้ทุกคน</b> ไม่ใช่รายบุคคล
@@ -366,7 +366,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   </p>
   <h4>จุดตั้งค่า / เมนู</h4>
   <p>
-    ใช้ได้ 2 ทาง: ตัวกรองในหน้า Apps ตามปกติ หรือเมนูลัด <span class="path">การตั้งค่า › OD19 Modules</span>
+    ใช้ได้ 2 ทาง: ตัวกรองในหน้า Apps ตามปกติ หรือเมนูลัด <span class="path">การตั้งค่า (Settings) › ตัวกรองแอป (OD19 Modules)</span>
   </p>
   <h4>ตัวกรองที่เพิ่ม</h4>
   <table>
@@ -379,7 +379,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   </table>
   <h4>ขั้นตอน</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดหน้ารวมแอป</span> แล้วกด “Apps” หรือไปที่เมนูลัด <span class="path">การตั้งค่า › OD19 Modules</span></li>
+    <li><span class="stitle">เปิดหน้ารวมแอป</span> แล้วกด “Apps” หรือไปที่เมนูลัด <span class="path">การตั้งค่า (Settings) › ตัวกรองแอป (OD19 Modules)</span></li>
     <li><span class="stitle">เลือกตัวกรอง</span> เลือก “OD19 Modules” หรือ “New OD19 Apps”</li>
     <li><span class="stitle">ติดตั้ง/อัปเดตตามต้องการ</span> กดปุ่ม “Install/Upgrade” ของโมดูลที่เลือก</li>
   </ol>
@@ -398,14 +398,14 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   </p>
   <h4>คำสั่งตรวจสอบระบบ (Runtime Guard)</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดเมนู</span> ไปที่ <span class="path">การตั้งค่า › Misc Features › Runtime Guard</span></li>
+    <li><span class="stitle">เปิดเมนู</span> ไปที่ <span class="path">การตั้งค่า (Settings) › ฟีเจอร์เบ็ดเตล็ด (Misc Features) › คำสั่งตรวจสอบระบบ (Runtime Guard)</span></li>
     <li><span class="stitle">รันการตรวจสอบ</span> เลือก “Run Runtime Check” แล้วกด “Run Check” ในหน้าต่างที่เปิดขึ้น</li>
     <li><span class="stitle">ดูผล Snapshot</span> ระบบจะบันทึกและเปิดผลลัพธ์ให้ดูทันที (เวอร์ชัน Python, เวอร์ชัน Odoo, จำนวนโมดูลที่ติดตั้ง, ขนาดฐานข้อมูล)</li>
   </ol>
   <h4>โลโก้ ISO ของบริษัท</h4>
   <p>
-    อัปโหลดโลโก้รับรอง ISO ได้ที่ <span class="path">การตั้งค่า › บริษัท</span> (ช่อง “ISO Logo”) หรือที่
-    <span class="path">การตั้งค่า › ทั่วไป</span> เพื่อใช้แสดงบนรายงานและเอกสาร
+    อัปโหลดโลโก้รับรอง ISO ได้ที่ <span class="path">การตั้งค่า (Settings) › บริษัท (Company)</span> (ช่อง “ISO Logo”) หรือที่
+    <span class="path">การตั้งค่า (Settings) › ทั่วไป (General Settings)</span> เพื่อใช้แสดงบนรายงานและเอกสาร
   </p>
   <h4>รายงานลูกค้าซื้อซ้ำ (Repeat Customer Enhanced)</h4>
   <table>
@@ -418,7 +418,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
       <tr><td>Total Amount</td><td>ยอดรวมสุทธิ</td></tr>
     </tbody>
   </table>
-  <p>เรียกดูได้ที่ <span class="path">การขาย › รายงาน › Repeat Customer Enhanced</span> พร้อมตัวกรอง “Last 30 Days” / “Last 90 Days”</p>
+  <p>เรียกดูได้ที่ <span class="path">การขาย (Sales) › รายงาน (Reporting) › รายงานลูกค้าซื้อซ้ำ (Repeat Customer Enhanced)</span> พร้อมตัวกรอง “Last 30 Days” / “Last 90 Days”</p>
   <h4>การรองรับงานย้อนหลัง</h4>
   <div class="callout warn">
     โมดูลนี้ปิดการตรวจสอบ “วันที่ต้องสอดคล้องกับเลขที่เอกสาร” ของ Odoo จึงสามารถลงบันทึกเอกสารย้อนหลังได้
@@ -436,7 +436,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   </p>
   <h4>ขั้นตอน</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดโหมดนักพัฒนา</span> ไปที่ <span class="path">การตั้งค่า › เปิดใช้โหมดนักพัฒนา</span></li>
+    <li><span class="stitle">เปิดโหมดนักพัฒนา</span> ไปที่ <span class="path">การตั้งค่า (Settings) › เปิดใช้โหมดนักพัฒนา (Activate the developer mode)</span></li>
     <li><span class="stitle">เปิดหน้าจอที่มีฟิลด์ของเรา</span> เช่น หน้าคู่ค้า — ป้ายชื่อฟิลด์ที่เราสร้างจะขึ้นต้นด้วย <code>[od19]</code></li>
     <li><span class="stitle">ปิดโหมดนักพัฒนาเมื่อเสร็จ</span> ป้ายชื่อจะกลับสู่ปกติ</li>
   </ol>

@@ -14,20 +14,21 @@ class AccountMove(models.Model):
     # ------------------------------------------------------------------
     od19_payment_ids = fields.Many2many(
         comodel_name="account.payment",
-        string="ใบสำคัญจ่าย/รับ / Payment vouchers",
+        string="Payment vouchers",
         compute="_compute_od19_payment_ids",
         search="_search_od19_payment_ids",
-        help="รายการจ่ายที่ชำระ/เตรียมชำระเอกสารนี้ รวมรายการที่พักไว้รอตัดจ่าย",
+        help="Payments that settled / are staged to settle this document, "
+        "including the ones held for reconciliation.",
     )
     od19_voucher_count = fields.Integer(
-        string="จำนวนใบสำคัญ / Voucher count",
+        string="Voucher count",
         compute="_compute_od19_voucher_count",
     )
     od19_voucher_summary = fields.Text(
-        string="ประวัติใบสำคัญ / Voucher history",
+        string="Voucher history",
         compute="_compute_od19_voucher_summary",
-        help="สรุปเลขที่ใบสำคัญ สถานะการจัดทำ/อนุมัติ และสถานะการจ่าย "
-        "สำหรับแสดงบนใบตั้งหนี้เพื่อการตรวจสอบย้อนหลัง",
+        help="Summary of voucher numbers, prepare / approve state and payment "
+        "state, shown on the bill for retrospective audit.",
     )
 
     @api.depends(
@@ -83,7 +84,7 @@ class AccountMove(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("ใบสำคัญจ่าย/รับ / Payment Vouchers"),
+            "name": _("Payment Vouchers"),
             "res_model": "account.payment",
             "view_mode": "list,form",
             "domain": [("id", "in", self.od19_payment_ids.ids)],

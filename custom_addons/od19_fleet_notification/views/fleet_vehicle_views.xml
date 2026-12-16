@@ -9,11 +9,11 @@
             <xpath expr="//notebook" position="inside">
                 <page string="Insurance &amp; Act" name="page_od19_insurance_act">
                     <group>
-                        <group string="Insurance / ประกัน">
+                        <group string="Insurance">
                             <field name="od19_insurance_expire_date"/>
                             <field name="od19_insurance_reminder_days"/>
                         </group>
-                        <group string="Act (Tax) / ภาษี">
+                        <group string="Act (Tax)">
                             <field name="od19_act_expire_date"/>
                             <field name="od19_act_reminder_days"/>
                         </group>

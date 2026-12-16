@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==============================================================
+         Equipment Master — form extension
+         ต่อยอดจาก maintenance.hr_equipment_view_form (core) เท่านั้น
+         ============================================================== -->
+    <record id="view_od19_service_equipment_form" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.od19.service</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <!-- บล็อกรหัส/บาร์โค้ด ต่อจากกลุ่มข้อมูลบริการของ core
+                 (การจำแนกอุปกรณ์ใช้ od19_asset_class ที่เพิ่มโดย od19_asset_registry) -->
+            <xpath expr="//group[@name='service_info_group']" position="after">
+                <group name="od19_service_identity">
+                    <group>
+                        <field name="equipment_code"/>
+                        <field name="barcode"/>
+                    </group>
+                    <group>
+                        <field name="equipment_status"/>
+                        <field name="ownership_type"/>
+                        <field name="criticality"/>
+                    </group>
+                </group>
+            </xpath>
+
+            <!-- ผู้ผลิต/สินค้า ในหน้า Product Information ของ core -->
+            <xpath expr="//field[@name='serial_no']" position="after">
+                <field name="manufacturer_id"/>
+                <field name="product_id"/>
+            </xpath>
+
+            <!-- หน้าใหม่ต่อจากหน้า Maintenance ของ core -->
+            <xpath expr="//page[@name='maintenance']" position="after">
+                <page string="Customer" name="od19_service_customer"
+                      invisible="od19_asset_class == 'company'">
+                    <group>
+                        <group>
+                            <field name="customer_id"/>
+                            <field name="customer_contact_id"/>
+                            <field name="site_id"/>
+                            <field name="project_id"/>
+                            <field name="end_user_id"/>
+                        </group>
+                        <group>
+                            <field name="customer_equipment_code"/>
+                            <field name="installation_date"/>
+                            <field name="commissioning_date"/>
+                            <field name="installed_by_id"/>
+                            <field name="analytic_account_id"/>
+                        </group>
+                    </group>
+                </page>
+
+                <page string="Internal" name="od19_service_internal"
+                      invisible="od19_asset_class != 'company'">
+                    <group>
+                        <group>
+                            <field name="department_id"/>
+                            <field name="employee_id"/>
+                            <field name="custodian_id"/>
+                        </group>
+                        <group>
+                            <field name="internal_location_id"/>
+                            <field name="asset_id"/>
+                        </group>
+                    </group>
+                </page>
+
+                <page string="Ownership" name="od19_service_ownership">
+                    <group>
+                        <group>
+                            <field name="ownership_type"/>
+                            <field name="owner_partner_id"/>
+                            <field name="acquisition_type"/>
+                        </group>
+                        <group>
+                            <field name="lease_reference"/>
+                            <field name="ownership_start_date"/>
+                            <field name="ownership_end_date"/>
+                        </group>
+                    </group>
+                </page>
+
+                <page string="Hierarchy" name="od19_service_hierarchy">
+                    <group>
+                        <field name="parent_equipment_id"/>
+                    </group>
+                    <field name="child_equipment_ids">
+                        <list>
+                            <field name="equipment_code"/>
+                            <field name="name"/>
+                            <field name="equipment_status"/>
+                            <field name="site_id"/>
+                        </list>
+                    </field>
+                </page>
+
+                <page string="Technical" name="od19_service_technical">
+                    <group>
+                        <group>
+                            <field name="ip_address"/>
+                            <field name="mac_address"/>
+                            <field name="controller_address"/>
+                            <field name="panel_reference"/>
+                            <field name="protocol"/>
+                        </group>
+                        <group>
+                            <field name="firmware_version"/>
+                            <field name="software_version"/>
+                            <field name="operational_status"/>
+                        </group>
+                    </group>
+                    <field name="technical_specification" placeholder="Specifications..."/>
+                </page>
+
+                <page string="Warranty &amp; Contract" name="od19_service_warranty">
+                    <group>
+                        <group string="Warranty">
+                            <field name="warranty_start_date"/>
+                            <field name="warranty_date"/>
+                            <field name="warranty_provider_id"/>
+                            <field name="warranty_status"/>
+                        </group>
+                        <group string="Service Contract">
+                            <field name="service_contract_id"/>
+                            <field name="contract_start_date"/>
+                            <field name="contract_expiry_date"/>
+                            <field name="service_level_id"/>
+                            <field name="contract_covered"/>
+                            <field name="response_time_hours"/>
+                            <field name="resolution_time_hours"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ==============================================================
+         Action + views: Equipment
+         ============================================================== -->
+    <record id="action_od19_service_equipment" model="ir.actions.act_window">
+        <field name="name">Service Equipment</field>
+        <field name="res_model">maintenance.equipment</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first service equipment</p>
+            <p>Register the equipment you service — customer equipment and internal equipment.</p>
+        </field>
+    </record>
+
+    <!-- ==============================================================
+         Service Level (SLA) master
+         ============================================================== -->
+    <record id="view_service_level_list" model="ir.ui.view">
+        <field name="name">service.level.list</field>
+        <field name="model">service.level</field>
+        <field name="arch" type="xml">
+            <list string="Service Levels" editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="response_time_hours"/>
+                <field name="resolution_time_hours"/>
+                <field name="active" invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_service_level_form" model="ir.ui.view">
+        <field name="name">service.level.form</field>
+        <field name="model">service.level</field>
+        <field name="arch" type="xml">
+            <form string="Service Level">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <group>
+                        <field name="active" invisible="1"/>
+                        <field name="name" placeholder="e.g. Gold SLA"/>
+                        <field name="code" placeholder="e.g. GOLD"/>
+                        <field name="response_time_hours"/>
+                        <field name="resolution_time_hours"/>
+                    </group>
+                    <group>
+                        <field name="description" nolabel="1" placeholder="Terms..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_od19_service_level" model="ir.actions.act_window">
+        <field name="name">Service Levels</field>
+        <field name="res_model">service.level</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 7 · รายงานทางการเงิน — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 7 · รายงานทางการเงิน<br>Financial Reports — ทีละหน้าจอ</h1>
+    <h2>MIS Reports → งบแสดงฐานะทางการเงิน → เจาะดูรายการบัญชี → ตรวจสอบความสมดุล → งบการเงินระดับหัวข้อบัญชี → งบกำไรขาดทุน → กระแสเงินสด/งบประมาณ → รายงานภาษีไทย → พิมพ์รายงานภาษี → e-WHT/ภาษีรอตัดบัญชี/อากรแสตมป์ → แบบพิมพ์ Jasper</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอรายงานทางการเงินและภาษีทีละขั้น พร้อมหมายเลขชี้จุดที่ต้องกด
+      อ้างอิงฟอร์ม ฟิลด์ และปุ่มของโมดูล <code>od19_mis_balance_sheet</code> ·
+      <code>od19_mis_financial_statements</code> · <code>od19_thai_tax_reports</code> ·
+      <code>od19_reporting_jasper</code> ที่ติดตั้งในระบบจริง
+      หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 7 · รายงานทางการเงิน</strong></div>
+      <div><span>จำนวนขั้น</span><strong>11 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น โมดูลอ้างอิง และป้ายกำกับมาตรฐาน/ปรับแต่ง
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของงานรายงานทางการเงิน</h3>
+    <div class="strip">
+      <span class="s">1 เข้า MIS Reports</span><span class="a">›</span>
+      <span class="s">2 พรีวิวงบดุล</span><span class="a">›</span>
+      <span class="s">3 เจาะดูรายการบัญชี</span><span class="a">›</span>
+      <span class="s">4 ตรวจสอบความสมดุล</span><span class="a">›</span>
+      <span class="s">5 งบการเงินหัวข้อบัญชี</span><span class="a">›</span>
+      <span class="s">6 งบกำไรขาดทุน</span><span class="a">›</span>
+      <span class="s">7 กระแสเงินสด/งบประมาณ</span><span class="a">›</span>
+      <span class="s">8 เปิดวิซาร์ดภาษี</span><span class="a">›</span>
+      <span class="s">9 พิมพ์รายงานภาษี</span><span class="a">›</span>
+      <span class="s">10 e-WHT/รอตัดบัญชี/อากรแสตมป์</span><span class="a">›</span>
+      <span class="s">11 แบบพิมพ์ Jasper</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เข้าแอปการบัญชี แล้วเปิดรายการงบ MIS Reports</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › การบัญชี (Accounting) › <b>รายงาน (Reporting)</b> › MIS Reporting › <b>MIS Reports</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> การบัญชี</div>
+              <div class="mi">การตั้งค่า</div>
+              <div class="mi active"><span class="mk">1</span>&nbsp;รายงาน</div>
+              <div class="mi">ลูกค้า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การบัญชี</span><span>›</span><span>รายงาน</span><span>›</span><span>MIS Reporting</span><span>›</span><span class="cur">MIS Reports</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">รายงาน MIS (MIS Reports)</div>
+                <div class="btns"><span class="btn ghost">🔍 ค้นหา</span></div></div>
+              <table class="lines">
+                <thead><tr><th>รายงาน (Report)</th><th>แม่แบบ (Template)</th><th>เปรียบเทียบ</th><th>เครื่องมือ</th></tr></thead>
+                <tbody>
+                  <tr><td>งบแสดงฐานะทางการเงิน <span class="mk">2</span></td><td>Balance Sheet</td><td>3 งวด</td><td>🔍 <span class="mk">3</span> · 🖨 · ⤓</td></tr>
+                  <tr><td>งบกำไรขาดทุน</td><td>Profit &amp; Loss</td><td>3 งวด</td><td>🔍 🖨 ⤓</td></tr>
+                  <tr><td>งบกระแสเงินสด</td><td>Cash Flow</td><td>3 งวด</td><td>🔍 🖨 ⤓</td></tr>
+                  <tr><td>งบประมาณประจำปี</td><td>Budget (P&amp;L)</td><td>เทียบผลจริง</td><td>🔍 🖨 ⤓</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info"><span>ℹ️</span><span>ต้องมีสิทธิ์ <b>group_account_readonly</b> ขึ้นไป · ปุ่มเร็ว = <b>Preview</b> (🔍) · <b>Print</b> (🖨) · <b>Export XLSX</b> (⤓)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>คลิกตัวสลับแอป เลือก <b>การบัญชี (Accounting)</b> และเปิดเมนู <b>รายงาน (Reporting)</b></li>
+            <li>เข้า <b>MIS Reporting › MIS Reports</b> เพื่อดูรายการงบทั้งหมด</li>
+            <li>ใช้ปุ่มด่วน <b>Preview / Print / Export</b> บนแต่ละแถว</li>
+          </ol>
+          <div class="tip">นอกจาก MIS Reports ยังมี <b>Last Reports Generated</b> — รายการงบชั่วคราวที่เพิ่งออกรายการล่าสุด</div>
+          <div class="mod">โมดูล: <code>od19_mis_balance_sheet</code> · <code>od19_mis_financial_statements</code> · <code>mis_builder</code> (OCA)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>พรีวิว งบแสดงฐานะทางการเงิน (MIS Balance Sheet)</h3>
+          <div class="path">เส้นทาง: MIS Reports › <b>งบแสดงฐานะทางการเงิน</b> › <b>Preview</b> › ตรวจพารามิเตอร์ (Target Moves = Posted)</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> การบัญชี</div>
+              <div class="mi">การตั้งค่า</div>
+              <div class="mi active">รายงาน</div>
+              <div class="mi">ลูกค้า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การบัญชี</span><span>›</span><span>รายงาน</span><span>›</span><span class="cur">งบแสดงฐานะทางการเงิน (Balance Sheet)</span>
+              <span class="sp"></span><span class="ctl">🖨 ⤓ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">งบแสดงฐานะทางการเงิน (Balance Sheet)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;Preview</span><span class="btn ghost">Print</span><span class="btn ghost">Export XLSX</span></div></div>
+              <div class="grp"><div class="gt">พารามิเตอร์รายงาน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">แม่แบบ (Template) <span class="mk">2</span></div><div class="vv">งบแสดงฐานะทางการเงิน (Balance Sheet)</div></div>
+                  <div class="fld"><div class="lb">Target Moves (นับเฉพาะ post)</div><div class="vv">Posted</div></div>
+                  <div class="fld"><div class="lb">วันที่อ้างอิง (Base date) <span class="mk">4</span></div><div class="vv sel">31/12/2026</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>รายการ <span class="mk">3</span></th><th>งวดนี้</th><th>เดือนก่อน</th><th>ปีก่อน</th></tr></thead>
+                <tbody>
+                  <tr><td>เงินสดและรายการเทียบเท่าเงินสด</td><td class="num">2,450,000</td><td class="num">2,110,000</td><td class="num">1,780,000</td></tr>
+                  <tr><td>ลูกหนี้การค้าและลูกหนี้อื่น</td><td class="num">3,120,000</td><td class="num">2,980,000</td><td class="num">2,540,000</td></tr>
+                  <tr><td><b>รวมสินทรัพย์</b></td><td class="num"><b>9,860,000</b></td><td class="num"><b>9,410,000</b></td><td class="num"><b>8,220,000</b></td></tr>
+                  <tr><td>เจ้าหนี้การค้าและเจ้าหนี้อื่น</td><td class="num">1,240,000</td><td class="num">1,180,000</td><td class="num">980,000</td></tr>
+                  <tr><td><b>รวมส่วนของผู้ถือหุ้น</b></td><td class="num"><b>6,020,000</b></td><td class="num"><b>5,760,000</b></td><td class="num"><b>5,100,000</b></td></tr>
+                </tbody>
+              </table>
+              <div class="alert info"><span>ℹ️</span><span>งบนี้อาศัย <b>MIS Builder</b> — แก้สูตร KPI ได้โดยไม่กระทบข้อมูลบัญชีจริง · แต่ละคอลัมน์คือหนึ่งงวดเปรียบเทียบ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กดปุ่ม <b>Preview</b> (แว่นขยาย) เพื่อดูผลทันที</li>
+            <li>ตรวจพารามิเตอร์ <b>Template</b> = งบแสดงฐานะทางการเงิน และ <b>Target Moves</b> = Posted</li>
+            <li>อ่านตาราง KPI — แต่ละบรรทัดคือ KPI แต่ละคอลัมน์คือหนึ่งงวด</li>
+            <li>เปลี่ยน <b>Base date</b> เพื่อเลื่อนงวดแบบ relative</li>
+          </ol>
+          <div class="tip">KPI แยกตามประเภทบัญชี (account_type) เช่น เงินสด = <code>asset_cash</code> · ลูกหนี้ = <code>asset_receivable</code> — ยอดดึงแบบสะสมจากต้นกาล</div>
+          <div class="mod">โมดูล: <code>od19_mis_balance_sheet</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>เจาะดูรายละเอียด (Drill-down) รายการบัญชีที่เป็นยอดนั้น</h3>
+          <div class="path">เส้นทาง: งบแสดงฐานะทางการเงิน › คลิก <b>ตัวเลขที่ขีดเส้นใต้</b> › ระบบเปิด <b>รายการบัญชี (Journal Items)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> การบัญชี</div>
+              <div class="mi">การตั้งค่า</div>
+              <div class="mi active">รายงาน</div>
+              <div class="mi">ลูกค้า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>งบแสดงฐานะทางการเงิน</span><span>›</span><span class="cur">รายการบัญชี — เงินสดและรายการเทียบเท่าเงินสด</span>
+              <span class="sp"></span><span class="ctl">▾ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">รายการบัญชี (Journal Items)</div>
+                <div class="btns"><span class="btn ghost">Export XLSX</span></div></div>
+              <table class="lines">
+                <thead><tr><th>วันที่ <span class="mk">1</span></th><th>เลขที่</th><th>คู่ค้า</th><th>เดบิต <span class="mk">2</span></th><th>เครดิต</th></tr></thead>
+                <tbody>
+                  <tr><td>05/12/2026</td><td>BNK1/2026/0087</td><td>บริษัท สยาม ก่อสร้าง จำกัด</td><td class="num">850,000</td><td class="num">0</td></tr>
+                  <tr><td>18/12/2026</td><td>PV/2026/0231</td><td>บริษัท อีสาน อุตสาหกรรม จำกัด</td><td class="num">0</td><td class="num">320,000</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info"><span>ℹ️</span><span>รายการที่แสดงเป็นยอดที่ประกอบขึ้นเป็น KPI นั้น · ใช้ <b>ตัวกรอง (Filters)</b> เพื่อไล่ดูตามช่วงวันที่/บัญชี <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>คลิก <b>ตัวเลขที่ขีดเส้นใต้</b> ในบรรทัด KPI ที่ต้องการ (เช่น เงินสด)</li>
+            <li>ระบบเปิด <b>รายการบัญชี (journal items)</b> ที่ประกอบเป็นยอดนั้น</li>
+            <li>ใช้ <b>ตัวกรอง (Filters)</b> เพื่อไล่ดูรายการตามช่วงวันที่/บัญชี</li>
+          </ol>
+          <div class="tip">คุณสมบัติ drill-down มาจาก MIS Builder — ช่วยกระทบยอดงบกับรายละเอียดได้ทันทีโดยไม่ต้องเปิดเมนูอื่น</div>
+          <div class="mod">โมดูล: <code>od19_mis_balance_sheet</code> · <code>mis_builder</code> (OCA)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>ตรวจสอบความสมดุลของงบ (bs_check — BS - Good / BS - Bad)</h3>
+          <div class="path">เส้นทาง: งบแสดงฐานะทางการเงิน › บรรทัดท้าย <b>ผลต่าง (สินทรัพย์ − หนี้สินและส่วนของผู้ถือหุ้น)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> การบัญชี</div>
+              <div class="mi">การตั้งค่า</div>
+              <div class="mi active">รายงาน</div>
+              <div class="mi">ลูกค้า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>งบแสดงฐานะทางการเงิน</span><span>›</span><span class="cur">บรรทัดตรวจสอบ</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บรรทัดตรวจสอบความสมดุล (bs_check)</div>
+                <div class="btns"><span class="btn ghost">Settings</span></div></div>
+              <div class="grp"><div class="gt">ผลต่าง</div>
+                <div class="row">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ผลต่าง = สินทรัพย์ − (หนี้สิน + ส่วนของผู้ถือหุ้น) <span class="mk">1</span></div><div class="vv">0.00</div></div>
+                  <div class="fld"><div class="lb">สถานะงบ (style_expression) <span class="mk">2</span></div><div class="vv"><span class="badge ok">BS - Good</span></div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>กรณี</th><th>เงื่อนไข</th><th>ผลลัพธ์ <span class="mk">3</span></th></tr></thead>
+                <tbody>
+                  <tr><td>งบสมดุล</td><td>|ผลต่าง| &lt; 0.005</td><td><span class="badge ok">BS - Good</span> (เขียว)</td></tr>
+                  <tr><td>งบไม่สมดุล</td><td>ผลต่างไม่เป็น 0</td><td><span class="badge bad">BS - Bad</span> (แดง · ตัวหนา)</td></tr>
+                </tbody>
+              </table>
+              <div class="alert warn"><span>⚠️</span><span>ถ้าพบ <b>BS - Bad</b> ให้ตรวจ (1) Target Moves ตั้งเป็น Posted (2) รายการที่ยังไม่ลงบัญชี (3) งวดของแต่ละคอลัมน์สอดคล้องกัน</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ดูบรรทัด <b>bs_check</b> = ผลต่าง (สินทรัพย์ − หนี้สินและส่วนของผู้ถือหุ้น)</li>
+            <li>ถ้าผลต่าง &lt; 0.005 → แสดง <b>BS - Good</b> (เขียว)</li>
+            <li>ถ้าผลต่างไม่เป็น 0 → แสดง <b>BS - Bad</b> (แดง) ต้องตรวจสอบ</li>
+          </ol>
+          <div class="gate">ด่านตรวจ: งบดุลที่ถูกต้องต้องสมดุลเสมอ — ถ้าขึ้น BS - Bad อย่านำไปใช้ก่อนแก้ไข</div>
+          <div class="mod">โมดูล: <code>od19_mis_balance_sheet</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>งบการเงินระดับหัวข้อบัญชี (MIS Financial Statements)</h3>
+          <div class="path">เส้นทาง: การบัญชี › <b>รายงาน MIS / งบประมาณ (MIS Reports / Budgets)</b> › เลือกรายงาน + งวดเปรียบเทียบ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> การบัญชี</div>
+              <div class="mi">การตั้งค่า</div>
+              <div class="mi active">รายงาน</div>
+              <div class="mi">ลูกค้า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การบัญชี</span><span>›</span><span class="cur">รายงาน MIS / งบประมาณ (MIS Reports / Budgets)</span>
+              <span class="sp"></span><span class="ctl">🖨 ⤓ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">งบการเงินมาตรฐาน (MIS Financial Statements)</div>
+                <div class="btns"><span class="btn ghost">Print (PDF)</span></div></div>
+              <div class="grp"><div class="gt">พารามิเตอร์</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> รายงาน (Report) <span class="mk">1</span></div><div class="vv sel">งบกำไรขาดทุน (Profit &amp; Loss)</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> งวดเปรียบเทียบ (Comparison) <span class="mk">2</span></div><div class="vv sel">เดือนปัจจุบัน / เดือนก่อน / ปีก่อน</div></div>
+                  <div class="fld"><div class="lb">พิมพ์แนวนอน (Landscape PDF) <span class="mk">4</span></div><div class="vv">☑ เปิดใช้งาน</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>รายงาน</th><th>รหัส</th><th>รายละเอียด</th></tr></thead>
+                <tbody>
+                  <tr><td>งบแสดงฐานะทางการเงิน</td><td><code>mis_report_balance_sheet</code></td><td>สินทรัพย์ / หนี้สิน / ส่วนของผู้ถือหุ้น</td></tr>
+                  <tr><td>งบกำไรขาดทุน</td><td><code>mis_report_profit_loss</code></td><td>รายได้ − ค่าใช้จ่าย = กำไร/ขาดทุน</td></tr>
+                  <tr><td>งบกระแสเงินสด (วิธีทางอ้อม)</td><td><code>mis_report_cash_flow</code></td><td>กิจกรรมดำเนินงาน/ลงทุน/จัดหาเงิน</td></tr>
+                  <tr><td>งบประมาณประจำปี</td><td><code>mis_budget_annual_pl</code></td><td>งบประมาณเทียบผลจริง</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info"><span>ℹ️</span><span>สไตล์ที่ติดตั้งให้ <span class="mk">3</span> : <span class="badge gray">FS - line</span> <span class="badge gray">FS - group header</span> <span class="badge gray">FS - sub total</span> <span class="badge info">FS - total</span> <span class="badge ok">FS - Good</span> <span class="badge bad">FS - Bad</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>รายงาน (Report)</b> จากชุดที่ติดตั้งให้ทั้ง 4 รายงาน</li>
+            <li>เลือก <b>งวดเปรียบเทียบ (Comparison)</b> เดือนปัจจุบัน/เดือนก่อน/ปีก่อน</li>
+            <li>ตรวจสไตล์การจัดรูปแบบที่ติดตั้งให้ (FS - total / Good / Bad)</li>
+            <li>ตั้ง <b>พิมพ์แนวนอน (Landscape PDF)</b> เพื่อส่งผู้บริหาร</li>
+          </ol>
+          <div class="tip">ข้อมูลถูกติดตั้งแบบ <code>noupdate="1"</code> — ปรับแก้รายงาน/สไตล์ได้จากหน้าจอ MIS Builder โดยไม่ถูกเขียนทับเมื่ออัปเดตโมดูล</div>
+          <div class="mod">โมดูล: <code>od19_mis_financial_statements</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>งบกำไรขาดทุน (Profit &amp; Loss) — รายได้ − ค่าใช้จ่าย</h3>
+          <div class="path">เส้นทาง: รายงาน MIS › เลือก <b>งบกำไรขาดทุน (Profit &amp; Loss)</b> › เลือกช่วงวันที่/บริษัท</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> การบัญชี</div>
+              <div class="mi">การตั้งค่า</div>
+              <div class="mi active">รายงาน</div>
+              <div class="mi">ลูกค้า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การบัญชี</span><span>›</span><span>รายงาน MIS</span><span>›</span><span class="cur">งบกำไรขาดทุน (Profit &amp; Loss)</span>
+              <span class="sp"></span><span class="ctl">🖨 ⤓ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">งบกำไรขาดทุน (Profit &amp; Loss)</div>
+                <div class="btns"><span class="btn ghost">Print</span><span class="btn ghost">Export XLSX</span></div></div>
+              <table class="lines">
+                <thead><tr><th>รายการ</th><th>งวดนี้</th><th>เดือนก่อน</th><th>ปีก่อน</th></tr></thead>
+                <tbody>
+                  <tr><td>รายได้ (Revenue) <span class="mk">1</span></td><td class="num">12,400,000</td><td class="num">11,050,000</td><td class="num">9,860,000</td></tr>
+                  <tr><td>ต้นทุนขายและบริการ (Cost of Revenue)</td><td class="num">8,320,000</td><td class="num">7,640,000</td><td class="num">6,910,000</td></tr>
+                  <tr><td><b>กำไรขั้นต้น (Gross Profit)</b> <span class="mk">2</span></td><td class="num"><b>4,080,000</b></td><td class="num"><b>3,410,000</b></td><td class="num"><b>2,950,000</b></td></tr>
+                  <tr><td>ค่าใช้จ่ายดำเนินงาน (Operating Expenses)</td><td class="num">2,150,000</td><td class="num">1,980,000</td><td class="num">1,720,000</td></tr>
+                  <tr><td><b>กำไร(ขาดทุน)สุทธิ (Net Profit)</b> <span class="mk">3</span></td><td class="num"><b>1,930,000</b></td><td class="num"><b>1,430,000</b></td><td class="num"><b>1,230,000</b></td></tr>
+                </tbody>
+              </table>
+              <div class="alert ok"><span>✅</span><span>ตารางมี 3 คอลัมน์เปรียบเทียบตาม Instance ที่ตั้งไว้ — พิมพ์เป็น PDF แนวนอนได้ทันที</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>อ่านบรรทัด <b>รายได้ (Revenue)</b> ตามงวด</li>
+            <li>อ่านบรรทัด <b>กำไรขั้นต้น (Gross Profit)</b> = รายได้ − ต้นทุนขาย</li>
+            <li>อ่านบรรทัด <b>กำไร(ขาดทุน)สุทธิ (Net Profit)</b> = กำไรขั้นต้น − ค่าใช้จ่ายดำเนินงาน</li>
+          </ol>
+          <div class="tip">เทียบกับงบดุลได้: กำไรสุทธิของงวดจะปรากฏในส่วนของผู้ถือหุ้นบรรทัด “กำไร(ขาดทุน)สุทธิสำหรับงวด”</div>
+          <div class="mod">โมดูล: <code>od19_mis_financial_statements</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>งบกระแสเงินสด (วิธีทางอ้อม) และงบประมาณประจำปี</h3>
+          <div class="path">เส้นทาง: รายงาน MIS › เลือก <b>งบกระแสเงินสด</b> หรือ <b>งบประมาณประจำปี</b> › เทียบผลจริง</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> การบัญชี</div>
+              <div class="mi">การตั้งค่า</div>
+              <div class="mi active">รายงาน</div>
+              <div class="mi">ลูกค้า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>รายงาน MIS</span><span>›</span><span class="cur">งบกระแสเงินสด / งบประมาณ</span>
+              <span class="sp"></span><span class="ctl">🖨 ⤓ ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">งบกระแสเงินสด (วิธีทางอ้อม) / งบประมาณประจำปี</div>
+                <div class="btns"><span class="btn ghost">Print</span></div></div>
+              <div class="tabs"><span class="tb on"><span class="mk">1</span>&nbsp;งบกระแสเงินสด</span><span class="tb">งบประมาณ (Budget)</span></div>
+              <table class="lines">
+                <thead><tr><th>รายการ</th><th>งวดนี้</th><th>งวดก่อน</th></tr></thead>
+                <tbody>
+                  <tr><td>กระแสเงินสดจากกิจกรรมดำเนินงาน <span class="mk">2</span></td><td class="num">2,780,000</td><td class="num">2,120,000</td></tr>
+                  <tr><td>กระแสเงินสดจากกิจกรรมลงทุน</td><td class="num">(640,000)</td><td class="num">(410,000)</td></tr>
+                  <tr><td>กระแสเงินสดจากกิจกรรมจัดหาเงิน</td><td class="num">(180,000)</td><td class="num">(150,000)</td></tr>
+                  <tr><td><b>เงินสดสุทธิเพิ่มขึ้น (ลดลง)</b></td><td class="num"><b>1,960,000</b></td><td class="num"><b>1,560,000</b></td></tr>
+                </tbody>
+              </table>
+              <table class="lines">
+                <thead><tr><th>งบประมาณเทียบผลจริง (Budget)</th><th>งบประมาณ</th><th>ผลจริง <span class="mk">3</span></th><th>ผลต่าง</th></tr></thead>
+                <tbody>
+                  <tr><td>กำไร(ขาดทุน)สุทธิ</td><td class="num">1,800,000</td><td class="num">1,930,000</td><td class="num">+130,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>สลับแท็บ <b>งบกระแสเงินสด</b> / <b>งบประมาณ (Budget)</b></li>
+            <li>ดูหมวด <b>กระแสเงินสดจากกิจกรรมดำเนินงาน</b> เป็นหลัก</li>
+            <li>ดู <b>งบประมาณเทียบผลจริง</b> เพื่อวิเคราะห์ผลต่าง</li>
+          </ol>
+          <div class="tip">งบกระแสเงินสดแบบวิธีทางอ้อมเริ่มจากกำไรสุทธิแล้วปรับด้วยรายการที่ไม่ใช่เงินสด · งบประมาณประจำปี (mis_budget_annual_pl) เทียบกับผลจริง</div>
+          <div class="mod">โมดูล: <code>od19_mis_financial_statements</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>เปิดวิซาร์ดรายงานภาษีไทย (Thai Tax Reports Wizard)</h3>
+          <div class="path">เส้นทาง: การบัญชี › รายงาน › <b>รายงานภาษีไทย (Thai Tax Reports)</b> › กำหนดช่วงวันที่/บริษัท/ประเภทรายงาน</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> การบัญชี</div>
+              <div class="mi">การตั้งค่า</div>
+              <div class="mi active">รายงาน</div>
+              <div class="mi">ลูกค้า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การบัญชี</span><span>›</span><span>รายงาน</span><span>›</span><span class="cur">รายงานภาษีไทย (Thai Tax Reports)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">รายงานภาษีไทย (Thai Tax Report Wizard)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">5</span>&nbsp;พิมพ์ (Print)</span></div></div>
+              <div class="grp"><div class="gt">เงื่อนไขรายงาน</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">จากวันที่ (From Date) <span class="mk">1</span></div><div class="vv sel">01/12/2026</div></div>
+                  <div class="fld"><div class="lb">ถึงวันที่ (To Date) <span class="mk">2</span></div><div class="vv sel">31/12/2026</div></div>
+                  <div class="fld"><div class="lb">บริษัท (Company) <span class="mk">3</span></div><div class="vv sel">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ประเภทรายงาน (Report Type) <span class="mk">4</span></div><div class="vv sel">VAT Sales Register (สมุดรายการภาษีขาย)</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ประเภทรายงาน 14 ประเภท: ทะเบียนภาษีขาย/ซื้อ · ทะเบียนหัก ณ ที่จ่าย · ภ.พ.30 · ภ.พ.36 · ภ.ง.ด.3 · ภ.ง.ด.53 · ภ.ง.ด.54 · ภ.ง.ด.50 · ภ.ง.ด.51 · NPAE · ส.บช.3 (SBC3) · ภ.ธ.40 · อากรแสตมป์</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กำหนด <b>จากวันที่ (From Date)</b></li>
+            <li>กำหนด <b>ถึงวันที่ (To Date)</b></li>
+            <li>เลือก <b>บริษัท (Company)</b></li>
+            <li>เลือก <b>ประเภทรายงาน (Report Type)</b> จาก 14 ประเภท</li>
+            <li>กด <b>พิมพ์ (Print)</b> เพื่อเปิดรายงาน QWeb PDF ตามประเภทที่เลือก</li>
+          </ol>
+          <div class="gate">ด่านตรวจ: ตัวเลขทุกรายงานดึงจากใบกำกับที่ <b>post แล้วเท่านั้น</b> — ก่อนยื่นสรรพากรควรตรวจว่าปิดงวดบัญชีเรียบร้อย</div>
+          <div class="mod">โมดูล: <code>od19_thai_tax_reports</code> · <code>l10n_th_account_tax</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>พิมพ์รายงานภาษี — ทะเบียนภาษีขาย / กระทบ ภ.พ.30</h3>
+          <div class="path">เส้นทาง: วิซาร์ดภาษี › เลือก <b>ทะเบียนภาษีขาย (VAT Sales Register)</b> › <b>พิมพ์ (Print)</b> › ตรวจยอดกับ ภ.พ.30</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> การบัญชี</div>
+              <div class="mi">การตั้งค่า</div>
+              <div class="mi active">รายงาน</div>
+              <div class="mi">ลูกค้า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>รายงานภาษีไทย</span><span>›</span><span class="cur">ทะเบียนภาษีขาย (VAT Sales Register)</span>
+              <span class="sp"></span><span class="ctl">🖨 ⤓</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ทะเบียนภาษีขาย (VAT Sales Register)</div>
+                <div class="btns"><span class="btn ghost">Print</span></div></div>
+              <table class="lines">
+                <thead><tr><th>เลขที่ใบกำกับ <span class="mk">1</span></th><th>วันที่</th><th>เลขผู้เสียภาษี</th><th>ชื่อผู้ซื้อ</th><th>มูลค่า</th><th>VAT <span class="mk">2</span></th></tr></thead>
+                <tbody>
+                  <tr><td>INV/2026/0042</td><td>05/12/2026</td><td>0105558123456</td><td>บริษัท สยาม ก่อสร้าง จำกัด</td><td class="num">480,000</td><td class="num">33,600</td></tr>
+                  <tr><td>INV/2026/0048</td><td>18/12/2026</td><td>0105558987654</td><td>บริษัท อีสาน อุตสาหกรรม จำกัด</td><td class="num">320,000</td><td class="num">22,400</td></tr>
+                </tbody>
+              </table>
+              <div class="tot"><span>รวมมูลค่า <b>800,000</b></span><span>รวม VAT ขาย <b>56,000</b> <span class="mk">3</span></span></div>
+              <div class="alert info"><span>ℹ️</span><span>ยอด <b>ภาษีมูลค่าเพิ่มขาย</b> ใช้กระทบกับแบบ <b>ภ.พ.30</b> (และยอดหัก ณ ที่จ่ายกับ ภ.ง.ด.3/53)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจรายการทะเบียนภาษีขายที่ดึงจากใบกำกับที่ <b>post แล้ว</b></li>
+            <li>ตรวจยอด <b>ภาษีมูลค่าเพิ่มขาย (VAT)</b> เพื่อกระทบกับ ภ.พ.30</li>
+            <li>ใช้ <b>ยอดรวม (Total)</b> ในการยื่นสรรพากร</li>
+          </ol>
+          <div class="tip">พิมพ์รายงานอื่นได้ด้วยวิธีเดียวกัน: ภ.พ.36 (นำส่ง), ภ.ง.ด.3/53/54, ภ.ง.ด.50/51, NPAE, ส.บช.3, ภ.ธ.40, ทะเบียนอากรแสตมป์</div>
+          <div class="mod">โมดูล: <code>od19_thai_tax_reports</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>e-Withholding Tax · ภาษีรอตัดบัญชี (TAS 12) · อากรแสตมป์</h3>
+          <div class="path">เส้นทาง: รายงานภาษีไทย › <b>e-Withholding Tax</b> › ส่งเข้าธนาคาร · ใบงาน <b>Deferred Tax</b> › Post · <b>อากรแสตมป์</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> การบัญชี</div>
+              <div class="mi">การตั้งค่า</div>
+              <div class="mi active">รายงาน</div>
+              <div class="mi">ลูกค้า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>รายงานภาษีไทย</span><span>›</span><span class="cur">e-Withholding Tax</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ยื่นหัก ณ ที่จ่ายอิเล็กทรอนิกส์ (e-Withholding Tax)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">2</span>&nbsp;ส่งเข้าธนาคาร (Submit to Bank)</span><span class="btn ghost">ลองใหม่ (Retry)</span></div></div>
+              <div class="grp"><div class="gt">รายการส่ง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> เลขรายการ (EWHT/ปี) <span class="mk">1</span></div><div class="vv">EWHT/2026/0012</div></div>
+                  <div class="fld"><div class="lb">ช่องทาง (channel)</div><div class="vv sel">live</div></div>
+                  <div class="fld"><div class="lb">สถานะ (Status) <span class="mk">3</span></div><div class="vv"><span class="badge warn">ตอบรับแล้ว (Accepted)</span></div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>ใบงาน</th><th>ปุ่ม</th><th>ผลลัพธ์</th></tr></thead>
+                <tbody>
+                  <tr><td>ภาษีรอตัดบัญชี (Deferred Tax · TAS 12)</td><td>Post <span class="mk">4</span></td><td>คำนวณ DTA/DTL → บันทึกบัญชีแล้ว (Posted)</td></tr>
+                  <tr><td>อากรแสตมป์ (Stamp Duty)</td><td>ทำเครื่องหมายจ่าย (Mark Paid)</td><td>ฉบับร่าง → จ่ายแล้ว (Paid)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดรายการส่ง <b>e-Withholding Tax</b> และดึงรายการหัก ณ ที่จ่าย</li>
+            <li>เลือกช่องทาง channel = mock/live แล้วกด <b>ส่งเข้าธนาคาร (Submit to Bank)</b></li>
+            <li>ตรวจ <b>สถานะ</b> ตอบรับแล้ว / ถูกปฏิเสธ / ล้มเหลว (กด Retry ได้)</li>
+            <li>ใบงาน <b>ภาษีรอตัดบัญชี (TAS 12)</b> — กรอกแล้วกด <b>Post</b> เพื่อคำนวณ DTA/DTL</li>
+          </ol>
+          <div class="tip">อากรแสตมป์รองรับอัตราแบบขั้นบันได (scale) และแบบคงที่ (fixed) — คำนวณอัตโนมัติจากมูลค่าสัญญา</div>
+          <div class="mod">โมดูล: <code>od19_thai_tax_reports</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>แบบพิมพ์ Jasper (Jasper Reports) — งบ/บัญชี/ภาษี</h3>
+          <div class="path">เส้นทาง: การบัญชี › รายงาน › <b>แบบพิมพ์ Jasper (Jasper Reports)</b> › เลือกแบบพิมพ์ › <b>พิมพ์ (Print)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> การบัญชี</div>
+              <div class="mi">การตั้งค่า</div>
+              <div class="mi active">รายงาน</div>
+              <div class="mi">ลูกค้า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การบัญชี</span><span>›</span><span>รายงาน</span><span>›</span><span class="cur">แบบพิมพ์ Jasper (Jasper Reports)</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">แบบพิมพ์ Jasper (Jasper Reports)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">3</span>&nbsp;พิมพ์ (Print)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>แบบพิมพ์ <span class="mk">2</span></th><th>ไฟล์</th><th>ใช้ทำอะไร</th></tr></thead>
+                <tbody>
+                  <tr><td>งบกำไรขาดทุน / งบดุล</td><td><code>pl_bs</code></td><td>พิมพ์งบการเงินแบบกำหนดหัวข้อเอง</td></tr>
+                  <tr><td>งบทดลอง (Trial Balance)</td><td><code>trial_balance_report</code></td><td>ตรวจยอดเดบิต–เครดิต</td></tr>
+                  <tr><td>บัญชีแยกประเภท (General Ledger)</td><td><code>general_ledger</code></td><td>ดูการเคลื่อนไหวรายบัญชี</td></tr>
+                  <tr><td>รายงานภาษีขาย/ซื้อ</td><td><code>sales_tax_report</code> · <code>purchase_tax_report</code></td><td>แนบยื่นสรรพากร</td></tr>
+                  <tr><td>อายุลูกหนี้/เจ้าหนี้ (AR/AP Aging)</td><td><code>ar_ap_aging_report</code></td><td>วิเคราะห์หนี้ค้างตามอายุ</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info"><span>ℹ️</span><span>แบบพิมพ์ Jasper <span class="mk">1</span> ใช้ <b>JasperStarter</b> ร่วมกับฟอนต์ไทย (Sarabun/RSU) — พิมพ์เป็น PDF รองรับภาษาไทย</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เข้าเมนู <b>แบบพิมพ์ Jasper (Jasper Reports)</b> ในแอปการบัญชี</li>
+            <li>เลือก <b>แบบพิมพ์</b> ที่ต้องการ (งบ/บัญชี/ภาษี/AR-AP)</li>
+            <li>กด <b>พิมพ์ (Print)</b> เพื่อสร้างไฟล์ PDF</li>
+          </ol>
+          <div class="tip">แบบพิมพ์ Jasper ใช้สำหรับเอกสารที่ต้องจัดหน้าตายตัว (invoice/ใบกำกับ/ใบสำคัญ/งบ) — ต่างจากรายงาน QWeb ที่ยืดหยุ่นกว่า</div>
+          <div class="mod">โมดูล: <code>od19_reporting_jasper</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาครายงานทางการเงิน)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>งบไม่สมดุล (BS - Bad)</b> อย่านำไปใช้ก่อนแก้ — ตรวจ Target Moves = Posted, รายการที่ยังไม่ลงบัญชี และงวดของแต่ละคอลัมน์</div>
+      <div class="ec"><b>ยังไม่ปิดงวดบัญชี</b> ตัวเลของบอาจเปลี่ยนภายหลัง — ควรปิดงวดก่อนออกรายงานทางการเพื่อความแม่นยำ</div>
+      <div class="ec"><b>หลายบริษัท (Multi-company)</b> ต้องเปิด Multi-company และมีสิทธิ์หลายบริษัทจึงจะรวมยอดได้</div>
+      <div class="ec"><b>งวดแบบ relative vs fixed</b> relative เลื่อนตาม Base date · fixed ระบุช่วงวันที่ตายตัว (เหมาะกับงวดที่ปิดแล้ว)</div>
+      <div class="ec"><b>รายงานภาษีดึงเฉพาะใบกำกับที่ post แล้ว</b> ถ้ายอดไม่ตรง ให้ตรวจว่าใบกำกับที่เกี่ยวข้องลงบัญชีครบหรือไม่</div>
+      <div class="ec"><b>อัตราแลกเปลี่ยน</b> รายการต่างประเทศต้องมีเรตล่าสุด (ดึงจาก BOT) มิฉะนั้นยอดงบ/ภาษีอาจคลาดเคลื่อน</div>
+      <div class="ec"><b>ภาษีรอตัดบัญชี (TAS 12)</b> ต้องกำหนดหมวด (สินทรัพย์ถาวร/ประมาณการ/ค่าเผื่อ/สินค้าคงเหลือ) และอัตราภาษีให้ถูกก่อน Post</div>
+      <div class="ec"><b>แบบพิมพ์ Jasper ต้องมี Java/JasperStarter</b> และฟอนต์ไทยในชุดติดตั้ง — ถ้าไม่มีจะพิมพ์ PDF ภาษาไทยไม่ได้</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 7 รายงานทางการเงิน</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

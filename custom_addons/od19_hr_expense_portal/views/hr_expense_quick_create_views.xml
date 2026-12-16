@@ -5,16 +5,16 @@
         <field name="name">od19.expense.quick.create.form</field>
         <field name="model">od19.expense.quick.create</field>
         <field name="arch" type="xml">
-            <form string="ยื่นใบเบิกค่าใช้จ่าย">
+            <form string="Submit Expense Claim">
                 <group>
-                    <group name="step1" string="1. ข้อมูลเบื้องต้น">
+                    <group name="step1" string="1. General Information">
                         <field name="expense_category_id"/>
                         <field name="employee_id"/>
                         <field name="expense_date"/>
                         <field name="description"/>
                         <field name="analytic_account_id"/>
                     </group>
-                    <group name="step2" string="2. จำนวนเงิน">
+                    <group name="step2" string="2. Amount">
                         <field name="currency_id" invisible="1"/>
                         <field name="od19_is_mileage" invisible="1"/>
                         <field name="amount" invisible="od19_is_mileage"/>
@@ -25,18 +25,18 @@
                         <field name="total_amount"/>
                     </group>
                 </group>
-                <group name="step3" string="3. รายละเอียดการเดินทาง"
+                <group name="step3" string="3. Travel Details"
                        invisible="not od19_is_mileage">
                     <field name="origin"/>
                     <field name="destination"/>
                 </group>
-                <group name="step4" string="4. การส่ง">
+                <group name="step4" string="4. Submission">
                     <field name="submit_now"/>
                 </group>
                 <footer>
-                    <button name="action_create_expense" string="ยื่นใบเบิก"
+                    <button name="action_create_expense" string="Submit Claim"
                             type="object" class="btn-primary"/>
-                    <button string="ยกเลิก" class="btn-secondary" special="cancel"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>
@@ -50,7 +50,7 @@
     </record>
 
     <menuitem id="menu_od19_expense_quick_create"
-              name="ยื่นใบเบิกค่าใช้จ่าย"
+              name="Submit Expense Claim"
               parent="hr_expense.menu_hr_expense_root"
               action="action_od19_expense_quick_create"
               sequence="1"

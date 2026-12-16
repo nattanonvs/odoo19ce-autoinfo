@@ -31,35 +31,33 @@ class Od19PaymentFeeLine(models.Model):
         readonly=True,
     )
     name = fields.Char(
-        string="รายละเอียด / Description",
+        string="Description",
         required=True,
     )
     account_id = fields.Many2one(
         comodel_name="account.account",
-        string="บัญชีค่าธรรมเนียม / Fee Account",
+        string="Fee Account",
         required=True,
         ondelete="restrict",
         domain="[('account_type', 'in', ('expense', 'expense_direct_cost'))]",
         check_company=True,
     )
     percent = fields.Float(
-        string="เปอร์เซ็นต์ / Percent",
+        string="Percent",
         digits=(5, 2),
-        help="ระบุเปอร์เซ็นต์เพื่อคำนวณยอดค่าธรรมเนียมจากยอดรับสุทธิ "
-        "ก่อนหักค่าธรรมเนียม (amount − WHT) ถ้าไม่ระบุจะใช้ยอดที่กรอกเอง",
+        help="Specify a percentage to compute the fee amount from the net received amount before deducting the fee (amount - WHT); if not specified, the manually entered amount is used",
     )
     amount = fields.Monetary(
-        string="จำนวน / Amount",
+        string="Amount",
         currency_field="currency_id",
         compute="_compute_amount",
         store=True,
         readonly=False,
-        help="ยอดค่าธรรมเนียม คำนวณจากเปอร์เซ็นต์เมื่อระบุ ไม่เช่นนั้นกรอกเอง",
+        help="Fee amount; computed from the percentage when specified, otherwise entered manually",
     )
     is_profit = fields.Boolean(
-        string="เป็นรายได้ / Profit",
-        help="เปิดเมื่อค่าธรรมเนียมนี้เป็นรายได้ที่บริษัทได้รับ (เช่น "
-        "ค่าบริการเพิ่มที่เก็บจากลูกค้า) แทนที่จะเป็นค่าใช้จ่าย",
+        string="Profit",
+        help="Enable when this fee is income received by the company (e.g. an extra service charge collected from the customer) instead of an expense",
     )
 
     @api.depends(

@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 19 · ส่วนที่ 1 ฐานรากระบบ &amp; ผังบัญชี — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook · ภาค 19 ส่วนที่ 1</small>
+    </div>
+    <h1>ส่วนที่ 1 · ฐานรากระบบ<br>ข้อมูลบริษัท &amp; ผังบัญชี (COA) — ทีละหน้าจอ</h1>
+    <h2>ข้อมูลนิติบุคคล → เลขผู้เสียภาษี/สาขา → สกุลเงิน THB → ปีพุทธศักราช &amp; ฟอนต์ Sarabun → แม่แบบผังบัญชีไทย → ผังบัญชี (COA) → บัญชีควบคุมที่ต้องมี → ปิดงวด/ล็อกวันที่</h2>
+    <p class="lede">
+      ส่วนนี้คือ <b>ฐานรากทั้งหมด</b> ที่ต้องตั้งก่อนทุกอย่าง เมื่อเสร็จแล้วจึงไปตั้งสมุดรายวัน/ภาษี (ส่วนที่ 2)
+      ลำดับเอกสาร (ส่วนที่ 3) และกระทบยอด (ส่วนที่ 4) ได้ ถ้าฐานรากนี้ผิด ทุกส่วนถัดไปจะเพี้ยนตาม
+      เนื้อหาอ้างอิงโมดูลที่ติดตั้งจริง <code>l10n_th</code> · <code>od19_thai_localization_base</code> ·
+      <code>od19_thai_font_support</code> และบัญชีควบคุมที่โมดูล <code>od19_accounting_features</code> ต้องใช้
+      หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 19 · ส่วนที่ 1 (ฐานราก)</strong></div>
+      <div><span>จำนวนขั้น</span><strong>8 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านส่วนนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิงของแต่ละขั้น
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน / l10n_th</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom ของ AutoInfo</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางในส่วนที่ 1 (ทำตามลำดับ)</h3>
+    <div class="strip">
+      <span class="s">1 ข้อมูลบริษัท</span><span class="a">›</span>
+      <span class="s">2 สกุลเงิน THB</span><span class="a">›</span>
+      <span class="s">3 ปี พ.ศ. &amp; ฟอนต์</span><span class="a">›</span>
+      <span class="s">4 เปิดฟีเจอร์บัญชี</span><span class="a">›</span>
+      <span class="s">5 แม่แบบผังบัญชี</span><span class="a">›</span>
+      <span class="s">6 ผังบัญชี COA</span><span class="a">›</span>
+      <span class="s">7 บัญชีควบคุม</span><span class="a">›</span>
+      <span class="s">8 ปิดงวด/ล็อกวันที่</span>
+    </div>
+
+    <p class="muted small" style="margin-top:10px">← กลับไป <a href="19_setup_index.html" style="color:var(--odoo-primary);font-weight:600">สารบัญภาค 19 (ภาพรวม &amp; เช็กลิสต์)</a></p>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>ตั้งข้อมูลนิติบุคคล (ชื่อ · เลขผู้เสียภาษี · สาขา · ที่อยู่)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › <b>บริษัท (Companies)</b> › เลือกบริษัท › แก้ไขข้อมูล › <b>บันทึก</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏢</span> การตั้งค่า</div>
+              <div class="mi active">บริษัท</div>
+              <div class="mi">ผู้ใช้</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">บริษัท › AutoInfo Co., Ltd.</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ข้อมูลบริษัท (res.company) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลนิติบุคคล</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อบริษัท (Company Name) <span class="mk">1</span></div><div class="vv">บริษัท ออโต้ อินโฟ จำกัด</div></div>
+                  <div class="fld"><div class="lb">เลขประจำตัวผู้เสียภาษี (Tax ID) <span class="mk">2</span></div><div class="vv">0105xxxxxxxxx</div></div>
+                  <div class="fld"><div class="lb">รหัสสาขา (Branch) <span class="mk">3</span></div><div class="vv sel">สำนักงานใหญ่ (00000)</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ที่อยู่ และการติดต่อ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ที่อยู่ ( Address )</div><div class="vv">เลขที่ · ถนน · ตำบล · อำเภอ</div></div>
+                  <div class="fld"><div class="lb">จังหวัด / รหัสไปรษณีย์</div><div class="vv">กรุงเทพฯ 10xxx</div></div>
+                  <div class="fld"><div class="lb">โทร / อีเมล</div><div class="vv">02-xxx-xxxx · info@auto-info.co.th</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ชื่อและเลขผู้เสียภาษีจะพิมพ์ลง <b>หัวใบกำกับภาษี/ใบเสร็จ</b> ทุกใบ — ต้องตรงกับหนังสือรับรองบริษัท (ภ.พ.20) <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>การตั้งค่า › บริษัท</b> แล้วเลือกบริษัทที่ต้องการตั้งค่า</li>
+            <li>กรอก <b>ชื่อบริษัท</b> ให้ตรงหนังสือรับรอง (มี/ไม่มี “จำกัด” ให้ตรง)</li>
+            <li>กรอก <b>เลขประจำตัวผู้เสียภาษี 13 หลัก</b> และ <b>รหัสสาขา 5 หลัก</b></li>
+            <li>กรอกที่อยู่ให้ครบ และกด <b>บันทึก</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: รหัสสาขาต้องเป็นตัวเลข <b>5 หลัก</b> (สำนักงานใหญ่ = <code>00000</code>) ระบบไม่อนุญาตรูปแบบอื่น</div>
+          <div class="tip">ถ้ามีหลายบริษัท ให้ตั้งข้อมูล <b>แยกทุกบริษัท</b> — ระบบไม่คัดลอกให้</div>
+          <div class="mod">โมดูล: <code>base</code> + <code>od19_partner_thai_fields</code> (ฟิลด์ไทย)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>ตั้งสกุลเงินหลักเป็นบาทไทย (THB)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › <b>สกุลเงิน (Currencies)</b> › ตั้ง THB เป็นสกุลหลัก › เพิ่มสกุลที่ใช้งาน</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">💱</span> สกุลเงิน</div>
+              <div class="mi active">สกุลเงิน</div>
+              <div class="mi">เรตเงินตรา</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">สกุลเงิน (Currencies)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สกุลเงิน (res.currency) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn ghost">เปิดใช้งาน (Activate)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>สกุลเงิน <span class="mk">1</span></th><th>รหัส</th><th>สัญลักษณ์</th><th>สถานะ</th></tr></thead>
+                <tbody>
+                  <tr><td>บาทไทย (Thai Baht)</td><td>THB</td><td>฿</td><td><span class="badge ok">สกุลหลักของบริษัท</span></td></tr>
+                  <tr><td>ดอลลาร์สหรัฐ (US Dollar)</td><td>USD</td><td>$</td><td><span class="badge gray">เปิดใช้งาน</span></td></tr>
+                  <tr><td>ยูโร (Euro)</td><td>EUR</td><td>€</td><td><span class="badge gray">เปิดใช้งาน</span></td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>เรตอัตราแลกเปลี่ยนปรับได้ที่ <b>เรตเงินตรา</b> และดึงอัตโนมัติจาก ธปท. (ดูภาค 18 ข้อ 5) <span class="mk">2</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจว่า <b>THB</b> ถูกตั้งเป็นสกุลหลักของบริษัทแล้ว</li>
+            <li>เปิดใช้งานเฉพาะสกุลเงินที่ธุรกิจใช้จริง (USD/EUR/CNY ถ้ามีซื้อขายต่างประเทศ)</li>
+            <li>ไปที่ <b>เรตเงินตรา</b> เพื่อดู/ดึงเรตอ้างอิง</li>
+          </ol>
+          <div class="tip">สกุลหลักห้ามลบ — ใช้เป็นฐานการแปลงทุกอย่าง ถ้าซื้อขายต่างประเทศจะตั้งเรตให้สกุลนั้น ๆ</div>
+          <div class="mod">โมดูล: <code>base</code> (+ <code>od19_currency_rate_bot</code> สำหรับดึงเรต ธปท.)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>ตั้งท้องถิ่นไทย: ปีพุทธศักราช (พ.ศ.) และฟอนต์ Sarabun</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › ทั่วไป › <b>การแปลท้องถิ่นไทย (Thai Localization)</b> › ติ๊ก พ.ศ. › ตรวจฟอนต์</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚙️</span> การตั้งค่า</div>
+              <div class="mi active">ทั่วไป</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">ทั่วไป › การแปลท้องถิ่นไทย</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">การแปลท้องถิ่นไทย (Thai Localization) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ค่าเริ่มต้นที่ระบบตั้งให้ตอนติดตั้ง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ใช้ปีพุทธศักราช (Use Buddhist Year) <span class="mk">1</span></div><div class="vv sel">เปิด (พ.ศ.)</div></div>
+                  <div class="fld"><div class="lb">ฟอนต์บริษัท (font) <span class="mk">2</span></div><div class="vv">Sarabun</div></div>
+                  <div class="fld"><div class="lb">ฟอนต์สำรอง</div><div class="vv">Noto Sans Thai · Tahoma</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>โมดูลฟอนต์ไม่มีเมนูตั้งค่า — บังคับ <b>Sarabun</b> ทั้งหน้าเว็บและรายงาน PDF ผ่าน <code>@font-face</code> โดยแนบไฟล์ฟอนต์มาให้ <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>การตั้งค่า › ทั่วไป › การแปลท้องถิ่นไทย</b></li>
+            <li>ติ๊ก <b>Use Buddhist Year (พ.ศ.)</b> ให้เป็น “เปิด”</li>
+            <li>ตรวจช่อง <b>ฟอนต์บริษัท (font)</b> = <code>Sarabun</code></li>
+            <li>เปิดรายงานไทยฉบับใดก็ได้ — ปีในวันที่จะแสดงเป็น <b>พ.ศ.</b> (เช่น 2569 แทน 2026)</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: “Use Buddhist Year” เป็นค่าต่อบริษัท — ถ้ามีหลายบริษัทต้องเปิดให้ครบทุกบริษัท</div>
+          <div class="tip">ตอนติดตั้งครั้งแรก ระบบตั้งค่าให้อัตโนมัติ (ฟอนต์ Sarabun + เปิดปี พ.ศ.) ให้ทุกบริษัทอยู่แล้ว — เพียงตรวจว่ายังเปิดอยู่</div>
+          <div class="mod">โมดูล: <code>od19_thai_localization_base</code> (+ <code>od19_thai_font_support</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>เปิดฟีเจอร์บัญชีที่ต้องใช้ (Accounting Settings)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › <b>บัญชี (Accounting)</b> › ติ๊กฟีเจอร์ › ติดตั้งชุดโมดูลไทย (l10n_th)</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">การตั้งค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">บัญชี (Accounting)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ฟีเจอร์บัญชี (account) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ชุดโมดูลไทย (Thai Localization)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชุดบัญชีไทย (l10n_th) <span class="mk">1</span></div><div class="vv sel">ติดตั้งแล้ว (ติดตั้งจากแอป)</div></div>
+                  <div class="fld"><div class="lb">ภาษีหัก ณ ที่จ่ายไทย (l10n_th_account_tax) <span class="mk">2</span></div><div class="vv sel">ติดตั้งแล้ว</div></div>
+                  <div class="fld"><div class="lb">ลำดับเลขใบวางบิล/ใบกำกับ <span class="mk">3</span></div><div class="vv sel">account_move_name_sequence</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ชุด <code>l10n_th</code> ให้ผังบัญชีไทย + รายงาน ภ.พ.30/ภ.ง.ด.53 มาให้แล้ว — ไม่ต้องสร้างเอง <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>การตั้งค่า › บัญชี</b> แล้วตรวจว่าติดตั้งแอปบัญชี (Invoicing/Accounting) แล้ว</li>
+            <li>ติดตั้งชุดโมดูลไทย <b>l10n_th</b> และ <b>l10n_th_account_tax</b> (ถ้ายังไม่ติดตั้ง)</li>
+            <li>ตรวจโมดูลลำดับเลขเอกสาร <code>account_move_name_sequence</code> ทำงาน</li>
+            <li>บันทึก แล้วระบบจะโหลดผังบัญชี/รายงานไทยให้</li>
+          </ol>
+          <div class="tip">ติดตั้ง <b>l10n_th</b> ก่อนตั้งผังบัญชี เพราะมันให้ “แม่แบบผังบัญชีไทย” ที่จะใช้ในขั้นถัดไป</div>
+          <div class="mod">โมดูล: <code>l10n_th</code> · <code>l10n_th_account_tax</code> · <code>account</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>เลือกแม่แบบผังบัญชีไทย (Chart Template)</h3>
+          <div class="path">เส้นทาง: บัญชี › การกำหนดค่า › <b>ผังบัญชี (Chart of Accounts)</b> › เลือกแม่แบบ “Thailand” › ติดตั้ง</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">การกำหนดค่า</div>
+              <div class="mi">ผังบัญชี</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>การกำหนดค่า</span><span>›</span><span class="cur">ผังบัญชี (Chart of Accounts)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ติดตั้งแม่แบบผังบัญชี <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">3</span>&nbsp;ติดตั้ง (Install)</span></div></div>
+              <div class="grp"><div class="gt">เลือกแม่แบบ</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">แม่แบบผังบัญชี (Chart Template) <span class="mk">1</span></div><div class="vv sel">Thailand (l10n_th) · สกุล THB</div></div>
+                  <div class="fld"><div class="lb">รหัสบริษัท (Company) <span class="mk">2</span></div><div class="vv sel">AutoInfo Co., Ltd.</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>เมื่อติดตั้งผังบัญชีแล้ว <b>รายการบัญชีจะถูกสร้างอัตโนมัติทั้งชุด</b> — บริษัทที่มีรายการเคลื่อนไหวแล้วไม่ควรติดตั้งซ้ำ <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>บัญชี › การกำหนดค่า › ผังบัญชี</b></li>
+            <li>เลือกแม่แบบ <b>Thailand (l10n_th)</b> พร้อมสกุล THB</li>
+            <li>ตรวจชื่อบริษัทให้ตรง แล้วกด <b>ติดตั้ง (Install)</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ถ้าติดตั้งผังบัญชี <b>ซ้ำ/ผิดแม่แบบ</b> จะเกิดบัญชีซ้ำและยอดเพี้ยน — ทำครั้งเดียวต่อบริษัท</div>
+          <div class="tip">AutoInfo ใช้แม่แบบ “Thailand” เป็นฐาน แล้วเพิ่มบัญชีควบคุมของเราในขั้นถัดไป</div>
+          <div class="mod">โมดูล: <code>l10n_th</code> · <code>account</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>ตรวจผังบัญชี (COA) และเพิ่ม/แก้ไขบัญชีที่ธุรกิจต้องใช้</h3>
+          <div class="path">เส้นทาง: บัญชี › การกำหนดค่า › <b>ผังบัญชี</b> › ค้นหา/แก้ไขบัญชี › สร้างบัญชีใหม่ (ถ้าจำเป็น)</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">การกำหนดค่า</div>
+              <div class="mi">ผังบัญชี</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>การกำหนดค่า</span><span>›</span><span class="cur">ผังบัญชี (account.account)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ผังบัญชี (Chart of Accounts) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri">สร้าง (New)</span></div></div>
+              <div class="tabs"><span class="tb on">ทั้งหมด (All)</span><span class="tb">สินทรัพย์</span><span class="tb">หนี้สิน</span><span class="tb">รายได้</span><span class="tb">ค่าใช้จ่าย</span></div>
+              <table class="lines">
+                <thead><tr><th>รหัส <span class="mk">1</span></th><th>ชื่อบัญชี (Account Name) <span class="mk">2</span></th><th>ประเภท (Type)</th><th>อนุญาตกระทบยอด <span class="mk">3</span></th></tr></thead>
+                <tbody>
+                  <tr><td>111100</td><td>เงินสด</td><td>สินทรัพย์ › เงินสด (Cash)</td><td><span class="badge gray">ใช่</span></td></tr>
+                  <tr><td>112100</td><td>เงินฝากธนาคาร – กระแสรายวัน</td><td>สินทรัพย์ › ธนาคาร</td><td><span class="badge gray">ใช่</span></td></tr>
+                  <tr><td>113100</td><td>ลูกหนี้การค้า</td><td>สินทรัพย์ › ลูกหนี้</td><td><span class="badge ok">ใช่ (Reconcile)</span></td></tr>
+                  <tr><td>114200</td><td>สินค้าคงเหลือ / ประเมินมูลค่าสต็อก</td><td>สินทรัพย์ › สต็อก</td><td><span class="badge gray">–</span></td></tr>
+                  <tr><td>211100</td><td>เจ้าหนี้การค้า</td><td>หนี้สิน › เจ้าหนี้</td><td><span class="badge ok">ใช่ (Reconcile)</span></td></tr>
+                  <tr><td>215100</td><td>ภาษีขาย (Output VAT)</td><td>หนี้สิน › ภาษี</td><td><span class="badge ok">ใช่ (Reconcile)</span></td></tr>
+                  <tr><td>216100</td><td>ภาษีซื้อ (Input VAT)</td><td>สินทรัพย์ › ภาษี</td><td><span class="badge ok">ใช่ (Reconcile)</span></td></tr>
+                  <tr><td>217100</td><td>ภาษีหัก ณ ที่จ่ายค้างจ่าย (WHT Payable)</td><td>หนี้สิน › ภาษี</td><td><span class="badge ok">ใช่ (Reconcile)</span></td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>เปิด <b>“Allow Reconciliation”</b> ให้บัญชีลูกหนี้/เจ้าหนี้/ภาษี/พักบัญชี เพื่อให้กระทบยอดได้ในส่วนที่ 4 <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจ <b>รหัสบัญชี</b> และ <b>ชื่อบัญชี</b> ให้ตรงกับผังที่ฝ่ายบัญชีอนุมัติ</li>
+            <li>ตรวจ <b>ประเภทบัญชี (Type)</b> ให้ถูก (สินทรัพย์/หนี้สิน/รายได้/ค่าใช้จ่าย)</li>
+            <li>เปิด <b>Allow Reconciliation</b> ให้บัญชีลูกหนี้/เจ้าหนี้/ภาษี/พักบัญชีทุกตัวที่จะกระทบยอด</li>
+            <li>เพิ่มบัญชีใหม่เฉพาะที่ธุรกิจต้องใช้จริง — ไม่ต้องสร้างทั้งชุดซ้ำ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: บัญชีที่ “เคยใช้งานแล้ว” <b>ห้ามลบ</b> — ถ้าเลิกใช้ให้ตั้ง <code>active=False</code> (เก็บไว้) เพื่อรักษารายการย้อนหลัง</div>
+          <div class="tip">รหัสบัญชี <code>114200</code> ถูกใช้เป็น <b>บัญชีประเมินมูลค่าสต็อก</b> ทุกประเภทสินค้า — ห้ามเปลี่ยนความหมาย</div>
+          <div class="mod">โมดูล: <code>account</code> · <code>l10n_th</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>ตรวจบัญชีควบคุม (Control Accounts) ที่ระบบต้องใช้ให้ครบ</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › บัญชี › <b>บัญชีควบคุม (Control Accounts)</b> › ผูกบัญชี › ตรวจครบทุกช่อง</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">การตั้งค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">บัญชี › บัญชีควบคุม</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บัญชีควบคุม (Control Accounts) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">บัญชีควบคุมของ AutoInfo (od19_accounting_features)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">VAT ขาย – ค้างชำระ (Output VAT) <span class="mk">1</span></div><div class="vv sel">215100 ภาษีขาย</div></div>
+                  <div class="fld"><div class="lb">VAT ซื้อ – รอเรียกคืน (Input VAT) <span class="mk">1</span></div><div class="vv sel">216100 ภาษีซื้อ</div></div>
+                  <div class="fld"><div class="lb">บัญชีชำระภาษี (VAT Settlement) <span class="mk">2</span></div><div class="vv sel">215200 ภาษีมูลค่าเพิ่มค้างจ่าย</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">บัญชีหัก ณ ที่จ่าย / พักบัญชี / ระหว่างบริษัท</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">WHT ค้างจ่าย (Payable) <span class="mk">3</span></div><div class="vv sel">217100 ภาษีหัก ณ ที่จ่ายค้างจ่าย</div></div>
+                  <div class="fld"><div class="lb">บัญชีพัก (Suspense) <span class="mk">4</span></div><div class="vv sel">119900 บัญชีพักรอตรวจสอบ</div></div>
+                  <div class="fld"><div class="lb">ระหว่างบริษัท (Intercompany) <span class="mk">5</span></div><div class="vv empty">(เว้นว่างถ้าบริษัทเดียว)</div></div>
+                </div>
+              </div>
+              <div class="alert bad"><span>⛔</span><span>ถ้าบัญชีควบคุมช่องใด <b>เว้นว่าง</b> ระบบจะบันทึกใบกำกับ/ใบเสร็จไม่ได้ — ต้องผูกให้ครบก่อน Go-Live</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ผูก <b>บัญชี VAT ขาย/ซื้อ</b> และ <b>บัญชีชำระภาษี</b></li>
+            <li>ผูก <b>บัญชี WHT ค้างจ่าย</b> และ <b>บัญชีชำระ WHT</b></li>
+            <li>ตั้ง <b>บัญชีพัก (Suspense)</b> สำหรับรายการรอตรวจสอบ</li>
+            <li>ถ้ามีหลายบริษัท ให้ผูก <b>บัญชีระหว่างบริษัท (Intercompany)</b></li>
+            <li>กดบันทึก แล้วตรวจว่าไม่มีช่องใดว่าง</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: บัญชีควบคุมเป็นการตั้งค่า <b>ต่อบริษัท</b> — ลืมตั้งบริษัทใดจะทำงานที่บริษัทนั้นไม่ได้</div>
+          <div class="tip">รายละเอียดการตั้งค่าบัญชีควบคุมเชิงลึกอยู่ใน <a href="19b_accounting_config.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 2</a></div>
+          <div class="mod">โมดูล: <code>od19_accounting_features</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>ตั้งรอบปีบัญชี (Fiscal Year) และล็อกวันที่ (Lock Dates)</h3>
+          <div class="path">เส้นทาง: บัญชี › การกำหนดค่า › <b>การตั้งค่า</b> › ล็อกวันที่ (Lock Dates) › ตั้งวันปิดงวด</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔒</span> บัญชี</div>
+              <div class="mi active">การตั้งค่า</div>
+              <div class="mi">ล็อกวันที่</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>การกำหนดค่า</span><span>›</span><span class="cur">การตั้งค่า › ล็อกวันที่</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">การล็อกวันที่ (Lock Dates) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">วันปิดงวด (ค่าต่อบริษัท)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ล็อกเพื่อนับภาษี (Tax Lock Date) <span class="mk">1</span></div><div class="vv">31/12/2568 (31 ธ.ค. 2025)</div></div>
+                  <div class="fld"><div class="lb">ล็อกการบันทึกบัญชี (Journal Lock) <span class="mk">2</span></div><div class="vv">31/12/2568</div></div>
+                  <div class="fld"><div class="lb">ห้ามแก้ไขรายการ (Lock Everything) <span class="mk">3</span></div><div class="vv empty">–</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>การล็อกวันที่เป็น <b>การตั้งค่าที่ส่งผลย้อนหลัง</b> — เมื่อล็อกแล้วจะแก้ไข/ลบรายการก่อนวันนั้นไม่ได้ <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตั้ง <b>ล็อกเพื่อนับภาษี (Tax Lock Date)</b> หลังนำส่งภาษีงวดนั้นแล้ว</li>
+            <li>ตั้ง <b>ล็อกการบันทึกบัญชี (Journal Lock)</b> หลังปิดงวดบัญชี</li>
+            <li>ใช้ <b>Lock Everything</b> เฉพาะเมื่อปิดงวดสนิท (เข้มที่สุด)</li>
+            <li>บันทึก แล้วทดสอบว่าบันทึกย้อนหลังก่อนวันล็อกไม่ได้จริง</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ล็อกวันที่ “ปิดทุกอย่าง” <b>เตือนร้ายแรง</b> — ไม่สามารถบันทึกรายการก่อนวันนั้นได้อีก แม้เป็นผู้จัดการ</div>
+          <div class="tip">ตั้งล็อกแบบ “นับภาษี” ก่อน แล้วค่อยขยับเป็น “ปิดบัญชี” เมื่อทำงบเสร็จ — ไม่ควรกระโดดไปปิดทุกอย่างทันที</div>
+          <div class="mod">โมดูล: <code>account</code> · <code>account_lock_date_update</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ส่วนที่ 1 ฐานราก)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>ห้ามลบบัญชีที่เคยใช้งาน</b> ถ้าเลิกใช้บัญชี ให้ตั้ง <code>active = False</code> (เก็บไว้) ไม่ใช่ลบ — เพื่อรักษาความถูกต้องของรายการย้อนหลัง</div>
+      <div class="ec"><b>ติดตั้งผังบัญชีทำครั้งเดียวต่อบริษัท</b> การติดตั้งแม่แบบซ้ำจะสร้างบัญชีซ้ำและยอดเพี้ยน — ถ้าจำเป็นต้องรีเซ็ต ให้ปรึกษาผู้ดูแลระบบก่อน</div>
+      <div class="ec"><b>ปี พ.ศ. เป็นค่าต่อบริษัท</b> ถ้ามีหลายบริษัท ต้องเปิด “Use Buddhist Year” ให้ครบทุกบริษัท ไม่ใช่เปิดที่เดียวแล้วใช้ร่วมกัน</div>
+      <div class="ec"><b>ฟอนต์ไทยไม่มีเมนูให้สลับ</b> ระบบบังคับ Sarabun ทั้งเว็บและรายงาน PDF โดยเจตนา — เพื่อให้เอกสารทุกใบสอดคล้องกัน</div>
+      <div class="ec"><b>บัญชีควบคุมต้องครบก่อน Go-Live</b> ถ้าช่อง VAT/WHT/Suspense ว่าง ระบบจะบันทึกใบกำกับ/ใบเสร็จไม่ได้ — เป็นด่านบังคับที่ข้ามไม่ได้</div>
+      <div class="ec"><b>ต้องสำรองฐานข้อมูลก่อนแก้ผังบัญชี</b> ทุกครั้งก่อนปรับผังบัญชี/ติดตั้งโมดูล ควรดัมพ์ฐานข้อมูลเก็บไว้ก่อนเสมอ</div>
+    </div>
+
+    <p class="muted small" style="margin-top:18px">
+      ไปต่อ → <a href="19b_accounting_config.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 2 · การตั้งค่าบัญชี: สมุดรายวัน · ภาษี · บัญชีควบคุม ›</a>
+      &nbsp;|&nbsp; กลับ <a href="19_setup_index.html" style="color:var(--odoo-primary);font-weight:600">สารบัญภาค 19</a>
+    </p>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 19 ส่วนที่ 1 ฐานรากระบบ &amp; ผังบัญชี</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

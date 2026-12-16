@@ -95,5 +95,5 @@ class Od19ClaimRequest(models.Model):
         """พิมพ์แบบฟอร์มของเรื่องนี้ (บันทึกประวัติการพิมพ์) เพื่อเก็บเป็น hard copy"""
         self.ensure_one()
         if not self.form_id:
-            raise UserError(_("ยังไม่ได้ระบุแบบฟอร์มสำหรับเรื่องนี้"))
+            raise UserError(_("No form has been selected for this request"))
         return self.form_id.action_print_form()

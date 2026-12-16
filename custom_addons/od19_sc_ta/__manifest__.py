@@ -2,7 +2,7 @@
 {
     "name": "OD19 Service Center — Template 01 (TA)",
     "author": "OD19",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Services/Service Center",
     "summary": "เทมเพลต 01 (แผนก TA): TA Service & Equipment Workload Monitoring — "
     "เมนู · ฟิลด์ · ธีม · สูตรภาระงาน · การเชื่อมต่อ สำหรับ Service Center",
@@ -33,6 +33,7 @@ Designed Template ชุดแรกของแพลตฟอร์ม AutoInf
     "depends": [
         "od19_sc_core",
         "maintenance",
+        "od19_asset_registry",
     ],
     "data": [
         "data/od19_sc_ta_template.xml",
@@ -41,4 +42,5 @@ Designed Template ชุดแรกของแพลตฟอร์ม AutoInf
     "installable": True,
     "application": False,
     "license": "LGPL-3",
+    "icon": "/od19_sc_ta/static/description/icon.svg",
 }

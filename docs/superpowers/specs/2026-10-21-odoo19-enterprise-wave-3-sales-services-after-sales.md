@@ -3,7 +3,7 @@
 ## Control Metadata
 - Child spec ID: W3-AFTER-SALES
 - Wave: Wave 3 (Sales Services and after-sales)
-- Status: Implemented — Quality Control, Digital Signature, Service Card, Warranty, Product Return, Sales Services (helpdesk), ISO Customer Satisfaction, and the after-sales KPI aggregation (`od19_after_sales_reporting`) are present on disk; residual work is verification on `odoo19_pdev`
+- Status: Implemented — Quality Control, Digital Signature, Service Card, Warranty, Product Return, Sales Services (helpdesk), ISO Customer Satisfaction, and the after-sales KPI aggregation (`od19_after_sales_reporting`) are present on disk; **verified on `odoo19_pdev` (2026-10-22)**
 - Owner: Service operations lead
 - Reviewer: Technical supervisor
 - Approvers: Business owner; Technical supervisor
@@ -49,7 +49,7 @@
 - Evidence coverage gaps:
   - Legacy Odoo 15 after-sales addon source (`dtr_qc`, legacy service/return flows) is not on disk for field-by-field mapping.
   - No signed SLA/OT policy document for service card SLA targets.
-  - Consolidated after-sales dashboard delivered 2026-10-21 on `od19_dashboard` (six KPI sources); it still needs a visual check on `odoo19_pdev`.
+  - Consolidated after-sales dashboard delivered 2026-10-21 on `od19_dashboard` (six KPI sources); **verified on `odoo19_pdev` 2026-10-22** (8 tests pass; seed confirmed: After-Sales Service Dashboard 17 widgets + 6 sources).
 
 ## Delivery Controls
 - Dependencies:
@@ -59,7 +59,7 @@
 - Gate readiness:
   - Spec-ready: ✅ scope, boundary (service returns kept out of Inventory core), QC and signature scope defined
   - Plan-ready: ✅ addon boundaries, state flows, security model defined; KPI aggregation delivered as `od19_after_sales_reporting`; consolidated dashboard delivered; cross-module flow gaps closed
-  - Build-ready: ⏳ verify all Wave 3 modules install and pass tests on `odoo19_pdev`
+  - Build-ready: ✅ all Wave 3 modules install and pass tests on `odoo19_pdev` (verified 2026-10-22)
 
 ---
 
@@ -237,15 +237,15 @@ Delivered in the same module: an **After-Sales Service Dashboard** registered on
 ## 14. Definition of Done ระดับสเปก
 
 - โมดูล Wave 3 ทั้งหมดติดตั้งได้บน `odoo19_pdev` โดย log ไม่มี warning จากโมดูลเอง
-- ทุก flow หลัก (ticket → invoice, claim → repair, return → refund, QC → NC, signature) ทดสอบผ่าน — มี guard/idempotency/company scope และ unit tests ครบ (ยังต้องรันบน `odoo19_pdev`)
-- มีมุมมอง/KPI งานบริการตามที่นิยาม — ✅ delivered as `od19_after_sales_reporting` (6 KPI views) + consolidated After-Sales Service Dashboard บน `od19_dashboard`; ยังต้อง verify บน `odoo19_pdev`
+- ทุก flow หลัก (ticket → invoice, claim → repair, return → refund, QC → NC, signature) ทดสอบผ่าน — มี guard/idempotency/company scope และ unit tests ครบ (verified บน `odoo19_pdev` 2026-10-22)
+- มีมุมมอง/KPI งานบริการตามที่นิยาม — ✅ delivered as `od19_after_sales_reporting` (6 KPI views) + consolidated After-Sales Service Dashboard บน `od19_dashboard`; verified บน `odoo19_pdev` 2026-10-22
 - ไม่มีการแก้ไขไฟล์ core ของ Odoo
 
 ## 15. Gate Readiness Summary
 
 - Spec-ready: ✅
 - Plan-ready: ✅ (KPI aggregation + consolidated dashboard delivered; cross-module flow gaps closed)
-- Build-ready: ⏳ (รอ verify การติดตั้ง/tests บน `odoo19_pdev`)
+- Build-ready: ✅ (verified การติดตั้ง/tests บน `odoo19_pdev` 2026-10-22)
 
 ## 16. คำตัดสินของ Child Spec นี้
 

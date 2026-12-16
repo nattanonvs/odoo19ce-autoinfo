@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="OD19 App Taskbar">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B02A2A"/>
+      <stop offset="1" stop-color="#7A1B1B"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <g fill="#ffffff">
+    <rect x="22" y="46" width="20" height="20" rx="5"/>
+    <rect x="46" y="46" width="20" height="20" rx="5"/>
+    <rect x="70" y="46" width="20" height="20" rx="5"/>
+    <rect x="94" y="46" width="12" height="20" rx="5" opacity="0.55"/>
+  </g>
+  <rect x="22" y="80" width="84" height="10" rx="5" fill="#ffffff"/>
+</svg>

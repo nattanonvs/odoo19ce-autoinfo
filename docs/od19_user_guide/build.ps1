@@ -63,7 +63,12 @@ foreach ($pf in $partFiles) {
 }
 
 $masterToc = '<ol class="lvl1">' + $tocItems + '</ol>'
-$buildDate = (Get-Date).ToString('yyyy-MM-dd')
+$now       = Get-Date
+$buildDate = $now.ToString('yyyy-MM-dd')
+# Thai (Buddhist-era) date, e.g. "7 ธ.ค. 2569" - month name taken from th-TH culture (script stays ASCII-only)
+$thCulture    = [System.Globalization.CultureInfo]::GetCultureInfo('th-TH')
+$buildDateTh  = ('{0} {1} {2}' -f $now.Day, $now.ToString('MMM', $thCulture), ($now.Year + 543))
+$guideVersion = 'v1.1'
 
 $out = $head
 $out = $out.Replace('{{MASTER_TOC}}', $masterToc)
@@ -71,6 +76,8 @@ $out = $out.Replace('{{PART_COUNT}}', [string]$partCount)
 $out = $out.Replace('{{MOD_COUNT}}',  [string]$modCount)
 $out = $out + $partsHtml + "`n" + $foot
 $out = $out.Replace('{{BUILD_DATE}}', $buildDate)
+$out = $out.Replace('{{BUILD_DATE_TH}}', $buildDateTh)
+$out = $out.Replace('{{GUIDE_VERSION}}', $guideVersion)
 
 # write UTF-8 (with BOM so browsers/Windows editors detect Thai correctly)
 $utf8Bom = New-Object System.Text.UTF8Encoding($true)

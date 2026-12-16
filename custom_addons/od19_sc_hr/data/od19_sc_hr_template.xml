@@ -17,6 +17,8 @@
             <field name="header_subtitle">ศูนย์บริการงานบุคคลและวิเคราะห์กำลังคน (แผนก HR)</field>
             <field name="sequence">40</field>
             <field name="note">เทมเพลต 04 ของ AutoInfo Service Center (ASC) สำหรับแผนก HR (Human Resources) — บริการงานบุคคลและวิเคราะห์กำลังคน โดยใช้โมเดลมาตรฐาน hr.employee / hr.department (Odoo HR) ปรับแต่งเพิ่มได้จากหน้าจอ Designer</field>
+            <!-- กั้นเมนูทั้งแผนก: HR รวมศูนย์กับ FINANCE/ACCOUNTING ภายใต้กลุ่ม Financial and Accounting (+ Administrator ที่ imply ไว้) -->
+            <field name="menu_group_ids" eval="[(6, 0, [ref('od19_sc_core.group_od19_sc_fin_acc')])]"/>
         </record>
 
         <!-- ============================================================ -->

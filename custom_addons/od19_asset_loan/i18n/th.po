@@ -138,3 +138,13 @@ msgid ""
 msgstr ""
 "ไม่สามารถยืม '%(equipment)s' ได้ เนื่องจากถูกยืมอยู่แล้ว (ใบยืม: %(loan)s) "
 "กรุณาคืนก่อนหรือเลือกอุปกรณ์อื่น"
+
+#. module: od19_asset_loan
+#: code:addons/od19_asset_loan/models/maintenance_equipment.py:0
+msgid ""
+"Equipment '%(name)s' is classified as '%(asset_class)s' and cannot be linked "
+"to an accounting fixed asset (account.asset) — please set Asset Class to "
+"'Company Asset' first"
+msgstr ""
+"อุปกรณ์ '%(name)s' ถูกจัดชั้นเป็น '%(asset_class)s' จึงเชื่อมกับสินทรัพย์ถาวรทาง"
+"บัญชี (account.asset) ไม่ได้ — กรุณาตั้งค่า Asset Class เป็น 'Company Asset' ก่อน"

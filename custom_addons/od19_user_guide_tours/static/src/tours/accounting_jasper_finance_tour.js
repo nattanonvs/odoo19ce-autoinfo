@@ -65,19 +65,19 @@ registry.category("web_tour.tours").add("od19_accounting_jasper_finance_tour", {
 
         ...openJasperReport(
             "(J-Report OD15) General Ledger",
-            markup(_t("Open the Jasper <b>General Ledger</b> (รายงานบัญชีแยกประเภท)."))
+            markup(_t("Open the Jasper <b>General Ledger</b>."))
         ),
         ...openJasperReport(
             "(J-Report OD15) Trial Balance",
-            markup(_t("Open the Jasper <b>Trial Balance</b> (งบทดลอง)."))
+            markup(_t("Open the Jasper <b>Trial Balance</b>."))
         ),
         ...openJasperReport(
             "(J-Report OD15) Profit and Loss",
-            markup(_t("Open the Jasper <b>Profit and Loss</b> statement (งบกำไรขาดทุน)."))
+            markup(_t("Open the Jasper <b>Profit and Loss</b> statement."))
         ),
         ...openJasperReport(
             "(J-Report OD15) Balance Sheet",
-            markup(_t("Open the Jasper <b>Balance Sheet</b> (งบแสดงฐานะการเงิน)."))
+            markup(_t("Open the Jasper <b>Balance Sheet</b>."))
         ),
         ...openJasperReport(
             "(J-Report OD15) AR/AP Aging",
@@ -88,15 +88,15 @@ registry.category("web_tour.tours").add("od19_accounting_jasper_finance_tour", {
         ),
         ...openJasperReport(
             "(J-Report OD15) Tax Invoice Report",
-            markup(_t("Open the Jasper <b>Tax Invoice Report</b> (รายงานใบกำกับภาษี)."))
+            markup(_t("Open the Jasper <b>Tax Invoice Report</b>."))
         ),
         ...openJasperReport(
             "(J-Report OD15) Sales Tax Report",
-            markup(_t("Open the Jasper <b>Sales Tax Report</b> (รายงานภาษีขาย)."))
+            markup(_t("Open the Jasper <b>Sales Tax Report</b>."))
         ),
         ...openJasperReport(
             "(J-Report OD15) Purchase Tax Report",
-            markup(_t("Open the Jasper <b>Purchase Tax Report</b> (รายงานภาษีซื้อ)."))
+            markup(_t("Open the Jasper <b>Purchase Tax Report</b>."))
         ),
 
         {

@@ -14,61 +14,61 @@ class Od19PaymentPullWizardLine(models.TransientModel):
         required=True,
         ondelete="cascade",
     )
-    selected = fields.Boolean(string="เลือก / Select", default=True)
+    selected = fields.Boolean(string="Select", default=True)
     move_id = fields.Many2one(
         "account.move",
-        string="เอกสาร / Document",
+        string="Document",
         required=True,
         ondelete="cascade",
         readonly=True,
     )
     ref = fields.Char(
-        string="เลขที่ / Number",
+        string="Number",
         related="move_id.name",
         readonly=True,
     )
     partner_id = fields.Many2one(
         "res.partner",
-        string="คู่ค้า / Partner",
+        string="Partner",
         related="move_id.partner_id",
         readonly=True,
     )
     invoice_date = fields.Date(
-        string="วันที่เอกสาร / Invoice date",
+        string="Invoice date",
         related="move_id.invoice_date",
         readonly=True,
     )
     date_due = fields.Date(
-        string="กำหนดชำระ / Due date",
+        string="Due date",
         related="move_id.invoice_date_due",
         readonly=True,
     )
     currency_id = fields.Many2one(
         "res.currency",
-        string="สกุลเงิน / Currency",
+        string="Currency",
         related="move_id.currency_id",
         readonly=True,
     )
     amount_total = fields.Monetary(
-        string="ยอดรวม / Total",
+        string="Total",
         related="move_id.amount_total",
         currency_field="currency_id",
         readonly=True,
     )
     # Residual expressed in the document currency so it matches the payment.
     amount_residual = fields.Monetary(
-        string="ยอดค้าง (สกุลเอกสาร) / Residual",
+        string="Residual",
         related="move_id.amount_residual",
         currency_field="currency_id",
         readonly=True,
     )
     amount_to_pay = fields.Monetary(
-        string="ยอดจ่ายครั้งนี้ / Amount to pay",
+        string="Amount to pay",
         currency_field="currency_id",
         default=0.0,
     )
     is_partial = fields.Boolean(
-        string="จ่ายบางส่วน / Partial",
+        string="Partial",
         compute="_compute_is_partial",
         store=True,
     )

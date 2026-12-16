@@ -4,7 +4,7 @@
         <field name="name">od19.document.pull.wizard.form</field>
         <field name="model">od19.document.pull.wizard</field>
         <field name="arch" type="xml">
-            <form string="Pull Lines from Source / ดึงรายการจากเอกสารต้นทาง">
+            <form string="Pull Lines from Source">
                 <group>
                     <group>
                         <field name="res_model" invisible="1"/>
@@ -63,7 +63,7 @@
         <field name="name">od19.document.pull.remove.wizard.form</field>
         <field name="model">od19.document.pull.remove.wizard</field>
         <field name="arch" type="xml">
-            <form string="Manage/Remove Source / จัดการ/ลบเอกสารต้นทาง">
+            <form string="Manage/Remove Source">
                 <field name="res_model" invisible="1"/>
                 <field name="res_id" invisible="1"/>
                 <field name="state" invisible="1"/>
@@ -95,10 +95,10 @@
                             string="Continue" class="btn-primary"
                             invisible="state != 'choose'"/>
                     <button name="action_remove" type="object"
-                            string="Confirm Removal / ยืนยันการลบ" class="btn-danger"
+                            string="Confirm Removal" class="btn-danger"
                             invisible="state != 'confirm'"/>
                     <button name="action_back" type="object"
-                            string="Back / ย้อนกลับ" class="btn-secondary"
+                            string="Back" class="btn-secondary"
                             invisible="state != 'confirm'"/>
                     <button string="Cancel" special="cancel" class="btn-secondary"/>
                 </footer>

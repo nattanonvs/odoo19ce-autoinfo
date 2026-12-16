@@ -6,48 +6,48 @@ class SaleOrder(models.Model):
 
     od19_price_term_id = fields.Many2one(
         "od19.sale.term.template",
-        string="Price Terms / ราคาการขาย",
+        string="Price Terms",
         domain=[("term_type", "=", "price")],
         tracking=True,
     )
     od19_delivery_term_id = fields.Many2one(
         "od19.sale.term.template",
-        string="Delivery Terms / เงื่อนไขการจัดส่ง",
+        string="Delivery Terms",
         domain=[("term_type", "=", "delivery")],
         tracking=True,
     )
     od19_payment_product_term_id = fields.Many2one(
         "od19.sale.term.template",
-        string="Payment Terms (Product) / เงื่อนไขชำระเงินสินค้า",
+        string="Payment Terms (Product)",
         domain=[("term_type", "=", "payment_product")],
         tracking=True,
     )
     od19_payment_engineering_term_id = fields.Many2one(
         "od19.sale.term.template",
-        string="Payment Terms (Engineering) / เงื่อนไขชำระเงินวิศวกรรม",
+        string="Payment Terms (Engineering)",
         domain=[("term_type", "=", "payment_engineering")],
         tracking=True,
     )
     od19_validity_term_id = fields.Many2one(
         "od19.sale.term.template",
-        string="Validity Terms / ระยะเวลาความถูกต้อง",
+        string="Validity Terms",
         domain=[("term_type", "=", "validity")],
         tracking=True,
     )
     od19_warranty_term_id = fields.Many2one(
         "od19.sale.term.template",
-        string="Warranty Terms / การรับประกัน",
+        string="Warranty Terms",
         domain=[("term_type", "=", "warranty")],
         tracking=True,
     )
     od19_credit_term_id = fields.Many2one(
         "od19.sale.term.template",
-        string="Credit Terms / เครดิต",
+        string="Credit Terms",
         domain=[("term_type", "=", "credit")],
         tracking=True,
     )
     od19_terms_text = fields.Text(
-        string="Terms Text / ข้อความเงื่อนไขทั้งหมด",
+        string="Terms Text",
         compute="_compute_od19_terms_text",
         help="Concatenated text of all selected term templates for report display.",
     )

@@ -4,7 +4,7 @@
         <field name="name">od19.sale.change.delivery.date.form</field>
         <field name="model">od19.sale.change.delivery.date</field>
         <field name="arch" type="xml">
-            <form string="Change Delivery Date / เปลี่ยนวันที่จัดส่ง">
+            <form string="Change Delivery Date">
                 <sheet>
                     <group>
                         <group>

@@ -219,12 +219,12 @@ class TestBrandFoundation(HttpCase):
     def test_header_uses_autoinfo_logo_mark(self):
         """The homepage header must render the supplied compact logo mark."""
         html = self.url_open("/").text
-        self.assertIn("autoinfo_logo_mark.png", html)
+        self.assertIn("autoinfo_logo_mark.svg", html)
 
     def test_favicon_is_present(self):
         """Favicon link must point at the module favicon."""
         html = self.url_open("/").text
-        self.assertIn("/od19_website/static/src/img/autoinfo_logo_mark.png", html)
+        self.assertIn("/od19_website/static/src/img/favicon.svg", html)
 
     def test_404_page_is_branded(self):
         """A non-existent URL returns the Auto-Info branded 404 page."""
@@ -233,7 +233,7 @@ class TestBrandFoundation(HttpCase):
         html = response.text
         # Branded elements from od19_404 template
         self.assertIn("od19-404-wrap", html)
-        self.assertIn("autoinfo_logo_full.png", html)
+        self.assertIn("autoinfo_logo_full.svg", html)
         self.assertIn("404", html)
         # Link back home must be present
         self.assertIn('href="/"', html)
@@ -566,7 +566,7 @@ class TestContactRFQSP6(HttpCase):
         self.assertIn('name="Enquiry Type"', html)
         self.assertIn('name="Product of Interest"', html)
         for etype in self.env["website"].od19_enquiry_types():
-            self.assertIn(etype["label"], html)
+            self.assertIn(str(etype["label"]), html)
         for product in self.env["website"].od19_products():
             self.assertIn(product["name"], html)
 

@@ -27,6 +27,7 @@ OD19 TA Asset Register (ทะเบียนสินทรัพย์ ATG)
         "mail",
         "maintenance",
         "project",
+        "od19_asset_registry",
         "od19_project_analytic",
     ],
     "data": [

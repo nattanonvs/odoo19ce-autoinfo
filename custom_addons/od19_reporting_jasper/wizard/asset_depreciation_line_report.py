@@ -31,15 +31,14 @@ class AssetDepreciationLineReport(models.TransientModel):
     jasper_file = fields.Char(default=lambda self: self.get_jasper_file(__file__))
     p_account_asset_asset_id = fields.Char(
         string="Asset ID",
-        help="รหัสฐานข้อมูลของทรัพย์สิน (จะใช้ทรัพย์สินที่เลือกไว้ "
-        "หากเปิดรายงานจากหน้าจอทรัพย์สิน)",
+        help="Asset database ID (uses the selected asset if the report is opened from the asset screen)",
     )
     date_type = fields.Selection(
         [("AD", "AD"), ("BE", "BE")],
         string="Date Type",
         default="AD",
         required=True,
-        help="AD = คริสตศักราช\nBE = พุทธศักราช",
+        help="AD = Christian Era\nBE = Buddhist Era",
     )
     date_format = fields.Selection(
         [(value, value) for value in DATE_FORMATS],

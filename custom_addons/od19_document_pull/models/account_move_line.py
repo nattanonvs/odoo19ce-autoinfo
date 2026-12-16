@@ -8,12 +8,12 @@ class AccountMoveLine(models.Model):
     _inherit = "account.move.line"
 
     od19_source_pull_label = fields.Char(
-        string="Source Document / เอกสารต้นทาง",
+        string="Source Document",
         compute="_compute_od19_source_pull_label",
     )
     od19_source_move_line_id = fields.Many2one(
         comodel_name="account.move.line",
-        string="Source Bill Line / บรรทัดใบวางบิลต้นทาง",
+        string="Source Bill Line",
         ondelete="set null",
         copy=False,
         index="btree_not_null",
@@ -21,7 +21,7 @@ class AccountMoveLine(models.Model):
     )
     od19_source_picking_id = fields.Many2one(
         comodel_name="stock.picking",
-        string="Source Picking / ใบรับ-ส่งต้นทาง",
+        string="Source Picking",
         ondelete="set null",
         copy=False,
         index="btree_not_null",

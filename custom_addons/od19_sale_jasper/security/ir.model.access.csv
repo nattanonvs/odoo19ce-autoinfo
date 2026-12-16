@@ -3,6 +3,8 @@ access_sale_order_form_user,sale.order.form user,model_sale_order_form,sales_tea
 access_sale_order_form_manager,sale.order.form manager,model_sale_order_form,sales_team.group_sale_manager,1,1,1,1
 access_sale_quotation_form_user,sale.quotation.form user,model_sale_quotation_form,sales_team.group_sale_salesman,1,1,1,1
 access_sale_quotation_form_manager,sale.quotation.form manager,model_sale_quotation_form,sales_team.group_sale_manager,1,1,1,1
+access_sale_quotation_stamp_form_user,sale.quotation.stamp.form user,model_sale_quotation_stamp_form,sales_team.group_sale_salesman,1,1,1,1
+access_sale_quotation_stamp_form_manager,sale.quotation.stamp.form manager,model_sale_quotation_stamp_form,sales_team.group_sale_manager,1,1,1,1
 access_sale_order_proforma_form_user,sale.order.proforma.form user,model_sale_order_proforma_form,sales_team.group_sale_salesman,1,1,1,1
 access_sale_order_proforma_form_manager,sale.order.proforma.form manager,model_sale_order_proforma_form,sales_team.group_sale_manager,1,1,1,1
 access_warranty_card_form_user,warranty.card.form user,model_warranty_card_form,sales_team.group_sale_salesman,1,1,1,1

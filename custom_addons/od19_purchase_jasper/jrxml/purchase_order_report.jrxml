@@ -54,6 +54,8 @@ c.name as company_name,
        p.mobile as partner_mobile,
        p.fax as partner_fax,
        p.email as partner_email,
+       COALESCE(NULLIF(cpn.name,''), p.name, '') as partner_contact,
+       COALESCE(NULLIF(cpn.phone,''), p.phone, '') as partner_contact_phone,
 
 	   po.name as po_number,
 	   po.date_order as po_date,
@@ -127,6 +129,7 @@ left outer join res_country as cc on cc.id = cpartner.country_id
 left outer join company_address_header_report c2 ON c2.id = po.company_id
 
 inner join res_partner as p on p.id = po.partner_id
+left outer join res_partner as cpn on cpn.id = po.od19_contact_person_id
 left outer join res_country_state as pp on pp.id = p.state_id
 left outer join res_country as pc on pc.id = p.country_id
 
@@ -205,6 +208,12 @@ order by po.id, po_line.sequence, po_line.id]]>
 	</field>
 	<field name="partner_branch_code" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="partner_branch_code"/>
+	</field>
+	<field name="partner_contact" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="partner_contact"/>
+	</field>
+	<field name="partner_contact_phone" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="partner_contact_phone"/>
 	</field>
 	<field name="partner_phone" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="partner_phone"/>
@@ -520,12 +529,16 @@ IF($F{company_name_en}==null,"",$F{company_name_en})
 + "\nโทรศัพท์ : " + IF($F{partner_phone}==null, "", $F{partner_phone}) + IF($F{partner_mobile}==null, "", $F{partner_mobile})
 + IF($F{partner_fax}==null, "", ("  แฟกซ์ : " + $F{partner_fax})) 
 + IF($F{partner_email}==null, "", ("\nอีเมล์ : " + $F{partner_email}))
++ "\nผู้ติดต่อ : " + IF($F{partner_contact}==null, "", $F{partner_contact})
++ "\nเบอร์โทร  : " + IF($F{partner_contact_phone}==null, "", $F{partner_contact_phone})
 ,"Name : " + ($F{partner_code}==null?"":("["+$F{partner_code}+"] ")) +  $F{partner_name} + "\nAddress : " + TRIM($F{partner_address_1} + IF($F{partner_address_2} == null, "", "\n" + $F{partner_address_2}))
 + "\nTax ID :  " + IF($F{partner_tax} == null, "", $F{partner_tax})
 + "    Branch : " + IF($F{partner_branch_code}.toString().equals("00000"), "Head Office", $F{partner_branch_code})
 + "\nTel : " + IF($F{partner_phone}==null, "", $F{partner_phone}) + IF($F{partner_mobile}==null, "", $F{partner_mobile})
 + IF($F{partner_fax}==null, "", ("  Fax : " + $F{partner_fax}))
-+ IF($F{partner_email}==null, "", ("\nEmail : " + $F{partner_email})))]]></textFieldExpression>
++ IF($F{partner_email}==null, "", ("\nEmail : " + $F{partner_email}))
++ "\nContact : " + IF($F{partner_contact}==null, "", $F{partner_contact})
++ "\nTel : " + IF($F{partner_contact_phone}==null, "", $F{partner_contact_phone})))]]></textFieldExpression>
 						</textField>
 					</frame>
 					<frame>

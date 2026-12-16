@@ -20,20 +20,20 @@ registry.category("web_tour.tours").add("od19_iso_customer_satisfaction_tour", {
         ),
 
         {
-            trigger: navSection('การจัดการ ISO'),
-            content: markup(_t("Open the <b>การจัดการ ISO</b> menu.")),
+            trigger: navSection('ISO Management'),
+            content: markup(_t("Open the <b>ISO Management</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-header:text('ความพึงพอใจลูกค้า')",
-            content: markup(_t("Open the <b>ความพึงพอใจลูกค้า (Customer Satisfaction)</b> menu.")),
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Customer Satisfaction")}')`,
+            content: markup(_t("Open the <b>Customer Satisfaction</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('แบบสอบถามความพึงพอใจ'),
-            content: markup(_t("Open <b>แบบสอบถามความพึงพอใจ (Surveys)</b>.")),
+            trigger: navItem('Satisfaction Questionnaire'),
+            content: markup(_t("Open <b>Surveys</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -63,19 +63,19 @@ registry.category("web_tour.tours").add("od19_iso_customer_satisfaction_tour", {
         // --- Survey Workflow ---
         {
             trigger: "button[name='action_sent']",
-            content: markup(_t("Click <b>ส่งแบบสอบถาม</b> (Sent) when the survey is sent to the customer.")),
+            content: markup(_t("Click <b>Send Survey</b> (Sent) when the survey is sent to the customer.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_complete']",
-            content: markup(_t("Click <b>ตอบกลับแล้ว</b> (Completed) when the customer responds.")),
+            content: markup(_t("Click <b>Responded</b> (Completed) when the customer responds.")),
             tooltipPosition: "left",
             run: "click",
         },
         {
             trigger: "button[name='action_close']",
-            content: markup(_t("Click <b>ปิด</b> (Close) to close the survey.")),
+            content: markup(_t("Click <b>Close</b> to close the survey.")),
             tooltipPosition: "left",
             run: "click",
         },
@@ -83,21 +83,21 @@ registry.category("web_tour.tours").add("od19_iso_customer_satisfaction_tour", {
 
         // --- Periodic Report ---
         {
-            trigger: navSection('การจัดการ ISO'),
-            content: markup(_t("Open the <b>การจัดการ ISO</b> menu.")),
+            trigger: navSection('ISO Management'),
+            content: markup(_t("Open the <b>ISO Management</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-header:text('ความพึงพอใจลูกค้า')",
-            content: markup(_t("Open the <b>ความพึงพอใจลูกค้า (Customer Satisfaction)</b> menu.")),
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Customer Satisfaction")}')`,
+            content: markup(_t("Open the <b>Customer Satisfaction</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('รายงานรายงวด'),
+            trigger: navItem('Periodic Report'),
             content: markup(_t(
-                "Open <b>รายงานรายงวด (Periodic Reports)</b> to aggregate satisfaction scores " +
+                "Open <b>Periodic Reports</b> to aggregate satisfaction scores " +
                 "and analyze trends over time."
             )),
             tooltipPosition: "bottom",

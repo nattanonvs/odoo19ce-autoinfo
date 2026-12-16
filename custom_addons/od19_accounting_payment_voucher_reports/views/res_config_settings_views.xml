@@ -9,7 +9,7 @@
         <field name="inherit_id" ref="account.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//app[@name='account']" position="inside">
-                <block title="Accounts Payable – Prepare/Approve Gate (ประตูควบคุมฝั่งจ่าย)"
+                <block title="Accounts Payable – Prepare/Approve Gate"
                        id="od19_payable_control_gate_block">
                     <setting string="Enforce Prepare → Approve before Payment"
                              help="When enabled, a vendor (outbound) payment cannot be posted until it has been prepared and approved.">

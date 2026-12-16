@@ -34,7 +34,7 @@
 | C | เอกสาร discovery/checklist | 2 | C2 รอ D1 | ✅ (C1) |
 | D | Data Migration OD15→OD19 | 5 | รอเลือก DB + สิทธิ์ | ⚠️ |
 | E | COA Migration | 1 | รอผู้ใช้ยืนยัน mapping | ⏸ |
-| F | Wave 6 / Dashboard | 2 | F1 รออนุมัติ | ⏸ |
+| F | Wave 6 / Dashboard | 2 | ไม่มี (F1 ปิดแล้ว 15/15; F2 ปิดแล้ว 2026-12-08) | ✅ |
 | G | Open Decisions ฝ่ายบัญชี | 4 | รอการยืนยันลายลักษณ์จากฝ่ายบัญชี (คำตัดสิน+implement แล้ว) | ✅ (งานโค้ดจบ) |
 | H | เทคนิคยิบย่อย | 2 | ไม่มี | ✅ |
 
@@ -45,6 +45,8 @@
 **อัปเดต 2026-11-02 — EPIC H + B3/B4/B5 + C1/D5:** ปิดครบ 7 งาน — H1 (ไม่มี defect ค้าง), H2 (`stock_request_purchase` = `installed`), B3 (ทุก feature branch merge เข้า `19.0` แล้ว), B4 (22 OCA submodules pin SHA ครบ), B5 (`.gitattributes` + Git LFS → commit `b80218bb4b4`), C1 (access-readiness ครบหลักฐาน → commit `3d47662b998`), D5 (precondition dump ใหม่ → commit `ee33dbf8602`); defect `276.0 != 138.0` ของ B1 ซ่อมแล้ว → commit `b120d0292ff`
 
 **อัปเดต 2026-11-05 — D1 + C2 + release v19.0.2:** ปิด D1 (Data Profiling รันจริงบน `od15_stage`) และ C2 (เติม profiling checklist ครบ Section 0–6); sync แผน git-management Task 6.1/7.2 (install.sh + governance docs → commits `e0e1238b253`, `d7539edca87`); ออก release note [deployment/releases/v19.0.2.md](file:///c:/odoo-dev/odoo19/deployment/releases/v19.0.2.md) ประกอบ tag `v19.0.2` (commit `e0e1238b253`); งาน B6 (Release แรก) เหลือเพียงการติ๊ก checklist ที่ต้องรันบนเครื่องทดสอบ
+
+**อัปเดต 2026-12-08 — ปิด F1 + F2:** ปิด F1 (Wave 6 Thai Process Gaps) — ตรวจสอบซอร์สโค้ดจริงบนดิสก์ + Gap Register §9 ยืนยัน **ครบ 15/15** สอดคล้อง [TH_PROCESS_GAP_AND_WAVE6_PLAN_TH.md](file:///c:/odoo-dev/odoo19/TH_PROCESS_GAP_AND_WAVE6_PLAN_TH.md) และปิด cadre เอกสารกำกับ (blocker-readiness-sheet §2.3); ปิด F2 (W6-DASH-PHASE3) — บอร์ด D1 Finance (#104) / D2 Logistics (#105) / D3 HR Attendance (#93) seed ครบใน DB ละ 12 widgets, §2.1 `check_access()` cleanup เสร็จ (11 จุด), verify §7 (2026-12-07): `od19_dashboard` **159 tests / 0 failed** + **ไม่มี** `DeprecationWarning`; `od19_after_sales_reporting` 2 data-dependent failures (test isolation — DB มีข้อมูลเดิม ไม่ใช่ regression); §8 ไม่ต้อง bump version
 
 ---
 
@@ -217,13 +219,18 @@ Get-Content migration\recon\run.py -Raw | & .\venv19\Scripts\python.exe -u .\odo
 
 ## EPIC F — Wave 6 / Dashboard
 
-### Task F1 — Wave 6 Thai Process Gaps (WS-01..WS-15)
-- [ ] **Blocker:** รออนุมัติก่อนเริ่ม (ยังไม่เริ่มงาน WS ใด)
-- [ ] **Objective:** ปิดช่องว่างกระบวนการธุรกิจไทย 15 รายการตาม [TH_PROCESS_GAP_AND_WAVE6_PLAN_TH.md](file:///c:/odoo-dev/odoo19/TH_PROCESS_GAP_AND_WAVE6_PLAN_TH.md)
+### Task F1 — Wave 6 Thai Process Gaps (WS-01..WS-15) (ปิดแล้ว 2026-11-05)
+- [x] **Objective:** ปิดช่องว่างกระบวนการธุรกิจไทย 15 รายการตาม [TH_PROCESS_GAP_AND_WAVE6_PLAN_TH.md](file:///c:/odoo-dev/odoo19/TH_PROCESS_GAP_AND_WAVE6_PLAN_TH.md)
+- [x] **ปิดงาน (2026-11-05):** ตรวจสอบซอร์สโค้ดจริงบนดิสก์ + เอกสาร Gap Register §9 ของ [TH_PROCESS_GAP_AND_WAVE6_PLAN_TH.md](file:///c:/odoo-dev/odoo19/TH_PROCESS_GAP_AND_WAVE6_PLAN_TH.md) ยืนยันว่า **ครบ 15/15 รายการ — ไม่มีหัวข้อที่ยังขาด**; artefact จริงบนดิสก์: `od19_accounting_advance` (G-01, 14 tests), `od19_sales_retention` (G-02, 6), `od19_sales_contract_core` (G-03, 24), `od19_service_contract` (G-04, 5), `od19_hr_advance` (G-05, 15), `od19_accounting_doubtful_debt` (G-08, 8), `od19_project_timesheet_billing` (G-12, 6), `od19_sales_billing_evidence` และอื่น ๆ; เอกสารนี้อัปเดตสถานะ Wave 6 จาก "รออนุมัติ" → "เสร็จแล้ว" เมื่อ 2026-11-05
 
-### Task F2 — W6-DASH-PHASE3
-- [ ] **Objective:** per-domain boards (D1 Finance / D2 Logistics / D3 HR) + `check_access()` cleanup + doc sync
-- [ ] **Status:** Draft — [design doc](file:///c:/odoo-dev/odoo19/docs/superpowers/specs/2026-10-22-odoo19-dashboard-phase3-completion-design.md)
+### Task F2 — W6-DASH-PHASE3 (ปิดแล้ว 2026-12-08)
+- [x] **Objective:** per-domain boards (D1 Finance / D2 Logistics / D3 HR) + `check_access()` cleanup + doc sync
+- [x] **Status:** อนุมัติเริ่ม + ปิดงาน 2026-12-08 — [design doc](file:///c:/odoo-dev/odoo19/docs/superpowers/specs/2026-10-22-odoo19-dashboard-phase3-completion-design.md) (Status → Implemented)
+- [x] **§2.1 — `check_access()` cleanup:** ทำเสร็จแล้ว — grep ทั้งโมดูล `od19_dashboard` พบ 11 จุดใช้ `Model.check_access(operation)` ทั้งหมด ไม่มี `check_access_rights()`/`check_access_rule()` (deprecated ใน Odoo 19) เหลืออยู่; verify 2026-12-07: **ไม่มี** `DeprecationWarning` ใน log
+- [x] **§3 — per-domain boards:** seed ครบใน DB `odoo19_pdev` — Finance Control Board (#104, 12 widgets), Logistics Board (#105, 12), HR Attendance Board (#93, 12); data source 15–21 ลงทะเบียนครบ (account.move.line, account.cheque, petty.cash.transaction, stock.request.order, stock.landed.cost, hr.attendance, hr.leave)
+- [x] **§2.2 — ปิด verify After-Sales:** อัปเดต [wave-3 spec](file:///c:/odoo-dev/odoo19/docs/superpowers/specs/2026-10-21-odoo19-enterprise-wave-3-sales-services-after-sales.md) เป็น "verified"; หมายเหตุ: re-run 2026-12-07 บน DB ที่มีข้อมูลพบ 2 data-dependent failures (test isolation) — ไม่ใช่ regression ของโค้ด (ดู design doc §7)
+- [x] **§5 — Doc sync:** blueprint / kpi baseline / domain-wave-matrix / domain-spec-index / wave-3 spec อัปเดตแล้ว
+- [x] **§8 — Version:** ไม่ต้อง bump `od19_dashboard` — บอร์ด D1–D3 เป็น data records ในโมดูลรายโดเมน (คนละเวอร์ชัน) ไม่มี schema/record change ใน `od19_dashboard` ⇒ ไม่ต้องมี migration
 
 ---
 
@@ -253,8 +260,9 @@ Get-Content migration\recon\run.py -Raw | & .\venv19\Scripts\python.exe -u .\odo
 | 1 | ~~B1a — ไฟล์ core `mock_server.js`~~ **ปิดแล้ว** | ~~revert / เก็บเป็น upstream patch~~ | **คงไว้** — ผู้ใช้ยืนยันว่าเป็น patch ที่ถูกต้อง (commit `75391a6472c`) |
 | 2 | D1 — staging DB | ใช้ `od15_prd` / restore `od15_stage` แยก | restore read-only `od15_stage` |
 | 3 | D1 — สิทธิ์ profiling | อนุญาตอ่าน credential จาก `odoo.conf` / ผู้ใช้วางเอง | อนุญาต (drawn จาก config) |
-| 4 | F1 — Wave 6 | อนุมัติเริ่ม / เลื่อน | รอคำสั่ง |
-| 5 | E1 — COA mapping | ให้ผู้ใช้ยืนยัน / ให้ทีมเสนอ mapping | ให้ทีมเสนอ |
+| 4 | ~~F1 — Wave 6~~ **ปิดแล้ว** | ~~อนุมัติเริ่ม / เลื่อน~~ | **ปิดแล้ว 15/15** (ตรวจสอบ 2026-11-05, อ้าง TH_PROCESS_GAP_AND_WAVE6_PLAN_TH.md §9) |
+| 5 | ~~F2 — W6-DASH-PHASE3~~ **ปิดแล้ว** | ~~อนุมัติเริ่ม / เลื่อน~~ | **ปิดแล้ว 2026-12-08** — บอร์ด D1–D3 + `check_access()` cleanup Implemented; verify §7: `od19_dashboard` 159/0, after-sales 2 data-dependent failures (test isolation, ไม่ใช่ regression) |
+| 6 | E1 — COA mapping | ให้ผู้ใช้ยืนยัน / ให้ทีมเสนอ mapping | ให้ทีมเสนอ |
 
 ---
 

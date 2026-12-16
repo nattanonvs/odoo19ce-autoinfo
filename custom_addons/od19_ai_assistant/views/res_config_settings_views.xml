@@ -10,8 +10,8 @@
                 <block title="ผู้ช่วย AI" id="od19_ai_settings">
                     <setting
                         id="od19_ai_connection_setting"
-                        string="ปลายทาง AI"
-                        help="ปลายทางที่รองรับ OpenAI API และทำงานฟรี/ภายในเครื่อง: Ollama, Groq, Google Gemini, OpenRouter, Mistral ..."
+                        string="AI Endpoint"
+                        help="Endpoints supporting the OpenAI API and running free/locally: Ollama, Groq, Google Gemini, OpenRouter, Mistral ..."
                         groups="base.group_system"
                     >
                         <div class="content-group">
@@ -60,7 +60,7 @@
         <field name="inherit_id" ref="base.view_users_form"/>
         <field name="arch" type="xml">
             <xpath expr="//page[@name='preferences']" position="inside">
-                <group string="ผู้ช่วย AI">
+                <group string="AI Assistant">
                     <field name="od19_ai_capability_mode"/>
                 </group>
             </xpath>

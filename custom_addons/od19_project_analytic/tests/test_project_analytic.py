@@ -156,6 +156,18 @@ class TestProjectAnalytic(TransactionCase):
         project = self.env["project.project"].create({"name": "No Job Project"})
         self.assertEqual(project.display_name, "No Job Project")
 
+    def test_display_name_name_only_with_context(self):
+        """A field carrying the od19_project_name_only context key gets the
+        bare name, so the sale order's "Customer Project" can show the name
+        while a separate read-only field shows the job number."""
+        project = self.env["project.project"].create(
+            {"name": "Tower A", "job_no": "JOB-2026-904"}
+        )
+        self.assertEqual(
+            project.with_context(od19_project_name_only=True).display_name,
+            "Tower A",
+        )
+
     def test_name_search_matches_project_by_job_no(self):
         project = self.env["project.project"].create(
             {"name": "Tower A", "job_no": "JOB-2026-902"}

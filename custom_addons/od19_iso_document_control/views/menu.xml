@@ -9,36 +9,36 @@
 
     <!-- Document Control submenu -->
     <menuitem id="menu_iso_document_control"
-              name="ควบคุมเอกสาร"
+              name="Document Control"
               parent="menu_iso_root"
               sequence="10"/>
 
     <menuitem id="menu_iso_documents"
-              name="เอกสารควบคุม"
+              name="Controlled Document"
               parent="menu_iso_document_control"
               action="action_iso_document"
               sequence="10"/>
 
     <!-- Management submenu (shared by other ISO modules) -->
     <menuitem id="menu_iso_management"
-              name="การจัดการ ISO"
+              name="ISO Management"
               parent="menu_iso_root"
               sequence="50"/>
 
     <!-- Configuration submenu -->
     <menuitem id="menu_iso_configuration"
-              name="ตั้งค่า"
+              name="Settings"
               parent="menu_iso_root"
               sequence="90"/>
 
     <menuitem id="menu_iso_standards"
-              name="มาตรฐาน ISO"
+              name="ISO Standard"
               parent="menu_iso_configuration"
               action="action_iso_standard"
               sequence="10"/>
 
     <menuitem id="menu_iso_document_categories"
-              name="ประเภทเอกสาร"
+              name="Document Type"
               parent="menu_iso_configuration"
               action="action_iso_document_category"
               sequence="20"/>

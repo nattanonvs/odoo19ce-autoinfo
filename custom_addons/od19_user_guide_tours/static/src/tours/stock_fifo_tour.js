@@ -21,13 +21,13 @@ registry.category("web_tour.tours").add("od19_stock_fifo_tour", {
 
         // --- FIFO Valuation Records ---
         {
-            trigger: navSection('FIFO Valuation / มูลค่า FIFO'),
+            trigger: navSection('FIFO Valuation'),
             content: markup(_t("Open the <b>FIFO Valuation</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('FIFO Valuation Records / บันทึกมูลค่า FIFO'),
+            trigger: navItem('FIFO Valuation Records'),
             content: markup(_t(
                 "Open <b>FIFO Valuation Records</b>. Each line stores the date, product, " +
                 "quantity, unit cost and total value at the moment of the move."
@@ -46,13 +46,13 @@ registry.category("web_tour.tours").add("od19_stock_fifo_tour", {
 
         // --- FIFO As-Of ---
         {
-            trigger: navSection('FIFO Valuation / มูลค่า FIFO'),
+            trigger: navSection('FIFO Valuation'),
             content: markup(_t("Open the <b>FIFO Valuation</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('FIFO As-Of / ประเมิน FIFO ณ วันที่'),
+            trigger: navItem('FIFO As-Of'),
             content: markup(_t(
                 "Open <b>FIFO As-Of</b> to value the whole stock at a chosen date."
             )),
@@ -112,15 +112,15 @@ registry.category("web_tour.tours").add("od19_stock_fifo_tour", {
 
         // --- BF Revaluation ---
         {
-            trigger: navSection('FIFO Valuation / มูลค่า FIFO'),
+            trigger: navSection('FIFO Valuation'),
             content: markup(_t("Open the <b>FIFO Valuation</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem('BF Revaluation / ปรับมูลค่ายกมา'),
+            trigger: navItem('BF Revaluation'),
             content: markup(_t(
-                "Open <b>BF Revaluation / ปรับมูลค่ายกมา</b> to adjust the brought-forward stock value."
+                "Open <b>BF Revaluation</b> to adjust the brought-forward stock value."
             )),
             tooltipPosition: "bottom",
             run: "click",

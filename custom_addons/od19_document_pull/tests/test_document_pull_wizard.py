@@ -1,6 +1,7 @@
 # Copyright 2026 OD19
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0)
 
+from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
@@ -189,8 +190,18 @@ class TestDocumentPullWizard(AccountTestInvoicingCommon):
     def test_action_pull_from_previous_bill(self):
         """Flow 2: a new bill can pull the lines of a previous vendor bill."""
         posted = self.init_invoice(
-            "in_invoice", partner=self.vendor, post=True, amounts=[100.0]
+            "in_invoice", partner=self.vendor, amounts=[100.0]
         )
+        # The Thai tax module (l10n_th_account_tax) blocks posting a purchase
+        # bill with VAT until its tax invoice number and date are filled in.
+        if posted.tax_invoice_ids:
+            posted.tax_invoice_ids.write(
+                {
+                    "tax_invoice_number": "TEST-TINV-001",
+                    "tax_invoice_date": fields.Date.today(),
+                }
+            )
+        posted.action_post()
         source_lines = posted.invoice_line_ids.filtered(
             lambda l: l.display_type == "product"
         )

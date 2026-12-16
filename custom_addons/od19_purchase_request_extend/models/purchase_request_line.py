@@ -5,11 +5,11 @@ class PurchaseRequestLine(models.Model):
     _inherit = "purchase.request.line"
 
     od19_justification = fields.Text(
-        string="เหตุผลรายการ / Line Justification",
+        string="Line Justification",
     )
     od19_asset_id = fields.Many2one(
         comodel_name="account.asset",
-        string="Asset ที่เกี่ยวข้อง / Related Asset",
+        string="Related Asset",
         ondelete="set null",
-        help="ถ้ารายการนี้เกี่ยวข้องกับ asset ที่มีอยู่",
+        help="If this line relates to an existing asset",
     )

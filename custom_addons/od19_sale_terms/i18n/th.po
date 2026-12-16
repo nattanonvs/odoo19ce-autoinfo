@@ -1,0 +1,92 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_sale_terms
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/models/sale_term_template.py:0
+msgid "Active"
+msgstr "ใช้งาน"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/views/sale_order_views.xml:0
+msgid "Combined Terms Preview"
+msgstr "ตัวอย่างข้อความเงื่อนไขทั้งหมด"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/models/sale_term_template.py:0
+msgid "Content"
+msgstr "เนื้อหาเงื่อนไข"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/models/sale_order.py:0
+msgid "Credit Terms"
+msgstr "เครดิต"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/models/sale_order.py:0
+msgid "Delivery Terms"
+msgstr "เงื่อนไขการจัดส่ง"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/models/sale_term_template.py:0
+msgid "Internal Note"
+msgstr "หมายเหตุภายใน"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/models/sale_order.py:0
+msgid "Payment Terms (Engineering)"
+msgstr "เงื่อนไขชำระเงินวิศวกรรม"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/models/sale_order.py:0
+msgid "Payment Terms (Product)"
+msgstr "เงื่อนไขชำระเงินสินค้า"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/models/sale_order.py:0
+msgid "Price Terms"
+msgstr "ราคาการขาย"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/models/sale_term_template.py:0
+msgid "Template Name"
+msgstr "ชื่อแม่แบบ"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/models/sale_term_template.py:0
+msgid "Term Type"
+msgstr "ประเภทเงื่อนไข"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/views/sale_order_views.xml:0
+msgid "Terms"
+msgstr "เงื่อนไข"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/models/sale_order.py:0
+msgid "Terms Text"
+msgstr "ข้อความเงื่อนไขทั้งหมด"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/models/sale_order.py:0
+msgid "Validity Terms"
+msgstr "ระยะเวลาความถูกต้อง"
+
+#. module: od19_sale_terms
+#: code:addons/od19_sale_terms/models/sale_order.py:0
+msgid "Warranty Terms"
+msgstr "การรับประกัน"
+

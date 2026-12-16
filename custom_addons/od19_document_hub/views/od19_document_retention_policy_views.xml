@@ -4,7 +4,7 @@
         <field name="name">od19.document.retention.policy.tree</field>
         <field name="model">od19.document.retention.policy</field>
         <field name="arch" type="xml">
-            <list string="นโยบายการเก็บรักษา">
+            <list string="Retention Policy">
                 <field name="name"/>
                 <field name="duration_month"/>
                 <field name="action"/>
@@ -17,7 +17,7 @@
         <field name="name">od19.document.retention.policy.form</field>
         <field name="model">od19.document.retention.policy</field>
         <field name="arch" type="xml">
-            <form string="นโยบายการเก็บรักษา">
+            <form string="Retention Policy">
                 <sheet>
                     <group>
                         <field name="name"/>

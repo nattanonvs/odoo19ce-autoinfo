@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 19 · ส่วนที่ 2 การตั้งค่าบัญชี — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook · ภาค 19 ส่วนที่ 2</small>
+    </div>
+    <h1>ส่วนที่ 2 · การตั้งค่าบัญชี<br>สมุดรายวัน · ภาษี · บัญชีควบคุม — ทีละหน้าจอ</h1>
+    <h2>ฟีเจอร์บัญชี (Require Vendor Bill · BOT URL) → บัญชี VAT → บัญชี WHT → Suspense/Intercompany → สมุดรายวัน → บัญชีเช็ค → Bring Forward Journal → บัญชีบังคับ Analytic → เหตุผล DN/CN</h2>
+    <p class="lede">
+      ส่วนนี้ต่อจากฐานราก (ส่วนที่ 1) โดยนำผังบัญชีที่เตรียมไว้ <b>มาผูกเป็นบัญชีควบคุมและสมุดรายวัน</b>
+      เพื่อให้เริ่มบันทึกธุรกรรมได้จริง ครอบคลุมการตั้งค่าที่โมดูล <code>od19_accounting_features</code> ·
+      <code>od19_accounting_cheque</code> · <code>od19_accounting_bring_forward</code> ·
+      <code>od19_accounting_analytic_require</code> · <code>od19_accounting_dncn</code> และ
+      <code>od19_accounting_prepayment</code> เพิ่มเข้ามา หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 19 · ส่วนที่ 2 (บัญชี)</strong></div>
+      <div><span>จำนวนขั้น</span><strong>9 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านส่วนนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิงของแต่ละขั้น
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom ของ AutoInfo</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางในส่วนที่ 2 (ทำตามลำดับ)</h3>
+    <div class="strip">
+      <span class="s">1 ฟีเจอร์บัญชี</span><span class="a">›</span>
+      <span class="s">2 บัญชี VAT</span><span class="a">›</span>
+      <span class="s">3 บัญชี WHT</span><span class="a">›</span>
+      <span class="s">4 Suspense/Intercompany</span><span class="a">›</span>
+      <span class="s">5 สมุดรายวัน</span><span class="a">›</span>
+      <span class="s">6 บัญชีเช็ค</span><span class="a">›</span>
+      <span class="s">7 Bring Forward Journal</span><span class="a">›</span>
+      <span class="s">8 บังคับ Analytic</span><span class="a">›</span>
+      <span class="s">9 เหตุผล DN/CN</span>
+    </div>
+
+    <p class="muted small" style="margin-top:10px">← กลับไป <a href="19a_foundation.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 1 (ฐานราก &amp; ผังบัญชี)</a> · <a href="19_setup_index.html" style="color:var(--odoo-primary);font-weight:600">สารบัญภาค 19</a></p>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>ตั้งค่าฟีเจอร์บัญชีของ AutoInfo (Require Vendor Bill · BOT URL)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › <b>บัญชี (Accounting)</b> › กลุ่ม <b>AutoInfo Accounting</b> › ติ๊ก/กรอก › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">การตั้งค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">บัญชี › AutoInfo Accounting</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ฟีเจอร์บัญชี AutoInfo <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ตัวเลือกการทำงาน (od19_accounting_features)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ต้องมีใบกำกับผู้ขายก่อนจ่าย (Require Vendor Bill) <span class="mk">1</span></div><div class="vv sel">เปิด (ค่าเริ่มต้น)</div></div>
+                  <div class="fld"><div class="lb">ลิงก์เว็บกรมสรรพากร (Bot URL) <span class="mk">2</span></div><div class="vv">https://www.rd.go.th/</div></div>
+                  <div class="fld"><div class="lb">ห้ามซ้ำเลขใบกำกับผู้ขาย (Supplier Ref Unique) <span class="mk">3</span></div><div class="vv sel">เปิด</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>“Require Vendor Bill” บังคับให้ <b>การจ่ายเงินผู้ขายต้องอ้างใบกำกับที่ลงบัญชีแล้ว</b> เท่านั้น — กันจ่ายซ้ำ/จ่ายไม่มีเอกสาร <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>การตั้งค่า › บัญชี › AutoInfo Accounting</b></li>
+            <li>เปิด <b>Require Vendor Bill for Payment</b> (ค่าเริ่มต้นเปิดอยู่แล้ว)</li>
+            <li>ตั้ง <b>Bot URL</b> ชี้ไปเว็บกรมสรรพากรเพื่อความสะดวก</li>
+            <li>ตรวจ <b>ห้ามซ้ำเลขใบกำกับผู้ขาย</b> (unique index) ให้เปิด</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: เมื่อเปิด Require Vendor Bill จะ <b>จ่ายเงินผู้ขายโดยไม่มีใบกำกับไม่ได้</b> — ต้องมีใบกำกับที่ยืนยันแล้ว</div>
+          <div class="tip">ทุกครั้งที่ “ยกเลิก” ใบกำกับ ระบบบังคับให้ <b>ระบุเหตุผลการยกเลิก</b> (Cancel Reason)</div>
+          <div class="mod">โมดูล: <code>od19_accounting_features</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>ผูกบัญชีควบคุมภาษีมูลค่าเพิ่ม (VAT Output/Input/Settlement/Refund)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › บัญชี › <b>บัญชีควบคุม</b> › ผูกบัญชี VAT ขาย/ซื้อ/ชำระ/คืน › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">การตั้งค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">บัญชี › บัญชีควบคุม (VAT)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บัญชีควบคุม VAT <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">บัญชี VAT ที่ต้องผูก</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">VAT ขาย (Output VAT) <span class="mk">1</span></div><div class="vv sel">215100 ภาษีขาย</div></div>
+                  <div class="fld"><div class="lb">VAT ซื้อ (Input VAT) <span class="mk">2</span></div><div class="vv sel">216100 ภาษีซื้อ</div></div>
+                  <div class="fld"><div class="lb">บัญชีชำระ VAT (Settlement) <span class="mk">3</span></div><div class="vv sel">215200 ภาษีมูลค่าเพิ่มค้างจ่าย</div></div>
+                  <div class="fld"></div>
+                  <div class="fld"><div class="lb">บัญชีขอคืน VAT (Refund) <span class="mk">4</span></div><div class="vv sel">116100 ภาษีมูลค่าเพิ่มขอคืน</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>บัญชีเหล่านี้ใช้ตอน <b>กระทบยอด VAT (ภ.พ.30)</b> ในส่วนที่ 4 — ต้องเปิด “Allow Reconciliation” ทุกตัว <span class="mk">5</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ผูก <b>VAT ขาย</b> และ <b>VAT ซื้อ</b> ให้ตรงกับบัญชีในผังบัญชี</li>
+            <li>ผูก <b>บัญชีชำระ VAT (Settlement)</b> สำหรับเกลี่ยยอดชำระ-คืน</li>
+            <li>ผูก <b>บัญชีขอคืน VAT</b> (กรณีเครดิตภาษี)</li>
+            <li>ตรวจว่าบัญชีเหล่านี้ <b>Allow Reconciliation = เปิด</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ถ้าไม่ผูกบัญชี VAT บริษัทจะ <b>กระทบยอดยื่น ภ.พ.30 ไม่ได้</b> และยอดภาษีค้างจะตรวจสอบยาก</div>
+          <div class="tip">ใช้บัญชีแยกสำหรับ “ชำระ” และ “ขอคืน” เพื่อให้รายงานภาษีของเราแยกยอดได้ชัด</div>
+          <div class="mod">โมดูล: <code>od19_accounting_features</code> (depends <code>l10n_th_account_tax</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>ผูกบัญชีหัก ณ ที่จ่าย (WHT Payable / Settlement)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › บัญชี › <b>บัญชีควบคุม</b> › บัญชี WHT ค้างจ่าย/ชำระ (หลายบัญชีได้) › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">การตั้งค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">บัญชี › บัญชีควบคุม (WHT)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บัญชีควบคุม WHT <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">บัญชี WHT (เลือกได้หลายบัญชี)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">บัญชี WHT ค้างจ่าย <span class="mk">1</span></div><div class="vv sel">217100 · 217110 · 217120 (หลายบัญชี)</div></div>
+                  <div class="fld"><div class="lb">บัญชีชำระ WHT (Settlement) <span class="mk">2</span></div><div class="vv sel">217900 ภาษีหัก ณ ที่จ่ายนำส่ง</div></div>
+                  <div class="fld"><div class="lb">สถานะ</div><div class="vv"><span class="badge ok">ผูกครบ</span></div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>AutoInfo แยกบัญชี WHT ค้างจ่ายได้หลายบัญชี (ตามประเภทเงินได้ ภ.ง.ด.1/3/53) เพื่อกระทบยอดและนำส่งได้ถูกช่อง <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ผูก <b>บัญชี WHT ค้างจ่าย</b> (เลือกได้หลายบัญชีตามประเภทเงินได้)</li>
+            <li>ผูก <b>บัญชีชำระ WHT (Settlement)</b> สำหรับนำส่งสรรพากร</li>
+            <li>ตรวจว่าบัญชีเหล่านี้เปิด <b>Allow Reconciliation</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ถ้าไม่ผูกบัญชี WHT ระบบจะ <b>กระทบยอด/นำส่ง ภ.ง.ด.53 ไม่ได้</b></div>
+          <div class="tip">บริษัทที่หักภาษีหลายอัตรา ให้แยกบัญชีค้างจ่ายตามประเภทเงินได้ เพื่อให้กระทบยอดแยกยอดได้</div>
+          <div class="mod">โมดูล: <code>od19_accounting_features</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>ผูกบัญชีพัก (Suspense) และบัญชีระหว่างบริษัท (Intercompany)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › บัญชี › <b>บัญชีควบคุม</b> › บัญชีพัก › บัญชี Intercompany › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">การตั้งค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">บัญชี › บัญชีควบคุม (พัก/ระหว่างบริษัท)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บัญชีพัก &amp; ระหว่างบริษัท <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">บัญชีพัก (Suspense)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">บัญชีพักรอตรวจสอบ <span class="mk">1</span></div><div class="vv sel">119900 · 219900 (หลายบัญชี)</div></div>
+                  <div class="fld"><div class="lb">ใช้เมื่อ</div><div class="vv">รับเงิน/จ่ายที่ยังไม่รู้คู่ค้า</div></div>
+                  <div class="fld"><div class="lb">กระทบยอดได้</div><div class="vv sel">เปิด</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ระหว่างบริษัท (Intercompany)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">บัญชีระหว่างบริษัท <span class="mk">2</span></div><div class="vv empty">(เว้นว่างถ้าบริษัทเดียว)</div></div>
+                  <div class="fld"><div class="lb">จำนวนบริษัท</div><div class="vv">1 บริษัท (ไม่ใช้)</div></div>
+                  <div class="fld"><div class="lb">สถานะ</div><div class="vv"><span class="badge gray">ไม่บังคับ</span></div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>บัญชีพักใช้ตอน “พักรายการที่ยังจับคู่ไม่ได้” แล้วค่อย <b>กระทบยอดทีหลัง</b> — มีเมนู <b>Suspense Clearing</b> ในส่วนที่ 4 <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ผูก <b>บัญชีพัก (Suspense)</b> สำหรับรายการที่ยังจับคู่คู่ค้าไม่ได้</li>
+            <li>เปิด <b>Allow Reconciliation</b> ให้บัญชีพัก เพื่อเกลี่ยยอดภายหลัง</li>
+            <li>ถ้ามีหลายบริษัท ให้ผูก <b>บัญชีระหว่างบริษัท</b> ให้ครบทุกบริษัท</li>
+          </ol>
+          <div class="tip">บัญชีพักเป็น “ทางผ่านชั่วคราว” — ไม่ใช่บัญชีถาวร ต้องเคลียร์ให้เป็นศูนย์ (หรือตามที่ตั้งไว้) ทุกสิ้นงวด</div>
+          <div class="mod">โมดูล: <code>od19_accounting_features</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>ตั้งสมุดรายวัน (Journals) บัญชีเริ่มต้นห้ามซ้ำ</h3>
+          <div class="path">เส้นทาง: บัญชี › การกำหนดค่า › <b>สมุดรายวัน (Journals)</b> › สร้าง/แก้ไข › ตั้งบัญชีเริ่มต้น › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📚</span> บัญชี</div>
+              <div class="mi active">การกำหนดค่า</div>
+              <div class="mi">สมุดรายวัน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>การกำหนดค่า</span><span>›</span><span class="cur">สมุดรายวัน (account.journal)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สมุดรายวัน (Journals) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri">สร้าง (New)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>รหัส</th><th>ชื่อสมุดรายวัน <span class="mk">1</span></th><th>ประเภท (Type)</th><th>บัญชีเริ่มต้น (Default Account) <span class="mk">2</span></th></tr></thead>
+                <tbody>
+                  <tr><td>BNK1</td><td>ธนาคาร – กระแสรายวัน KBank</td><td>ธนาคาร (Bank)</td><td>112101</td></tr>
+                  <tr><td>BNK2</td><td>ธนาคาร – ออมทรัพย์ SCB</td><td>ธนาคาร (Bank)</td><td>112102</td></tr>
+                  <tr><td>CSH1</td><td>เงินสด – สำนักงานใหญ่</td><td>เงินสด (Cash)</td><td>111100</td></tr>
+                  <tr><td>SALE</td><td>สมุดขาย (Sales)</td><td>ขาย (Sales)</td><td>–</td></tr>
+                  <tr><td>PURC</td><td>สมุดซื้อ (Purchases)</td><td>ซื้อ (Purchase)</td><td>–</td></tr>
+                  <tr><td>MISC</td><td>สมุดทั่วไป (Miscellaneous)</td><td>ทั่วไป (General)</td><td>–</td></tr>
+                </tbody>
+              </table>
+              <div class="alert bad" style="margin-top:8px"><span>⛔</span><span><b>บัญชีเริ่มต้นของสมุดธนาคาร/เงินสดแต่ละเล่มห้ามซ้ำกัน</b> — ระบบจะบันทึกไม่ผ่านถ้าซ้ำ <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจว่ามีสมุดรายวันครบตามประเภทที่ใช้ (ขาย/ซื้อ/ธนาคาร/เงินสด/ทั่วไป)</li>
+            <li>ตั้ง <b>บัญชีเริ่มต้น</b> ให้สมุดธนาคารและเงินสด <b>ทุกรายการห้ามซ้ำกัน</b></li>
+            <li>ตั้ง <b>บัญชีรับเงิน/จ่ายเงินเริ่มต้น</b> ของแต่ละสมุดให้ถูก</li>
+            <li>บันทึก แล้วตรวจว่าไม่มีบัญชีซ้ำ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: Odoo 19 บังคับว่า <b>สมุดธนาคารแต่ละเล่มต้องมี default_account_id ที่ไม่ซ้ำ</b> — ถ้าซ้ำระบบบันทึกไม่ผ่าน</div>
+          <div class="tip">รหัสสมุดรายวันสั้น ๆ (BNK1/CSH1) ช่วยให้อ่านรายงานง่าย — เลขที่รายการอ้างรหัสสมุดด้วย</div>
+          <div class="mod">โมดูล: <code>account</code> (โครงสร้างสมุดรายวัน) · <code>od19_accounting_features</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>ตั้งบัญชีเช็ค (Cheque) และลำดับเลขเช็ค</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › บริษัท › แท็บ <b>บัญชี</b> › บัญชีเช็ครับ/จ่าย/คืน › และเมนูสมุดเช็ค (Cheque Books)</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> บัญชี</div>
+              <div class="mi active">การกำหนดค่า</div>
+              <div class="mi">สมุดเช็ค</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>การกำหนดค่า</span><span>›</span><span class="cur">สมุดเช็ค (Cheque Books)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บัญชีเช็ค &amp; สมุดเช็ค <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">สร้าง (New)</span></div></div>
+              <div class="grp"><div class="gt">บัญชีเช็ค (ตั้งที่ บริษัท › แท็บ บัญชี)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">บัญชีเช็ครับ (Cheque Received) <span class="mk">1</span></div><div class="vv sel">113200 เช็คสั่งจ่ายรอเรียกเก็บ</div></div>
+                  <div class="fld"><div class="lb">บัญชีเช็คจ่าย (Cheque Paid) <span class="mk">1</span></div><div class="vv sel">213200 เช็คสั่งจ่ายค้างจ่าย</div></div>
+                  <div class="fld"><div class="lb">บัญชีเช็คคืน (Cheque Return) <span class="mk">2</span></div><div class="vv sel">113210 เช็คคืน/เช็คเด้ง</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">สมุดเช็ค (Cheque Book) + ลำดับเลข</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">รูปแบบเลขเช็ค <span class="mk">3</span></div><div class="vv">CB/2569/0001</div></div>
+                  <div class="fld"><div class="lb">วิธีจ่าย</div><div class="vv sel">Cheque (od19_cheque)</div></div>
+                  <div class="fld"><div class="lb">แสดงชื่อผู้รับ (show_ac_payee)</div><div class="vv sel">เปิด</div></div>
+                </div>
+              </div>
+              <div class="alert warn" style="margin-top:8px"><span>⚠️</span><span>สมุดธนาคารที่ใช้เช็ค <b>ต้องมีบัญชีเริ่มต้น (default_account_id)</b> ไม่งั้นออกเช็คไม่ได้ <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตั้ง <b>บัญชีเช็ครับ / จ่าย / คืน</b> ที่ บริษัท › แท็บ บัญชี</li>
+            <li>สร้าง <b>สมุดเช็ค (Cheque Book)</b> ผูกกับสมุดธนาคาร</li>
+            <li>ตรวจ <b>รูปแบบเลขเช็ค</b> (ค่าเริ่มต้น <code>CB/%(year)s/</code>)</li>
+            <li>เปิด <b>แสดงชื่อผู้รับ (payee)</b> ตามต้องการ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: สมุดธนาคารที่ออกเช็คต้องมี <b>บัญชีเริ่มต้น</b> — ถ้าไม่มี ระบบออกเช็คไม่ได้</div>
+          <div class="tip">เมธอดจ่ายแบบเช็คถูกเพิ่มเป็น <code>od19_cheque</code> — เลือกได้ตอนกด <b>ชำระเงิน (Register Payment)</b></div>
+          <div class="mod">โมดูล: <code>od19_accounting_cheque</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>ตั้งสมุดรายวันสำหรับยกยอด (Bring Forward Journal)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › บัญชี › <b>Bring Forward</b> › เลือกสมุดรายวันทั่วไป › และเมนู บัญชี › ปิดงวด › Bring Forward</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">การตั้งค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">บัญชี › Bring Forward</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">การตั้งค่ายกยอด <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">สมุดรายวันยกยอด</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">สมุดรายวันยกยอด (Bring Forward Journal) <span class="mk">1</span></div><div class="vv sel">ทั่วไป (General) · รหัส BF</div></div>
+                  <div class="fld"><div class="lb">ใช้ทำอะไร</div><div class="vv">ยกยอดลูกหนี้/เจ้าหนี้ข้ามงวด</div></div>
+                  <div class="fld"><div class="lb">เมนูเรียกใช้ <span class="mk">2</span></div><div class="vv sel">บัญชี › ปิดงวด › Bring Forward</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>Bring Forward ต้องกำหนด <b>สมุดรายวันทั่วไป</b> ไว้ล่วงหน้า มิฉะนั้นตัวช่วยยกยอดจะไม่มีที่ลงบัญชี <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>สมุดรายวันยกยอด (Bring Forward Journal)</b> — ต้องเป็นสมุดทั่วไป</li>
+            <li>ตรวจว่าเห็นเมนู <b>บัญชี › ปิดงวด › Bring Forward</b></li>
+            <li>บันทึก (รายละเอียดวิธีใช้อยู่ในส่วนที่ 4)</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ถ้าไม่ตั้ง Bring Forward Journal ตัวช่วยยกยอดจะ <b>ทำงานไม่ได้</b></div>
+          <div class="tip">ยกยอดใช้กับยอดค้างข้ามปีงบ (เช่น ลูกหนี้/เจ้าหนี้คงค้าง) — ต้องทำก่อนปิดงวดจริง</div>
+          <div class="mod">โมดูล: <code>od19_accounting_bring_forward</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>กำหนดบัญชี/สมุดรายวันที่ “บังคับใส่ Analytic”</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › บริษัท › แท็บ <b>บัญชี</b> › กลุ่ม <b>Analytic Requirement</b> › เลือกบัญชี/สมุด › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏢</span> การตั้งค่า</div>
+              <div class="mi active">บริษัท</div>
+              <div class="mi">บัญชี</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>บริษัท</span><span>›</span><span class="cur">แท็บ บัญชี › Analytic Requirement</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บังคับมิติวิเคราะห์ (Analytic Requirement) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">เลือกขอบเขตที่บังคับ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">บัญชีที่บังคับ Analytic <span class="mk">1</span></div><div class="vv sel">5xxx ค่าใช้จ่ายโครงการ · 6xxx ต้นทุนขาย</div></div>
+                  <div class="fld"><div class="lb">สมุดรายวันที่บังคับ <span class="mk">2</span></div><div class="vv sel">สมุดซื้อ (PURC) · สมุดค่าใช้จ่าย</div></div>
+                  <div class="fld"><div class="lb">ผลเมื่อไม่ใส่</div><div class="vv"><span class="badge bad">บันทึกไม่ได้</span></div></div>
+                </div>
+              </div>
+              <div class="alert bad"><span>⛔</span><span>ถ้าไม่ใส่ <b>มิติวิเคราะห์ (Analytic)</b> ในบัญชี/สมุดที่กำหนด ระบบจะ <b>บล็อกการบันทึก</b> — กันลงต้นทุนไม่เข้าโครงการ <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>บริษัท › แท็บ บัญชี › Analytic Requirement</b></li>
+            <li>เลือก <b>บัญชี</b> ที่ต้องมีมิติวิเคราะห์ (เช่น ค่าใช้จ่ายโครงการ)</li>
+            <li>เลือก <b>สมุดรายวัน</b> ที่ต้องมีมิติวิเคราะห์ (เช่น สมุดซื้อ)</li>
+            <li>บันทึก แล้วทดสอบบันทึกรายการโดยไม่ใส่ Analytic จะถูกบล็อกจริง</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ตั้งไว้ที่บัญชี/สมุดใด รายการที่กระทบบัญชีนั้น <b>ห้ามไม่มี Analytic</b> — เป็นเงื่อนไขระดับบริษัท</div>
+          <div class="tip">ใช้เพื่อบังคับให้ทุกต้นทุนของโครงการถูกติด “ป้ายโครงการ” อัตโนมัติ ช่วยวิเคราะห์กำไรต่อโครงการได้แม่น</div>
+          <div class="mod">โมดูล: <code>od19_accounting_analytic_require</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>ตั้งเหตุผลใบเพิ่มหนี้/ใบลดหนี้ (DN/CN Reasons)</h3>
+          <div class="path">เส้นทาง: บัญชี › การกำหนดค่า › <b>เหตุผลใบเพิ่ม/ลดหนี้ (DN/CN Reasons)</b> › สร้างเหตุผล › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> บัญชี</div>
+              <div class="mi active">การกำหนดค่า</div>
+              <div class="mi">DN/CN Reasons</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>บัญชี</span><span>›</span><span>การกำหนดค่า</span><span>›</span><span class="cur">เหตุผล DN/CN</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">เหตุผลใบเพิ่มหนี้ / ใบลดหนี้ <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">สร้าง (New)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>รหัส <span class="mk">1</span></th><th>เหตุผล (Reason) <span class="mk">2</span></th><th>ใช้กับ</th></tr></thead>
+                <tbody>
+                  <tr><td>R01</td><td>ส่วนลดตามสัญญา / ปริมาณ</td><td><span class="badge gray">CN (ลดหนี้)</span></td></tr>
+                  <tr><td>R02</td><td>สินค้าชำรุด / คืนสินค้า</td><td><span class="badge gray">CN (ลดหนี้)</span></td></tr>
+                  <tr><td>R03</td><td>แก้ราคา/คำนวณผิด</td><td><span class="badge warn">DN/CN (ทั้งคู่)</span></td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>ทุกครั้งที่ออกใบเพิ่ม/ลดหนี้ ระบบบังคับ <b>เลือกเหตุผล</b> เพื่อรายงานและตรวจสอบย้อนหลังได้ <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>บัญชี › การกำหนดค่า › DN/CN Reasons</b></li>
+            <li>สร้าง <b>เหตุผล</b> ให้ครอบคลุมกรณีธุรกิจจริง</li>
+            <li>ตรวจว่าเวลาเปิดใบเพิ่ม/ลดหนี้ มีช่องเลือกเหตุผลบังคับ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ออกใบเพิ่ม/ลดหนี้โดย <b>ไม่เลือกเหตุผลไม่ได้</b> — ระบบบล็อกการยืนยัน</div>
+          <div class="tip">ตั้งเหตุผลมาตรฐานไม่กี่รายการให้ครอบคลุม (ส่วนลด/คืนสินค้า/แก้ราคา) เพื่อให้รายงานสรุปเหตุผลอ่านง่าย</div>
+          <div class="mod">โมดูล: <code>od19_accounting_dncn</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ส่วนที่ 2 การตั้งค่าบัญชี)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>บัญชีเริ่มต้นของสมุดธนาคารห้ามซ้ำ</b> ใน Odoo 19 สมุดธนาคารแต่ละเล่มต้องมี <code>default_account_id</code> ที่ไม่ซ้ำกัน ไม่งั้นบันทึกไม่ผ่าน</div>
+      <div class="ec"><b>Require Vendor Bill เปิดอยู่ = จ่ายไม่มีใบกำกับไม่ได้</b> ต้องมีใบกำกับผู้ขายที่ยืนยันแล้วเสมอ — ถ้าจำเป็นต้องจ่ายล่วงหน้า ให้ทำรายการ “Prepare Payments” แทน</div>
+      <div class="ec"><b>บัญชีที่บังคับ Analytic บล็อกการบันทึกจริง</b> ถ้าลงรายการไม่เข้าโครงการ จะบันทึกไม่ได้ — ต้องมีแผนจะใส่ Analytic ทุกครั้งที่ใช้บัญชี/สมุดนั้น</div>
+      <div class="ec"><b>ยกเลิกใบกำกับต้องระบุเหตุผล</b> ระบบบังคับกรอก Cancel Reason ทุกครั้งที่ยกเลิก — เพื่อเก็บร่องรอยการตรวจสอบ (audit trail)</div>
+      <div class="ec"><b>เลขใบกำกับผู้ขายห้ามซ้ำ</b> มี unique index บังคับ — ถ้าผู้ขายออกเลขซ้ำ ให้แจ้งผู้ขายแก้ ไม่ใช่แก้ที่ระบบเรา</div>
+      <div class="ec"><b>บัญชีพักต้องเคลียร์เป็นศูนย์ทุกสิ้นงวด</b> บัญชี Suspense เป็นทางผ่านชั่วคราว — ถ้าค้างเป็นก้อนเกินขนาดที่คาด จะตรวจสอบยาก</div>
+    </div>
+
+    <p class="muted small" style="margin-top:18px">
+      ← กลับ <a href="19a_foundation.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 1 (ฐานราก &amp; ผังบัญชี)</a>
+      &nbsp;|&nbsp; ไปต่อ → <a href="19c_sequences.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 3 · ลำดับเลขเอกสาร ›</a>
+      &nbsp;|&nbsp; <a href="19_setup_index.html" style="color:var(--odoo-primary);font-weight:600">สารบัญภาค 19</a>
+    </p>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 19 ส่วนที่ 2 การตั้งค่าบัญชี</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

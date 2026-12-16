@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 19 · ส่วนที่ 5 ผู้ใช้ · บทบาท · สิทธิ์ — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook · ภาค 19 ส่วนที่ 5</small>
+    </div>
+    <h1>ส่วนที่ 5 · ผู้ใช้ · บทบาท · สิทธิ์<br>Users &amp; Roles — ทีละหน้าจอ</h1>
+    <h2>สถาปัตยกรรมสิทธิ์ 2 ชั้น → กลุ่มความปลอดภัยกลาง → แคตตาล็อกบทบาทธุรกิจ (~44 บทบาท) → สร้างผู้ใช้ + มอบหมาย → แผนกของผู้ใช้ (Department Mirror) → รหัสย่อพนักงานขาย → ตรวจสิทธิ์/Record Rules</h2>
+    <p class="lede">
+      ส่วนนี้คือ <b>การตั้งคนให้พร้อมใช้ระบบ</b> — กำหนดว่าใครเห็นอะไร ทำอะไรได้ ระบบ AutoInfo ใช้สิทธิ์
+      <b>2 ชั้น</b> คือ (1) กลุ่มความปลอดภัยกลาง <code>od19_security_roles</code> และ
+      (2) แคตตาล็อกบทบาทธุรกิจ <code>od19_role_catalog</code> (ประมาณ 44 บทบาท แบ่ง 10 ตระกูล A–J)
+      หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 19 · ส่วนที่ 5 (ผู้ใช้/สิทธิ์)</strong></div>
+      <div><span>จำนวนขั้น</span><strong>7 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านส่วนนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิงของแต่ละขั้น
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom ของ AutoInfo</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางในส่วนที่ 5 (ทำตามลำดับ)</h3>
+    <div class="strip">
+      <span class="s">1 เข้าใจ 2 ชั้นสิทธิ์</span><span class="a">›</span>
+      <span class="s">2 กลุ่มความปลอดภัยกลาง</span><span class="a">›</span>
+      <span class="s">3 แคตตาล็อกบทบาท</span><span class="a">›</span>
+      <span class="s">4 สร้างผู้ใช้+มอบบทบาท</span><span class="a">›</span>
+      <span class="s">5 แผนกของผู้ใช้</span><span class="a">›</span>
+      <span class="s">6 รหัสย่อพนักงานขาย</span><span class="a">›</span>
+      <span class="s">7 ตรวจสิทธิ์/Record Rules</span>
+    </div>
+
+    <p class="muted small" style="margin-top:10px">← กลับไป <a href="19d_reconcile.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 4 (กระทบยอด &amp; ปิดงวด)</a> · <a href="19_setup_index.html" style="color:var(--odoo-primary);font-weight:600">สารบัญภาค 19</a></p>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เข้าใจสถาปัตยกรรมสิทธิ์ 2 ชั้นของ AutoInfo</h3>
+          <div class="path">เส้นทาง (แนวคิด): กลุ่มความปลอดภัยกลาง (เห็นข้อมูลแค่ไหน) + แคตตาล็อกบทบาท (ทำงานอะไรได้) → รวมกันเป็นสิทธิ์จริง</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔐</span> การตั้งค่า</div>
+              <div class="mi active">ผู้ใช้และบริษัท</div>
+              <div class="mi">กลุ่ม (Groups)</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">ผู้ใช้และบริษัท › กลุ่ม › OD19 Roles</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สถาปัตยกรรมสิทธิ์ 2 ชั้น <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">ดูกลุ่มทั้งหมด</span></div></div>
+              <div class="grp"><div class="gt">ชั้นที่ 1 · ขอบเขตข้อมูล (จากกลุ่มกลาง)</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">เห็นเฉพาะแผนกตน (Department Only) <span class="mk">1</span></div><div class="vv sel">group_od19_department_scope</div></div>
+                  <div class="fld"><div class="lb">เห็นทุกแผนก (All Departments) <span class="mk">2</span></div><div class="vv sel">group_od19_department_all</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ชั้นที่ 2 · บทบาทธุรกิจ (จากแคตตาล็อก)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">บทบาทที่มอบให้ผู้ใช้ <span class="mk">3</span></div><div class="vv sel">role_sales_user · role_accountant …</div></div>
+                  <div class="fld"><div class="lb">รวมกันได้หลายบทบาท</div><div class="vv sel">พนักงานคนเดียวมีได้หลายบทบาท</div></div>
+                  <div class="fld"><div class="lb">ผลลัพธ์</div><div class="vv">สิทธิ์ = ขอบเขต × บทบาท</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>แนวคิด: กำหนด <b>“เห็นข้อมูลแค่ไหน”</b> ด้วยกลุ่มกลาง และกำหนด <b>“ทำงานอะไรได้”</b> ด้วยบทบาท — แยกกันชัดเจน ดูแลง่าย <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ทำความเข้าใจว่า <b>ชั้นที่ 1</b> คุม “ขอบเขตข้อมูล” (แผนกเดียว/ทุกแผนก)</li>
+            <li>ทำความเข้าใจว่า <b>ชั้นที่ 2</b> คุม “งานที่ทำได้” (บทบาทธุรกิจ)</li>
+            <li>พนักงานหนึ่งคนสามารถมี <b>หลายบทบาท</b> รวมกันได้</li>
+          </ol>
+          <div class="tip">แยก 2 ชั้นทำให้ไม่ต้องสร้างกลุ่มใหม่ทุกครั้งที่มีคนใหม่ — แค่มอบบทบาทที่เข้ากับงาน</div>
+          <div class="mod">โมดูล: <code>od19_security_roles</code> · <code>od19_role_catalog</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>ตรวจกลุ่มความปลอดภัยกลาง (od19_security_roles)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › ผู้ใช้และบริษัท › <b>กลุ่ม (Groups)</b> › กรอง <b>OD19 Roles</b> › ตรวจ privilege</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> การตั้งค่า</div>
+              <div class="mi active">ผู้ใช้และบริษัท</div>
+              <div class="mi">กลุ่ม</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>ผู้ใช้และบริษัท</span><span>›</span><span class="cur">กลุ่ม › OD19 Roles</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">กลุ่มความปลอดภัยกลาง (OD19 Roles) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>กลุ่ม (Group) <span class="mk">1</span></th><th>ขอบเขตข้อมูล <span class="mk">2</span></th><th>หมายเหตุ</th></tr></thead>
+                <tbody>
+                  <tr><td>Department Only</td><td>เห็นเฉพาะแผนกตน</td><td>ค่าเริ่มต้นของพนักงานทั่วไป</td></tr>
+                  <tr><td>All Departments</td><td>เห็นทุกแผนก</td><td>ผู้จัดการ/งานข้ามสาย</td></tr>
+                  <tr><td>Role Manager</td><td>จัดการบทบาท/สิทธิ์</td><td>ถูก imply โดย System</td></tr>
+                  <tr><td>Credit Approver</td><td>อนุมัติวงเงินเชื่อ</td><td>งานขาย</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>กลุ่ม <b>System (Settings)</b> จะ imply (ได้มาโดยอัตโนมัติ) ทั้ง <b>Role Manager</b> และ <b>All Departments</b> — ผู้จัดการระบบจึงเห็น/จัดการได้ทุกอย่าง <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>ผู้ใช้และบริษัท › กลุ่ม</b> แล้วกรอง <b>OD19 Roles</b></li>
+            <li>ตรวจกลุ่มขอบเขตข้อมูล: <b>Department Only</b> / <b>All Departments</b></li>
+            <li>ตรวจกลุ่มงาน: <b>Role Manager</b> / <b>Credit Approver</b></li>
+            <li>ยืนยันว่า <b>System (Settings)</b> imply กลุ่มที่ถูกต้อง</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: การให้สิทธิ์ Settings (System) เท่ากับให้ Role Manager + All Departments โดยอัตโนมัติ — ควรให้เท่าที่จำเป็น</div>
+          <div class="tip">กลุ่มกลางถูกนิยามเป็น privilege เดียวชื่อ <code>OD19 Role Privilege</code> — ทำให้หน้าจอผู้ใช้จัดกลุ่มอ่านง่าย</div>
+          <div class="mod">โมดูล: <code>od19_security_roles</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>รู้จักแคตตาล็อกบทบาทธุรกิจ (~44 บทบาท · 10 ตระกูล)</h3>
+          <div class="path">เส้นทาง: บทบาทอัตโนมัติเมื่อสร้างโมดูล — ดูรายการได้ที่ป้ายบทบาทในหน้าผู้ใช้ หรือกลุ่มบทบาท</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> การตั้งค่า</div>
+              <div class="mi active">ผู้ใช้และบริษัท</div>
+              <div class="mi">บทบาท</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">ผู้ใช้และบริษัท › บทบาท (Role Catalog)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">แคตตาล็อกบทบาทธุรกิจ <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost">กรองตามฝ่าย</span></div></div>
+              <div class="tabs"><span class="tb on">ทั้งหมด</span><span class="tb">ขาย</span><span class="tb">จัดซื้อ</span><span class="tb">คลัง</span><span class="tb">บัญชี</span><span class="tb">บริการ</span><span class="tb">HR/ISO/แอดมิน</span></div>
+              <table class="lines">
+                <thead><tr><th>ตระกูล <span class="mk">1</span></th><th>ตัวอย่างบทบาท (Role ID) <span class="mk">2</span></th><th>ใช้งานหลัก</th></tr></thead>
+                <tbody>
+                  <tr><td>A · ผู้จัดการระบบ</td><td>role_system_manager · role_access_administrator</td><td>ดูแลระบบ/สิทธิ์</td></tr>
+                  <tr><td>B · ขาย</td><td>role_sales_user · role_sales_manager</td><td>ขาย/อนุมัติขาย</td></tr>
+                  <tr><td>C · จัดซื้อ</td><td>role_purchase_user · role_purchase_manager</td><td>ขอซื้อ/สั่งซื้อ</td></tr>
+                  <tr><td>D · คลัง</td><td>role_warehouse_user · role_warehouse_manager</td><td>รับ–จ่าย/นับสต็อก</td></tr>
+                  <tr><td>E · บัญชี/การเงิน</td><td>role_accountant · role_finance_manager · role_cashier · role_cheque_officer · role_wht_officer</td><td>บัญชี/การเงิน</td></tr>
+                  <tr><td>F · บริการเทคนิค</td><td>role_service_advisor · role_qc_inspector</td><td>งานบริการ/ตรวจคุณภาพ</td></tr>
+                  <tr><td>G · บุคคล (HR)</td><td>role_hr_user · role_hr_manager</td><td>งานบุคคล/ลงเวลา</td></tr>
+                  <tr><td>H · เอกสาร (ISO)</td><td>role_document_controller · role_internal_auditor</td><td>ควบคุมเอกสาร/ตรวจประเมิน</td></tr>
+                  <tr><td>I · แดชบอร์ด/รายงาน</td><td>role_dashboard_user · role_dashboard_manager</td><td>ดูรายงาน/แดชบอร์ด</td></tr>
+                  <tr><td>J · พื้นฐานพนักงาน</td><td>role_employee_base</td><td>ค่าเริ่มต้นทุกคน (is_default)</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span><b>role_employee_base</b> เป็นบทบาทพื้นฐานที่ทุกคนได้ (is_default=True) — เป็นสิทธิ์เริ่มต้นของการเป็นพนักงาน <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ทำความเข้าใจ <b>10 ตระกูล (A–J)</b> ของบทบาทธุรกิจ</li>
+            <li>ดู <b>Role ID</b> ที่จะมอบให้พนักงานแต่ละตำแหน่ง</li>
+            <li>จำว่า <b>role_employee_base</b> ทุกคนได้อัตโนมัติ</li>
+          </ol>
+          <div class="tip">มอบบทบาทตาม “งานที่ทำจริง” เช่น คนขาย+จัดซื้อคนเดียวกัน ก็ได้ทั้ง <code>role_sales_user</code> และ <code>role_purchase_user</code></div>
+          <div class="mod">โมดูล: <code>od19_role_catalog</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>สร้างผู้ใช้ แล้วมอบบาทบาท + แผนก + ขอบเขตข้อมูล</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › ผู้ใช้และบริษัท › <b>ผู้ใช้ (Users)</b> › สร้างใหม่ › กรอกชื่อ/อีเมล › แท็บสิทธิ์ › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👤</span> การตั้งค่า</div>
+              <div class="mi active">ผู้ใช้และบริษัท</div>
+              <div class="mi">ผู้ใช้</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>ผู้ใช้และบริษัท</span><span>›</span><span class="cur">ผู้ใช้ › สร้างใหม่</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ผู้ใช้ใหม่ (res.users) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลผู้ใช้</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อ (Name) <span class="mk">1</span></div><div class="vv">นายสมชาย ใจดี</div></div>
+                  <div class="fld"><div class="lb">อีเมล / ชื่อเข้าใช้</div><div class="vv">somchai@auto-info.co.th</div></div>
+                  <div class="fld"><div class="lb">แผนก (Department) <span class="mk">2</span></div><div class="vv sel">IA · งานติดตั้ง</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">บทบาทและขอบเขตข้อมูล</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">บทบาท (Roles) <span class="mk">3</span></div><div class="vv sel">role_sales_user · role_employee_base</div></div>
+                  <div class="fld"><div class="lb">ขอบเขตข้อมูล <span class="mk">4</span></div><div class="vv sel">Department Only</div></div>
+                  <div class="fld"><div class="lb">บริษัทที่เข้าถึง (Allowed Companies)</div><div class="vv sel">AutoInfo Co., Ltd.</div></div>
+                </div>
+              </div>
+              <div class="alert warn" style="margin-top:8px"><span>⚠️</span><span>ผู้ใช้ที่สร้างต้อง <b>กด “ส่งคำเชิญ/รหัสผ่าน”</b> จึงจะเข้าใช้ได้ — และควรตั้ง <b>รหัสย่อ (initials)</b> ถ้าเกี่ยวข้องกับงานขาย <span class="mk">5</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>สร้างผู้ใช้ใหม่ กรอก <b>ชื่อ/อีเมล</b></li>
+            <li>เลือก <b>แผนก (Department)</b> ของพนักงาน</li>
+            <li>มอบ <b>บทบาท (Roles)</b> ตามงาน — อย่างน้อยมี <code>role_employee_base</code></li>
+            <li>ตั้ง <b>ขอบเขตข้อมูล</b> (Department Only / All Departments)</li>
+            <li>บันทึก แล้วกดส่งคำเชิญ/ตั้งรหัสผ่าน</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ผู้ใช้ที่ไม่มีแผนก (และไม่มีรหัสแผนก) จะถูกจำกัดการเห็นข้อมูลแบบแผนกไม่ได้</div>
+          <div class="tip">มอบ “บทบาทน้อยที่สุดที่พอทำงาน” (least privilege) แล้วเพิ่มทีหลังได้ — ปลอดภัยกว่าให้เกินแต่แรก</div>
+          <div class="mod">โมดูล: <code>od19_security_roles</code> · <code>od19_role_catalog</code> (depends <code>base_user_role</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>ตั้งแผนกและรหัสแผนก (Department Mirror · hr.department)</h3>
+          <div class="path">เส้นทาง: พนักงาน (Employees) › <b>แผนก (Departments)</b> › ตั้งรหัสแผนก › สมาชิก › ดู cron mirror</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> พนักงาน</div>
+              <div class="mi active">แผนก</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>พนักงาน</span><span>›</span><span class="cur">แผนก › IA งานติดตั้ง</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">แผนก (hr.department) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลแผนก</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อแผนก <span class="mk">1</span></div><div class="vv">งานติดตั้ง (Installation)</div></div>
+                  <div class="fld"><div class="lb">รหัสแผนก (Code) <span class="mk">2</span></div><div class="vv">IA</div></div>
+                  <div class="fld"><div class="lb">สมาชิก (Members) <span class="mk">3</span></div><div class="vv sel">somchai · nattapon (od19_member_user_ids)</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>มี cron <b>Department Mirror</b> ทำงานทุกวัน 03:00 เพื่อสะท้อนสมาชิกแผนก ↔ ผู้ใช้ ให้ตรงกันอัตโนมัติ <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>สร้าง/ตรวจ <b>แผนก (hr.department)</b> ให้ครบทุกฝ่าย</li>
+            <li>ตั้ง <b>รหัสแผนก (Code)</b> — ใช้ในเลขเอกสาร (IA · BA · TA · DES · FA)</li>
+            <li>กำหนด <b>สมาชิกแผนก</b> ให้ตรงกับผู้ใช้จริง</li>
+            <li>ปล่อยให้ cron <b>Department Mirror</b> ทำงานทุกวัน 03:00</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: แผนกที่ไม่มี “รหัสแผนก” จะทำให้ลำดับเอกสาร (ส่วนที่ 3) ใช้ <code>GEN</code> แทน</div>
+          <div class="tip">ผู้ใช้มีฟิลด์เชื่อมแผนก (od19_department_id/code) — ตรวจว่าตรงกับแผนกจริงเพื่อให้เห็นข้อมูลถูกขอบเขต</div>
+          <div class="mod">โมดูล: <code>od19_security_roles</code> (cron <code>cron_od19_department_mirror</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>ตั้งรหัสย่อพนักงานขาย (od19_initials)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › ผู้ใช้และบริษัท › <b>ผู้ใช้</b> › เลือกพนักงานขาย › กรอก <b>รหัสย่อ (Initials)</b> › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👤</span> การตั้งค่า</div>
+              <div class="mi active">ผู้ใช้และบริษัท</div>
+              <div class="mi">ผู้ใช้</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>ผู้ใช้และบริษัท</span><span>›</span><span class="cur">ผู้ใช้ › สมชาย ใจดี</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">รหัสย่อพนักงานขาย (res.users) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลสำหรับงานขาย</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">รหัสย่อ (Initials) <span class="mk">1</span></div><div class="vv">NV</div></div>
+                  <div class="fld"><div class="lb">ใช้ที่ไหน <span class="mk">2</span></div><div class="vv">รหัสงาน (Task) · โครงการ</div></div>
+                  <div class="fld"><div class="lb">ตัวอย่างรหัสงาน</div><div class="vv">TIA-NV-0007</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>รหัสย่อถูกนำไปประกอบรหัสงาน/โครงการอัตโนมัติ — ตั้งให้ <b>ไม่ซ้ำกัน</b> ระหว่างพนักงาน <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดหน้าผู้ใช้ของ <b>พนักงานขาย/ผู้รับผิดชอบโครงการ</b></li>
+            <li>กรอก <b>รหัสย่อ (Initials)</b> เช่น NV, KP</li>
+            <li>บันทึก แล้วตรวจว่ารหัสงานที่ออกมามีรหัสย่อถูกต้อง</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: รหัสย่อต้อง <b>ไม่ซ้ำกัน</b> — ถ้าซ้ำ รหัสงานจะสับสนว่างานเป็นของใคร</div>
+          <div class="tip">ตั้งรหัสย่อสั้น ๆ 2–3 ตัวเพื่อให้รหัสงานอ่านง่าย และสัมพันธ์กับเลขเอกสาร (ส่วนที่ 3)</div>
+          <div class="mod">โมดูล: <code>od19_project_document_sequence</code> (field <code>res.users.od19_initials</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>ตรวจสิทธิ์เข้าใช้ (Access Rights) และกฎระดับบันทึก (Record Rules)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>กลุ่ม (Groups)</b> › แท็บ <b>กฎระดับบันทึก (Record Rules)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔐</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">กลุ่ม</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">กลุ่ม › กฎระดับบันทึก</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">กฎระดับบันทึก (ir.rule) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn ghost">ดูรายการ</span></div></div>
+              <table class="lines">
+                <thead><tr><th>โมเดล (Model) <span class="mk">1</span></th><th>กลุ่ม (Group) <span class="mk">2</span></th><th>เงื่อนไข (Domain) <span class="mk">3</span></th></tr></thead>
+                <tbody>
+                  <tr><td>sale.order</td><td>Department Only</td><td>department_id = user.department</td></tr>
+                  <tr><td>purchase.order</td><td>Department Only</td><td>department_id = user.department</td></tr>
+                  <tr><td>account.move</td><td>Accountant</td><td>company_id in user.companies</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>สิทธิ์เข้าใช้ (Access Rights) กำหนด “อ่าน/เขียน/สร้าง/ลบ” ส่วน <b>Record Rules</b> กำหนดว่า “เห็นข้อมูลแถวไหน” <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจ <b>Access Rights</b> — สิทธิ์ อ่าน/เขียน/สร้าง/ลบ ต่อบทบาท</li>
+            <li>ตรวจ <b>Record Rules</b> — กฎว่าเห็นข้อมูลแถวไหน (เช่น แผนกตน)</li>
+            <li>ทดสอบด้วยการ <b>login เป็นผู้ใช้ทดสอบ</b> แล้วตรวจว่าเห็น/แก้ข้อมูลตามที่ตั้งไว้จริง</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ผู้ใช้ที่ไม่มีสิทธิ์ในโมดูลจะ <b>ไม่เห็นเมนูนั้นเลย</b> — ถ้าพนักงานแจ้งว่าเมนูหาย ให้ตรวจสิทธิ์ก่อน</div>
+          <div class="tip">ทดสอบด้วยบัญชีทดสอบจริง (ไม่ใช่ admin) เสมอ — เพราะ admin มองเห็นได้ทุกอย่างจะไม่เจอปัญหา</div>
+          <div class="mod">โมดูล: <code>base</code> · <code>od19_security_roles</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ส่วนที่ 5 ผู้ใช้ · บทบาท · สิทธิ์)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>บทบาทพื้นฐานทุกคนได้อัตโนมัติ</b> <code>role_employee_base</code> เป็นค่าเริ่มต้น (is_default) — ไม่ต้องมอบเอง</div>
+      <div class="ec"><b>ให้ Settings = ได้สิทธิ์กว้างโดยอัตโนมัติ</b> การให้กลุ่ม System (Settings) จะ imply Role Manager + All Departments — ให้เท่าที่จำเป็นจริง</div>
+      <div class="ec"><b>พนักงานมีได้หลายบทบาท</b> มอบบทบาทตามงานที่ทำจริง — คนเดียวทำได้หลายหน้าที่ ไม่ต้องสร้างกลุ่มใหม่</div>
+      <div class="ec"><b>แผนกต้องมีรหัสและสมาชิก</b> ถ้าแผนกไม่มีรหัส ลำดับเอกสารจะใช้ <code>GEN</code> และการเห็นข้อมูลแบบแผนกจะเพี้ยน</div>
+      <div class="ec"><b>รหัสย่อพนักงานต้องไม่ซ้ำ</b> ถ้า <code>od19_initials</code> ซ้ำ รหัสงานจะสับสนว่างานเป็นของใคร</div>
+      <div class="ec"><b>ทดสอบด้วยบัญชีจริง ไม่ใช่ admin</b> admin เห็นทุกอย่างจึงไม่เจอข้อจำกัด — ให้ทดสอบด้วยบัญชีที่พนักงานใช้จริง</div>
+    </div>
+
+    <p class="muted small" style="margin-top:18px">
+      ← กลับ <a href="19d_reconcile.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 4 (กระทบยอด &amp; ปิดงวด)</a>
+      &nbsp;|&nbsp; ไปต่อ → <a href="19f_technical.html" style="color:var(--odoo-primary);font-weight:600">ส่วนที่ 6 · เมนูเทคนิคทั้งหมด ›</a>
+      &nbsp;|&nbsp; <a href="19_setup_index.html" style="color:var(--odoo-primary);font-weight:600">สารบัญภาค 19</a>
+    </p>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 19 ส่วนที่ 5 ผู้ใช้ · บทบาท · สิทธิ์</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

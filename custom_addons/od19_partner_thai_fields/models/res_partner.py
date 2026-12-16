@@ -8,8 +8,7 @@ class ResPartner(models.Model):
 
     tax_name = fields.Char(
         string="Tax Name",
-        help="Name as shown on tax invoice (ใบกำกับภาษี). "
-        "If empty, the partner name is used.",
+        help="Name as shown on tax invoice. If empty, the partner name is used.",
     )
     branch_code = fields.Char(
         string="Branch Code",
@@ -27,11 +26,11 @@ class ResPartner(models.Model):
     fax = fields.Char(string="Fax")
     od19_amphoe = fields.Char(
         string="Amphoe / District",
-        help="District (อำเภอ) or Khet (เขต) of the Thai address.",
+        help="District or Khet of the Thai address.",
     )
     od19_subdistrict = fields.Char(
         string="Subdistrict / Tambon",
-        help="Sub-district (ตำบล) or Khwaeng (แขวง) of the Thai address.",
+        help="Sub-district or Khwaeng of the Thai address.",
     )
 
     @api.constrains("branch_code")

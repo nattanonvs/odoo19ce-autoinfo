@@ -5,7 +5,7 @@
         <field name="name">helpdesk.queue.request.list</field>
         <field name="model">helpdesk.queue.request</field>
         <field name="arch" type="xml">
-            <list string="คำขอแซงคิว">
+            <list string="Queue Jump Request">
                 <field name="name"/>
                 <field name="ticket_id"/>
                 <field name="requested_by"/>
@@ -21,17 +21,17 @@
         <field name="name">helpdesk.queue.request.form</field>
         <field name="model">helpdesk.queue.request</field>
         <field name="arch" type="xml">
-            <form string="คำขอแซงคิว">
+            <form string="Queue Jump Request">
                 <header>
-                    <button name="action_submit" type="object" string="ส่งคำขอ"
+                    <button name="action_submit" type="object" string="Submit Request"
                             class="btn-primary" invisible="state != 'draft'"/>
                     <button name="action_approve_reporter_head" type="object"
-                            string="หัวหน้าแผนกอนุมัติ" class="btn-success"
+                            string="Department Head Approval" class="btn-success"
                             invisible="state != 'waiting_reporter_head'"/>
                     <button name="action_approve_team_head" type="object"
-                            string="หัวหน้าทีมอนุมัติ" class="btn-success"
+                            string="Team Leader Approval" class="btn-success"
                             invisible="state != 'waiting_team_head'"/>
-                    <button name="action_reject" type="object" string="ปฏิเสธ"
+                    <button name="action_reject" type="object" string="Reject"
                             class="btn-danger"
                             invisible="state not in ('draft','waiting_reporter_head','waiting_team_head')"/>
                     <field name="state" widget="statusbar"
@@ -51,7 +51,7 @@
                             <field name="team_head_approved"/>
                         </group>
                     </group>
-                    <group string="ตำแหน่งแทรก (ผู้อนุมัติเลือก)">
+                    <group string="Insert Position (chosen by approver)">
                         <field name="insert_before_id"/>
                         <field name="deadline"/>
                         <field name="decision_note"/>

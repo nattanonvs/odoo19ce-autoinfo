@@ -14,7 +14,7 @@
         <field name="name">od19.stamp.duty.rate.list</field>
         <field name="model">od19.stamp.duty.rate</field>
         <field name="arch" type="xml">
-            <list string="บัญชีอัตราอากรแสตมป์">
+            <list string="Stamp Duty Rate Table">
                 <field name="code"/>
                 <field name="name"/>
                 <field name="rate_type"/>
@@ -29,7 +29,7 @@
         <field name="name">od19.stamp.duty.rate.form</field>
         <field name="model">od19.stamp.duty.rate</field>
         <field name="arch" type="xml">
-            <form string="บัญชีอัตราอากรแสตมป์">
+            <form string="Stamp Duty Rate Table">
                 <sheet>
                     <group>
                         <group>
@@ -45,7 +45,7 @@
                             <field name="active"/>
                         </group>
                     </group>
-                    <group string="หมายเหตุ">
+                    <group string="Note">
                         <field name="notes" nolabel="1"/>
                     </group>
                 </sheet>
@@ -57,7 +57,7 @@
         <field name="name">od19.stamp.duty.rate.search</field>
         <field name="model">od19.stamp.duty.rate</field>
         <field name="arch" type="xml">
-            <search string="บัญชีอัตราอากรแสตมป์">
+            <search string="Stamp Duty Rate Table">
                 <field name="name"/>
                 <field name="code"/>
             </search>
@@ -76,7 +76,7 @@
         <field name="name">od19.stamp.duty.list</field>
         <field name="model">od19.stamp.duty</field>
         <field name="arch" type="xml">
-            <list string="รายการอากรแสตมป์">
+            <list string="Stamp Duty Line">
                 <field name="name"/>
                 <field name="instrument_date"/>
                 <field name="rate_id"/>
@@ -97,20 +97,20 @@
         <field name="name">od19.stamp.duty.form</field>
         <field name="model">od19.stamp.duty</field>
         <field name="arch" type="xml">
-            <form string="รายการอากรแสตมป์">
+            <form string="Stamp Duty Line">
                 <header>
                     <button name="action_mark_paid" type="object"
-                            string="ปิดอากรแล้ว" class="btn-primary"
+                            string="Stamp Duty Closed" class="btn-primary"
                             invisible="state != 'draft'"/>
                     <button name="action_reset_draft" type="object"
-                            string="กลับเป็นร่าง"
+                            string="Reset to Draft"
                             invisible="state != 'paid'"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="draft,paid"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
-                        <label for="name" string="เลขที่รายการ"/>
+                        <label for="name" string="Line Number"/>
                         <h1>
                             <field name="name" readonly="1"/>
                         </h1>
@@ -129,7 +129,7 @@
                             <field name="document_reference"/>
                         </group>
                     </group>
-                    <group string="การคำนวณอากร">
+                    <group string="Duty Calculation">
                         <group>
                             <field name="base_amount"/>
                         </group>
@@ -137,7 +137,7 @@
                             <field name="duty_amount"/>
                         </group>
                     </group>
-                    <group string="บันทึกช่วยจำ">
+                    <group string="Memo">
                         <field name="note" nolabel="1" colspan="2"/>
                     </group>
                 </sheet>
@@ -150,21 +150,21 @@
         <field name="name">od19.stamp.duty.search</field>
         <field name="model">od19.stamp.duty</field>
         <field name="arch" type="xml">
-            <search string="รายการอากรแสตมป์">
+            <search string="Stamp Duty Line">
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="document_reference"/>
                 <field name="rate_id"/>
-                <filter string="ร่าง" name="draft"
+                <filter string="Draft" name="draft"
                         domain="[('state', '=', 'draft')]"/>
-                <filter string="ปิดอากรแล้ว" name="paid"
+                <filter string="Stamp Duty Closed" name="paid"
                         domain="[('state', '=', 'paid')]"/>
                 <group>
-                    <filter string="สถานะ" name="group_state"
+                    <filter string="Status" name="group_state"
                             context="{'group_by': 'state'}"/>
-                    <filter string="ลักษณะแห่งตราสาร" name="group_rate"
+                    <filter string="Instrument Type" name="group_rate"
                             context="{'group_by': 'rate_id'}"/>
-                    <filter string="บริษัท" name="group_company"
+                    <filter string="Company" name="group_company"
                             context="{'group_by': 'company_id'}"/>
                 </group>
             </search>

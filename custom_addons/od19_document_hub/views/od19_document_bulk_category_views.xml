@@ -4,14 +4,14 @@
         <field name="name">od19.document.bulk.category.wizard.form</field>
         <field name="model">od19.document.bulk.category.wizard</field>
         <field name="arch" type="xml">
-            <form string="จัดหมวดเป็นชุด">
+            <form string="Group into Set">
                 <group>
                     <field name="category_id"/>
                 </group>
                 <footer>
                     <button name="action_apply" type="object"
-                            string="จัดหมวดให้รายการที่เลือก" class="btn-primary"/>
-                    <button string="ยกเลิก" class="btn-secondary" special="cancel"/>
+                            string="Categorize Selected Lines" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>

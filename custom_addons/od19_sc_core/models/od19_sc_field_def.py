@@ -18,10 +18,10 @@ class Od19ScFieldDef(models.Model):
     mode = fields.Selection(
         [("create", "Create new field"), ("existing", "Change existing field")],
         default="create", required=True)
-    target_model = fields.Char(required=True, help="เช่น maintenance.equipment")
+    target_model = fields.Char(required=True, help="e.g. maintenance.equipment")
     name = fields.Char(
         required=True,
-        help="ชื่อเทคนิคของฟิลด์ — ฟิลด์ใหม่จะถูกเติม prefix x_ ให้อัตโนมัติ")
+        help="Technical field name - new fields are automatically prefixed with x_")
     field_description = fields.Char(string="Label", required=True)
     ttype = fields.Selection(
         [
@@ -41,10 +41,10 @@ class Od19ScFieldDef(models.Model):
         string="Field Type", default="char", required=True)
     required = fields.Boolean()
     readonly = fields.Boolean()
-    invisible = fields.Boolean(help="ซ่อนฟิลด์บนฟอร์ม (ใช้กับฟิลด์ที่มีอยู่แล้ว)")
+    invisible = fields.Boolean(help="Hide field on the form (use for existing fields)")
     help = fields.Char(string="Tooltip")
-    selection_values = fields.Text(help="หนึ่งบรรทัดต่อหนึ่งค่า รูปแบบ: key|Label")
-    relation = fields.Char(help="comodel สำหรับ many2one / many2many")
+    selection_values = fields.Text(help="One line per value. Format: key|Label")
+    relation = fields.Char(help="Comodel used for many2one and many2many fields")
     sequence = fields.Integer(default=10)
     active = fields.Boolean(default=True)
 

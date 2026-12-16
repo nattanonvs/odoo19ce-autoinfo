@@ -52,54 +52,53 @@ class IsoAnnualPlan(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "year desc, name"
 
-    name = fields.Char(string="ชื่อแผนงาน", required=True, tracking=True)
+    name = fields.Char(string="Plan Name", required=True, tracking=True)
     year = fields.Integer(
-        string="ปี",
+        string="Year",
         required=True,
         default=lambda self: fields.Date.today().year,
         tracking=True,
     )
     state = fields.Selection(
         PLAN_STATE,
-        string="สถานะ",
+        string="Status",
         default="draft",
         required=True,
         tracking=True,
         copy=False,
     )
     company_id = fields.Many2one(
-        "res.company", string="บริษัท", default=lambda self: self.env.company
+        "res.company", string="Company", default=lambda self: self.env.company
     )
     responsible_id = fields.Many2one(
         "res.users",
-        string="ผู้รับผิดชอบแผน",
+        string="Plan Owner",
         default=lambda self: self.env.user,
         tracking=True,
     )
     standard_ids = fields.Many2many(
-        "od19.iso.standard", string="มาตรฐาน ISO", tracking=True
+        "od19.iso.standard", string="ISO Standard", tracking=True
     )
     reminder_days = fields.Char(
-        string="แจ้งล่วงหน้า (วัน)",
+        string="Advance Notice (days)",
         default="30,15,7",
-        help="จำนวนวันล่วงหน้าที่ต้องการแจ้งเตือน คั่นด้วยเครื่องหมายจุลภาค "
-        "เช่น 30,15,7 (จะแจ้งเตือนเมื่อใกล้ถึงกำหนดในแต่ละช่วง)",
+        help="Number of advance-notice days, comma-separated, e.g. 30,15,7 (notifies when each threshold is approaching)",
     )
     line_ids = fields.One2many(
-        "od19.iso.annual.plan.line", "plan_id", string="กิจกรรมตามแผน"
+        "od19.iso.annual.plan.line", "plan_id", string="Planned Activity"
     )
     schedule_ids = fields.One2many(
         "od19.iso.annual.plan.schedule",
         "plan_id",
-        string="กำหนดการรายเดือน",
+        string="Monthly Schedule",
     )
     line_count = fields.Integer(
-        string="จำนวนกิจกรรม", compute="_compute_counts"
+        string="Number of Activities", compute="_compute_counts"
     )
     schedule_count = fields.Integer(
-        string="จำนวนกำหนดการ", compute="_compute_counts"
+        string="Number of Schedules", compute="_compute_counts"
     )
-    note = fields.Text(string="หมายเหตุ")
+    note = fields.Text(string="Note")
 
     @api.depends("line_ids", "line_ids.schedule_ids")
     def _compute_counts(self):
@@ -188,49 +187,49 @@ class IsoAnnualPlanLine(models.Model):
 
     plan_id = fields.Many2one(
         "od19.iso.annual.plan",
-        string="แผนงาน",
+        string="Plan",
         required=True,
         ondelete="cascade",
     )
-    sequence = fields.Integer(string="ลำดับ", default=10)
+    sequence = fields.Integer(string="Sequence", default=10)
     activity_type_id = fields.Many2one(
         "od19.iso.plan.activity.type",
-        string="ประเภทกิจกรรม",
+        string="Activity Type",
         required=True,
     )
-    name = fields.Char(string="กิจกรรม", required=True)
-    responsible_id = fields.Many2one("res.users", string="ผู้รับผิดชอบ")
-    department_id = fields.Many2one("hr.department", string="แผนก")
+    name = fields.Char(string="Activity", required=True)
+    responsible_id = fields.Many2one("res.users", string="Responsible")
+    department_id = fields.Many2one("hr.department", string="Department")
     frequency = fields.Selection(
-        FREQUENCY, string="ความถี่", default="annual"
+        FREQUENCY, string="Frequency", default="annual"
     )
     year = fields.Integer(
-        string="ปี", related="plan_id.year", store=True
+        string="Year", related="plan_id.year", store=True
     )
     company_id = fields.Many2one(
         "res.company",
-        string="บริษัท",
+        string="Company",
         related="plan_id.company_id",
         store=True,
     )
     schedule_ids = fields.One2many(
-        "od19.iso.annual.plan.schedule", "line_id", string="กำหนดการรายเดือน"
+        "od19.iso.annual.plan.schedule", "line_id", string="Monthly Schedule"
     )
-    note = fields.Text(string="หมายเหตุ")
+    note = fields.Text(string="Note")
 
     # 12 month columns of the yearly matrix (read-only overview).
-    month_01 = fields.Selection(MONTH_STATUS, string="ม.ค.", compute="_compute_month_status")
-    month_02 = fields.Selection(MONTH_STATUS, string="ก.พ.", compute="_compute_month_status")
-    month_03 = fields.Selection(MONTH_STATUS, string="มี.ค.", compute="_compute_month_status")
-    month_04 = fields.Selection(MONTH_STATUS, string="เม.ย.", compute="_compute_month_status")
-    month_05 = fields.Selection(MONTH_STATUS, string="พ.ค.", compute="_compute_month_status")
-    month_06 = fields.Selection(MONTH_STATUS, string="มิ.ย.", compute="_compute_month_status")
-    month_07 = fields.Selection(MONTH_STATUS, string="ก.ค.", compute="_compute_month_status")
-    month_08 = fields.Selection(MONTH_STATUS, string="ส.ค.", compute="_compute_month_status")
-    month_09 = fields.Selection(MONTH_STATUS, string="ก.ย.", compute="_compute_month_status")
-    month_10 = fields.Selection(MONTH_STATUS, string="ต.ค.", compute="_compute_month_status")
-    month_11 = fields.Selection(MONTH_STATUS, string="พ.ย.", compute="_compute_month_status")
-    month_12 = fields.Selection(MONTH_STATUS, string="ธ.ค.", compute="_compute_month_status")
+    month_01 = fields.Selection(MONTH_STATUS, string="Jan", compute="_compute_month_status")
+    month_02 = fields.Selection(MONTH_STATUS, string="Feb", compute="_compute_month_status")
+    month_03 = fields.Selection(MONTH_STATUS, string="Mar", compute="_compute_month_status")
+    month_04 = fields.Selection(MONTH_STATUS, string="Apr.", compute="_compute_month_status")
+    month_05 = fields.Selection(MONTH_STATUS, string="May", compute="_compute_month_status")
+    month_06 = fields.Selection(MONTH_STATUS, string="Jun", compute="_compute_month_status")
+    month_07 = fields.Selection(MONTH_STATUS, string="Jul", compute="_compute_month_status")
+    month_08 = fields.Selection(MONTH_STATUS, string="Aug.", compute="_compute_month_status")
+    month_09 = fields.Selection(MONTH_STATUS, string="Sep", compute="_compute_month_status")
+    month_10 = fields.Selection(MONTH_STATUS, string="Oct", compute="_compute_month_status")
+    month_11 = fields.Selection(MONTH_STATUS, string="Nov", compute="_compute_month_status")
+    month_12 = fields.Selection(MONTH_STATUS, string="Dec", compute="_compute_month_status")
 
     @api.onchange("activity_type_id")
     def _onchange_activity_type_id(self):

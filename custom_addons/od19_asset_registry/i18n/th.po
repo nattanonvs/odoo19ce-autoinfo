@@ -1,0 +1,21 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_asset_registry
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_asset_registry
+#: code:addons/od19_asset_registry/models/maintenance_equipment.py:0
+msgid "Classify ownership tier:\n- Company Asset = company asset (can be linked to an asset account)\n- Customer Equipment = customer/custodial equipment\n- Third-Party Equipment = vendor/third-party property\nDefault is Customer Equipment for safety (not arbitrarily treated as a company asset)"
+msgstr "จำแนกชั้นความเป็นเจ้าของ:\n- Company Asset = ทรัพย์สินของบริษัท (เชื่อมบัญชีสินทรัพย์ได้)\n- Customer Equipment = อุปกรณ์ของลูกค้า/ในความดูแล\n- Third-Party Equipment = ของผู้ขาย/บุคคลที่สาม\nค่าเริ่มต้นเป็น Customer Equipment เพื่อความปลอดภัย (ไม่ถูกตีความเป็นสินทรัพย์ของบริษัทโดยพลการ)"

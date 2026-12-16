@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 11 · HR &amp; ค่าใช้จ่าย — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 11 · บุคคลและค่าใช้จ่ายพนักงาน<br>HR &amp; Expenses — ทีละหน้าจอ</h1>
+    <h2>สร้างใบเบิก → อนุมัติ 3 ชั้น → จ่ายคืนพนักงาน → ค่าเดินทาง/เบี้ยเลี้ยง → พอร์ทัลพนักงาน → เงินทดรอง → เคลียร์ → ลงเวลา ZKTeco → จองห้องประชุม → ยกย่องเพื่อนร่วมงาน</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอการใช้งานงานบุคคลและค่าใช้จ่ายของพนักงาน พร้อมหมายเลขชี้จุดที่ต้องกด
+      อ้างอิงฟอร์ม เมนู ปุ่ม และฟิลด์ของโมดูล <code>od19_hr_expense_thai</code> · <code>od19_hr_expense_enhanced</code> ·
+      <code>od19_hr_expense_portal</code> · <code>od19_hr_expense_claim</code> · <code>od19_hr_advance</code> ·
+      <code>od19_hr_attendance_zkteco</code> · <code>od19_meeting_room_booking</code> · <code>od19_recognition</code>
+      ที่ติดตั้งในระบบจริง หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 11 · HR &amp; ค่าใช้จ่าย</strong></div>
+      <div><span>จำนวนขั้น</span><strong>11 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิง
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของงานบุคคลและค่าใช้จ่าย</h3>
+    <div class="strip">
+      <span class="s">1 เข้าแอปค่าใช้จ่าย</span><span class="a">›</span>
+      <span class="s">2 สร้างใบเบิก (ไทย)</span><span class="a">›</span>
+      <span class="s">3 อนุมัติ 3 ชั้น</span><span class="a">›</span>
+      <span class="s">4 จ่ายคืนพนักงาน</span><span class="a">›</span>
+      <span class="s">5 ไมล์/เบี้ยเลี้ยง</span><span class="a">›</span>
+      <span class="s">6 พอร์ทัลพนักงาน</span><span class="a">›</span>
+      <span class="s">7 เงินทดรอง</span><span class="a">›</span>
+      <span class="s">8 เคลียร์เงินทดรอง</span><span class="a">›</span>
+      <span class="s">9 ลงเวลา ZKTeco</span><span class="a">›</span>
+      <span class="s">10 จองห้องประชุม</span><span class="a">›</span>
+      <span class="s">11 ยกย่องเพื่อนร่วมงาน</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เข้าแอปค่าใช้จ่าย แล้วดูภาพรวมใบเบิก</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › ค่าใช้จ่าย (Expenses) › <b>ใบเบิกของฉัน (My Expenses)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> ค่าใช้จ่าย</div>
+              <div class="mi active">ใบเบิกของฉัน</div>
+              <div class="mi">ใบเบิกทั้งหมด</div>
+              <div class="mi">เงินทดรอง</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ค่าใช้จ่าย</span><span>›</span><span class="cur">ภาพรวม</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ภาพรวมค่าใช้จ่าย (Expenses)</div></div>
+              <div class="row three">
+                <div class="grp" style="margin:0"><div class="gt">รออนุมัติ</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">7</div><div class="small muted">ใบ</div></div>
+                <div class="grp" style="margin:0"><div class="gt">อนุมัติแล้ว</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">5</div><div class="small muted">รอจ่ายคืน</div></div>
+                <div class="grp" style="margin:0"><div class="gt">จ่ายคืนแล้ว</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">12</div><div class="small muted">เดือนนี้</div></div>
+              </div>
+              <div class="grp"><div class="gt">เมนูหลัก</div>
+                <div class="small"><b>ใบเบิกของฉัน (My Expenses)</b> <span class="mk">1</span> · ใบเบิกทั้งหมด (All Expenses) · <b>เงินทดรองพนักงาน (Employee Advances)</b> <span class="mk">2</span> · รถของฉัน (My Vehicles)</div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>พนักงานยื่นและติดตามใบเบิกของตัวเองได้จากพอร์ทัล <b>/my/expenses</b> <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>คลิกตัวสลับแอป แล้วเลือก <b>ค่าใช้จ่าย (Expenses)</b> เข้าเมนู <b>ใบเบิกของฉัน</b></li>
+            <li>เข้าเมนู <b>เงินทดรองพนักงาน (Employee Advances)</b> สำหรับเงินที่บริษัทจ่ายล่วงหน้า (ดูขั้นที่ 7)</li>
+            <li>ยื่น/ติดตามใบเบิกของตัวเองผ่านพอร์ทัล <b>/my/expenses</b> (ดูขั้นที่ 6)</li>
+          </ol>
+          <div class="tip">ทุกการจ่ายคืนพนักงานผ่านการอนุมัติเป็นชั้น (Tier Validation) และเชื่อมเข้าบัญชีจริง</div>
+          <div class="mod">โมดูล: <code>hr_expense</code> (มาตรฐาน) + <code>od19_hr_expense_claim</code> (พื้นที่งานรวม)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>สร้างใบเบิกค่าใช้จ่ายพนักงาน (ไทย)</h3>
+          <div class="path">เส้นทาง: ค่าใช้จ่าย › <b>ใบเบิกของฉัน</b> › สร้างใหม่ › เลือกวิธีรับเงินคืน/ประเภท › <b>ส่งขออนุมัติ (Submit)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> ค่าใช้จ่าย</div>
+              <div class="mi active">ใบเบิกของฉัน</div><div class="mi">ใบเบิกทั้งหมด</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ค่าใช้จ่าย</span><span>›</span><span>ใบเบิกของฉัน</span><span>›</span><span class="cur">ใหม่</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t">ใบเบิกค่าใช้จ่าย (ใหม่) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn ghost">แนบใบเสร็จ</span><span class="btn pri"><span class="mk">4</span>&nbsp;ส่งขออนุมัติ (Submit)</span></div>
+              </div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">ส่งขออนุมัติ</span><span class="a">→</span><span class="st">อนุมัติ</span><span class="a">→</span><span class="st">จ่ายคืน</span></div>
+              <div class="grp"><div class="gt">ข้อมูลใบเบิก</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">พนักงาน (Employee)</div><div class="vv">สมชาย ใจดี · ฝ่ายขาย</div></div>
+                  <div class="fld"><div class="lb">หมวดค่าใช้จ่าย (Category) <span class="mk">1</span></div><div class="vv sel">อาหารและเครื่องดื่ม</div></div>
+                  <div class="fld"><div class="lb">จำนวนเงิน (Amount) <span class="mk">1</span></div><div class="vv">2,500.00</div></div>
+                  <div class="fld"><div class="lb">วันที่ (Date)</div><div class="vv">2026-12-09</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> วิธีรับเงินคืน <span class="mk">2</span></div><div class="vv sel">โอนธนาคาร (Bank Transfer)</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ประเภทค่าใช้จ่าย <span class="mk">3</span></div><div class="vv sel">เดินทาง (Travel)</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ยอดเกิน <b>5,000 บาท</b> ระบบตั้งค่า <b>ต้องอนุมัติชั้นที่สอง</b> ให้อัตโนมัติ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>หมวดค่าใช้จ่าย</b> และกรอก <b>จำนวนเงิน</b> พร้อมแนบใบเสร็จ</li>
+            <li>ตั้ง <b>วิธีรับเงินคืน (Reimbursement Method)</b> — เงินสด/โอน/เช็ค (ค่าเริ่มต้น = เงินสด)</li>
+            <li>เลือก <b>ประเภทค่าใช้จ่าย (Expense Type)</b> — เดินทาง/อาหาร/ที่พัก/การสื่อสาร ฯลฯ</li>
+            <li>กด <b>ส่งขออนุมัติ (Submit)</b> — เอกสารเข้าสายอนุมัติทันที</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ปุ่ม <b>จ่ายคืนพนักงาน</b> ใช้ได้เฉพาะใบที่ <b>พนักงานออกเงินเอง</b> และ <b>ลงบัญชีแล้ว</b></div>
+          <div class="tip">ค่าเริ่มต้นเกณฑ์อนุมัติชั้นสองตั้งที่พารามิเตอร์ <code>od19_hr_expense_thai.second_approval_threshold</code> (เริ่มต้น 5,000 บาท)</div>
+          <div class="mod">โมดูล: <code>od19_hr_expense_thai</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>อนุมัติ 3 ชั้น (หัวหน้าแผนก → บัญชี → CEO)</h3>
+          <div class="path">เส้นทาง: ค่าใช้จ่าย › <b>ใบเบิกทั้งหมด</b> › เปิด <b>EXP/2026/00123</b> › กด <b>อนุมัติ (Approve)</b> ตามชั้น</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> ค่าใช้จ่าย</div>
+              <div class="mi">ใบเบิกของฉัน</div><div class="mi active">ใบเบิกทั้งหมด</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ค่าใช้จ่าย</span><span>›</span><span>ใบเบิกทั้งหมด</span><span>›</span><span class="cur">EXP/2026/00123</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">EXP/2026/00123</span></div>
+                <div class="btns"><span class="btn ghost">ไม่อนุมัติ (Refuse)</span><span class="btn pri"><span class="mk">3</span>&nbsp;อนุมัติ (Approve)</span></div>
+              </div>
+              <div class="statbar" style="flex-wrap:wrap">
+                <span class="st on">ชั้น 1 · หัวหน้าแผนก</span><span class="a">→</span><span class="st">ชั้น 2 · ฝ่ายบัญชี</span><span class="a">→</span><span class="st">ชั้น 3 · CEO</span>
+              </div>
+              <div class="grp"><div class="gt">สายอนุมัติ (Tier Validation)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชั้น 1 · หัวหน้าแผนก <span class="mk">1</span></div><div class="vv">คุณมาลี (HR Expense Manager) · seq 30</div></div>
+                  <div class="fld"><div class="lb">ชั้น 2 · ฝ่ายบัญชี <span class="mk">1</span></div><div class="vv">ผู้จัดการบัญชี · seq 20</div></div>
+                  <div class="fld"><div class="lb">ชั้น 3 · CEO <span class="mk">2</span></div><div class="vv">Expense CEO Approver · seq 10</div></div>
+                  <div class="fld"><div class="lb">รออนุมัติจาก (Waiting On)</div><div class="vv">ชั้น 1 · หัวหน้าแผนก</div></div>
+                  <div class="fld"><div class="lb">มอบหมายอนุมัติ (Delegate)</div><div class="vv empty">ยังไม่มอบหมาย</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ระบบตั้ง <b>อนุมัติตามลำดับ (approve_sequence)</b> — อนุมัติข้ามชั้นไม่ได้จนชั้นก่อนหน้าครบ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ดูว่าเอกสารอยู่ <b>ชั้นใด</b> ในสถานะ (หัวหน้าแผนก/บัญชี/CEO) และเรียงชั้นตามค่า <code>sequence</code> มาก→น้อย</li>
+            <li>ชั้น 3 (CEO) เป็น <b>การอนุมัติขั้นสุดท้าย</b> ก่อนลงบัญชีและจ่ายคืน</li>
+            <li>กด <b>อนุมัติ (Approve)</b> เมื่อตรวจความถูกต้องครบ — หรือ <b>ไม่อนุมัติ (Refuse)</b> พร้อมเหตุผล</li>
+            <li>ถ้าต้องส่งต่อให้ผู้ใช้อื่น ใช้ปุ่ม <b>มอบหมายอนุมัติ (Delegate Approval)</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ต้องอนุมัติตามลำดับชั้น — ระบบบล็อกถ้าข้ามชั้น</div>
+          <div class="mod">โมดูล: <code>od19_hr_expense_thai</code> (+ <code>base_tier_validation</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>ลงบัญชีและจ่ายคืนพนักงาน (Reimburse Employee)</h3>
+          <div class="path">เส้นทาง: EXP/2026/00123 › <b>ลงบัญชี (Post)</b> › <b>จ่ายคืนพนักงาน (Reimburse Employee)</b> › กระทบยอดเจ้าหนี้พนักงาน</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> ค่าใช้จ่าย</div>
+              <div class="mi">ใบเบิกของฉัน</div><div class="mi active">ใบเบิกทั้งหมด</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ค่าใช้จ่าย</span><span>›</span><span>ใบเบิกทั้งหมด</span><span>›</span><span class="cur">EXP/2026/00123</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">EXP/2026/00123</span></div>
+                <div class="btns"><span class="btn ghost"><span class="mk">2</span>&nbsp;ลงบัญชี (Post)</span><span class="btn pri"><span class="mk">3</span>&nbsp;จ่ายคืนพนักงาน (Reimburse)</span></div>
+              </div>
+              <div class="statbar"><span class="st done">อนุมัติครบ</span><span class="a">→</span><span class="st on">ลงบัญชีแล้ว</span><span class="a">→</span><span class="st">จ่ายแล้ว</span></div>
+              <div class="grp"><div class="gt">การจ่ายคืน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">วิธีรับเงินคืน <span class="mk">1</span></div><div class="vv">โอนธนาคาร · กสิกรไทย</div></div>
+                  <div class="fld"><div class="lb">วันที่จ่ายคืน (Reimbursement Date)</div><div class="vv">2026-12-12</div></div>
+                  <div class="fld"><div class="lb">รายการจ่ายคืน (Reimbursement Payment)</div><div class="vv">PAY/2026/00456</div></div>
+                  <div class="fld"><div class="lb">เจ้าหนี้พนักงาน (Employee Payable)</div><div class="vv">สมชาย ใจดี</div></div>
+                  <div class="fld"><div class="lb">ยอดสุทธิ (Net Total)</div><div class="vv">2,500.00</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ต้องมี <b>สมุดบัญชีเงินสด/ธนาคาร</b> ที่ตั้งบัญชีค้างจ่าย (outstanding) มิฉะนั้นสร้างรายการจ่ายคืนไม่ได้</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจ <b>วิธีรับเงินคืน</b> และวันที่จ่ายคืนให้ถูกต้อง</li>
+            <li>กด <b>ลงบัญชี (Post)</b> เพื่อบันทึกเจ้าหนี้พนักงาน</li>
+            <li>กด <b>จ่ายคืนพนักงาน (Reimburse Employee)</b> — ระบบสร้างรายการจ่ายออกและกระทบยอดให้อัตโนมัติ</li>
+            <li>ตรวจ <b>รายการจ่ายคืนพนักงาน</b> ที่สร้างขึ้นว่าผูกถูกใบ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ต้อง <b>ลงบัญชีแล้ว</b> ก่อนจ่ายคืน — และ <b>ห้ามจ่ายซ้ำ</b> ถ้ามีรายการจ่ายคืนอยู่แล้ว</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ถ้าพนักงานเปลี่ยนวิธีรับเงินคืนเป็นเช็ค/เงินสด ระบบออกเอกสารตามสมุดบัญชีที่ตั้งไว้</div>
+          <div class="mod">โมดูล: <code>od19_hr_expense_thai</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>ค่าเดินทางตามระยะทาง (ไมล์) และเบี้ยเลี้ยง ม.42(3)</h3>
+          <div class="path">เส้นทาง: ค่าใช้จ่าย › ใบเบิก › ติ๊ก <b>ค่าเดินทางตามระยะทาง (Mileage)</b> › เลือกรถ › <b>เบี้ยเลี้ยง (Per Diem)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> ค่าใช้จ่าย</div>
+              <div class="mi">ใบเบิกของฉัน</div><div class="mi active">รถของฉัน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ค่าใช้จ่าย</span><span>›</span><span>ใบเบิก</span><span>›</span><span class="cur">ใหม่ (ค่าเดินทาง)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ใบเบิกค่าใช้จ่าย · โหมดไมล์</div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt">ค่าเดินทางตามระยะทาง (Mileage)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ค่าเดินทางตามระยะทาง <span class="mk">1</span></div><div class="vv">✔ เปิดใช้งาน</div></div>
+                  <div class="fld"><div class="lb">รถของฉัน (Vehicle) <span class="mk">2</span></div><div class="vv sel">กระบะ · 1กก-2345</div></div>
+                  <div class="fld"><div class="lb">เลขไมล์ต้นทาง (km) <span class="mk">3</span></div><div class="vv">82,000</div></div>
+                  <div class="fld"><div class="lb">เลขไมล์ปลายทาง (km) <span class="mk">3</span></div><div class="vv">82,120</div></div>
+                  <div class="fld"><div class="lb">ระยะทาง (Distance km)</div><div class="vv">120 (อัตโนมัติ)</div></div>
+                  <div class="fld"><div class="lb">อัตราต่อ กม. (Rate / km)</div><div class="vv">5.00 → ยอดเบิก 600.00 <span class="mk">4</span></div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">เบี้ยเลี้ยง ม.42(3)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> เบี้ยเลี้ยง (Per Diem) <span class="mk">5</span></div><div class="vv">✔ ในประเทศ · 2 วัน</div></div>
+                  <div class="fld"><div class="lb">วงเงินเบี้ยเลี้ยง (Allowance Limit)</div><div class="vv">1,400.00</div></div>
+                  <div class="fld"><div class="lb">เกินวงเงิน (Over Limit)</div><div class="vv">ไม่เกิน</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ติ๊ก <b>ค่าเดินทางตามระยะทาง (Mileage)</b> — กลุ่มฟิลด์ไมล์จะปรากฏ</li>
+            <li>เลือก <b>รถของฉัน (Vehicle)</b> — ระบบเติมเลขไมล์ล่าสุดให้ (แก้ไขได้)</li>
+            <li>กรอก <b>เลขไมล์ต้นทาง–ปลายทาง</b> — ระบบคำนวณระยะทางให้อัตโนมัติ</li>
+            <li>แนบ <b>รูปหน้าปัดไมล์ (Odometer Photo)</b> เป็นหลักฐาน</li>
+            <li>เปิด <b>เบี้ยเลี้ยง (Per Diem)</b> เลือกพื้นที่/จำนวนวัน — ถ้าเกินวงเงินต้องระบุเหตุผล</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ค่าเดินทางตามระยะทาง <b>ห้ามมีภาษี</b> — ถ้าใส่ภาษีระบบไม่ให้บันทึก</div>
+          <div class="tip">บันทึกแล้วระบบอัปเดต <b>เลขไมล์ล่าสุด</b> ของรถกลับเข้าทะเบียน (เมนู รถของฉัน) อัตโนมัติ</div>
+          <div class="mod">โมดูล: <code>od19_hr_expense_enhanced</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>พอร์ทัลพนักงาน — ยื่นใบเบิกและติดตามสถานะ</h3>
+          <div class="path">เส้นทาง: พอร์ทัล <b>/my/expenses</b> › ยื่นใบเบิกเร็ว › <b>ยื่นใบเบิก (Submit Claim)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🌐</span> พอร์ทัลพนักงาน</div>
+              <div class="mi active">ใบเบิกของฉัน</div><div class="mi">คู่มือ</div>
+              <div class="sp"></div><div class="systray">🔔 👤 สมชาย</div>
+            </div>
+            <div class="bc"><span>พอร์ทัล</span><span>›</span><span class="cur">ใบเบิกของฉัน (/my/expenses)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ยื่นใบเบิกค่าใช้จ่าย (ฉบับเร็ว)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;ยื่นใบเบิก (Submit Claim)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลการยื่น</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">หมวดค่าใช้จ่าย (Category) <span class="mk">1</span></div><div class="vv sel">ค่าเดินทาง</div></div>
+                  <div class="fld"><div class="lb">จำนวนเงิน (Amount) / ระยะทาง (km) <span class="mk">2</span></div><div class="vv">180 กม.</div></div>
+                  <div class="fld"><div class="lb">รถของฉัน (Vehicle) <span class="mk">3</span></div><div class="vv sel">กระบะ · 1กก-2345</div></div>
+                  <div class="fld"><div class="lb">ส่งอนุมัติทันที (Submit Now) <span class="mk">3</span></div><div class="vv">✔</div></div>
+                  <div class="fld"><div class="lb">พนักงาน (Employee)</div><div class="vv">สมชาย ใจดี (ล็อกอิน)</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>ใบเบิกของฉัน</th><th>จำนวน</th><th>รออนุมัติจาก (Waiting On)</th></tr></thead>
+                <tbody>
+                  <tr><td>EXP/2026/00123</td><td class="num">2,500.00</td><td>ชั้น 1 · หัวหน้าแผนก</td></tr>
+                  <tr><td>EXP/2026/00130</td><td class="num">600.00</td><td>ชั้น 2 · ฝ่ายบัญชี</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>หมวดค่าใช้จ่าย (Category)</b></li>
+            <li>กรอก <b>จำนวนเงิน</b> หรือ <b>ระยะทาง</b> (กรณีค่าเดินทาง)</li>
+            <li>เลือกรถ (ถ้าเป็นไมล์) และติ๊ก <b>ส่งอนุมัติทันที</b></li>
+            <li>กด <b>ยื่นใบเบิก (Submit Claim)</b></li>
+          </ol>
+          <div class="tip">พอร์ทัลผูกกับพนักงานของผู้ใช้ที่ล็อกอินเสมอ — ยื่นได้เฉพาะในนามตัวเอง</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ปุ่มคำนวณระยะทางอัตโนมัติ (ผ่านแผนที่) จะแสดงเฉพาะเมื่อผู้ดูแลตั้งค่าผู้ให้บริการและคีย์ API แล้ว</div>
+          <div class="mod">โมดูล: <code>od19_hr_expense_portal</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>เงินทดรองจ่ายพนักงาน (Employee Advance)</h3>
+          <div class="path">เส้นทาง: ค่าใช้จ่าย › <b>เงินทดรองพนักงาน</b> › สร้าง <b>HRADV/2026/00012</b> › <b>ส่งขออนุมัติ</b> › <b>จ่ายเงินทดรอง</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> ค่าใช้จ่าย</div>
+              <div class="mi">ใบเบิกของฉัน</div><div class="mi active">เงินทดรองพนักงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ค่าใช้จ่าย</span><span>›</span><span>เงินทดรองพนักงาน</span><span>›</span><span class="cur">HRADV/2026/00012</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">HRADV/2026/00012</span></div>
+                <div class="btns"><span class="btn ghost"><span class="mk">2</span>&nbsp;ส่งขออนุมัติ</span><span class="btn pri"><span class="mk">3</span>&nbsp;จ่ายเงินทดรอง (Pay Advance)</span></div>
+              </div>
+              <div class="statbar"><span class="st on">ร่าง</span><span class="a">→</span><span class="st">รออนุมัติ</span><span class="a">→</span><span class="st">อนุมัติแล้ว</span><span class="a">→</span><span class="st">จ่ายแล้ว</span><span class="a">→</span><span class="st">เคลียร์แล้ว</span></div>
+              <div class="grp"><div class="gt">ข้อมูลเงินทดรอง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">พนักงาน (Employee) <span class="mk">1</span></div><div class="vv">สมชาย ใจดี · ฝ่ายขาย</div></div>
+                  <div class="fld"><div class="lb">จำนวนเงิน (Amount) <span class="mk">1</span></div><div class="vv">5,000.00</div></div>
+                  <div class="fld"><div class="lb">วัตถุประสงค์ (Purpose)</div><div class="vv">เดินทางพบลูกค้าต่างจังหวัด</div></div>
+                  <div class="fld"><div class="lb">บัญชีลูกหนี้พนักงาน (Advance Account)</div><div class="vv">131200 · ลูกหนี้พนักงาน</div></div>
+                  <div class="fld"><div class="lb">ยอดเคลียร์แล้ว / คงเหลือ</div><div class="vv">0.00 / 5,000.00</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>เงินทดรอง = บริษัทจ่ายให้ <b>ก่อน</b> ไปใช้จ่าย ยอดค้างที่บัญชีลูกหนี้พนักงานจนกว่าจะเคลียร์</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>พนักงาน</b> ระบุจำนวนเงิน วัตถุประสงค์ และบัญชีลูกหนี้พนักงาน</li>
+            <li>กด <b>ส่งขออนุมัติ (Submit for Approval)</b> — เข้าสายอนุมัติ 2 ชั้น</li>
+            <li>เมื่ออนุมัติแล้ว กด <b>จ่ายเงินทดรอง (Pay Advance)</b> — ระบบสร้างรายการจ่ายจริง</li>
+            <li>(ต่อที่ขั้น 8) กด <b>เคลียร์ (Clear)</b> นำค่าใช้จ่าย + เงินคืนมาเคลียร์ยอด</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ยอดเคลียร์ (ค่าใช้จ่าย + เงินคืน) <b>ต้องไม่เกิน</b>ยอดเงินทดรองที่เหลือ</div>
+          <div class="mod">โมดูล: <code>od19_hr_advance</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>เคลียร์เงินทดรองและคืนเงินส่วนที่เหลือ</h3>
+          <div class="path">เส้นทาง: เงินทดรอง › <b>HRADV/2026/00012</b> › <b>เคลียร์ (Clear)</b> › เลือกค่าใช้จ่าย + ระบุเงินคืน › กระทบยอด</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> ค่าใช้จ่าย</div>
+              <div class="mi">ใบเบิกของฉัน</div><div class="mi active">เงินทดรองพนักงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>เงินทดรองพนักงาน</span><span>›</span><span>HRADV/2026/00012</span><span>›</span><span class="cur">เคลียร์</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">วิซาร์ดเคลียร์เงินทดรอง (Clear Advance)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;เคลียร์ (Clear)</span></div></div>
+              <div class="grp"><div class="gt">ค่าใช้จ่ายที่นำมาเคลียร์ <span class="mk">2</span></div>
+                <table class="lines">
+                  <thead><tr><th>ใบเบิกอ้างอิง</th><th>รายละเอียด</th><th>จำนวน</th></tr></thead>
+                  <tbody>
+                    <tr><td>EXP/2026/00130</td><td>ค่าที่พัก</td><td class="num">2,800.00</td></tr>
+                    <tr><td>EXP/2026/00131</td><td>ค่าเดินทาง</td><td class="num">1,400.00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="grp"><div class="gt">เงินคืน <span class="mk">3</span></div>
+                <div class="row">
+                  <div class="fld"><div class="lb">จำนวนเงินที่คืน (Returned Amount)</div><div class="vv">800.00</div></div>
+                  <div class="fld"><div class="lb">สมุดบัญชีรับเงิน (Journal)</div><div class="vv sel">เงินสด (Cash)</div></div>
+                </div>
+              </div>
+              <div class="tot"><span>ยอดทดรอง 5,000.00</span><span>เคลียร์ 4,200.00</span><span>คืน 800.00</span><b>คงเหลือ 0.00</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดใบเงินทดรองที่สถานะ <b>จ่ายแล้ว (Paid)</b> แล้วกด <b>เคลียร์ (Clear)</b></li>
+            <li>เลือก <b>ค่าใช้จ่ายที่นำมาเคลียร์</b> (ต้องมีบัญชีค่าใช้จ่ายตั้งไว้)</li>
+            <li>ระบุ <b>จำนวนเงินที่คืน</b> (ถ้ามี) แล้วเลือกสมุดบัญชีรับเงิน</li>
+            <li>กด <b>เคลียร์ (Clear)</b> — ระบบสร้างผังรายการหักกลบและกระทบยอดให้</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ถ้ามีการคืนเงิน <b>ต้องเลือกสมุดบัญชีรับเงิน</b> — และยอดเคลียร์+คืนต้องไม่เกินยอดทดรอง</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ค่าใช้จ่ายที่ถูกเคลียร์จะมีลิงก์กลับมาที่ใบเงินทดรอง (ตรวจสอบย้อนกลับได้)</div>
+          <div class="mod">โมดูล: <code>od19_hr_advance</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>ลงเวลาด้วยเครื่อง ZKTeco และจัดการบันทึกการสแกน</h3>
+          <div class="path">เส้นทาง: ลงเวลา › <b>การตั้งค่า › เครื่อง ZKTeco</b> › ทะเบียนเครื่อง (Devices) · <b>บันทึกการสแกน (Punch Logs)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🕒</span> ลงเวลา</div>
+              <div class="mi">แดชบอร์ด</div><div class="mi active">การตั้งค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ลงเวลา</span><span>›</span><span>การตั้งค่า</span><span>›</span><span>เครื่อง ZKTeco</span><span>›</span><span class="cur">บันทึกการสแกน</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">บันทึกการสแกน (Punch Logs)</div>
+                <div class="btns"><span class="btn ghost"><span class="mk">4</span>&nbsp;ประมวลผลบันทึกค้าง</span></div></div>
+              <div class="grp"><div class="gt">ทะเบียนเครื่อง (Devices) <span class="mk">2</span></div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">Serial Number</div><div class="vv">ZK-ADMS-8801</div></div>
+                  <div class="fld"><div class="lb">รหัสสื่อสาร (Communication Key) <span class="mk">3</span></div><div class="vv">••••••</div></div>
+                  <div class="fld"><div class="lb">จับคู่พนักงานด้วย (Match Field)</div><div class="vv sel">Badge ID</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>พนักงาน</th><th>รหัส (Badge)</th><th>เวลา</th><th>สถานะ <span class="mk">1</span></th></tr></thead>
+                <tbody>
+                  <tr><td>สมชาย ใจดี</td><td>1001</td><td>08:01</td><td><span class="badge ok">ประมวลผลแล้ว</span></td></tr>
+                  <tr><td>มาลี ศรีสุข</td><td>1002</td><td>08:03</td><td><span class="badge gray">รอประมวลผล</span></td></tr>
+                  <tr><td>วิชัย พูลผล</td><td>1003</td><td>08:05</td><td><span class="badge warn">ซ้ำ (Duplicate)</span></td></tr>
+                  <tr><td>ไม่ทราบรหัส</td><td>9999</td><td>08:07</td><td><span class="badge bad">ไม่พบพนักงาน</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ / สังเกต</h4>
+          <ol>
+            <li>ดู <b>สถานะบันทึกการสแกน</b> — รอประมวลผล / ประมวลผลแล้ว / ซ้ำ / ไม่พบพนักงาน / ผิดพลาด</li>
+            <li>เปิดเมนู <b>ทะเบียนเครื่อง (Devices)</b> เพื่อดูเครื่องที่ลงทะเบียน</li>
+            <li>ตรวจ <b>รหัสสื่อสาร (Communication Key)</b> ให้ตรงกับเครื่อง</li>
+            <li>ถ้ามีบันทึกค้าง ให้ <b>ประมวลผลบันทึกค้าง</b> (หรือรอตัวทำงานตามกำหนดทุก 15 นาที)</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: เครื่องจะถูก <b>ปฏิเสธ</b> ถ้า Communication Key ไม่ตรง และไม่เปิดโหมดลงทะเบียนอัตโนมัติ</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> สแกนซ้ำเร็วเกินช่วงผ่อนผันเช็คเอาท์จะถูกมองเป็น “ซ้ำ” — ไม่กระทบข้อมูลลงเวลาจริง</div>
+          <div class="mod">โมดูล: <code>od19_hr_attendance_zkteco</code> (+ <code>hr_attendance</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>จองห้องประชุม (Meeting Room Booking)</h3>
+          <div class="path">เส้นทาง: ปฏิทิน › <b>ห้องประชุม › การจอง (Bookings)</b> › เลือกช่วงเวลา › ระบุบรีฟ › <b>บันทึก</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📅</span> ปฏิทิน</div>
+              <div class="mi">ตาราง</div><div class="mi active">ห้องประชุม (Bookings)</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ปฏิทิน</span><span>›</span><span>ห้องประชุม</span><span>›</span><span class="cur">การจอง (Bookings)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">การจองห้องประชุม</div>
+                <div class="btns"><span class="btn ghost"><span class="mk">4</span>&nbsp;ยกเลิกการจอง</span><span class="btn pri">บันทึก</span></div></div>
+              <div class="statbar"><span class="st on">จองแล้ว</span><span class="a">→</span><span class="st">กำลังใช้งาน</span><span class="a">→</span><span class="st">เสร็จสิ้น</span></div>
+              <div class="grp"><div class="gt">รายละเอียดการจอง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ห้อง (Room) <span class="mk">1</span></div><div class="vv sel">ห้องประชุมใหญ่ ชั้น 2 (ความจุ 20)</div></div>
+                  <div class="fld"><div class="lb">หัวข้อ (Subject)</div><div class="vv">ประชุมทบทวนยอดขาย Q4</div></div>
+                  <div class="fld"><div class="lb">ผู้จัด (Organizer) <span class="mk">2</span></div><div class="vv">มาลี ศรีสุข</div></div>
+                  <div class="fld"><div class="lb">เวลาเริ่ม–สิ้นสุด <span class="mk">2</span></div><div class="vv">2026-12-12 · 14:00–15:30</div></div>
+                  <div class="fld"><div class="lb">จำนวนผู้เข้าร่วม</div><div class="vv">12 / 20</div></div>
+                  <div class="fld"><div class="lb">อุปกรณ์ (Meeting Brief) <span class="mk">3</span></div><div class="vv">โปรเจกเตอร์ · วิดีโอคอนเฟอเรนซ์</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ระบบไม่อนุญาตจอง <b>ทับซ้อน</b> · <b>เกินความจุ</b> · เวลาสิ้นสุดก่อนเริ่ม · หรือจองล่วงหน้าเกิน <b>6 เดือน</b></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ห้อง (Room)</b> และช่วงเวลาที่ต้องการ</li>
+            <li>ระบุ <b>ผู้จัด</b> และ <b>เวลาเริ่ม–สิ้นสุด</b></li>
+            <li>กรอก <b>บรีฟการประชุม</b> (วาระ ผู้เข้าร่วม อุปกรณ์)</li>
+            <li>กด <b>บันทึก</b> (ยืนยันทันที) หรือ <b>ยกเลิกการจอง</b> เพื่อคืนห้อง</li>
+          </ol>
+          <div class="tip">ค่าเริ่มต้นหน้าจอกรองเฉพาะ <b>การจองที่กำลังจะมาถึง (Upcoming)</b> · ฟอร์มห้องมีปุ่ม Bookings ดูการจองทั้งหมด</div>
+          <div class="mod">โมดูล: <code>od19_meeting_room_booking</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>ยกย่องเพื่อนร่วมงาน (Recognition / Kudos)</h3>
+          <div class="path">เส้นทาง: พนักงาน › <b>การยกย่อง › คำชื่นชม</b> · พอร์ทัล <b>/my/recognition</b> › <b>ส่ง Kudos</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> พนักงาน</div>
+              <div class="mi">พนักงาน</div><div class="mi active">การยกย่อง</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>พนักงาน</span><span>›</span><span>การยกย่อง</span><span>›</span><span class="cur">กำแพงคำชื่นชม</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">กำแพงคำชื่นชม (Recognition Wall)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">3</span>&nbsp;ส่ง Kudos (Send Kudos)</span></div></div>
+              <div class="grp"><div class="gt">มอบคำชื่นชม</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ผู้รับ (Recipient) <span class="mk">1</span></div><div class="vv sel">มาลี ศรีสุข</div></div>
+                  <div class="fld"><div class="lb">ป้าย (Badge) <span class="mk">2</span></div><div class="vv sel">ขอบคุณ (Thank You) ❤</div></div>
+                  <div class="fld"><div class="lb">ข้อความ (ไม่เกิน 500 ตัวอักษร)</div><div class="vv">ขอบคุณที่ช่วยปิดงานด่วนให้ทันกำหนด</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span><b>มอบ Kudos ให้ตัวเองไม่ได้</b> และข้อความต้องไม่เกิน 500 ตัวอักษร</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ผู้รับ (Recipient)</b> จากรายการเพื่อนร่วมงาน</li>
+            <li>เลือก <b>ป้าย (Badge)</b> — ขอบคุณ/ทำงานเป็นทีม/เกินความคาดหวัง ฯลฯ (จะไม่ระบุก็ได้)</li>
+            <li>เขียนข้อความขอบคุณแล้วกด <b>ส่ง Kudos (Send Kudos)</b></li>
+            <li>ดู <b>กำแพงคำชื่นชม</b> และการฉลองวันเกิด/วันครบรอบของเดือน (บนพอร์ทัล <b>/my/recognition</b>)</li>
+          </ol>
+          <div class="edge"><b>กรณีปลีกย่อย</b> วันเกิดจะแสดงบนกำแพงเฉพาะพนักงานที่เปิดเผยวันเกิดไว้ (ไม่ตั้งเป็น “ซ่อน”)</div>
+          <div class="mod">โมดูล: <code>od19_recognition</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาค HR &amp; ค่าใช้จ่าย)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>ค่าใช้จ่ายไม่อนุมัติ</b> ถูกปฏิเสธ (Refused) → กลับไปแก้ไข/ยื่นใหม่ได้ เอกสารไม่เข้าสู่การจ่ายคืน</div>
+      <div class="ec"><b>อนุมัติข้ามชั้นไม่ได้</b> ระบบตั้งอนุมัติตามลำดับ (approve_sequence) — ต้องอนุมัติชั้นก่อนหน้าครบก่อน</div>
+      <div class="ec"><b>เบี้ยเลี้ยงเกินวงเงิน</b> ต้องระบุเหตุผลที่เกินวงเงิน มิฉะนั้นระบบไม่ให้บันทึก</div>
+      <div class="ec"><b>ไมล์/ใบรับรองแทนใบเสร็จมีภาษี</b> ห้ามมีภาษี — ถ้าใส่ระบบจะไม่ให้บันทึก</div>
+      <div class="ec"><b>เงินทดรองค้างชำระ</b> เคลียร์ไม่ครบ → ยอดคงเหลือค้างที่บัญชีลูกหนี้พนักงานจนกว่าจะปิด</div>
+      <div class="ec"><b>จ่ายคืนซ้ำ / ยังไม่ลงบัญชี</b> ปุ่มจ่ายคืนใช้ได้เฉพาะใบที่ลงบัญชีแล้ว และห้ามจ่ายซ้ำ</div>
+      <div class="ec"><b>ลงเวลาแก้ไขย้อนหลัง</b> บันทึกที่ “ไม่พบพนักงาน”/ค้างรอ → ตรวจรหัสและให้ตัวทำงานตามกำหนดประมวลผลอีกครั้ง</div>
+      <div class="ec"><b>จองห้องทับซ้อน/เกินความจุ</b> ระบบบล็อกการจองทับเวลา เกินความจุ หรือจองล่วงหน้าเกิน 6 เดือน</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 11 HR &amp; ค่าใช้จ่าย</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+tax,type_tax_use,repartition_type,document_type,account_code,account_type
+0%,sale,base,refund,,
+0%,purchase,base,invoice,,
+0%,purchase,base,refund,,
+0%,sale,base,invoice,,
+0%,purchase,tax,invoice,114200,asset_current
+0%,sale,tax,refund,213200,liability_current
+0%,sale,tax,invoice,213200,liability_current
+0%,purchase,tax,refund,114200,asset_current
+0% EXEMPT,sale,base,invoice,,
+0% EXEMPT,sale,base,refund,,
+0% EXEMPT,purchase,base,refund,,
+0% EXEMPT,purchase,base,invoice,,
+0% EXEMPT,purchase,tax,invoice,114200,asset_current
+0% EXEMPT,sale,tax,refund,213200,liability_current
+0% EXEMPT,sale,tax,invoice,213200,liability_current
+0% EXEMPT,purchase,tax,refund,114200,asset_current
+1% WH C T,purchase,base,refund,,
+1% WH C T,purchase,base,invoice,,
+1% WH C T,purchase,tax,invoice,213302,liability_current
+1% WH C T,purchase,tax,refund,213302,liability_current
+1% WH P T,purchase,base,invoice,,
+1% WH P T,purchase,base,refund,,
+1% WH P T,purchase,tax,refund,213301,liability_current
+1% WH P T,purchase,tax,invoice,213301,liability_current
+1% WH T,sale,base,invoice,,
+1% WH T,sale,base,refund,,
+1% WH T,sale,tax,invoice,114300,asset_current
+1% WH T,sale,tax,refund,114300,asset_current
+2% WH A,sale,base,refund,,
+2% WH A,sale,base,invoice,,
+2% WH A,sale,tax,invoice,114300,asset_current
+2% WH A,sale,tax,refund,114300,asset_current
+2% WH C A,purchase,base,refund,,
+2% WH C A,purchase,base,invoice,,
+2% WH C A,purchase,tax,invoice,213302,liability_current
+2% WH C A,purchase,tax,refund,213302,liability_current
+2% WH P A,purchase,base,refund,,
+2% WH P A,purchase,base,invoice,,
+2% WH P A,purchase,tax,refund,213301,liability_current
+2% WH P A,purchase,tax,invoice,213301,liability_current
+3% WH C S,purchase,base,invoice,,
+3% WH C S,purchase,base,refund,,
+3% WH C S,purchase,tax,invoice,213302,liability_current
+3% WH C S,purchase,tax,refund,213302,liability_current
+3% WH P S,purchase,base,invoice,,
+3% WH P S,purchase,base,refund,,
+3% WH P S,purchase,tax,refund,213301,liability_current
+3% WH P S,purchase,tax,invoice,213301,liability_current
+3% WH S,sale,base,invoice,,
+3% WH S,sale,base,refund,,
+3% WH S,sale,tax,refund,114300,asset_current
+3% WH S,sale,tax,invoice,114300,asset_current
+5% WH C R,purchase,base,invoice,,
+5% WH C R,purchase,base,refund,,
+5% WH C R,purchase,tax,invoice,213302,liability_current
+5% WH C R,purchase,tax,refund,213302,liability_current
+5% WH P R,purchase,base,invoice,,
+5% WH P R,purchase,base,refund,,
+5% WH P R,purchase,tax,refund,213301,liability_current
+5% WH P R,purchase,tax,invoice,213301,liability_current
+5% WH R,sale,base,refund,,
+5% WH R,sale,base,invoice,,
+5% WH R,sale,tax,invoice,114300,asset_current
+5% WH R,sale,tax,refund,114300,asset_current
+7%,purchase,base,refund,,
+7%,purchase,base,invoice,,
+7%,sale,base,refund,,
+7%,sale,base,invoice,,
+7%,sale,tax,refund,213200,liability_current
+7%,sale,tax,invoice,213200,liability_current
+7%,purchase,tax,refund,114200,asset_current
+7%,purchase,tax,invoice,114200,asset_current
+VAT 7% (Non-Deductible),purchase,base,invoice,,
+VAT 7% (Non-Deductible),purchase,base,refund,,
+VAT 7% (Non-Deductible),purchase,tax,refund,,
+VAT 7% (Non-Deductible),purchase,tax,invoice,,
+VAT 7% (Reverse Charge PP36),purchase,base,refund,,
+VAT 7% (Reverse Charge PP36),purchase,base,invoice,,
+VAT 7% (Reverse Charge PP36),purchase,tax,refund,114200,asset_current
+VAT 7% (Reverse Charge PP36),purchase,tax,invoice,213200,liability_current
+VAT 7% (Reverse Charge PP36),purchase,tax,invoice,114200,asset_current
+VAT 7% (Reverse Charge PP36),purchase,tax,refund,213200,liability_current
+ภาษีธุรกิจเฉพาะ 3% (SBT),sale,base,refund,,
+ภาษีธุรกิจเฉพาะ 3% (SBT),sale,base,invoice,,
+ภาษีธุรกิจเฉพาะ 3% (SBT),sale,tax,refund,,
+ภาษีธุรกิจเฉพาะ 3% (SBT),sale,tax,invoice,,
+ภาษีธุรกิจเฉพาะส่วนท้องถิ่น (Local Tax 0.3%),sale,base,refund,,
+ภาษีธุรกิจเฉพาะส่วนท้องถิ่น (Local Tax 0.3%),sale,base,invoice,,
+ภาษีธุรกิจเฉพาะส่วนท้องถิ่น (Local Tax 0.3%),sale,tax,refund,,
+ภาษีธุรกิจเฉพาะส่วนท้องถิ่น (Local Tax 0.3%),sale,tax,invoice,,

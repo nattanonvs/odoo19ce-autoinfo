@@ -18,19 +18,19 @@ registry.category("web_tour.tours").add("od19_operational_closure_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "account.menu_finance",
-            markup(_t("มาเรียนรู้ <b>การปิดงานเชิงปฏิบัติการ (Operational Closure)</b> กัน"))
+            markup(_t("Let's learn about <b>Operational Closure</b>."))
         ),
 
         // --- Journal Entries ---
         {
             trigger: navSection("Accounting Entries"),
-            content: markup(_t("เปิดเมนู <b>Accounting Entries / รายการบัญชี</b>")),
+            content: markup(_t("Open the <b>Accounting Entries</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Journal Entries"),
-            content: markup(_t("เปิด <b>Journal Entries / รายการบัญชี</b>")),
+            content: markup(_t("Open <b>Journal Entries</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -38,24 +38,24 @@ registry.category("web_tour.tours").add("od19_operational_closure_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "ทุกเอกสารบัญชีจะพาสถานะการปิดงานเชิงปฏิบัติการติดมาด้วย " +
-                "เพื่อให้รู้ว่าเอกสารนี้ปิดครบทุกขั้นหรือยัง"
+                "Every accounting document carries the operational closure state, " +
+                "so you can tell whether it is fully closed."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_list_button_add",
-            content: markup(_t("กด <b>New</b> เพื่อดูโครงสร้างเอกสารบัญชี")),
+            content: markup(_t("Click <b>New</b> to see the accounting document layout.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_form_view",
             content: markup(_t(
-                "ในส่วนหัวของเอกสารมี 3 ฟิลด์ควบคุม: <b>od19_operational_flow</b> (เส้นทางปฏิบัติการ), " +
-                "<b>od19_operational_closure_state</b> (สถานะการปิดงาน) และ " +
-                "<b>od19_source_document</b> (เอกสารต้นทาง)"
+                "The document header has three control fields: <b>od19_operational_flow</b> " +
+                "(operational flow), <b>od19_operational_closure_state</b> (closure state) and " +
+                "<b>od19_source_document</b> (source document)."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -63,10 +63,10 @@ registry.category("web_tour.tours").add("od19_operational_closure_tour", {
         {
             trigger: ".o_form_view",
             content: markup(_t(
-                "สถานะการปิดงานเดียวกันนี้ยังแสดงบน <b>ใบสั่งขาย (Sales Order)</b> " +
-                "(od19_invoice_closure_state) และ <b>ใบสั่งซื้อ (Purchase Order)</b> " +
-                "(od19_vendor_bill_closure_state) พร้อมปุ่ม <b>Accept Service</b> " +
-                "ในบรรทัดบริการของใบสั่งซื้อ"
+                "The same closure state also appears on the <b>Sales Order</b> " +
+                "(od19_invoice_closure_state) and <b>Purchase Order</b> " +
+                "(od19_vendor_bill_closure_state), with the <b>Accept Service</b> " +
+                "button on the purchase order service lines."
             )),
             run: "click",
         },
@@ -74,8 +74,9 @@ registry.category("web_tour.tours").add("od19_operational_closure_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "Operational Closure tour complete! ใช้สถานะการปิดงานเพื่อยืนยันว่าเอกสาร " +
-                "ขาย/ซื้อ/บัญชี ปิดครบทั้งการออกบิล การรับบริการ และการตั้งหนี้ ก่อนปิดงวดบัญชี"
+                "Operational Closure tour complete! Use the closure state to confirm that " +
+                "sales, purchase and accounting documents are fully closed — invoicing, " +
+                "service acceptance and accrual — before closing the accounting period."
             )),
             run: "click",
         },

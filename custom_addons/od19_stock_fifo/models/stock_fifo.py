@@ -150,22 +150,22 @@ class StockFifo(models.Model):
         # Title
         ws.merge_cells('A1:F1')
         title_cell = ws['A1']
-        title_cell.value = _("Monthly FIFO Stock Valuation Report / รายงานมูลค่าสินค้า FIFO ประจำเดือน")
+        title_cell.value = _("Monthly FIFO Stock Valuation Report")
         title_cell.font = Font(bold=True, size=14)
         title_cell.alignment = Alignment(horizontal='center', vertical='center')
 
         ws.merge_cells('A2:F2')
-        ws['A2'].value = _("As of / ณ วันที่: %s") % (as_of_date.strftime('%Y-%m-%d'),)
+        ws['A2'].value = _("As of: %s") % (as_of_date.strftime('%Y-%m-%d'),)
         ws['A2'].alignment = Alignment(horizontal='center')
 
         # Headers
         headers = [
-            _("Product Code / รหัสสินค้า"),
-            _("Product Name / ชื่อสินค้า"),
-            _("Quantity / จำนวน"),
-            _("Unit Cost / ต้นทุนต่อหน่วย"),
-            _("Total Value / มูลค่ารวม"),
-            _("Company / บริษัท"),
+            _("Product Code"),
+            _("Product Name"),
+            _("Quantity"),
+            _("Unit Cost"),
+            _("Total Value"),
+            _("Company"),
         ]
         header_fill = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
         header_font = Font(bold=True, color="FFFFFF")
@@ -190,7 +190,7 @@ class StockFifo(models.Model):
 
         # Summary totals
         total_row = data_start + len(rows) + 1
-        ws.cell(row=total_row, column=2, value=_("Total / รวมทั้งหมด")).font = Font(bold=True)
+        ws.cell(row=total_row, column=2, value=_("Total")).font = Font(bold=True)
         ws.cell(row=total_row, column=3, value=total_qty).font = Font(bold=True)
         ws.cell(row=total_row, column=5, value=total_value).font = Font(bold=True)
 

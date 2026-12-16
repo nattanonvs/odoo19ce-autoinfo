@@ -8,7 +8,7 @@ class AccountPaymentRegister(models.TransientModel):
     _inherit = "account.payment.register"
 
     od19_prepare_payment = fields.Boolean(
-        string="เตรียมจ่าย (ไม่ Post ทันที) / Prepare payment",
+        string="Prepare payment",
         help="Create the payment as a draft so it can be prepared and "
         "approved before posting and settling the invoice.",
     )

@@ -35,7 +35,7 @@
                     <button name="action_draft" type="object" string="Reset to Draft"
                             invisible="state != 'cancelled'"/>
                     <button name="%(action_report_payment_certificate)d" type="action"
-                            string="พิมพ์ใบรับรองแทนใบเสร็จ"
+                            string="Print Payment Certificate"
                             invisible="od19_document_type != 'payment_certificate'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,posted,cancelled"/>
                 </header>
@@ -53,7 +53,7 @@
                             <field name="journal_id"/>
                         </group>
                     </group>
-                    <group string="เอกสารประกอบ / Document">
+                    <group string="Document">
                         <group>
                             <field name="od19_document_type"/>
                             <field name="od19_certificate_number"

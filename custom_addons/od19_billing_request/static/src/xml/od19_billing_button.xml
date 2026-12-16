@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Inner content of the smart "Billing Request" stat button on the Sales
+         Order. Companion of the Delivery button: dynamic icon, status label
+         and the number of active billing requests. -->
+    <t t-name="od19_billing_request.BillingButton">
+        <i t-attf-class="o_button_icon fa fa-fw {{ config.icon }}"
+           t-attf-style="color: {{ config.color }};"/>
+        <span class="o_stat_info">
+            <span class="o_stat_text" t-esc="config.label"/>
+            <span class="o_stat_value" t-esc="countText"/>
+        </span>
+    </t>
+
+</templates>

@@ -17,6 +17,8 @@
             <field name="header_subtitle">ศูนย์รับเรื่องและติดตามการแก้ไขปัญหาบริการ (แผนก SD)</field>
             <field name="sequence">20</field>
             <field name="note">เทมเพลต 02 ของ AutoInfo Service Center (ASC) สำหรับแผนก SD (Service Desk) — รับเรื่องและติดตามการแก้ไขปัญหาบริการ โดยใช้โมเดลมาตรฐาน helpdesk.ticket (OCA) ปรับแต่งเพิ่มได้จากหน้าจอ Designer</field>
+            <!-- กั้นเมนูทั้งแผนก: เห็นเฉพาะกลุ่มสิทธิ SD (+ Administrator ที่ imply ไว้) -->
+            <field name="menu_group_ids" eval="[(6, 0, [ref('od19_sc_core.group_od19_sc_sd')])]"/>
         </record>
 
         <!-- ============================================================ -->

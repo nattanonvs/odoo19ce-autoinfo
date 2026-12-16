@@ -21,17 +21,17 @@ registry.category("web_tour.tours").add("od19_quotation_document_sequence_tour",
     steps: () => [
         ...stepUtils.goToAppSteps(
             "sale.sale_menu_root",
-            markup(_t("มาดูระบบ <b>ออกเลขใบเสนอราคาแยกตามแผนก</b> (QB/QT/QI/QD) และ <b>การทำ Revision</b> ในแอป <b>Sales</b> กัน"))
+            markup(_t("Let's explore the <b>quotation numbering by department</b> system (QB/QT/QI/QD) and <b>revision handling</b> in the <b>Sales</b> app."))
         ),
         {
             trigger: navSection("Orders"),
-            content: markup(_t("เปิดเมนู <b>Orders</b>")),
+            content: markup(_t("Open the <b>Orders</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Quotations"),
-            content: markup(_t("เปิดรายการ <b>Quotations</b>")),
+            content: markup(_t("Open <b>Quotations</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -39,24 +39,24 @@ registry.category("web_tour.tours").add("od19_quotation_document_sequence_tour",
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "นี่คือรายการใบเสนอราคา — เลขเอกสาร (Number) จะถูกออกให้อัตโนมัติ " +
-                "ตาม <b>แผนก</b> เปิดใบเสนอราคาใดก็ได้เพื่อดูรายละเอียด"
+                "This is the quotation list — the document number is generated automatically by " +
+                "<b>Department</b>. Open any quotation to see the details."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_list_renderer .o_data_row:first td.o_data_cell[name='name']",
-            content: markup(_t("เปิดใบเสนอราคาใบแรกเพื่อดูรายละเอียด")),
+            content: markup(_t("Open the first quotation to see its details.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_field_widget[name='department_id']",
             content: markup(_t(
-                "<b>Department</b> — แผนกของใบเสนอราคา เป็นตัวเลือกลำดับเลข (Sequence) ที่จะใช้รัน " +
-                "โดยรูปแบบคือ <b>รหัสแผนก + ปี (2 หลัก) + เดือน (2 หลัก) + เลขรัน</b> " +
-                "เช่น <b>QB</b> (BA), <b>QT</b> (TA), <b>QI</b> (IA), <b>QD</b> (F/DES)"
+                "<b>Department</b> — the department of the quotation, which selects the sequence used " +
+                "to run the number. The format is <b>department code + year (2 digits) + month (2 digits) " +
+                "+ running number</b>, e.g. <b>QB</b> (BA), <b>QT</b> (TA), <b>QI</b> (IA), <b>QD</b> (F/DES)."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -65,8 +65,8 @@ registry.category("web_tour.tours").add("od19_quotation_document_sequence_tour",
             isActive: ["button[name='action_create_revision']"],
             trigger: "button[name='action_create_revision']",
             content: markup(_t(
-                "<b>Create Revision</b> — สร้างใบเสนอราคาเวอร์ชันใหม่ (ใช้ได้ในสถานะ ฉบับร่าง/ส่งแล้ว) " +
-                "ระบบจะสร้างเอกสารใหม่พร้อมสายการแก้ไข (Revision Chain)"
+                "<b>Create Revision</b> — creates a new version of the quotation (available in " +
+                "Draft/Sent status). The system generates a new document together with a revision chain."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -75,8 +75,8 @@ registry.category("web_tour.tours").add("od19_quotation_document_sequence_tour",
             isActive: ["button[name='action_view_revisions']"],
             trigger: "button[name='action_view_revisions']",
             content: markup(_t(
-                "<b>Revisions</b> — ดูรายการเวอร์ชันก่อนหน้าทั้งหมดของใบเสนอราคานี้ " +
-                "(ปุ่มจะแสดงเมื่อมีเวอร์ชันเดิมอยู่แล้วเท่านั้น)"
+                "<b>Revisions</b> — views all previous versions of this quotation " +
+                "(the button only appears when an earlier version already exists)."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -85,9 +85,9 @@ registry.category("web_tour.tours").add("od19_quotation_document_sequence_tour",
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "จบการแนะนำ <b>เลขใบเสนอราคาและ Revision</b> แล้ว! เลขจะออกอัตโนมัติตาม <b>แผนก</b> " +
-                "(QB/QT/QI/QD + ปี + เดือน + เลขรัน) และใช้ <b>Create Revision</b> / <b>Revisions</b> " +
-                "เพื่อแก้ไขใบเสนอราคาโดยเก็บประวัติเวอร์ชันเดิมไว้"
+                "Quotation Number & Revision tour complete! Numbers are generated automatically by " +
+                "<b>Department</b> (QB/QT/QI/QD + year + month + running number), and use " +
+                "<b>Create Revision</b> / <b>Revisions</b> to revise a quotation while keeping its version history."
             )),
             run: "click",
         },

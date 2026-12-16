@@ -8,14 +8,14 @@
         <field name="inherit_id" ref="base.view_company_form"/>
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
-                <page string="เบี้ยเลี้ยง / Per Diem" name="od19_per_diem">
-                    <group string="วงเงินมาตรฐาน / Standard Limits">
+                <page string="Per Diem" name="od19_per_diem">
+                    <group string="Standard Limits">
                         <field name="od19_per_diem_rate_domestic"/>
                         <field name="od19_per_diem_rate_overseas"/>
                     </group>
                 </page>
-                <page string="ค่าเดินทาง / Mileage" name="od19_mileage">
-                    <group string="อัตราต่อ กม. / Rate per km">
+                <page string="Mileage" name="od19_mileage">
+                    <group string="Rate per km">
                         <field name="od19_mileage_rate"/>
                     </group>
                 </page>

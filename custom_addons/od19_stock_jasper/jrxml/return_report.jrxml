@@ -57,7 +57,8 @@
 	,COALESCE(c.company_website,'') AS company_website
 
 	,pn.name AS vendor_name
-	,NULL AS contact_name
+	,COALESCE(NULLIF(cp.name,''), pn.name,'') AS contact_name
+	,COALESCE(NULLIF(cp.phone,''), pn.phone,'') AS contact_phone
 	,CONCAT(pn.street,' ',pn.street2) as vendor_address
 	,pn.phone AS phone
 	,pn.mobile AS mobile
@@ -194,6 +195,7 @@
 FROM stock_picking sp
 LEFT JOIN company_address_header_report c ON c.id=sp.company_id
 LEFT JOIN res_partner pn ON pn.id=sp.partner_id
+LEFT JOIN res_partner cp ON cp.id = sp.od19_contact_person_id
 LEFT JOIN stock_move sm ON sm.picking_id=sp.id AND sm.company_id=sp.company_id
 LEFT JOIN stock_move_line sml ON sml.move_id=sm.id
 
@@ -270,6 +272,10 @@ ORDER BY sp.id,sm.id]]>
 	</field>
 	<field name="contact_name" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="contact_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="res_partner"/>
+	</field>
+	<field name="contact_phone" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="contact_phone"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="res_partner"/>
 	</field>
 	<field name="vendor_address" class="java.lang.String">
@@ -595,8 +601,8 @@ IF($F{sale_person}==null,"","  Sale Person : "+$F{sale_person})
 						<font fontName="TH Sarabun New" size="12"/>
 					</textElement>
 					<textFieldExpression><![CDATA[IF($P{p_language}.toString().equals("thai"),
-"ชื่อผู้ติดต่อ : " + IF($F{contact_name}==null,"-",$F{contact_name}),
-"Contact Name : " + IF($F{contact_name}==null,"-",$F{contact_name})
+"ชื่อผู้ติดต่อ : " + IF($F{contact_name}==null,"-",$F{contact_name}) + IF($F{contact_phone}==null || $F{contact_phone}.trim().equals(""),""," (" + $F{contact_phone} + ")"),
+"Contact Name : " + IF($F{contact_name}==null,"-",$F{contact_name}) + IF($F{contact_phone}==null || $F{contact_phone}.trim().equals(""),""," (" + $F{contact_phone} + ")")
 )]]></textFieldExpression>
 				</textField>
 				<textField>

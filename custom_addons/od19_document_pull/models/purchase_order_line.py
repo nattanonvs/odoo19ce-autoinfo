@@ -8,7 +8,7 @@ class PurchaseOrderLine(models.Model):
     _inherit = "purchase.order.line"
 
     od19_pull_source_label = fields.Char(
-        string="Source Document / เอกสารต้นทาง",
+        string="Source Document",
         compute="_compute_od19_pull_source_label",
     )
 
