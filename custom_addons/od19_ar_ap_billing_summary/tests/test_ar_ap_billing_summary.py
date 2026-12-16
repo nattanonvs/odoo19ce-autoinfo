@@ -289,3 +289,73 @@ class TestArApBillingSummary(TransactionCase):
         self.assertTrue(attachment)
         self.assertTrue(attachment.name.endswith(".xlsx"))
         self.assertTrue(attachment.datas)
+
+    # ------------------------------------------------------------------
+    # Smart button (sale / purchase order form)
+    # ------------------------------------------------------------------
+
+    def test_sale_order_button_is_zero_without_bills(self):
+        order = self._create_confirmed_sale()
+        self.assertAlmostEqual(order.od19_billing_paid, 0.0, places=2)
+        self.assertAlmostEqual(order.od19_billing_unpaid, 0.0, places=2)
+
+    def test_sale_order_button_shows_paid_and_unpaid(self):
+        order = self._create_confirmed_sale()
+        invoice = order._create_invoices()
+        invoice.invoice_date = fields.Date.today()
+        invoice.action_post()
+        invoice.invalidate_recordset()
+        total = invoice.amount_total
+        self._register_payment(invoice, total / 2.0)
+        order.invalidate_recordset()
+
+        self.assertAlmostEqual(order.od19_billing_paid, total / 2.0, places=2)
+        self.assertAlmostEqual(order.od19_billing_unpaid, total / 2.0, places=2)
+
+    def test_purchase_order_button_shows_paid_and_unpaid(self):
+        order = self._create_confirmed_purchase()
+        order.action_create_invoice()
+        bill = self.env["account.move"].search([
+            ("invoice_origin", "=", order.name),
+            ("move_type", "=", "in_invoice"),
+        ], limit=1)
+        bill.invoice_date = fields.Date.today()
+        bill.tax_invoice_ids.write({
+            "tax_invoice_number": "TEST-TINV-BTN-001",
+            "tax_invoice_date": bill.invoice_date,
+        })
+        bill.action_post()
+        bill.invalidate_recordset()
+        total = bill.amount_total
+        self._register_payment(bill, total / 2.0)
+        order.invalidate_recordset()
+
+        self.assertAlmostEqual(order.od19_billing_paid, total / 2.0, places=2)
+        self.assertAlmostEqual(order.od19_billing_unpaid, total / 2.0, places=2)
+
+    def test_sale_order_button_excludes_draft_and_cancel_from_totals(self):
+        order = self._create_confirmed_sale()
+        # A draft invoice is linked (shown in the drill-down) but is not posted,
+        # so it must not move the button figures.
+        draft = order._create_invoices()
+        self.assertIn(draft, order.invoice_ids)
+        order.invalidate_recordset()
+        self.assertAlmostEqual(order.od19_billing_paid, 0.0, places=2)
+        self.assertAlmostEqual(order.od19_billing_unpaid, 0.0, places=2)
+        self.assertFalse(draft.od19_counted_in_order_settlement)
+
+        draft.button_cancel()
+        self.assertIn(draft, order.invoice_ids)
+        order.invalidate_recordset()
+        self.assertAlmostEqual(order.od19_billing_unpaid, 0.0, places=2)
+
+    def test_sale_order_button_action_lists_all_linked_bills(self):
+        order = self._create_confirmed_sale()
+        invoice = order._create_invoices()
+        action = order.action_od19_open_billing_documents()
+        self.assertEqual(action["res_model"], "account.move")
+        self.assertIn(("id", "in", invoice.ids), action["domain"])
+        list_view_id = self.env.ref(
+            "od19_ar_ap_billing_summary.view_od19_order_bills_list"
+        ).id
+        self.assertEqual(action["views"][0][0], list_view_id)
