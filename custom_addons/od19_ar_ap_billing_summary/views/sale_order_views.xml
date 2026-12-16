@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Smart button on the sale order form: shows the Collected / Outstanding
+         amounts read from the AR/AP billing summary view (posted invoices
+         only, proportional split) and opens the linked invoices. -->
+    <record id="view_order_form_od19_ar_ap_billing_summary" model="ir.ui.view">
+        <field name="name">sale.order.form.od19.ar.ap.billing.summary</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_od19_open_billing_documents"
+                        type="object" class="oe_stat_button" icon="fa-money"
+                        invisible="state not in ('sale', 'done')"
+                        groups="account.group_account_user,account.group_account_manager">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="od19_billing_paid" widget="monetary"/>
+                        </span>
+                        <span class="o_stat_text">Collected</span>
+                    </div>
+                    <div class="o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="od19_billing_unpaid" widget="monetary"/>
+                        </span>
+                        <span class="o_stat_text">Outstanding</span>
+                    </div>
+                </button>
+            </div>
+        </field>
+    </record>
+
+</odoo>
