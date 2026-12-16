@@ -89,8 +89,9 @@ class AssetLoanLine(models.Model):
             if active:
                 raise UserError(
                     _(
-                        "Equipment '%(equipment)s' is already on loan "
-                        "(loan: %(loan)s); it cannot be borrowed again"
+                        "Cannot borrow '%(equipment)s' because it is already on "
+                        "loan (loan: %(loan)s). Return it first or choose "
+                        "another equipment."
                     )
                     % {
                         "equipment": record.equipment_id.display_name,
