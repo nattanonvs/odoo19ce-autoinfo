@@ -85,6 +85,12 @@ class TestArApBillingSummary(TransactionCase):
             active_model="account.move",
             active_ids=invoice.ids,
             active_id=invoice.id,
+            # Bypass the cross-module "Prepare -> Approve" payable gate
+            # (od19_accounting_payment_voucher_reports), which is enforced on
+            # some databases and would block posting a supplier payment. This
+            # reporting test posts the payment directly, as it does for the
+            # purchase approval flow in :meth:`_create_confirmed_purchase`.
+            od19_skip_prepare_gate=True,
         ).create({
             "amount": amount,
             "payment_date": fields.Date.today(),
