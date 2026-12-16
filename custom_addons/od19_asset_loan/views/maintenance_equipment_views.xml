@@ -8,8 +8,8 @@
         <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='note']" position="before">
-                <field name="is_loanable"/>
-                <field name="asset_id"/>
+                <field name="is_loanable" invisible="od19_asset_class != 'company'"/>
+                <field name="asset_id" invisible="od19_asset_class != 'company'"/>
                 <field name="calibration_date"/>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">

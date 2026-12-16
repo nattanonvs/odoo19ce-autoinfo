@@ -7,7 +7,7 @@ from odoo.exceptions import UserError
 class AssetLoan(models.Model):
     _name = "asset.loan"
     _description = "Asset Loan"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "loan_date desc, id desc"
     _check_company_auto = True
 
@@ -104,6 +104,36 @@ class AssetLoan(models.Model):
             )
 
     # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        return {
+            "confirm": (
+                ["borrower_id", "loan_date", "line_ids"],
+                {
+                    "borrower_id": _("Borrower"),
+                    "loan_date": _("Loan Date"),
+                    "line_ids": _("Loan Lines"),
+                },
+                {
+                    "borrower_id": _("select the borrower"),
+                    "loan_date": _("set the loan date"),
+                    "line_ids": _("add at least one equipment line"),
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
+    # ------------------------------------------------------------------
     # Actions
     # ------------------------------------------------------------------
     @api.model_create_multi
@@ -119,10 +149,13 @@ class AssetLoan(models.Model):
         for record in self:
             if record.state != "draft":
                 raise UserError(
-                    _("Only draft asset loans can be confirmed.")
+                    _(
+                        "Cannot confirm this asset loan because it is in "
+                        "'%(state)s' status. Only draft loans can be confirmed."
+                    )
+                    % {"state": record.state}
                 )
-            if not record.line_ids:
-                raise UserError(_("Please add at least one equipment to borrow."))
+            record._od19_gate("confirm", _("confirm this asset loan"))
             record.write(
                 {
                     "state": "borrowed",
@@ -135,7 +168,11 @@ class AssetLoan(models.Model):
         for record in self:
             if record.state != "borrowed":
                 raise UserError(
-                    _("Only borrowed asset loans can be returned.")
+                    _(
+                        "Cannot return this asset loan because it is in "
+                        "'%(state)s' status. Only borrowed loans can be returned."
+                    )
+                    % {"state": record.state}
                 )
             record.write(
                 {
@@ -155,7 +192,12 @@ class AssetLoan(models.Model):
         for record in self:
             if record.state != "borrowed":
                 raise UserError(
-                    _("Only borrowed asset loans can be marked as lost.")
+                    _(
+                        "Cannot mark this asset loan as lost because it is in "
+                        "'%(state)s' status. Only borrowed loans can be marked "
+                        "as lost."
+                    )
+                    % {"state": record.state}
                 )
             record.write({"state": "lost"})
             record.line_ids.write({"state": "lost"})
@@ -164,7 +206,12 @@ class AssetLoan(models.Model):
         for record in self:
             if record.state in ("returned", "lost"):
                 raise UserError(
-                    _("Cannot cancel a %s asset loan.") % record.state
+                    _(
+                        "Cannot cancel this asset loan because it is in "
+                        "'%(state)s' status. Returned or lost loans cannot be "
+                        "cancelled."
+                    )
+                    % {"state": record.state}
                 )
             record.write({"state": "cancelled"})
 
@@ -172,7 +219,12 @@ class AssetLoan(models.Model):
         for record in self:
             if record.state != "cancelled":
                 raise UserError(
-                    _("Only cancelled asset loans can be reset to draft.")
+                    _(
+                        "Cannot reset this asset loan to draft because it is in "
+                        "'%(state)s' status. Only cancelled loans can be reset "
+                        "to draft."
+                    )
+                    % {"state": record.state}
                 )
             record.write({"state": "draft"})
 
