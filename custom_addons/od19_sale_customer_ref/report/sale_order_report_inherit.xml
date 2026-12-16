@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Show the customer reference date next to the customer reference on the
+        standard quotation / sale order report. The date is rendered only when
+        it is filled in, right below "Your Reference".
+    -->
+    <template id="report_saleorder_document_od19_customer_ref"
+              inherit_id="sale.report_saleorder_document">
+        <xpath expr="//div[@name='informations_reference']" position="inside">
+            <div t-if="doc.od19_client_order_ref_date" name="informations_reference_date">
+                <strong>Customer Reference Date</strong>
+                <div t-field="doc.od19_client_order_ref_date" t-options='{"widget": "date"}'>2023-12-31</div>
+            </div>
+        </xpath>
+    </template>
+</odoo>
