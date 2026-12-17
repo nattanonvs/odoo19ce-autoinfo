@@ -3,7 +3,7 @@
 
 {
     "name": "OD19 Document Pull",
-    "version": "19.0.1.3.0",
+    "version": "19.0.1.4.0",
     "author": "OD19",
     "category": "Accounting",
     "summary": "Central mechanism to pull source document lines into a "
@@ -20,8 +20,10 @@
     "data": [
         "security/ir.model.access.csv",
         "wizards/od19_document_pull_wizard_views.xml",
+        "wizards/od19_picking_assign_source_views.xml",
         "views/account_move_views.xml",
         "views/purchase_order_views.xml",
+        "views/stock_picking_views.xml",
         "report/grni_report_views.xml",
     ],
     "installable": True,

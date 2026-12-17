@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_od19_source" model="ir.ui.view">
+        <field name="name">stock.picking.form.od19.source</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="attributes">
+                <attribute name="readonly">state in ['cancel', 'done'] or od19_has_source</attribute>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="od19_source_document"
+                       invisible="not od19_has_source"/>
+                <field name="od19_has_source" invisible="1"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="od19_action_open_assign_source_wizard"
+                        type="object"
+                        string="Assign Source / ผูกเอกสารต้นทาง"
+                        groups="stock.group_stock_user"
+                        invisible="state in ['done', 'cancel'] or od19_has_source or picking_type_code == 'internal'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

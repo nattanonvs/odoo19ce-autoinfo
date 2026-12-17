@@ -5,3 +5,5 @@ access_od19_document_pull_source_user,od19.document.pull.source user,model_od19_
 access_od19_document_pull_remove_wizard_user,od19.document.pull.remove.wizard user,model_od19_document_pull_remove_wizard,base.group_user,1,1,1,1
 access_od19_document_pull_remove_source_user,od19.document.pull.remove.source user,model_od19_document_pull_remove_source,base.group_user,1,1,1,1
 access_od19_document_pull_remove_line_user,od19.document.pull.remove.line user,model_od19_document_pull_remove_line,base.group_user,1,1,1,1
+access_od19_picking_assign_source_user,od19.picking.assign.source user,model_od19_picking_assign_source,base.group_user,1,1,1,1
+access_od19_picking_assign_source_line_user,od19.picking.assign.source.line user,model_od19_picking_assign_source_line,base.group_user,1,1,1,1
