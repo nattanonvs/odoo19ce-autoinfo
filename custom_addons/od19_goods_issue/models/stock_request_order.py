@@ -1,11 +1,12 @@
 # Copyright 2026 TRAE
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 
 class StockRequestOrder(models.Model):
-    _inherit = "stock.request.order"
+    _inherit = ["stock.request.order", "od19.validation.mixin"]
 
     od19_issue_type_id = fields.Many2one(
         comodel_name="od19.goods.issue.type",
@@ -131,3 +132,75 @@ class StockRequestOrder(models.Model):
                 sequence = self._od19_get_goods_issue_sequence(department)
                 vals["name"] = sequence.next_by_id()
         return super().create(vals_list)
+
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Document checks enforced before a goods issue is confirmed.
+
+        A goods issue (ใบเบิกสินค้า) moves stock out of the warehouse, so the
+        record must state *what kind* of issue it is and *why* before it is
+        confirmed. The messages answer What / Where / What-to-do.
+        """
+        return {
+            "confirm": (
+                ["od19_issue_type_id", "od19_reason"],
+                {
+                    "od19_issue_type_id": _("Goods Issue Info"),
+                    "od19_reason": _("Goods Issue Info"),
+                },
+                {
+                    "od19_issue_type_id": _("select the issue type"),
+                    "od19_reason": _("describe the reason for the issue"),
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
+    # ------------------------------------------------------------------
+    # State actions (guarded on the server)
+    # ------------------------------------------------------------------
+    def action_confirm(self):
+        for order in self:
+            if order.state != "draft":
+                raise UserError(
+                    _(
+                        "Cannot confirm this goods issue because it is in "
+                        "'%(state)s' status. Only a goods issue that is in "
+                        "'Draft' can be confirmed."
+                    )
+                    % {"state": order.state}
+                )
+            if not order.stock_request_ids:
+                raise UserError(
+                    _(
+                        "Cannot confirm this goods issue because it has no "
+                        "request items. Go to the 'Items' tab, add at least "
+                        "one product, then confirm again."
+                    )
+                )
+            order._od19_gate("confirm", _("confirm this goods issue"))
+        return super().action_confirm()
+
+    def action_cancel(self):
+        for order in self:
+            if order.state in ("done", "cancel"):
+                raise UserError(
+                    _(
+                        "Cannot cancel this goods issue because it is in "
+                        "'%(state)s' status. A goods issue that is 'Done' or "
+                        "'Cancelled' cannot be cancelled."
+                    )
+                    % {"state": order.state}
+                )
+        return super().action_cancel()

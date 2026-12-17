@@ -2,6 +2,7 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
 from odoo import Command, fields
+from odoo.exceptions import UserError
 from odoo.tests import new_test_user, tagged
 from odoo.tests.common import TransactionCase
 
@@ -62,8 +63,9 @@ class TestGoodsIssue(TransactionCase):
     # Helpers
     # ------------------------------------------------------------------
     def _order_vals(self, **kwargs):
+        product = kwargs.pop("product", self.product)
         request_vals = {
-            "product_id": self.product.id,
+            "product_id": product.id,
             "product_uom_id": self.uom_unit.id,
             "product_uom_qty": 3.0,
             "company_id": self.company.id,
@@ -209,3 +211,73 @@ class TestGoodsIssue(TransactionCase):
         self.assertEqual(report_type, "html")
         self.assertIn("PICK LIST", text)
         self.assertIn(picking.name, text)
+
+    # ------------------------------------------------------------------
+    # Server-side confirm gate (cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def test_confirm_blocked_without_issue_type_and_reason(self):
+        order = self._create_order(department_id=self.dept_ia.id)
+        with self.assertRaises(UserError) as cm:
+            order.action_confirm()
+        message = str(cm.exception)
+        # What is wrong (both fields, reported in a single pass) ...
+        self.assertIn("Cannot confirm this goods issue", message)
+        self.assertIn("Issue Type", message)
+        self.assertIn("Issue Reason", message)
+        # ... and the document did not move forward.
+        self.assertEqual(order.state, "draft")
+
+    def test_confirm_succeeds_when_document_complete(self):
+        # A service product skips the OCA replenishment rule, so this exercises
+        # the document gate and the state machine on their own.
+        service = self.env["product.product"].create(
+            {"name": "Goods Issue Service", "type": "service"}
+        )
+        order = self._create_order(
+            product=service,
+            department_id=self.dept_ia.id,
+            od19_issue_type_id=self.issue_type.id,
+            od19_reason="ใช้ในโครงการ / Project use",
+        )
+        order.action_confirm()
+        self.assertEqual(order.state, "open")
+
+    def test_confirm_blocked_when_not_draft(self):
+        order = self._create_order(
+            department_id=self.dept_ia.id,
+            od19_issue_type_id=self.issue_type.id,
+            od19_reason="ใช้ในโครงการ / Project use",
+        )
+        order.action_cancel()
+        self.assertEqual(order.state, "cancel")
+        with self.assertRaises(UserError) as cm:
+            order.action_confirm()
+        message = str(cm.exception)
+        self.assertIn("Cannot confirm this goods issue", message)
+        self.assertIn("Draft", message)
+
+    def test_confirm_blocked_without_lines(self):
+        order = self._create_order(department_id=self.dept_ia.id)
+        order.stock_request_ids.unlink()
+        with self.assertRaises(UserError) as cm:
+            order.action_confirm()
+        self.assertIn("no request items", str(cm.exception))
+        self.assertEqual(order.state, "draft")
+
+    def test_confirm_gate_is_not_bypassable_by_sudo(self):
+        # A caller that sidesteps access rights (import / RPC as superuser)
+        # still hits the business gate: it lives on the server.
+        order = self._create_order(department_id=self.dept_ia.id)
+        with self.assertRaises(UserError):
+            order.sudo().action_confirm()
+
+    # ------------------------------------------------------------------
+    # Server-side cancel guard
+    # ------------------------------------------------------------------
+    def test_cancel_blocked_once_cancelled(self):
+        order = self._create_order(department_id=self.dept_ia.id)
+        order.action_cancel()
+        self.assertEqual(order.state, "cancel")
+        with self.assertRaises(UserError) as cm:
+            order.action_cancel()
+        self.assertIn("cannot be cancelled", str(cm.exception))
