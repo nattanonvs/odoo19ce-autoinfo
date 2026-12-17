@@ -251,3 +251,21 @@ msgstr "ห้องประชุม: หลายบริษัท"
 #. module: od19_meeting_room_booking
 msgid "Meeting room booking: multi-company"
 msgstr "การจองห้องประชุม: หลายบริษัท"
+
+#. module: od19_meeting_room_booking
+#: model:ir.actions.act_window,name:od19_meeting_room_booking.action_meeting_room_booking_day
+#: model:ir.ui.menu,name:od19_meeting_room_booking.menu_meeting_room_booking_day
+msgid "Daily View"
+msgstr "มุมมองรายวัน"
+
+#. module: od19_meeting_room_booking
+#: model:ir.actions.act_window,name:od19_meeting_room_booking.action_meeting_room_booking_week
+#: model:ir.ui.menu,name:od19_meeting_room_booking.menu_meeting_room_booking_week
+msgid "Weekly View"
+msgstr "มุมมองรายสัปดาห์"
+
+#. module: od19_meeting_room_booking
+#: model:ir.actions.act_window,name:od19_meeting_room_booking.action_meeting_room_booking_month
+#: model:ir.ui.menu,name:od19_meeting_room_booking.menu_meeting_room_booking_month
+msgid "Monthly View"
+msgstr "มุมมองรายเดือน"
