@@ -107,6 +107,7 @@ class TestWarranty(TransactionCase):
         claim.action_start()
         self.assertEqual(claim.state, 'in_progress')
 
+        claim.resolution = 'Replaced the defective unit'
         claim.action_done()
         self.assertEqual(claim.state, 'done')
 
@@ -172,3 +173,119 @@ class TestWarranty(TransactionCase):
         first_repair = claim.repair_order_id
         claim.action_create_repair_order()
         self.assertEqual(claim.repair_order_id, first_repair)
+
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _create_claim(self, **kwargs):
+        vals = {
+            'partner_id': self.partner.id,
+            'product_id': self.product.id,
+            'claim_type': 'warranty',
+            'description': 'Test claim',
+        }
+        vals.update(kwargs)
+        return self.env['od19.warranty.claim'].create(vals)
+
+    def _create_tracked_product(self):
+        return self.env['product.product'].create({
+            'name': 'Tracked Warranty Product',
+            'type': 'consu',
+            'is_storable': True,
+            'tracking': 'lot',
+            'warranty_type': 'years',
+            'warranty_duration': 1,
+        })
+
+    def test_confirm_requires_lot_for_tracked_product(self):
+        """A tracked product must identify the serial/lot before confirming."""
+        tracked = self._create_tracked_product()
+        claim = self._create_claim(product_id=tracked.id)
+        with self.assertRaises(UserError) as ctx:
+            claim.action_confirm()
+        message = str(ctx.exception)
+        # What is wrong / Where / What-to-do, in one actionable message.
+        self.assertIn('Cannot confirm this warranty claim', message)
+        self.assertIn('Lot/Serial', message)
+        self.assertIn('select the Serial/Lot of the product', message)
+        self.assertEqual(claim.state, 'draft')
+
+    def test_confirm_succeeds_for_tracked_product_with_lot(self):
+        tracked = self._create_tracked_product()
+        lot = self.env['stock.lot'].create({
+            'name': 'TRK001',
+            'product_id': tracked.id,
+            'company_id': self.env.company.id,
+        })
+        claim = self._create_claim(product_id=tracked.id, lot_id=lot.id)
+        claim.action_confirm()
+        self.assertEqual(claim.state, 'confirmed')
+
+    def test_confirm_gate_reports_missing_fields_actionably(self):
+        """The gate stays server-side and names every missing field.
+
+        ``new()`` builds an in-memory record that skips the database required
+        check, standing in for an RPC/import caller that never filled the form.
+        """
+        rec = self.env['od19.warranty.claim'].new({})
+        with self.assertRaises(UserError) as ctx:
+            rec._od19_gate('confirm', 'confirm this warranty claim')
+        message = str(ctx.exception)
+        self.assertIn('Cannot confirm this warranty claim', message)
+        self.assertIn('Customer', message)
+        self.assertIn('go to', message)
+
+    def test_confirm_gate_cannot_be_bypassed_server_side(self):
+        """A superuser/RPC caller still hits the gate: it lives on the server."""
+        tracked = self._create_tracked_product()
+        claim = self._create_claim(product_id=tracked.id)
+        with self.assertRaises(UserError):
+            claim.sudo().action_confirm()
+
+    def test_confirm_when_not_draft_reports_current_state(self):
+        claim = self._create_claim()
+        claim.action_confirm()
+        with self.assertRaises(UserError) as ctx:
+            claim.action_confirm()
+        message = str(ctx.exception)
+        self.assertIn('Cannot confirm this warranty claim', message)
+        self.assertIn("'confirmed'", message)
+
+    def test_done_blocked_without_resolution(self):
+        """Completion requires the resolution so the outcome is always recorded."""
+        claim = self._create_claim()
+        claim.action_confirm()
+        claim.action_start()
+        with self.assertRaises(UserError) as ctx:
+            claim.action_done()
+        message = str(ctx.exception)
+        self.assertIn('Cannot complete this warranty claim', message)
+        self.assertIn('Resolution Notes', message)
+        self.assertIn('record how the claim was resolved', message)
+        self.assertEqual(claim.state, 'in_progress')
+
+        claim.resolution = 'Unit replaced under warranty'
+        claim.action_done()
+        self.assertEqual(claim.state, 'done')
+
+    def test_reject_when_done_reports_current_state(self):
+        claim = self._create_claim()
+        claim.action_confirm()
+        claim.action_start()
+        claim.resolution = 'Resolved'
+        claim.action_done()
+        with self.assertRaises(UserError) as ctx:
+            claim.action_reject()
+        message = str(ctx.exception)
+        self.assertIn('Cannot reject this warranty claim', message)
+        self.assertIn("'done'", message)
+
+    def test_cancel_when_done_reports_current_state(self):
+        claim = self._create_claim()
+        claim.action_confirm()
+        claim.action_start()
+        claim.resolution = 'Resolved'
+        claim.action_done()
+        with self.assertRaises(UserError) as ctx:
+            claim.action_cancel()
+        self.assertIn('Cannot cancel this warranty claim', str(ctx.exception))

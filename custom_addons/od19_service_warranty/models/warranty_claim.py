@@ -8,7 +8,7 @@ from odoo.exceptions import UserError
 class WarrantyClaim(models.Model):
     _name = 'od19.warranty.claim'
     _description = 'Warranty Claim / RMA'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'od19.validation.mixin']
     _order = 'create_date desc'
 
     name = fields.Char(
@@ -108,45 +108,121 @@ class WarrantyClaim(models.Model):
                 vals['name'] = self.env['ir.sequence'].next_by_code('od19.warranty.claim') or _('New')
         return super().create(vals_list)
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Document checks enforced before a claim moves forward.
+
+        The messages answer What / Where / What-to-do so the user can fix the
+        claim in a single pass instead of guessing.
+        """
+        fields_required = [
+            'partner_id',
+            'product_id',
+            'claim_date',
+            'claim_type',
+            'description',
+        ]
+        section_map = {
+            'partner_id': _('Claim Details'),
+            'claim_date': _('Claim Details'),
+            'claim_type': _('Claim Details'),
+            'product_id': _('Product Details'),
+            'description': _('Problem Description'),
+        }
+        fix_map = {
+            'partner_id': _('select the customer'),
+            'claim_date': _('set the claim date'),
+            'claim_type': _('select the claim type'),
+            'product_id': _('select the product'),
+            'description': _('describe the problem'),
+        }
+        if self.product_id.tracking in ('lot', 'serial'):
+            # A tracked product must identify the exact unit (serial/lot) so the
+            # warranty coverage can be evaluated and the repair traced back to
+            # one specific item.
+            fields_required.append('lot_id')
+            section_map['lot_id'] = _('Product Details')
+            fix_map['lot_id'] = _('select the Serial/Lot of the product')
+        return {
+            'confirm': (fields_required, section_map, fix_map),
+            'done': (
+                ['resolution'],
+                {'resolution': _('Resolution')},
+                {'resolution': _('record how the claim was resolved')},
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_confirm(self):
         for claim in self:
             if claim.state != 'draft':
-                raise UserError(_('Only draft claims can be confirmed.'))
+                raise UserError(_(
+                    "Cannot confirm this warranty claim because it is in "
+                    "'%(state)s' status. Only draft claims can be confirmed."
+                ) % {'state': claim.state})
+            claim._od19_gate('confirm', _('confirm this warranty claim'))
             claim.state = 'confirmed'
 
     def action_start(self):
         for claim in self:
             if claim.state != 'confirmed':
-                raise UserError(_('Only confirmed claims can be started.'))
+                raise UserError(_(
+                    "Cannot start this warranty claim because it is in "
+                    "'%(state)s' status. Only confirmed claims can be started."
+                ) % {'state': claim.state})
             claim.state = 'in_progress'
 
     def action_done(self):
         for claim in self:
             if claim.state != 'in_progress':
-                raise UserError(_('Only in-progress claims can be completed.'))
+                raise UserError(_(
+                    "Cannot complete this warranty claim because it is in "
+                    "'%(state)s' status. Only in-progress claims can be "
+                    "completed."
+                ) % {'state': claim.state})
+            claim._od19_gate('done', _('complete this warranty claim'))
             claim.state = 'done'
 
     def action_reject(self):
         for claim in self:
             if claim.state in ('done', 'rejected', 'cancelled'):
-                raise UserError(
-                    _('Cannot reject a %s claim.') % claim.state
-                )
+                raise UserError(_(
+                    "Cannot reject this warranty claim because it is in "
+                    "'%(state)s' status. Only draft, confirmed, or in-progress "
+                    "claims can be rejected."
+                ) % {'state': claim.state})
             claim.state = 'rejected'
 
     def action_cancel(self):
         for claim in self:
             if claim.state in ('done', 'rejected'):
-                raise UserError(_('Cannot cancel a %s claim.') % claim.state)
+                raise UserError(_(
+                    "Cannot cancel this warranty claim because it is in "
+                    "'%(state)s' status. Only draft, confirmed, or in-progress "
+                    "claims can be cancelled."
+                ) % {'state': claim.state})
             claim.state = 'cancelled'
 
     def action_create_repair_order(self):
         """Create a repair.order from the warranty claim."""
         self.ensure_one()
         if self.state in ('done', 'rejected', 'cancelled'):
-            raise UserError(
-                _('Cannot create a repair order for a %s claim.') % self.state
-            )
+            raise UserError(_(
+                "Cannot create a repair order for this warranty claim because "
+                "it is in '%(state)s' status. Only draft, confirmed, or "
+                "in-progress claims can create a repair order."
+            ) % {'state': self.state})
         if self.repair_order_id:
             return {
                 'type': 'ir.actions.act_window',

@@ -1,0 +1,172 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_service_warranty
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-17 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+#, python-format
+msgid ""
+"Cannot confirm this warranty claim because it is in '%(state)s' status. Only "
+"draft claims can be confirmed."
+msgstr ""
+"ไม่สามารถยืนยันการเคลมประกันนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' "
+"เฉพาะรายการเคลมสถานะฉบับร่างเท่านั้นที่ยืนยันได้"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+#, python-format
+msgid ""
+"Cannot start this warranty claim because it is in '%(state)s' status. Only "
+"confirmed claims can be started."
+msgstr ""
+"ไม่สามารถเริ่มดำเนินการเคลมประกันนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' "
+"เฉพาะรายการเคลมสถานะยืนยันแล้วเท่านั้นที่เริ่มได้"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+#, python-format
+msgid ""
+"Cannot complete this warranty claim because it is in '%(state)s' status. Only "
+"in-progress claims can be completed."
+msgstr ""
+"ไม่สามารถปิดงานเคลมประกันนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' "
+"เฉพาะรายการเคลมที่อยู่ระหว่างดำเนินการเท่านั้นที่ปิดงานได้"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+#, python-format
+msgid ""
+"Cannot reject this warranty claim because it is in '%(state)s' status. Only "
+"draft, confirmed, or in-progress claims can be rejected."
+msgstr ""
+"ไม่สามารถปฏิเสธการเคลมประกันนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' "
+"เฉพาะรายการเคลมสถานะฉบับร่าง ยืนยันแล้ว หรือระหว่างดำเนินการเท่านั้นที่ปฏิเสธได้"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+#, python-format
+msgid ""
+"Cannot cancel this warranty claim because it is in '%(state)s' status. Only "
+"draft, confirmed, or in-progress claims can be cancelled."
+msgstr ""
+"ไม่สามารถยกเลิกการเคลมประกันนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' "
+"เฉพาะรายการเคลมสถานะฉบับร่าง ยืนยันแล้ว หรือระหว่างดำเนินการเท่านั้นที่ยกเลิกได้"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+#, python-format
+msgid ""
+"Cannot create a repair order for this warranty claim because it is in "
+"'%(state)s' status. Only draft, confirmed, or in-progress claims can create a "
+"repair order."
+msgstr ""
+"ไม่สามารถสร้างใบสั่งซ่อมสำหรับการเคลมประกันนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' "
+"เฉพาะรายการเคลมสถานะฉบับร่าง ยืนยันแล้ว หรือระหว่างดำเนินการเท่านั้นที่สร้างใบสั่งซ่อมได้"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "confirm this warranty claim"
+msgstr "ยืนยันการเคลมประกันนี้"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "complete this warranty claim"
+msgstr "ปิดงานการเคลมประกันนี้"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "Claim Details"
+msgstr "รายละเอียดการเคลม"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "Product Details"
+msgstr "รายละเอียดสินค้า"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "Problem Description"
+msgstr "รายละเอียดปัญหา"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "Resolution"
+msgstr "การแก้ไข"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "select the customer"
+msgstr "เลือกลูกค้า"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "set the claim date"
+msgstr "กำหนดวันที่เคลม"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "select the claim type"
+msgstr "เลือกประเภทการเคลม"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "select the product"
+msgstr "เลือกสินค้า"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "describe the problem"
+msgstr "อธิบายปัญหาที่พบ"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "select the Serial/Lot of the product"
+msgstr "เลือกซีเรียล/ล็อตของสินค้า"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "record how the claim was resolved"
+msgstr "บันทึกวิธีการแก้ไขการเคลม"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "Customer"
+msgstr "ลูกค้า"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "Product"
+msgstr "สินค้า"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "Claim Date"
+msgstr "วันที่เคลม"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "Claim Type"
+msgstr "ประเภทการเคลม"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "Lot/Serial"
+msgstr "ซีเรียล/ล็อต"
+
+#. module: od19_service_warranty
+#: code:addons/od19_service_warranty/models/warranty_claim.py:0
+msgid "Resolution Notes"
+msgstr "บันทึกการแก้ไข"
