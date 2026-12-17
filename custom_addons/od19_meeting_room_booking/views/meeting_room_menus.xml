@@ -13,10 +13,32 @@
               sequence="10"
               groups="od19_meeting_room_booking.group_meeting_room_user"/>
 
+    <!-- Calendar shortcuts: jump straight to a day, week or month scale. -->
+    <menuitem id="menu_meeting_room_booking_day"
+              name="Daily View"
+              parent="menu_meeting_room_root"
+              action="action_meeting_room_booking_day"
+              sequence="20"
+              groups="od19_meeting_room_booking.group_meeting_room_user"/>
+
+    <menuitem id="menu_meeting_room_booking_week"
+              name="Weekly View"
+              parent="menu_meeting_room_root"
+              action="action_meeting_room_booking_week"
+              sequence="21"
+              groups="od19_meeting_room_booking.group_meeting_room_user"/>
+
+    <menuitem id="menu_meeting_room_booking_month"
+              name="Monthly View"
+              parent="menu_meeting_room_root"
+              action="action_meeting_room_booking_month"
+              sequence="22"
+              groups="od19_meeting_room_booking.group_meeting_room_user"/>
+
     <menuitem id="menu_meeting_room_master"
               name="Room Catalog"
               parent="menu_meeting_room_root"
               action="action_meeting_room_master"
-              sequence="20"
+              sequence="30"
               groups="od19_meeting_room_booking.group_meeting_room_manager"/>
 </odoo>
