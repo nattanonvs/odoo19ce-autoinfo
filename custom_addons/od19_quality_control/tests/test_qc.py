@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase
 
 
@@ -168,3 +169,61 @@ class TestQcInspection(TransactionCase):
         })
         with self.assertRaises(Exception):
             inspection.action_create_nonconformity()
+
+    def test_pass_gate_is_server_side(self):
+        """The complete gate must block a direct model/RPC call, not just the UI."""
+        inspection = self.env['od19.qc.inspection'].create({
+            'product_id': self.product.id,
+            'partner_id': self.partner.id,
+            'inspection_type': 'incoming',
+            'qty_tested': 5.0,
+            'qty_accepted': 5.0,
+        })
+        inspection.write({'inspector_id': False})
+        with self.assertRaises(UserError) as cm:
+            inspection.action_pass()
+        self.assertIn('Inspector', str(cm.exception))
+
+    def test_pass_gate_lists_all_missing_fields(self):
+        """Multiple missing gate fields must be reported in one aggregated message."""
+        inspection = self.env['od19.qc.inspection'].create({
+            'product_id': self.product.id,
+            'partner_id': self.partner.id,
+            'inspection_type': 'incoming',
+            'qty_tested': 5.0,
+            'qty_accepted': 0.0,
+        })
+        inspection.write({'inspector_id': False, 'qty_tested': 0.0})
+        with self.assertRaises(UserError) as cm:
+            inspection.action_pass()
+        message = str(cm.exception)
+        self.assertIn('Quantity Tested', message)
+        self.assertIn('Inspector', message)
+
+    def test_start_wrong_state_message_is_actionable(self):
+        """Starting an already-started inspection must name the offending status."""
+        inspection = self.env['od19.qc.inspection'].create({
+            'product_id': self.product.id,
+            'partner_id': self.partner.id,
+            'inspection_type': 'incoming',
+            'qty_tested': 5.0,
+            'qty_accepted': 5.0,
+        })
+        inspection.action_start()
+        with self.assertRaises(UserError) as cm:
+            inspection.action_start()
+        self.assertIn('in_progress', str(cm.exception))
+
+    def test_cancel_completed_message_is_actionable(self):
+        """A completed inspection cannot be cancelled and the message must say why."""
+        inspection = self.env['od19.qc.inspection'].create({
+            'product_id': self.product.id,
+            'partner_id': self.partner.id,
+            'inspection_type': 'incoming',
+            'qty_tested': 5.0,
+            'qty_accepted': 5.0,
+        })
+        inspection.action_pass()
+        with self.assertRaises(UserError) as cm:
+            inspection.action_cancel()
+        self.assertIn('passed', str(cm.exception))
