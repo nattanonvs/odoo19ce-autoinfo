@@ -22,23 +22,57 @@ msgstr "เฉพาะผู้อนุมัติที่กำหนดไ
 
 #. module: od19_internal_issue
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
-msgid "Only draft requests can be submitted"
-msgstr "ส่งได้เฉพาะคำขอสถานะร่างเท่านั้น"
+#, python-format
+msgid "Cannot submit this queue-jump request because it is in '%(state)s' status. Only draft requests can be submitted."
+msgstr "ไม่สามารถส่งคำขอแซงคิวนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะคำขอสถานะร่างเท่านั้นที่ส่งได้"
 
 #. module: od19_internal_issue
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
-msgid "This request is not yet ready for department-head approval"
-msgstr "คำขอนี้ยังไม่พร้อมให้หัวหน้าแผนกอนุมัติ"
+#, python-format
+msgid "Cannot approve this queue-jump request at the department-head step because it is in '%(state)s' status. Only requests waiting for department-head approval can be approved here."
+msgstr "ไม่สามารถอนุมัติคำขอแซงคิวนี้ในขั้นหัวหน้าแผนกได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะคำขอที่รอหัวหน้าแผนกอนุมัติเท่านั้นที่อนุมัติในขั้นนี้ได้"
 
 #. module: od19_internal_issue
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
-msgid "This request is not yet ready for team-lead approval"
-msgstr "คำขอนี้ยังไม่พร้อมให้หัวหน้าทีมอนุมัติ"
+#, python-format
+msgid "Cannot approve this queue-jump request at the team-lead step because it is in '%(state)s' status. Only requests waiting for team-lead approval can be approved here."
+msgstr "ไม่สามารถอนุมัติคำขอแซงคิวนี้ในขั้นหัวหน้าทีมได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะคำขอที่รอหัวหน้าทีมอนุมัติเท่านั้นที่อนุมัติในขั้นนี้ได้"
 
 #. module: od19_internal_issue
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
-msgid "Rejecting a request in this state is not allowed"
-msgstr "ไม่อนุญาตให้ปฏิเสธคำขอในสถานะนี้"
+#, python-format
+msgid "Cannot reject this queue-jump request because it is in '%(state)s' status. Only draft requests or requests still awaiting approval can be rejected."
+msgstr "ไม่สามารถปฏิเสธคำขอแซงคิวนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะคำขอสถานะร่างหรือคำขอที่ยังรอการอนุมัติเท่านั้นที่ปฏิเสธได้"
+
+#. module: od19_internal_issue
+#: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
+msgid "submit this queue-jump request"
+msgstr "ส่งคำขอแซงคิวนี้"
+
+#. module: od19_internal_issue
+#: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
+msgid "select the issue to jump"
+msgstr "เลือกเรื่องที่ต้องการแซงคิว"
+
+#. module: od19_internal_issue
+#: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
+msgid "select the requester"
+msgstr "เลือกผู้ขอ"
+
+#. module: od19_internal_issue
+#: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
+msgid "describe why the issue must jump the queue"
+msgstr "อธิบายเหตุผลที่เรื่องนี้ต้องแซงคิว"
+
+#. module: od19_internal_issue
+#: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
+msgid "select the reporter's department-head approver"
+msgstr "เลือกผู้อนุมัติที่เป็นหัวหน้าแผนกของผู้แจ้ง"
+
+#. module: od19_internal_issue
+#: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
+msgid "select the queue owner team-lead approver"
+msgstr "เลือกผู้อนุมัติที่เป็นหัวหน้าทีมเจ้าของคิว"
 
 #. module: od19_internal_issue
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0

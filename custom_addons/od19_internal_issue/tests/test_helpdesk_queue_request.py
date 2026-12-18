@@ -240,3 +240,77 @@ class TestInternalIssueQueueRequest(TransactionCase):
         with patch.object(type(request), "_notify_approvers"):
             request.with_user(self.head_a).action_approve_reporter_head()
         self.assertEqual(request.state, "waiting_team_head")
+
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    @patch("requests.post")
+    def test_submit_gate_is_server_side(self, mock_post):
+        """A record built without the form (RPC/import) still hits the gate."""
+        mock_post.return_value.status_code = 200
+        ticket = self._ticket("gate-server")
+        rec = self.Request.new({"ticket_id": ticket.id})
+        with self.assertRaises(UserError) as ctx:
+            rec._od19_gate("submit", "submit this queue-jump request")
+        message = str(ctx.exception)
+        self.assertIn("Cannot submit this queue-jump request", message)
+        self.assertIn("go to", message)
+
+    @patch("requests.post")
+    def test_submit_blocked_without_approvers(self, mock_post):
+        """A request whose approvers cannot be resolved must not be submitted."""
+        mock_post.return_value.status_code = 200
+        ticket = self._ticket("no-approvers")
+        request = self.Request.create(
+            {
+                "ticket_id": ticket.id,
+                "requested_by": self.reporter.id,
+                "reason": "urgent",
+            }
+        )
+        request.approver_reporter_head_id = False
+        request.approver_team_head_id = False
+        with self.assertRaises(UserError) as ctx:
+            request.action_submit()
+        message = str(ctx.exception)
+        self.assertIn("Cannot submit this queue-jump request", message)
+        self.assertIn("approver", message.lower())
+        self.assertEqual(request.state, "draft")
+
+    @patch("requests.post")
+    def test_submit_gate_lists_all_missing_fields(self, mock_post):
+        """The summary names every missing field so it can be fixed in one pass."""
+        mock_post.return_value.status_code = 200
+        rec = self.Request.new({})
+        with self.assertRaises(UserError) as ctx:
+            rec._od19_gate("submit", "submit this queue-jump request")
+        message = str(ctx.exception)
+        self.assertIn("Cannot submit this queue-jump request because", message)
+        self.assertIn("Issue", message)
+        self.assertIn("Queue Jump Request Reason", message)
+
+    @patch("requests.post")
+    def test_approve_team_head_out_of_order_message(self, mock_post):
+        mock_post.return_value.status_code = 200
+        ticket = self._ticket("out-of-order-msg")
+        request = self._request(ticket)
+        request.action_submit()
+        with self.assertRaises(UserError) as ctx:
+            request.action_approve_team_head()
+        message = str(ctx.exception)
+        self.assertIn("team-lead", message)
+        self.assertIn("waiting_reporter_head", message)
+
+    @patch("requests.post")
+    def test_reject_terminal_state_message(self, mock_post):
+        mock_post.return_value.status_code = 200
+        ticket = self._ticket("reject-msg")
+        request = self._request(ticket)
+        request.action_submit()
+        request.action_approve_reporter_head()
+        request.action_approve_team_head()
+        with self.assertRaises(UserError) as ctx:
+            request.action_reject()
+        message = str(ctx.exception)
+        self.assertIn("Cannot reject this queue-jump request", message)
+        self.assertIn("approved", message)
