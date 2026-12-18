@@ -2,10 +2,10 @@
 {
     'name': 'Transportation Management',
     'author': 'OD19',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'category': 'Inventory/Delivery',
     'summary': 'Transportation management: vehicle, driver, routes, delivery tracking',
-    'depends': ['stock', 'delivery', 'fleet', 'base_tier_validation'],
+    'depends': ['stock', 'delivery', 'fleet', 'base_tier_validation', 'od19_validation'],
     'data': [
         'security/ir.model.access.csv',
         'data/transport_tier_definition.xml',

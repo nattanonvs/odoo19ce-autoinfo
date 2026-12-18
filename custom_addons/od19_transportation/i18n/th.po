@@ -1,0 +1,75 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_transportation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-18 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_transportation
+#: code:addons/od19_transportation/models/transportation.py:0
+msgid "Transport Order"
+msgstr "ใบสั่งขนส่ง"
+
+#. module: od19_transportation
+#: code:addons/od19_transportation/models/transportation.py:0
+msgid "confirm this transport order"
+msgstr "ยืนยันใบสั่งขนส่งนี้"
+
+#. module: od19_transportation
+#: code:addons/od19_transportation/models/transportation.py:0
+msgid "select the vehicle that will make the trip"
+msgstr "เลือกยานพาหนะที่ใช้เดินทาง"
+
+#. module: od19_transportation
+#: code:addons/od19_transportation/models/transportation.py:0
+msgid "select the driver"
+msgstr "เลือกพนักงานขับรถ"
+
+#. module: od19_transportation
+#: code:addons/od19_transportation/models/transportation.py:0
+msgid "enter the origin location"
+msgstr "ระบุจุดเริ่มต้น"
+
+#. module: od19_transportation
+#: code:addons/od19_transportation/models/transportation.py:0
+msgid "enter the destination location"
+msgstr "ระบุจุดปลายทาง"
+
+#. module: od19_transportation
+#: code:addons/od19_transportation/models/transportation.py:0
+msgid "set the transport date"
+msgstr "กำหนดวันที่ขนส่ง"
+
+#. module: od19_transportation
+#: code:addons/od19_transportation/models/transportation.py:0
+#, python-format
+msgid "Cannot confirm this transport order because it is still waiting for tier validation (status '%(status)s'). Ask the approver to validate it, then press Confirm again."
+msgstr "ไม่สามารถยืนยันใบสั่งขนส่งนี้ได้ เนื่องจากยังรอการอนุมัติตามลำดับชั้น (สถานะ '%(status)s') กรุณาให้ผู้อนุมัติตรวจอนุมัติ แล้วกดยืนยันอีกครั้ง"
+
+#. module: od19_transportation
+#: code:addons/od19_transportation/models/transportation.py:0
+#, python-format
+msgid "Cannot start transit for this transport order because it is in '%(state)s' status. Only confirmed orders can start transit."
+msgstr "ไม่สามารถเริ่มเดินทางได้ เนื่องจากใบสั่งขนส่งนี้อยู่ในสถานะ '%(state)s' เฉพาะใบสั่งที่ยืนยันแล้วเท่านั้นที่เริ่มเดินทางได้"
+
+#. module: od19_transportation
+#: code:addons/od19_transportation/models/transportation.py:0
+#, python-format
+msgid "Cannot deliver this transport order because it is in '%(state)s' status. Only in-transit orders can be delivered."
+msgstr "ไม่สามารถส่งมอบได้ เนื่องจากใบสั่งขนส่งนี้อยู่ในสถานะ '%(state)s' เฉพาะใบสั่งที่อยู่ระหว่างเดินทางเท่านั้นที่ส่งมอบได้"
+
+#. module: od19_transportation
+#: code:addons/od19_transportation/models/transportation.py:0
+#, python-format
+msgid "Cannot cancel this transport order because it is in '%(state)s' status. Delivered orders cannot be cancelled."
+msgstr "ไม่สามารถยกเลิกได้ เนื่องจากใบสั่งขนส่งนี้อยู่ในสถานะ '%(state)s' ใบสั่งที่ส่งมอบแล้วไม่สามารถยกเลิกได้"
