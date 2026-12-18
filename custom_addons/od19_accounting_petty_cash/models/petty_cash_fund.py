@@ -62,7 +62,11 @@ class PettyCashFund(models.Model):
         for fund in self:
             if fund.amount < 0:
                 raise ValidationError(
-                    _("Initial amount cannot be negative.")
+                    _(
+                        "Cannot save this petty cash fund because the initial "
+                        "amount cannot be negative. Go to the form, set Initial "
+                        "Amount to zero or a positive value, then try again."
+                    )
                 )
 
     def action_deactivate(self):
