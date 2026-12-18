@@ -1,4 +1,5 @@
 from . import res_company
+from . import res_users
 from . import ir_http
 from . import website
 from . import crm_lead
