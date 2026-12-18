@@ -5,7 +5,7 @@ from odoo.exceptions import UserError, ValidationError
 class Od19DoubtfulDebtWriteoff(models.Model):
     _name = "od19.doubtful.debt.writeoff"
     _description = "Bad Debt Write-off"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "date desc, id desc"
 
     name = fields.Char(default="New", copy=False, required=True)
@@ -110,14 +110,57 @@ class Od19DoubtfulDebtWriteoff(models.Model):
                 )
 
     # ------------------------------------------------------------------
+    # Validation gate (P5)
+    # ------------------------------------------------------------------
+    def _od19_state_label(self):
+        """Human label of the current state, for actionable error messages."""
+        self.ensure_one()
+        return dict(self._fields["state"].selection).get(self.state, self.state)
+
+    def _od19_gate_specs(self):
+        """Required data enforced before a write-off can be posted."""
+        section = _("Written-off Receivables")
+        fields_required = ["line_ids"]
+        section_map = {field_name: section for field_name in fields_required}
+        fix_map = {
+            "line_ids": _(
+                "open the Bad Debt Write-off wizard for the debtor to load and "
+                "select the receivables to write off"
+            )
+        }
+        return {"post": (fields_required, section_map, fix_map)}
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
+    # ------------------------------------------------------------------
     # Actions
     # ------------------------------------------------------------------
     def action_approve(self):
         self.ensure_one()
         if self.state != "draft":
-            raise UserError(_("Only draft documents can be approved"))
+            raise UserError(
+                _(
+                    "Cannot approve this write-off because it is in the "
+                    "'%(state)s' state. Only draft write-offs can be approved.",
+                    state=self._od19_state_label(),
+                )
+            )
         if not self.env.user.has_group("account.group_account_manager"):
-            raise UserError(_("Only an Accounting Manager can approve this write-off"))
+            raise UserError(
+                _(
+                    "Cannot approve this write-off because you do not have the "
+                    "'Accounting Manager' role. Ask an Accounting Manager to "
+                    "approve it, then try again."
+                )
+            )
         self.write(
             {
                 "state": "approved",
@@ -131,17 +174,32 @@ class Od19DoubtfulDebtWriteoff(models.Model):
         for writeoff in self:
             if writeoff.state != "approved":
                 raise UserError(
-                    _("The write-off must be approved before it can be posted")
+                    _(
+                        "Cannot post this write-off because it is in the "
+                        "'%(state)s' state. Only approved write-offs can be "
+                        "posted, so click Approve first and try again.",
+                        state=writeoff._od19_state_label(),
+                    )
                 )
-            if not writeoff.line_ids:
-                raise UserError(_("No receivable lines to write off"))
+            writeoff._od19_gate("post", _("post this write-off"))
             if writeoff.evidence_count <= 0:
                 raise UserError(
-                    _("Evidence must be attached before posting the write-off")
+                    _(
+                        "Cannot post this write-off because no supporting "
+                        "evidence is attached. Attach at least one document "
+                        "(e.g. the court decision or debtor notice) to the "
+                        "write-off, then try again."
+                    )
                 )
             total = writeoff.total_amount
             if writeoff.currency_id.is_zero(total):
-                raise UserError(_("Write-off amount is zero; cannot post"))
+                raise UserError(
+                    _(
+                        "Cannot post this write-off because the total amount is "
+                        "zero. Check the selected receivable lines, then try "
+                        "again."
+                    )
+                )
             move = writeoff._od19_create_move(total)
             ar_lines = writeoff.line_ids.move_line_id
             writeoff._od19_reconcile(move, ar_lines)
@@ -198,7 +256,12 @@ class Od19DoubtfulDebtWriteoff(models.Model):
         for writeoff in self:
             if writeoff.state not in ("draft", "approved"):
                 raise UserError(
-                    _("Only documents that are not yet posted can be cancelled")
+                    _(
+                        "Cannot cancel this write-off because it is in the "
+                        "'%(state)s' state. Only draft or approved write-offs "
+                        "that are not yet posted can be cancelled.",
+                        state=writeoff._od19_state_label(),
+                    )
                 )
             writeoff.state = "cancelled"
         return True
@@ -207,7 +270,12 @@ class Od19DoubtfulDebtWriteoff(models.Model):
         for writeoff in self:
             if writeoff.state != "cancelled":
                 raise UserError(
-                    _("Only cancelled documents can be reset to draft")
+                    _(
+                        "Cannot reset this write-off to draft because it is in "
+                        "the '%(state)s' state. Only cancelled write-offs can be "
+                        "reset to draft.",
+                        state=writeoff._od19_state_label(),
+                    )
                 )
             writeoff.write(
                 {

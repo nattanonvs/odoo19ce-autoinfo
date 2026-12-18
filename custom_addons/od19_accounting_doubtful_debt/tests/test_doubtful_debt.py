@@ -353,3 +353,83 @@ class TestDoubtfulDebt(TransactionCase):
         ar_line.invalidate_recordset()
         self.assertTrue(ar_line.reconciled)
         self.assertAlmostEqual(ar_line.amount_residual, 0.0, 2)
+
+    # ------------------------------------------------------------------
+    # Actionable error messages (P5)
+    # ------------------------------------------------------------------
+    def test_provision_post_without_lines_is_actionable(self):
+        provision = self._make_provision()
+        with self.assertRaises(UserError) as ctx:
+            provision.action_post()
+        message = str(ctx.exception)
+        self.assertIn("Provision Lines", message)
+        self.assertIn("Go to", message)
+
+    def test_provision_compute_wrong_state_reports_state(self):
+        provision = self._make_provision()
+        provision.action_compute()
+        provision.action_post()
+        self.assertEqual(provision.state, "posted")
+        with self.assertRaises(UserError) as ctx:
+            provision.action_compute()
+        self.assertIn("Posted", str(ctx.exception))
+
+    def test_provision_post_zero_amount_is_actionable(self):
+        provision = self._make_provision()
+        self.env["od19.doubtful.debt.provision.line"].create(
+            {
+                "provision_id": provision.id,
+                "partner_id": self.partner.id,
+                "aging_line_id": self.bucket_current.id,
+                "balance": 100.0,
+                "provision_rate": 0.0,
+                "provision_amount": 0.0,
+            }
+        )
+        self.assertTrue(
+            provision.currency_id.is_zero(provision.total_provision_amount)
+        )
+        with self.assertRaises(UserError) as ctx:
+            provision.action_post()
+        self.assertIn("zero", str(ctx.exception))
+
+    def test_writeoff_approve_wrong_state_is_actionable(self):
+        writeoff = self._make_writeoff()
+        writeoff.action_approve()
+        with self.assertRaises(UserError) as ctx:
+            writeoff.action_approve()
+        self.assertIn("Approved", str(ctx.exception))
+
+    def test_writeoff_post_requires_evidence_is_actionable(self):
+        writeoff = self._make_writeoff()
+        writeoff.action_approve()
+        with self.assertRaises(UserError) as ctx:
+            writeoff.action_post()
+        message = str(ctx.exception).lower()
+        self.assertIn("evidence", message)
+        self.assertIn("attach", message)
+
+    def test_writeoff_cancel_posted_is_actionable(self):
+        writeoff = self._make_writeoff()
+        writeoff.action_approve()
+        self._attach_evidence(writeoff)
+        writeoff.invalidate_recordset(["evidence_count"])
+        writeoff.action_post()
+        self.assertEqual(writeoff.state, "posted")
+        with self.assertRaises(UserError) as ctx:
+            writeoff.action_cancel()
+        self.assertIn("Posted", str(ctx.exception))
+
+    def test_writeoff_wizard_no_lines_is_actionable(self):
+        wizard = self.env["od19.doubtful.debt.writeoff.wizard"].create(
+            {
+                "partner_id": self.partner.id,
+                "company_id": self.company.id,
+                "journal_id": self.journal.id,
+                "expense_account_id": self.expense_account.id,
+                "reason": "No lines selected",
+            }
+        )
+        with self.assertRaises(UserError) as ctx:
+            wizard.action_create_writeoff()
+        self.assertIn("receivable lines", str(ctx.exception))
