@@ -1,7 +1,7 @@
 # Copyright 2026 TRAE
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 LINK_MODELS = [
     ("res.partner", "คู่ค้า"),
@@ -34,6 +34,7 @@ class Od19InboxLinkWizard(models.TransientModel):
 
     def action_confirm(self):
         self.ensure_one()
+        self.inbox_id._od19_gate("link", _("link this document"))
         res_model = res_id = False
         if self.resource_ref:
             res_model, res_id = self.resource_ref._name, self.resource_ref.id
