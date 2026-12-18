@@ -3,7 +3,7 @@ from odoo.exceptions import UserError
 
 
 class SaleOrder(models.Model):
-    _inherit = "sale.order"
+    _inherit = ["sale.order", "od19.validation.mixin"]
 
     od19_billing_readiness_state = fields.Selection(
         [
@@ -55,15 +55,33 @@ class SaleOrder(models.Model):
             )
 
     def _create_invoices(self, grouped=False, final=False, date=None):
-        # Block invoice creation if billing evidence is not ready
+        # Block invoice creation if billing evidence is not ready (server-side
+        # gate: cannot be bypassed through import/RPC/API).
         for order in self:
-            if order.od19_billing_readiness_state not in ("ready", "billed"):
-                raise UserError(
-                    _(
-                        "Cannot create invoice for sale order '%s': "
-                        "billing evidence is not ready (state: %s). "
-                        "Please verify all required billing evidence."
-                    )
-                    % (order.display_name, order.od19_billing_readiness_state)
-                )
+            order._od19_check_billing_evidence_ready()
         return super()._create_invoices(grouped=grouped, final=final, date=date)
+
+    def _od19_check_billing_evidence_ready(self):
+        """Answer What / Where / What-to-do when invoicing is blocked.
+
+        What is wrong: the required billing evidence has not been verified.
+        Where: the Billing Evidence records linked to this order.
+        What to do: upload the supporting document and mark it verified.
+        """
+        self.ensure_one()
+        state = self.od19_billing_readiness_state
+        if state in ("ready", "billed"):
+            return
+        state_label = dict(
+            self._fields["od19_billing_readiness_state"].selection
+        ).get(state, state)
+        raise UserError(
+            _(
+                "Cannot create the invoice because the required billing "
+                "evidence is not verified (Billing Readiness: %(state)s). "
+                "Go to Billing Evidence \u203a the evidence linked to "
+                "'%(order)s', then upload the supporting document and mark it "
+                "as Verified and try again."
+            )
+            % {"state": state_label, "order": self.display_name}
+        )

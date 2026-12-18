@@ -1,8 +1,13 @@
 {
     "name": "OD19 Sales Billing Evidence",
     "author": "OD19",
-    "version": "19.0.1.1.0",
-    "depends": ["sale_management", "od19_sales_project_context", "od19_sales_contract_core"],
+    "version": "19.0.1.2.0",
+    "depends": [
+        "sale_management",
+        "od19_sales_project_context",
+        "od19_sales_contract_core",
+        "od19_validation",
+    ],
     "data": [
         "security/ir.model.access.csv",
         "views/billing_evidence_views.xml",
