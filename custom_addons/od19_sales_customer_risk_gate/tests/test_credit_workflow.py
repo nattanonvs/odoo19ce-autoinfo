@@ -70,6 +70,26 @@ class TestCreditWorkflow(CreditGateCommon):
         self.customer.with_user(self.reviewer).action_od19_set_blacklist()
         self.assertEqual(self.customer.od19_blacklist_status, "blacklisted")
 
+    def test_blacklist_reason_guard_is_actionable(self):
+        with self.assertRaisesRegex(UserError, "Go to") as cm:
+            self.customer.with_user(self.reviewer).action_od19_set_blacklist()
+        message = str(cm.exception)
+        self.assertIn("Blacklist Reason is missing.", message)
+        self.assertIn("Credit & Risk", message)
+
+    def test_review_note_guard_is_actionable(self):
+        self.customer.with_user(self.sales_user).action_od19_request_credit()
+        with self.assertRaisesRegex(UserError, "Go to") as cm:
+            self.customer.with_user(self.reviewer).action_od19_approve_credit()
+        message = str(cm.exception)
+        self.assertIn("Review Note is missing.", message)
+        self.assertIn("Credit & Risk", message)
+
+    def test_review_state_guard_is_actionable(self):
+        with self.assertRaisesRegex(UserError, "Pending Review") as cm:
+            self.customer.with_user(self.reviewer).action_od19_approve_credit()
+        self.assertIn("Go to", str(cm.exception))
+
     def test_child_contact_reads_commercial_partner_state(self):
         self.customer.od19_credit_review_note = "ok"
         self.customer.with_user(self.sales_user).action_od19_request_credit()
@@ -88,6 +108,7 @@ class TestCreditWorkflow(CreditGateCommon):
             "od19_credit_review_date",
             "od19_credit_limit_amount",
             "od19_credit_expiry_date",
+            "od19_credit_aging_hold_enabled",
         }
         self.assertEqual(
             self.env["res.partner"]._OD19_PROTECTED_FIELDS, protected_fields
