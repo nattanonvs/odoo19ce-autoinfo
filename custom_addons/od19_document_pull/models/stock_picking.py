@@ -21,6 +21,7 @@ class StockPicking(models.Model):
     od19_has_source = fields.Boolean(
         string="Has Source / มีเอกสารต้นทาง",
         compute="_compute_od19_source",
+        search="_search_od19_has_source",
         help="Set when the transfer is linked to a sale or purchase order.",
     )
     od19_source_document = fields.Char(
@@ -38,6 +39,33 @@ class StockPicking(models.Model):
             picking.od19_source_document = (
                 source.display_name if source else False
             )
+
+    def _search_od19_has_source(self, operator, value):
+        """Make the computed flag usable in search filters / report domains.
+
+        The ORM normalises ``("od19_has_source", "=", True)`` into the ``in``
+        operator before it reaches this method (``_operator_equal_as_in``), so
+        both the plain and the normalised operators are accepted.
+        """
+        if operator in ("=", "in"):
+            wants_source = True
+        elif operator in ("!=", "not in"):
+            wants_source = False
+        else:
+            raise UserError(
+                _("Unsupported operator for the source line filter.")
+            )
+        if wants_source:
+            return [
+                "|",
+                ("sale_id", "!=", False),
+                ("purchase_id", "!=", False),
+            ]
+        return [
+            "&",
+            ("sale_id", "=", False),
+            ("purchase_id", "=", False),
+        ]
 
     def write(self, vals):
         # Keep a linked transfer's label in sync with its real source: once a

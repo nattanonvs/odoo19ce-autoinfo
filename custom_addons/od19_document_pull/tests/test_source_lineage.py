@@ -9,7 +9,7 @@ fully editable. Layer 2 lets the warehouse attach such a transfer back to an
 order afterwards - the manual creation flow itself is never restricted.
 """
 
-from odoo import Command
+from odoo import Command, fields
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
@@ -162,7 +162,16 @@ class TestSourceLineage(AccountTestInvoicingCommon):
             }
         )
 
-    def _pull(self, document, picking):
+    def _validated_delivery(self, so, qty=None):
+        """Validate the delivery the confirmation of ``so`` created."""
+        picking = so.picking_ids
+        picking.move_ids.write(
+            {"quantity": qty or so.order_line.product_uom_qty, "picked": True}
+        )
+        picking.button_validate()
+        return picking
+
+    def _pull(self, document, source):
         wizard = self.env["od19.document.pull.wizard"].create(
             {
                 "res_model": "account.move",
@@ -170,8 +179,8 @@ class TestSourceLineage(AccountTestInvoicingCommon):
             }
         )
         wizard.source_ids.filtered(
-            lambda r: r.source_model == "stock.picking"
-            and r.source_id == picking.id
+            lambda r: r.source_model == source._name
+            and r.source_id == source.id
         ).selected = True
         wizard._onchange_source_ids()
         return wizard
@@ -310,3 +319,155 @@ class TestSourceLineage(AccountTestInvoicingCommon):
             invoice.invoice_line_ids.od19_source_picking_id, picking
         )
         self.assertAlmostEqual(invoice.invoice_line_ids.quantity, 3.0)
+
+    def _remove_source(self, document, source):
+        """Remove a source's lines through the real confirmation wizard."""
+        wizard = self.env["od19.document.pull.remove.wizard"].create(
+            {"res_model": "account.move", "res_id": document.id}
+        )
+        ref = "%s,%s" % (source._name, source.id)
+        wizard.source_ids.filtered(
+            lambda r: r.source_ref == ref
+        ).selected = True
+        wizard.action_select_source()
+        wizard.action_remove()
+        return wizard
+
+    # ------------------------------------------------------------------
+    # Layer 3 - dual reference in invoice_origin
+    # ------------------------------------------------------------------
+
+    def test_pull_from_sale_order_writes_both_numbers(self):
+        so = self._confirmed_so()
+        picking = self._validated_delivery(so)
+        invoice = self._draft_invoice()
+
+        self._pull(invoice, so).action_pull()
+
+        tokens = invoice._od19_pull_origin_tokens()
+        self.assertIn(so.name, tokens)
+        self.assertIn(picking.name, tokens)
+
+    def test_pull_from_picking_writes_both_numbers(self):
+        so = self._confirmed_so()
+        picking = self._validated_delivery(so)
+        invoice = self._draft_invoice()
+
+        self._pull(invoice, picking).action_pull()
+
+        tokens = invoice._od19_pull_origin_tokens()
+        self.assertIn(so.name, tokens)
+        self.assertIn(picking.name, tokens)
+
+    def test_origin_sync_keeps_user_value(self):
+        so = self._confirmed_so()
+        picking = self._validated_delivery(so)
+        invoice = self._draft_invoice()
+        invoice.invoice_origin = "MANUAL-REF"
+
+        self._pull(invoice, so).action_pull()
+
+        tokens = invoice._od19_pull_origin_tokens()
+        # The hand-typed label is kept as-is; the document numbers are only
+        # appended (design principle §5.5 - never overwrite the user).
+        self.assertEqual(tokens[0], "MANUAL-REF")
+        self.assertIn(so.name, tokens)
+        self.assertIn(picking.name, tokens)
+
+    def test_origin_sync_does_not_duplicate(self):
+        so = self._confirmed_so()
+        self._validated_delivery(so)
+        invoice = self._draft_invoice()
+        invoice.invoice_origin = so.name
+
+        self._pull(invoice, so).action_pull()
+
+        tokens = invoice._od19_pull_origin_tokens()
+        self.assertEqual(tokens.count(so.name), 1)
+
+    def test_remove_keeps_token_used_by_other_source(self):
+        so1 = self._confirmed_so()
+        delivery1 = self._validated_delivery(so1)
+        so2 = self._confirmed_so()
+        delivery2 = self._validated_delivery(so2)
+        invoice = self._draft_invoice()
+        self._pull(invoice, so1).action_pull()
+        self._pull(invoice, so2).action_pull()
+
+        self._remove_source(invoice, so1)
+
+        tokens = invoice._od19_pull_origin_tokens()
+        # The numbers only ever contributed by so1 are gone ...
+        self.assertNotIn(so1.name, tokens)
+        self.assertNotIn(delivery1.name, tokens)
+        # ... while so2's own lineage is untouched.
+        self.assertIn(so2.name, tokens)
+        self.assertIn(delivery2.name, tokens)
+
+    # ------------------------------------------------------------------
+    # Layer 4 - audit filters / over-billed flag
+    # ------------------------------------------------------------------
+
+    def test_search_has_source_domain(self):
+        so = self._confirmed_so()
+        linked = so.picking_ids
+        manual = self._manual_picking("outgoing")
+
+        with_source = self.env["stock.picking"].search(
+            [("od19_has_source", "=", True)]
+        )
+        without_source = self.env["stock.picking"].search(
+            [("od19_has_source", "=", False)]
+        )
+        self.assertIn(linked, with_source)
+        self.assertNotIn(linked, without_source)
+        self.assertIn(manual, without_source)
+        self.assertNotIn(manual, with_source)
+
+    def test_search_has_source_rejects_bad_operator(self):
+        # Our search method only supports equality semantics; anything else is
+        # refused rather than answered with a wrong domain.
+        with self.assertRaises(UserError):
+            self.env["stock.picking"]._search_od19_has_source("ilike", "x")
+        # Through the ORM a non-equality operator on a boolean field is
+        # rejected even earlier, while the domain is optimised at the BASIC
+        # level (``_optimize_boolean_in``), so it surfaces as a ValueError.
+        with self.assertRaises(ValueError):
+            self.env["stock.picking"].search(
+                [("od19_has_source", "ilike", "x")]
+            )
+
+    def test_over_billed_flag(self):
+        # Order worth 90 for one unit; bill two units on the same order line to
+        # reproduce a doubled amount (R3). The flag must then light up.
+        so = self._confirmed_so(qty=1.0)
+        self._validated_delivery(so)
+        invoice = self._draft_invoice()
+        self._pull(invoice, so).action_pull()
+        # Bill two units at the order price. Writing ``quantity`` alone makes
+        # Odoo recompute ``price_unit`` from the product's own price list, so
+        # the order price is written back explicitly to keep the doubled amount
+        # honest (the same pattern the neighbouring accounting tests use).
+        invoice.invoice_line_ids.write({"quantity": 2.0, "price_unit": 90.0})
+        self.assertIn(so.order_line, invoice.invoice_line_ids.sale_line_ids)
+        # The Thai tax module (l10n_th_account_tax) needs the tax-invoice
+        # number/date before a document can be posted.
+        if invoice.tax_invoice_ids:
+            invoice.tax_invoice_ids.write(
+                {
+                    "tax_invoice_number": "TEST-TINV-001",
+                    "tax_invoice_date": fields.Date.today(),
+                }
+            )
+        invoice.action_post()
+
+        summary = self.env["od19.ar.ap.billing.summary"].search(
+            [("order_id", "=", so.id), ("document_type", "=", "sale")]
+        )
+        self.assertEqual(len(summary), 1)
+        self.assertGreater(summary.amount_invoiced, summary.amount_total)
+        self.assertTrue(summary.od19_over_billed)
+        over_billed = self.env["od19.ar.ap.billing.summary"].search(
+            [("od19_over_billed", "=", True)]
+        )
+        self.assertIn(summary, over_billed)

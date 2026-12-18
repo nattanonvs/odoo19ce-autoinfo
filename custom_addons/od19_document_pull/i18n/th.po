@@ -515,3 +515,103 @@ msgstr "กรุณาเลือกเอกสารต้นทางเพ
 #. module: od19_document_pull
 msgid "Sequence"
 msgstr "ลำดับ"
+
+# ------------------------------------------------------------------
+# Source-lineage audit (layer 3 + 4)
+# ------------------------------------------------------------------
+
+#. module: od19_document_pull
+#: model:ir.model.fields,field_description:od19_document_pull.field_od19_ar_ap_billing_summary__od19_over_billed
+#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_ar_ap_billing_summary_search_od19
+msgid "Over-billed / เบิ้ลยอด"
+msgstr "เบิ้ลยอด"
+
+#. module: od19_document_pull
+#: model:ir.model.fields,help:od19_document_pull.field_od19_ar_ap_billing_summary__od19_over_billed
+msgid "Set when more was invoiced than the order is worth - a symptom of the same line having been billed twice."
+msgstr "ตั้งค่าเมื่อมียอดวางบิลมากกว่ามูลค่าใบสั่ง ซึ่งเป็นอาการของรายการเดียวกันที่ถูกออกบิลซ้ำ"
+
+#. module: od19_document_pull
+#. odoo-python
+#: code:addons/od19_document_pull/models/od19_ar_ap_billing_summary.py:0
+msgid "Unsupported operator for the over-billed filter."
+msgstr "ตัวดำเนินการไม่รองรับสำหรับตัวกรองเบิ้ลยอด"
+
+#. module: od19_document_pull
+#. odoo-python
+#: code:addons/od19_document_pull/models/stock_picking.py:0
+msgid "Unsupported operator for the source line filter."
+msgstr "ตัวดำเนินการไม่รองรับสำหรับตัวกรองต้นทาง"
+
+#. module: od19_document_pull
+#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_picking_search_od19_source
+msgid "No Source Lineage / ไร้ต้นทาง"
+msgstr "ไร้ต้นทาง"
+
+#. module: od19_document_pull
+#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_picking_search_od19_source
+msgid "Receipts / deliveries that were never linked to a sale or purchase order."
+msgstr "ใบรับ/ใบส่งที่ยังไม่เคยผูกกับใบสั่งขายหรือใบสั่งซื้อ"
+
+#. module: od19_document_pull
+#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_move_search_od19_source
+msgid "No Source Document / ไร้เอกสารต้นทาง"
+msgstr "ไร้เอกสารต้นทาง"
+
+#. module: od19_document_pull
+#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_move_search_od19_source
+msgid "Invoices / bills that carry no source-document label - the accountant may still need to pull the source lines."
+msgstr "ใบแจ้งหนี้/ใบวางบิลที่ไม่มีข้อความเอกสารต้นทาง ฝ่ายบัญชีอาจต้องดึงรายการต้นทางเพิ่ม"
+
+#. module: od19_document_pull
+#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_ar_ap_billing_summary_search_od19
+msgid "More was invoiced than the order is worth - the same line may have been billed twice."
+msgstr "มียอดวางบิลมากกว่ามูลค่าใบสั่ง รายการเดียวกันอาจถูกออกบิลซ้ำ"
+
+#. module: od19_document_pull
+#: model:ir.actions.act_window,name:od19_document_pull.action_od19_move_no_source
+#: model:ir.ui.menu,name:od19_document_pull.menu_od19_move_no_source
+msgid "Invoices without Source Document"
+msgstr "ใบแจ้งหนี้ที่ไม่มีเอกสารต้นทาง"
+
+#. module: od19_document_pull
+#: model_terms:ir.actions.act_window,help:od19_document_pull.action_od19_move_no_source
+msgid "Every invoice / bill carries a source document."
+msgstr "ทุกใบแจ้งหนี้/ใบวางบิลมีเอกสารต้นทาง"
+
+#. module: od19_document_pull
+#: model:ir.actions.act_window,name:od19_document_pull.action_od19_picking_no_source
+#: model:ir.ui.menu,name:od19_document_pull.menu_od19_picking_no_source
+msgid "Transfers without Source Lineage"
+msgstr "ใบรับ-ส่งที่ไม่มีต้นทาง"
+
+#. module: od19_document_pull
+#: model_terms:ir.actions.act_window,help:od19_document_pull.action_od19_picking_no_source
+msgid "Every receipt / delivery is linked to its source document."
+msgstr "ทุกใบรับ/ใบส่งผูกกับเอกสารต้นทางแล้ว"
+
+#. module: od19_document_pull
+#: model:ir.actions.act_window,name:od19_document_pull.action_od19_over_billed
+#: model:ir.ui.menu,name:od19_document_pull.menu_od19_over_billed
+msgid "Over-billed Documents"
+msgstr "เอกสารที่เบิ้ลยอด"
+
+#. module: od19_document_pull
+#: model_terms:ir.actions.act_window,help:od19_document_pull.action_od19_over_billed
+msgid "No document is billed above its order value."
+msgstr "ไม่มีเอกสารใดวางบิลเกินมูลค่าใบสั่ง"
+
+#. module: od19_document_pull
+#: model:ir.ui.menu,name:od19_document_pull.menu_od19_lineage_audit
+msgid "Source Lineage Audit / ตรวจสายสัมพันธ์ต้นทาง"
+msgstr "ตรวจสายสัมพันธ์ต้นทาง"
+
+#. module: od19_document_pull
+#: model:ir.ui.menu,name:od19_document_pull.menu_od19_move_no_source
+msgid "Invoices without Source"
+msgstr "ใบแจ้งหนี้ที่ไม่มีต้นทาง"
+
+#. module: od19_document_pull
+#: model:ir.ui.menu,name:od19_document_pull.menu_od19_picking_no_source
+msgid "Transfers without Source"
+msgstr "ใบรับ-ส่งที่ไม่มีต้นทาง"
