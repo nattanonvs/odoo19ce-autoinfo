@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"PO-Revision-Date: 2026-12-18 00:00+0000\n"
 "Last-Translator: The Auto-Info Co., Ltd.\n"
 "Language-Team: Thai\n"
 "Language: th\n"
@@ -24,6 +24,55 @@ msgstr "ยังไม่มีไฟล์แบบฟอร์มต้นแ
 #: code:addons/od19_claim_document/models/od19_claim_request.py:0
 msgid "No form has been selected for this request"
 msgstr "ยังไม่ได้ระบุแบบฟอร์มสำหรับเรื่องนี้"
+
+#. module: od19_claim_document
+#: code:addons/od19_claim_document/models/od19_claim_request.py:0
+msgid "submit this claim"
+msgstr "ยื่นเรื่องเรียกร้องนี้"
+
+#. module: od19_claim_document
+#: code:addons/od19_claim_document/models/od19_claim_request.py:0
+msgid "select the counterparty / related person"
+msgstr "เลือกคู่ค้า/ผู้เกี่ยวข้อง"
+
+#. module: od19_claim_document
+#: code:addons/od19_claim_document/models/od19_claim_request.py:0
+msgid "describe the claim or request"
+msgstr "อธิบายรายละเอียดของเรื่องเรียกร้อง/คำขอ"
+
+#. module: od19_claim_document
+#: code:addons/od19_claim_document/models/od19_claim_request.py:0
+#, python-format
+msgid "Cannot submit this claim because it is in '%(state)s' status. Only draft claims can be submitted."
+msgstr "ไม่สามารถยื่นเรื่องเรียกร้องนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะเรื่องที่เป็นฉบับร่างเท่านั้นที่ยื่นได้"
+
+#. module: od19_claim_document
+#: code:addons/od19_claim_document/models/od19_claim_request.py:0
+#, python-format
+msgid "Cannot approve this claim because it is in '%(state)s' status. Only submitted claims can be approved."
+msgstr "ไม่สามารถอนุมัติเรื่องเรียกร้องนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะเรื่องที่ยื่นแล้วเท่านั้นที่อนุมัติได้"
+
+#. module: od19_claim_document
+#: code:addons/od19_claim_document/models/od19_claim_request.py:0
+#, python-format
+msgid "Cannot close this claim because it is in '%(state)s' status. Only submitted or approved claims can be closed."
+msgstr "ไม่สามารถปิดเรื่องเรียกร้องนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะเรื่องที่ยื่นแล้วหรืออนุมัติแล้วเท่านั้นที่ปิดได้"
+
+#. module: od19_claim_document
+#: code:addons/od19_claim_document/models/od19_claim_request.py:0
+#, python-format
+msgid "Cannot cancel this claim because it is in '%(state)s' status. Closed or cancelled claims cannot be cancelled."
+msgstr "ไม่สามารถยกเลิกเรื่องเรียกร้องนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เรื่องที่ปิดแล้วหรือยกเลิกแล้วไม่สามารถยกเลิกได้"
+
+#. module: od19_claim_document
+#: code:addons/od19_claim_document/models/od19_claim_request.py:0
+msgid "Cannot reset this claim to draft because it is already in 'draft' status."
+msgstr "ไม่สามารถกลับเป็นฉบับร่างได้ เนื่องจากเรื่องนี้อยู่ในสถานะ 'ฉบับร่าง' อยู่แล้ว"
+
+#. module: od19_claim_document
+#: code:addons/od19_claim_document/models/od19_claim_request.py:0
+msgid "Cannot print this claim because no form has been selected. Go to Claim File, then select a form in the 'Form' field, then press Print Form again."
+msgstr "ไม่สามารถพิมพ์เรื่องเรียกร้องนี้ได้ เนื่องจากยังไม่ได้เลือกแบบฟอร์ม กรุณาไปที่แฟ้มเรื่องเรียกร้อง แล้วเลือกแบบฟอร์มในช่อง 'แบบฟอร์ม' จากนั้นกดพิมพ์แบบฟอร์มอีกครั้ง"
 
 #. module: od19_claim_document
 #: code:addons/od19_claim_document/views/od19_claim_request_views.xml:0
