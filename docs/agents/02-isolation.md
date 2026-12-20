@@ -13,9 +13,9 @@
 
 | การใช้งาน | ค่า | หมายเหตุ |
 |---|---|---|
-| Odoo dev/prod (แชร์) | `8070` | **ห้าม agent รัน/ปิด** ต้องขออนุมัติ — **ยกเว้น** deploy+restart ใน S1 (ดู [04-delivery.md §2](04-delivery.md)) |
+| Odoo dev/prod (แชร์) | `8070` | **restart ได้เอง ไม่จำกัดจำนวนครั้ง** (verify online / กู้คืนให้ได้เสมอ) — ดู [01-capabilities.md §4](01-capabilities.md) |
 | Test ต่อ agent | `8081`–`8099` | ผูกกับ AGENT_ID ห้ามซ้ำกัน |
-| DB หลัก (แชร์) | `odoo19_pdev`, `odoo19_puat`, `odoo19_hist` | ต้องถือ lease ถ้าเขียน (`odoo19_hist` ติดตั้งพร้อม S2 — ดู [04-delivery.md §3](04-delivery.md)) |
+| DB หลัก (แชร์) | `odoo19_pdev`, `odoo19_hist` | ต้องถือ lease ถ้าเขียน · **S1 ติดตั้ง/อัปเดตทั้งคู่พร้อมกันทันที** — ดู [04-delivery.md §2](04-delivery.md) |
 | DB ทดสอบส่วนตัว | `odoo19_t_<AGENT_ID>` | สร้างจาก template ของตัวเอง |
 
 ## 3. Worktree & Branch Naming (การสร้าง worktree/branch)
@@ -64,3 +64,17 @@
 - การติดตั้ง (`-i`) / อัปเดต (`-u`) โมดูล ต้องถือ lease `db:<ชื่อ>` ก่อนเสมอ
 - ห้ามรัน Odoo สองตัวบน DB เดียวกันโดยใช้ filestore ต่างกัน (ทำให้ asset bundle พัง 404 / จอขาว)
 - เตรียม DB จาก template: `CREATE DATABASE odoo19_t_<AGENT_ID> WITH TEMPLATE <template> OWNER <owner>` + copy `data_dir/filestore/<db>`
+
+## 7. Cross-platform scripts (สคริปต์ข้ามแพลตฟอร์ม)
+
+สคริปต์ที่ใช้งานจริงในโปรเจกต์ (STEP-*, `run-tests.ps1`, `agent-lock.ps1`, health scripts) ต้อง **รันได้ทั้ง Windows และ Ubuntu** ด้วย PowerShell 7 (`pwsh`):
+
+- **ตรวจ OS ก่อนเลือกคำสั่งเสมอ** — ห้าม hard-code คำสั่ง/พาธเฉพาะ Windows (`Get-Service`, `Get-NetTCPConnection`, `netstat -ano`, `Stop-Process`, `Get-CimInstance`, `venv19\Scripts\python.exe`)
+- ใช้ตัวช่วยกลาง **`od19-platform.ps1`** (dot-source) ที่ expose ฟังก์ชันกลาง เช่น
+  `Get-Od19Platform`, `Test-Od19Port`, `Stop-Od19PortHolders`, `Get-Od19OdooProcesses`, `Stop-Od19OdooProcesses`,
+  `Get-Od19PostgresService`, `Stop-Od19Postgres`, `Start-Od19Postgres`, `Get-Od19Python`, `Invoke-Od19ServiceAction`
+- ตัวช่วยเลือกคำสั่งตาม OS เอง:
+  - **Windows**: `Get-NetTCPConnection` / `netstat -ano`, `Stop-Process`, `Get-Service` / `Stop-Service`, `venv19\Scripts\python.exe`
+  - **Ubuntu**: `ss -ltnp` / `lsof -i`, `kill`, `systemctl` / `pg_ctlcluster` / `pg_ctl`, `venv19/bin/python`
+- สคริปต์ `.ps1` ฝั่ง Windows เก็บเป็น UTF-8 **with BOM**; ฝั่ง Linux ใช้ UTF-8 (ไม่มี BOM)
+- ค่าที่ขึ้นกับเครื่อง (ชื่อ service, พาธ, port) ให้อ่านจาก `odoo.conf` หรือ environment แทนการฝังค่าในสคริปต์
