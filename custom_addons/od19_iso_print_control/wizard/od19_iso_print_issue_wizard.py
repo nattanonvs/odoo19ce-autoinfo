@@ -46,7 +46,11 @@ class Od19IsoPrintIssueWizard(models.TransientModel):
     def action_apply(self):
         self.ensure_one()
         if not self.copy_ids:
-            raise UserError(_("Please select at least 1 copy"))
+            raise UserError(_(
+                "Cannot apply this action because no copy is selected. Go to "
+                "Issue Copies \u203a Copy, then select at least one copy and "
+                "try again."
+            ))
         if self.action_type == ACTION_ISSUE:
             return self._apply_issue()
         if self.action_type == ACTION_RETURN:
@@ -77,7 +81,11 @@ class Od19IsoPrintIssueWizard(models.TransientModel):
     def _apply_change(self):
         issued = self.copy_ids.filtered(lambda c: c.state == "issued")
         if not issued:
-            raise UserError(_("Only issued copies can be replaced"))
+            raise UserError(_(
+                "Cannot replace these copies because none of them are issued. "
+                "Go to Copy \u203a Status, then select only copies that are "
+                "issued and try again."
+            ))
         for copy in issued:
             copy.write({"state": "replaced", "reason": self.reason})
             copy.message_post(
