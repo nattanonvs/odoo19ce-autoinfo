@@ -26,7 +26,7 @@
 1. ต้องสร้าง DB ทดสอบจาก template ที่มี `helpdesk_mgmt`, `od19_helpdesk_extension`, `base_tier_validation`, `od19_notification_multi_channel`, `od19_security_roles` ติดตั้งแล้ว
 2. รัน Odoo ด้วย `--data-dir` แยกเฉพาะของ worktree นี้ (`C:\odoo-dev\od19_internal_issue\data`) เพื่อเลี่ยงปัญหาเขียนไฟล์ทับกับ instance ที่แชร์ (พอร์ต 8070)
 3. `dbfilter` ต้องเจาะจงฐานข้อมูลเดียว (`^odoo19_t_internal_issue$`) เพื่อให้ Odoo auto-select DB
-4. **ห้ามรัน Odoo บนพอร์ต 8070 หรือ DB `odoo19_pdev`/`odoo19_puat`** ในขั้นเทสต์ (ดู AGENTS.md §0, §6)
+4. **ห้ามรัน Odoo บนพอร์ต 8070 หรือ DB `odoo19_pdev`/`odoo19_hist`** ในขั้นเทสต์ (ดู AGENTS.md §0, §6)
 
 ---
 

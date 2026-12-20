@@ -95,5 +95,5 @@
 4. ✅ PHASE 3 — Purchase Integration (§AC–§AD) + เทสต์ (0 failed)
 5. ✅ PHASE 4 — Cost & Analytics (§V/§W/§AK) + เทสต์ (0 failed)
 6. ✅ S1 delivery — `-u odoo19_pdev` + deploy release + restart 8070 + commit `127c5a200d8`
-7. ⏳ S2 (+24 ชม.) — ติดตั้ง `odoo19_puat` + `odoo19_hist` + push
+7. ⏳ S2 (+24 ชม.) — ติดตั้ง `odoo19_hist` + push
 8. ⏳ S3 (+24 ชม.) — อัปเดต PR #86 แล้วรออนุมัติ merge
