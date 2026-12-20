@@ -196,8 +196,23 @@ class TestClearingWizards(AccountTestInvoicingCommon):
 
         wizard = self._vat_wizard(settlement_account_id=False)
         wizard.action_load()
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as error:
             wizard.action_clear()
+        message = str(error.exception)
+        self.assertIn("Cannot clear the VAT balance", message)
+        self.assertIn("Go to", message)
+
+    def test_vat_requires_refund_account(self):
+        self._make_move(self.vat_output, credit=100.0)
+        self._make_move(self.vat_input, debit=107.0)
+
+        wizard = self._vat_wizard(refund_account_id=False)
+        wizard.action_load()
+        with self.assertRaises(UserError) as error:
+            wizard.action_clear()
+        message = str(error.exception)
+        self.assertIn("Cannot clear the VAT balance", message)
+        self.assertIn("Go to", message)
 
     # ------------------------------------------------------------------
     # WHT Clearing
@@ -236,8 +251,11 @@ class TestClearingWizards(AccountTestInvoicingCommon):
 
         wizard = self._wht_wizard(settlement_account_id=False)
         wizard.action_load()
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as error:
             wizard.action_clear()
+        message = str(error.exception)
+        self.assertIn("Cannot clear the WHT balance", message)
+        self.assertIn("Go to", message)
 
     # ------------------------------------------------------------------
     # Suspense / Intercompany Clearing
