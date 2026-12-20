@@ -1,7 +1,7 @@
 {
     "name": "OD19 Accounting - Doubtful Debt (หนี้สงสัยจะสูญ)",
     "author": "OD19",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "category": "Accounting/Accounting",
     "summary": "ตั้งค่าเผื่อหนี้สงสัยจะสูญตามช่วง aging, ตัดหนี้สูญ "
     "พร้อมหลักฐาน/สายอนุมัติ และรายงานลูกหนี้คงค้าง/ตัดจำหน่าย",

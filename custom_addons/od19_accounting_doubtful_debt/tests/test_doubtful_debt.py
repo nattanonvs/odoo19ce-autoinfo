@@ -433,3 +433,84 @@ class TestDoubtfulDebt(TransactionCase):
         with self.assertRaises(UserError) as ctx:
             wizard.action_create_writeoff()
         self.assertIn("receivable lines", str(ctx.exception))
+
+    # ------------------------------------------------------------------
+    # Aging bucket / write-off constraint messages (P5)
+    # ------------------------------------------------------------------
+    def test_aging_bucket_negative_from_days_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.doubtful.debt.aging.line"].create(
+                {
+                    "name": "Negative from",
+                    "from_days": -1,
+                    "to_days": 0,
+                    "provision_rate": 0.0,
+                    "company_id": self.company.id,
+                }
+            )
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this aging bucket", message)
+        self.assertIn("From Days", message)
+        self.assertIn("try again", message)
+
+    def test_aging_bucket_to_days_less_than_from_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.doubtful.debt.aging.line"].create(
+                {
+                    "name": "Bad range",
+                    "from_days": 100,
+                    "to_days": 10,
+                    "provision_rate": 5.0,
+                    "company_id": self.company.id,
+                }
+            )
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this aging bucket", message)
+        self.assertIn("To Days", message)
+        self.assertIn("From Days", message)
+        self.assertIn("try again", message)
+
+    def test_aging_bucket_rate_out_of_range_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.doubtful.debt.aging.line"].create(
+                {
+                    "name": "Bad rate",
+                    "from_days": 0,
+                    "to_days": 10,
+                    "provision_rate": 150.0,
+                    "company_id": self.company.id,
+                }
+            )
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this aging bucket", message)
+        self.assertIn("Provision Rate", message)
+        self.assertIn("try again", message)
+
+    def test_writeoff_line_wrong_partner_is_actionable(self):
+        other = self.env["res.partner"].create(
+            {"name": "Other Debtor TEST", "is_company": True}
+        )
+        ar_line = self._receivable_line(self.invoice_old)
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.doubtful.debt.writeoff"].create(
+                {
+                    "date": fields.Date.context_today(self),
+                    "company_id": self.company.id,
+                    "journal_id": self.journal.id,
+                    "expense_account_id": self.expense_account.id,
+                    "partner_id": other.id,
+                    "reason": "wrong partner",
+                    "line_ids": [
+                        Command.create(
+                            {
+                                "move_line_id": ar_line.id,
+                                "amount": ar_line.amount_residual,
+                            }
+                        )
+                    ],
+                }
+            )
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this write-off", message)
+        self.assertIn("partner", message)
+        self.assertIn("try again", message)

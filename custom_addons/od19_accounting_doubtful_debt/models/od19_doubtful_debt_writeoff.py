@@ -104,10 +104,14 @@ class Od19DoubtfulDebtWriteoff(models.Model):
                 lambda line: line.move_line_id.partner_id != writeoff.partner_id
             )
             if wrong:
-                raise ValidationError(
-                    _("Write-off lines must belong to the receivable of %s only")
-                    % writeoff.partner_id.display_name
-                )
+                raise ValidationError(_(
+                    "Cannot save this write-off because some Written-off "
+                    "Receivables belong to a partner other than "
+                    "'%(partner)s'. Go to Written-off Receivables \u203a "
+                    "Receivable Line, then remove the lines that belong to "
+                    "another partner and try again.",
+                    partner=writeoff.partner_id.display_name,
+                ))
 
     # ------------------------------------------------------------------
     # Validation gate (P5)
