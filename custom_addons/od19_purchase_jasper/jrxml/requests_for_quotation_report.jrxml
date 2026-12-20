@@ -353,6 +353,9 @@ order by po.id, po_line.sequence, po_line.id]]>
 	<field name="approved_status" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="approved_status"/>
 	</field>
+	<variable name="line_seq" class="java.lang.Integer" resetType="Group" resetGroup="PONo" calculation="Count">
+		<variableExpression><![CDATA[$F{display_type} == null ? Integer.valueOf(1) : null]]></variableExpression>
+	</variable>
 	<group name="PONo" isStartNewPage="true" isResetPageNumber="true" isReprintHeaderOnEachPage="true" footerPosition="StackAtBottom" keepTogether="true">
 		<groupExpression><![CDATA[$F{po_number}]]></groupExpression>
 		<groupHeader>
@@ -511,7 +514,7 @@ IF($F{company_name_en}==null,"",$F{company_name_en})
 + IF($F{partner_fax}==null, "", ("  Fax : " + $F{partner_fax}))
 + IF($F{partner_email}==null, "", ("\nEmail : " + $F{partner_email}))
 + "\nContact : " + IF($F{partner_contact}==null, "", $F{partner_contact})
-+ "\nTel : " + IF($F{partner_contact_phone}==null, "", $F{partner_contact_phone})))]]></textFieldExpression>
++ "\nTel : " + IF($F{partner_contact_phone}==null, "", $F{partner_contact_phone}))]]></textFieldExpression>
 						</textField>
 					</frame>
 					<frame>
@@ -1381,7 +1384,7 @@ IF($F{company_name_en}==null,"",$F{company_name_en})
 					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="TH Sarabun New" size="12"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{seq}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$V{line_seq}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" pattern="#,##0.00" isBlankWhenNull="true">
 					<reportElement key="" x="480" y="1" width="75" height="20" uuid="325da069-1064-4537-b7b5-68a64b637ddf">
