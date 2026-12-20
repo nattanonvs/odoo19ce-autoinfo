@@ -19,7 +19,7 @@ class Od19ArApBillingSummary(models.Model):
     _inherit = "od19.ar.ap.billing.summary"
 
     od19_over_billed = fields.Boolean(
-        string="Over-billed / เบิ้ลยอด",
+        string="Over-billed",
         compute="_compute_od19_over_billed",
         search="_search_od19_over_billed",
         help="Set when more was invoiced than the order is worth - a symptom "

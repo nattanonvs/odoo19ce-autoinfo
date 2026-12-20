@@ -523,7 +523,7 @@ msgstr "ลำดับ"
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_ar_ap_billing_summary__od19_over_billed
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_ar_ap_billing_summary_search_od19
-msgid "Over-billed / เบิ้ลยอด"
+msgid "Over-billed"
 msgstr "เบิ้ลยอด"
 
 #. module: od19_document_pull
@@ -545,22 +545,22 @@ msgstr "ตัวดำเนินการไม่รองรับสำห
 
 #. module: od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_picking_search_od19_source
-msgid "No Source Lineage / ไร้ต้นทาง"
+msgid "No Source Lineage"
 msgstr "ไร้ต้นทาง"
 
 #. module: od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_picking_search_od19_source
-msgid "Receipts / deliveries that were never linked to a sale or purchase order."
+msgid "Receipts and deliveries that were never linked to a sale or purchase order."
 msgstr "ใบรับ/ใบส่งที่ยังไม่เคยผูกกับใบสั่งขายหรือใบสั่งซื้อ"
 
 #. module: od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_move_search_od19_source
-msgid "No Source Document / ไร้เอกสารต้นทาง"
+msgid "No Source Document"
 msgstr "ไร้เอกสารต้นทาง"
 
 #. module: od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_move_search_od19_source
-msgid "Invoices / bills that carry no source-document label - the accountant may still need to pull the source lines."
+msgid "Invoices and bills that carry no source-document label - the accountant may still need to pull the source lines."
 msgstr "ใบแจ้งหนี้/ใบวางบิลที่ไม่มีข้อความเอกสารต้นทาง ฝ่ายบัญชีอาจต้องดึงรายการต้นทางเพิ่ม"
 
 #. module: od19_document_pull
@@ -603,7 +603,7 @@ msgstr "ไม่มีเอกสารใดวางบิลเกินม
 
 #. module: od19_document_pull
 #: model:ir.ui.menu,name:od19_document_pull.menu_od19_lineage_audit
-msgid "Source Lineage Audit / ตรวจสายสัมพันธ์ต้นทาง"
+msgid "Source Lineage Audit"
 msgstr "ตรวจสายสัมพันธ์ต้นทาง"
 
 #. module: od19_document_pull

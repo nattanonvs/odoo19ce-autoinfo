@@ -16,9 +16,9 @@
             <xpath expr="//filter[@name='backorder']" position="after">
                 <separator/>
                 <filter name="od19_no_source"
-                        string="No Source Lineage / ไร้ต้นทาง"
+                        string="No Source Lineage"
                         domain="[('od19_has_source', '=', False), ('state', '=', 'done'), ('picking_type_code', 'in', ('incoming', 'outgoing'))]"
-                        help="Receipts / deliveries that were never linked to a sale or purchase order."/>
+                        help="Receipts and deliveries that were never linked to a sale or purchase order."/>
             </xpath>
         </field>
     </record>
@@ -32,9 +32,9 @@
             <xpath expr="//filter[@name='late']" position="after">
                 <separator/>
                 <filter name="od19_no_origin"
-                        string="No Source Document / ไร้เอกสารต้นทาง"
+                        string="No Source Document"
                         domain="[('invoice_origin', '=', False), ('move_type', 'in', ('out_invoice', 'in_invoice'))]"
-                        help="Invoices / bills that carry no source-document label - the accountant may still need to pull the source lines."/>
+                        help="Invoices and bills that carry no source-document label - the accountant may still need to pull the source lines."/>
             </xpath>
         </field>
     </record>
@@ -47,7 +47,7 @@
         <field name="arch" type="xml">
             <xpath expr="//filter[@name='filter_settled']" position="after">
                 <filter name="od19_over_billed"
-                        string="Over-billed / เบิ้ลยอด"
+                        string="Over-billed"
                         domain="[('od19_over_billed', '=', True)]"
                         help="More was invoiced than the order is worth - the same line may have been billed twice."/>
             </xpath>
@@ -98,7 +98,7 @@
     <!-- ===================== Menus ===================== -->
 
     <menuitem id="menu_od19_lineage_audit"
-              name="Source Lineage Audit / ตรวจสายสัมพันธ์ต้นทาง"
+              name="Source Lineage Audit"
               parent="account.menu_finance_reports"
               groups="account.group_account_user,account.group_account_manager"
               sequence="9"/>
