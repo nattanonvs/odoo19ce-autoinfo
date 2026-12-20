@@ -67,6 +67,9 @@ $ExitOk   = 0
 $ExitBusy = 3
 $ExitDeny = 4
 
+# โหลดคลังฟังก์ชันข้ามแพลตฟอร์ม (Windows + Ubuntu/Linux) — ตรวจ OS เองแล้วเลือกคำสั่งที่เข้ากันได้
+. (Join-Path $Root 'od19-platform.ps1')
+
 function Resolve-LockDir {
     # ทะเบียน lease ต้องใช้ร่วมกัน "ทุก worktree" ของ repo เดียวกัน
     # จึงเก็บที่ <main-repo-root>/.agent-locks
@@ -118,10 +121,18 @@ function Test-LeaseExpired {
 
 function Resolve-OwnerPid {
     if ($OwnerPid -gt 0) { return $OwnerPid }
-    try {
-        $me = Get-CimInstance -ClassName Win32_Process -Filter ("ProcessId={0}" -f $PID) -ErrorAction Stop
-        if ($me -and $me.ParentProcessId) { return [int]$me.ParentProcessId }
-    } catch { }
+    # Windows: ใช้ Win32_Process · Ubuntu/Linux: อ่าน PPID จาก /proc
+    if ((Get-Od19Platform) -eq 'Windows') {
+        try {
+            $me = Get-CimInstance -ClassName Win32_Process -Filter ("ProcessId={0}" -f $PID) -ErrorAction Stop
+            if ($me -and $me.ParentProcessId) { return [int]$me.ParentProcessId }
+        } catch { }
+    } else {
+        try {
+            $ppid = (& ps -o ppid= -p $PID 2>$null)
+            if ($ppid) { return [int]([string]$ppid).Trim() }
+        } catch { }
+    }
     return $PID
 }
 

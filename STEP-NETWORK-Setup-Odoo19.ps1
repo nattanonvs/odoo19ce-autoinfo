@@ -15,51 +15,74 @@
 
 $ErrorActionPreference = "Stop"
 
+# โหลดคลังฟังก์ชันข้ามแพลตฟอร์ม — ตรวจ OS เองแล้วเลือกคำสั่งที่เข้ากันได้
+. (Join-Path $PSScriptRoot "od19-platform.ps1")
+$Platform = Get-Od19Platform
+
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host "  Odoo 19 Network Access Setup" -ForegroundColor Cyan
+Write-Host "  Platform: $Platform" -ForegroundColor Cyan
 Write-Host "  Domain: pdev-erp.auto-info.com" -ForegroundColor Cyan
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host ""
 
-# --- Check Administrator privileges ---
-$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-if (-not $isAdmin) {
-    Write-Host "[ERROR] Please run this script as Administrator!" -ForegroundColor Red
-    Write-Host "        Right-click PowerShell -> Run as Administrator" -ForegroundColor Yellow
+# --- Check privileges (Administrator บน Windows · root บน Ubuntu/Linux) ---
+if (-not (Test-Od19Administrator)) {
+    if ($Platform -eq 'Windows') {
+        Write-Host "[ERROR] Please run this script as Administrator!" -ForegroundColor Red
+        Write-Host "        Right-click PowerShell -> Run as Administrator" -ForegroundColor Yellow
+    } else {
+        Write-Host "[ERROR] กรุณารันด้วย sudo / root" -ForegroundColor Red
+        Write-Host "        sudo pwsh -File ./STEP-NETWORK-Setup-Odoo19.ps1" -ForegroundColor Yellow
+    }
     exit 1
 }
-Write-Host "[OK] Running as Administrator" -ForegroundColor Green
+Write-Host "[OK] Running with elevated privileges" -ForegroundColor Green
 Write-Host ""
 
-# --- 1. Open Firewall Port 80 (HTTP) ---
-Write-Host "[1/3] Configuring Windows Firewall (Port 80)..." -ForegroundColor Yellow
+# --- 1. Open HTTP Port 80 --- (Windows: Windows Firewall · Ubuntu/Linux: ufw/firewalld)
+Write-Host "[1/3] Configuring firewall (Port 80)..." -ForegroundColor Yellow
 
-# Remove old rule if exists
-$existingRule = Get-NetFirewallRule -DisplayName "Odoo19-Nginx-HTTP-80" -ErrorAction SilentlyContinue
-if ($existingRule) {
-    Remove-NetFirewallRule -DisplayName "Odoo19-Nginx-HTTP-80" -ErrorAction SilentlyContinue
-    Write-Host "      Removed old rule" -ForegroundColor Gray
+if ($Platform -eq 'Windows') {
+    # Remove old rule if exists
+    $existingRule = Get-NetFirewallRule -DisplayName "Odoo19-Nginx-HTTP-80" -ErrorAction SilentlyContinue
+    if ($existingRule) {
+        Remove-NetFirewallRule -DisplayName "Odoo19-Nginx-HTTP-80" -ErrorAction SilentlyContinue
+        Write-Host "      Removed old rule" -ForegroundColor Gray
+    }
+
+    New-NetFirewallRule -DisplayName "Odoo19-Nginx-HTTP-80" `
+        -Direction Inbound `
+        -Protocol TCP `
+        -LocalPort 80 `
+        -Action Allow `
+        -Profile Any `
+        -Description "Allow HTTP access to Odoo 19 via nginx reverse proxy" | Out-Null
+
+    Write-Host "      Port 80 opened successfully" -ForegroundColor Green
+} else {
+    if (Get-Command ufw -ErrorAction SilentlyContinue) {
+        & ufw allow 80/tcp | Out-Null
+        Write-Host "      ufw: allow 80/tcp" -ForegroundColor Green
+        if (-not (& ufw status | Select-String -Pattern 'Status:\s*active')) {
+            Write-Host "      [WARN] ufw ยังไม่ active — เปิดด้วย: sudo ufw enable" -ForegroundColor Yellow
+        }
+    } elseif (Get-Command firewall-cmd -ErrorAction SilentlyContinue) {
+        & firewall-cmd --permanent --add-port=80/tcp | Out-Null
+        & firewall-cmd --reload | Out-Null
+        Write-Host "      firewalld: add port 80/tcp" -ForegroundColor Green
+    } else {
+        Write-Host "      [WARN] ไม่พบ ufw/firewalld — จัดการ firewall เอง (เช่น เปิด ingress 80/tcp)" -ForegroundColor Yellow
+    }
 }
-
-# Create new rule
-New-NetFirewallRule -DisplayName "Odoo19-Nginx-HTTP-80" `
-    -Direction Inbound `
-    -Protocol TCP `
-    -LocalPort 80 `
-    -Action Allow `
-    -Profile Any `
-    -Description "Allow HTTP access to Odoo 19 via nginx reverse proxy" | Out-Null
-
-Write-Host "      Port 80 opened successfully" -ForegroundColor Green
 Write-Host ""
 
 # --- 2. Add entry to hosts file ---
 Write-Host "[2/3] Configuring hosts file (pdev-erp.auto-info.com)..." -ForegroundColor Yellow
 
-$hostsPath = "$env:SystemRoot\System32\drivers\etc\hosts"
+$hostsPath = if ($Platform -eq 'Windows') { "$env:SystemRoot\System32\drivers\etc\hosts" } else { "/etc/hosts" }
 $hostsContent = Get-Content $hostsPath -Raw
 
-# Check if entry already exists
 if ($hostsContent -match "pdev-erp\.auto-info\.com") {
     Write-Host "      Entry already exists, skipping" -ForegroundColor Gray
 } else {
@@ -106,7 +129,7 @@ Write-Host "    pdev-erp.auto-info.com  ->  IP of this machine" -ForegroundColor
 Write-Host "    (Current IP: 172.20.1.166 or 10.99.99.6)" -ForegroundColor Gray
 Write-Host ""
 Write-Host "  Option 2: Edit hosts file on each client" -ForegroundColor White
-Write-Host "    Add this line to C:\Windows\System32\drivers\etc\hosts" -ForegroundColor White
+Write-Host "    Add this line to the client hosts file (Windows: C:\Windows\System32\drivers\etc\hosts · Ubuntu/Linux: /etc/hosts)" -ForegroundColor White
 Write-Host "    172.20.1.166 pdev-erp.auto-info.com" -ForegroundColor White
 Write-Host "    (use the IP matching your network)" -ForegroundColor Gray
 Write-Host ""

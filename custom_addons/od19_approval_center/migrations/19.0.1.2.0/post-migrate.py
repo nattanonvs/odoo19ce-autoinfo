@@ -9,7 +9,7 @@ def migrate(cr, version):
     """K8: ย้าย source ของค่าใช้จ่ายจาก hr.expense ไปที่หัวใบ od19.expense.claim.
 
     ``post_init_hook`` รันเฉพาะตอนติดตั้ง จึงไม่ทำงานบน DB ที่อัปเดตด้วย ``-u``
-    (เช่น odoo19_pdev/odoo19_puat ที่ seed source ไว้แล้ว) — migration นี้จึง
+    (เช่น odoo19_pdev/odoo19_hist ที่ seed source ไว้แล้ว) — migration นี้จึง
     repoint source เดิมให้ชี้หัวใบแทน เพื่อให้ Approval Center เห็นงานอนุมัติที่
     ย้ายไปอยู่บนหัวใบแล้ว
     """

@@ -1,8 +1,8 @@
-# ใบตรวจสอบการย้ายการอ้างอิงบัญชี (Remap Review Sheet) — odoo19_puat
+# ใบตรวจสอบการย้ายการอ้างอิงบัญชี (Remap Review Sheet) — odoo19_hist
 
 - **วันที่**: 2026-11-05
-- **ฐานข้อมูล**: `odoo19_puat`
-- **ที่มา**: `docs/od19_puat_account_mapping_20261105.xlsx` (อนุมัติแล้ว 21/21 รายการ)
+- **ฐานข้อมูล**: `odoo19_hist`
+- **ที่มา**: `docs/od19_account_mapping_20261105.xlsx` (อนุมัติแล้ว 21/21 รายการ)
 - **สคริปต์**: `migration/cleanup/remap_accounts.py`
 - **สถานะ**: **DRY-RUN (ยังไม่แก้ข้อมูล)** — รอฝ่ายบัญชีตรวจรับก่อนรัน WRITE
 - **วัตถุประสงค์**: ให้ฝ่ายบัญชีตรวจสอบรายการอ้างอิงบัญชีที่จะถูกย้าย **25 จุด** ทั้งหมด ก่อนยืนยันรันจริง
@@ -84,12 +84,12 @@
 
 ```powershell
 # 1) สำรอง DB ก่อน (ถ้ายังไม่มีรอบล่าสุด)
-#    backups\odoo19_puat_YYYYMMDD_HHMMSS.dump
+#    backups\odoo19_hist_YYYYMMDD_HHMMSS.dump
 
 # 2) เขียนจริง
 $env:OD19_REMAP_CONFIRM = "1"
 Get-Content -Raw migration\cleanup\remap_accounts.py |
-    venv19\Scripts\python.exe odoo-bin shell -c odoo.conf -d odoo19_puat --no-http
+    venv19\Scripts\python.exe odoo-bin shell -c odoo.conf -d odoo19_hist --no-http
 Remove-Item Env:\OD19_REMAP_CONFIRM
 ```
 

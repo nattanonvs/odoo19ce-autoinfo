@@ -8,8 +8,11 @@
       2. ตัดเอาเฉพาะโมดูลที่มีโฟลเดอร์อยู่ใน custom_addons (โมดูลที่โปรเจกต์พัฒนเอง)
       3. สั่ง update แบบ batch เดียว: odoo-bin -u <list> --stop-after-init
 
-    ฐานข้อมูลที่รองรับ: odoo19_pdev (ค่าเริ่มต้น), odoo19_puat และ odoo19_hist
+    ฐานข้อมูลที่รองรับ: odoo19_pdev และ odoo19_hist (ค่าเริ่มต้น: odoo19_pdev)
     ถ้าไม่ระบุ -Database จะแสดงเมนูให้เลือก (ข้ามเมนูและใช้ค่าเริ่มต้นเมื่อสั่ง -NoPause)
+
+    ข้ามแพลตฟอร์ม: สคริปต์ตรวจ OS เอง (Get-Od19Platform ใน od19-platform.ps1)
+    แล้วเลือกใช้คำสั่งที่เข้ากันได้ — Windows หรือ Ubuntu/Linux
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\STEP-1-Update-Odoo19.ps1
@@ -20,7 +23,7 @@
 
 .EXAMPLE
     # เลือกฐานข้อมูลปลายทางชัดเจน (ไม่ต้องผ่านเมนู)
-    powershell -ExecutionPolicy Bypass -File .\STEP-1-Update-Odoo19.ps1 -Database odoo19_puat
+    powershell -ExecutionPolicy Bypass -File .\STEP-1-Update-Odoo19.ps1 -Database odoo19_hist
 #>
 param(
     [string]$Branch = "19.0",
@@ -32,9 +35,13 @@ param(
 $ErrorActionPreference = "Stop"
 
 # ===================== ค่าคงที่ของโปรเจกต์ =====================
-$Root         = $PSScriptRoot
-$AllowedDatabases = @("odoo19_pdev", "odoo19_puat", "odoo19_hist")  # ฐานข้อมูลที่อนุญาตให้ใช้
-$Python       = Join-Path $Root "venv19\Scripts\python.exe"
+$Root = $PSScriptRoot
+
+# โหลดคลังฟังก์ชันข้ามแพลตฟอร์ม (Windows + Ubuntu/Linux) — ตรวจ OS เองแล้วเลือกคำสั่งที่เข้ากันได้
+. (Join-Path $Root "od19-platform.ps1")
+
+$AllowedDatabases = @("odoo19_pdev", "odoo19_hist")  # ฐานข้อมูลที่อนุญาตให้ใช้
+$Python       = Get-Od19PythonPath -Root $Root
 $OdooBin      = Join-Path $Root "odoo-bin"
 $Config       = Join-Path $Root "odoo.conf"
 $CustomAddons = Join-Path $Root "custom_addons"
@@ -42,27 +49,6 @@ $TotalSteps   = 3
 
 function Write-Step([int]$No, [string]$Text) {
     Write-Host "`n[$No/$TotalSteps] $Text" -ForegroundColor Yellow
-}
-
-function Read-OdooConf {
-    $values = @{}
-    if (Test-Path -LiteralPath $Config) {
-        foreach ($line in Get-Content -LiteralPath $Config) {
-            if ($line -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$') {
-                $values[$Matches[1]] = $Matches[2].Trim()
-            }
-        }
-    }
-    return $values
-}
-
-function Get-PsqlPath {
-    $pgRoot = Get-ChildItem 'C:\Program Files\PostgreSQL' -Directory -ErrorAction SilentlyContinue |
-        Sort-Object Name -Descending | Select-Object -First 1
-    if (-not $pgRoot) { return $null }
-    $exe = Join-Path $pgRoot.FullName 'bin\psql.exe'
-    if (Test-Path -LiteralPath $exe) { return $exe }
-    return $null
 }
 
 function Get-InstalledModules([string]$Psql, [string]$User, [string]$Password) {
@@ -84,7 +70,7 @@ function Get-CustomModules {
 }
 
 function Assert-OdooStopped([int]$HttpPort) {
-    if (Get-NetTCPConnection -LocalPort $HttpPort -State Listen -ErrorAction SilentlyContinue) {
+    if (Test-Od19Port $HttpPort) {
         throw "Odoo กำลังรันอยู่ที่ port $HttpPort - กรุณาหยุด Odoo ก่อน แล้วรัน STEP-1 อีกครั้ง"
     }
 }
@@ -141,10 +127,10 @@ try {
     # ---------- 1. หาโมดูลที่จะ update จากฐานข้อมูลจริง ----------
     Write-Step 1 "ตรวจรายชื่อโมดูลจากฐานข้อมูล $Database ..."
 
-    $psql = Get-PsqlPath
-    if (-not $psql) { throw "ไม่พบ psql.exe - ตรวจสอบการติดตั้ง PostgreSQL" }
+    $psql = Get-Od19PsqlPath
+    if (-not $psql) { throw "ไม่พบ psql - ตรวจสอบการติดตั้ง PostgreSQL" }
 
-    $conf   = Read-OdooConf
+    $conf   = Read-Od19Conf -Config $Config
     $dbUser = 'odoo'
     $dbPass = ''
     if ($conf.ContainsKey('db_user'))     { $dbUser = $conf['db_user'] }
