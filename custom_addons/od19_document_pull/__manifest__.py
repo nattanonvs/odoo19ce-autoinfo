@@ -3,7 +3,7 @@
 
 {
     "name": "OD19 Document Pull",
-    "version": "19.0.1.4.0",
+    "version": "19.0.1.5.0",
     "author": "OD19",
     "category": "Accounting",
     "summary": "Central mechanism to pull source document lines into a "
@@ -16,6 +16,9 @@
         "purchase_stock",
         "purchase_request",
         "od19_purchase_wizards",
+        # Layer 4 audit reads the order-vs-invoiced figures from the AR / AP
+        # billing summary to flag documents that were billed above their value.
+        "od19_ar_ap_billing_summary",
     ],
     "data": [
         "security/ir.model.access.csv",
@@ -24,6 +27,7 @@
         "views/account_move_views.xml",
         "views/purchase_order_views.xml",
         "views/stock_picking_views.xml",
+        "views/od19_lineage_audit_views.xml",
         "report/grni_report_views.xml",
     ],
     "installable": True,
