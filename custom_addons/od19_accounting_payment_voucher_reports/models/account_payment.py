@@ -160,6 +160,15 @@ class AccountPayment(models.Model):
         string="Source reference",
         compute="_compute_od19_source_info",
     )
+    od19_payment_term_id = fields.Many2one(
+        comodel_name="account.payment.term",
+        string="Payment Term",
+        domain="[('od19_term_type', 'in', "
+        "['payable', 'both'] if payment_type == 'outbound' "
+        "else ['receivable', 'both'])]",
+        help="Payment term applied to this voucher. Its due date is derived "
+        "from the term's due formula.",
+    )
     od19_payment_term_name = fields.Char(
         string="Payment terms",
         compute="_compute_od19_source_info",
@@ -245,18 +254,36 @@ class AccountPayment(models.Model):
             payment.od19_bill_tax_amount = sum(bills.mapped("amount_tax"))
             payment.od19_bill_total_amount = sum(bills.mapped("amount_total"))
 
-    @api.depends("od19_source_move_ids")
+    @api.depends("od19_source_move_ids", "od19_payment_term_id")
     def _compute_od19_source_info(self):
         for payment in self:
             moves = payment.od19_source_move_ids
             due_dates = [due for due in moves.mapped("invoice_date_due") if due]
-            payment.od19_due_date = min(due_dates) if due_dates else False
             first_move = moves[:1]
             payment.od19_source_reference = first_move.invoice_origin or ""
+            term = payment.od19_payment_term_id
             payment.od19_payment_term_name = (
-                first_move.invoice_payment_term_id.name or ""
+                term.name or first_move.invoice_payment_term_id.name or ""
+            )
+            payment.od19_due_date = (
+                payment._od19_compute_due_date_from_term()
+                or (min(due_dates) if due_dates else False)
             )
             payment.od19_salesperson_id = first_move.invoice_user_id or False
+
+    def _od19_compute_due_date_from_term(self):
+        """Due date of the last installment of the voucher's payment term.
+
+        Falls back to ``False`` when no term is set, so the caller can keep the
+        source document's own due date instead.
+        """
+        self.ensure_one()
+        term = self.od19_payment_term_id
+        if not term or not term.line_ids:
+            return False
+        invoice_dates = [d for d in self.od19_source_move_ids.mapped("invoice_date") if d]
+        date_ref = min(invoice_dates) if invoice_dates else fields.Date.context_today(self)
+        return term.line_ids[-1]._get_due_date(date_ref)
 
     @api.depends("od19_source_move_ids")
     def _compute_od19_job_no(self):
