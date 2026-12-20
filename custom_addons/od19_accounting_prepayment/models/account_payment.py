@@ -91,11 +91,21 @@ class AccountPayment(models.Model):
         invoices against the payment.
         """
         self.ensure_one()
-        moves = self.od19_prepayment_id.billing_line_ids.move_id.filtered(
+        billing = self.od19_prepayment_id
+        if not billing:
+            raise UserError(_(
+                "Cannot register a payment because no Prepare Payment is "
+                "selected. Go to the Prepare Payment field, select a validated "
+                "document, then try again."
+            ))
+        moves = billing.billing_line_ids.move_id.filtered(
             lambda move: move.state == "posted"
         )
         if not moves:
-            raise UserError(
-                _("The selected Prepare Payment has no posted invoice to pay.")
-            )
+            raise UserError(_(
+                "Cannot register a payment because the Prepare Payment "
+                "'%(ref)s' has no posted invoice to pay. Open the Prepare "
+                "Payment, add or post its invoices, then try again.",
+                ref=billing.display_name,
+            ))
         return moves.action_register_payment()

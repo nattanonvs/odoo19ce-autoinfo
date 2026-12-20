@@ -2,7 +2,7 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 {
     "name": "OD19 Accounting - Prepare Payment (Billing)",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Accounting/Payments",
     "summary": "OD15 \"Prepare Payments\" (dtr.account.prepayment) rebased on the "
     "OCA account_billing vendor flow: menu, smart buttons and a dedicated "
