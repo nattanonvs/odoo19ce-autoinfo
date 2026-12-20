@@ -3,7 +3,7 @@
 
 {
     "name": "ISO Document Action Request (DAR)",
-    "version": "19.0.1.1.1",
+    "version": "19.0.1.1.2",
     "category": "ISO/Quality",
     "license": "LGPL-3",
     "author": "TRAE",
