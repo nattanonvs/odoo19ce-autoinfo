@@ -479,6 +479,9 @@ ORDER BY so.id, sl.sequence, sl.id]]>
 		<variableExpression><![CDATA[$V{PAGE_NUMBER} + " OF " + $V{MASTER_TOTAL_PAGES}]]></variableExpression>
 	</variable>
 	<variable name="v_CompanyName" class="java.lang.String"/>
+	<variable name="line_seq" class="java.lang.Integer" resetType="Group" resetGroup="SONo" calculation="Count">
+		<variableExpression><![CDATA[$F{display_type} == null ? Integer.valueOf(1) : null]]></variableExpression>
+	</variable>
 	<group name="SONo" isStartNewColumn="true" isStartNewPage="true" isResetPageNumber="true" isReprintHeaderOnEachPage="true" footerPosition="StackAtBottom">
 		<groupExpression><![CDATA[$F{so_id}]]></groupExpression>
 		<groupHeader>
@@ -1725,7 +1728,7 @@ IF($P{p_language}.toString().equals("thai"),"   ผู้ติดต่อ : ",
 					<font fontName="TH Sarabun New" size="12"/>
 					<paragraph leftIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{seq}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$V{line_seq}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Section Line" x="31" y="1" width="198" height="20" uuid="1f345265-25f2-4b15-a0b1-a1383669f620">
