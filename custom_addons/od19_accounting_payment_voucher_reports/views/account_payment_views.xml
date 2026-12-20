@@ -156,7 +156,9 @@
                         <group>
                             <group>
                                 <field name="od19_source_reference" readonly="1"/>
-                                <field name="od19_payment_term_name" readonly="1"/>
+                                <field name="od19_payment_term_id"
+                                       options="{'no_create': True}"
+                                       readonly="state != 'draft'"/>
                                 <field name="od19_due_date" readonly="1"/>
                                 <field name="od19_job_no" readonly="1"/>
                             </group>
@@ -199,6 +201,12 @@
             <xpath expr="//field[@name='group_payment']" position="after">
                 <field name="od19_prepare_payment"
                        invisible="payment_type == 'inbound'"/>
+                <field name="od19_payment_term_id"
+                       options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+            <xpath expr="//field[@name='communication']" position="after">
+                <field name="od19_payment_term_preview" nolabel="1" colspan="2"
+                       invisible="not od19_payment_term_preview"/>
             </xpath>
         </field>
     </record>
