@@ -4,3 +4,4 @@
 from . import test_payment_pull_ap
 from . import test_payment_pull_ar
 from . import test_payment_pull_guards
+from . import test_payment_pull_add_bills
