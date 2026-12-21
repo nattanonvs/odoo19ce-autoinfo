@@ -69,6 +69,7 @@
 			order by ir.res_id) as product_picture
 			
 	,a.id,a.name,a.date_order,a.state,a.amount_total,COALESCE(a.client_order_ref,'')AS client_order_ref
+	,a.od19_client_order_ref_date AS client_order_ref_date
 
 		,(SELECT d.name
 		  FROM res_users b
@@ -224,6 +225,9 @@ ORDER BY a.date_order,a.user_id,a.partner_id]]>
 	</field>
 	<field name="client_order_ref" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="client_order_ref"/>
+	</field>
+	<field name="client_order_ref_date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.label" value="client_order_ref_date"/>
 	</field>
 	<field name="sale_person" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="sale_person"/>
@@ -693,7 +697,7 @@ IF($F{company_name_en}==null,"",$F{company_name_en})
 							<font size="12"/>
 							<paragraph leftIndent="7"/>
 						</textElement>
-						<textFieldExpression><![CDATA[$F{client_order_ref}]]></textFieldExpression>
+						<textFieldExpression><![CDATA[$F{client_order_ref} + ($F{client_order_ref_date}==null ? "" : "  (" + new SimpleDateFormat($P{p_DateFormat}, new Locale($P{p_locale}, $P{p_locale})).format(new Date($F{client_order_ref_date}.getTime() + 7 * 3600*1000)) + ")")]]></textFieldExpression>
 					</textField>
 					<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 						<reportElement mode="Transparent" x="49" y="0" width="90" height="20" backcolor="#EDEDED" uuid="e5dd8b1e-94bd-42cb-ac81-85121c7cfa68">

@@ -6,7 +6,7 @@
 
 **Architecture:** ไม่สร้างข้อมูลจำลองใหม่ — ใช้ **Odoo 15 เป็น single source of truth** (read-only) แล้วยกจริงแบบ 1:1 ผ่าน tooling ที่มีอยู่แล้ว (`migration/simulate`, `migration/import`) ทุก record ผูก External ID `__import15__.<model>.<TAG>_<od15_id>` → รันซ้ำได้ (idempotent)
 
-**Tech Stack:** Odoo 19 (target `odoo19_pdev`/`odoo19_puat`), Odoo 15 (`od15_stage`, read-only), PostgreSQL, Python (`venv19`, psycopg2), Odoo ORM ผ่าน `odoo shell`, openpyxl (รายงาน xlsx), PowerShell (Windows), Git
+**Tech Stack:** Odoo 19 (target `odoo19_pdev`/`odoo19_hist`), Odoo 15 (`od15_stage`, read-only), PostgreSQL, Python (`venv19`, psycopg2), Odoo ORM ผ่าน `odoo shell`, openpyxl (รายงาน xlsx), PowerShell (Windows), Git
 
 **เอกสารและเครื่องมือที่เกี่ยวข้อง (มีอยู่แล้ว):**
 
@@ -192,8 +192,8 @@
 
 **Deliverable:** โค้ด + รายงาน
 
-- [ ] 6.1 ย้ายผลไป `odoo19_puat` (acceptance) แล้วรัน recon/parity ซ้ำ
-      - **สถานะ:** ผู้ใช้สั่ง **ยังไม่ทำ** (2026-12-01) — ข้ามในรอบนี้ · การติดตั้ง `odoo19_puat`+`odoo19_hist` และรัน parity บน puat ยังค้าง (ผูกกับ **S2**)
+- [ ] 6.1 ย้ายผลไป `odoo19_hist` (acceptance) แล้วรัน recon/parity ซ้ำ
+      - **สถานะ:** ผู้ใช้สั่ง **ยังไม่ทำ** (2026-12-01) — ข้ามในรอบนี้ · การติดตั้ง `odoo19_hist` และรัน parity ยังค้าง (ผูกกับ **S2**)
 - [x] 6.2 ตาม AGENTS.md **S1**: deploy โค้ดขึ้น `C:\odoo-dev\od19_release\custom_addons` (ยืนยันไบต์ตรง) → restart `8070` → verify → commit แยกโดเมน
       - **deploy (byte-identical):** fix `od19_reporting_jasper` 4 ไฟล์ SHA256 ตรง dev↔release — `jrxml/ar_ap_aging_report.jrxml` · `jrxml/ar_ap_card_report.jrxml` · `wizard/ar_ap_aging.py` · `wizard/ar_ap_card_report.py` (manifest `19.0.1.5.0`)
       - **restart/verify `8070`:** addons โหลดจาก release เท่านั้น · release fix (2026-11-30) ใหม่กว่า process (start 2026-12-01 17:26) ⇒ โหลด fix แล้ว · port `LISTENING` · `/web/login`=303 · `/web/database/selector`=200 · log 400 บรรทัดล่าสุด ERROR/CRITICAL/Traceback = 0 · `od19_reporting_jasper` state=installed
@@ -210,7 +210,7 @@
       - **สรุปผลรวม (Gate 1–5 ผ่าน):** GL/TB NET ต่อบัญชี = 0 (205 บัญชี) · AR/AP 809 คู่ค้า = 0 · รายเดือน 57 เดือน = 0 ต่าง · สต็อก/สินทรัพย์ 0/60 เดือนต่าง · BF @2025-12-31 tie GL od19 = 0 · known differences ครบ 3 หมวด (AP Aging 0.21 · Payment `account.payment` 13 vs 5,893 od15 · ทะเบียนภาษี scope by design)
       - **หมายเหตุ:** `*.xlsx` + `*.log` ถูก **gitignore** ⇒ เป็น artifact ท้องถิ่น (สร้างซ้ำได้จากสคริปต์ที่ commit) · ไฟล์รายงานที่ commit ได้ = แผนนี้ + สคริปต์ pipeline
 
-**Gate 6:** deploy สำเร็จ ✅ + เอกสารครบ ✅ · **parity บน `odoo19_puat` — ⏳ ยังไม่ทำ (6.1 ข้าม)**
+**Gate 6:** deploy สำเร็จ ✅ + เอกสารครบ ✅ · **parity บน `odoo19_hist` — ⏳ ยังไม่ทำ (6.1 ข้าม)**
 
 ---
 

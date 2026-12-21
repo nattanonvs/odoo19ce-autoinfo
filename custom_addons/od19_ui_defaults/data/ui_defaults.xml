@@ -44,4 +44,13 @@
     -->
     <function model="ir.ui.menu" name="_od19_sequence_account_partner_menus"/>
 
+    <!--
+        Show dates as day/month/year (dd/mm/yyyy) across the whole backend.
+        Odoo 19 ships en_US with %m/%d/%Y (month first) and every internal user
+        runs on en_US, so Accounting, and every other module, displays dates
+        as mm/dd/yyyy. Restore the dd/mm/yyyy layout used by the Odoo 15
+        production database. Re-applied on every install/upgrade.
+    -->
+    <function model="res.lang" name="_od19_apply_date_format"/>
+
 </odoo>

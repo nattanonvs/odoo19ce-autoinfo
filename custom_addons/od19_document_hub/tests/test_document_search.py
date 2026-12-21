@@ -2,6 +2,7 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
 from odoo.tests.common import TransactionCase
+from odoo.tools import sql
 
 
 class TestDocumentSearch(TransactionCase):
@@ -67,3 +68,14 @@ class TestDocumentSearch(TransactionCase):
         wizard.action_apply()
         self.assertEqual(self.att_name.od19_category_id, category)
         self.assertEqual(self.att_content.od19_category_id, category)
+
+    def test_bulk_category_wizard_recreates_missing_table(self):
+        """ถ้าตาราง wizard หายไป check_tables_exist() ต้องสร้างคืนผ่าน init()"""
+        Wizard = self.env["od19.document.bulk.category.wizard"]
+        table = Wizard._table
+        cr = self.env.cr
+        self.assertTrue(sql.table_exists(cr, table))
+        cr.execute(f'DROP TABLE IF EXISTS "{table}" CASCADE')
+        self.assertFalse(sql.table_exists(cr, table))
+        self.env.registry.check_tables_exist(cr)
+        self.assertTrue(sql.table_exists(cr, table))

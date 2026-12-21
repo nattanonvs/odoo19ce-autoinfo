@@ -3,7 +3,7 @@
 
 {
     "name": "OD19 Document Hub",
-    "version": "19.0.1.1.1",
+    "version": "19.0.1.1.2",
     "category": "Document Management",
     "summary": "ศูนย์กลาง metadata หมวด และการค้นหาเอกสารแนบ (ir.attachment)",
     "author": "TRAE",

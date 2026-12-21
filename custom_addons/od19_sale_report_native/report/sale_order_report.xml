@@ -89,7 +89,7 @@
                                         <span t-out="context_timestamp(datetime.datetime.now()).strftime('%d-%m-%Y')"/>
                                     </td>
                                     <td style="background-color:#f2f2f2;font-weight:bold;">เอกสารอ้างอิงลูกค้า</td>
-                                    <td><span t-out="doc.client_order_ref or '-'"/></td>
+                                    <td><span t-out="doc.client_order_ref or '-'"/><t t-if="doc.od19_client_order_ref_date"> · วันที่: <span t-out="doc.od19_client_order_ref_date.strftime('%d-%m-%Y')"/></t></td>
                                 </tr>
                             </tbody>
                         </table>

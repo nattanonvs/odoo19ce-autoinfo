@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_purchase_order_form_od19_source_discount" model="ir.ui.view">
+        <field name="name">purchase.order.form.od19.source.discount</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button class="oe_stat_button"
+                        type="object"
+                        name="od19_action_open_source_discount_wizard"
+                        icon="fa-tags">
+                    <field name="od19_src_discount_allocation_count" widget="statinfo" string="กองกลางส่วนลด"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='products']" position="after">
+                <page string="ส่วนลดเอกสารต้นทาง" name="od19_source_discount">
+                    <field name="od19_src_discount_currency_id" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="od19_src_discount_lumpsum"
+                                   readonly="state not in ('draft', 'sent', 'to approve', 'purchase')"/>
+                        </group>
+                        <group>
+                            <field name="od19_src_discount_net"/>
+                            <field name="od19_src_discount_allocated"/>
+                            <field name="od19_src_discount_remaining"/>
+                            <field name="od19_src_discount_state"/>
+                        </group>
+                    </group>
+                    <field name="od19_src_discount_allocation_ids" readonly="1">
+                        <list string="กองกลางส่วนลด (Ledger)">
+                            <field name="move_id"/>
+                            <field name="billed_amount"/>
+                            <field name="proportion" widget="percentage"/>
+                            <field name="allocated_amount"/>
+                            <field name="is_final"/>
+                            <field name="state"/>
+                            <field name="allocated_at"/>
+                            <field name="allocated_by"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

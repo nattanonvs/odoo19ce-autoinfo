@@ -81,6 +81,27 @@
         <field name="kind">groupby</field>
         <field name="sequence">30</field>
     </record>
+    <record id="source_od19_ar_ap_billing_department" model="od19.dashboard.source.field">
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="label">Department</field>
+        <field name="field_name">department_id</field>
+        <field name="kind">groupby</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="source_od19_ar_ap_billing_project_type" model="od19.dashboard.source.field">
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="label">Project Type</field>
+        <field name="field_name">project_type</field>
+        <field name="kind">groupby</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="source_od19_ar_ap_billing_job_type" model="od19.dashboard.source.field">
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="label">Job Type</field>
+        <field name="field_name">job_type_code</field>
+        <field name="kind">groupby</field>
+        <field name="sequence">60</field>
+    </record>
 
     <record id="source_od19_ar_ap_billing_date" model="od19.dashboard.source.field">
         <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
@@ -278,6 +299,50 @@
         <field name="grid_w" eval="6"/>
         <field name="grid_h" eval="3"/>
         <field name="sequence" eval="65"/>
+    </record>
+    <record id="dashboard_ar_ap_billing_by_department" model="od19.dashboard.widget">
+        <field name="dashboard_id" ref="dashboard_ar_ap_billing"/>
+        <field name="name">Un-billed by Department</field>
+        <field name="widget_type">bar</field>
+        <field name="value_format">currency</field>
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="measure_key">amount_to_invoice</field>
+        <field name="groupby_key">department_id</field>
+        <field name="date_range">all_time</field>
+        <field name="domain">[('amount_to_invoice', '&gt;', 0)]</field>
+        <field name="limit" eval="15"/>
+        <field name="grid_w" eval="6"/>
+        <field name="grid_h" eval="3"/>
+        <field name="sequence" eval="66"/>
+    </record>
+    <record id="dashboard_ar_ap_billing_by_project_type" model="od19.dashboard.widget">
+        <field name="dashboard_id" ref="dashboard_ar_ap_billing"/>
+        <field name="name">Un-billed by Project Type</field>
+        <field name="widget_type">pie</field>
+        <field name="value_format">currency</field>
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="measure_key">amount_to_invoice</field>
+        <field name="groupby_key">project_type</field>
+        <field name="date_range">all_time</field>
+        <field name="limit" eval="12"/>
+        <field name="grid_w" eval="6"/>
+        <field name="grid_h" eval="3"/>
+        <field name="sequence" eval="67"/>
+    </record>
+    <record id="dashboard_ar_ap_billing_by_job_type" model="od19.dashboard.widget">
+        <field name="dashboard_id" ref="dashboard_ar_ap_billing"/>
+        <field name="name">Un-billed by Job Type</field>
+        <field name="widget_type">bar</field>
+        <field name="value_format">currency</field>
+        <field name="source_id" ref="source_od19_ar_ap_billing_summary"/>
+        <field name="measure_key">amount_to_invoice</field>
+        <field name="groupby_key">job_type_code</field>
+        <field name="date_range">all_time</field>
+        <field name="domain">[('amount_to_invoice', '&gt;', 0)]</field>
+        <field name="limit" eval="15"/>
+        <field name="grid_w" eval="6"/>
+        <field name="grid_h" eval="3"/>
+        <field name="sequence" eval="68"/>
     </record>
     <record id="dashboard_ar_ap_billing_trend" model="od19.dashboard.widget">
         <field name="dashboard_id" ref="dashboard_ar_ap_billing"/>

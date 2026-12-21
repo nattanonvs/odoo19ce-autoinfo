@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 OD19 -->
+<!-- License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl). -->
+<odoo>
+
+    <record id="view_payment_term_form_od19_side_formula" model="ir.ui.view">
+        <field name="name">account.payment.term.form.od19.side.formula</field>
+        <field name="model">account.payment.term</field>
+        <field name="inherit_id" ref="account.view_payment_term_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="after">
+                <group>
+                    <field name="od19_term_type" widget="radio" options="{'horizontal': true}"/>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']//list//field[@name='days_next_month']" position="after">
+                <field name="od19_due_formula_preset" string="Preset" optional="show"/>
+                <field name="od19_due_formula" placeholder="e.g. invoice_date + 30d" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_payment_term_tree_od19_side" model="ir.ui.view">
+        <field name="name">account.payment.term.list.od19.side</field>
+        <field name="model">account.payment.term</field>
+        <field name="inherit_id" ref="account.view_payment_term_tree"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="od19_term_type" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

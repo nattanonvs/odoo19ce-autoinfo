@@ -335,6 +335,9 @@ ORDER BY invoice.id, line.sequence, line.id]]>
 		<variableExpression><![CDATA[$F{vat_order}]]></variableExpression>
 	</variable>
 	<variable name="customer_address" class="java.lang.String"/>
+	<variable name="line_seq" class="java.lang.Integer" resetType="Group" resetGroup="group_id" calculation="Count">
+		<variableExpression><![CDATA["product".equals($F{display_type}) ? Integer.valueOf(1) : null]]></variableExpression>
+	</variable>
 	<group name="group_id" isResetPageNumber="true" isReprintHeaderOnEachPage="true" footerPosition="ForceAtBottom" keepTogether="true" preventOrphanFooter="true">
 		<groupExpression><![CDATA[$F{id}]]></groupExpression>
 		<groupHeader>
@@ -1361,7 +1364,7 @@ $F{parent_inv_amount}.subtract($F{amount_untaxed})]]></textFieldExpression>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="px"/>
-					<printWhenExpression><![CDATA[$F{display_type} == null]]></printWhenExpression>
+					<printWhenExpression><![CDATA["product".equals($F{display_type})]]></printWhenExpression>
 				</reportElement>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -1380,7 +1383,7 @@ $F{parent_inv_amount}.subtract($F{amount_untaxed})]]></textFieldExpression>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="px"/>
-					<printWhenExpression><![CDATA[$F{display_type} == null]]></printWhenExpression>
+					<printWhenExpression><![CDATA["product".equals($F{display_type})]]></printWhenExpression>
 				</reportElement>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -1399,7 +1402,7 @@ $F{parent_inv_amount}.subtract($F{amount_untaxed})]]></textFieldExpression>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="px"/>
-					<printWhenExpression><![CDATA[$F{display_type} == null]]></printWhenExpression>
+					<printWhenExpression><![CDATA["product".equals($F{display_type})]]></printWhenExpression>
 				</reportElement>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -1418,7 +1421,7 @@ $F{parent_inv_amount}.subtract($F{amount_untaxed})]]></textFieldExpression>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="px"/>
-					<printWhenExpression><![CDATA[$F{display_type} == null]]></printWhenExpression>
+					<printWhenExpression><![CDATA["product".equals($F{display_type})]]></printWhenExpression>
 				</reportElement>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -1438,7 +1441,7 @@ $F{parent_inv_amount}.subtract($F{amount_untaxed})]]></textFieldExpression>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="px"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
-					<printWhenExpression><![CDATA[$F{display_type} == null]]></printWhenExpression>
+					<printWhenExpression><![CDATA["product".equals($F{display_type})]]></printWhenExpression>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.25" lineStyle="Dotted"/>
@@ -1478,6 +1481,7 @@ $F{parent_inv_amount}.subtract($F{amount_untaxed})]]></textFieldExpression>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="px"/>
+					<printWhenExpression><![CDATA["product".equals($F{display_type})]]></printWhenExpression>
 				</reportElement>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -1489,7 +1493,7 @@ $F{parent_inv_amount}.subtract($F{amount_untaxed})]]></textFieldExpression>
 					<font fontName="TH Sarabun New" size="12"/>
 					<paragraph leftIndent="0" spacingBefore="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{rowid}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$V{line_seq}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Section Line" x="114" y="0" width="189" height="17" uuid="dc4cdec4-6ba3-47e9-8aa5-428863742a1c">
@@ -1498,7 +1502,7 @@ $F{parent_inv_amount}.subtract($F{amount_untaxed})]]></textFieldExpression>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<printWhenExpression><![CDATA[$F{display_type} != null]]></printWhenExpression>
+					<printWhenExpression><![CDATA[!"product".equals($F{display_type})]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="3" bottomPadding="1">
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>

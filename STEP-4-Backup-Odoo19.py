@@ -18,11 +18,11 @@
        - เขียน sidecar ``<ไฟล์สำรอง>.sha256`` ข้างไฟล์
        - ต่อท้ายบันทึก ``backups/backup-manifest.jsonl`` เพื่อให้ STEP-5 ตรวจเทียบภายหลัง
 
-ข้อกำหนดของโปรเจกต์: ค่าเริ่มต้นสำรองข้อมูลฐานข้อมูล odoo19_pdev, odoo19_puat
+ข้อกำหนดของโปรเจกต์: ค่าเริ่มต้นสำรองข้อมูลฐานข้อมูล odoo19_pdev
 และ odoo19_hist (วนอัตโนมัติทีละฐานข้อมูล)
 
 ใช้งาน:
-    venv19\\Scripts\\python.exe STEP-4-Backup-Odoo19.py [--conf odoo.conf] [--db odoo19_pdev odoo19_puat odoo19_hist]
+    venv19\\Scripts\\python.exe STEP-4-Backup-Odoo19.py [--conf odoo.conf] [--db odoo19_pdev odoo19_hist]
 หรือเรียกผ่านตัวห่อสำหรับ Task Scheduler: STEP-4-Backup-Odoo19.ps1
 """
 
@@ -126,8 +126,8 @@ def main():
     parser.add_argument(
         "--db",
         nargs="+",
-        default=["odoo19_pdev", "odoo19_puat", "odoo19_hist"],
-        help="database name(s) (default: odoo19_pdev odoo19_puat odoo19_hist)",
+        default=["odoo19_pdev", "odoo19_hist"],
+        help="database name(s) (default: odoo19_pdev odoo19_hist)",
     )
     args = parser.parse_args()
 
