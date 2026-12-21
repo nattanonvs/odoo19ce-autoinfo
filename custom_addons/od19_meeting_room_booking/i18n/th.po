@@ -48,8 +48,6 @@ msgstr "ดูแลข้อมูลห้องประชุมและจ
 
 #. module: od19_meeting_room_booking
 #: model:ir.actions.act_window,name:od19_meeting_room_booking.action_meeting_room_booking
-#: model:ir.ui.menu,name:od19_meeting_room_booking.menu_meeting_room_booking
-#: model:ir.ui.view,arch_db:od19_meeting_room_booking.view_meeting_room_booking_calendar
 msgid "Meeting Room Bookings"
 msgstr "รายการจองห้องประชุม"
 
@@ -66,11 +64,6 @@ msgstr "ทะเบียนห้องประชุม"
 #. module: od19_meeting_room_booking
 msgid "Bookings"
 msgstr "การจอง"
-
-#. module: od19_meeting_room_booking
-#: model:ir.actions.act_window,help:od19_meeting_room_booking.action_meeting_room_booking
-msgid "<p class=\"o_view_nocontent_smiling_face\">Pick a room and a time slot, then save — your booking is confirmed right away.</p>"
-msgstr "<p class=\"o_view_nocontent_smiling_face\">เลือกห้องและช่วงเวลา แล้วบันทึก ระบบจะยืนยันการจองให้ทันที</p>"
 
 #. module: od19_meeting_room_booking
 msgid "Meeting Topic"
@@ -253,16 +246,19 @@ msgid "Meeting room booking: multi-company"
 msgstr "การจองห้องประชุม: หลายบริษัท"
 
 #. module: od19_meeting_room_booking
+#. odoo-python
 #: code:addons/od19_meeting_room_booking/models/meeting_room_booking.py:0
 msgid "describe the meeting agenda"
 msgstr "ระบุวาระการประชุม"
 
 #. module: od19_meeting_room_booking
+#. odoo-python
 #: code:addons/od19_meeting_room_booking/models/meeting_room_booking.py:0
 msgid "start this meeting"
 msgstr "เริ่มการประชุมนี้"
 
 #. module: od19_meeting_room_booking
+#. odoo-python
 #: code:addons/od19_meeting_room_booking/models/meeting_room_booking.py:0
 msgid ""
 "Cannot start this meeting because the booking is in '%(state)s' status. Only "
@@ -272,6 +268,7 @@ msgstr ""
 "เฉพาะการจองที่ยังอยู่ในสถานะ 'จองแล้ว' เท่านั้นที่เริ่มได้"
 
 #. module: od19_meeting_room_booking
+#. odoo-python
 #: code:addons/od19_meeting_room_booking/models/meeting_room_booking.py:0
 msgid ""
 "Cannot finish this meeting because the booking is in '%(state)s' status. Only "
@@ -281,6 +278,7 @@ msgstr ""
 "เฉพาะการประชุมที่อยู่ในสถานะ 'กำลังใช้งาน' เท่านั้นที่จบได้"
 
 #. module: od19_meeting_room_booking
+#. odoo-python
 #: code:addons/od19_meeting_room_booking/models/meeting_room_booking.py:0
 msgid ""
 "Cannot cancel this booking because it is in '%(state)s' status. Bookings that "
@@ -290,6 +288,7 @@ msgstr ""
 "การจองที่ 'เสร็จสิ้น' หรือ 'ยกเลิก' แล้ว ไม่สามารถยกเลิกซ้ำได้"
 
 #. module: od19_meeting_room_booking
+#. odoo-python
 #: code:addons/od19_meeting_room_booking/models/meeting_room_booking.py:0
 msgid ""
 "Cannot reopen this booking because it is in '%(state)s' status. Only bookings "

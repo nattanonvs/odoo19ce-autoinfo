@@ -16,392 +16,471 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Only the designated approvers (or a Helpdesk Manager) can approve/reject a queue-jump request"
 msgstr "เฉพาะผู้อนุมัติที่กำหนดไว้ (หรือผู้จัดการ Helpdesk) เท่านั้นที่อนุมัติ/ปฏิเสธคำขอแซงคิวได้"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 #, python-format
 msgid "Cannot submit this queue-jump request because it is in '%(state)s' status. Only draft requests can be submitted."
 msgstr "ไม่สามารถส่งคำขอแซงคิวนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะคำขอสถานะร่างเท่านั้นที่ส่งได้"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 #, python-format
 msgid "Cannot approve this queue-jump request at the department-head step because it is in '%(state)s' status. Only requests waiting for department-head approval can be approved here."
 msgstr "ไม่สามารถอนุมัติคำขอแซงคิวนี้ในขั้นหัวหน้าแผนกได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะคำขอที่รอหัวหน้าแผนกอนุมัติเท่านั้นที่อนุมัติในขั้นนี้ได้"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 #, python-format
 msgid "Cannot approve this queue-jump request at the team-lead step because it is in '%(state)s' status. Only requests waiting for team-lead approval can be approved here."
 msgstr "ไม่สามารถอนุมัติคำขอแซงคิวนี้ในขั้นหัวหน้าทีมได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะคำขอที่รอหัวหน้าทีมอนุมัติเท่านั้นที่อนุมัติในขั้นนี้ได้"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 #, python-format
 msgid "Cannot reject this queue-jump request because it is in '%(state)s' status. Only draft requests or requests still awaiting approval can be rejected."
 msgstr "ไม่สามารถปฏิเสธคำขอแซงคิวนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะคำขอสถานะร่างหรือคำขอที่ยังรอการอนุมัติเท่านั้นที่ปฏิเสธได้"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "submit this queue-jump request"
 msgstr "ส่งคำขอแซงคิวนี้"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "select the issue to jump"
 msgstr "เลือกเรื่องที่ต้องการแซงคิว"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "select the requester"
 msgstr "เลือกผู้ขอ"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "describe why the issue must jump the queue"
 msgstr "อธิบายเหตุผลที่เรื่องนี้ต้องแซงคิว"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "select the reporter's department-head approver"
 msgstr "เลือกผู้อนุมัติที่เป็นหัวหน้าแผนกของผู้แจ้ง"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "select the queue owner team-lead approver"
 msgstr "เลือกผู้อนุมัติที่เป็นหัวหน้าทีมเจ้าของคิว"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "A ticket cannot be inserted before itself"
 msgstr "ไม่สามารถแทรกเรื่องก่อนตัวเองได้"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "The insertion position must be in the same team queue as the ticket being jumped"
 msgstr "ตำแหน่งแทรกต้องอยู่ในคิวของทีมเดียวกับเรื่องที่ขอแซง"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Queue-jump request %(name)s is fully approved — inserted before '%(before)s'"
 msgstr "คำขอแซงคิว %(name)s อนุมัติครบแล้ว — ถูกแทรกคิวก่อน '%(before)s'"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Queue-jump request for ticket %(number)s is awaiting approval"
 msgstr "คำขอแซงคิวเรื่อง %(number)s รอการอนุมัติ"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Queue-jump request awaiting approval"
 msgstr "คำขอแซงคิวรออนุมัติ"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Queue-jump request for ticket %(number)s: %(state)s"
 msgstr "คำขอแซงคิวเรื่อง %(number)s: %(state)s"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Queue-jump result"
 msgstr "ผลการขอแซงคิว"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Urgent ticket: %s"
 msgstr "เรื่องฉุกเฉิน: %s"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "New ticket created: %s"
 msgstr "สร้างเรื่องใหม่: %s"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Ticket %(number)s has been created"
 msgstr "เรื่อง %(number)s ถูกสร้างแล้ว"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Ticket %(number)s has been assigned: %(title)s"
 msgstr "เรื่อง %(number)s ได้รับมอบหมายแล้ว: %(title)s"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "New ticket assigned"
 msgstr "มอบหมายเรื่องใหม่"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Ticket %(number)s changed to stage %(stage)s"
 msgstr "เรื่อง %(number)s เปลี่ยนสถานะเป็น %(stage)s"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Ticket stage updated"
 msgstr "อัปเดตสถานะเรื่อง"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Priority changed to %s"
 msgstr "ปรับความสำคัญเป็น %s"
 
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket_team.py:0
 msgid "Accept issues where the reporter chose 'Not sure' so the agent can route them"
 msgstr "รับเรื่องที่ผู้แจ้งเลือก 'ไม่แน่ใจ' เพื่อให้ agent จัดต่อ"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket_team.py:0
 msgid "Accepted Issue Type"
 msgstr "ประเภทเรื่องที่รับ"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "After this time, the 'Queue Jump Request' button is disabled"
 msgstr "หลังเวลานี้ ปุ่ม 'ขอแซงคิว' ปิด"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Auto-calculated from Impact x Urgency (manager can adjust, with audit)"
 msgstr "คำนวณอัตโนมัติจาก Impact x Urgency (ผู้จัดการปรับได้ มี audit)"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket_team.py:0
 msgid "Auto-route the issue when the reporter selects this issue_stream"
 msgstr "ใช้ route เรื่องอัตโนมัติเมื่อผู้แจ้งเลือก issue_stream นี้"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/internal_issue_menus.xml:0
+#: model:ir.ui.menu,name:od19_internal_issue.menu_internal_issue_routing_rule
 msgid "Automatic Routing Rule"
 msgstr "กฎการส่งเรื่องอัตโนมัติ"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_routing_rule.py:0
 msgid "Case-insensitive search in subject + details"
 msgstr "ค้นหาแบบไม่สนตัวพิมพ์ในชื่อเรื่อง + รายละเอียด"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/helpdesk_ticket_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.helpdesk_ticket_view_form_inherit_internal
 msgid "Consent"
 msgstr "การยินยอม"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Consent Status"
 msgstr "สถานะการยินยอม"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Converted to KB"
 msgstr "แปลงเป็น KB แล้ว"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Decision Record"
 msgstr "บันทึกการตัดสินใจ"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Default = automatically consent to enter the queue"
 msgstr "ค่าเริ่มต้น = ยินยอมเข้าคิวอัตโนมัติ"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Default from the Team Leader of the queue-owning team"
 msgstr "ค่าเริ่มต้นจากหัวหน้า (Team Leader) ของทีมเจ้าของคิว"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Default from the department head of the requester's home department; if none, use the queue-owning team leader"
 msgstr "ค่าเริ่มต้นจากหัวหน้าแผนกต้นสังกัดผู้แจ้ง; ถ้าไม่มีให้ใช้หัวหน้าทีมเจ้าของคิว"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Department Head Approval"
 msgstr "หัวหน้าแผนกอนุมัติ"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/helpdesk_ticket_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.helpdesk_ticket_view_search_inherit_internal
 msgid "Department Only"
 msgstr "เฉพาะแผนก"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_routing_rule.py:0
 msgid "Destination Category"
 msgstr "หมวดปลายทาง"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_routing_rule.py:0
 msgid "Destination Team"
 msgstr "ทีมปลายทาง"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Expires On"
 msgstr "หมดอายุเมื่อ"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/helpdesk_ticket_views.xml:0
-msgid "Fairness &amp; Queue"
-msgstr "ความเป็นธรรม &amp; คิว"
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.helpdesk_ticket_view_form_inherit_internal
+msgid "Fairness & Queue"
+msgstr "ความเป็นธรรม & คิว"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Impact"
 msgstr "ผลกระทบ"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/internal_issue_menus.xml:0
+#: model:ir.ui.menu,name:od19_internal_issue.menu_internal_issue_improvement_iso
 msgid "Improvement-ISO"
 msgstr "ปรับปรุง-ISO"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Insert Before Issue"
 msgstr "แทรกก่อนเรื่อง"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/helpdesk_queue_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.view_helpdesk_queue_request_form
 msgid "Insert Position (chosen by approver)"
 msgstr "ตำแหน่งแทรก (ผู้อนุมัติเลือก)"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Issue"
 msgstr "เรื่อง"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_routing_rule.py:0
 msgid "Issue Type"
 msgstr "ประเภทเรื่อง"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "KB Article Reference"
 msgstr "อ้างอิงบทความ KB"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_routing_rule.py:0
 msgid "Keywords"
 msgstr "คำสำคัญ"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_routing_rule.py:0
 msgid "Leave blank = applies to all types"
 msgstr "ปล่อยว่าง = ใช้กับทุกประเภท"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Main category selected by the reporter; used to route the issue to the correct team"
 msgstr "หมวดใหญ่ที่ผู้แจ้งเลือก ใช้ route เรื่องเข้าทีมที่ถูกต้อง"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/helpdesk_ticket_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.helpdesk_ticket_view_form_inherit_internal
 msgid "Materiality Threshold"
 msgstr "เกณฑ์ความสำคัญ"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/internal_issue_menus.xml:0
+#: model:ir.ui.menu,name:od19_internal_issue.menu_internal_issue_my
 msgid "My Issues"
 msgstr "เรื่องของฉัน"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Notify all channels immediately, but inserting into the queue still requires queue jump approval"
 msgstr "แจ้งเตือนทุกช่องทางทันที แต่การแทรกคิวยังต้องอนุมัติแซงคิว"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Previous Job"
 msgstr "งานก่อนหน้า"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/helpdesk_ticket_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.helpdesk_ticket_view_search_inherit_internal
 msgid "Private"
 msgstr "ส่วนตัว"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/helpdesk_ticket_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.helpdesk_ticket_view_search_inherit_internal
 msgid "Public"
 msgstr "สาธารณะ"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/helpdesk_ticket_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.helpdesk_ticket_view_form_inherit_internal
 msgid "Queue"
 msgstr "คิว"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Queue Inserted"
 msgstr "ถูกแทรกคิว"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/helpdesk_queue_request_views.xml:0
+#. odoo-python
+#: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
+#: model:ir.ui.menu,name:od19_internal_issue.menu_internal_issue_queue_request
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.view_helpdesk_queue_request_form
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.view_helpdesk_queue_request_tree
 msgid "Queue Jump Request"
 msgstr "คำขอแซงคิว"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Queue Jump Request Open Until"
 msgstr "เปิดให้ขอแซงคิวถึง"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Queue Jump Request Reason"
 msgstr "เหตุผลการขอแซงคิว"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Queue Owner Team Lead"
 msgstr "หัวหน้าทีมเจ้าของคิว"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Queue Position"
 msgstr "ตำแหน่งในคิว"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Queue Sequence"
 msgstr "ลำดับคิว"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/helpdesk_queue_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.view_helpdesk_queue_request_form
 msgid "Reject"
 msgstr "ปฏิเสธ"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Reporter"
 msgstr "ผู้แจ้ง"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Reporter Department Head"
 msgstr "หัวหน้าแผนกผู้แจ้ง"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Request Number"
 msgstr "เลขที่คำขอ"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/helpdesk_ticket_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.helpdesk_ticket_view_form_inherit_internal
 msgid "Request Queue Jump"
 msgstr "ขอแซงคิว"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Requester"
 msgstr "ผู้ขอ"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/helpdesk_routing_rule_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.view_helpdesk_routing_rule_form
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.view_helpdesk_routing_rule_tree
 msgid "Routing Rule"
 msgstr "กฎการส่งเรื่อง"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_routing_rule.py:0
 msgid "Rule Name"
 msgstr "ชื่อกฎ"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Status"
 msgstr "สถานะ"
 #. module: od19_internal_issue
-#: code:addons/od19_internal_issue/views/helpdesk_queue_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_internal_issue.view_helpdesk_queue_request_form
 msgid "Submit Request"
 msgstr "ส่งคำขอ"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "Team Leader Approval"
 msgstr "หัวหน้าทีมอนุมัติ"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_queue_request.py:0
 msgid "The approver selects the insert position in the queue"
 msgstr "ผู้อนุมัติเลือกตำแหน่งแทรกในคิว"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket_team.py:0
 msgid "Triage"
 msgstr "กล่องกลาง"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Urgency"
 msgstr "ความเร่งด่วน"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Urgent"
 msgstr "ฉุกเฉิน"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket_team.py:0
 msgid "Urgent Job Quota/Week"
 msgstr "โควตางานด่วน/สัปดาห์"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Used as the FIFO tie-breaker within the same priority (lower value = earlier)"
 msgstr "ใช้เป็นตัวตัดสิน FIFO ภายใน priority เดียวกัน (ค่าน้อย = ก่อน)"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Visibility"
 msgstr "การมองเห็น"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket.py:0
 msgid "Visible Departments"
 msgstr "แผนกที่มองเห็น"
 #. module: od19_internal_issue
+#. odoo-python
 #: code:addons/od19_internal_issue/models/helpdesk_ticket_team.py:0
 msgid "Weekly cap on high-priority jobs; exceeding the quota requires queue jump approval"
 msgstr "เพดานจำนวนงาน priority สูงต่อสัปดาห์; เกินโควต้าต้องขออนุมัติแซงคิว"

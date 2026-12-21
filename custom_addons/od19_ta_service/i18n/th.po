@@ -16,6 +16,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_ta_service
+#. odoo-python
 #: code:addons/od19_ta_service/models/helpdesk_ticket.py:0
 msgid "This ticket is linked to the Plant of the ATG register"
 msgstr "ตั๋วนี้ผูกกับไซต์ (Plant) ของทะเบียน ATG"

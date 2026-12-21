@@ -16,19 +16,23 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_stock_jasper
+#. odoo-python
 #: code:addons/od19_stock_jasper/wizard/delivery_report.py:0
 msgid "Print the preparer, reviewer and approver names in the signature block"
 msgstr "พิมพ์ชื่อผู้จัดทำ / ผู้ตรวจสอบ / ผู้อนุมัติ ในช่องลงนาม"
 
 #. module: od19_stock_jasper
+#. odoo-python
 #: code:addons/od19_stock_jasper/wizard/dead_stock_report.py:0
 msgid "AD = Christian Era\nBE = Buddhist Era"
 msgstr "AD = คริสตศักราช\nBE = พุทธศักราช"
 #. module: od19_stock_jasper
+#. odoo-python
 #: code:addons/od19_stock_jasper/wizard/delivery_report.py:0
 msgid "Print the employee signature image in the signature field"
 msgstr "พิมพ์รูปลายเซ็นพนักงานในช่องลงนาม"
 #. module: od19_stock_jasper
+#. odoo-python
 #: code:addons/od19_stock_jasper/wizard/stock_card_stock_moving_report.py:0
 msgid "Warehouse/location used to separate the inbound-outbound direction in the stock card"
 msgstr "คลัง/ตำแหน่งที่ใช้แยกทิศทางรับ-จ่ายในบัตรสินค้า"

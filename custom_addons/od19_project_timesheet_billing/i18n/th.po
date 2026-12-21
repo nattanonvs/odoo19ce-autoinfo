@@ -16,6 +16,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
 msgid ""
 "Cannot invoice the timesheets because none of the order lines are billed on "
@@ -28,6 +29,7 @@ msgstr ""
 "'Timesheets' และ 'นโยบายการออกใบแจ้งหนี้' = 'Delivered quantities' และลองอีกครั้ง"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
 msgid ""
 "Cannot invoice the timesheets because there are no billable, not-yet-invoiced "
@@ -39,6 +41,7 @@ msgstr ""
 "รายการที่เรียกเก็บตามเวลาที่ใช้ และลองอีกครั้ง"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
 msgid ""
 "Cannot invoice the timesheets because this sales order is in '%(state)s' "
@@ -49,6 +52,7 @@ msgstr ""
 "'%(state)s' ซึ่งยังไม่ยืนยัน ไปที่ฟอร์มใบสั่งขาย แล้วกด 'Confirm' และลองอีกครั้ง"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
 msgid ""
 "Cannot invoice the selected sales orders because none of them is confirmed. "
@@ -58,6 +62,7 @@ msgstr ""
 "ไปที่ฟอร์มใบสั่งขาย แล้วกด 'Confirm' และลองอีกครั้ง"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
 msgid ""
 "Cannot invoice the selected sales orders because none of their lines are "
@@ -70,6 +75,7 @@ msgstr ""
 "'Timesheets' และ 'นโยบายการออกใบแจ้งหนี้' = 'Delivered quantities' และลองอีกครั้ง"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
 msgid ""
 "Cannot invoice the selected sales orders because no uninvoiced timesheets "
@@ -81,6 +87,7 @@ msgstr ""
 "ทั้งหมด) และลองอีกครั้ง"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
 msgid ""
 "Cannot invoice the selected sales orders because the End Date (%(end)s) is "
@@ -92,6 +99,7 @@ msgstr ""
 "หรือเท่ากับวันที่เริ่มต้น และลองอีกครั้ง"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/models/account_analytic_line.py:0
 msgid ""
 "Cannot filter timesheets by 'Billable (Unbilled)' with these conditions. Go "
@@ -103,6 +111,7 @@ msgstr ""
 "'is not set' และลองอีกครั้ง"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/models/account_analytic_line.py:0
 msgid ""
 "Cannot open the sales order because this timesheet is not linked to a sales "
@@ -113,69 +122,137 @@ msgstr ""
 "ไปที่ฟอร์ม Timesheet แล้วตั้งค่า 'Sales Order Item' บนรายการ และลองอีกครั้ง"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
 #: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
 msgid "Invoice Timesheets"
 msgstr "เรียกเก็บจาก Timesheet"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
 #: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
 msgid "Invoices"
 msgstr "ใบแจ้งหนี้"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
 msgid "Sales Orders"
 msgstr "ใบสั่งขาย"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
 msgid "Sales Order"
 msgstr "ใบสั่งขาย"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
 msgid "add at least one order line"
 msgstr "เพิ่มรายการขายอย่างน้อยหนึ่งรายการ"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
 msgid "invoice the selected sales orders"
 msgstr "เรียกเก็บจากใบสั่งขายที่เลือก"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
 msgid "invoice the timesheets of this sales order"
 msgstr "เรียกเก็บจาก Timesheet ของใบสั่งขายนี้"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
 msgid "select at least one confirmed sales order"
 msgstr "เลือกใบสั่งขายที่ยืนยันแล้วอย่างน้อยหนึ่งรายการ"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
 msgid "select the invoicing address"
 msgstr "เลือกที่อยู่สำหรับออกใบแจ้งหนี้"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/models/project_project.py:0
 #: code:addons/od19_project_timesheet_billing/models/sale_order.py:0
 msgid "Unbilled Timesheets"
 msgstr "Timesheet รอเรียกเก็บ"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
 msgid "Invoice only Timesheets not yet invoiced within this date range (blank = all)"
 msgstr "เรียกเก็บเฉพาะ Timesheet ที่ยังไม่ถูกเรียกเก็บภายในช่วงวันที่นี้ (เว้นว่าง = ทั้งหมด)"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/wizards/od19_timesheet_invoice_wizard.py:0
 msgid "Select the confirmed sales order to invoice from Timesheet"
 msgstr "เลือกใบสั่งขายที่ยืนยันแล้วซึ่งต้องการเรียกเก็บจาก Timesheet"
 
 #. module: od19_project_timesheet_billing
+#. odoo-python
 #: code:addons/od19_project_timesheet_billing/models/account_analytic_line.py:0
 msgid "Timesheets linked to sales order lines that are billed on time spent and not yet invoiced"
 msgstr "Timesheet ที่ผูกกับรายการขายซึ่งเรียกเก็บตามเวลาที่ใช้ และยังไม่ได้ออกใบแจ้งหนี้"
+
+#. module: od19_project_timesheet_billing
+#. odoo-python
+#: code:addons/od19_project_timesheet_billing/models/:0
+msgid "Cannot filter timesheets by 'Billable (Unbilled)' with these conditions. Go to the Timesheets list › Filters, then use the 'Billable (Unbilled)' filter with 'is set' or 'is not set' and try again."
+msgstr "ไม่สามารถกรองใบบันทึกเวลาด้วย 'เรียกเก็บได้ (ยังไม่เรียกเก็บ)' ด้วยเงื่อนไขเหล่านี้ได้ กรุณาไปที่ รายการใบบันทึกเวลา › ตัวกรอง แล้วใช้ตัวกรอง 'เรียกเก็บได้ (ยังไม่เรียกเก็บ)' กับ 'มีค่า' หรือ 'ไม่มีค่า' แล้วลองอีกครั้ง"
+
+#. module: od19_project_timesheet_billing
+#. odoo-python
+#: code:addons/od19_project_timesheet_billing/models/:0
+msgid "Cannot invoice the selected sales orders because no uninvoiced timesheets were found in the selected period. Go to 'Date Range', then widen the period (or leave it blank to include all time) and try again."
+msgstr "ไม่สามารถออกใบแจ้งหนี้ให้ใบสั่งขายที่เลือกได้ เนื่องจากไม่พบใบบันทึกเวลาที่ยังไม่ได้ออกใบแจ้งหนี้ในช่วงเวลาที่เลือก กรุณาไปที่ 'ช่วงวันที่' แล้วขยายช่วงเวลา (หรือเว้นว่างเพื่อรวมเวลาทั้งหมด) แล้วลองอีกครั้ง"
+
+#. module: od19_project_timesheet_billing
+#. odoo-python
+#: code:addons/od19_project_timesheet_billing/models/:0
+msgid "Cannot invoice the selected sales orders because none of their lines are billed on timesheets. Go to the sales order › 'Order Lines' tab, then use a product with 'Service Type' = 'Timesheets' and 'Invoicing Policy' = 'Delivered quantities' and try again."
+msgstr "ไม่สามารถออกใบแจ้งหนี้ให้ใบสั่งขายที่เลือกได้ เนื่องจากไม่มีบรรทัดใดเรียกเก็บตามใบบันทึกเวลา กรุณาไปที่ ใบสั่งขาย › แท็บ 'รายการสั่งซื้อ' แล้วใช้สินค้าที่มี 'ประเภทบริการ' = 'ใบบันทึกเวลา' และ 'นโยบายการออกใบแจ้งหนี้' = 'ปริมาณที่ส่งมอบ' แล้วลองอีกครั้ง"
+
+#. module: od19_project_timesheet_billing
+#. odoo-python
+#: code:addons/od19_project_timesheet_billing/models/:0
+msgid "Cannot invoice the selected sales orders because none of them is confirmed. Go to the sales order form, then click 'Confirm' and try again."
+msgstr "ไม่สามารถออกใบแจ้งหนี้ให้ใบสั่งขายที่เลือกได้ เนื่องจากไม่มีรายการใดถูกยืนยัน กรุณาไปที่ฟอร์มใบสั่งขาย แล้วคลิก 'ยืนยัน' แล้วลองอีกครั้ง"
+
+#. module: od19_project_timesheet_billing
+#. odoo-python
+#: code:addons/od19_project_timesheet_billing/models/:0
+msgid "Cannot invoice the selected sales orders because the End Date (%(end)s) is earlier than the Start Date (%(start)s). Go to 'Date Range', then set the End Date on or after the Start Date and try again."
+msgstr "ไม่สามารถออกใบแจ้งหนี้ให้ใบสั่งขายที่เลือกได้ เนื่องจากวันที่สิ้นสุด (%(end)s) อยู่ก่อนวันที่เริ่มต้น (%(start)s) กรุณาไปที่ 'ช่วงวันที่' แล้วกำหนดวันที่สิ้นสุดให้เป็นวันเดียวกับหรือหลังวันที่เริ่มต้น แล้วลองอีกครั้ง"
+
+#. module: od19_project_timesheet_billing
+#. odoo-python
+#: code:addons/od19_project_timesheet_billing/models/:0
+msgid "Cannot invoice the timesheets because none of the order lines are billed on timesheets. Go to the sales order › 'Order Lines' tab, then use a product with 'Service Type' = 'Timesheets' and 'Invoicing Policy' = 'Delivered quantities' and try again."
+msgstr "ไม่สามารถออกใบแจ้งหนี้ให้ใบบันทึกเวลาได้ เนื่องจากไม่มีบรรทัดสั่งซื้อใดเรียกเก็บตามใบบันทึกเวลา กรุณาไปที่ ใบสั่งขาย › แท็บ 'รายการสั่งซื้อ' แล้วใช้สินค้าที่มี 'ประเภทบริการ' = 'ใบบันทึกเวลา' และ 'นโยบายการออกใบแจ้งหนี้' = 'ปริมาณที่ส่งมอบ' แล้วลองอีกครั้ง"
+
+#. module: od19_project_timesheet_billing
+#. odoo-python
+#: code:addons/od19_project_timesheet_billing/models/:0
+msgid "Cannot invoice the timesheets because there are no billable, not-yet-invoiced timesheets on this sales order. Go to the sales order › 'Timesheets' tab, then record time on a line that is billed on timesheets and try again."
+msgstr "ไม่สามารถออกใบแจ้งหนี้ให้ใบบันทึกเวลาได้ เนื่องจากไม่มีใบบันทึกเวลาที่เรียกเก็บได้และยังไม่ได้ออกใบแจ้งหนี้ในใบสั่งขายนี้ กรุณาไปที่ ใบสั่งขาย › แท็บ 'ใบบันทึกเวลา' แล้วบันทึกเวลาบนบรรทัดที่เรียกเก็บตามใบบันทึกเวลา แล้วลองอีกครั้ง"
+
+#. module: od19_project_timesheet_billing
+#. odoo-python
+#: code:addons/od19_project_timesheet_billing/models/:0
+msgid "Cannot invoice the timesheets because this sales order is in '%(state)s' status, not confirmed. Go to the sales order form, then click 'Confirm' and try again."
+msgstr "ไม่สามารถออกใบแจ้งหนี้ให้ใบบันทึกเวลาได้ เนื่องจากใบสั่งขายนี้อยู่ในสถานะ '%(state)s' ไม่ใช่ยืนยันแล้ว กรุณาไปที่ฟอร์มใบสั่งขาย แล้วคลิก 'ยืนยัน' แล้วลองอีกครั้ง"
+
+#. module: od19_project_timesheet_billing
+#. odoo-python
+#: code:addons/od19_project_timesheet_billing/models/:0
+msgid "Cannot open the sales order because this timesheet is not linked to a sales order line. Go to the Timesheet form, then set the 'Sales Order Item' on the line and try again."
+msgstr "ไม่สามารถเปิดใบสั่งขายได้ เนื่องจากใบบันทึกเวลานี้ไม่ได้เชื่อมโยงกับบรรทัดใบสั่งขาย กรุณาไปที่ฟอร์มใบบันทึกเวลา แล้วกำหนด 'รายการใบสั่งขาย' บนบรรทัด แล้วลองอีกครั้ง"
+

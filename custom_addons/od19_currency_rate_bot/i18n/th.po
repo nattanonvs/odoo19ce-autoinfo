@@ -25,3 +25,10 @@ msgstr "บอทอัตราแลกเปลี่ยน"
 #: model:res.groups,name:od19_currency_rate_bot.group_currency_rate_bar_viewer
 msgid "Can View Currency Rate Bar"
 msgstr "ดูแถบอัตราแลกเปลี่ยน"
+
+#. module: od19_currency_rate_bot
+#. odoo-python
+#: code:addons/od19_currency_rate_bot/models/:0
+msgid "Cannot reach the Bank of Thailand API. Please check the internet connection and try again."
+msgstr "ไม่สามารถเชื่อมต่อ API ของธนาคารแห่งประเทศไทยได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วลองอีกครั้ง"
+

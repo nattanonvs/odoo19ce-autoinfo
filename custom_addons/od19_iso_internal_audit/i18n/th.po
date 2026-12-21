@@ -16,31 +16,37 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Year must be between 2000 and 2100"
 msgstr "ปีต้องอยู่ระหว่าง 2000 ถึง 2100"
 
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Start date must not be after the end date"
 msgstr "วันที่เริ่มต้นต้องไม่หลังวันที่สิ้นสุด"
 
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Internal audit due soon: %s"
 msgstr "การตรวจสอบภายในใกล้ถึงกำหนด: %s"
 
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audit finding due soon: %s"
 msgstr "ข้อบกพร่องจากการตรวจสอบใกล้ครบกำหนด: %s"
 
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audit finding overdue: %s"
 msgstr "ข้อบกพร่องจากการตรวจสอบเกินกำหนด: %s"
 
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid ""
 "Audit '%(title)s' (No. %(name)s) will start within "
@@ -50,6 +56,7 @@ msgstr ""
 "%(days)s วัน (วันที่วางแผน: %(due)s) แผนก: %(dept)s"
 
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid ""
 "Finding '%(title)s' (Audit %(audit)s) must be resolved "
@@ -59,6 +66,7 @@ msgstr ""
 "ภายใน %(days)s วัน (วันครบกำหนด: %(due)s)"
 
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid ""
 "Finding '%(title)s' (Audit %(audit)s) is %(days)s day(s) "
@@ -68,226 +76,287 @@ msgstr ""
 "%(days)s วัน (วันครบกำหนด: %(due)s)"
 
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model:ir.ui.menu,name:od19_iso_internal_audit.menu_iso_audit_program
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_program_form
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_program_tree
 msgid "Annual Audit Plan"
 msgstr "แผนการตรวจสอบประจำปี"
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_program_form
 msgid "Approve"
 msgstr "อนุมัติ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Attachment"
 msgstr "ไฟล์แนบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audit Close Date"
 msgstr "วันที่ปิดการตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audit Criteria"
 msgstr "เกณฑ์การตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audit Date"
 msgstr "วันที่ตรวจสอบ"
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model:ir.ui.menu,name:od19_iso_internal_audit.menu_iso_audit_finding
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_finding_form
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_finding_tree
 msgid "Audit Finding"
 msgstr "ผลการตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audit Findings"
 msgstr "ผลการตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audit Plan"
 msgstr "แผนการตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audit Plan Name"
 msgstr "ชื่อแผนการตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audit Result Summary"
 msgstr "สรุปผลการตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audit Scope"
 msgstr "ขอบเขตการตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audit Topic"
 msgstr "หัวข้อการตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audit Type"
 msgstr "ประเภทการตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audited Department"
 msgstr "แผนกที่ถูกตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audited ISO Clause"
 msgstr "ข้อ ISO ที่ตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Audited Process"
 msgstr "กระบวนการที่ตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Auditor"
 msgstr "ผู้ตรวจสอบ"
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_form
 msgid "Cancel"
 msgstr "ยกเลิก"
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_finding_form
 msgid "Check"
 msgstr "ตรวจสอบ"
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_finding_form
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_program_form
 msgid "Close"
 msgstr "ปิด"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Close Date"
 msgstr "วันที่ปิด"
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_form
 msgid "Close Review"
 msgstr "ปิดการตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Company"
 msgstr "บริษัท"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Corrective Action"
 msgstr "การแก้ไข"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Details"
 msgstr "รายละเอียด"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Due Date"
 msgstr "วันกำหนด"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "End Date"
 msgstr "วันที่สิ้นสุด"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Evidence"
 msgstr "หลักฐาน"
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_form
 msgid "Follow-Up"
 msgstr "ติดตามผล"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Follow-up Date"
 msgstr "วันที่ติดตามผล"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "ISO Clause"
 msgstr "ข้อ ISO"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "ISO Standard"
 msgstr "มาตรฐาน ISO"
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_finding_form
 msgid "In Progress"
 msgstr "กำลังแก้ไข"
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model:ir.ui.menu,name:od19_iso_internal_audit.menu_iso_audit
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_form
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_tree
 msgid "Internal Audit"
 msgstr "การตรวจสอบภายใน"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Lead Auditor"
 msgstr "หัวหน้าผู้ตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Level"
 msgstr "ระดับ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Note"
 msgstr "หมายเหตุ"
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_form
 msgid "Plan"
 msgstr "วางแผน"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Planned Date"
 msgstr "วันที่วางแผน"
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_finding_form
 msgid "Reopen"
 msgstr "เปิดใหม่"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Report Date"
 msgstr "วันที่รายงาน"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Requirement"
 msgstr "ข้อกำหนด"
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_form
 msgid "Reset to Draft"
 msgstr "กลับเป็นร่าง"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Responsible"
 msgstr "ผู้รับผิดชอบ"
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_form
 msgid "Result Report"
 msgstr "รายงานผล"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Review"
 msgstr "การตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Review Number"
 msgstr "เลขที่การตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Root Cause"
 msgstr "สาเหตุที่แท้จริง"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Scope"
 msgstr "ขอบเขต"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Start Date"
 msgstr "วันที่เริ่ม"
 #. module: od19_iso_internal_audit
-#: code:addons/od19_iso_internal_audit/views/audit_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_internal_audit.view_iso_audit_form
 msgid "Start Review"
 msgstr "เริ่มตรวจสอบ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Status"
 msgstr "สถานะ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Subject"
 msgstr "หัวข้อ"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Summary"
 msgstr "ผลสรุป"
 #. module: od19_iso_internal_audit
+#. odoo-python
 #: code:addons/od19_iso_internal_audit/models/audit.py:0
 msgid "Year"
 msgstr "ปี"
+
+#. module: od19_iso_internal_audit
+#. odoo-python
+#: code:addons/od19_iso_internal_audit/models/:0
+msgid "Cannot save this audit because Start Date %(start)s is after End Date %(end)s. Go to Internal Audit › Start Date, then set it on or before the End Date and try again."
+msgstr "ไม่สามารถบันทึกการตรวจสอบนี้ได้ เนื่องจากวันที่เริ่มต้น %(start)s อยู่หลังวันที่สิ้นสุด %(end)s กรุณาไปที่ การตรวจสอบภายใน › วันที่เริ่มต้น แล้วกำหนดให้เป็นวันเดียวกับหรือก่อนวันที่สิ้นสุด แล้วลองอีกครั้ง"
+
+#. module: od19_iso_internal_audit
+#. odoo-python
+#: code:addons/od19_iso_internal_audit/models/:0
+msgid "Cannot save this audit programme because Year %(year)s is out of range. Go to Audit Programme › Year, then enter a year between 2000 and 2100 and try again."
+msgstr "ไม่สามารถบันทึกแผนการตรวจสอบนี้ได้ เนื่องจากปี %(year)s อยู่นอกช่วงที่กำหนด กรุณาไปที่ แผนการตรวจสอบ › ปี แล้วกรอกปีระหว่าง 2000 ถึง 2100 แล้วลองอีกครั้ง"
+

@@ -16,6 +16,6 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_user_guide_manual
-#: code:addons/od19_user_guide_manual/views/guide_menus.xml:0
+#: model:ir.ui.menu,name:od19_user_guide_manual.menu_od19_user_guide_manual
 msgid "User Manual (Full Version)"
 msgstr "คู่มือการใช้งาน (ฉบับเต็ม)"

@@ -16,6 +16,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_ta_portal
+#. odoo-python
 #: code:addons/od19_ta_portal/models/od19_ta_plant.py:0
 msgid "Proportion of tanks with ATG equipment to total tanks at the site (0-100)"
 msgstr "สัดส่วนถังที่มีอุปกรณ์ ATG ต่อจำนวนถังทั้งหมดในไซต์"

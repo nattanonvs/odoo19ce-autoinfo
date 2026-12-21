@@ -16,149 +16,168 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_claim_document
+#. odoo-python
 #: code:addons/od19_claim_document/models/od19_claim_form.py:0
 msgid "No template form file is available for printing"
 msgstr "ยังไม่มีไฟล์แบบฟอร์มต้นแบบสำหรับพิมพ์"
 
 #. module: od19_claim_document
+#. odoo-python
 #: code:addons/od19_claim_document/models/od19_claim_request.py:0
 msgid "No form has been selected for this request"
 msgstr "ยังไม่ได้ระบุแบบฟอร์มสำหรับเรื่องนี้"
 
 #. module: od19_claim_document
+#. odoo-python
 #: code:addons/od19_claim_document/models/od19_claim_request.py:0
 msgid "submit this claim"
 msgstr "ยื่นเรื่องเรียกร้องนี้"
 
 #. module: od19_claim_document
+#. odoo-python
 #: code:addons/od19_claim_document/models/od19_claim_request.py:0
 msgid "select the counterparty / related person"
 msgstr "เลือกคู่ค้า/ผู้เกี่ยวข้อง"
 
 #. module: od19_claim_document
+#. odoo-python
 #: code:addons/od19_claim_document/models/od19_claim_request.py:0
 msgid "describe the claim or request"
 msgstr "อธิบายรายละเอียดของเรื่องเรียกร้อง/คำขอ"
 
 #. module: od19_claim_document
+#. odoo-python
 #: code:addons/od19_claim_document/models/od19_claim_request.py:0
 #, python-format
 msgid "Cannot submit this claim because it is in '%(state)s' status. Only draft claims can be submitted."
 msgstr "ไม่สามารถยื่นเรื่องเรียกร้องนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะเรื่องที่เป็นฉบับร่างเท่านั้นที่ยื่นได้"
 
 #. module: od19_claim_document
+#. odoo-python
 #: code:addons/od19_claim_document/models/od19_claim_request.py:0
 #, python-format
 msgid "Cannot approve this claim because it is in '%(state)s' status. Only submitted claims can be approved."
 msgstr "ไม่สามารถอนุมัติเรื่องเรียกร้องนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะเรื่องที่ยื่นแล้วเท่านั้นที่อนุมัติได้"
 
 #. module: od19_claim_document
+#. odoo-python
 #: code:addons/od19_claim_document/models/od19_claim_request.py:0
 #, python-format
 msgid "Cannot close this claim because it is in '%(state)s' status. Only submitted or approved claims can be closed."
 msgstr "ไม่สามารถปิดเรื่องเรียกร้องนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะเรื่องที่ยื่นแล้วหรืออนุมัติแล้วเท่านั้นที่ปิดได้"
 
 #. module: od19_claim_document
+#. odoo-python
 #: code:addons/od19_claim_document/models/od19_claim_request.py:0
 #, python-format
 msgid "Cannot cancel this claim because it is in '%(state)s' status. Closed or cancelled claims cannot be cancelled."
 msgstr "ไม่สามารถยกเลิกเรื่องเรียกร้องนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เรื่องที่ปิดแล้วหรือยกเลิกแล้วไม่สามารถยกเลิกได้"
 
 #. module: od19_claim_document
+#. odoo-python
 #: code:addons/od19_claim_document/models/od19_claim_request.py:0
 msgid "Cannot reset this claim to draft because it is already in 'draft' status."
 msgstr "ไม่สามารถกลับเป็นฉบับร่างได้ เนื่องจากเรื่องนี้อยู่ในสถานะ 'ฉบับร่าง' อยู่แล้ว"
 
 #. module: od19_claim_document
+#. odoo-python
 #: code:addons/od19_claim_document/models/od19_claim_request.py:0
 msgid "Cannot print this claim because no form has been selected. Go to Claim File, then select a form in the 'Form' field, then press Print Form again."
 msgstr "ไม่สามารถพิมพ์เรื่องเรียกร้องนี้ได้ เนื่องจากยังไม่ได้เลือกแบบฟอร์ม กรุณาไปที่แฟ้มเรื่องเรียกร้อง แล้วเลือกแบบฟอร์มในช่อง 'แบบฟอร์ม' จากนั้นกดพิมพ์แบบฟอร์มอีกครั้ง"
 
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_form
 msgid "Approve"
 msgstr "อนุมัติ"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_form
 msgid "Attachment/Evidence"
 msgstr "ไฟล์แนบ/หลักฐาน"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_form
 msgid "Cancel"
 msgstr "ยกเลิก"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_form
 msgid "Claim"
 msgstr "เรื่องเรียกร้อง"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_menus.xml:0
+#. odoo-python
+#: code:addons/od19_claim_document/models/od19_claim_request.py:0
+#: model:ir.ui.menu,name:od19_claim_document.menu_od19_claim_request
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_tree
 msgid "Claim File"
 msgstr "แฟ้มเรื่องเรียกร้อง"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_form_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_form_form
 msgid "Claim Form"
 msgstr "แบบฟอร์มเรื่องเรียกร้อง"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_form_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_form_search
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_search
 msgid "Claim Type"
 msgstr "ชนิดเรื่องเรียกร้อง"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_form
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_search
 msgid "Close Issue"
 msgstr "ปิดเรื่อง"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_search
 msgid "Department"
 msgstr "แผนก"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_form
 msgid "Details"
 msgstr "รายละเอียด"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_search
 msgid "Do Not Destroy"
 msgstr "ห้ามทำลาย"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_form
 msgid "Document Archiving"
 msgstr "การจัดเก็บเอกสาร"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_search
 msgid "Draft"
 msgstr "ฉบับร่าง"
 #. module: od19_claim_document
+#. odoo-python
 #: code:addons/od19_claim_document/models/od19_claim_form.py:0
 msgid "File uploaded to the system to print out as hard-copy evidence"
 msgstr "ไฟล์ที่ใช้อัปโหลดไว้ในระบบ เพื่อพิมพ์ออกมาเก็บเป็นหลักฐาน hard copy"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_form_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_form_form
 msgid "Form File"
 msgstr "ไฟล์แบบฟอร์ม"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_form_views.xml:0
+#: model:ir.ui.menu,name:od19_claim_document.menu_od19_claim_form
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_form_tree
 msgid "Form Register"
 msgstr "ทะเบียนแบบฟอร์ม"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_form_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_form_form
 msgid "Note"
 msgstr "หมายเหตุ"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_form_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_form_form
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_form
 msgid "Print Form"
 msgstr "พิมพ์แบบฟอร์ม"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_form_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_form_form
 msgid "Print History"
 msgstr "ประวัติการพิมพ์"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_form
 msgid "Reset to Draft"
 msgstr "กลับเป็นฉบับร่าง"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_search
 msgid "Status"
 msgstr "สถานะ"
 #. module: od19_claim_document
-#: code:addons/od19_claim_document/views/od19_claim_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_claim_document.view_od19_claim_request_form
 msgid "Submit Issue"
 msgstr "ยื่นเรื่อง"
