@@ -147,20 +147,33 @@ class AccountCheque(models.Model):
         self.ensure_one()
         acc = self.company_id.cheque_received_account_id
         if not acc:
-            raise UserError(_("Please set the Cheque Received Account in company settings."))
+            raise UserError(_(
+                "Cannot post this cheque because the Cheque Received Account "
+                "is not set. Go to Settings \u203a Cheque Management \u203a "
+                "Cheque Received Account, then select the account and try "
+                "again."
+            ))
         return acc.id
 
     def _get_cheque_paid_account_id(self):
         self.ensure_one()
         acc = self.company_id.cheque_paid_account_id
         if not acc:
-            raise UserError(_("Please set the Cheque Paid Account in company settings."))
+            raise UserError(_(
+                "Cannot post this cheque because the Cheque Paid Account is "
+                "not set. Go to Settings \u203a Cheque Management \u203a "
+                "Cheque Paid Account, then select the account and try again."
+            ))
         return acc.id
 
     def _get_bank_account_id(self):
         self.ensure_one()
         if not self.journal_id or not self.journal_id.default_account_id:
-            raise UserError(_("Please set a default account on the bank journal %s.") % self.journal_id.name)
+            raise UserError(_(
+                "Cannot post this cheque because the Bank Account is not "
+                "set. Go to Cheque Details \u203a Bank Account, then select a "
+                "bank journal that has a default account and try again."
+            ))
         return self.journal_id.default_account_id.id
 
     def _create_cheque_move(self, debit_account_id, credit_account_id, ref, date=None):
@@ -379,7 +392,12 @@ class AccountCheque(models.Model):
         """
         self.ensure_one()
         if self.cheque_type != "customer":
-            raise UserError(_("Only customer cheques can be registered as a receipt payment."))
+            raise UserError(_(
+                "Cannot register this cheque as a receipt because it is an "
+                "issued (supplier) cheque. Go to Cheque Details \u203a Type, "
+                "then set the Type to 'Customer Cheque (Received)' and try "
+                "again."
+            ))
         self._od19_require(
             ["journal_id"], _("register this cheque as a receipt")
         )
@@ -414,7 +432,13 @@ class AccountCheque(models.Model):
             raise_if_not_found=False,
         )
         if not method:
-            raise UserError(_("The 'Cheque (Received)' payment method is missing."))
+            raise UserError(_(
+                "Cannot register this cheque as a receipt because the "
+                "'Cheque (Received)' payment method is missing. Go to "
+                "Accounting \u203a Configuration \u203a Payment Methods, then "
+                "make sure the 'Cheque (Received)' method exists and try "
+                "again."
+            ))
         method_line = journal.inbound_payment_method_line_ids.filtered(
             lambda line: line.payment_method_id == method
         )[:1]
@@ -437,10 +461,20 @@ class AccountCheque(models.Model):
         company = self.company_id
         cheque_received_account = company.cheque_received_account_id
         if not cheque_received_account:
-            raise UserError(_("Please set the Cheque Received Account in company settings."))
+            raise UserError(_(
+                "Cannot deposit this cheque because the Cheque Received "
+                "Account is not set. Go to Settings \u203a Cheque Management "
+                "\u203a Cheque Received Account, then select the account and "
+                "try again."
+            ))
         journal = self.journal_id or self.payment_id.journal_id
         if not journal or not journal.default_account_id:
-            raise UserError(_("Please set a bank journal with a default account on the cheque."))
+            raise UserError(_(
+                "Cannot deposit this cheque because no bank journal with a "
+                "default account is set. Go to Cheque Details \u203a Bank "
+                "Account, then select a bank journal that has a default "
+                "account and try again."
+            ))
         deposit_date = self.due_date or self.cheque_date or fields.Date.context_today(self)
         payment = self.env["account.payment"].create({
             "payment_type": "inbound",

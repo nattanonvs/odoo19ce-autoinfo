@@ -152,9 +152,11 @@ class Od19IsoPrintCopy(models.Model):
     def action_issue(self):
         for rec in self:
             if rec.state != RESERVED:
-                raise UserError(
-                    _("Only reserved copies can be issued")
-                )
+                raise UserError(_(
+                    "Cannot issue this copy because it is not reserved. Go to "
+                    "Copy \u203a Status, then only issue copies that are "
+                    "reserved and try again."
+                ))
             rec.state = ISSUED
             if not rec.issue_date:
                 rec.issue_date = fields.Date.today()
@@ -165,7 +167,11 @@ class Od19IsoPrintCopy(models.Model):
     def action_return(self):
         for rec in self:
             if rec.state != ISSUED:
-                raise UserError(_("Only issued copies can be returned"))
+                raise UserError(_(
+                    "Cannot return this copy because it is not issued. Go to "
+                    "Copy \u203a Status, then only return copies that are "
+                    "issued and try again."
+                ))
             rec.state = RETURNED
             rec.return_date = fields.Date.today()
             rec.message_post(
@@ -175,18 +181,24 @@ class Od19IsoPrintCopy(models.Model):
     def action_destroy(self):
         for rec in self:
             if rec.state not in (RESERVED, ISSUED):
-                raise UserError(
-                    _("Only copies that are not returned or replaced can be destroyed")
-                )
+                raise UserError(_(
+                    "Cannot destroy this copy because it is already returned, "
+                    "replaced, destroyed or lost. Go to Copy \u203a Status, then "
+                    "only destroy copies that are reserved or issued and try "
+                    "again."
+                ))
             rec.state = DESTROYED
             rec.message_post(body=_("Copy %s destroyed") % rec.name)
 
     def action_mark_lost(self):
         for rec in self:
             if rec.state not in (RESERVED, ISSUED):
-                raise UserError(
-                    _("Only copies that are not returned or replaced can be marked as lost")
-                )
+                raise UserError(_(
+                    "Cannot mark this copy as lost because it is already "
+                    "returned, replaced, destroyed or lost. Go to Copy \u203a "
+                    "Status, then only mark copies that are reserved or issued "
+                    "as lost and try again."
+                ))
             rec.state = LOST
             rec.message_post(body=_("Copy %s marked as lost") % rec.name)
 

@@ -67,6 +67,25 @@ class TestSaleGate(CreditGateCommon):
         self._blacklist()
         self.assertIn("Blacklist", order.od19_gate_blocked_reason)
 
+    def test_blacklist_block_message_is_actionable(self):
+        """The blacklist gate must answer What / Where / What-to-do."""
+        self._blacklist()
+        with self.assertRaisesRegex(UserError, "Go to") as cm:
+            self.env["sale.order"].create(self._quotation_vals(self.contact))
+        message = str(cm.exception)
+        self.assertIn("Blacklist Status", message)
+        self.assertIn("Credit Reviewer", message)
+        self.assertIn("Credit & Risk", message)
+
+    def test_credit_block_message_is_actionable(self):
+        """The credit gate must answer What / Where / What-to-do."""
+        self.customer.sudo().od19_credit_request_state = "not_requested"
+        with self.assertRaisesRegex(UserError, "Go to") as cm:
+            self.env["sale.order"].create(self._quotation_vals(term=self.term_30))
+        message = str(cm.exception)
+        self.assertIn("credit sales", message)
+        self.assertIn("Credit & Risk", message)
+
     def test_confirmed_orders_not_revalidated(self):
         order = self.env["sale.order"].create(self._quotation_vals(term=self.term_immediate))
         order.action_confirm()

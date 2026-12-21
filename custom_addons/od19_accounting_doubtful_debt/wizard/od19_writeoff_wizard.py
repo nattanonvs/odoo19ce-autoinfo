@@ -81,7 +81,13 @@ class Od19DoubtfulDebtWriteoffWizard(models.TransientModel):
         self.ensure_one()
         lines = self.line_ids.filtered(lambda line: line.move_line_id)
         if not lines:
-            raise UserError(_("No receivable lines to write off"))
+            raise UserError(
+                _(
+                    "Cannot create this write-off because no receivable lines "
+                    "are selected. Choose a partner to load its open "
+                    "receivables, select the lines to write off, then try again."
+                )
+            )
         writeoff = self.env["od19.doubtful.debt.writeoff"].create(
             {
                 "partner_id": self.partner_id.id,

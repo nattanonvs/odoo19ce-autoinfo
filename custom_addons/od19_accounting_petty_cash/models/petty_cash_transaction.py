@@ -1,11 +1,11 @@
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 
 class PettyCashTransaction(models.Model):
     _name = "petty.cash.transaction"
     _description = "Petty Cash Transaction"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "date desc, id desc"
 
     fund_id = fields.Many2one(
@@ -123,35 +123,110 @@ class PettyCashTransaction(models.Model):
                 transaction.od19_document_type != "payment_certificate"
             )
 
+    # ------------------------------------------------------------------
+    # Validation (P5)
+    # ------------------------------------------------------------------
+    def _od19_state_label(self):
+        """Human label of the current state, for actionable error messages."""
+        self.ensure_one()
+        return dict(self._fields["state"].selection).get(self.state, self.state)
+
+    def _od19_type_label(self):
+        """Human label of the transaction type, for actionable messages."""
+        self.ensure_one()
+        return dict(self._fields["transaction_type"].selection).get(
+            self.transaction_type, self.transaction_type
+        )
+
+    def _od19_gate_specs(self):
+        """Required data enforced before a petty cash transaction can be posted."""
+        header = _("the header")
+        fields_required = ["journal_id"]
+        section_map = {"journal_id": header}
+        fix_map = {
+            "journal_id": _("select the journal used for this petty cash transaction"),
+        }
+        if self.transaction_type == "expense":
+            fields_required.append("expense_account_id")
+            section_map["expense_account_id"] = header
+            fix_map["expense_account_id"] = _(
+                "select the expense account the petty cash is spent on"
+            )
+        return {"post": (fields_required, section_map, fix_map)}
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     @api.constrains("amount")
     def _check_amount(self):
         for transaction in self:
             if transaction.amount <= 0:
                 raise ValidationError(
-                    _("Amount must be greater than zero.")
+                    _(
+                        "Cannot save this petty cash transaction because the "
+                        "amount must be greater than zero. Go to the header, set "
+                        "Amount to a value above zero, then try again."
+                    )
                 )
 
     @api.constrains("transaction_type", "expense_account_id")
     def _check_expense_account(self):
         for transaction in self:
-            if transaction.transaction_type == "expense" and not transaction.expense_account_id:
+            if (
+                transaction.transaction_type == "expense"
+                and not transaction.expense_account_id
+            ):
                 raise ValidationError(
-                    _("Expense account is required for expense transactions.")
+                    _(
+                        "Cannot save this petty cash expense because the expense "
+                        "account is missing. Go to the header, select the Expense "
+                        "Account the petty cash is spent on, then try again."
+                    )
                 )
 
     def action_post(self):
         for transaction in self:
             if transaction.state != "draft":
-                continue
+                raise UserError(
+                    _(
+                        "Cannot post this petty cash transaction because it is in "
+                        "the '%(state)s' state. A transaction can only be posted "
+                        "once, so create a new transaction to post another entry.",
+                        state=transaction._od19_state_label(),
+                    )
+                )
+            transaction._od19_gate(
+                "post", _("post this petty cash transaction")
+            )
+            if transaction.fund_id.state != "active":
+                raise UserError(
+                    _(
+                        "Cannot post this petty cash transaction because the fund "
+                        "'%(fund)s' is inactive. Go to the fund, click Activate, "
+                        "then try again.",
+                        fund=transaction.fund_id.display_name,
+                    )
+                )
             if transaction.transaction_type == "expense":
                 if transaction.fund_id.balance < transaction.amount:
                     raise ValidationError(
-                        _("Insufficient petty cash balance.")
+                        _(
+                            "Cannot post this petty cash expense because the "
+                            "amount (%(amount)s) is greater than the available "
+                            "balance of the fund '%(fund)s' (%(balance)s). Reduce "
+                            "the amount or replenish the fund, then try again.",
+                            amount=transaction.amount,
+                            fund=transaction.fund_id.display_name,
+                            balance=transaction.fund_id.balance,
+                        )
                     )
-            if not transaction.journal_id:
-                raise ValidationError(
-                    _("Please select a journal.")
-                )
             move_vals = transaction._prepare_move_vals()
             move = self.env["account.move"].create(move_vals)
             move.action_post()
@@ -162,7 +237,15 @@ class PettyCashTransaction(models.Model):
         """ตัดบัญชีเงินสดย่อยกับรายการคู่ที่เกี่ยวข้อง (reconcile)."""
         for transaction in self:
             if transaction.state != "posted" or not transaction.move_id:
-                continue
+                raise UserError(
+                    _(
+                        "Cannot reconcile this petty cash transaction because it "
+                        "is in the '%(state)s' state. Only a posted transaction "
+                        "with a journal entry can be reconciled, so post it first "
+                        "and then try again.",
+                        state=transaction._od19_state_label(),
+                    )
+                )
             transaction.move_id._od19_reconcile_account_lines(
                 transaction.fund_id.account_id.id
             )
@@ -171,7 +254,14 @@ class PettyCashTransaction(models.Model):
     def action_cancel(self):
         for transaction in self:
             if transaction.state != "posted":
-                continue
+                raise UserError(
+                    _(
+                        "Cannot cancel this petty cash transaction because it is "
+                        "in the '%(state)s' state. Only a posted transaction can "
+                        "be cancelled, so post it first and then try again.",
+                        state=transaction._od19_state_label(),
+                    )
+                )
             if transaction.move_id:
                 transaction.move_id.with_context(
                     od19_skip_reason=True
@@ -181,7 +271,15 @@ class PettyCashTransaction(models.Model):
     def action_draft(self):
         for transaction in self:
             if transaction.state != "cancelled":
-                continue
+                raise UserError(
+                    _(
+                        "Cannot reset this petty cash transaction to draft "
+                        "because it is in the '%(state)s' state. Only a cancelled "
+                        "transaction can be reset to draft, so cancel it first and "
+                        "then try again.",
+                        state=transaction._od19_state_label(),
+                    )
+                )
             if transaction.move_id:
                 transaction.move_id.button_draft()
                 transaction.move_id.unlink()

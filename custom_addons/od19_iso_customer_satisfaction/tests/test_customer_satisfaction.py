@@ -157,3 +157,55 @@ class TestIsoCustomerSatisfaction(TransactionCase):
 
         report.action_done()
         self.assertEqual(report.state, "done")
+
+
+@tagged("post_install", "-at_install")
+class TestIsoCustomerSatisfactionActionableFeedback(TransactionCase):
+    """P5: validation messages must be actionable (What / Where / fix)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.partner = cls.env["res.partner"].create(
+            {"name": "CSAT Feedback Customer"}
+        )
+
+    def _create_survey(self):
+        return self.env["od19.iso.customer.satisfaction"].create({
+            "partner_id": self.partner.id,
+            "date": fields.Date.today(),
+            "method": "questionnaire",
+        })
+
+    def _assert_actionable(self, message, *needles):
+        for needle in needles:
+            self.assertIn(needle, message)
+        self.assertIn("try again", message)
+
+    def test_score_above_max_message_is_actionable(self):
+        survey = self._create_survey()
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.iso.csat.item"].create({
+                "survey_id": survey.id,
+                "name": "Bad Item",
+                "category": "quality",
+                "max_score": 5,
+                "score": 10,
+            })
+        self._assert_actionable(
+            str(ctx.exception), "Customer Satisfaction", "Achieved Score"
+        )
+
+    def test_score_negative_message_is_actionable(self):
+        survey = self._create_survey()
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.iso.csat.item"].create({
+                "survey_id": survey.id,
+                "name": "Negative Item",
+                "category": "quality",
+                "max_score": 5,
+                "score": -1,
+            })
+        self._assert_actionable(
+            str(ctx.exception), "Customer Satisfaction", "Achieved Score"
+        )

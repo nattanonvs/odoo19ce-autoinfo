@@ -3,12 +3,12 @@
 
 {
     "name": "OD19 Claim Document Store",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.1.0",
     "category": "Document Management",
     "summary": "ที่เก็บเอกสารสำหรับทำเรื่องเรียกร้อง/คำขอของบริษัท (หมวด + ทะเบียนแบบฟอร์ม + แฟ้มเรื่องเรียกร้อง)",
     "author": "TRAE",
     "license": "LGPL-3",
-    "depends": ["od19_document_hub", "mail", "hr"],
+    "depends": ["od19_document_hub", "od19_validation", "mail", "hr"],
     "data": [
         "security/ir.model.access.csv",
         "data/od19_claim_category_data.xml",

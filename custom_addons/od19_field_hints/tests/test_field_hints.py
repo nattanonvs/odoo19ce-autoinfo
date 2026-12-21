@@ -182,3 +182,82 @@ class TestFieldHints(TransactionCase):
         self.assertIn("fieldComponentProps", source)
         self.assertIn('"placeholder" in props', source)
         self.assertIn("session.od19_field_hints", source)
+
+    # ---- Readiness Indicator (§8.3) ----------------------------------------
+
+    def test_config_includes_readiness(self):
+        """config ต้องมีคีย์ readiness (enabled + state_map) สำหรับ readiness indicator"""
+        config = self.env["od19.field.hints"]._get_client_config()
+        self.assertIn("readiness", config)
+        self.assertIn("enabled", config["readiness"])
+        self.assertTrue(config["readiness"]["enabled"])
+        self.assertEqual(config["readiness"]["state_map"], {})
+
+    def test_settings_toggle_readiness(self):
+        settings = self.env["res.config.settings"].create(
+            {"od19_field_hints_readiness": False}
+        )
+        settings.execute()
+        config = self.env["od19.field.hints"]._get_client_config()
+        self.assertFalse(config["readiness"]["enabled"])
+        self.env["ir.config_parameter"].sudo().set_param(
+            "od19_field_hints.readiness", "True"
+        )
+
+    def test_readiness_assets_are_wired_into_backend_bundle(self):
+        assets = self.env["ir.qweb"]._get_asset_content("web.assets_backend")[0]
+        urls = [asset["url"] for asset in assets]
+        self.assertIn("/od19_field_hints/static/src/js/readiness_indicator.js", urls)
+        self.assertIn("/od19_field_hints/static/src/xml/readiness_indicator.xml", urls)
+
+    def test_readiness_js_supports_five_states(self):
+        """engine ต้องรองรับ 5 สถานะตาม §8.3 และใช้ msgid (ไม่ hardcode ไทย)"""
+        from pathlib import Path
+
+        from odoo.modules.module import get_module_path
+
+        source = (
+            Path(get_module_path("od19_field_hints"))
+            / "static/src/js/readiness_indicator.js"
+        ).read_text(encoding="utf-8")
+        for key in ("ready", "warning", "error", "waiting", "missing"):
+            self.assertIn(f"{key}:", source)
+        # ป้ายข้อความต้องผ่าน _t() (EN msgid) เพื่อแปลใน th.po
+        self.assertIn('_t("Ready")', source)
+        self.assertIn('_t("Warning")', source)
+        self.assertIn('_t("Error")', source)
+        self.assertIn('_t("Waiting for Review")', source)
+        self.assertIn('_t("Missing Info")', source)
+
+    def test_readiness_js_is_scoped_and_patches_targets(self):
+        """readiness ต้อง scope เฉพาะ form และ patch FormStatusIndicator + ListRenderer"""
+        from pathlib import Path
+
+        from odoo.modules.module import get_module_path
+
+        source = (
+            Path(get_module_path("od19_field_hints"))
+            / "static/src/js/readiness_indicator.js"
+        ).read_text(encoding="utf-8")
+        self.assertIn("computeReadiness", source)
+        self.assertIn("isScopedFieldUX", source)
+        self.assertIn("session.od19_field_hints", source)
+        self.assertIn("FormStatusIndicator.prototype", source)
+        self.assertIn("ListRenderer.prototype", source)
+
+    def test_readiness_template_is_accessible(self):
+        """template ต้องมี text alternative (title/aria-label + role=status)"""
+        from pathlib import Path
+
+        from odoo.modules.module import get_module_path
+
+        source = (
+            Path(get_module_path("od19_field_hints"))
+            / "static/src/xml/readiness_indicator.xml"
+        ).read_text(encoding="utf-8")
+        self.assertIn('t-inherit="web.FormStatusIndicator"', source)
+        self.assertIn('t-inherit="web.ListRenderer.RecordRow"', source)
+        self.assertIn('t-att-aria-label', source)
+        self.assertIn('role="status"', source)
+        # คลาส CSS ของ readiness ถูกใช้ที่ template (ไม่ใช่ JS) — ยืนยัน namespace
+        self.assertIn("o_od19_rd_", source)

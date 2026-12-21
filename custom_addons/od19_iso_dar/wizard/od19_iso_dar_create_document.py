@@ -23,7 +23,12 @@ class Od19IsoDarCreateDocument(models.TransientModel):
         self.ensure_one()
         if not self.env.user.has_group("od19_iso_dar.group_iso_dar_controller") \
                 and not self.env.user.has_group("base.group_system"):
-            raise UserError(_("Only a Document Controller can confirm document creation"))
+            raise UserError(_(
+                "Cannot confirm document creation because you are not a "
+                "Document Controller. Go to Document Action Request \u203a "
+                "Confirm, then ask a Document Controller to confirm it and try "
+                "again."
+            ))
         doc = self.env["od19.iso.document"].create({
             "document_title": self.document_title,
             "category_id": self.category_id.id or self.dar_id.category_id.id,

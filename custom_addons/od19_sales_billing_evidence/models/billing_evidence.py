@@ -16,6 +16,7 @@ class Od19BillingEvidenceType(models.Model):
 
 class Od19BillingEvidence(models.Model):
     _name = "od19.billing.evidence"
+    _inherit = ["od19.validation.mixin"]
     _description = "Billing Evidence"
 
     name = fields.Char(required=True)
@@ -52,8 +53,10 @@ class Od19BillingEvidence(models.Model):
             if evidence.is_verified and not evidence.attachment_ids:
                 raise ValidationError(
                     _(
-                        "Billing evidence '%s' cannot be verified "
-                        "without at least one attachment."
+                        "Cannot verify billing evidence '%(name)s' because no "
+                        "attachment has been uploaded. Go to Billing Evidence "
+                        "\u203a '%(name)s' \u203a Attachments, then upload at "
+                        "least one supporting document and try again."
                     )
-                    % evidence.name
+                    % {"name": evidence.name}
                 )

@@ -4,7 +4,7 @@ from odoo.exceptions import ValidationError
 
 class SaleOrder(models.Model):
     _name = "sale.order"
-    _inherit = ["sale.order", "tier.validation"]
+    _inherit = ["sale.order", "tier.validation", "od19.validation.mixin"]
 
     _state_from = ["draft", "sent", "waiting_approval"]
     _state_to = ["sale"]
@@ -107,12 +107,7 @@ class SaleOrder(models.Model):
             order.invalidate_recordset(["need_validation"])
             if order.state == "waiting_approval":
                 if order.validation_status != "validated":
-                    raise ValidationError(
-                        _(
-                            "This sale order is waiting for tier validation "
-                            "before it can be confirmed."
-                        )
-                    )
+                    order._od19_raise_tier_validation_pending()
             elif order.state in ("draft", "sent") and order.need_validation:
                 awaiting_approval |= order
         if awaiting_approval:
@@ -122,6 +117,27 @@ class SaleOrder(models.Model):
         if remaining:
             return super(SaleOrder, remaining).action_confirm()
         return True
+
+    def _od19_raise_tier_validation_pending(self):
+        """Block confirmation while tier validation is still open.
+
+        The message answers What / Where / What-to-do: the order is parked in
+        ``waiting_approval`` and cannot be confirmed until every tier review is
+        validated.
+        """
+        self.ensure_one()
+        status_label = dict(
+            self._fields["validation_status"].selection
+        ).get(self.validation_status, self.validation_status)
+        raise ValidationError(
+            _(
+                "Cannot confirm this sale order because it is waiting for tier "
+                "validation and the required approvals are not complete yet "
+                "(Approval Status: %(status)s). Go to the sale order's Reviews "
+                "panel, have an authorized reviewer approve it, then try again."
+            )
+            % {"status": status_label}
+        )
 
     def _confirmation_error_message(self):
         """Let a fully validated order leave the ``waiting_approval`` state.

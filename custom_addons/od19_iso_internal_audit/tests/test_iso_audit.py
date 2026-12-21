@@ -319,3 +319,37 @@ class TestIsoAuditFinding(TransactionCase):
         finding.action_close()
         self.env["od19.iso.audit.finding"]._cron_finding_due_reminder()
         self.assertFalse(self._finding_activities(finding))
+
+
+class TestIsoAuditActionableFeedback(TransactionCase):
+    """P5: validation messages must be actionable (What / Where / fix)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.dept = cls.env["hr.department"].create({"name": "Actionable Dept"})
+
+    def _assert_actionable(self, message, *needles):
+        for needle in needles:
+            self.assertIn(needle, message)
+        self.assertIn("try again", message)
+
+    def test_program_year_message_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.iso.audit.program"].create(
+                {"name": "Bad Programme", "year": 1999}
+            )
+        self._assert_actionable(str(ctx.exception), "Audit Programme", "Year")
+
+    def test_audit_date_message_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.iso.audit"].create({
+                "title": "Bad Audit",
+                "audit_type": "process",
+                "date_planned": fields.Date.today(),
+                "lead_auditor_id": self.env.user.id,
+                "auditee_department_id": self.dept.id,
+                "date_start": "2026-02-01",
+                "date_end": "2026-01-01",
+            })
+        self._assert_actionable(str(ctx.exception), "Internal Audit", "Start Date")

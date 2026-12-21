@@ -140,318 +140,452 @@ msgid "Stamp & QR"
 msgstr "ตราประทับ / QR"
 
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Acknowledged/Signed"
 msgstr "รับทราบ/ลงนามรับแล้ว"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/wizard/od19_iso_print_issue_wizard.py:0
 msgid "Action"
 msgstr "การดำเนินการ"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_distribution_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_distribution_form
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_distribution_search
 msgid "Activate"
 msgstr "ประกาศใช้"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
 msgid "Actual Print Time"
 msgstr "เวลาพิมพ์จริง"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "Actual Return Date"
 msgstr "วันที่คืนจริง"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
 msgid "Approval Processed"
 msgstr "ประมวลผลการอนุมัติแล้ว"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_request_form
 msgid "Approve"
 msgstr "อนุมัติ"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_request_search
 msgid "Approved"
 msgstr "อนุมัติแล้ว"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_issue_wizard_form
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_request_form
 msgid "Cancel"
 msgstr "ยกเลิก"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Company"
 msgstr "บริษัท"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/wizard/od19_iso_print_issue_wizard_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_issue_wizard_form
 msgid "Confirm"
 msgstr "ยืนยัน"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_document.py:0
 msgid "Controlled Copy"
 msgstr "สำเนาควบคุม"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+#: model:ir.ui.menu,name:od19_iso_print_control.menu_od19_iso_print_copy
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_copy_list
 msgid "Controlled Copy Register"
 msgstr "ทะเบียนสำเนาควบคุม"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/wizard/od19_iso_print_issue_wizard.py:0
 msgid "Copy"
 msgstr "สำเนา"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "Copy Issue Date"
 msgstr "วันจ่ายสำเนา"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "Copy Number"
 msgstr "เลขสำเนา"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "Copy Sequence"
 msgstr "ลำดับสำเนา"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Copy Type"
 msgstr "ประเภทสำเนา"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "Department"
 msgstr "แผนก"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_copy_form
 msgid "Destroy"
 msgstr "ทำลาย"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Distribution Register"
 msgstr "ทะเบียนแจกจ่าย"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Document"
 msgstr "เอกสาร"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_distribution_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_distribution_search
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_request_search
 msgid "Draft"
 msgstr "ร่าง"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Effective Date"
 msgstr "วันที่มีผล"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Format DL{yy}-{NNN} e.g. DL26-001"
 msgstr "รูปแบบ DL{yy}-{NNN} เช่น DL26-001"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
 msgid "Format PRN{yy}-{NNN} e.g. PRN26-001"
 msgstr "รูปแบบ PRN{yy}-{NNN} เช่น PRN26-001"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "Format {document code}/P{3-digit sequence} e.g. FM-PU-12/P001"
 msgstr "รูปแบบ {รหัสเอกสาร}/P{ลำดับ 3 หลัก} เช่น FM-PU-12/P001"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_copy_search
 msgid "Holder"
 msgstr "ผู้ถือครอง"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "Holder (Internal)"
 msgstr "ผู้ถือครอง (ภายใน)"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/wizard/od19_iso_print_issue_wizard_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_issue_wizard_form
 msgid "Holder Information (Copy Issue)"
 msgstr "ข้อมูลผู้ถือครอง (จ่ายสำเนา)"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "Holder Name (External)"
 msgstr "ชื่อผู้ถือครอง (ภายนอก)"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/menu.xml:0
+#: model:ir.ui.menu,name:od19_iso_print_control.menu_iso_print_configuration
 msgid "ISO Print Settings"
 msgstr "ตั้งค่า ISO Print"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_copy_form
 msgid "Issue Copy"
 msgstr "จ่ายสำเนา"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/wizard/od19_iso_print_issue_wizard_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_issue_wizard_form
 msgid "Issue/Return/Replace Copy"
 msgstr "จ่าย/คืน/เปลี่ยนสำเนา"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_document.py:0
 msgid "Issued Copy"
 msgstr "สำเนาที่จ่ายแล้ว"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Note"
 msgstr "หมายเหตุ"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_document.py:0
 msgid "Number of Copies"
 msgstr "จำนวนสำเนา"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
 msgid "Number of Copies Created"
 msgstr "จำนวนสำเนาที่สร้าง"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Number of Copies to Receive"
 msgstr "จำนวนสำเนาที่ต้องได้"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_document.py:0
 msgid "Number of Distribution Registers"
 msgstr "จำนวนทะเบียนแจกจ่าย"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_document.py:0
 msgid "Number of Print Requests"
 msgstr "จำนวนใบขอพิมพ์"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Number of Recipients"
 msgstr "จำนวนผู้รับ"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/menu.xml:0
+#: model:ir.ui.menu,name:od19_iso_print_control.menu_iso_copy_overdue_report
 msgid "Outstanding Copy"
 msgstr "สำเนาค้างคืน"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "Owning Department"
 msgstr "แผนกผู้ถือครอง"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_copy_search
 msgid "Paid"
 msgstr "จ่ายแล้ว"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/menu.xml:0
+#: model:ir.ui.menu,name:od19_iso_print_control.menu_iso_print_register_report
 msgid "Print Register"
 msgstr "ทะเบียนพิมพ์"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_request_search
 msgid "Print Replacement (change revision)"
 msgstr "พิมพ์แทน (เปลี่ยน revision)"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/menu.xml:0
+#: model:ir.ui.menu,name:od19_iso_print_control.menu_iso_print_reporting
 msgid "Print Report"
 msgstr "รายงานการพิมพ์"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_document.py:0
 msgid "Print Request"
 msgstr "ใบขอพิมพ์"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
 msgid "Print Request Number"
 msgstr "เลขที่ใบขอพิมพ์"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
 msgid "Printed By (DCC)"
 msgstr "ผู้พิมพ์"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
 msgid "Printed Copy"
 msgstr "สำเนาที่พิมพ์"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "QR Data"
 msgstr "ข้อมูล QR"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "Reason (Destroy/Lost)"
 msgstr "เหตุผล (ทำลาย/สูญหาย)"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/wizard/od19_iso_print_issue_wizard.py:0
 msgid "Reason (Version Change)"
 msgstr "เหตุผล (เปลี่ยนฉบับ)"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Receiving Department"
 msgstr "แผนกผู้รับ"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Recipient"
 msgstr "ผู้รับ"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Recipient (Internal)"
 msgstr "ผู้รับ (ภายใน)"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Recipient Name (External)"
 msgstr "ชื่อผู้รับ (ภายนอก)"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_copy_form
 msgid "Recorded as Lost"
 msgstr "บันทึกสูญหาย"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_request_form
 msgid "Recorded as Printed"
 msgstr "บันทึกพิมพ์แล้ว"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Register Number"
 msgstr "เลขที่ทะเบียน"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "Replaced By"
 msgstr "แทนที่ด้วย"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
 msgid "Request Type"
 msgstr "ประเภทคำขอ"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
 msgid "Requester"
 msgstr "ผู้ขอ"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_copy_search
 msgid "Reserved"
 msgstr "สำรองไว้"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_distribution_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_distribution_form
 msgid "Reset to Draft"
 msgstr "ย้อนเป็นร่าง"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "Return Due Date"
 msgstr "กำหนดคืน"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_copy_form
 msgid "Return Received"
 msgstr "รับคืน"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_distribution_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_distribution_form
 msgid "Set as Superseded"
 msgstr "ตั้งเป็น superseded"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "Stamp Text"
 msgstr "ข้อความตราประทับ"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "Status"
 msgstr "สถานะ"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_request_form
 msgid "Submit for Approval"
 msgstr "ส่งอนุมัติ"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_copy.py:0
 msgid "Supersede Version"
 msgstr "แทนที่ฉบับ"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_copy_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_copy_search
 msgid "Superseded"
 msgstr "ถูกแทนที่"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_request_search
 msgid "Type"
 msgstr "ประเภท"
 #. module: od19_iso_print_control
-#: code:addons/od19_iso_print_control/views/od19_iso_print_request_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_print_control.view_od19_iso_print_request_search
 msgid "Waiting for Approval"
 msgstr "รออนุมัติ"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_distribution_list.py:0
 msgid "revision of the document at activation"
 msgstr "revision ของเอกสาร ณ ตอนประกาศใช้"
 #. module: od19_iso_print_control
+#. odoo-python
 #: code:addons/od19_iso_print_control/models/od19_iso_print_request.py:0
 msgid "revision of the document requested for printing"
 msgstr "revision ของเอกสารที่ขอพิมพ์"
+
+#. module: od19_iso_print_control
+#. odoo-python
+#: code:addons/od19_iso_print_control/models/:0
+msgid "Cannot activate this distribution list because it has no recipient. Go to Distribution Register › Recipient, then add at least one recipient and try again."
+msgstr "ไม่สามารถเปิดใช้งานทะเบียนการแจกจ่ายนี้ได้ เนื่องจากไม่มีผู้รับ กรุณาไปที่ ทะเบียนการแจกจ่าย › ผู้รับ แล้วเพิ่มผู้รับอย่างน้อยหนึ่งราย แล้วลองอีกครั้ง"
+
+#. module: od19_iso_print_control
+#. odoo-python
+#: code:addons/od19_iso_print_control/models/:0
+msgid "Cannot apply this action because no copy is selected. Go to Issue Copies › Copy, then select at least one copy and try again."
+msgstr "ไม่สามารถดำเนินการนี้ได้ เนื่องจากยังไม่ได้เลือกสำเนา กรุณาไปที่ การจ่ายสำเนา › สำเนา แล้วเลือกอย่างน้อยหนึ่งสำเนา แล้วลองอีกครั้ง"
+
+#. module: od19_iso_print_control
+#. odoo-python
+#: code:addons/od19_iso_print_control/models/:0
+msgid "Cannot approve this print request because it is not awaiting approval. Go to Print Request › Status, then submit it for approval first and try again."
+msgstr "ไม่สามารถอนุมัติคำขอพิมพ์นี้ได้ เนื่องจากยังไม่ได้อยู่ในสถานะรออนุมัติ กรุณาไปที่ คำขอพิมพ์ › สถานะ แล้วส่งเพื่อขออนุมัติก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_iso_print_control
+#. odoo-python
+#: code:addons/od19_iso_print_control/models/:0
+msgid "Cannot cancel this print request because it has already been printed. Go to Print Request › Status, then only cancel requests that are not yet printed and try again."
+msgstr "ไม่สามารถยกเลิกคำขอพิมพ์นี้ได้ เนื่องจากถูกพิมพ์ไปแล้ว กรุณาไปที่ คำขอพิมพ์ › สถานะ แล้วยกเลิกเฉพาะคำขอที่ยังไม่ได้พิมพ์ แล้วลองอีกครั้ง"
+
+#. module: od19_iso_print_control
+#. odoo-python
+#: code:addons/od19_iso_print_control/models/:0
+msgid "Cannot destroy this copy because it is already returned, replaced, destroyed or lost. Go to Copy › Status, then only destroy copies that are reserved or issued and try again."
+msgstr "ไม่สามารถทำลายสำเนานี้ได้ เนื่องจากถูกคืน แทนที่ ทำลาย หรือสูญหายไปแล้ว กรุณาไปที่ สำเนา › สถานะ แล้วทำลายเฉพาะสำเนาที่ถูกจองหรือจ่ายออกไปแล้ว แล้วลองอีกครั้ง"
+
+#. module: od19_iso_print_control
+#. odoo-python
+#: code:addons/od19_iso_print_control/models/:0
+msgid "Cannot issue this copy because it is not reserved. Go to Copy › Status, then only issue copies that are reserved and try again."
+msgstr "ไม่สามารถจ่ายสำเนานี้ได้ เนื่องจากยังไม่ได้ถูกจอง กรุณาไปที่ สำเนา › สถานะ แล้วจ่ายเฉพาะสำเนาที่ถูกจองไว้ แล้วลองอีกครั้ง"
+
+#. module: od19_iso_print_control
+#. odoo-python
+#: code:addons/od19_iso_print_control/models/:0
+msgid "Cannot mark this copy as lost because it is already returned, replaced, destroyed or lost. Go to Copy › Status, then only mark copies that are reserved or issued as lost and try again."
+msgstr "ไม่สามารถทำเครื่องหมายว่าสำเนานี้สูญหายได้ เนื่องจากถูกคืน แทนที่ ทำลาย หรือสูญหายไปแล้ว กรุณาไปที่ สำเนา › สถานะ แล้วทำเครื่องหมายสูญหายเฉพาะสำเนาที่ถูกจองหรือจ่ายออกไปแล้ว แล้วลองอีกครั้ง"
+
+#. module: od19_iso_print_control
+#. odoo-python
+#: code:addons/od19_iso_print_control/models/:0
+msgid "Cannot mark this print request as printed because it is not approved. Go to Print Request › Status, then approve the request first and try again."
+msgstr "ไม่สามารถทำเครื่องหมายว่าคำขอพิมพ์นี้พิมพ์แล้วได้ เนื่องจากยังไม่ได้รับอนุมัติ กรุณาไปที่ คำขอพิมพ์ › สถานะ แล้วอนุมัติคำขอก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_iso_print_control
+#. odoo-python
+#: code:addons/od19_iso_print_control/models/:0
+msgid "Cannot replace these copies because none of them are issued. Go to Copy › Status, then select only copies that are issued and try again."
+msgstr "ไม่สามารถแทนที่สำเนาเหล่านี้ได้ เนื่องจากไม่มีสำเนาใดถูกจ่ายออกไปเลย กรุณาไปที่ สำเนา › สถานะ แล้วเลือกเฉพาะสำเนาที่ถูกจ่ายออกไปแล้ว แล้วลองอีกครั้ง"
+
+#. module: od19_iso_print_control
+#. odoo-python
+#: code:addons/od19_iso_print_control/models/:0
+msgid "Cannot reset this distribution list to draft because it is superseded. Go to Distribution Register › Status, then create a new revision instead and try again."
+msgstr "ไม่สามารถรีเซ็ตทะเบียนการแจกจ่ายนี้กลับเป็นฉบับร่างได้ เนื่องจากถูกแทนที่แล้ว กรุณาไปที่ ทะเบียนการแจกจ่าย › สถานะ แล้วสร้างการแก้ไขใหม่แทน แล้วลองอีกครั้ง"
+
+#. module: od19_iso_print_control
+#. odoo-python
+#: code:addons/od19_iso_print_control/models/:0
+msgid "Cannot return this copy because it is not issued. Go to Copy › Status, then only return copies that are issued and try again."
+msgstr "ไม่สามารถคืนสำเนานี้ได้ เนื่องจากยังไม่ได้ถูกจ่ายออกไป กรุณาไปที่ สำเนา › สถานะ แล้วคืนเฉพาะสำเนาที่ถูกจ่ายออกไปแล้ว แล้วลองอีกครั้ง"
+
+#. module: od19_iso_print_control
+#. odoo-python
+#: code:addons/od19_iso_print_control/models/:0
+msgid "Cannot submit this print request because Number of Copies is %(count)s. Go to Print Request › Number of Copies, then enter 1 or more and try again."
+msgstr "ไม่สามารถส่งคำขอพิมพ์นี้ได้ เนื่องจากจำนวนสำเนาคือ %(count)s กรุณาไปที่ คำขอพิมพ์ › จำนวนสำเนา แล้วกรอก 1 หรือมากกว่า แล้วลองอีกครั้ง"
+
+#. module: od19_iso_print_control
+#. odoo-python
+#: code:addons/od19_iso_print_control/models/:0
+msgid "Cannot submit this print request because it is not in 'Draft' status. Go to Print Request › Status, then reset it to Draft and try again."
+msgstr "ไม่สามารถส่งคำขอพิมพ์นี้ได้ เนื่องจากไม่ได้อยู่ในสถานะ 'ฉบับร่าง' กรุณาไปที่ คำขอพิมพ์ › สถานะ แล้วรีเซ็ตกลับเป็นฉบับร่าง แล้วลองอีกครั้ง"
+

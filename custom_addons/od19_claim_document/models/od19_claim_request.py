@@ -19,7 +19,7 @@ STATE_SELECTION = [
 class Od19ClaimRequest(models.Model):
     _name = "od19.claim.request"
     _description = "แฟ้มเรื่องเรียกร้อง/คำขอ"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "id desc"
 
     name = fields.Char("เลขที่เรื่อง", default="/", readonly=True, copy=False)
@@ -76,24 +76,88 @@ class Od19ClaimRequest(models.Model):
                 )
         return super().create(vals_list)
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Document checks enforced before a claim/request is submitted.
+
+        Submitting a claim/request must identify the counterparty it concerns
+        and describe the issue, otherwise the file cannot be processed. The
+        messages answer What / Where / What-to-do.
+        """
+        section = _("Claim File")
+        fields_required = ["partner_id", "description"]
+        section_map = {field_name: section for field_name in fields_required}
+        fix_map = {
+            "partner_id": _("select the counterparty / related person"),
+            "description": _("describe the claim or request"),
+        }
+        return {"submit": (fields_required, section_map, fix_map)}
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_submit(self):
-        self.write({"state": "submitted"})
+        for rec in self:
+            if rec.state != "draft":
+                raise UserError(_(
+                    "Cannot submit this claim because it is in '%(state)s' "
+                    "status. Only draft claims can be submitted."
+                ) % {"state": rec.state})
+            rec._od19_gate("submit", _("submit this claim"))
+            rec.state = "submitted"
 
     def action_approve(self):
-        self.write({"state": "approved"})
+        for rec in self:
+            if rec.state != "submitted":
+                raise UserError(_(
+                    "Cannot approve this claim because it is in '%(state)s' "
+                    "status. Only submitted claims can be approved."
+                ) % {"state": rec.state})
+            rec.state = "approved"
 
     def action_close(self):
-        self.write({"state": "closed"})
+        for rec in self:
+            if rec.state not in ("submitted", "approved"):
+                raise UserError(_(
+                    "Cannot close this claim because it is in '%(state)s' "
+                    "status. Only submitted or approved claims can be closed."
+                ) % {"state": rec.state})
+            rec.state = "closed"
 
     def action_cancel(self):
-        self.write({"state": "cancelled"})
+        for rec in self:
+            if rec.state in ("closed", "cancelled"):
+                raise UserError(_(
+                    "Cannot cancel this claim because it is in '%(state)s' "
+                    "status. Closed or cancelled claims cannot be cancelled."
+                ) % {"state": rec.state})
+            rec.state = "cancelled"
 
     def action_reset_draft(self):
-        self.write({"state": "draft"})
+        for rec in self:
+            if rec.state == "draft":
+                raise UserError(_(
+                    "Cannot reset this claim to draft because it is already in "
+                    "'draft' status."
+                ))
+            rec.state = "draft"
 
     def action_print_form(self):
         """พิมพ์แบบฟอร์มของเรื่องนี้ (บันทึกประวัติการพิมพ์) เพื่อเก็บเป็น hard copy"""
         self.ensure_one()
         if not self.form_id:
-            raise UserError(_("No form has been selected for this request"))
+            raise UserError(_(
+                "Cannot print this claim because no form has been selected. "
+                "Go to Claim File, then select a form in the 'Form' field, "
+                "then press Print Form again."
+            ))
         return self.form_id.action_print_form()

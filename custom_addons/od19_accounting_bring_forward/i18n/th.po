@@ -16,10 +16,98 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_accounting_bring_forward
-#: code:addons/od19_accounting_bring_forward/views/res_config_settings_views.xml:0
+#: model:ir.model.fields,field_description:od19_accounting_bring_forward.field_res_company__bring_forward_journal_id
+#: model:ir.model.fields,field_description:od19_accounting_bring_forward.field_res_config_settings__bring_forward_journal_id
+#: model_terms:ir.ui.view,arch_db:od19_accounting_bring_forward.res_config_settings_view_form_od19_bring_forward
 msgid "Bring Forward Journal"
 msgstr "Bring Forward Journal (สมุดรายวัน)"
 #. module: od19_accounting_bring_forward
+#. odoo-python
 #: code:addons/od19_accounting_bring_forward/models/res_config_settings.py:0
 msgid "Opening journal used to record the period-close bring-forward entries"
 msgstr "สมุดรายวันเริ่มต้นที่ใช้บันทึกรายการยกยอดปิดงวด"
+
+#. module: od19_accounting_bring_forward
+#. odoo-python
+#: code:addons/od19_accounting_bring_forward/models/:0
+msgid "Cannot compute this bring forward because some fixed asset depreciation entries are not posted. Open the 'Fixed Assets' smart button, post the depreciation, then try again."
+msgstr "ไม่สามารถคำนวณยอดยกมานี้ได้ เนื่องจากรายการค่าเสื่อมราคาสินทรัพย์ถาวรบางรายการยังไม่ผ่านรายการ กรุณาเปิดปุ่มอัจฉริยะ 'สินทรัพย์ถาวร' ผ่านรายการค่าเสื่อมราคา แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_bring_forward
+#. odoo-python
+#: code:addons/od19_accounting_bring_forward/models/:0
+msgid "Cannot compute this bring forward because some inventory adjustments are not validated. Open the 'Inventory Adjustment' smart button, validate them, then try again."
+msgstr "ไม่สามารถคำนวณยอดยกมานี้ได้ เนื่องจากรายการปรับปรุงสินค้าคงคลังบางรายการยังไม่ยืนยัน กรุณาเปิดปุ่มอัจฉริยะ 'ปรับปรุงสินค้าคงคลัง' ยืนยันรายการเหล่านั้น แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_bring_forward
+#. odoo-python
+#: code:addons/od19_accounting_bring_forward/models/:0
+msgid "Cannot compute this bring forward because some linked customer credit notes are not posted. Open the 'Customer Credit Note' smart button, post them, then try again."
+msgstr "ไม่สามารถคำนวณยอดยกมานี้ได้ เนื่องจากใบลดหนี้ลูกค้าที่เชื่อมโยงบางรายการยังไม่ผ่านรายการ กรุณาเปิดปุ่มอัจฉริยะ 'ใบลดหนี้ลูกค้า' ผ่านรายการเหล่านั้น แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_bring_forward
+#. odoo-python
+#: code:addons/od19_accounting_bring_forward/models/:0
+msgid "Cannot compute this bring forward because some linked customer debit notes are not posted. Open the 'Customer Debit Note' smart button, post them, then try again."
+msgstr "ไม่สามารถคำนวณยอดยกมานี้ได้ เนื่องจากใบเพิ่มหนี้ลูกค้าที่เชื่อมโยงบางรายการยังไม่ผ่านรายการ กรุณาเปิดปุ่มอัจฉริยะ 'ใบเพิ่มหนี้ลูกค้า' ผ่านรายการเหล่านั้น แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_bring_forward
+#. odoo-python
+#: code:addons/od19_accounting_bring_forward/models/:0
+msgid "Cannot compute this bring forward because some linked customer invoices are not posted. Open the 'Customer Invoices' smart button, post those invoices, then try again."
+msgstr "ไม่สามารถคำนวณยอดยกมานี้ได้ เนื่องจากใบแจ้งหนี้ลูกค้าที่เชื่อมโยงบางรายการยังไม่ผ่านรายการ กรุณาเปิดปุ่มอัจฉริยะ 'ใบแจ้งหนี้ลูกค้า' ผ่านรายการใบแจ้งหนี้เหล่านั้น แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_bring_forward
+#. odoo-python
+#: code:addons/od19_accounting_bring_forward/models/:0
+msgid "Cannot compute this bring forward because some linked vendor bills are not posted. Open the 'Vendor Bills' smart button, post those bills, then try again."
+msgstr "ไม่สามารถคำนวณยอดยกมานี้ได้ เนื่องจากใบวางบิลผู้ขายที่เชื่อมโยงบางรายการยังไม่ผ่านรายการ กรุณาเปิดปุ่มอัจฉริยะ 'ใบวางบิลผู้ขาย' ผ่านรายการบิลเหล่านั้น แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_bring_forward
+#. odoo-python
+#: code:addons/od19_accounting_bring_forward/models/:0
+msgid "Cannot compute this bring forward because some linked vendor credit notes are not posted. Open the 'Vendor Credit Note' smart button, post them, then try again."
+msgstr "ไม่สามารถคำนวณยอดยกมานี้ได้ เนื่องจากใบลดหนี้ผู้ขายที่เชื่อมโยงบางรายการยังไม่ผ่านรายการ กรุณาเปิดปุ่มอัจฉริยะ 'ใบลดหนี้ผู้ขาย' ผ่านรายการเหล่านั้น แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_bring_forward
+#. odoo-python
+#: code:addons/od19_accounting_bring_forward/models/:0
+msgid "Cannot compute this bring forward because some outgoing payments are still in draft. Open the 'Payment Send Money' smart button, post those payments, then try again."
+msgstr "ไม่สามารถคำนวณยอดยกมานี้ได้ เนื่องจากรายการจ่ายเงินออกบางรายการยังอยู่ในสถานะฉบับร่าง กรุณาเปิดปุ่มอัจฉริยะ 'การจ่ายเงิน' ผ่านรายการชำระเงินเหล่านั้น แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_bring_forward
+#. odoo-python
+#: code:addons/od19_accounting_bring_forward/models/:0
+msgid "Cannot compute this bring forward because some receipt payments are still in draft. Open the 'Payment Receipt' smart button, post those payments, then try again."
+msgstr "ไม่สามารถคำนวณยอดยกมานี้ได้ เนื่องจากรายการรับเงินบางรายการยังอยู่ในสถานะฉบับร่าง กรุณาเปิดปุ่มอัจฉริยะ 'การรับเงิน' ผ่านรายการชำระเงินเหล่านั้น แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_bring_forward
+#. odoo-python
+#: code:addons/od19_accounting_bring_forward/models/:0
+msgid "Cannot gather documents because this bring forward is in the '%(mode)s' mode. Gathering is only available in Automatic mode, so open the header, switch Mode to 'Automatic', then try again."
+msgstr "ไม่สามารถรวบรวมเอกสารได้ เนื่องจากยอดยกมานี้อยู่ในโหมด '%(mode)s' การรวบรวมเอกสารทำได้เฉพาะในโหมดอัตโนมัติ (Automatic) เท่านั้น กรุณาเปิดส่วนหัว เปลี่ยนโหมดเป็น 'Automatic' แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_bring_forward
+#. odoo-python
+#: code:addons/od19_accounting_bring_forward/models/:0
+msgid "Cannot gather documents for this bring forward because Period From (%(date_from)s) is later than Period To (%(date_to)s). Go to the header, set Period From to a date on or before Period To, then try again."
+msgstr "ไม่สามารถรวบรวมเอกสารสำหรับยอดยกมานี้ได้ เนื่องจากวันที่เริ่มต้นงวด (%(date_from)s) อยู่หลังวันที่สิ้นสุดงวด (%(date_to)s) กรุณาไปที่ส่วนหัว กำหนดวันที่เริ่มต้นงวดให้เป็นวันเดียวกับหรือก่อนวันที่สิ้นสุดงวด แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_bring_forward
+#. odoo-python
+#: code:addons/od19_accounting_bring_forward/models/:0
+msgid "Cannot post this bring forward because the target total is lower than the computed amount on one or more lines. Open the 'Chart of Accounts' tab, raise the Target Total Debit / Target Total Credit so they are at least equal to the computed amounts, then try again."
+msgstr "ไม่สามารถผ่านรายการยอดยกมานี้ได้ เนื่องจากยอดเป้าหมายรวมต่ำกว่ายอดที่คำนวณได้ในบางรายการ กรุณาเปิดแท็บ 'ผังบัญชี' เพิ่มยอดเป้าหมายรวมด้านเดบิต / ด้านเครดิต ให้อย่างน้อยเท่ากับยอดที่คำนวณได้ แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_bring_forward
+#. odoo-python
+#: code:addons/od19_accounting_bring_forward/models/:0
+msgid "Cannot post this bring forward because the total difference debit and credit are not balanced. Open the 'Chart of Accounts' tab and adjust the target totals so the total difference debit equals the total difference credit, then try again."
+msgstr "ไม่สามารถผ่านรายการยอดยกมานี้ได้ เนื่องจากผลต่างรวมด้านเดบิตและเครดิตไม่สมดุล กรุณาเปิดแท็บ 'ผังบัญชี' และปรับยอดเป้าหมายรวมให้ผลต่างด้านเดบิตเท่ากับผลต่างด้านเครดิต แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_bring_forward
+#. odoo-python
+#: code:addons/od19_accounting_bring_forward/models/:0
+msgid "Cannot post this bring forward because there is no data to create the journal entry. Open the 'Chart of Accounts' tab and set a target total above the computed amount on at least one debit line and one credit line, then try again."
+msgstr "ไม่สามารถผ่านรายการยอดยกมานี้ได้ เนื่องจากไม่มีข้อมูลสำหรับสร้างรายการสมุดรายวัน กรุณาเปิดแท็บ 'ผังบัญชี' และกำหนดยอดเป้าหมายรวมให้สูงกว่ายอดที่คำนวณได้อย่างน้อยหนึ่งบรรทัดด้านเดบิตและหนึ่งบรรทัดด้านเครดิต แล้วลองอีกครั้ง"
+

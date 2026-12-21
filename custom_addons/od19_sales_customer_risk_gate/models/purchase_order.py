@@ -15,7 +15,7 @@ class PurchaseOrder(models.Model):
     purchase order.
     """
 
-    _inherit = "purchase.order"
+    _inherit = ["purchase.order", "od19.validation.mixin"]
 
     od19_risk_status_snapshot = fields.Selection(
         selection=[("normal", "Normal"), ("blacklisted", "Blacklisted")],
@@ -33,8 +33,22 @@ class PurchaseOrder(models.Model):
             _reason, message = order._od19_check_partner_gate("read")
             order.od19_gate_blocked_reason = message or ""
 
+    def _od19_gate_action_label(self, stage):
+        """Return the human action phrase used to make the gate actionable."""
+        if stage in ("rfq_create", "rfq_write"):
+            return _("save this request for quotation")
+        if stage == "purchase_confirm":
+            return _("confirm this purchase order")
+        return _("process this document")
+
     def _od19_check_partner_gate(self, stage):
+        """Return ``(reason_code, message)`` for the first blocking rule hit.
+
+        The blacklist message answers the three mandatory questions so a
+        blocked buyer knows what is wrong, where to fix it, and what to do.
+        """
         self.ensure_one()
+        action = self._od19_gate_action_label(stage)
         # The blacklist field is restricted to credit reviewers / partner
         # managers, but the gate must run for every purchase user.  Read it
         # with sudo() so the check raises the intended UserError.
@@ -42,8 +56,17 @@ class PurchaseOrder(models.Model):
         if commercial.od19_blacklist_status == "blacklisted":
             return (
                 "blacklist",
-                _("Blacklist: vendor %s is blacklisted and cannot be purchased from.")
-                % commercial.display_name,
+                _(
+                    "Cannot %(action)s because vendor %(partner)s is blacklisted. "
+                    "Go to %(where)s, then ask a Credit Reviewer to clear the "
+                    "Blacklist Status, or select another vendor, and try again."
+                )
+                % {
+                    "action": action,
+                    "partner": commercial.display_name,
+                    "where": _("Contacts \u203a %s \u203a Credit & Risk")
+                    % commercial.display_name,
+                },
             )
         return (None, None)
 

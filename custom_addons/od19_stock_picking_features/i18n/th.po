@@ -16,41 +16,49 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_stock_picking_features
+#. odoo-python
 #: code:addons/od19_stock_picking_features/models/stock_picking.py:0
 msgid "Additional Lines"
 msgstr "บรรทัดเพิ่มเติม"
 
 #. module: od19_stock_picking_features
+#. odoo-python
 #: code:addons/od19_stock_picking_features/models/stock_picking.py:0
 msgid "Department Manager"
 msgstr "หัวหน้าแผนก"
 
 #. module: od19_stock_picking_features
+#. odoo-python
 #: code:addons/od19_stock_picking_features/models/stock_picking_additional_line.py:0
 msgid "Description"
 msgstr "คำอธิบาย"
 
 #. module: od19_stock_picking_features
+#. odoo-python
 #: code:addons/od19_stock_picking_features/models/stock_picking_additional_line.py:0
 msgid "Quantity"
 msgstr "จำนวน"
 
 #. module: od19_stock_picking_features
+#. odoo-python
 #: code:addons/od19_stock_picking_features/models/stock_picking.py:0
 msgid "Salesperson"
 msgstr "พนักงานขาย"
 
 #. module: od19_stock_picking_features
+#. odoo-python
 #: code:addons/od19_stock_picking_features/models/stock_picking_additional_line.py:0
 msgid "Sequence"
 msgstr "ลำดับ"
 
 #. module: od19_stock_picking_features
+#. odoo-python
 #: code:addons/od19_stock_picking_features/models/stock_picking_additional_line.py:0
 msgid "Transfer"
 msgstr "ใบโอนสินค้า"
 
 #. module: od19_stock_picking_features
+#. odoo-python
 #: code:addons/od19_stock_picking_features/models/stock_picking_additional_line.py:0
 msgid "Unit of Measure"
 msgstr "หน่วยนับ"

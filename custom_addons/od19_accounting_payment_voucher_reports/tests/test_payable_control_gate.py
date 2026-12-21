@@ -112,8 +112,11 @@ class TestPayableControlGate(AccountTestInvoicingCommon):
     def test_post_blocked_until_approved(self):
         self.env.company.od19_enforce_prepare_approval = True
         payment = self._create_payment()
-        with self.assertRaisesRegex(UserError, "has not been approved"):
+        with self.assertRaises(UserError) as error:
             payment.action_post()
+        message = str(error.exception)
+        self.assertIn("has not been approved", message)
+        self.assertIn("Go to", message)
         self.assertEqual(payment.state, "draft")
 
     def test_post_passes_after_prepare_and_approve(self):
@@ -150,8 +153,11 @@ class TestPayableControlGate(AccountTestInvoicingCommon):
     def test_override_requires_reason(self):
         self.env.company.od19_enforce_prepare_approval = True
         payment = self._create_payment()
-        with self.assertRaisesRegex(UserError, "override reason"):
+        with self.assertRaises(UserError) as error:
             payment.action_od19_override()
+        message = str(error.exception)
+        self.assertIn("override reason", message)
+        self.assertIn("Go to", message)
         self.assertFalse(payment.od19_approval_override)
 
     def test_override_allows_post(self):
@@ -175,8 +181,11 @@ class TestPayableControlGate(AccountTestInvoicingCommon):
         clerk = self._create_gate_user("gate_clerk_ovr", ["account.group_account_invoice"])
         payment = self._create_payment()
         payment.od19_override_reason = "x"
-        with self.assertRaisesRegex(UserError, "payment approvers"):
+        with self.assertRaises(UserError) as error:
             payment.with_user(clerk).action_od19_override()
+        message = str(error.exception)
+        self.assertIn("payment approvers", message)
+        self.assertIn("Go to", message)
 
     # ------------------------------------------------------------------
     # T5 — segregation of duties
@@ -186,8 +195,11 @@ class TestPayableControlGate(AccountTestInvoicingCommon):
         maker = self._create_gate_user("gate_maker_sod", ["account.group_account_invoice"])
         payment = self._create_payment()
         self._force_prepared(payment, maker)
-        with self.assertRaisesRegex(UserError, "Segregation of Duties"):
+        with self.assertRaises(UserError) as error:
             payment.with_user(maker).action_od19_approve()
+        message = str(error.exception)
+        self.assertIn("Segregation of Duties", message)
+        self.assertIn("Go to", message)
         self.assertEqual(payment.od19_prepare_state, "prepared")
 
     def test_sod_allows_different_approver(self):

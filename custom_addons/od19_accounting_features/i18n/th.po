@@ -151,19 +151,9 @@ msgid "Cancel Reason Wizard"
 msgstr "วิซาร์ดเหตุผลการยกเลิก"
 
 #. module: od19_accounting_features
-#: model:ir.model,name:od19_accounting_features.model_res_company
-msgid "Companies"
-msgstr "บริษัท"
-
-#. module: od19_accounting_features
 #: model:ir.model.fields,help:od19_accounting_features.field_account_payment__od19_wht_invoice_amount
 msgid "Withholding tax amount = base amount x rate."
 msgstr "จำนวนภาษีหัก ณ ที่จ่าย = มูลค่าฐาน x อัตราภาษี"
-
-#. module: od19_accounting_features
-#: model:ir.model,name:od19_accounting_features.model_res_config_settings
-msgid "Config Settings"
-msgstr "ตั้งค่าการกำหนดค่า"
 
 #. module: od19_accounting_features
 #: model_terms:ir.ui.view,arch_db:od19_accounting_features.view_od19_account_move_cancel_reason_form
@@ -181,12 +171,18 @@ msgid "Created on"
 msgstr "สร้างเมื่อ"
 
 #. module: od19_accounting_features
-#: model:ir.model.fields,field_description:od19_accounting_features.field_account_move__display_name
-#: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment__display_name
-#: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment_register__display_name
 #: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_move_cancel_reason__display_name
-#: model:ir.model.fields,field_description:od19_accounting_features.field_res_company__display_name
-#: model:ir.model.fields,field_description:od19_accounting_features.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_period_clear_line__display_name
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_period_clear_wizard__display_name
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_suspense_clear_line__display_name
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_suspense_clear_wizard__display_name
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_vat_clear_line__display_name
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_vat_clear_wizard__display_name
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_wht_clear_line__display_name
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_wht_clear_wizard__display_name
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_clear_wizard_mixin__display_name
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_payment_vat_line__display_name
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_payment_wht_line__display_name
 msgid "Display Name"
 msgstr "ชื่อที่แสดง"
 
@@ -201,12 +197,18 @@ msgstr ""
 "สำหรับรายการอื่น: ใช้วันครบกำหนดมาตรฐาน"
 
 #. module: od19_accounting_features
-#: model:ir.model.fields,field_description:od19_accounting_features.field_account_move__id
-#: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment__id
-#: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment_register__id
 #: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_move_cancel_reason__id
-#: model:ir.model.fields,field_description:od19_accounting_features.field_res_company__id
-#: model:ir.model.fields,field_description:od19_accounting_features.field_res_config_settings__id
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_period_clear_line__id
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_period_clear_wizard__id
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_suspense_clear_line__id
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_suspense_clear_wizard__id
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_vat_clear_line__id
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_vat_clear_wizard__id
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_wht_clear_line__id
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_wht_clear_wizard__id
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_clear_wizard_mixin__id
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_payment_vat_line__id
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_payment_wht_line__id
 msgid "ID"
 msgstr "ID"
 
@@ -219,11 +221,6 @@ msgstr "เป็นเงินจ่ายล่วงหน้า"
 #. module: od19_accounting_features
 #: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_move_cancel_reason__move_ids
 msgid "Journal Entries"
-msgstr "รายการสมุดรายวัน"
-
-#. module: od19_accounting_features
-#: model:ir.model,name:od19_accounting_features.model_account_move
-msgid "Journal Entry"
 msgstr "รายการสมุดรายวัน"
 
 #. module: od19_accounting_features
@@ -297,21 +294,11 @@ msgid "Partner who actually receives this prepayment."
 msgstr "คู่ค้าที่รับเงินจริงสำหรับเงินจ่ายล่วงหน้านี้"
 
 #. module: od19_accounting_features
-#: model:ir.model,name:od19_accounting_features.model_account_payment_register
-msgid "Pay"
-msgstr "จ่าย"
-
-#. module: od19_accounting_features
 #: model:ir.model.fields,field_description:od19_accounting_features.field_account_bank_statement_line__od19_payment_number
 #: model:ir.model.fields,field_description:od19_accounting_features.field_account_move__od19_payment_number
 #: model_terms:ir.ui.view,arch_db:od19_accounting_features.view_move_form_od19_features
 msgid "Payment Number"
 msgstr "เลขที่การชำระเงิน"
-
-#. module: od19_accounting_features
-#: model:ir.model,name:od19_accounting_features.model_account_payment
-msgid "Payments"
-msgstr "การชำระเงิน"
 
 #. module: od19_accounting_features
 #: model_terms:ir.ui.view,arch_db:od19_accounting_features.view_od19_account_move_cancel_reason_form
@@ -374,13 +361,12 @@ msgid "The journal entries that will be cancelled."
 msgstr "รายการสมุดรายวันที่จะถูกยกเลิก"
 
 #. module: od19_accounting_features
-#: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment__od19_wht_amount
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_payment_wht_line__wht_amount
 msgid "WHT Amount"
 msgstr "จำนวนภาษีหัก ณ ที่จ่าย"
 
 #. module: od19_accounting_features
 #: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment__od19_wht_invoice_base_amount
-#: model_terms:ir.ui.view,arch_db:od19_accounting_features.view_account_payment_form_od19
 msgid "WHT Base Amount"
 msgstr "มูลค่าฐานภาษีหัก ณ ที่จ่าย"
 
@@ -391,13 +377,11 @@ msgstr "จำนวนภาษีหัก ณ ที่จ่าย (ตา�
 
 #. module: od19_accounting_features
 #: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment__od19_wht_rate
-#: model_terms:ir.ui.view,arch_db:od19_accounting_features.view_account_payment_form_od19
 msgid "WHT Rate"
 msgstr "อัตราภาษีหัก"
 
 #. module: od19_accounting_features
 #: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment__od19_wht_type_id
-#: model_terms:ir.ui.view,arch_db:od19_accounting_features.view_account_payment_form_od19
 msgid "WHT Type"
 msgstr "ประเภทภาษีหัก"
 
@@ -422,11 +406,6 @@ msgstr ""
 "เมื่อเปิดใช้งาน การจ่ายเงินให้ผู้ขาย (ขาออก) จะไม่สามารถยืนยัน (post) ได้ "
 "หากไม่ได้สร้างจากใบแจ้งหนี้ผู้ขาย "
 "การจ่ายเงินผู้ขายแบบเดี่ยวที่ไม่ผูกกับใบแจ้งหนี้ใด ๆ จะถูกบล็อก"
-
-#. module: od19_accounting_features
-#: model_terms:ir.ui.view,arch_db:od19_accounting_features.view_account_payment_form_od19
-msgid "Withholding Tax (WHT)"
-msgstr "ภาษีหัก ณ ที่จ่าย (WHT)"
 
 #. module: od19_accounting_features
 #: model:ir.model.fields,help:od19_accounting_features.field_account_payment__od19_wht_rate
@@ -570,13 +549,11 @@ msgstr "บัญชีภาษีหัก ณ ที่จ่ายนำส�
 
 #. module: od19_accounting_features
 #: model_terms:ir.ui.view,arch_db:od19_accounting_features.res_config_settings_view_form_od19
-#: model_terms:ir.ui.view,arch_db:od19_accounting_features.view_od19_account_suspense_clear_wizard_form
 msgid "Suspense Accounts"
 msgstr "บัญชีพัก"
 
 #. module: od19_accounting_features
 #: model_terms:ir.ui.view,arch_db:od19_accounting_features.res_config_settings_view_form_od19
-#: model_terms:ir.ui.view,arch_db:od19_accounting_features.view_od19_account_suspense_clear_wizard_form
 msgid "Intercompany Accounts"
 msgstr "บัญชีระหว่างบริษัท"
 
@@ -602,7 +579,6 @@ msgid "Suspense / Intercompany Clearing"
 msgstr "ล้างบัญชีพัก / ระหว่างบริษัท"
 
 #. module: od19_accounting_features
-#: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment__od19_receipt_doc_type
 #: model_terms:ir.ui.view,arch_db:od19_accounting_features.view_account_payment_form_od19
 msgid "Document Type"
 msgstr "ประเภทเอกสาร"
@@ -633,7 +609,7 @@ msgid "VAT Amount"
 msgstr "จำนวนภาษีมูลค่าเพิ่ม"
 
 #. module: od19_accounting_features
-#: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment__od19_net_received
+#: model:ir.model.fields,field_description:od19_accounting_features.field_account_payment__od19_amount_net
 msgid "Net Received"
 msgstr "ยอดรับสุทธิ"
 
@@ -648,12 +624,12 @@ msgid "VAT Date"
 msgstr "วันที่ภาษีมูลค่าเพิ่ม"
 
 #. module: od19_accounting_features
-#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_payment_vat_line__move_id
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_payment_vat_line__invoice_id
 msgid "Reference Document"
 msgstr "เอกสารอ้างอิง"
 
 #. module: od19_accounting_features
-#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_payment_wht_line__wht_account_id
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_payment_wht_line__account_id
 msgid "WHT Account"
 msgstr "บัญชีภาษีหัก ณ ที่จ่าย"
 
@@ -663,7 +639,7 @@ msgid "Type of Income"
 msgstr "ประเภทเงินได้"
 
 #. module: od19_accounting_features
-#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_payment_wht_line__income_amount
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_payment_wht_line__pay_amount
 msgid "Income Amount"
 msgstr "จำนวนเงินได้"
 
@@ -739,8 +715,6 @@ msgstr "ยอดคงเหลือภาษีหัก ณ ที่จ่�
 
 #. module: od19_accounting_features
 #: model:ir.model.fields,field_description:od19_accounting_features.field_od19_clear_wizard_mixin__date_to
-#: model_terms:ir.ui.view,arch_db:od19_accounting_features.view_od19_account_vat_clear_wizard_form
-#: model_terms:ir.ui.view,arch_db:od19_accounting_features.view_od19_account_wht_clear_wizard_form
 msgid "As of Date"
 msgstr "ณ วันที่"
 
@@ -750,8 +724,14 @@ msgid "Settlement Journal"
 msgstr "สมุดรายวันปิดงวด"
 
 #. module: od19_accounting_features
-#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_clear_wizard_mixin__line_ids
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_period_clear_line__line_count
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_period_clear_wizard__line_ids
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_suspense_clear_line__line_count
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_suspense_clear_wizard__line_ids
 #: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_vat_clear_line__line_count
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_vat_clear_wizard__line_ids
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_wht_clear_line__line_count
+#: model:ir.model.fields,field_description:od19_accounting_features.field_od19_account_wht_clear_wizard__line_ids
 msgid "Open Items"
 msgstr "รายการค้าง"
 
@@ -870,14 +850,6 @@ msgstr ""
 "อัตราแลกเปลี่ยนระหว่างสกุลเงินเอกสารกับสกุลเงินบริษัท ใช้แปลงยอดเป็นยอดทางบัญชี ณ เวลายืนยัน (post) ค่าเริ่มต้นคืออัตราของบริษัท ณ วันที่ชำระเงิน และแก้ไขได้ (มติ K5)"
 
 #. module: od19_accounting_features
-#: model:ir.model.fields,help:od19_accounting_features.field_account_payment__od19_wht_amount
-msgid ""
-"Total withholding tax from od19_wht_line_ids (falls back to "
-"od19_wht_invoice_amount when there are no lines)."
-msgstr ""
-"ภาษีหัก ณ ที่จ่ายรวมจาก od19_wht_line_ids (หากไม่มีรายการ จะใช้ค่า od19_wht_invoice_amount แทน)"
-
-#. module: od19_accounting_features
 #: model:ir.model.fields,help:od19_accounting_features.field_account_payment__od19_vat_amount
 msgid "Total VAT from od19_vat_line_ids."
 msgstr "ภาษีมูลค่าเพิ่มรวมจาก od19_vat_line_ids"
@@ -921,14 +893,6 @@ msgstr "บัญชีที่รับยอดภาษีมูลค่า
 #: model:ir.model.fields,help:od19_accounting_features.field_res_company__od19_wht_payable_account_ids
 msgid "Control accounts accumulating withholding tax payable per rate."
 msgstr "บัญชีคุมที่สะสมภาษีหัก ณ ที่จ่ายค้างจ่ายแยกตามอัตรา"
-
-#. module: od19_accounting_features
-#: model:ir.model.fields,help:od19_accounting_features.field_res_company__od19_wht_settlement_account_id
-msgid ""
-"Account receiving the consolidated WHT payable before remitting to the "
-"Revenue Department (ภ.ง.ด.3 / ภ.ง.ด.53)."
-msgstr ""
-"บัญชีที่รับยอดภาษีหัก ณ ที่จ่ายค้างจ่ายรวม ก่อนนำส่งกรมสรรพากร (ภ.ง.ด.3 / ภ.ง.ด.53)"
 
 #. module: od19_accounting_features
 #: model:ir.model.fields,help:od19_accounting_features.field_res_company__od19_suspense_account_ids
@@ -1217,3 +1181,22 @@ msgid ""
 "Clearing wizard."
 msgstr ""
 "บัญชีระหว่างบริษัท (due to / due from) ที่กระทบยอดด้วยวิซาร์ดล้างบัญชีระหว่างบริษัท"
+
+#. module: od19_accounting_features
+#. odoo-python
+#: code:addons/od19_accounting_features/models/:0
+msgid "Cannot cancel because none of the selected entries are in the 'Draft' or 'Posted' state. Go to the Journal Entries list, select draft or posted entries, then try again."
+msgstr "ไม่สามารถยกเลิกได้ เนื่องจากไม่มีรายการที่เลือกอยู่ในสถานะ 'ฉบับร่าง' หรือ 'ผ่านรายการแล้ว' กรุณาไปที่รายการสมุดรายวัน เลือกรายการที่เป็นฉบับร่างหรือผ่านรายการแล้ว แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_features
+#. odoo-python
+#: code:addons/od19_accounting_features/models/:0
+msgid "Cannot open the BOT lookup because no BOT URL or invoice number is available. Go to Settings, set the BOT URL, and post the invoice first, then try again."
+msgstr "ไม่สามารถเปิดการค้นหาอัตราแลกเปลี่ยนจาก ธปท. ได้ เนื่องจากไม่มี URL ของ ธปท. หรือเลขที่ใบแจ้งหนี้ กรุณาไปที่ ตั้งค่า กำหนด URL ของ ธปท. และผ่านรายการใบแจ้งหนี้ก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_features
+#. odoo-python
+#: code:addons/od19_accounting_features/models/:0
+msgid "Cannot validate the payment because no Vendor Bill is linked.\n\nPayment %(name)s (partner: %(partner)s) is not linked to a Vendor Bill.\n\nGo to the vendor bill and use the \"Register Payment\" button, then try again."
+msgstr "ไม่สามารถตรวจสอบการจ่ายเงินได้ เนื่องจากไม่ได้เชื่อมโยงกับใบวางบิลผู้ขาย\n\nการจ่ายเงิน %(name)s (คู่ค้า: %(partner)s) ไม่ได้เชื่อมโยงกับใบวางบิลผู้ขาย\n\nกรุณาไปที่ใบวางบิลผู้ขายและใช้ปุ่ม \"ลงบันทึกการจ่ายเงิน\" แล้วลองอีกครั้ง"
+

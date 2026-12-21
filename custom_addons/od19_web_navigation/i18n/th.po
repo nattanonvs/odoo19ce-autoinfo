@@ -16,26 +16,31 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_web_navigation
+#. odoo-javascript
 #: code:addons/od19_web_navigation/static/src/js/od19_nav_buttons.js:0
 msgid "Navigation history"
 msgstr "ประวัติการนำทาง"
 
 #. module: od19_web_navigation
+#. odoo-javascript
 #: code:addons/od19_web_navigation/static/src/js/od19_nav_buttons.js:0
 msgid "Back (Alt + ←)"
 msgstr "ย้อนกลับ (Alt + ←)"
 
 #. module: od19_web_navigation
+#. odoo-javascript
 #: code:addons/od19_web_navigation/static/src/js/od19_nav_buttons.js:0
 msgid "Back"
 msgstr "ย้อนกลับ"
 
 #. module: od19_web_navigation
+#. odoo-javascript
 #: code:addons/od19_web_navigation/static/src/js/od19_nav_buttons.js:0
 msgid "Forward (Alt + →)"
 msgstr "ไปข้างหน้า (Alt + →)"
 
 #. module: od19_web_navigation
+#. odoo-javascript
 #: code:addons/od19_web_navigation/static/src/js/od19_nav_buttons.js:0
 msgid "Forward"
 msgstr "ไปข้างหน้า"

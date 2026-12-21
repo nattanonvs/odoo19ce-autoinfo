@@ -112,15 +112,24 @@ class IsoAnnualPlan(models.Model):
     def _check_year(self):
         for plan in self:
             if plan.year < 2000 or plan.year > 2100:
-                raise ValidationError(_("Year must be between 2000 and 2100"))
+                raise ValidationError(_(
+                    "Cannot save this annual plan because Year %(year)s is out "
+                    "of range. Go to Annual Plan \u203a Year, then enter a year "
+                    "between 2000 and 2100 and try again.",
+                    year=plan.year,
+                ))
 
     @api.constrains("reminder_days")
     def _check_reminder_days(self):
         for plan in self:
             if plan.reminder_days and not plan._get_reminder_thresholds():
-                raise ValidationError(
-                    _("Invalid reminder format. Valid example: 30,15,7")
-                )
+                raise ValidationError(_(
+                    "Cannot save this annual plan because Advance Notice "
+                    "'%(days)s' is not a valid format. Go to Annual Plan \u203a "
+                    "Advance Notice (days), then enter comma-separated numbers "
+                    "(e.g. 30,15,7) and try again.",
+                    days=plan.reminder_days,
+                ))
 
     def _get_reminder_thresholds(self):
         """Return the configured reminder lead times (days), largest first."""
