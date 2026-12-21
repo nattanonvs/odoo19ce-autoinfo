@@ -8,7 +8,7 @@
     "author": "OD19",
     "category": "Accounting/Accounting",
     "license": "LGPL-3",
-    "depends": ["account"],
+    "depends": ["account", "od19_accounting_date_formula"],
     "data": [
         "views/account_payment_term_views.xml",
     ],
