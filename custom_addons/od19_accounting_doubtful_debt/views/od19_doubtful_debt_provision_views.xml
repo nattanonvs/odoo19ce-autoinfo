@@ -63,6 +63,9 @@
                         <group>
                             <field name="name"/>
                             <field name="date"/>
+                            <field name="od19_due_formula_preset"/>
+                            <field name="od19_due_formula"
+                                   placeholder="e.g. end_of_month"/>
                             <field name="journal_id" options="{'no_create': True}"/>
                         </group>
                         <group>
