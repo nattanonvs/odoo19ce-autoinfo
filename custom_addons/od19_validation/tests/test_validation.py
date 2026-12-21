@@ -1,10 +1,27 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
+import re
+
 from odoo.addons.od19_validation.models.od19_validation_mixin import (
     od19_build_error_summary,
     od19_build_single_error,
     od19_missing_problem,
 )
 from odoo.tests.common import TransactionCase
+
+# Validation msgids emitted by ``od19.validation.mixin`` (the EN source text).
+# They are authored in English and translated through ``i18n/th.po``.
+OD19_VALIDATION_MSGIDS = (
+    "%(field)s is missing.",
+    "Cannot %(action)s because %(problem)s. "
+    "Go to %(section)s \u203a %(field)s, then %(fix)s and try again.",
+    "Cannot %(action)s because %(count)s required fields are missing:",
+    "\u2022 %(problem)s \u2014 go to %(section)s \u203a %(field)s, then %(fix)s.",
+    "the form",
+    "fill in the required information",
+    "Warning",
+)
+
+_PLACEHOLDER = re.compile(r"%\(([^)]+)\)s")
 
 
 class TestOd19ValidationMessages(TransactionCase):
@@ -72,3 +89,46 @@ class TestOd19ValidationMessages(TransactionCase):
         self.assertEqual(action["params"]["type"], "warning")
         self.assertEqual(action["params"]["message"], "No attachment yet.")
         self.assertFalse(action["params"]["sticky"])
+
+
+class TestOd19ValidationI18n(TransactionCase):
+    """T14 (integration): validation feedback must appear in Thai and English.
+
+    Validation messages are authored as EN msgids and translated through
+    ``i18n/th.po`` (Language Standard). This test toggles the environment
+    language and asserts that every validation msgid is served in both
+    languages -- the P6 gate ("toggle TH/EN pass").
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env["res.lang"]._activate_lang("th_TH")
+
+    def _lang_env(self, lang):
+        return self.env(context={**self.env.context, "lang": lang})
+
+    def test_validation_msgids_translate_to_thai(self):
+        env_en = self._lang_env("en_US")
+        env_th = self._lang_env("th_TH")
+        for msgid in OD19_VALIDATION_MSGIDS:
+            with self.subTest(msgid=msgid):
+                # en_US is the source of truth -> msgid returned unchanged.
+                self.assertEqual(env_en._(msgid), msgid)
+                # Thai must be translated (po present, non-empty, not the source).
+                thai = env_th._(msgid)
+                self.assertTrue(thai, "missing Thai translation for %r" % msgid)
+                self.assertNotEqual(thai, msgid, "untranslated msgid: %r" % msgid)
+                # Placeholders must survive translation for %-formatting to work.
+                self.assertEqual(
+                    sorted(_PLACEHOLDER.findall(thai)),
+                    sorted(_PLACEHOLDER.findall(msgid)),
+                    "placeholder mismatch in Thai translation of %r" % msgid,
+                )
+
+    def test_warning_notification_toggles_th_and_en(self):
+        mixin = self.env["od19.validation.mixin"]
+        en = mixin.with_context(lang="en_US")._od19_warn("Please review.")
+        th = mixin.with_context(lang="th_TH")._od19_warn("Please review.")
+        self.assertEqual(en["params"]["title"], "Warning")
+        self.assertEqual(th["params"]["title"], "\u0e04\u0e33\u0e40\u0e15\u0e37\u0e2d\u0e19")
