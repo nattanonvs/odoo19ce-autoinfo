@@ -93,6 +93,39 @@ class TestSaleProjectQuickCreate(TransactionCase):
         self.assertEqual(project.partner_id, self.customer)
         self.assertEqual(project.od19_sale_person_id, self.env.user)
 
+    def test_wizard_sets_project_end_user_from_input(self):
+        owner = self.env["res.partner"].create(
+            {
+                "name": "Wizard End User",
+                "is_company": True,
+                "od19_is_project_owner": True,
+            }
+        )
+        order = self._create_order()
+        wizard = self._wizard(order, od19_project_owner_id=owner.id)
+        wizard.action_create_project()
+
+        project = order.od19_project_id
+        self.assertEqual(project.project_owner_id, owner)
+        self.assertEqual(order.od19_project_owner_id, owner)
+
+    def test_wizard_defaults_end_user_from_order(self):
+        owner = self.env["res.partner"].create(
+            {
+                "name": "Order End User",
+                "is_company": True,
+                "od19_is_project_owner": True,
+            }
+        )
+        order = self._create_order()
+        order.od19_project_owner_id = owner
+        wizard = (
+            self.env["od19.sale.project.quick.create"]
+            .with_context(default_sale_order_id=order.id)
+            .create({"name": "Owner Default Project"})
+        )
+        self.assertEqual(wizard.od19_project_owner_id, owner)
+
     def test_project_manager_binds_to_user_and_responsible_persons(self):
         order = self._create_order()
         wizard = self._wizard(order)
