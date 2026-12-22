@@ -13,7 +13,10 @@
                     <field name="od19_src_discount_allocation_count" widget="statinfo" string="กองกลางส่วนลด"/>
                 </button>
             </xpath>
-            <xpath expr="//page[@name='order_lines']" position="after">
+            <!-- Keep the source-discount tab out of the "Order Lines → Project &
+                 Billing → Delivery & Billing" run: it sits after Other Info, just
+                 before the Terms tab that closes the notebook. -->
+            <xpath expr="//page[@name='other_information']" position="after">
                 <page string="ส่วนลดเอกสารต้นทาง" name="od19_source_discount">
                     <field name="od19_src_discount_currency_id" invisible="1"/>
                     <group>

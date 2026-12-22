@@ -75,3 +75,45 @@
 .o_form_view .o_inner_group {
     row-gap: .35rem;
 }
+
+/* 4) ชื่อลูกค้าแบบเต็ม (ชื่อกฎหมาย) ใต้เลขที่เอกสาร */
+.o_form_view .o_od19_customer_legal_name {
+    margin-top: .15rem;
+    font-size: .875rem;
+    color: #4b5563;
+}
+
+/* 5) บรรทัดที่อยู่แบบย่อ (Invoice / Delivery) — ย่อเป็นบรรทัดเดียว กดขยายได้
+   ใช้ <details>/<summary> ของเบราว์เซอร์ ไม่ต้องพึ่ง JS */
+.o_form_view details.o_od19_addr_collapse {
+    margin: .15rem 0 .35rem;
+    border-top: 1px solid #eef0f4;
+}
+.o_form_view details.o_od19_addr_collapse > summary {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    list-style: none;
+    cursor: pointer;
+    padding: .35rem 0;
+    font-size: .875rem;
+    color: #4b5563;
+}
+.o_form_view details.o_od19_addr_collapse > summary::-webkit-details-marker {
+    display: none;
+}
+.o_form_view details.o_od19_addr_collapse > summary .o_field_widget {
+    display: inline;
+}
+.o_form_view details.o_od19_addr_collapse > summary::after {
+    content: "\25BE"; /* ▾ */
+    margin-inline-start: auto;
+    color: #6c5ce7;
+    font-size: .75rem;
+}
+.o_form_view details.o_od19_addr_collapse[open] > summary::after {
+    content: "\25B4"; /* ▴ */
+}
+.o_form_view details.o_od19_addr_collapse > .o_inner_group {
+    padding-top: .25rem;
+}

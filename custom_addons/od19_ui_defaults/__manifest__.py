@@ -1,7 +1,7 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 {
     "name": "OD19 UI Defaults",
-    "version": "19.0.1.6.0",
+    "version": "19.0.1.7.0",
     "summary": (
         "Project-wide UI defaults: Configuration menu is always the last menu of "
         "its app, related NavBar sections are grouped, moved or renamed together, "
@@ -16,6 +16,7 @@
     "depends": ["base", "sale", "base_setup"],
     "data": [
         "views/res_config_settings_views.xml",
+        "views/sale_order_views.xml",
         "data/ui_defaults.xml",
     ],
     "assets": {
