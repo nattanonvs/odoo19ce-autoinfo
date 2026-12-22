@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mockup — Create RFQ: Purchase Type &amp; Department Propagation</title>
+<style>
+  :root{
+    --maroon:#9E2424;
+    --purple:#71639e;
+    --purple-d:#5a4f80;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --line:#e5e7eb;
+    --bg:#f4f5f7;
+    --card:#ffffff;
+    --ok:#0f9d58;
+    --ok-d:#0f7a44;
+    --warn:#c77700;
+    --glass:rgba(255,255,255,.65);
+    --shadow:0 10px 30px rgba(31,41,55,.10);
+    --shadow-soft:0 4px 14px rgba(31,41,55,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Sarabun","Noto Sans Thai","Tahoma","Arial Unicode MS",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #efe9f7 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 0%, #fdeceb 0%, transparent 55%),
+      var(--bg);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 22px 80px}
+
+  .doc-head{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .doc-head h1{font-size:26px;margin:0 0 4px;letter-spacing:-.2px}
+  .doc-head p{margin:0;color:var(--muted);font-size:15px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(180deg,#fff,#f7f4fb);
+    border:1px solid #e6e1f0;border-radius:999px;
+    padding:7px 14px;font-size:13px;font-weight:600;color:var(--purple-d);
+    box-shadow:var(--shadow-soft)
+  }
+  .badge.alt{background:linear-gradient(180deg,#fff,#fdf1f1);border-color:#f3c9c9;color:#8a3030}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--purple)}
+  .dot.maroon{background:var(--maroon)}
+
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+  .chip{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+  .chip b{color:var(--ink)}
+  .chip.now{border-color:#f3c9c9;background:#fdf1f1;color:#8a3030}
+  .chip.new{border-color:#c7e9d5;background:#eef7f1;color:var(--ok-d)}
+
+  section{margin-top:34px}
+  .sec-title{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+  .sec-num{
+    width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(160deg,var(--purple),var(--purple-d));
+    color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px;
+    box-shadow:var(--shadow-soft)
+  }
+  .sec-title h2{font-size:19px;margin:0}
+  .sec-title span{color:var(--muted);font-size:14px}
+
+  /* ---------- flow diagram ---------- */
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch}
+  @media (max-width:960px){.flow{grid-template-columns:1fr;}}
+  .fcard{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-soft);
+    padding:14px 16px;position:relative
+  }
+  .fcard .ftag{font-size:11.5px;font-weight:700;letter-spacing:.4px;color:var(--muted);text-transform:uppercase}
+  .fcard h4{margin:4px 0 8px;font-size:15px}
+  .fcard ul{margin:0;padding-left:18px;font-size:13px;color:#3f4653}
+  .fcard li{margin:3px 0}
+  .fcard .fieldpill{
+    display:inline-flex;align-items:center;gap:6px;font-size:12px;background:#f6f4fb;border:1px solid #e6e1f0;
+    color:var(--purple-d);border-radius:999px;padding:3px 10px;margin:3px 4px 0 0
+  }
+  .fcard .fieldpill.warn{background:#fff6e9;border-color:#f0d9b0;color:var(--warn)}
+  .fcard .fieldpill.ok{background:#eef7f1;border-color:#c7e9d5;color:var(--ok-d)}
+  .arrow{display:grid;place-items:center;color:var(--purple);font-size:22px;font-weight:700}
+  @media (max-width:960px){.arrow{transform:rotate(90deg)}}
+
+  .note{
+    margin-top:14px;border-left:4px solid var(--maroon);background:#fdf1f1;border-radius:0 10px 10px 0;
+    padding:10px 14px;font-size:13.5px;color:#7a2a2a
+  }
+  .note.ok{border-left-color:var(--ok);background:#eef7f1;color:var(--ok-d)}
+  .note b{color:inherit}
+
+  /* ---------- before / after ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:980px){.grid2{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  .panel .p-head{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;background:#fbfbfd}
+  .panel .p-head .tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px}
+  .tag.before{background:#fdf1f1;color:#9E2424;border:1px solid #f3c9c9}
+  .tag.after{background:#eef7f1;color:#0f7a44;border:1px solid #c7e9d5}
+  .panel .p-head b{font-size:14.5px}
+  .p-body{padding:16px}
+
+  .odoo{font-family:"Sarabun","Noto Sans Thai",Tahoma,sans-serif;border:1px solid #d9dbe1;border-radius:12px;overflow:hidden;background:#fff}
+  .odoo .nav{background:#7a6f9f;color:#fff;font-size:12.5px;padding:8px 12px;display:flex;align-items:center;gap:14px;letter-spacing:.2px}
+  .odoo .nav .k{opacity:.85}
+  .odoo .sheet{padding:14px 16px}
+  .odoo .dlg-title{font-size:15.5px;font-weight:700;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .sep{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--muted);font-size:12.5px;font-weight:600}
+  .sep::before,.sep::after{content:"";height:1px;background:var(--line);flex:1}
+  .frow{display:flex;gap:12px;align-items:flex-start;margin:8px 0}
+  .frow .lbl{width:150px;color:var(--muted);font-size:12.5px;padding-top:7px;text-align:right;flex:0 0 auto}
+  .frow .val{flex:1;min-width:0;position:relative}
+  .input{width:100%;border:1px solid #cfd3da;border-radius:8px;padding:7px 10px;font-size:13px;background:#fff;font-family:inherit;color:var(--ink)}
+  .input.ro{background:#f5f6f8;color:#5f6672;border-style:dashed}
+  .input.sel{appearance:none;cursor:pointer;padding-right:30px}
+  .caret{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#9aa1ab;pointer-events:none;font-size:12px}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:5px}
+  .hint.ok{color:var(--ok-d)}
+  .req{color:var(--maroon);font-weight:700}
+
+  table.lines{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px}
+  table.lines th,table.lines td{border:1px solid var(--line);padding:6px 8px;text-align:left;color:#3f4653}
+  table.lines th{background:#f8f9fb;color:var(--muted);font-weight:600}
+  .footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:#fbfbfd}
+  .btn{border-radius:8px;padding:7px 16px;font-size:13px;font-weight:600;border:1px solid transparent;font-family:inherit}
+  .btn.primary{background:linear-gradient(160deg,var(--purple),var(--purple-d));color:#fff;box-shadow:var(--shadow-soft)}
+  .btn.link{background:transparent;color:var(--purple-d);border-color:transparent}
+
+  /* sequence table */
+  table.seq{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  table.seq th,table.seq td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  table.seq th{background:#f8f9fb;color:var(--muted);font-weight:600;font-size:12.5px}
+  table.seq tr:last-child td{border-bottom:none}
+  code.k{background:#f4f5f7;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px}
+
+  ol.plan{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:#3f4653}
+  ol.plan li{margin:6px 0}
+  ol.plan code{background:#f4f5f7;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="doc-head">
+    <div>
+      <h1>Create RFQ — เพิ่ม Purchase Type &amp; ส่งต่อแผนก</h1>
+      <p>แนวทางแก้ปัญหา: wizard “Create RFQ” ไม่มีตัวเลือก Purchase Type และไม่ส่ง <b>แผนก</b> ต่อ ทำให้เลขที่ PO (sequence) รันไม่ตรง</p>
+    </div>
+    <div class="badge alt"><span class="dot maroon"></span> Mockup เพื่ออนุมัติ — ยังไม่แก้โค้ด</div>
+  </div>
+
+  <div class="legend">
+    <span class="chip now"><b>ปัจจุบัน</b> · Purchase Type ถูกล็อกเป็น Local เสมอ</span>
+    <span class="chip">Wizard: <b>purchase.request.line.make.purchase.order</b></span>
+    <span class="chip new"><b>เสนอ</b> · เลือกประเภทได้ + แผนกไหลตาม</span>
+  </div>
+
+  <!-- ============ 1. FLOW ============ -->
+  <section>
+    <div class="sec-title"><div class="sec-num">1</div><h2>เส้นทางข้อมูล</h2><span>Purchase Request → Create RFQ → Purchase Order</span></div>
+
+    <div class="flow">
+      <div class="fcard">
+        <div class="ftag">ต้นทาง</div>
+        <h4>Purchase Request</h4>
+        <ul>
+          <li>มี <b>แผนกผู้ขอ</b> อยู่แล้ว</li>
+          <li>มีเลข PR ตามแผนก (PRI / PRB / PRT …)</li>
+          <li>ยังไม่มี “ประเภทการซื้อ”</li>
+        </ul>
+        <div>
+          <span class="fieldpill">department_id</span>
+          <span class="fieldpill">pr_sequence_id</span>
+        </div>
+      </div>
+      <div class="arrow">➜</div>
+      <div class="fcard">
+        <div class="ftag">จุดที่แก้</div>
+        <h4>Create RFQ (Wizard)</h4>
+        <ul>
+          <li><b>แสดง</b> แผนกที่รับมา (อ่านอย่างเดียว)</li>
+          <li><b>ให้เลือก</b> Purchase Type <span class="req">*</span></li>
+          <li>โชว์พรีวิว sequence ที่จะได้</li>
+        </ul>
+        <div>
+          <span class="fieldpill ok">department_id</span>
+          <span class="fieldpill warn">od19_purchase_type</span>
+        </div>
+      </div>
+      <div class="arrow">➜</div>
+      <div class="fcard">
+        <div class="ftag">ปลายทาง</div>
+        <h4>Purchase Order (RFQ)</h4>
+        <ul>
+          <li>รับแผนก + ประเภทการซื้อ</li>
+          <li>รัน sequence ตาม &lt;แผนก × ประเภท&gt;</li>
+          <li>เลขไม่ตรง = เกิดที่ขั้นนี้</li>
+        </ul>
+        <div>
+          <span class="fieldpill ok">department_id</span>
+          <span class="fieldpill ok">od19_purchase_type</span>
+          <span class="fieldpill">name</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>สาเหตุที่พบในโค้ด:</b> ตัวสร้าง PO (wizard) ไม่ได้ส่ง <code class="k">department_id</code> และ <code class="k">od19_purchase_type</code> ไปกับค่า PO
+      เมื่อสร้างระเบียนจริง โมดูล sequence จึงใช้ค่า default — แผนกของผู้ใช้ที่ล็อกอิน และประเภท <code class="k">local</code> เสมอ
+      ผลคือ PR ที่ขอแบบ Indent/Import กลับได้เลขชุด Local (PB/PT/PI/PF) แทน IB/IT/II
+    </div>
+  </section>
+
+  <!-- ============ 2. BEFORE / AFTER ============ -->
+  <section>
+    <div class="sec-title"><div class="sec-num">2</div><h2>หน้าจอ Wizard</h2><span>ก่อน / หลัง</span></div>
+
+    <div class="grid2">
+
+      <!-- BEFORE -->
+      <div class="panel">
+        <div class="p-head"><span class="tag before">ก่อน</span><b>Create RFQ — ไม่มีให้เลือกประเภท</b></div>
+        <div class="p-body">
+          <div class="odoo">
+            <div class="nav"><span class="k">▦</span><span class="k">Purchases</span><span>▸</span><span>Create RFQ</span></div>
+            <div class="sheet">
+              <p class="dlg-title">Create RFQ</p>
+
+              <div class="sep">Existing RFQ to update:</div>
+              <div class="frow"><div class="lbl">Existing RFQ</div><div class="val"><div class="input ro">— none —</div></div></div>
+              <div class="frow"><div class="lbl">Match Scheduled Date</div><div class="val"><div class="input ro" style="max-width:120px">☐</div></div></div>
+
+              <div class="sep">New PO details:</div>
+              <div class="frow"><div class="lbl">Supplier</div><div class="val"><div class="input ro">บริษัท ซัพพลาย จำกัด</div></div></div>
+
+              <table class="lines">
+                <tr><th>PR</th><th>Product</th><th>Description</th><th>Qty</th></tr>
+                <tr><td>PRI6912-0007</td><td>อะไหล่ A</td><td>MOTOR 2HP</td><td>4.00</td></tr>
+                <tr><td>PRI6912-0007</td><td>อะไหล่ B</td><td>V-BELT</td><td>10.00</td></tr>
+              </table>
+
+              <div class="hint" style="margin-top:10px">ไม่มีช่อง “ประเภทการซื้อ” และไม่มีช่อง “แผนก” — ผู้ใช้เลือกไม่ได้เลย</div>
+            </div>
+            <div class="footer">
+              <button class="btn primary" type="button">Create RFQ</button>
+              <button class="btn link" type="button">Cancel</button>
+            </div>
+          </div>
+
+          <div class="note">
+            ผลลัพธ์: PO ได้แผนกของผู้ใช้ + ประเภท <b>Local</b> → เลข <code class="k">PI…</code> แม้ผู้ขอต้องการของนำเข้า
+          </div>
+        </div>
+      </div>
+
+      <!-- AFTER -->
+      <div class="panel">
+        <div class="p-head"><span class="tag after">หลัง (เสนอ)</span><b>Create RFQ — มี Purchase Type + แผนก</b></div>
+        <div class="p-body">
+          <div class="odoo">
+            <div class="nav"><span class="k">▦</span><span class="k">Purchases</span><span>▸</span><span>Create RFQ</span></div>
+            <div class="sheet">
+              <p class="dlg-title">Create RFQ</p>
+
+              <div class="sep">Existing RFQ to update:</div>
+              <div class="frow"><div class="lbl">Existing RFQ</div><div class="val"><div class="input ro">— none —</div></div></div>
+
+              <div class="sep">New PO details:</div>
+              <div class="frow"><div class="lbl">Supplier</div><div class="val"><div class="input ro">บริษัท ซัพพลาย จำกัด</div></div></div>
+
+              <div class="frow">
+                <div class="lbl">Requesting Department</div>
+                <div class="val">
+                  <div class="input ro">IA — Import &amp; Admin</div>
+                  <div class="hint">ดึงจาก Purchase Request อัตโนมัติ (อ่านอย่างเดียว)</div>
+                </div>
+              </div>
+
+              <div class="frow">
+                <div class="lbl">Purchase Type <span class="req">*</span></div>
+                <div class="val">
+                  <select class="input sel">
+                    <option>Local</option>
+                    <option selected>Indent / Import</option>
+                    <option>Bulk</option>
+                  </select>
+                  <span class="caret">▾</span>
+                  <div class="hint ok">Sequence ที่จะใช้: <b>II</b> — Purchase Order - Indent (II)</div>
+                </div>
+              </div>
+
+              <table class="lines">
+                <tr><th>PR</th><th>Product</th><th>Description</th><th>Qty</th></tr>
+                <tr><td>PRI6912-0007</td><td>อะไหล่ A</td><td>MOTOR 2HP</td><td>4.00</td></tr>
+                <tr><td>PRI6912-0007</td><td>อะไหล่ B</td><td>V-BELT</td><td>10.00</td></tr>
+              </table>
+
+              <div class="hint" style="margin-top:10px">ผู้ใช้เห็นผลลัพธ์ล่วงหน้า และแก้ประเภทได้ก่อนสร้างจริง</div>
+            </div>
+            <div class="footer">
+              <button class="btn primary" type="button">Create RFQ</button>
+              <button class="btn link" type="button">Cancel</button>
+            </div>
+          </div>
+
+          <div class="note ok">
+            ผลลัพธ์: PO ได้แผนก <b>IA</b> + ประเภท <b>Indent</b> → เลข <code class="k">II…</code> ตรงตามที่ต้องการ
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 3. SEQUENCE MAP ============ -->
+  <section>
+    <div class="sec-title"><div class="sec-num">3</div><h2>ตารางการเลือก Sequence</h2><span>แผนก × ประเภทการซื้อ → เลขที่ออก</span></div>
+
+    <table class="seq">
+      <tr><th>Purchase Type</th><th>แหล่ง sequence</th><th>ตัวอย่างเลขที่ (แผนก IA)</th></tr>
+      <tr><td><b>Local</b></td><td>Sequence “Local” ของแผนก (<code class="k">po_sequence_id</code>)</td><td><code class="k">PI6912-0001</code></td></tr>
+      <tr><td><b>Indent / Import</b></td><td>Sequence “Indent” ของแผนก (<code class="k">po_indent_sequence_id</code>)</td><td><code class="k">II6912-0001</code></td></tr>
+      <tr><td><b>Bulk</b></td><td>Sequence กลาง <code class="k">seq_purchase_order_bulk</code></td><td><code class="k">BULK0001</code></td></tr>
+    </table>
+
+    <div class="note" style="margin-top:14px">
+      หมายเหตุ: ถ้าแผนกไม่ได้ตั้ง “Indent sequence” ระบบจะถอยไปใช้ “Local sequence” ของแผนกนั้น (พฤติกรรมเดิมในโค้ด)
+      — จุดนี้จะขึ้นเตือนใน wizard ให้ด้วย
+    </div>
+  </section>
+
+  <!-- ============ 4. PLAN ============ -->
+  <section>
+    <div class="sec-title"><div class="sec-num">4</div><h2>แนวทางที่เสนอ (สรุป)</h2><span>ยังไม่ลงมือ — รออนุมัติ</span></div>
+
+    <ol class="plan">
+      <li>เพิ่ม 2 ฟิลด์บน wizard ผ่าน <code>_inherit</code> (ไม่แตะ OCA/core):
+        <br><code>department_id</code> (hr.department) และ <code>od19_purchase_type</code> (Local / Indent-Import / Bulk)</li>
+      <li>เติมค่าเริ่มต้น: แผนกดึงจาก <code>item_ids.request_id.department_id</code> · ประเภทเริ่มที่ <code>Local</code> แล้วให้ผู้ใช้เลือก</li>
+      <li>ขยาย <code>_prepare_purchase_order()</code> ให้ส่ง <code>department_id</code> + <code>od19_purchase_type</code> ลง PO
+        — แล้วโมดูล sequence ที่มีอยู่จะออกรหัสถูกต้องเอง</li>
+      <li>เพิ่มฟิลด์ใน view ของ wizard (กลุ่ม “New PO details”) + พรีวิว sequence</li>
+      <li>กันเคสหลายแผนก: ถ้า PR ที่เลือกมีแผนกไม่ตรงกัน → บังคับเลือกเอง / เตือน (ไม่เดา)</li>
+    </ol>
+
+    <div class="note ok">
+      ทางเลือกโมดูลที่จะวางโค้ด: <b>แนะนำ</b> วางใน <code class="k">od19_purchase_document_sequence</code> (เป็นเจ้าของการออกรหัสอยู่แล้ว)
+      หรือวางใน <code class="k">od19_purchase_wizards</code> (มี extension ของ wizard อยู่แล้ว) — รอผู้ใช้ตัดสิน
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

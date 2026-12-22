@@ -54,8 +54,8 @@ c.name as company_name,
        p.mobile as partner_mobile,
        p.fax as partner_fax,
        p.email as partner_email,
-       COALESCE(NULLIF(cpn.name,''), p.name, '') as partner_contact,
-       COALESCE(NULLIF(cpn.phone,''), p.phone, '') as partner_contact_phone,
+       COALESCE(NULLIF(po.od19_contact_person,''), p.name, '') as partner_contact,
+       COALESCE(NULLIF(po.od19_contact_phone,''), p.phone, '') as partner_contact_phone,
 
 	   po.name as po_number,
 	   po.date_order as po_date,
@@ -129,7 +129,6 @@ left outer join res_country as cc on cc.id = cpartner.country_id
 left outer join company_address_header_report c2 ON c2.id = po.company_id
 
 inner join res_partner as p on p.id = po.partner_id
-left outer join res_partner as cpn on cpn.id = po.od19_contact_person_id
 left outer join res_country_state as pp on pp.id = p.state_id
 left outer join res_country as pc on pc.id = p.country_id
 
