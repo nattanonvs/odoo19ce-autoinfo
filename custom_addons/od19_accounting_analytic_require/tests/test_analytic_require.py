@@ -68,13 +68,76 @@ class TestAnalyticRequire(TransactionCase):
             "od19_analytic_required_account_ids": [(6, 0, self.expense_account.ids)],
         })
         move = self._create_move(with_analytic=False)
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as error:
             move.action_post()
+        message = str(error.exception)
+        self.assertIn("is missing", message)
+        self.assertIn("Go to", message)
+        self.assertIn("Journal Items", message)
 
     def test_requirement_allows_with_analytic(self):
         self.company.write({
             "od19_analytic_required_account_ids": [(6, 0, self.expense_account.ids)],
         })
         move = self._create_move(with_analytic=True)
+        move.action_post()
+        self.assertEqual(move.state, "posted")
+
+    def test_journal_requirement_blocks_without_analytic(self):
+        self.company.write({
+            "od19_analytic_required_account_ids": [(6, 0, [])],
+            "od19_analytic_require_journal_ids": [(6, 0, self.journal.ids)],
+        })
+        move = self._create_move(with_analytic=False)
+        with self.assertRaises(UserError) as error:
+            move.action_post()
+        self.assertIn("Journal Items", str(error.exception))
+
+    def test_message_aggregates_all_missing_lines(self):
+        self.company.write({
+            "od19_analytic_required_account_ids": [(6, 0, self.expense_account.ids)],
+        })
+        move = self.env["account.move"].create({
+            "journal_id": self.journal.id,
+            "company_id": self.company.id,
+            "line_ids": [
+                (0, 0, {
+                    "name": "Expense A",
+                    "account_id": self.expense_account.id,
+                    "debit": 60,
+                    "credit": 0,
+                }),
+                (0, 0, {
+                    "name": "Expense B",
+                    "account_id": self.expense_account.id,
+                    "debit": 40,
+                    "credit": 0,
+                }),
+                (0, 0, {
+                    "name": "Cash",
+                    "account_id": self.cash_account.id,
+                    "debit": 0,
+                    "credit": 100,
+                }),
+            ],
+        })
+        with self.assertRaises(UserError) as error:
+            move.action_post()
+        message = str(error.exception)
+        self.assertIn("2 journal items", message)
+        self.assertIn("\u2022", message)
+
+    def test_analytic_clears_the_block(self):
+        self.company.write({
+            "od19_analytic_required_account_ids": [(6, 0, self.expense_account.ids)],
+        })
+        move = self._create_move(with_analytic=False)
+        with self.assertRaises(UserError):
+            move.action_post()
+        move.line_ids.filtered(
+            lambda line: line.account_id == self.expense_account
+        ).write({
+            "analytic_distribution": {str(self.analytic_account.id): 100.0},
+        })
         move.action_post()
         self.assertEqual(move.state, "posted")

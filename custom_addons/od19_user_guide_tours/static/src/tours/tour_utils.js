@@ -1,5 +1,6 @@
 import { _t } from "@web/core/l10n/translation";
 import { stepUtils as coreStepUtils } from "@web_tour/tour_utils";
+import { markup } from "@odoo/owl";
 
 /**
  * Manual-mode friendly `stepUtils` for the OD19 user guide tours.
@@ -66,6 +67,32 @@ export function navItem(label) {
 export function waitForAction(name) {
     return {
         trigger: `.o_last_breadcrumb_item:contains('${_t(name)}')`,
+    };
+}
+
+/**
+ * Step pointing at the form-level **readiness indicator** (§8.3) and reminding
+ * the user that required-field checks are enforced **server-side**.
+ *
+ * The badge lives in the header (`.o_form_status_indicator`) and carries one
+ * of five states: Ready / Warning / Error / Waiting for Review / Missing Info.
+ *
+ * `isActive: [".o_od19_rd_badge"]` makes the step self-guarding: when the
+ * readiness indicator is switched off (Settings ▸ OD19 Field Hints ▸ Show
+ * readiness indicator) — or the current model is out of scope — the badge is
+ * absent from the DOM and the step is skipped instead of blocking the tour.
+ */
+export function readinessStep() {
+    return {
+        isActive: [".o_od19_rd_badge"],
+        trigger: ".o_od19_rd_badge",
+        content: markup(_t(
+            "The <b>readiness indicator</b> in the header shows at a glance whether the record " +
+            "is <b>Ready</b>, has a <b>Warning</b>, an <b>Error</b>, is <b>Waiting for review</b> " +
+            "or is <b>Missing required info</b>. The same required-field checks run on the " +
+            "<b>server</b>, so they also apply to imports and API calls."
+        )),
+        tooltipPosition: "bottom",
     };
 }
 

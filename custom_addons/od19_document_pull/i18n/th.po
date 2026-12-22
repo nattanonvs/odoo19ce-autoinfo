@@ -105,16 +105,16 @@ msgid "Destination Model"
 msgstr "โมเดลปลายทาง"
 
 #. module: od19_document_pull
-#: model:ir.model.fields,field_description:od19_document_pull.field_account_move__display_name
-#: model:ir.model.fields,field_description:od19_document_pull.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:od19_document_pull.field_od19_ar_ap_billing_summary__display_name
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_mixin__display_name
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_line__display_name
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_source__display_name
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_wizard__display_name
+#: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_source__display_name
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard__display_name
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard_line__display_name
-#: model:ir.model.fields,field_description:od19_document_pull.field_purchase_order__display_name
-#: model:ir.model.fields,field_description:od19_document_pull.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:od19_document_pull.field_od19_picking_assign_source__display_name
+#: model:ir.model.fields,field_description:od19_document_pull.field_od19_picking_assign_source_line__display_name
 msgid "Display Name"
 msgstr "ชื่อที่แสดง"
 
@@ -131,27 +131,21 @@ msgid "GRNI (Received Not Invoiced)"
 msgstr "ของรับแล้วยังไม่วางบิล"
 
 #. module: od19_document_pull
-#: model:ir.ui.menu,name:od19_document_pull.menu_od19_grni_report
-#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_grni_report_list
-msgid "GRNI"
-msgstr "ของรับแล้วยังไม่วางบิล"
-
-#. module: od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_grni_report_list
 msgid "GRNI Qty"
 msgstr "คงค้าง"
 
 #. module: od19_document_pull
-#: model:ir.model.fields,field_description:od19_document_pull.field_account_move__id
-#: model:ir.model.fields,field_description:od19_document_pull.field_account_move_line__id
+#: model:ir.model.fields,field_description:od19_document_pull.field_od19_ar_ap_billing_summary__id
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_mixin__id
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_line__id
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_source__id
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_wizard__id
+#: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_source__id
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard__id
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard_line__id
-#: model:ir.model.fields,field_description:od19_document_pull.field_purchase_order__id
-#: model:ir.model.fields,field_description:od19_document_pull.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:od19_document_pull.field_od19_picking_assign_source__id
+#: model:ir.model.fields,field_description:od19_document_pull.field_od19_picking_assign_source_line__id
 msgid "ID"
 msgstr "ID"
 
@@ -161,16 +155,6 @@ msgstr "ID"
 #: code:addons/od19_document_pull/wizards/od19_document_pull_wizard.py:0
 msgid "Invoice/Bill"
 msgstr "ใบแจ้งหนี้/ใบวางบิล"
-
-#. module: od19_document_pull
-#: model:ir.model,name:od19_document_pull.model_account_move
-msgid "Journal Entry"
-msgstr "รายการสมุดรายวัน"
-
-#. module: od19_document_pull
-#: model:ir.model,name:od19_document_pull.model_account_move_line
-msgid "Journal Item"
-msgstr "รายการสมุดรายวัน"
 
 #. module: od19_document_pull
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_remove_line__write_uid
@@ -210,7 +194,6 @@ msgstr "รายการที่จะลบ"
 #: code:addons/od19_document_pull/models/od19_document_pull_mixin.py:0
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_move_form_od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_document_pull_remove_wizard_form
-#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_order_form_od19_document_pull
 msgid "Manage/Remove Source"
 msgstr "จัดการ/ลบเอกสารต้นทาง"
 
@@ -299,7 +282,6 @@ msgstr "ดึงรายการ"
 #: code:addons/od19_document_pull/models/od19_document_pull_mixin.py:0
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_move_form_od19_document_pull
 #: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_document_pull_wizard_form
-#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_order_form_od19_document_pull
 msgid "Pull Lines from Source"
 msgstr "ดึงรายการจากเอกสารต้นทาง"
 
@@ -307,16 +289,6 @@ msgstr "ดึงรายการจากเอกสารต้นทาง
 #: model:ir.model.fields,field_description:od19_document_pull.field_od19_document_pull_wizard__mode
 msgid "Pull Mode"
 msgstr "โหมดการดึง"
-
-#. module: od19_document_pull
-#: model:ir.model,name:od19_document_pull.model_purchase_order
-msgid "Purchase Order"
-msgstr "ใบสั่งซื้อ"
-
-#. module: od19_document_pull
-#: model:ir.model,name:od19_document_pull.model_purchase_order_line
-msgid "Purchase Order Line"
-msgstr "ไลน์คำสั่งซื้อ"
 
 #. module: od19_document_pull
 #. odoo-python
@@ -515,3 +487,103 @@ msgstr "กรุณาเลือกเอกสารต้นทางเพ
 #. module: od19_document_pull
 msgid "Sequence"
 msgstr "ลำดับ"
+
+# ------------------------------------------------------------------
+# Source-lineage audit (layer 3 + 4)
+# ------------------------------------------------------------------
+
+#. module: od19_document_pull
+#: model:ir.model.fields,field_description:od19_document_pull.field_od19_ar_ap_billing_summary__od19_over_billed
+#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_ar_ap_billing_summary_search_od19
+msgid "Over-billed"
+msgstr "เบิ้ลยอด"
+
+#. module: od19_document_pull
+#: model:ir.model.fields,help:od19_document_pull.field_od19_ar_ap_billing_summary__od19_over_billed
+msgid "Set when more was invoiced than the order is worth - a symptom of the same line having been billed twice."
+msgstr "ตั้งค่าเมื่อมียอดวางบิลมากกว่ามูลค่าใบสั่ง ซึ่งเป็นอาการของรายการเดียวกันที่ถูกออกบิลซ้ำ"
+
+#. module: od19_document_pull
+#. odoo-python
+#: code:addons/od19_document_pull/models/od19_ar_ap_billing_summary.py:0
+msgid "Unsupported operator for the over-billed filter."
+msgstr "ตัวดำเนินการไม่รองรับสำหรับตัวกรองเบิ้ลยอด"
+
+#. module: od19_document_pull
+#. odoo-python
+#: code:addons/od19_document_pull/models/stock_picking.py:0
+msgid "Unsupported operator for the source line filter."
+msgstr "ตัวดำเนินการไม่รองรับสำหรับตัวกรองต้นทาง"
+
+#. module: od19_document_pull
+#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_picking_search_od19_source
+msgid "No Source Lineage"
+msgstr "ไร้ต้นทาง"
+
+#. module: od19_document_pull
+#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_picking_search_od19_source
+msgid "Receipts and deliveries that were never linked to a sale or purchase order."
+msgstr "ใบรับ/ใบส่งที่ยังไม่เคยผูกกับใบสั่งขายหรือใบสั่งซื้อ"
+
+#. module: od19_document_pull
+#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_move_search_od19_source
+msgid "No Source Document"
+msgstr "ไร้เอกสารต้นทาง"
+
+#. module: od19_document_pull
+#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_move_search_od19_source
+msgid "Invoices and bills that carry no source-document label - the accountant may still need to pull the source lines."
+msgstr "ใบแจ้งหนี้/ใบวางบิลที่ไม่มีข้อความเอกสารต้นทาง ฝ่ายบัญชีอาจต้องดึงรายการต้นทางเพิ่ม"
+
+#. module: od19_document_pull
+#: model_terms:ir.ui.view,arch_db:od19_document_pull.view_od19_ar_ap_billing_summary_search_od19
+msgid "More was invoiced than the order is worth - the same line may have been billed twice."
+msgstr "มียอดวางบิลมากกว่ามูลค่าใบสั่ง รายการเดียวกันอาจถูกออกบิลซ้ำ"
+
+#. module: od19_document_pull
+#: model:ir.actions.act_window,name:od19_document_pull.action_od19_move_no_source
+#: model:ir.ui.menu,name:od19_document_pull.menu_od19_move_no_source
+msgid "Invoices without Source Document"
+msgstr "ใบแจ้งหนี้ที่ไม่มีเอกสารต้นทาง"
+
+#. module: od19_document_pull
+#: model_terms:ir.actions.act_window,help:od19_document_pull.action_od19_move_no_source
+msgid "Every invoice / bill carries a source document."
+msgstr "ทุกใบแจ้งหนี้/ใบวางบิลมีเอกสารต้นทาง"
+
+#. module: od19_document_pull
+#: model:ir.actions.act_window,name:od19_document_pull.action_od19_picking_no_source
+#: model:ir.ui.menu,name:od19_document_pull.menu_od19_picking_no_source
+msgid "Transfers without Source Lineage"
+msgstr "ใบรับ-ส่งที่ไม่มีต้นทาง"
+
+#. module: od19_document_pull
+#: model_terms:ir.actions.act_window,help:od19_document_pull.action_od19_picking_no_source
+msgid "Every receipt / delivery is linked to its source document."
+msgstr "ทุกใบรับ/ใบส่งผูกกับเอกสารต้นทางแล้ว"
+
+#. module: od19_document_pull
+#: model:ir.actions.act_window,name:od19_document_pull.action_od19_over_billed
+#: model:ir.ui.menu,name:od19_document_pull.menu_od19_over_billed
+msgid "Over-billed Documents"
+msgstr "เอกสารที่เบิ้ลยอด"
+
+#. module: od19_document_pull
+#: model_terms:ir.actions.act_window,help:od19_document_pull.action_od19_over_billed
+msgid "No document is billed above its order value."
+msgstr "ไม่มีเอกสารใดวางบิลเกินมูลค่าใบสั่ง"
+
+#. module: od19_document_pull
+#: model:ir.ui.menu,name:od19_document_pull.menu_od19_lineage_audit
+msgid "Source Lineage Audit"
+msgstr "ตรวจสายสัมพันธ์ต้นทาง"
+
+#. module: od19_document_pull
+#: model:ir.ui.menu,name:od19_document_pull.menu_od19_move_no_source
+msgid "Invoices without Source"
+msgstr "ใบแจ้งหนี้ที่ไม่มีต้นทาง"
+
+#. module: od19_document_pull
+#: model:ir.ui.menu,name:od19_document_pull.menu_od19_picking_no_source
+msgid "Transfers without Source"
+msgstr "ใบรับ-ส่งที่ไม่มีต้นทาง"

@@ -2,10 +2,10 @@
 {
     'name': 'Quality Control Inspection',
     'author': 'OD19',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'category': 'Inventory/Quality',
     'summary': 'QC inspections for incoming and outgoing products',
-    'depends': ['stock', 'product', 'od19_iso_nonconformity'],
+    'depends': ['stock', 'product', 'od19_iso_nonconformity', 'od19_validation'],
     'data': [
         'data/sequence.xml',
         'security/ir.model.access.csv',

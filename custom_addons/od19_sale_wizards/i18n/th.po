@@ -16,36 +16,42 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_sale_wizards
+#. odoo-python
 #: code:addons/od19_sale_wizards/models/sale_order.py:0
 msgid "Change Delivery Date"
 msgstr "เปลี่ยนวันที่จัดส่ง"
 
 #. module: od19_sale_wizards
-#: code:addons/od19_sale_wizards/views/account_move_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_sale_wizards.view_move_form_od19_downpayment_info
 msgid "Downpayment Info"
 msgstr "ข้อมูลเงินมัดจำ"
 
 #. module: od19_sale_wizards
+#. odoo-python
 #: code:addons/od19_sale_wizards/models/account_move.py:0
 msgid "Downpayment Origin"
 msgstr "ต้นทางเงินมัดจำ"
 
 #. module: od19_sale_wizards
+#. odoo-python
 #: code:addons/od19_sale_wizards/models/account_move.py:0
 msgid "Downpayment Source"
 msgstr "แหล่งเงินมัดจำ"
 
 #. module: od19_sale_wizards
+#. odoo-python
 #: code:addons/od19_sale_wizards/wizards/sale_change_delivery_date.py:0
 msgid "New Delivery Date"
 msgstr "วันที่จัดส่งใหม่"
 
 #. module: od19_sale_wizards
+#. odoo-python
 #: code:addons/od19_sale_wizards/wizards/sale_change_delivery_date.py:0
 msgid "Sale Order"
 msgstr "ใบสั่งขาย"
 
 #. module: od19_sale_wizards
+#. odoo-python
 #: code:addons/od19_sale_wizards/models/account_move.py:0
 msgid "Source PO Name"
 msgstr "เลขที่ใบสั่งซื้อ"

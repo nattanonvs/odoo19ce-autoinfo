@@ -17,7 +17,6 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_billing_request
-#: model_terms:ir.ui.view,arch_db:od19_billing_request.view_order_form_od19_billing_request
 #: model_terms:ir.ui.view,arch_db:od19_billing_request.view_picking_form_od19_billing_request
 #: model_terms:ir.ui.view,arch_db:od19_billing_request.view_purchase_order_form_od19_billing_request
 msgid "<span class=\"o_stat_text\">Billing Request</span>"
@@ -98,16 +97,6 @@ msgstr ""
 #: model:res.groups,name:od19_billing_request.group_od19_billing_accounting
 msgid "Billing Accounting"
 msgstr "บัญชีผู้เปิดบิล"
-
-#. module: od19_billing_request
-#: model:ir.model,name:od19_billing_request.model_od19_billing_evidence
-msgid "Billing Evidence"
-msgstr "หลักฐานการเปิดบิล"
-
-#. module: od19_billing_request
-#: model:ir.model,name:od19_billing_request.model_od19_billing_evidence_type
-msgid "Billing Evidence Type"
-msgstr "ประเภทหลักฐานการเปิดบิล"
 
 #. module: od19_billing_request
 #: model:ir.actions.act_window,name:od19_billing_request.action_od19_billing_request_queue
@@ -268,19 +257,9 @@ msgid ""
 msgstr "ส่งคำขอนี้ไม่ได้เพราะยังไม่มีเอกสารประกอบที่ตรวจสอบแล้ว ไปที่ หลักฐาน › หลักฐาน แล้วตรวจสอบใบส่งของ ใบสั่งซื้อของลูกค้า หรือรายงานให้บริการอย่างน้อย 1 ฉบับ แล้วลองอีกครั้ง"
 
 #. module: od19_billing_request
-#: model:ir.model,name:od19_billing_request.model_res_company
-msgid "Companies"
-msgstr "บริษัท"
-
-#. module: od19_billing_request
 #: model:ir.model.fields,field_description:od19_billing_request.field_od19_billing_request__company_id
 msgid "Company"
 msgstr "บริษัท"
-
-#. module: od19_billing_request
-#: model:ir.model,name:od19_billing_request.model_res_partner
-msgid "Contact"
-msgstr "ผู้ติดต่อ"
 
 #. module: od19_billing_request
 #: model_terms:ir.ui.view,arch_db:od19_billing_request.view_od19_billing_request_form
@@ -363,16 +342,8 @@ msgid "Discount (%)"
 msgstr "ส่วนลด (%)"
 
 #. module: od19_billing_request
-#: model:ir.model.fields,field_description:od19_billing_request.field_od19_billing_evidence__display_name
-#: model:ir.model.fields,field_description:od19_billing_request.field_od19_billing_evidence_type__display_name
 #: model:ir.model.fields,field_description:od19_billing_request.field_od19_billing_request__display_name
 #: model:ir.model.fields,field_description:od19_billing_request.field_od19_billing_request_line__display_name
-#: model:ir.model.fields,field_description:od19_billing_request.field_product_template__display_name
-#: model:ir.model.fields,field_description:od19_billing_request.field_purchase_order__display_name
-#: model:ir.model.fields,field_description:od19_billing_request.field_res_company__display_name
-#: model:ir.model.fields,field_description:od19_billing_request.field_res_partner__display_name
-#: model:ir.model.fields,field_description:od19_billing_request.field_sale_order__display_name
-#: model:ir.model.fields,field_description:od19_billing_request.field_stock_picking__display_name
 msgid "Display Name"
 msgstr "ชื่อที่แสดง"
 
@@ -413,16 +384,8 @@ msgid "Has Message"
 msgstr ""
 
 #. module: od19_billing_request
-#: model:ir.model.fields,field_description:od19_billing_request.field_od19_billing_evidence__id
-#: model:ir.model.fields,field_description:od19_billing_request.field_od19_billing_evidence_type__id
 #: model:ir.model.fields,field_description:od19_billing_request.field_od19_billing_request__id
 #: model:ir.model.fields,field_description:od19_billing_request.field_od19_billing_request_line__id
-#: model:ir.model.fields,field_description:od19_billing_request.field_product_template__id
-#: model:ir.model.fields,field_description:od19_billing_request.field_purchase_order__id
-#: model:ir.model.fields,field_description:od19_billing_request.field_res_company__id
-#: model:ir.model.fields,field_description:od19_billing_request.field_res_partner__id
-#: model:ir.model.fields,field_description:od19_billing_request.field_sale_order__id
-#: model:ir.model.fields,field_description:od19_billing_request.field_stock_picking__id
 msgid "ID"
 msgstr "ID"
 
@@ -607,7 +570,6 @@ msgid "Partner"
 msgstr "คู่ค้า"
 
 #. module: od19_billing_request
-#: model:ir.model,name:od19_billing_request.model_product_template
 #: model:ir.model.fields,field_description:od19_billing_request.field_od19_billing_request_line__product_id
 msgid "Product"
 msgstr "สินค้า"
@@ -620,7 +582,6 @@ msgstr "ดึงรายการ"
 #. module: od19_billing_request
 #. odoo-python
 #: code:addons/od19_billing_request/models/billing_request.py:0
-#: model:ir.model,name:od19_billing_request.model_purchase_order
 msgid "Purchase Order"
 msgstr "ใบสั่งซื้อ"
 
@@ -727,11 +688,6 @@ msgid "Sale Order Line"
 msgstr "รายการใบสั่งขาย"
 
 #. module: od19_billing_request
-#: model:ir.model,name:od19_billing_request.model_sale_order
-msgid "Sales Order"
-msgstr "ใบสั่งขาย"
-
-#. module: od19_billing_request
 #: model:ir.model.fields,field_description:od19_billing_request.field_od19_billing_request_line__sequence
 msgid "Sequence"
 msgstr "ลำดับ"
@@ -828,7 +784,6 @@ msgstr "ต้องทำใบรับ-ส่งสินค้าให้�
 #. module: od19_billing_request
 #. odoo-python
 #: code:addons/od19_billing_request/models/billing_request.py:0
-#: model:ir.model,name:od19_billing_request.model_stock_picking
 msgid "Transfer"
 msgstr "ใบรับ-ส่งสินค้า"
 
@@ -928,16 +883,19 @@ msgid "submit this request"
 msgstr "ส่งคำขอ"
 
 #. module: od19_billing_request
+#. odoo-python
 #: code:addons/od19_billing_request/models/billing_request.py:0
 msgid "Add at least one line before submitting."
 msgstr "กรุณาเพิ่มรายการอย่างน้อย 1 รายการก่อนส่งให้บัญชี"
 
 #. module: od19_billing_request
+#. odoo-python
 #: code:addons/od19_billing_request/models/billing_request.py:0
 msgid "Add at least one line before creating the document."
 msgstr "กรุณาเพิ่มรายการอย่างน้อย 1 รายการก่อนออกบิล"
 
 #. module: od19_billing_request
+#. odoo-python
 #: code:addons/od19_billing_request/models/billing_request.py:0
 msgid "This request already has a target document."
 msgstr "คำขอนี้ออกบิลแล้ว"
@@ -957,3 +915,34 @@ msgstr "บรรทัดของคำขอตัวเอง"
 #. module: od19_billing_request
 msgid "Billing Request Line: all"
 msgstr "ทั้งหมด"
+
+#. module: od19_billing_request
+#. odoo-python
+#: code:addons/od19_billing_request/models/:0
+msgid "Cannot create the bill because no verified evidence is attached. Go to Evidence › Evidence, then verify the vendor tax invoice or invoice and try again."
+msgstr "ไม่สามารถสร้างบิลได้ เนื่องจากยังไม่มีหลักฐานที่ยืนยันแล้วแนบมา กรุณาไปที่ หลักฐาน › หลักฐาน แล้วยืนยันใบกำกับภาษีผู้ขายหรือใบแจ้งหนี้ และลองอีกครั้ง"
+
+#. module: od19_billing_request
+#. odoo-python
+#: code:addons/od19_billing_request/models/:0
+msgid "Cannot create the bill because the original vendor document has not been received. Go to AP Original › Original Document Received, then tick it and try again."
+msgstr "ไม่สามารถสร้างบิลได้ เนื่องจากยังไม่ได้รับต้นฉบับเอกสารจากผู้ขาย กรุณาไปที่ ต้นฉบับเจ้าหนี้ › ได้รับต้นฉบับเอกสารแล้ว แล้วทำเครื่องหมายถูก และลองอีกครั้ง"
+
+#. module: od19_billing_request
+#. odoo-python
+#: code:addons/od19_billing_request/models/:0
+msgid "Cannot save this line because Quantity %(qty)s is more than the %(remaining)s still billable on %(product)s. Go to Lines › Quantity, then lower it to at most %(remaining)s and try again."
+msgstr "ไม่สามารถบันทึกบรรทัดนี้ได้ เนื่องจากจำนวน %(qty)s มากกว่ายอดที่ยังออกบิลได้ %(remaining)s ของ %(product)s กรุณาไปที่ รายการ › จำนวน ลดลงให้ไม่เกิน %(remaining)s และลองอีกครั้ง"
+
+#. module: od19_billing_request
+#. odoo-python
+#: code:addons/od19_billing_request/models/:0
+msgid "Cannot save this line because Quantity must be greater than zero. Go to Lines › Quantity, then enter a quantity greater than zero and try again."
+msgstr "ไม่สามารถบันทึกบรรทัดนี้ได้ เนื่องจากจำนวนต้องมากกว่าศูนย์ กรุณาไปที่ รายการ › จำนวน ป้อนจำนวนที่มากกว่าศูนย์ และลองอีกครั้ง"
+
+#. module: od19_billing_request
+#. odoo-python
+#: code:addons/od19_billing_request/models/:0
+msgid "Cannot submit this request because no verified supporting document is attached. Go to Evidence › Evidence, then verify at least one delivery note, customer PO or service report and try again."
+msgstr "ไม่สามารถส่งคำขอนี้ได้ เนื่องจากยังไม่มีเอกสารประกอบที่ยืนยันแล้วแนบมา กรุณาไปที่ หลักฐาน › หลักฐาน แล้วยืนยันใบส่งของ ใบสั่งซื้อลูกค้า หรือรายงานการบริการ อย่างน้อยหนึ่งฉบับ และลองอีกครั้ง"
+

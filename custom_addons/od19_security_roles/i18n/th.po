@@ -16,14 +16,17 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_security_roles
+#. odoo-python
 #: code:addons/od19_security_roles/models/hr_department.py:0
 msgid "Department short code, shown on the user page and used to reference data scope"
 msgstr "รหัสย่อของแผนก ใช้แสดงบนหน้าผู้ใช้และอ้างอิงขอบเขตข้อมูล"
 #. module: od19_security_roles
+#. odoo-python
 #: code:addons/od19_security_roles/models/res_users.py:0
 msgid "Department used to define this user's data access scope (mirrored from the department of the employee linked to the user)"
 msgstr "แผนกที่ใช้กำหนดขอบเขตการเข้าถึงข้อมูลของผู้ใช้นี้ (mirror มาจากแผนกของพนักงานที่ผูกกับผู้ใช้)"
 #. module: od19_security_roles
+#. odoo-python
 #: code:addons/od19_security_roles/models/hr_department.py:0
 msgid "Users whose data scope is restricted by this department"
 msgstr "ผู้ใช้ที่ถูกกำหนดขอบเขตข้อมูลตามแผนกนี้"

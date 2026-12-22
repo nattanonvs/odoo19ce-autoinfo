@@ -1,5 +1,5 @@
 from odoo import fields
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests.common import TransactionCase, tagged
 
 
@@ -237,3 +237,91 @@ class TestIsoDar(TransactionCase):
     def test_summary_action_exists(self):
         action = self.env.ref("od19_iso_dar.action_od19_iso_dar_summary")
         self.assertEqual(action.res_model, "od19.iso.dar")
+
+
+@tagged("post_install", "-at_install")
+class TestIsoDarActionableFeedback(TransactionCase):
+    """Every DAR blocking error must answer What / Where / What-to-do."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
+        cls.users = cls.env["res.users"].create([
+            {"name": "AF Req", "login": "af_req"},
+            {"name": "AF Rev", "login": "af_rev"},
+        ])
+
+    def _new_dar(self, **kw):
+        vals = {"request_type": "other", "reason": "test"}
+        vals.update(kw)
+        return self.env["od19.iso.dar"].create(vals)
+
+    def test_document_required_message_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self._new_dar(request_type="revise")
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this document action request", message)
+        self.assertIn("Source Reference", message)
+        self.assertIn("try again", message)
+
+    def test_print_copies_message_is_actionable(self):
+        doc = self.env["od19.iso.document"].create({
+            "document_title": "AF doc",
+            "category_id": self.env["od19.iso.document.category"].search([], limit=1).id,
+        })
+        with self.assertRaises(ValidationError) as ctx:
+            self._new_dar(request_type="print", document_id=doc.id, copies_count=0)
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this document action request", message)
+        self.assertIn("Number of Copies Requested", message)
+        self.assertIn("try again", message)
+
+    def test_submit_requires_draft_message_is_actionable(self):
+        dar = self._new_dar(status="review", reviewer_id=self.users[1].id)
+        with self.assertRaises(UserError) as ctx:
+            dar.action_submit_for_review()
+        message = str(ctx.exception)
+        self.assertIn("Cannot submit this request for review", message)
+        self.assertIn("Status", message)
+        self.assertIn("try again", message)
+
+    def test_submit_requires_reviewer_message_is_actionable(self):
+        dar = self._new_dar()
+        with self.assertRaises(UserError) as ctx:
+            dar.action_submit_for_review()
+        message = str(ctx.exception)
+        self.assertIn("Cannot submit this request for review", message)
+        self.assertIn("Reviewer", message)
+        self.assertIn("try again", message)
+
+    def test_approval_role_not_set_message_is_actionable(self):
+        dar = self._new_dar(status="final_approval")
+        with self.assertRaises(UserError) as ctx:
+            dar._check_approval_role("final_approver_id")
+        message = str(ctx.exception)
+        self.assertIn("Cannot process this request", message)
+        self.assertIn("Final Approver", message)
+        self.assertIn("try again", message)
+
+    def test_approval_role_wrong_user_message_is_actionable(self):
+        dar = self._new_dar(
+            status="review",
+            reviewer_id=self.users[1].id,
+            approver_id=self.users[1].id,
+        )
+        with self.assertRaises(UserError) as ctx:
+            dar.with_user(self.users[0])._check_approval_role("reviewer_id")
+        message = str(ctx.exception)
+        self.assertIn("Cannot process this request", message)
+        self.assertIn("assigned to", message)
+        self.assertIn("try again", message)
+
+    def test_reset_wrong_requester_message_is_actionable(self):
+        dar = self._new_dar(status="review", requester_id=self.users[1].id)
+        with self.assertRaises(UserError) as ctx:
+            dar.with_user(self.users[0]).action_reset_to_draft()
+        message = str(ctx.exception)
+        self.assertIn("Cannot reset this request to draft", message)
+        self.assertIn("Requester", message)
+        self.assertIn("try again", message)

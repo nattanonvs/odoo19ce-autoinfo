@@ -71,12 +71,12 @@ registry.category("web_tour.tours").add("od19_payment_voucher_tour", {
             run: "click",
         },
         {
-            trigger: navItem("Prepare Receipt"),
-            content: markup(_t("Open the <b>Prepare Receipt</b> register.")),
+            trigger: navItem("Receipt Vouchers"),
+            content: markup(_t("Open the <b>Receipt Vouchers</b> register.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Prepare Receipt"),
+        waitForAction("Receipt Vouchers"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(

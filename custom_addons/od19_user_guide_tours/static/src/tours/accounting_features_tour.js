@@ -32,7 +32,7 @@ registry.category("web_tour.tours").add("od19_accounting_features_tour", {
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-item:text('Payments'), .dropdown-menu .dropdown-item:contains('Payments')",
+            trigger: ".dropdown-menu .dropdown-item:text('All Payments')",
             content: markup(_t(
                 "Open <b>Payments</b> to record a vendor payment with <b>Withholding Tax</b>."
             )),

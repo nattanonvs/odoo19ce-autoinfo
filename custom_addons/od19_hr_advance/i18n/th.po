@@ -16,18 +16,47 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_hr_advance
+#. odoo-python
 #: code:addons/od19_hr_advance/wizards/clear_advance.py:0
 msgid "Amount returned by the employee to the company"
 msgstr "จำนวนเงินที่พนักงานคืนให้บริษัท"
 #. module: od19_hr_advance
+#. odoo-python
 #: code:addons/od19_hr_advance/wizards/clear_advance.py:0
 msgid "Cash/bank journal receiving the employee refund (if any)"
 msgstr "สมุดเงินสด/ธนาคารที่รับเงินคืนจากพนักงาน (ถ้ามีการคืนเงิน)"
 #. module: od19_hr_advance
+#. odoo-python
 #: code:addons/od19_hr_advance/models/hr_advance.py:0
 msgid "Employee receivable/advance account used to track the outstanding balance until fully cleared (set by Accounting before payment - optional when creating the document)"
 msgstr "บัญชีลูกหนี้พนักงาน/เงินทดรองจ่าย ที่ใช้ติดตามยอดคงค้างจนกว่าจะเคลียร์ครบ (กำหนดโดยฝ่ายบัญชีก่อนจ่ายเงิน — ไม่บังคับตอนสร้างใบ)"
 #. module: od19_hr_advance
+#. odoo-python
 #: code:addons/od19_hr_advance/wizards/clear_advance.py:0
 msgid "Expense cleared by the employee against the drawn advance"
 msgstr "ค่าใช้จ่ายที่พนักงานนำมาเคลียร์กับเงินทดรองที่เบิกไป"
+
+#. module: od19_hr_advance
+#. odoo-python
+#: code:addons/od19_hr_advance/models/:0
+msgid "Cannot approve this advance because the tier approvals are not complete yet (status: %(status)s). Open the approval reviews, then wait for all approvers to approve and try again."
+msgstr "ไม่สามารถอนุมัติเงินทดรองนี้ได้ เนื่องจากขั้นการอนุมัติตามลำดับยังไม่ครบ (สถานะ: %(status)s) กรุณาเปิดรายการตรวจสอบการอนุมัติ แล้วรอให้ผู้อนุมัติทุกคนอนุมัติ และลองอีกครั้ง"
+
+#. module: od19_hr_advance
+#. odoo-python
+#: code:addons/od19_hr_advance/models/:0
+msgid "Cannot pay this advance because employee %(name)s has no contact. Go to the employee form, then set a Work Contact and try again."
+msgstr "ไม่สามารถจ่ายเงินทดรองนี้ได้ เนื่องจากพนักงาน %(name)s ไม่มีข้อมูลผู้ติดต่อ กรุณาไปที่แบบฟอร์มพนักงาน แล้วกำหนดผู้ติดต่อที่ทำงาน และลองอีกครั้ง"
+
+#. module: od19_hr_advance
+#. odoo-python
+#: code:addons/od19_hr_advance/models/:0
+msgid "Cannot pay this advance because it is %(state)s. Only approved advances can be paid — approve it first, then try again."
+msgstr "ไม่สามารถจ่ายเงินทดรองนี้ได้ เนื่องจากอยู่ในสถานะ %(state)s จ่ายได้เฉพาะเงินทดรองที่อนุมัติแล้วเท่านั้น — กรุณาอนุมัติก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_hr_advance
+#. odoo-python
+#: code:addons/od19_hr_advance/models/:0
+msgid "Cannot save this advance because Amount must be greater than zero. Go to Advance Details › Amount, then enter an amount greater than zero and try again."
+msgstr "ไม่สามารถบันทึกเงินทดรองนี้ได้ เนื่องจากจำนวนเงินต้องมากกว่าศูนย์ กรุณาไปที่ รายละเอียดเงินทดรอง › จำนวนเงิน ป้อนจำนวนเงินที่มากกว่าศูนย์ และลองอีกครั้ง"
+

@@ -30,12 +30,12 @@ registry.category("web_tour.tours").add("od19_sale_report_native_tour", {
             run: "click",
         },
         {
-            trigger: navItem("Orders"),
-            content: markup(_t("Open <b>Orders</b>.")),
+            trigger: navItem("Quotations"),
+            content: markup(_t("Open <b>Quotations</b> (sale orders).")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Orders"),
+        waitForAction("Quotations"),
         {
             trigger: ".o_list_renderer .o_data_row:first .o_data_cell:first",
             content: markup(_t("Click a sale order to open it.")),

@@ -16,46 +16,50 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_iso_reporting
-#: code:addons/od19_iso_reporting/views/od19_iso_report_views.xml:0
+#: model:ir.actions.act_window,name:od19_iso_reporting.action_od19_iso_report_active_dar
+#: model:ir.ui.menu,name:od19_iso_reporting.menu_iso_report_active_dar
 msgid "Active Requests"
 msgstr "คำขอที่ใช้งานอยู่"
 #. module: od19_iso_reporting
-#: code:addons/od19_iso_reporting/views/od19_iso_report_views.xml:0
+#: model:ir.actions.act_window,name:od19_iso_reporting.action_od19_iso_report_all_docs
+#: model:ir.ui.menu,name:od19_iso_reporting.menu_iso_report_all_docs
 msgid "All ISO Documents"
 msgstr "เอกสาร ISO ทั้งหมด"
 #. module: od19_iso_reporting
-#: code:addons/od19_iso_reporting/views/od19_iso_report_views.xml:0
+#: model:ir.ui.menu,name:od19_iso_reporting.menu_iso_report_document_register
 msgid "Controlled Document Register"
 msgstr "ทะเบียนเอกสารควบคุม"
 #. module: od19_iso_reporting
-#: code:addons/od19_iso_reporting/views/od19_iso_report_views.xml:0
+#: model:ir.ui.menu,name:od19_iso_reporting.menu_iso_report_distribution
 msgid "Distribution Register Report"
 msgstr "รายงานทะเบียนแจกจ่าย"
 #. module: od19_iso_reporting
-#: code:addons/od19_iso_reporting/data/od19_iso_dashboard_data.xml:0
+#: model:ir.ui.menu,name:od19_iso_reporting.menu_od19_iso_dashboard
 msgid "ISO Dashboard"
 msgstr "แดชบอร์ด ISO"
 #. module: od19_iso_reporting
-#: code:addons/od19_iso_reporting/views/od19_iso_report_views.xml:0
+#: model:ir.ui.menu,name:od19_iso_reporting.menu_iso_reporting
 msgid "ISO Report"
 msgstr "รายงาน ISO"
 #. module: od19_iso_reporting
-#: code:addons/od19_iso_reporting/views/od19_iso_report_views.xml:0
+#: model:ir.ui.menu,name:od19_iso_reporting.menu_iso_report_pending_dar
 msgid "Jobs Pending Approval"
 msgstr "งานค้างรออนุมัติ"
 #. module: od19_iso_reporting
-#: code:addons/od19_iso_reporting/views/od19_iso_report_views.xml:0
+#: model:ir.actions.act_window,name:od19_iso_reporting.action_od19_iso_report_print_register
+#: model:ir.ui.menu,name:od19_iso_reporting.menu_iso_report_print_register
 msgid "Print Register"
 msgstr "ทะเบียนการพิมพ์"
 #. module: od19_iso_reporting
-#: code:addons/od19_iso_reporting/views/od19_iso_report_views.xml:0
+#: model:ir.ui.menu,name:od19_iso_reporting.menu_iso_report_registered_docs
 msgid "Registered Document"
 msgstr "เอกสารขึ้นทะเบียน"
 #. module: od19_iso_reporting
-#: code:addons/od19_iso_reporting/views/od19_iso_report_views.xml:0
+#: model:ir.ui.menu,name:od19_iso_reporting.menu_iso_report_revision
 msgid "Revision History Report"
 msgstr "รายงานประวัติการแก้ไข"
 #. module: od19_iso_reporting
+#. odoo-python
 #: code:addons/od19_iso_reporting/models/od19_iso_dar.py:0
 msgid "SLA Due Date of the DAR (creation date + number of SLA days)"
 msgstr "วันที่ครบกำหนด SLA ของใบ DAR (วันที่สร้าง + จำนวนวัน SLA)"

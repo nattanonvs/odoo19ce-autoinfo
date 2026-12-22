@@ -38,7 +38,7 @@ registry.category("web_tour.tours").add("od19_doubtful_debt_tour", {
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Provision for Doubtful Debt"),
+        waitForAction("ตั้งค่าเผื่อหนี้สงสัยจะสูญ"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
@@ -101,7 +101,7 @@ registry.category("web_tour.tours").add("od19_doubtful_debt_tour", {
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Bad Debt Write-off"),
+        waitForAction("ตัดหนี้สูญ"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(

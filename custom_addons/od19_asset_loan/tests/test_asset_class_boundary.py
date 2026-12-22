@@ -11,6 +11,11 @@ class TestAssetClassBoundary(AccountTestInvoicingCommon):
     """กันข้ามชั้น: อุปกรณ์บริการ/ของลูกค้า ห้ามเชื่อมสินทรัพย์ถาวรของบริษัท."""
 
     @classmethod
+    def get_default_groups(cls):
+        groups = super().get_default_groups()
+        return groups | cls.env.ref("maintenance.group_equipment_manager")
+
+    @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.Equipment = cls.env["maintenance.equipment"]

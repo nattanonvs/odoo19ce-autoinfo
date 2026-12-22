@@ -1,6 +1,6 @@
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
-import { stepUtils, navSection, waitForAction } from "@od19_user_guide_tours/tours/tour_utils";
+import { stepUtils, navSection, waitForAction, readinessStep } from "@od19_user_guide_tours/tours/tour_utils";
 import { markup } from "@odoo/owl";
 
 /**
@@ -19,12 +19,12 @@ registry.category("web_tour.tours").add("od19_hr_advance_tour", {
             markup(_t("Let's request an <b>employee advance</b>."))
         ),
         {
-            trigger: navSection("Employee Advances"),
-            content: markup(_t("Open <b>Employee Advances</b>.")),
+            trigger: navSection("Advance Request"),
+            content: markup(_t("Open <b>Advance Request</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Employee Advances"),
+        waitForAction("ใบขอเงินทดรอง"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
@@ -66,6 +66,8 @@ registry.category("web_tour.tours").add("od19_hr_advance_tour", {
             )),
             tooltipPosition: "bottom",
         },
+        // --- Readiness indicator (§8.3): required fields + server-side gate ---
+        readinessStep(),
         {
             trigger: ".o_form_statusbar",
             content: markup(_t(

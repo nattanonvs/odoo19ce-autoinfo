@@ -1,6 +1,6 @@
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
-import { stepUtils, navSection, waitForAction } from "@od19_user_guide_tours/tours/tour_utils";
+import { stepUtils, navSection, waitForAction, readinessStep } from "@od19_user_guide_tours/tours/tour_utils";
 import { markup } from "@odoo/owl";
 
 /**
@@ -25,14 +25,14 @@ registry.category("web_tour.tours").add("od19_hr_expense_tour", {
 
         // --- Single entry point: the expense claim ---
         {
-            trigger: navSection("My Expense Claims"),
+            trigger: navSection("My Claims"),
             content: markup(_t(
-                "Open <b>My Expense Claims</b> — the single place to file and follow an expense claim."
+                "Open <b>My Claims</b> — the single place to file and follow an expense claim."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("My Expense Claims"),
+        waitForAction("ใบเบิกของฉัน"),
         {
             trigger: ".o-kanban-button-new",
             content: _t("Create a new expense claim."),
@@ -119,6 +119,9 @@ registry.category("web_tour.tours").add("od19_hr_expense_tour", {
             content: markup(_t("The claim <b>Total</b> sums every expense line.")),
         },
         ...stepUtils.saveForm(),
+
+        // --- Readiness indicator (§8.3): required fields + server-side gate ---
+        readinessStep(),
 
         // --- Submit ---
         ...stepUtils.statusbarButtonsSteps(

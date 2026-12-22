@@ -16,6 +16,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_sales_services_jasper
+#. odoo-python
 #: code:addons/od19_sales_services_jasper/wizard/claim_form.py:0
 msgid "AD = Christian Era\nBE = Buddhist Era"
 msgstr "AD = คริสตศักราช\nBE = พุทธศักราช"

@@ -373,13 +373,12 @@ class AccountPayment(models.Model):
                 continue
             raise UserError(
                 _(
-                    "Unable to validate the payment because no Vendor Bill is "
+                    "Cannot validate the payment because no Vendor Bill is "
                     "linked.\n\n"
-                    "A vendor payment must reference a posted vendor bill. "
-                    "Please use the \"Register Payment\" button on the vendor "
-                    "bill.\n\n"
                     "Payment %(name)s (partner: %(partner)s) is not linked to "
-                    "a Vendor Bill",
+                    "a Vendor Bill.\n\n"
+                    "Go to the vendor bill and use the \"Register Payment\" "
+                    "button, then try again.",
                     name=payment.name or payment.display_name,
                     partner=payment.partner_id.display_name or "-",
                 )

@@ -68,7 +68,7 @@ $buildDate = $now.ToString('yyyy-MM-dd')
 # Thai (Buddhist-era) date, e.g. "7 ธ.ค. 2569" - month name taken from th-TH culture (script stays ASCII-only)
 $thCulture    = [System.Globalization.CultureInfo]::GetCultureInfo('th-TH')
 $buildDateTh  = ('{0} {1} {2}' -f $now.Day, $now.ToString('MMM', $thCulture), ($now.Year + 543))
-$guideVersion = 'v1.1'
+$guideVersion = 'v1.2'
 
 $out = $head
 $out = $out.Replace('{{MASTER_TOC}}', $masterToc)

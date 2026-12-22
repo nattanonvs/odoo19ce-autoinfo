@@ -1,9 +1,12 @@
 from odoo import _, fields, models
+from odoo.exceptions import UserError
 
 GROUPBY_BY_GRANULARITY = {
     "document": ["document_type", "name"],
     "partner": ["document_type", "partner_id"],
     "period": ["document_type", "date_order:month"],
+    "department": ["document_type", "department_id"],
+    "job_type": ["document_type", "job_type_code"],
 }
 
 
@@ -33,9 +36,16 @@ class ArApBillingSummaryWizard(models.TransientModel):
             ("document", "By Document"),
             ("partner", "By Partner"),
             ("period", "By Period"),
+            ("department", "By Department"),
+            ("job_type", "By Job Type"),
         ],
         default="partner",
         required=True,
+    )
+    department_ids = fields.Many2many("hr.department", string="Departments")
+    job_type_code = fields.Char(
+        string="Job Type",
+        help="Filter to a single job number code, e.g. JB, SB or PMT.",
     )
     line_ids = fields.One2many(
         "od19.ar.ap.billing.summary.wizard.line",
@@ -54,6 +64,10 @@ class ArApBillingSummaryWizard(models.TransientModel):
             domain.append(("document_type", "=", self.document_type))
         if self.partner_ids:
             domain.append(("partner_id", "in", self.partner_ids.ids))
+        if self.department_ids:
+            domain.append(("department_id", "in", self.department_ids.ids))
+        if self.job_type_code:
+            domain.append(("job_type_code", "=", self.job_type_code))
         if self.company_ids:
             domain.append(("company_id", "in", self.company_ids.ids))
         return domain
@@ -67,6 +81,10 @@ class ArApBillingSummaryWizard(models.TransientModel):
             suffix = key.display_name if key else _("(No partner)")
         elif self.granularity == "period":
             suffix = key.strftime("%Y-%m") if key else _("(No date)")
+        elif self.granularity == "department":
+            suffix = key.display_name if key else _("(No department)")
+        elif self.granularity == "job_type":
+            suffix = key or _("(No job type)")
         else:
             suffix = key or _("(No reference)")
         return "%s · %s" % (type_label, suffix)
@@ -112,6 +130,32 @@ class ArApBillingSummaryWizard(models.TransientModel):
                 "document_count": count,
             })
         return False
+
+    def action_export_xlsx(self):
+        self.ensure_one()
+        if not self.line_ids:
+            self.action_generate()
+        if not self.line_ids:
+            raise UserError(
+                _("No data to export. Adjust the filters and try again.")
+            )
+        xlsx_data = self.env[
+            "report.od19_ar_ap_billing_summary.billing_xlsx"
+        ].create_xlsx_report(self.line_ids.ids)
+        attachment = self.env["ir.attachment"].create({
+            "name": "ar_ap_billing_summary_%s.xlsx" % fields.Datetime.now().strftime(
+                "%Y%m%d_%H%M%S"
+            ),
+            "datas": xlsx_data,
+            "res_model": self._name,
+            "res_id": self.id,
+            "type": "binary",
+        })
+        return {
+            "type": "ir.actions.act_url",
+            "url": "/web/content/%s?download=true" % attachment.id,
+            "target": "self",
+        }
 
 
 class ArApBillingSummaryWizardLine(models.TransientModel):

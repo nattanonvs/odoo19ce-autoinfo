@@ -1,7 +1,7 @@
 {
     "name": "Auto-Info Corporate Website & Employee Portal",
     "summary": "Public website and employee portal for The Auto-Info Co., Ltd. on Odoo 19",
-    "version": "19.0.1.6.0",
+    "version": "19.0.1.7.0",
     "category": "Website",
     "author": "The Auto-Info Co., Ltd.",
     "website": "https://www.auto-info.co.th",
@@ -41,6 +41,7 @@
         "views/customer_portal.xml",
         "views/approval_center.xml",
         "views/res_company_views.xml",
+        "views/res_users_views.xml",
         "views/job_application_views.xml",
         "views/job_opening_views.xml",
         "data/job_opening_data.xml",

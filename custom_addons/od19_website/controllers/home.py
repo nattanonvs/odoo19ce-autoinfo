@@ -1,15 +1,15 @@
-"""Land employees on the self-service portal right after they log in."""
+"""Land selected employees on the self-service portal right after they log in."""
 
 from odoo.addons.web.controllers.home import Home as WebHome
 from odoo.http import request
 
 
 class Home(WebHome):
-    """Send employees to the employee portal instead of the backend.
+    """Send chosen employees to the employee portal instead of the backend.
 
     Odoo drops every internal user on ``/odoo`` after a successful login, so an
     employee who mostly uses the portal would have to click through to it every
-    morning. Users linked to an employee record are taken to
+    morning. Users flagged with ``od19_portal_home`` are taken to
     ``/employee-portal`` instead; they can still reach the backend from the
     portal's "กลับหน้าหลังบ้าน" button.
 
@@ -27,6 +27,6 @@ class Home(WebHome):
             return target
 
         user = request.env["res.users"].sudo().browse(uid)
-        if user.employee_id and not user.has_group("base.group_system"):
+        if user.od19_portal_home and not user.has_group("base.group_system"):
             return "/employee-portal"
         return target

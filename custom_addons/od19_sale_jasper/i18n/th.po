@@ -16,15 +16,18 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_sale_jasper
+#. odoo-python
 #: code:addons/od19_sale_jasper/wizard/sale_order_form.py:0
 msgid "Print the preparer, reviewer and approver names in the signature block"
 msgstr "พิมพ์ชื่อผู้จัดทำ / ผู้ตรวจสอบ / ผู้อนุมัติ ในช่องลงนาม"
 
 #. module: od19_sale_jasper
+#. odoo-python
 #: code:addons/od19_sale_jasper/wizard/first_sales_incoming_report.py:0
 msgid "AD = Christian Era\nBE = Buddhist Era"
 msgstr "AD = คริสตศักราช\nBE = พุทธศักราช"
 #. module: od19_sale_jasper
+#. odoo-python
 #: code:addons/od19_sale_jasper/wizard/sale_order_form.py:0
 msgid "Print the employee signature image in the signature field"
 msgstr "พิมพ์รูปลายเซ็นพนักงานในช่องลงนาม"

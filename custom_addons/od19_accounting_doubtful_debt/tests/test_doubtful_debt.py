@@ -353,3 +353,164 @@ class TestDoubtfulDebt(TransactionCase):
         ar_line.invalidate_recordset()
         self.assertTrue(ar_line.reconciled)
         self.assertAlmostEqual(ar_line.amount_residual, 0.0, 2)
+
+    # ------------------------------------------------------------------
+    # Actionable error messages (P5)
+    # ------------------------------------------------------------------
+    def test_provision_post_without_lines_is_actionable(self):
+        provision = self._make_provision()
+        with self.assertRaises(UserError) as ctx:
+            provision.action_post()
+        message = str(ctx.exception)
+        self.assertIn("Provision Lines", message)
+        self.assertIn("Go to", message)
+
+    def test_provision_compute_wrong_state_reports_state(self):
+        provision = self._make_provision()
+        provision.action_compute()
+        provision.action_post()
+        self.assertEqual(provision.state, "posted")
+        with self.assertRaises(UserError) as ctx:
+            provision.action_compute()
+        self.assertIn("Posted", str(ctx.exception))
+
+    def test_provision_post_zero_amount_is_actionable(self):
+        provision = self._make_provision()
+        self.env["od19.doubtful.debt.provision.line"].create(
+            {
+                "provision_id": provision.id,
+                "partner_id": self.partner.id,
+                "aging_line_id": self.bucket_current.id,
+                "balance": 100.0,
+                "provision_rate": 0.0,
+                "provision_amount": 0.0,
+            }
+        )
+        self.assertTrue(
+            provision.currency_id.is_zero(provision.total_provision_amount)
+        )
+        with self.assertRaises(UserError) as ctx:
+            provision.action_post()
+        self.assertIn("zero", str(ctx.exception))
+
+    def test_writeoff_approve_wrong_state_is_actionable(self):
+        writeoff = self._make_writeoff()
+        writeoff.action_approve()
+        with self.assertRaises(UserError) as ctx:
+            writeoff.action_approve()
+        self.assertIn("Approved", str(ctx.exception))
+
+    def test_writeoff_post_requires_evidence_is_actionable(self):
+        writeoff = self._make_writeoff()
+        writeoff.action_approve()
+        with self.assertRaises(UserError) as ctx:
+            writeoff.action_post()
+        message = str(ctx.exception).lower()
+        self.assertIn("evidence", message)
+        self.assertIn("attach", message)
+
+    def test_writeoff_cancel_posted_is_actionable(self):
+        writeoff = self._make_writeoff()
+        writeoff.action_approve()
+        self._attach_evidence(writeoff)
+        writeoff.invalidate_recordset(["evidence_count"])
+        writeoff.action_post()
+        self.assertEqual(writeoff.state, "posted")
+        with self.assertRaises(UserError) as ctx:
+            writeoff.action_cancel()
+        self.assertIn("Posted", str(ctx.exception))
+
+    def test_writeoff_wizard_no_lines_is_actionable(self):
+        wizard = self.env["od19.doubtful.debt.writeoff.wizard"].create(
+            {
+                "partner_id": self.partner.id,
+                "company_id": self.company.id,
+                "journal_id": self.journal.id,
+                "expense_account_id": self.expense_account.id,
+                "reason": "No lines selected",
+            }
+        )
+        with self.assertRaises(UserError) as ctx:
+            wizard.action_create_writeoff()
+        self.assertIn("receivable lines", str(ctx.exception))
+
+    # ------------------------------------------------------------------
+    # Aging bucket / write-off constraint messages (P5)
+    # ------------------------------------------------------------------
+    def test_aging_bucket_negative_from_days_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.doubtful.debt.aging.line"].create(
+                {
+                    "name": "Negative from",
+                    "from_days": -1,
+                    "to_days": 0,
+                    "provision_rate": 0.0,
+                    "company_id": self.company.id,
+                }
+            )
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this aging bucket", message)
+        self.assertIn("From Days", message)
+        self.assertIn("try again", message)
+
+    def test_aging_bucket_to_days_less_than_from_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.doubtful.debt.aging.line"].create(
+                {
+                    "name": "Bad range",
+                    "from_days": 100,
+                    "to_days": 10,
+                    "provision_rate": 5.0,
+                    "company_id": self.company.id,
+                }
+            )
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this aging bucket", message)
+        self.assertIn("To Days", message)
+        self.assertIn("From Days", message)
+        self.assertIn("try again", message)
+
+    def test_aging_bucket_rate_out_of_range_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.doubtful.debt.aging.line"].create(
+                {
+                    "name": "Bad rate",
+                    "from_days": 0,
+                    "to_days": 10,
+                    "provision_rate": 150.0,
+                    "company_id": self.company.id,
+                }
+            )
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this aging bucket", message)
+        self.assertIn("Provision Rate", message)
+        self.assertIn("try again", message)
+
+    def test_writeoff_line_wrong_partner_is_actionable(self):
+        other = self.env["res.partner"].create(
+            {"name": "Other Debtor TEST", "is_company": True}
+        )
+        ar_line = self._receivable_line(self.invoice_old)
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.doubtful.debt.writeoff"].create(
+                {
+                    "date": fields.Date.context_today(self),
+                    "company_id": self.company.id,
+                    "journal_id": self.journal.id,
+                    "expense_account_id": self.expense_account.id,
+                    "partner_id": other.id,
+                    "reason": "wrong partner",
+                    "line_ids": [
+                        Command.create(
+                            {
+                                "move_line_id": ar_line.id,
+                                "amount": ar_line.amount_residual,
+                            }
+                        )
+                    ],
+                }
+            )
+        message = str(ctx.exception)
+        self.assertIn("Cannot save this write-off", message)
+        self.assertIn("partner", message)
+        self.assertIn("try again", message)

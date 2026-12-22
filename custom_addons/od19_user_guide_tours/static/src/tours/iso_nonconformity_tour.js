@@ -24,13 +24,13 @@ registry.category("web_tour.tours").add("od19_iso_nonconformity_tour", {
             run: "click",
         },
         {
-            trigger: `.dropdown-menu .dropdown-header:text('${_t("Nonconformity &amp; CAPA")}')`,
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Nonconformity & CAPA")}')`,
             content: markup(_t("Open the <b>Nonconformity &amp; CAPA</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("Nonconformities"),
+            trigger: navItem("Nonconformity Lines"),
             content: markup(_t("Open <b>Nonconformities</b>.")),
             tooltipPosition: "bottom",
             run: "click",

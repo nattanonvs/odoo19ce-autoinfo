@@ -1,7 +1,7 @@
 {
     "name": "OD19 Sales - Retention (เงินประกันผลงาน)",
     "author": "OD19",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Sales",
     "summary": "เงินประกันผลงาน (Retention) - ออกใบกำกับเต็มจำนวน "
     "แยกยอด retention ไปบัญชีลูกหนี้เงินประกัน และติดตามกำหนดคืน",
@@ -22,6 +22,7 @@ OD19 Sales - Retention (เงินประกันผลงาน)
         "sale_management",
         "mail",
         "od19_sales_contract_core",
+        "od19_validation",
     ],
     "data": [
         "security/ir.model.access.csv",

@@ -16,60 +16,64 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_hr_expense_enhanced
-#: code:addons/od19_hr_expense_enhanced/views/expense_xlsx_export_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_hr_expense_form_inherit_enhanced
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_od19_expense_delegate_form
 msgid "Delegate Approval"
 msgstr "มอบหมายการอนุมัติ"
 
 #. module: od19_hr_expense_enhanced
-#: code:addons/od19_hr_expense_enhanced/views/hr_expense_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_hr_expense_form_inherit_enhanced
 msgid "Delegation"
 msgstr "การมอบหมาย"
 
 #. module: od19_hr_expense_enhanced
-#: code:addons/od19_hr_expense_enhanced/views/hr_expense_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_hr_expense_form_inherit_enhanced
 msgid "Document"
 msgstr "เอกสารประกอบ"
 
 #. module: od19_hr_expense_enhanced
-#: code:addons/od19_hr_expense_enhanced/views/hr_expense_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_company_form_inherit_per_diem
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_hr_expense_form_inherit_enhanced
 msgid "Mileage"
 msgstr "ค่าเดินทาง"
 
 #. module: od19_hr_expense_enhanced
-#: code:addons/od19_hr_expense_enhanced/views/hr_expense_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_company_form_inherit_per_diem
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_hr_expense_form_inherit_enhanced
 msgid "Per Diem"
 msgstr "เบี้ยเลี้ยง"
 
 #. module: od19_hr_expense_enhanced
-#: code:addons/od19_hr_expense_enhanced/views/res_company_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_company_form_inherit_per_diem
 msgid "Rate per km"
 msgstr "อัตราต่อ กม."
 
 #. module: od19_hr_expense_enhanced
-#: code:addons/od19_hr_expense_enhanced/views/expense_xlsx_export_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_od19_expense_reset_form
 msgid "Reset Cash State"
 msgstr "รีเซ็ตสถานะเงินสด"
 
 #. module: od19_hr_expense_enhanced
-#: code:addons/od19_hr_expense_enhanced/views/expense_xlsx_export_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_hr_expense_form_inherit_enhanced
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_od19_expense_return_cash_form
 msgid "Return Cash"
 msgstr "คืนเงิน"
 
 #. module: od19_hr_expense_enhanced
-#: code:addons/od19_hr_expense_enhanced/views/res_company_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_company_form_inherit_per_diem
 msgid "Standard Limits"
 msgstr "วงเงินมาตรฐาน"
 
 #. module: od19_hr_expense_enhanced
-#: code:addons/od19_hr_expense_enhanced/views/account_payment_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_account_payment_form_wht
 msgid "Withholding Tax"
 msgstr "ภาษีหัก ณ ที่จ่าย"
 
 #. module: od19_hr_expense_enhanced
-#: code:addons/od19_hr_expense_enhanced/views/od19_employee_vehicle_views.xml:0
+#: model:ir.ui.menu,name:od19_hr_expense_enhanced.od19_employee_vehicle_menu
 msgid "My Car"
 msgstr "รถของฉัน"
 #. module: od19_hr_expense_enhanced
-#: code:addons/od19_hr_expense_enhanced/views/hr_expense_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_hr_expense_enhanced.view_hr_expense_form_inherit_enhanced
 msgid "Print Payment Certificate"
 msgstr "พิมพ์ใบรับรองแทนใบเสร็จ"

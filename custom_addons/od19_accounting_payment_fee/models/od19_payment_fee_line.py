@@ -1,5 +1,6 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
-from odoo import api, fields, models
+from odoo import api, fields, models, _
+from odoo.exceptions import ValidationError
 
 
 class Od19PaymentFeeLine(models.Model):
@@ -73,3 +74,14 @@ class Od19PaymentFeeLine(models.Model):
                     line.payment_id.od19_wht_amount or 0.0
                 )
                 line.amount = line.currency_id.round(base * line.percent / 100.0)
+
+    @api.constrains("amount")
+    def _check_amount(self):
+        for line in self:
+            if line.amount < 0:
+                raise ValidationError(_(
+                    "Cannot save this fee line because the Amount cannot be "
+                    "negative. Go to the Fees tab, set the Amount to zero or a "
+                    "positive value \u2014 tick Profit if this fee is income "
+                    "the company earns \u2014 then try again."
+                ))

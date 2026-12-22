@@ -16,31 +16,84 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_accounting_petty_cash
+#. odoo-python
 #: code:addons/od19_accounting_petty_cash/models/petty_cash_transaction.py:0
 msgid "Certificate No"
 msgstr "เลขที่ใบรับรอง"
 
 #. module: od19_accounting_petty_cash
-#: code:addons/od19_accounting_petty_cash/views/petty_cash_transaction_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_accounting_petty_cash.view_petty_cash_transaction_form
 msgid "Document"
 msgstr "เอกสารประกอบ"
 
 #. module: od19_accounting_petty_cash
+#. odoo-python
 #: code:addons/od19_accounting_petty_cash/models/petty_cash_transaction.py:0
 msgid "Document Type"
 msgstr "ประเภทเอกสาร"
 
 #. module: od19_accounting_petty_cash
+#. odoo-python
 #: code:addons/od19_accounting_petty_cash/models/petty_cash_transaction.py:0
 msgid "Input VAT Creditable"
 msgstr "ภาษีซื้อหักได้"
 
 #. module: od19_accounting_petty_cash
+#. odoo-python
 #: code:addons/od19_accounting_petty_cash/models/petty_cash_transaction.py:0
 msgid "Payee"
 msgstr "ผู้รับเงิน"
 
 #. module: od19_accounting_petty_cash
-#: code:addons/od19_accounting_petty_cash/views/petty_cash_transaction_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_accounting_petty_cash.view_petty_cash_transaction_form
 msgid "Print Payment Certificate"
 msgstr "พิมพ์ใบรับรองแทนใบเสร็จ"
+
+#. module: od19_accounting_petty_cash
+#. odoo-python
+#: code:addons/od19_accounting_petty_cash/models/:0
+msgid "Cannot cancel this petty cash transaction because it is in the '%(state)s' state. Only a posted transaction can be cancelled, so post it first and then try again."
+msgstr "ไม่สามารถยกเลิกรายการเงินสดย่อยนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' ยกเลิกได้เฉพาะรายการที่ผ่านรายการแล้วเท่านั้น กรุณาผ่านรายการก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_petty_cash
+#. odoo-python
+#: code:addons/od19_accounting_petty_cash/models/:0
+msgid "Cannot post this petty cash expense because the amount (%(amount)s) is greater than the available balance of the fund '%(fund)s' (%(balance)s). Reduce the amount or replenish the fund, then try again."
+msgstr "ไม่สามารถผ่านรายการค่าใช้จ่ายเงินสดย่อยนี้ได้ เนื่องจากจำนวนเงิน (%(amount)s) มากกว่ายอดคงเหลือที่ใช้ได้ของกองทุน '%(fund)s' (%(balance)s) กรุณาลดจำนวนเงินหรือเติมเงินกองทุน แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_petty_cash
+#. odoo-python
+#: code:addons/od19_accounting_petty_cash/models/:0
+msgid "Cannot post this petty cash transaction because the fund '%(fund)s' is inactive. Go to the fund, click Activate, then try again."
+msgstr "ไม่สามารถผ่านรายการเงินสดย่อยนี้ได้ เนื่องจากกองทุน '%(fund)s' ถูกปิดใช้งาน กรุณาไปที่กองทุน คลิกเปิดใช้งาน แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_petty_cash
+#. odoo-python
+#: code:addons/od19_accounting_petty_cash/models/:0
+msgid "Cannot reconcile this petty cash transaction because it is in the '%(state)s' state. Only a posted transaction with a journal entry can be reconciled, so post it first and then try again."
+msgstr "ไม่สามารถกระทบยอดรายการเงินสดย่อยนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' กระทบยอดได้เฉพาะรายการที่ผ่านรายการแล้วและมีรายการสมุดรายวันเท่านั้น กรุณาผ่านรายการก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_petty_cash
+#. odoo-python
+#: code:addons/od19_accounting_petty_cash/models/:0
+msgid "Cannot reset this petty cash transaction to draft because it is in the '%(state)s' state. Only a cancelled transaction can be reset to draft, so cancel it first and then try again."
+msgstr "ไม่สามารถรีเซ็ตรายการเงินสดย่อยนี้กลับเป็นฉบับร่างได้ เนื่องจากอยู่ในสถานะ '%(state)s' รีเซ็ตได้เฉพาะรายการที่ยกเลิกแล้วเท่านั้น กรุณายกเลิกก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_petty_cash
+#. odoo-python
+#: code:addons/od19_accounting_petty_cash/models/:0
+msgid "Cannot save this petty cash expense because the expense account is missing. Go to the header, select the Expense Account the petty cash is spent on, then try again."
+msgstr "ไม่สามารถบันทึกค่าใช้จ่ายเงินสดย่อยนี้ได้ เนื่องจากยังไม่ได้กำหนดบัญชีค่าใช้จ่าย กรุณาไปที่ส่วนหัว เลือกบัญชีค่าใช้จ่ายที่ใช้จ่ายจากเงินสดย่อย แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_petty_cash
+#. odoo-python
+#: code:addons/od19_accounting_petty_cash/models/:0
+msgid "Cannot save this petty cash fund because the initial amount cannot be negative. Go to the form, set Initial Amount to zero or a positive value, then try again."
+msgstr "ไม่สามารถบันทึกกองทุนเงินสดย่อยนี้ได้ เนื่องจากจำนวนเงินเริ่มต้นต้องไม่ติดลบ กรุณาไปที่แบบฟอร์ม กำหนดจำนวนเงินเริ่มต้นเป็นศูนย์หรือค่าบวก แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_petty_cash
+#. odoo-python
+#: code:addons/od19_accounting_petty_cash/models/:0
+msgid "Cannot save this petty cash transaction because the amount must be greater than zero. Go to the header, set Amount to a value above zero, then try again."
+msgstr "ไม่สามารถบันทึกรายการเงินสดย่อยนี้ได้ เนื่องจากจำนวนเงินต้องมากกว่าศูนย์ กรุณาไปที่ส่วนหัว กำหนดจำนวนเงินให้มากกว่าศูนย์ แล้วลองอีกครั้ง"
+

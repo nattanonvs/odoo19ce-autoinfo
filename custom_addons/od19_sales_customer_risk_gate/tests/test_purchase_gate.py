@@ -56,6 +56,16 @@ class TestPurchaseGate(CreditGateCommon):
         self._blacklist_vendor()
         self.assertIn("Blacklist", rfq.od19_gate_blocked_reason)
 
+    def test_blacklist_block_message_is_actionable(self):
+        """The vendor blacklist gate must answer What / Where / What-to-do."""
+        self._blacklist_vendor()
+        with self.assertRaisesRegex(UserError, "Go to") as cm:
+            self.env["purchase.order"].create(self._rfq_vals())
+        message = str(cm.exception)
+        self.assertIn("Blacklist Status", message)
+        self.assertIn("Credit Reviewer", message)
+        self.assertIn("Credit & Risk", message)
+
     def test_blacklist_logs_event_and_notifies_open_rfq(self):
         rfq = self.env["purchase.order"].create(self._rfq_vals())
         initial_activity_count = len(rfq.activity_ids)

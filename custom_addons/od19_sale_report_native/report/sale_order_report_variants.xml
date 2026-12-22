@@ -77,7 +77,7 @@
                                     <td style="color:#888888;padding:2px 0;">พนักงานขาย</td>
                                     <td style="padding:2px 0;"><span t-out="doc.user_id.name or '-'"/></td>
                                     <td style="color:#888888;padding:2px 0;">เอกสารอ้างอิงลูกค้า</td>
-                                    <td style="padding:2px 0;"><span t-out="doc.client_order_ref or '-'"/></td>
+                                    <td style="padding:2px 0;"><span t-out="doc.client_order_ref or '-'"/><t t-if="doc.od19_client_order_ref_date"> · วันที่: <span t-out="doc.od19_client_order_ref_date.strftime('%d-%m-%Y')"/></t></td>
                                 </tr>
                                 <tr>
                                     <td style="color:#888888;padding:2px 0;">ทีมขาย</td>
@@ -309,7 +309,7 @@
                                     <td style="background-color:#eef2f7;font-weight:600;">พนักงานขาย</td>
                                     <td><span t-out="doc.user_id.name or '-'"/></td>
                                     <td style="background-color:#eef2f7;font-weight:600;">เอกสารอ้างอิงลูกค้า</td>
-                                    <td><span t-out="doc.client_order_ref or '-'"/></td>
+                                    <td><span t-out="doc.client_order_ref or '-'"/><t t-if="doc.od19_client_order_ref_date"> · วันที่: <span t-out="doc.od19_client_order_ref_date.strftime('%d-%m-%Y')"/></t></td>
                                 </tr>
                                 <tr>
                                     <td style="background-color:#eef2f7;font-weight:600;">ทีมขาย</td>
@@ -515,7 +515,7 @@
                                     <td style="color:#a08b4a;padding:2px 0;">พนักงานขาย</td>
                                     <td style="padding:2px 0;"><span t-out="doc.user_id.name or '-'"/></td>
                                     <td style="color:#a08b4a;padding:2px 0;">เอกสารอ้างอิงลูกค้า</td>
-                                    <td style="padding:2px 0;"><span t-out="doc.client_order_ref or '-'"/></td>
+                                    <td style="padding:2px 0;"><span t-out="doc.client_order_ref or '-'"/><t t-if="doc.od19_client_order_ref_date"> · วันที่: <span t-out="doc.od19_client_order_ref_date.strftime('%d-%m-%Y')"/></t></td>
                                 </tr>
                                 <tr>
                                     <td style="color:#a08b4a;padding:2px 0;">ทีมขาย</td>
@@ -725,7 +725,7 @@
                                 </tr>
                                 <tr>
                                     <td style="border:1px solid #cccccc;background:#f2f2f2;padding:2px 4px;font-weight:700;">อ้างอิงลูกค้า</td>
-                                    <td style="border:1px solid #cccccc;padding:2px 4px;"><span t-out="doc.client_order_ref or '-'"/></td>
+                                    <td style="border:1px solid #cccccc;padding:2px 4px;"><span t-out="doc.client_order_ref or '-'"/><t t-if="doc.od19_client_order_ref_date"> · วันที่: <span t-out="doc.od19_client_order_ref_date.strftime('%d-%m-%Y')"/></t></td>
                                     <td style="border:1px solid #cccccc;background:#f2f2f2;padding:2px 4px;font-weight:700;">กำหนดส่งมอบ</td>
                                     <td style="border:1px solid #cccccc;padding:2px 4px;"><span t-out="doc.commitment_date and doc.commitment_date.strftime('%d-%m-%Y') or '-'"/></td>
                                     <td style="border:1px solid #cccccc;background:#f2f2f2;padding:2px 4px;font-weight:700;">สถานะ</td>
@@ -943,7 +943,7 @@
                                                 <div>เงื่อนไขชำระ : <span t-out="doc.payment_term_id.name or '-'"/></div>
                                                 <div>กำหนดส่งมอบ : <span t-out="doc.commitment_date and doc.commitment_date.strftime('%d-%m-%Y') or '-'"/></div>
                                                 <div>ราคาใช้ได้ถึง : <span t-out="doc.validity_date and doc.validity_date.strftime('%d-%m-%Y') or '-'"/></div>
-                                                <div>อ้างอิงลูกค้า : <span t-out="doc.client_order_ref or '-'"/></div>
+                                                <div>อ้างอิงลูกค้า : <span t-out="doc.client_order_ref or '-'"/><t t-if="doc.od19_client_order_ref_date"> · วันที่: <span t-out="doc.od19_client_order_ref_date.strftime('%d-%m-%Y')"/></t></div>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -1503,7 +1503,7 @@
                                     <tr>
                                         <td style="padding:2px 0;"><span style="color:#64748b;">กำหนดส่งมอบ</span> · <strong><span t-out="doc.commitment_date and doc.commitment_date.strftime('%d-%m-%Y') or '-'"/></strong></td>
                                         <td style="padding:2px 0;"><span style="color:#64748b;">ราคาใช้ได้ถึง</span> · <strong><span t-out="doc.validity_date and doc.validity_date.strftime('%d-%m-%Y') or '-'"/></strong></td>
-                                        <td style="padding:2px 0;"><span style="color:#64748b;">อ้างอิงลูกค้า</span> · <strong><span t-out="doc.client_order_ref or '-'"/></strong></td>
+                                        <td style="padding:2px 0;"><span style="color:#64748b;">อ้างอิงลูกค้า</span> · <strong><span t-out="doc.client_order_ref or '-'"/></strong><t t-if="doc.od19_client_order_ref_date"> · <span t-out="doc.od19_client_order_ref_date.strftime('%d-%m-%Y')"/></t></td>
                                         <td style="padding:2px 0;"><span style="color:#64748b;">สถานะ</span> · <strong><span t-out="doc.state"/></strong></td>
                                     </tr>
                                 </tbody>
@@ -1698,7 +1698,7 @@
                                     <td style="padding:2px 0;font-weight:700;">กำหนดส่งมอบ</td>
                                     <td style="padding:2px 0;"><span t-out="doc.commitment_date and doc.commitment_date.strftime('%d-%m-%Y') or '-'"/></td>
                                     <td style="padding:2px 0;font-weight:700;">อ้างอิงลูกค้า</td>
-                                    <td style="padding:2px 0;"><span t-out="doc.client_order_ref or '-'"/></td>
+                                    <td style="padding:2px 0;"><span t-out="doc.client_order_ref or '-'"/><t t-if="doc.od19_client_order_ref_date"> · วันที่: <span t-out="doc.od19_client_order_ref_date.strftime('%d-%m-%Y')"/></t></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1897,7 +1897,7 @@
                                             <td style="color:#818cf8;padding:3px 0;">กำหนดส่งมอบ</td>
                                             <td style="padding:3px 0;"><span t-out="doc.commitment_date and doc.commitment_date.strftime('%d-%m-%Y') or '-'"/></td>
                                             <td style="color:#818cf8;padding:3px 0;">อ้างอิงลูกค้า</td>
-                                            <td style="padding:3px 0;"><span t-out="doc.client_order_ref or '-'"/></td>
+                                            <td style="padding:3px 0;"><span t-out="doc.client_order_ref or '-'"/><t t-if="doc.od19_client_order_ref_date"> · วันที่: <span t-out="doc.od19_client_order_ref_date.strftime('%d-%m-%Y')"/></t></td>
                                         </tr>
                                     </tbody>
                                 </table>

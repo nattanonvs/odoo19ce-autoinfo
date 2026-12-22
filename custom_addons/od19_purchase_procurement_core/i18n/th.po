@@ -20,3 +20,28 @@ msgstr ""
 #: model:res.groups,name:od19_purchase_procurement_core.group_purchase_director
 msgid "Purchase Director"
 msgstr "ผู้อำนวยการฝ่ายจัดซื้อ"
+
+#. module: od19_purchase_procurement_core
+#. odoo-python
+#: code:addons/od19_purchase_procurement_core/models/:0
+msgid "Cannot approve this purchase agreement because its Approval State is not 'Submitted'. Go to Purchase Agreement › Approval State, then click 'Submit for Approval' first and try again."
+msgstr "ไม่สามารถอนุมัติสัญญาจัดซื้อนี้ได้ เนื่องจากสถานะการอนุมัติไม่ใช่ 'ส่งขออนุมัติแล้ว' กรุณาไปที่ สัญญาจัดซื้อ › สถานะการอนุมัติ แล้วคลิก 'ส่งขออนุมัติ' ก่อน และลองอีกครั้ง"
+
+#. module: od19_purchase_procurement_core
+#. odoo-python
+#: code:addons/od19_purchase_procurement_core/models/:0
+msgid "Cannot change the Approval State directly because it is controlled by the approval buttons. Go to Purchase Agreement › Approval State, then use 'Submit for Approval' and 'Approve' and try again."
+msgstr "ไม่สามารถแก้ไขสถานะการอนุมัติโดยตรงได้ เนื่องจากถูกควบคุมโดยปุ่มการอนุมัติ กรุณาไปที่ สัญญาจัดซื้อ › สถานะการอนุมัติ แล้วใช้ปุ่ม 'ส่งขออนุมัติ' และ 'อนุมัติ' และลองอีกครั้ง"
+
+#. module: od19_purchase_procurement_core
+#. odoo-python
+#: code:addons/od19_purchase_procurement_core/models/:0
+msgid "Cannot confirm this purchase agreement because it has not been approved. Go to Purchase Agreement › Approval State, then click 'Submit for Approval' and have a Purchase Manager click 'Approve' and try again."
+msgstr "ไม่สามารถยืนยันสัญญาจัดซื้อนี้ได้ เนื่องจากยังไม่ได้รับการอนุมัติ กรุณาไปที่ สัญญาจัดซื้อ › สถานะการอนุมัติ แล้วคลิก 'ส่งขออนุมัติ' และให้ผู้จัดการจัดซื้อคลิก 'อนุมัติ' และลองอีกครั้ง"
+
+#. module: od19_purchase_procurement_core
+#. odoo-python
+#: code:addons/od19_purchase_procurement_core/models/:0
+msgid "Cannot submit this purchase agreement for approval because its Approval State is not 'Draft'. Go to Purchase Agreement › Approval State, then edit the agreement to reset the approval and try again."
+msgstr "ไม่สามารถส่งสัญญาจัดซื้อนี้ขออนุมัติได้ เนื่องจากสถานะการอนุมัติไม่ใช่ 'ฉบับร่าง' กรุณาไปที่ สัญญาจัดซื้อ › สถานะการอนุมัติ แล้วแก้ไขสัญญาเพื่อรีเซ็ตการอนุมัติ และลองอีกครั้ง"
+

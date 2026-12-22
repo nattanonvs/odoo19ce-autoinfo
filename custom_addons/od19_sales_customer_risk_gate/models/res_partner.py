@@ -3,7 +3,7 @@ from odoo.exceptions import AccessError, UserError
 
 
 class ResPartner(models.Model):
-    _inherit = "res.partner"
+    _inherit = ["res.partner", "od19.validation.mixin"]
 
     od19_blacklist_status = fields.Selection(
         selection=[("normal", "Normal"), ("blacklisted", "Blacklisted")],
@@ -309,7 +309,12 @@ class ResPartner(models.Model):
         if not self.env.su and not self._od19_is_credit_reviewer():
             if self._OD19_PROTECTED_FIELDS.intersection(vals):
                 raise AccessError(
-                    _("Only credit reviewers can modify customer risk fields.")
+                    _(
+                        "Cannot change the customer risk fields because you are not "
+                        "a Credit Reviewer. Go to Contacts \u203a the customer \u203a "
+                        "Credit & Risk, then ask a Credit Reviewer to update the "
+                        "Blacklist or Credit fields."
+                    )
                 )
         reval_fields = {"od19_blacklist_status", "od19_credit_request_state",
                         "od19_credit_expiry_date", "od19_credit_limit_amount",
@@ -408,18 +413,41 @@ class ResPartner(models.Model):
     def _od19_review_credit(self, new_state):
         if not self._od19_is_credit_reviewer():
             raise AccessError(
-                _("Only credit reviewers can approve or reject credit requests.")
+                _(
+                    "Cannot approve or reject the credit request because you are not "
+                    "a Credit Reviewer. Ask a Credit Reviewer to decide the request."
+                )
             )
         for partner in self:
             commercial = partner.commercial_partner_id
             if commercial.od19_credit_request_state != "pending":
                 raise UserError(
-                    _("Credit request must be in 'Pending Review' state.")
+                    _(
+                        "Cannot decide the credit request because customer %(partner)s "
+                        "is in '%(state)s' status, not 'Pending Review'. Go to "
+                        "Contacts \u203a %(partner)s \u203a Credit & Risk, then ask the "
+                        "salesperson to submit a credit request first and try again."
+                    )
+                    % {
+                        "partner": commercial.display_name,
+                        "state": commercial.od19_credit_request_state,
+                    }
                 )
-            if not commercial.od19_credit_review_note:
-                raise UserError(
-                    _("Please fill in the review note before deciding.")
-                )
+            commercial._od19_require(
+                ["od19_credit_review_note"],
+                _("decide the credit request"),
+                section_map={
+                    "od19_credit_review_note": _(
+                        "Contacts \u203a %s \u203a Credit & Risk"
+                    )
+                    % commercial.display_name,
+                },
+                fix_map={
+                    "od19_credit_review_note": _(
+                        "write a short note explaining the decision"
+                    ),
+                },
+            )
             commercial.sudo().write(
                 {
                     "od19_credit_request_state": new_state,
@@ -436,21 +464,38 @@ class ResPartner(models.Model):
     def action_od19_set_blacklist(self):
         if not self._od19_is_credit_reviewer():
             raise AccessError(
-                _("Only credit reviewers can manage the blacklist.")
+                _(
+                    "Cannot manage the blacklist because you are not a Credit "
+                    "Reviewer. Ask a Credit Reviewer to blacklist the customer."
+                )
             )
         for partner in self:
             commercial = partner.commercial_partner_id
-            if not commercial.od19_blacklist_reason:
-                raise UserError(
-                    _("A blacklist reason is required before blacklisting.")
-                )
+            commercial._od19_require(
+                ["od19_blacklist_reason"],
+                _("blacklist this customer"),
+                section_map={
+                    "od19_blacklist_reason": _(
+                        "Contacts \u203a %s \u203a Credit & Risk"
+                    )
+                    % commercial.display_name,
+                },
+                fix_map={
+                    "od19_blacklist_reason": _(
+                        "explain why the customer is being blacklisted"
+                    ),
+                },
+            )
             commercial.sudo().write({"od19_blacklist_status": "blacklisted"})
         return True
 
     def action_od19_clear_blacklist(self):
         if not self._od19_is_credit_reviewer():
             raise AccessError(
-                _("Only credit reviewers can manage the blacklist.")
+                _(
+                    "Cannot manage the blacklist because you are not a Credit "
+                    "Reviewer. Ask a Credit Reviewer to clear the blacklist."
+                )
             )
         for partner in self:
             commercial = partner.commercial_partner_id

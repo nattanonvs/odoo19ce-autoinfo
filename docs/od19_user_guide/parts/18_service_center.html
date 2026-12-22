@@ -27,6 +27,7 @@ sub=แพลตฟอร์มปรับแต่ง "5 มิติ" แบ�
       <li><a href="#sc-5">od19_sc_portal — พอร์ทัลบริการ และการ์ด KPI</a></li>
       <li><a href="#sc-6">ทะเบียน TA Asset Register (od19_ta_asset · od19_ta_service)</a></li>
       <li><a href="#sc-7">สิทธิ์การใช้งาน และเริ่มต้นใช้งานอย่างรวดเร็ว</a></li>
+      <li><a href="#sc-8">od19_ta_portal — พอร์ทัลลูกค้า ATG (TA Portal)</a></li>
     </ol>
   </nav>
 
@@ -325,5 +326,67 @@ sub=แพลตฟอร์มปรับแต่ง "5 มิติ" แบ�
   <div class="callout note">
     หากไม่เห็นเมนู Service Center หรือเมนูแผนก ให้ตรวจว่า (1) ได้<b>ติดตั้งโมดูล</b>ที่เกี่ยวข้องแล้ว และ (2) บัญชีผู้ใช้อยู่<b>กลุ่ม Designer</b> (สำหรับเมนูผู้ดูแล) หรือได้ Apply เทมเพลตแผนกนั้นแล้ว (สำหรับเมนูแผนก)
   </div>
+
+  <!-- ============================================================= -->
+  <h3 class="mod" id="sc-8"><span class="mtag">od19_ta_portal</span> พอร์ทัลลูกค้า ATG (TA Portal)</h3>
+  <p>
+    <code>od19_ta_portal</code> เปิดให้ <b>ลูกค้า (ผู้ใช้พอร์ทัล)</b> เข้าถึงทะเบียน ATG ของ<b>บริษัทตนเอง</b>ได้แบบ self-service
+    โดย<b>ไม่ต้องมีสิทธิ์หลังบ้าน</b> — ต่อยอดจาก <code>od19_ta_asset</code> (ทะเบียน) และ <code>od19_ta_service</code> (งานบริการ)
+    ลูกค้าเห็นไซต์/ถัง/อุปกรณ์ของตน (อ่านเท่านั้น) ดูรายงาน ATG coverage สร้างคำขอ service และ export ข้อมูลได้
+  </p>
+  <div class="callout note">
+    โมดูลนี้<b>ไม่มีเมนูหลังบ้าน</b> (เป็นหน้าพอร์ทัลสำหรับลูกค้า) — เมนูจะไม่ปรากฏใน App Switcher ผู้ใช้เข้าผ่าน URL ในเว็บพอร์ทัลโดยตรง
+  </div>
+
+  <h4>เส้นทาง (URL) ของพอร์ทัล</h4>
+  <table>
+    <thead><tr><th>เส้นทาง (URL)</th><th>ใช้ทำอะไร</th></tr></thead>
+    <tbody>
+      <tr><td><code>/my/assets</code></td><td>รายการ<b>ไซต์ (Plant)</b> ของลูกค้า พร้อมถังและอุปกรณ์ ATG (แบ่งหน้าได้)</td></tr>
+      <tr><td><code>/my/assets/&lt;plant_id&gt;</code></td><td>รายละเอียดไซต์ — ถัง · อุปกรณ์ · <b>ประวัติงานบริการย้อนหลัง</b> (สูงสุด 50 รายการ)</td></tr>
+      <tr><td><code>/my/assets/coverage</code></td><td>รายงาน <b>ATG Coverage</b> ต่อไซต์ (สัดส่วนถังที่มีอุปกรณ์ ATG เทียบถังทั้งหมด)</td></tr>
+      <tr><td><code>/my/assets/&lt;plant_id&gt;/request</code></td><td>ฟอร์ม<b>สร้างคำขอ service</b> (สร้างเป็น <code>helpdesk.ticket</code>)</td></tr>
+      <tr><td><code>/my/assets/export</code></td><td>ส่งออก <b>CSV</b> — ทะเบียนอุปกรณ์ (<code>?what=equipment</code>) หรือประวัติงาน (<code>?what=history</code>)</td></tr>
+    </tbody>
+  </table>
+
+  <h4>การสร้างคำขอ service</h4>
+  <p>
+    เมื่อลูกค้ากรอกฟอร์มที่ <code>/my/assets/&lt;plant_id&gt;/request</code> ระบบจะสร้างตั๋วงานบริการ (<code>helpdesk.ticket</code>)
+    โดยผูกกับไซต์ ถัง/อุปกรณ์ และ<b>ประเภทงาน (Job Type)</b> ที่เลือก เช่น PM / CM / Installation / Calibration / Inspection / Event
+    จากนั้น<b>เปลี่ยนเส้นทางไปหน้าตั๋ว</b> (<code>/my/ticket/&lt;id&gt;</code>) และ<b>ติดตาม (subscribe)</b> ผู้แจ้งให้รับการแจ้งเตือนอัตโนมัติ
+  </p>
+  <div class="callout note">
+    ระบบ<b>ตรวจความถูกต้องของข้อมูล</b>ก่อนสร้างตั๋ว — ถัง/อุปกรณ์ที่ส่งมาต้องเป็นของไซต์นั้นจริง (กันการปลอมค่า id)
+    และเลือกทีมงานจากทีมที่ตั้ง <span class="pill">แสดงในพอร์ทัล (Show in Portal)</span> ไว้
+  </div>
+
+  <h4>ความปลอดภัยของข้อมูล</h4>
+  <p>
+    ลูกค้าเห็นได้เฉพาะข้อมูลของบริษัทตนเองเท่านั้น — ผูกผ่าน <code>res.partner</code> ด้วย <b>commercial partner</b>
+    โดยมี <b>record rules</b> กำกับที่ไซต์ (<code>od19.ta.plant</code>) ถัง (<code>od19.ta.tank</code>)
+    และอุปกรณ์ (<code>maintenance.equipment</code>) ให้ผู้ใช้กลุ่ม <b>Portal</b> <b>อ่านได้อย่างเดียว</b> และเฉพาะระเบียนของบริษัทตน
+    — คอนโทรลเลอร์ยังจำกัดทุก query ด้วย owner domain ซ้ำอีกชั้น (defense-in-depth)
+  </p>
+
+  <h4>ฟิลด์ที่เพิ่มให้ทะเบียนไซต์</h4>
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">ATG Coverage % (od19_ta_coverage_pct)</span></td><td>สัดส่วนถังที่มีอุปกรณ์ ATG เทียบถังทั้งหมดของไซต์ (0–100) — คำนวณอัตโนมัติจากจำนวนถัง/ถังที่มี ATG (ใช้ในหน้ารายงาน coverage ของพอร์ทัล)</td></tr>
+    </tbody>
+  </table>
+
+  <h4>เริ่มต้นใช้งาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">มอบสิทธิ์พอร์ทัลให้ลูกค้า</span>
+      ตั้งบัญชีผู้ใช้ของลูกค้าเป็น <b>ผู้ใช้พอร์ทัล (Portal)</b> และผูกกับบริษัท (คู่ค้า) ที่เป็นเจ้าของไซต์ — ดู<a href="#security">ส่วนที่ 17 · สิทธิ์และการอนุมัติ</a></li>
+    <li><span class="stitle">ตรวจว่ามีข้อมูลไซต์</span>
+      ตรวจว่าลูกค้ามีไซต์/ถัง/อุปกรณ์ในทะเบียน ATG (<a href="#sc-6">ทะเบียน TA Asset Register</a>) แล้ว</li>
+    <li><span class="stitle">เข้าพอร์ทัล</span>
+      ลูกค้าเข้าที่ <code>/my/assets</code> เพื่อดูไซต์ของตน · หรือ <code>/my/assets/coverage</code> เพื่อดูรายงาน coverage</li>
+    <li><span class="stitle">แจ้งคำขอ / ดาวน์โหลดข้อมูล</span>
+      กดสร้างคำขอ service ที่ <code>/my/assets/&lt;plant&gt;/request</code> หรือ export CSV ที่ <code>/my/assets/export</code></li>
+  </ol>
 
 </section>

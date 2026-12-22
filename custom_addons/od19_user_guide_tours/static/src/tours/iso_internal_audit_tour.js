@@ -28,14 +28,14 @@ registry.category("web_tour.tours").add("od19_iso_internal_audit_tour", {
             run: "click",
         },
         {
-            trigger: navItem("Annual Audit Program"),
+            trigger: navItem("Annual Audit Plan"),
             content: markup(_t("Open <b>Annual Audit Program</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         // The action switch is asynchronous; wait for the target list before
         // clicking "New" so the record lands in the right model.
-        waitForAction("Annual Audit Program"),
+        waitForAction("แผนการตรวจสอบประจำปี"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new annual audit program."),
@@ -74,12 +74,12 @@ registry.category("web_tour.tours").add("od19_iso_internal_audit_tour", {
             run: "click",
         },
         {
-            trigger: navItem("Audits"),
+            trigger: navItem("Review"),
             content: markup(_t("Open <b>Audits</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Internal Audit"),
+        waitForAction("การตรวจสอบภายใน"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new audit."),
@@ -174,12 +174,12 @@ registry.category("web_tour.tours").add("od19_iso_internal_audit_tour", {
             run: "click",
         },
         {
-            trigger: navItem("Audit Findings"),
+            trigger: navItem("Audit Finding"),
             content: markup(_t("Open <b>Audit Findings</b> to manage nonconformities found during audits.")),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Audit Findings"),
+        waitForAction("ผลการตรวจสอบ"),
 
         {
             trigger: ".o_list_renderer",

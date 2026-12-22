@@ -1,8 +1,14 @@
 # Copyright 2026 OD19
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0)
 
+import re
+
 from odoo import _, api, fields, models
 from odoo.fields import Command
+
+# Same split as the core (``account.move._link_bill_origin_to_purchase_orders``)
+# so a token we write is read back as one document reference.
+_OD19_ORIGIN_TOKEN_RE = re.compile(r"[^,\s]+")
 
 
 class AccountMove(models.Model):
@@ -111,7 +117,23 @@ class AccountMove(models.Model):
             return False
         if not line.move_ids.filtered(lambda m: m.picking_id == picking):
             return False
-        return line.qty_to_invoice > 0
+        if line.qty_to_invoice <= 0:
+            return False
+        # A line already billed on this document through another path (e.g. by
+        # sale order / purchase order) must not be pulled a second time, or the
+        # same quantity would be counted twice (R3 - no double count). Compare
+        # by id within the line's own model: a picking for a vendor bill carries
+        # purchase.order.line and a customer invoice carries sale.order.line, and
+        # comparing across the two models would raise a TypeError.
+        if line._name == "sale.order.line":
+            taken = self.invoice_line_ids.sale_line_ids.ids
+        elif line._name == "purchase.order.line":
+            taken = self.invoice_line_ids.purchase_line_id.ids
+        else:
+            taken = []
+        if line.id in taken:
+            return False
+        return True
 
     def _od19_pull_candidate_lines(self, source):
         self.ensure_one()
@@ -214,6 +236,7 @@ class AccountMove(models.Model):
         if not commands:
             return 0
         self.write({"invoice_line_ids": commands})
+        self._od19_pull_origin_sync_after_apply(source)
         return len(commands)
 
     def _od19_pull_lines_of_source(self, source):
@@ -244,9 +267,11 @@ class AccountMove(models.Model):
     def _od19_pull_remove(self, source):
         self.ensure_one()
         self._od19_pull_check_editable()
+        names = self._od19_pull_origin_names(source)
         lines = self._od19_pull_lines_of_source(source)
         count = len(lines)
         lines.unlink()
+        self._od19_pull_origin_sync_after_remove(names)
         return count
 
     def _od19_pull_bound_sources(self):
@@ -275,3 +300,73 @@ class AccountMove(models.Model):
             }
             for line in self._od19_pull_lines_of_source(source)
         ]
+
+    # ------------------------------------------------------------------
+    # Layer 3 — dual reference in invoice_origin
+    # ------------------------------------------------------------------
+
+    def _od19_pull_origin_names(self, source):
+        """Return the document numbers that belong in ``invoice_origin``.
+
+        The label is the display side of the lineage. A transfer always brings
+        its order, and an order brings the transfers that actually moved the
+        goods, so both numbers end up on the invoice whichever path the
+        accountant pulled from (R2).
+        """
+        self.ensure_one()
+        if source._name == "stock.picking":
+            order = source.sale_id or source.purchase_id
+            return [name for name in (source.name, order.name if order else False) if name]
+        if source._name in ("sale.order", "purchase.order"):
+            pickings = source.picking_ids.filtered(lambda p: p.state == "done")
+            return [source.name] + pickings.mapped("name")
+        return [source.name]
+
+    def _od19_pull_origin_tokens(self):
+        """Split the current origin label the same way the core does."""
+        self.ensure_one()
+        return _OD19_ORIGIN_TOKEN_RE.findall(self.invoice_origin or "")
+
+    def _od19_pull_origin_sync_after_apply(self, source):
+        """Union the source's document numbers into invoice_origin.
+
+        Existing tokens - including anything the user typed by hand - are kept
+        and only the missing ones are appended, so the label is never
+        overwritten (design principle §5.5).
+        """
+        self.ensure_one()
+        if self.move_type not in ("in_invoice", "out_invoice"):
+            return False
+        tokens = self._od19_pull_origin_tokens()
+        added = [
+            name
+            for name in self._od19_pull_origin_names(source)
+            if name and name not in tokens
+        ]
+        if not added:
+            return False
+        self.invoice_origin = ", ".join(tokens + added)
+        return True
+
+    def _od19_pull_origin_sync_after_remove(self, names):
+        """Drop ``names`` from invoice_origin once their lines are gone.
+
+        A number is kept when another source still bound to this document also
+        contributes it, so removing one path never wipes the label of a source
+        that is still linked.
+        """
+        self.ensure_one()
+        if self.move_type not in ("in_invoice", "out_invoice"):
+            return False
+        still_used = set()
+        for bound, _count in self._od19_pull_bound_sources():
+            still_used.update(self._od19_pull_origin_names(bound))
+        dropped = [name for name in names if name not in still_used]
+        if not dropped:
+            return False
+        tokens = self._od19_pull_origin_tokens()
+        kept = [token for token in tokens if token not in dropped]
+        if kept == tokens:
+            return False
+        self.invoice_origin = ", ".join(kept) or False
+        return True

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"PO-Revision-Date: 2026-12-16 00:00+0000\n"
 "Last-Translator: The Auto-Info Co., Ltd.\n"
 "Language-Team: Thai\n"
 "Language: th\n"
@@ -16,12 +16,156 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_asset_loan
-#: code:addons/od19_asset_loan/models/asset_loan_line.py:0
-msgid "Equipment '%(equipment)s' is already on loan (loan: %(loan)s); it cannot be borrowed again"
-msgstr "อุปกรณ์ '%(equipment)s' กำลังถูกยืมอยู่แล้ว (ใบยืม: %(loan)s) ไม่สามารถยืมซ้ำได้"
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid "Reminder: Asset loan %(name)s is due on %(date)s."
+msgstr "แจ้งเตือน: ใบยืม %(name)s ครบกำหนดคืนวันที่ %(date)s"
 
 #. module: od19_asset_loan
-#: code:addons/od19_asset_loan/models/maintenance_equipment.py:0
-msgid "Equipment '%(name)s' is classified as '%(asset_class)s' and cannot be linked to an accounting fixed asset (account.asset) — please set Asset Class to 'Company Asset' first"
-msgstr "อุปกรณ์ '%(name)s' ถูกจัดชั้นเป็น '%(asset_class)s' จึงเชื่อมกับสินทรัพย์ถาวรทางบัญชี (account.asset) ไม่ได้ — กรุณาตั้งค่า Asset Class เป็น 'Company Asset' ก่อน"
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid "Asset Loan Due Reminder"
+msgstr "แจ้งเตือนครบกำหนดคืนอุปกรณ์"
 
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid "Alert: Asset loan %(name)s was due on %(date)s and is now overdue."
+msgstr "แจ้งเตือน: ใบยืม %(name)s ครบกำหนดคืนวันที่ %(date)s และเลยกำหนดแล้ว"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid "Asset Loan Overdue"
+msgstr "ใบยืมเกินกำหนดคืน"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid "Expected return date must be after the loan date."
+msgstr "วันที่คืนที่คาดไว้ต้องอยู่หลังวันที่ยืม"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid ""
+"Cannot confirm this asset loan because it is in '%(state)s' status. Only "
+"draft loans can be confirmed."
+msgstr ""
+"ไม่สามารถยืนยันใบยืมนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะใบยืมสถานะร่าง"
+"เท่านั้นที่ยืนยันได้"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid ""
+"Cannot return this asset loan because it is in '%(state)s' status. Only "
+"borrowed loans can be returned."
+msgstr ""
+"ไม่สามารถคืนใบยืมนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะใบยืมสถานะกำลังยืม"
+"เท่านั้นที่คืนได้"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid ""
+"Cannot mark this asset loan as lost because it is in '%(state)s' status. "
+"Only borrowed loans can be marked as lost."
+msgstr ""
+"ไม่สามารถทำเครื่องหมายสูญหายให้ใบยืมนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' "
+"เฉพาะใบยืมสถานะกำลังยืมเท่านั้นที่ทำเครื่องหมายสูญหายได้"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid ""
+"Cannot cancel this asset loan because it is in '%(state)s' status. Returned "
+"or lost loans cannot be cancelled."
+msgstr ""
+"ไม่สามารถยกเลิกใบยืมนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' ใบยืมที่คืนแล้วหรือ"
+"สูญหายไม่สามารถยกเลิกได้"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid ""
+"Cannot reset this asset loan to draft because it is in '%(state)s' status. "
+"Only cancelled loans can be reset to draft."
+msgstr ""
+"ไม่สามารถดึงใบยืมนี้กลับเป็นร่างได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะใบยืม"
+"ที่ถูกยกเลิกเท่านั้นที่ดึงกลับเป็นร่างได้"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid "confirm this asset loan"
+msgstr "ยืนยันใบยืมนี้"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid "Borrower"
+msgstr "ผู้ยืม"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid "Loan Date"
+msgstr "วันที่ยืม"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid "Loan Lines"
+msgstr "รายการยืม"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid "select the borrower"
+msgstr "เลือกผู้ยืม"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid "set the loan date"
+msgstr "กำหนดวันที่ยืม"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan.py:0
+msgid "add at least one equipment line"
+msgstr "เพิ่มรายการอุปกรณ์อย่างน้อยหนึ่งรายการ"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan_line.py:0
+msgid "Quantity must be greater than zero."
+msgstr "จำนวนต้องมากกว่าศูนย์"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan_line.py:0
+msgid "Returned quantity cannot exceed the borrowed quantity."
+msgstr "จำนวนที่คืนต้องไม่เกินจำนวนที่ยืม"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/asset_loan_line.py:0
+msgid ""
+"Cannot borrow '%(equipment)s' because it is already on loan (loan: "
+"%(loan)s). Return it first or choose another equipment."
+msgstr ""
+"ไม่สามารถยืม '%(equipment)s' ได้ เนื่องจากถูกยืมอยู่แล้ว (ใบยืม: %(loan)s) "
+"กรุณาคืนก่อนหรือเลือกอุปกรณ์อื่น"
+
+#. module: od19_asset_loan
+#. odoo-python
+#: code:addons/od19_asset_loan/models/maintenance_equipment.py:0
+msgid ""
+"Equipment '%(name)s' is classified as '%(asset_class)s' and cannot be linked "
+"to an accounting fixed asset (account.asset) — please set Asset Class to "
+"'Company Asset' first"
+msgstr ""
+"อุปกรณ์ '%(name)s' ถูกจัดชั้นเป็น '%(asset_class)s' จึงเชื่อมกับสินทรัพย์ถาวรทาง"
+"บัญชี (account.asset) ไม่ได้ — กรุณาตั้งค่า Asset Class เป็น 'Company Asset' ก่อน"

@@ -37,14 +37,14 @@ registry.category("web_tour.tours").add("od19_iso_dar_tour", {
             run: "click",
         },
         {
-            trigger: navItem("DAR Requests"),
+            trigger: navItem("DAR Request"),
             content: markup(_t(
                 "Open <b>DAR Requests</b>: one request per change to a controlled document."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("DAR Requests"),
+        waitForAction("ใบคำขอ DAR"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
@@ -156,7 +156,7 @@ registry.category("web_tour.tours").add("od19_iso_dar_tour", {
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("Copy Register"),
+        waitForAction("ทะเบียนสำเนา"),
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
@@ -182,7 +182,7 @@ registry.category("web_tour.tours").add("od19_iso_dar_tour", {
             tooltipPosition: "bottom",
             run: "click",
         },
-        waitForAction("DAR Summary Report"),
+        waitForAction("รายงานสรุป DAR"),
         {
             trigger: ".o_pivot_view, .o_graph_renderer, .o_list_renderer",
             content: markup(_t(

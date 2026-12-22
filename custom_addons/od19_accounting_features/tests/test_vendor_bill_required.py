@@ -28,8 +28,11 @@ class TestVendorBillRequiredForPayment(AccountTestInvoicingCommon):
 
     def test_outbound_without_bill_is_blocked(self):
         payment = self._create_standalone_payment("outbound", "supplier")
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as error:
             payment.action_post()
+        message = str(error.exception)
+        self.assertIn("no Vendor Bill is linked", message)
+        self.assertIn("Go to", message)
 
     def test_outbound_from_vendor_bill_is_allowed(self):
         bill = self.init_invoice(

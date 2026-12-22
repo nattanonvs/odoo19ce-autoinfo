@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: The Auto-Info Co., Ltd.\n"
 "Language-Team: Thai\n"
 "Language: th\n"
@@ -16,67 +16,131 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_goods_issue
+#. odoo-python
 #: code:addons/od19_goods_issue/models/goods_issue_type.py:0
 msgid "Active"
 msgstr "ใช้งาน"
 
 #. module: od19_goods_issue
+#. odoo-python
 #: code:addons/od19_goods_issue/models/goods_issue_type.py:0
 msgid "Code"
 msgstr "รหัส"
 
 #. module: od19_goods_issue
+#. odoo-python
 #: code:addons/od19_goods_issue/models/goods_issue_type.py:0
 msgid "Company"
 msgstr "บริษัท"
 
 #. module: od19_goods_issue
+#. odoo-python
 #: code:addons/od19_goods_issue/models/goods_issue_type.py:0
 msgid "Description"
 msgstr "รายละเอียด"
 
 #. module: od19_goods_issue
-#: code:addons/od19_goods_issue/views/goods_issue_menus.xml:0
+#: model:ir.ui.menu,name:od19_goods_issue.menu_od19_goods_issue
+#: model_terms:ir.ui.view,arch_db:od19_goods_issue.view_stock_request_order_search_od19_goods_issue
 msgid "Goods Issue"
 msgstr "ใบเบิกสินค้า"
 
 #. module: od19_goods_issue
-#: code:addons/od19_goods_issue/views/stock_request_order_views.xml:0
+#. odoo-python
+#: code:addons/od19_goods_issue/models/stock_request_order.py:0
+#: model_terms:ir.ui.view,arch_db:od19_goods_issue.view_stock_request_order_form_od19_goods_issue
 msgid "Goods Issue Info"
 msgstr "ข้อมูลการเบิก"
 
 #. module: od19_goods_issue
+#. odoo-python
 #: code:addons/od19_goods_issue/models/stock_picking.py:0
 msgid "Issue Reason"
 msgstr "เหตุผลการเบิก"
 
 #. module: od19_goods_issue
+#. odoo-python
 #: code:addons/od19_goods_issue/models/stock_request_order.py:0
 msgid "Issue Type"
 msgstr "ประเภทการเบิก"
 
 #. module: od19_goods_issue
-#: code:addons/od19_goods_issue/views/goods_issue_menus.xml:0
+#: model:ir.ui.menu,name:od19_goods_issue.menu_od19_goods_issue_type
 msgid "Issue Types"
 msgstr "ประเภทการเบิก"
 
 #. module: od19_goods_issue
+#. odoo-python
 #: code:addons/od19_goods_issue/models/stock_request_order.py:0
 msgid "Job"
 msgstr "งาน/โครงการ"
 
 #. module: od19_goods_issue
+#. odoo-python
 #: code:addons/od19_goods_issue/models/stock_request_order.py:0
 msgid "Requested By (Employee)"
 msgstr "ผู้ขอเบิก"
 
 #. module: od19_goods_issue
+#. odoo-python
 #: code:addons/od19_goods_issue/models/stock_picking.py:0
 msgid "Requesting Department"
 msgstr "แผนกที่ขอเบิก"
 
 #. module: od19_goods_issue
+#. odoo-python
 #: code:addons/od19_goods_issue/models/goods_issue_type.py:0
 msgid "Type Name"
 msgstr "ชื่อประเภท"
+
+#. module: od19_goods_issue
+#. odoo-python
+#: code:addons/od19_goods_issue/models/stock_request_order.py:0
+#, python-format
+msgid ""
+"Cannot cancel this goods issue because it is in '%(state)s' status. A goods "
+"issue that is 'Done' or 'Cancelled' cannot be cancelled."
+msgstr ""
+"ไม่สามารถยกเลิกใบเบิกสินค้านี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' "
+"ใบเบิกสินค้าที่ 'เสร็จสิ้น' หรือ 'ยกเลิกแล้ว' ไม่สามารถยกเลิกได้"
+
+#. module: od19_goods_issue
+#. odoo-python
+#: code:addons/od19_goods_issue/models/stock_request_order.py:0
+#, python-format
+msgid ""
+"Cannot confirm this goods issue because it has no request items. Go to the "
+"'Items' tab, add at least one product, then confirm again."
+msgstr ""
+"ไม่สามารถยืนยันใบเบิกสินค้านี้ได้ เนื่องจากยังไม่มีรายการเบิกสินค้า "
+"ไปที่แท็บ 'รายการสินค้า' เพิ่มสินค้าอย่างน้อย 1 รายการ แล้วยืนยันอีกครั้ง"
+
+#. module: od19_goods_issue
+#. odoo-python
+#: code:addons/od19_goods_issue/models/stock_request_order.py:0
+#, python-format
+msgid ""
+"Cannot confirm this goods issue because it is in '%(state)s' status. Only a "
+"goods issue that is in 'Draft' can be confirmed."
+msgstr ""
+"ไม่สามารถยืนยันใบเบิกสินค้านี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' "
+"เฉพาะใบเบิกสินค้าที่อยู่ในสถานะ 'ฉบับร่าง' เท่านั้นที่ยืนยันได้"
+
+#. module: od19_goods_issue
+#. odoo-python
+#: code:addons/od19_goods_issue/models/stock_request_order.py:0
+msgid "confirm this goods issue"
+msgstr "ยืนยันใบเบิกสินค้านี้"
+
+#. module: od19_goods_issue
+#. odoo-python
+#: code:addons/od19_goods_issue/models/stock_request_order.py:0
+msgid "describe the reason for the issue"
+msgstr "ระบุเหตุผลการเบิก"
+
+#. module: od19_goods_issue
+#. odoo-python
+#: code:addons/od19_goods_issue/models/stock_request_order.py:0
+msgid "select the issue type"
+msgstr "เลือกประเภทการเบิก"
 

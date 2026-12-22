@@ -24,13 +24,13 @@ registry.category("web_tour.tours").add("od19_iso_risk_tour", {
             run: "click",
         },
         {
-            trigger: `.dropdown-menu .dropdown-header:text('${_t("Risk &amp; Opportunity")}')`,
+            trigger: `.dropdown-menu .dropdown-header:text('${_t("Risk & Opportunity")}')`,
             content: markup(_t("Open the <b>Risk &amp; Opportunity</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: navItem("Risks &amp; Opportunities"),
+            trigger: navItem("Risk/Opportunity Line"),
             content: markup(_t("Open the <b>Risks &amp; Opportunities</b> list.")),
             tooltipPosition: "bottom",
             run: "click",
@@ -38,7 +38,7 @@ registry.category("web_tour.tours").add("od19_iso_risk_tour", {
         // The previous action's list stays mounted for a few frames while the
         // new one loads; wait for the target action's breadcrumb before
         // clicking "New" so the record is created in the right model.
-        waitForAction("Risk & Opportunity"),
+        waitForAction("ความเสี่ยงและโอกาส"),
         {
             trigger: ".o_list_button_add",
             content: _t("Create a new risk/opportunity record."),

@@ -16,53 +16,77 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_accounting_payment_fee
+#. odoo-python
 #: code:addons/od19_accounting_payment_fee/models/od19_payment_fee_line.py:0
 msgid "Amount"
 msgstr "จำนวน"
 
 #. module: od19_accounting_payment_fee
+#. odoo-python
 #: code:addons/od19_accounting_payment_fee/models/od19_payment_fee_line.py:0
 msgid "Description"
 msgstr "รายละเอียด"
 
 #. module: od19_accounting_payment_fee
+#. odoo-python
 #: code:addons/od19_accounting_payment_fee/models/od19_payment_fee_line.py:0
 msgid "Fee Account"
 msgstr "บัญชีค่าธรรมเนียม"
 
 #. module: od19_accounting_payment_fee
+#. odoo-python
 #: code:addons/od19_accounting_payment_fee/models/account_payment.py:0
 msgid "Fees"
 msgstr "ค่าธรรมเนียม"
 
 #. module: od19_accounting_payment_fee
+#. odoo-python
 #: code:addons/od19_accounting_payment_fee/models/od19_payment_fee_line.py:0
 msgid "Percent"
 msgstr "เปอร์เซ็นต์"
 
 #. module: od19_accounting_payment_fee
+#. odoo-python
 #: code:addons/od19_accounting_payment_fee/models/od19_payment_fee_line.py:0
 msgid "Profit"
 msgstr "เป็นรายได้"
 
 #. module: od19_accounting_payment_fee
+#. odoo-python
 #: code:addons/od19_accounting_payment_fee/models/account_payment.py:0
 msgid "Total Fees"
 msgstr "ค่าธรรมเนียมรวม"
 
 #. module: od19_accounting_payment_fee
+#. odoo-python
 #: code:addons/od19_accounting_payment_fee/models/od19_payment_fee_line.py:0
 msgid "Enable when this fee is income received by the company (e.g. an extra service charge collected from the customer) instead of an expense"
 msgstr "เปิดเมื่อค่าธรรมเนียมนี้เป็นรายได้ที่บริษัทได้รับ (เช่น ค่าบริการเพิ่มที่เก็บจากลูกค้า) แทนที่จะเป็นค่าใช้จ่าย"
 #. module: od19_accounting_payment_fee
+#. odoo-python
 #: code:addons/od19_accounting_payment_fee/models/od19_payment_fee_line.py:0
 msgid "Fee amount; computed from the percentage when specified, otherwise entered manually"
 msgstr "ยอดค่าธรรมเนียม คำนวณจากเปอร์เซ็นต์เมื่อระบุ ไม่เช่นนั้นกรอกเอง"
 #. module: od19_accounting_payment_fee
+#. odoo-python
 #: code:addons/od19_accounting_payment_fee/models/od19_payment_fee_line.py:0
 msgid "Specify a percentage to compute the fee amount from the net received amount before deducting the fee (amount - WHT); if not specified, the manually entered amount is used"
 msgstr "ระบุเปอร์เซ็นต์เพื่อคำนวณยอดค่าธรรมเนียมจากยอดรับสุทธิ ก่อนหักค่าธรรมเนียม (amount − WHT) ถ้าไม่ระบุจะใช้ยอดที่กรอกเอง"
 #. module: od19_accounting_payment_fee
+#. odoo-python
 #: code:addons/od19_accounting_payment_fee/models/account_payment.py:0
 msgid "Total fees from od19_fee_ids (if there are no lines, use the existing fee_amount)."
 msgstr "ผลรวมค่าธรรมเนียมจาก od19_fee_ids (ถ้าไม่มีบรรทัด ใช้ค่าเดิม fee_amount)."
+
+#. module: od19_accounting_payment_fee
+#. odoo-python
+#: code:addons/od19_accounting_payment_fee/models/:0
+msgid "Cannot save this fee line because the Amount cannot be negative. Go to the Fees tab, set the Amount to zero or a positive value — tick Profit if this fee is income the company earns — then try again."
+msgstr "ไม่สามารถบันทึกบรรทัดค่าธรรมเนียมนี้ได้ เนื่องจากจำนวนเงินต้องไม่ติดลบ กรุณาไปที่แท็บ ค่าธรรมเนียม กำหนดจำนวนเงินเป็นศูนย์หรือค่าบวก — ทำเครื่องหมาย 'กำไร' หากค่าธรรมเนียมนี้เป็นรายได้ที่บริษัทได้รับ — แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_payment_fee
+#. odoo-python
+#: code:addons/od19_accounting_payment_fee/models/:0
+msgid "Cannot save this payment because the Payment Fee cannot be negative. Go to the Fees tab, set the fee to zero or a positive amount — or enter it as a Fees line with the Profit flag for a fee you earn — then try again."
+msgstr "ไม่สามารถบันทึกการจ่ายเงินนี้ได้ เนื่องจากค่าธรรมเนียมการจ่ายเงินต้องไม่ติดลบ กรุณาไปที่แท็บ ค่าธรรมเนียม กำหนดค่าธรรมเนียมเป็นศูนย์หรือค่าบวก — หรือบันทึกเป็นบรรทัดค่าธรรมเนียมพร้อมเครื่องหมาย 'กำไร' สำหรับค่าธรรมเนียมที่บริษัทได้รับ — แล้วลองอีกครั้ง"
+

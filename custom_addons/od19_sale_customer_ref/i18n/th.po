@@ -1,0 +1,42 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_sale_customer_ref
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_sale_customer_ref
+#: model:ir.model.fields,field_description:od19_sale_customer_ref.field_sale_order__od19_client_order_ref_date
+#: model_terms:ir.ui.view,arch_db:od19_sale_customer_ref.report_saleorder_document_od19_customer_ref
+msgid "Customer Reference Date"
+msgstr "วันที่เอกสารอ้างอิงลูกค้า"
+
+#. module: od19_sale_customer_ref
+#: model:ir.model.fields,help:od19_sale_customer_ref.field_sale_order__od19_client_order_ref_date
+msgid ""
+"Date on which the customer's reference / purchase order confirmation number "
+"(recorded in 'Your Reference') was received."
+msgstr ""
+"วันที่ที่ได้รับเลขเอกสารอ้างอิง / เลขยืนยันคำสั่งซื้อของลูกค้า "
+"(ที่บันทึกไว้ในช่อง 'Your Reference')"
+
+#. module: od19_sale_customer_ref
+#: code:addons/od19_sale_customer_ref/models/sale_order.py:0
+#, python-format
+msgid ""
+"Cannot confirm order %s: a customer reference was provided ('%s'), so the "
+"'Customer Reference Date' must also be filled in."
+msgstr ""
+"ไม่สามารถยืนยันออเดอร์ %s ได้ เนื่องจากมีการระบุเลขเอกสารอ้างอิงลูกค้า ('%s') "
+"จึงต้องกรอก 'วันที่เอกสารอ้างอิงลูกค้า' ด้วย"

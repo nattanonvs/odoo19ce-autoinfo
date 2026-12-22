@@ -1,6 +1,6 @@
 {
     "name": "ISO Supplier Quality",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Management/ISO",
     "summary": "ISO 9001 / ISO 14001 Supplier Evaluation and Approved Supplier List",
     "author": "TRAE",
