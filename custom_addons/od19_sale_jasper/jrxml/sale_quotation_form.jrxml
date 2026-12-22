@@ -668,8 +668,8 @@ ORDER BY so.id, sl.sequence, sl.id]]>
 						<paragraph leftIndent="7"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{partner_invoice_address2}
-+ "\n" + IF($P{p_language}.toString().equals("thai"),"ผู้ติดต่อ : ","Contact : ") + $F{customer_contact}
-+ "\n" + IF($P{p_language}.toString().equals("thai"),"เบอร์โทร  : ","Tel :  ") + $F{customer_phone}]]></textFieldExpression>
++ "  " + IF($P{p_language}.toString().equals("thai"),"ผู้ติดต่อ : ","Contact : ") + $F{customer_contact}
++ "  " + IF($P{p_language}.toString().equals("thai"),"เบอร์โทร : ","Tel :  ") + $F{customer_phone}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="100" y="25" width="320" height="89" uuid="53da1aaf-e5a5-4369-9fc2-06f6dcd9cc78">
