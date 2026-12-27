@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Setup/enablement runs on every install and upgrade. -->
+    <function model="res.company" name="_od19_setup_landed_cost"/>
+
+</odoo>
