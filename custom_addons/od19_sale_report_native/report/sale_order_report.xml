@@ -100,7 +100,6 @@
                                 <tr>
                                     <td style="width:50%;vertical-align:top;">
                                         <div style="font-weight:bold;margin-bottom:2px;">ลูกค้า / Customer</div>
-                                        <div>รหัสลูกค้า : <span t-out="doc.partner_id.ref or '-'"/></div>
                                         <div>ชื่อลูกค้า : <span t-out="doc.partner_id.tax_name or doc.partner_id.name"/></div>
                                         <div t-if="doc.partner_id.vat">
                                             รหัสประจำตัวผู้เสียภาษี : <span t-out="doc.partner_id.vat"/>
@@ -404,10 +403,6 @@
                                         </div>
                                         <table style="width:100%;font-size:11px;margin-top:6px;">
                                             <tbody>
-                                                <tr>
-                                                    <td style="color:#999999;width:45%;padding:1px 0;">รหัสลูกค้า / Code</td>
-                                                    <td style="padding:1px 0;"><span t-out="doc.partner_id.ref or '-'"/></td>
-                                                </tr>
                                                 <tr>
                                                     <td style="color:#999999;padding:1px 0;">ผู้ติดต่อ / Contact</td>
                                                     <td style="padding:1px 0;"><span t-out="doc.partner_id.name"/></td>
