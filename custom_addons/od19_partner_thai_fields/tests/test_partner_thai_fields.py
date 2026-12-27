@@ -91,3 +91,49 @@ class TestPartnerThaiFields(TransactionCase):
             "country_id": thailand.id,
         })
         self.assertEqual(partner.l10n_th_branch_name, "Headquarter")
+
+    def test_display_name_uses_tax_name(self):
+        """display_name shows tax_name instead of name when tax_name is set."""
+        partner = self.env["res.partner"].create({
+            "name": "บริษัท ทดสอบ จำกัด",
+            "tax_name": "บริษัท ทดสอบ จำกัด (สำนักงานใหญ่)",
+        })
+        self.assertIn("บริษัท ทดสอบ จำกัด (สำนักงานใหญ่)", partner.display_name)
+
+    def test_display_name_with_ref(self):
+        """display_name appends (ref) when both tax_name and ref are set."""
+        partner = self.env["res.partner"].create({
+            "name": "บริษัท ทดสอบ จำกัด",
+            "tax_name": "บริษัท ทดสอบ จำกัด (สำนักงานใหญ่)",
+            "ref": "C001",
+        })
+        self.assertIn("(C001)", partner.display_name)
+        self.assertIn("บริษัท ทดสอบ จำกัด (สำนักงานใหญ่)", partner.display_name)
+
+    def test_display_name_without_tax_name(self):
+        """display_name falls back to normal name when tax_name is empty."""
+        partner = self.env["res.partner"].create({
+            "name": "ผู้ทดสอบ จำกัด",
+            "ref": "R001",
+        })
+        self.assertIn("ผู้ทดสอบ จำกัด", partner.display_name)
+
+    def test_name_search_finds_by_name(self):
+        """Searching by the original name still works."""
+        partner = self.env["res.partner"].create({
+            "name": "บริษัท ค้นหา จำกัด",
+            "tax_name": "บริษัท ค้นหา จำกัด (สำนักงานใหญ่)",
+        })
+        results = self.env["res.partner"].name_search("ค้นหา")
+        partner_ids = [r[0] for r in results]
+        self.assertIn(partner.id, partner_ids)
+
+    def test_name_search_finds_by_tax_name(self):
+        """Searching by tax_name also works."""
+        partner = self.env["res.partner"].create({
+            "name": "บริษัท สั้น จำกัด",
+            "tax_name": "บริษัท สั้นมากๆ จำกัด (สำนักงานใหญ่)",
+        })
+        results = self.env["res.partner"].name_search("สั้นมากๆ")
+        partner_ids = [r[0] for r in results]
+        self.assertIn(partner.id, partner_ids)

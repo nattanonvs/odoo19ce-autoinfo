@@ -46,6 +46,38 @@ class ResPartner(models.Model):
                     )
                 )
 
+    # Partners are recognised by the name printed on the Thai tax invoice
+    # (``tax_name``), which carries the full "บริษัท ... จำกัด" / "นาย ..."
+    # prefix, while the technical ``name`` is kept short.  These entries make
+    # every relational field, dropdown and list display ``tax_name`` (with the
+    # internal reference appended) while search still matches the original
+    # ``name``, the tax name and the reference.
+    _rec_names_search = [
+        "complete_name",
+        "name",
+        "tax_name",
+        "email",
+        "ref",
+        "vat",
+        "company_registry",
+    ]
+
+    @api.depends("tax_name", "ref")
+    def _compute_display_name(self):
+        super()._compute_display_name()
+        for partner in self:
+            tax_name = partner.tax_name
+            if not tax_name:
+                continue
+            current = partner.display_name or ""
+            complete = partner.complete_name or partner.name or ""
+            if complete and current.startswith(complete):
+                suffix = current[len(complete):]
+            else:
+                suffix = ""
+            name = f"{tax_name} ({partner.ref})" if partner.ref else tax_name
+            partner.display_name = name + suffix
+
     @api.depends("is_company", "country_code", "branch_code", "company_registry")
     def _compute_l10n_th_branch_name(self):
         """Drive the Thai branch label from ``branch_code`` when it is set.
