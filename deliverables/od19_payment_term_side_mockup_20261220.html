@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — Payment Term แยกฝั่งรับ/จ่าย + ตัวแก้สูตรเวลา</title>
+<style>
+  :root{
+    --maroon:#9E2424;
+    --maroon-dark:#7a1c1c;
+    --maroon-soft:rgba(158,36,36,.08);
+    --ink:#2b2b33;
+    --muted:#6b6b78;
+    --line:#e3e0e6;
+    --ok:#1f7a45;
+    --ok-soft:rgba(31,122,69,.10);
+    --err:#b3261e;
+    --err-soft:rgba(179,38,30,.10);
+    --glass:rgba(255,255,255,.66);
+    --glass-brd:rgba(255,255,255,.85);
+    --shadow:0 8px 30px rgba(43,43,51,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:Tahoma,"Noto Sans Thai","Sarabun",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 12% -10%, #fbe9ea 0%, transparent 55%),
+      radial-gradient(1000px 500px at 100% 0%, #eef1fb 0%, transparent 50%),
+      #f6f5f8;
+    line-height:1.55;
+    padding:28px 20px 80px;
+  }
+  header.page{max-width:1180px;margin:0 auto 22px}
+  header.page h1{font-size:22px;margin:0 0 4px}
+  header.page .sub{color:var(--muted);font-size:13px}
+  header.page .pill{
+    display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;
+    background:var(--maroon-soft);color:var(--maroon-dark);font-size:12px;font-weight:bold;
+  }
+  main{max-width:1180px;margin:0 auto;display:grid;gap:26px}
+  .card{
+    background:var(--glass);
+    border:1px solid var(--glass-brd);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(14px) saturate(1.2);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);
+    overflow:hidden;
+  }
+  .card > .bar{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 18px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.55));
+  }
+  .dot{width:10px;height:10px;border-radius:50%;background:#d9d5dd}
+  .dot.r{background:#e56c6c}.dot.y{background:#e6c46c}.dot.g{background:#7fc79b}
+  .bar .t{margin-left:6px;font-weight:bold;font-size:14px}
+  .bar .tag{margin-left:auto;font-size:11px;color:var(--muted);border:1px solid var(--line);
+    padding:2px 10px;border-radius:999px;background:#fff}
+  .card .body{padding:20px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:900px){.grid2{grid-template-columns:1fr}}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+  .inp,select.inp{
+    width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;
+    background:rgba(255,255,255,.85);font-family:inherit;font-size:13.5px;color:var(--ink);
+    outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .inp:focus,select.inp:focus{border-color:var(--maroon);box-shadow:0 0 0 3px var(--maroon-soft)}
+  .inp.mono{font-family:"Cascadia Mono",Consolas,monospace;font-size:13px;letter-spacing:.2px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff}
+  .seg button{
+    border:0;background:transparent;padding:9px 16px;font-family:inherit;font-size:13px;
+    cursor:pointer;color:var(--muted);transition:background .15s,color .15s;
+  }
+  .seg button + button{border-left:1px solid var(--line)}
+  .seg button.on{background:var(--maroon);color:#fff;font-weight:bold}
+  .chip{
+    display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;
+    border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;margin:0 6px 6px 0;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip:hover{background:var(--maroon-soft);border-color:var(--maroon)}
+  .chip.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:11.5px;color:var(--muted);font-weight:normal;text-transform:uppercase;letter-spacing:.3px}
+  td.num,th.num{text-align:right}
+  .tag-side{font-size:11px;padding:1px 9px;border-radius:999px;font-weight:bold}
+  .tag-side.ar{background:#eef1fb;color:#3a4a8f}
+  .tag-side.ap{background:#fdeee6;color:#9a4a1d}
+  .tag-side.both{background:#eef7f0;color:#1f7a45}
+  .result{font-weight:bold;color:var(--maroon-dark)}
+  .line-editor{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:6px;background:rgba(255,255,255,.5)}
+  .line-editor .hd{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .msg{font-size:12px;border-radius:9px;padding:7px 10px;margin-top:8px}
+  .msg.ok{background:var(--ok-soft);color:var(--ok)}
+  .msg.err{background:var(--err-soft);color:var(--err)}
+  .preview{
+    border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;margin-top:10px;
+  }
+  .preview .ttl{font-size:12px;color:var(--muted);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+  .preview .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px}
+  .preview .row:last-child{border-bottom:0}
+  .preview .row b{color:var(--maroon-dark)}
+  .hint{font-size:11.5px;color:var(--muted)}
+  .totals{display:flex;gap:22px;margin-top:10px;font-size:13px}
+  .totals div span{color:var(--muted);font-size:11.5px;display:block}
+  .totals div b{font-size:15px;color:var(--maroon-dark)}
+  .legend table td:first-child{width:56px;color:var(--maroon);font-weight:bold}
+  .legend h3{margin:0 0 10px;font-size:15px}
+  .lock{font-size:11px;color:var(--muted);margin-top:14px}
+  code.k{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-family:Consolas,monospace;font-size:12px}
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Mockup — เงื่อนไขการชำระเงิน (Payment Term) แยกฝั่งรับ/จ่าย + ตัวแก้สูตรเวลา</h1>
+  <div class="sub">ตรวจดีไซน์ก่อนลงมือเขียนโค้ด · หน้านี้ทำงานได้จริง (แก้สูตร/สลับฝั่งแล้วเห็นผลทันที) · วันที่ 20/12/2026</div>
+  <div class="pill">ขอบเขตที่ล็อก: ฟิลด์เดียว 3 ค่า · สูตรอิสระ + preset · แสดงผลผ่านฟิลด์เดิมในฟอร์ม</div>
+</header>
+
+<main>
+
+  <!-- ============================ SCREEN 1: Payment Term ============================ -->
+  <section class="card" id="term">
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="t">หน้าจอ 1 — เงื่อนไขการชำระเงิน (account.payment.term)</span>
+      <span class="tag">od19_accounting_payment_term</span>
+    </div>
+    <div class="body">
+      <div class="grid2">
+        <!-- ซ้าย: ฟอร์มหลัก -->
+        <div>
+          <div class="field">
+            <label>ชื่อเงื่อนไข (Payment Terms)</label>
+            <input class="inp" id="t-name" value="เครดิต 30/60 วัน (ผู้ขาย)">
+          </div>
+          <div class="field">
+            <label>ฝั่งที่ใช้ (Term Side) — ใหม่</label>
+            <div class="seg" id="side-seg">
+              <button data-side="receivable">รับชำระ (AR)</button>
+              <button data-side="payable" class="on">จ่ายชำระ (AP)</button>
+              <button data-side="both">ใช้ได้ทั้งสองฝั่ง</button>
+            </div>
+            <div class="hint" style="margin-top:6px">ค่าเริ่มต้นของเงื่อนไขเดิม = “ใช้ได้ทั้งสองฝั่ง” (ไม่กระทบข้อมูลเดิม)</div>
+          </div>
+
+          <div class="field">
+            <label>งวดการชำระ (Terms)</label>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:34px">#</th>
+                  <th class="num" style="width:70px">สัดส่วน</th>
+                  <th>สูตรคำนวณเวลา</th>
+                  <th class="num">วันครบกำหนด</th>
+                </tr>
+              </thead>
+              <tbody id="term-lines"></tbody>
+            </table>
+          </div>
+
+          <div class="field" id="early-wrap">
+            <label style="display:flex;align-items:center;gap:8px">
+              <input type="checkbox" id="early" checked> ส่วนลดชำระเร็ว (Early Payment Discount) — อีก Field ที่แสดงวันเวลา
+            </label>
+            <div style="display:flex;gap:10px;align-items:center;margin-top:6px">
+              <input class="inp mono" id="discount-formula" value="invoice_date + 10d" style="flex:1">
+              <span class="result" id="discount-result">—</span>
+            </div>
+            <div class="hint">“วันสุดท้ายของส่วนลด” ก็แก้สูตรได้อิสระเหมือนวันครบกำหนด</div>
+          </div>
+        </div>
+
+        <!-- ขวา: ตัวแก้สูตร + preview -->
+        <div>
+          <div class="line-editor">
+            <div class="hd">ตัวแก้สูตร — งวดที่ <b id="edit-idx">1</b> (เลือกได้จากตารางด้านซ้ายหรือปุ่มด้านล่าง)</div>
+            <div class="seg" id="edit-pick" style="margin-bottom:10px">
+              <button data-idx="0" class="on">งวด 1</button>
+              <button data-idx="1">งวด 2</button>
+            </div>
+            <input class="inp mono" id="formula-input" value="invoice_date + 30d">
+            <div style="margin-top:10px">
+              <span class="hint">ปุ่มลัด (preset):</span><br>
+              <span class="chip" data-f="invoice_date + 0d">ทันที / On Receipt</span>
+              <span class="chip" data-f="invoice_date + 30d">เครดิต 30 วัน</span>
+              <span class="chip" data-f="invoice_date + 45d">เครดิต 45 วัน</span>
+              <span class="chip" data-f="end_of_month + 15d">สิ้นเดือน + 15 วัน</span>
+              <span class="chip" data-f="end_of_next_month + 10d">สิ้นเดือนถัดไป + 10 วัน</span>
+              <span class="chip" data-f="next_month_day(10)">วันที่ 10 ของเดือนถัดไป</span>
+            </div>
+            <div class="msg" id="formula-msg"></div>
+          </div>
+
+          <div class="field" style="margin-top:16px">
+            <label>ตัวอย่างการคำนวณ (ใช้ค่าจากฟิลด์ในฟอร์ม)</label>
+            <div style="display:flex;gap:10px">
+              <div style="flex:1">
+                <input class="inp" id="ex-date" value="31/12/2026" placeholder="วันที่ใบวางบิล dd/mm/yyyy">
+                <div class="hint">invoice_date (ฟิลด์เดิม)</div>
+              </div>
+              <div style="flex:1">
+                <input class="inp" id="ex-amount" value="20000">
+                <div class="hint">amount (ฟิลด์เดิม)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview">
+            <div class="ttl">ผลลัพธ์แบบ “คำนวณแล้ว” <span class="tag-side" id="prev-side">จ่ายชำระ (AP)</span></div>
+            <div id="preview-rows"></div>
+            <div class="totals">
+              <div><span>ยอดรวมตัวอย่าง</span><b id="prev-total">฿20,000.00</b></div>
+              <div><span>งวดสุดท้ายครบกำหนด</span><b id="prev-last">—</b></div>
+            </div>
+          </div>
+          <div class="lock">Field ที่เก็บจริงมีแค่: <code class="k">od19_term_type</code> และ <code class="k">od19_due_formula</code> · ส่วน preview ทั้งหมดเป็น compute ไม่เก็บซ้ำในฐานข้อมูล</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: Prepare Payment Wizard ==================== -->
+  <section class="card" id="wizard">
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="t">หน้าจอ 2 — เตรียมจ่าย (Register Payment · Prepare Payment)</span>
+      <span class="tag">od19_accounting_payment_voucher_reports</span>
+    </div>
+    <div class="body">
+      <div class="grid2">
+        <div>
+          <div class="field">
+            <label>ประเภท (Payment Type)</label>
+            <div class="seg" id="wiz-type">
+              <button data-pt="outbound" class="on">จ่าย (Send Money / ผู้ขาย)</button>
+              <button data-pt="inbound">รับ (Receive Money / ลูกค้า)</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>วันที่จ่าย (Payment Date)</label>
+            <input class="inp" id="wiz-date" value="20/12/2026">
+          </div>
+          <div class="field">
+            <label>คู่ค้า (Customer/Vendor)</label>
+            <input class="inp" id="wiz-partner" value="บริษัท ABC จำกัด (ผู้ขาย)" readonly>
+          </div>
+          <div class="field">
+            <label>เงื่อนไขการชำระเงิน (Payment Term) — เลือกได้ · กรองตามฝั่ง</label>
+            <select class="inp" id="wiz-term"></select>
+            <div class="hint" id="wiz-term-hint"></div>
+          </div>
+          <div class="field">
+            <label>จำนวนเงิน (Amount)</label>
+            <input class="inp" id="wiz-amount" value="20000">
+          </div>
+          <div class="field">
+            <label style="display:flex;gap:8px;align-items:center">
+              <input type="checkbox" checked disabled> เตรียมจ่าย (Prepare Payment — คงไว้ในร่าง แล้ว Prepare → Approve)
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <div class="preview">
+            <div class="ttl">ตัวอย่างงวดที่จะเกิดขึ้น (คำนวณจาก payment_date + amount + term ที่เลือก)</div>
+            <div id="wiz-preview"></div>
+          </div>
+          <div class="msg ok" style="margin-top:12px">
+            ค่า preview ทั้งหมดคำนวณจากฟิลด์ที่มีอยู่แล้วในฟอร์ม (payment_date / amount / currency_id) ไม่เพิ่มฟิลด์เก็บข้อมูล
+          </div>
+          <div class="hint" style="margin-top:12px">
+            เมื่อเลือกฝั่ง “จ่าย” ระบบจะซ่อนเงื่อนไขฝั่งลูกค้าให้อัตโนมัติ (ค่าเริ่มต้นดึงจาก
+            <code class="k">property_supplier_payment_term_id</code> ของผู้ขาย)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ LEGEND ============================ -->
+  <section class="card legend">
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="t">สรุปการตอบโจทย์ (Requirement → Solution)</span></div>
+    <div class="body">
+      <table>
+        <tr><td>R1</td><td>Prepare Payment ต้องเลือก payment term ได้</td><td>เพิ่มฟิลด์ <code class="k">od19_payment_term_id</code> บน wizard + ใบสำคัญ (หน้าจอ 2)</td></tr>
+        <tr><td>R2</td><td>ฝั่งจ่ายต้องเป็น term คนละชุดกับฝั่งรับ</td><td>เพิ่ม <code class="k">od19_term_type</code> (รับ/จ่าย/ทั้งสองฝั่ง) แล้วกรอง selector ตามทิศทาง</td></tr>
+        <tr><td>R3</td><td>แสดงค่าแบบคำนวณแล้ว ผ่านฟิลด์เดิม</td><td>preview compute จาก payment_date / amount / currency_id (แบบเดียวกับ example_preview ของ core)</td></tr>
+        <tr><td>R4</td><td>แก้สูตรคำนวณเวลาได้อิสระ + ตั้งค่าง่าย</td><td>ช่องสูตร token + ปุ่มลัด preset + ตรวจสอบสูตรแบบ whitelist (ไม่ใช้ eval) + live preview</td></tr>
+      </table>
+      <div class="lock">การอนุมาน: หน้านี้เป็น mockup สำหรับตรวจดีไซน์เท่านั้น ยังไม่มีการแก้โค้ดจริง · สูตรรองรับ: <code class="k">today</code>, <code class="k">invoice_date</code>, <code class="k">end_of_month</code>, <code class="k">end_of_next_month</code>, <code class="k">next_month_day(n)</code> แล้วต่อด้วย <code class="k">±n[d|m|y]</code></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ============================ utils ============================ */
+const fmt = d => String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+const money = n => '฿'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const parseDate = s => { const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s.trim()); return m? new Date(+m[3],+m[2]-1,+m[1]) : null; };
+const endOfMonth = d => new Date(d.getFullYear(), d.getMonth()+1, 0);
+const addMonths = (d,n) => { const x=new Date(d); x.setMonth(x.getMonth()+n); return x; };
+
+/* whitelist parser — มิเรอร์แนวคิดเดียวกับที่จะใช้จริง (ไม่ใช้ eval) */
+const FORMULA_RE = /^(today|invoice_date|end_of_month|end_of_next_month|next_month_day\(\d{1,2}\))(\s*[+-]\s*\d+\s*[dmy])*$/;
+function computeDue(formula, base){
+  const f = (formula||'').replace(/\s+/g,'').toLowerCase();
+  if(!FORMULA_RE.test(f)) return {error:true};
+  let d = new Date(base);
+  if(f.startsWith('end_of_next_month')) d = endOfMonth(addMonths(d,1));
+  else if(f.startsWith('end_of_month')) d = endOfMonth(d);
+  else if(/^next_month_day\((\d+)\)/.test(f)){ const n=+f.match(/^next_month_day\((\d+)\)/)[1]; d=addMonths(d,1); d.setDate(n); }
+  const offs = f.match(/[+-]\d+[dmy]/g) || [];
+  for(const o of offs){ const n=+o.slice(1,-1), u=o.slice(-1);
+    if(u==='d') d.setDate(d.getDate()+n);
+    else if(u==='m') d.setMonth(d.getMonth()+n);
+    else if(u==='y') d.setFullYear(d.getFullYear()+n);
+  }
+  return {date:d};
+}
+
+/* ============================ state ============================ */
+const state = {
+  side:'payable',
+  editIdx:0,
+  lines:[
+    {pct:50, formula:'invoice_date + 30d'},
+    {pct:50, formula:'end_of_next_month + 10d'},
+  ],
+  early:true,
+  discountFormula:'invoice_date + 10d',
+};
+
+const termLibrary = [
+  {id:'t0', name:'ทันที / On Receipt', side:'both', lines:[{pct:100, formula:'invoice_date + 0d'}]},
+  {id:'t1', name:'เครดิต 30/60 วัน (ผู้ขาย)', side:'payable', lines:[{pct:50, formula:'invoice_date + 30d'},{pct:50, formula:'end_of_next_month + 10d'}]},
+  {id:'t2', name:'เครดิต 45 วัน สิ้นเดือน (ผู้ขาย)', side:'payable', lines:[{pct:100, formula:'end_of_month + 15d'}]},
+  {id:'t3', name:'ล่วงหน้า 30% / ส่วนที่เหลือ 60 วัน (ลูกค้า)', side:'receivable', lines:[{pct:30, formula:'invoice_date + 0d'},{pct:70, formula:'invoice_date + 60d'}]},
+  {id:'t4', name:'เครดิต 30 วัน (ลูกค้า)', side:'receivable', lines:[{pct:100, formula:'invoice_date + 30d'}]},
+  {id:'t5', name:'วันที่ 10 ของเดือนถัดไป (ลูกค้า)', side:'receivable', lines:[{pct:100, formula:'next_month_day(10)'}]},
+];
+
+/* ============================ screen 1 render ============================ */
+const exDateInput = document.getElementById('ex-date');
+const exAmountInput = document.getElementById('ex-amount');
+
+function renderTermLines(){
+  const base = parseDate(exDateInput.value) || new Date();
+  const amount = parseFloat(exAmountInput.value) || 0;
+  const tbody = document.getElementById('term-lines');
+  tbody.innerHTML = '';
+  let running = 0;
+  state.lines.forEach((ln,i)=>{
+    const isLast = i === state.lines.length-1;
+    const lineAmount = isLast ? amount - running : amount*ln.pct/100;
+    running += lineAmount;
+    const r = computeDue(ln.formula, base);
+    const dueTxt = r.error ? 'สูตรไม่ถูกต้อง' : fmt(r.date);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${i+1}</td>
+      <td class="num">${ln.pct.toFixed(0)}%</td>
+      <td><span class="mono" style="font-family:Consolas,monospace">${ln.formula}</span></td>
+      <td class="num ${r.error?'':'result'}">${dueTxt}</td>`;
+    tr.style.cursor='pointer';
+    tr.onclick = ()=> pickLine(i);
+    tbody.appendChild(tr);
+  });
+  // preview
+  const rows = document.getElementById('preview-rows');
+  rows.innerHTML='';
+  state.lines.forEach((ln,i)=>{
+    const amt = amount*ln.pct/100;
+    const r = computeDue(ln.formula, base);
+    const div=document.createElement('div');
+    div.className='row';
+    div.innerHTML = `<span>งวด ${i+1}/${state.lines.length}</span><span>${money(amt)} · ครบกำหนด <b>${r.error?'—':fmt(r.date)}</b></span>`;
+    rows.appendChild(div);
+  });
+  document.getElementById('prev-total').textContent = money(amount);
+  const lastR = computeDue(state.lines[state.lines.length-1].formula, base);
+  document.getElementById('prev-last').textContent = lastR.error? '—' : fmt(lastR.date);
+
+  // discount
+  const dr = computeDue(state.discountFormula, base);
+  document.getElementById('discount-result').textContent = dr.error? 'สูตรไม่ถูกต้อง' : 'สิ้นสุด '+fmt(dr.date);
+}
+
+function pickLine(i){
+  state.editIdx = i;
+  document.getElementById('formula-input').value = state.lines[i].formula;
+  document.getElementById('edit-idx').textContent = i+1;
+  document.querySelectorAll('#edit-pick button').forEach(b=> b.classList.toggle('on', +b.dataset.idx===i));
+  validateFormula();
+}
+
+function validateFormula(){
+  const val = document.getElementById('formula-input').value;
+  const base = parseDate(exDateInput.value) || new Date();
+  const r = computeDue(val, base);
+  const msg = document.getElementById('formula-msg');
+  if(r.error){
+    msg.className='msg err';
+    msg.innerHTML = 'สูตรไม่ถูกต้อง — ต้องขึ้นต้นด้วย <b>today / invoice_date / end_of_month / end_of_next_month / next_month_day(n)</b> แล้วต่อด้วย ±n d/m/y<br>ตัวอย่างที่ถูกต้อง: <b>invoice_date + 30d</b>';
+  }else{
+    msg.className='msg ok';
+    msg.textContent = 'สูตรถูกต้อง · วันครบกำหนดงวดนี้: '+fmt(r.date);
+    // persist to state
+    state.lines[state.editIdx].formula = val;
+    renderTermLines();
+  }
+}
+
+/* ---- events screen 1 ---- */
+document.getElementById('formula-input').addEventListener('input', validateFormula);
+document.querySelectorAll('#edit-pick button').forEach(b=> b.onclick=()=> pickLine(+b.dataset.idx));
+document.querySelectorAll('.chip').forEach(c=> c.onclick=()=>{
+  document.getElementById('formula-input').value = c.dataset.f; validateFormula();
+});
+document.querySelectorAll('#side-seg button').forEach(b=> b.onclick=()=>{
+  state.side=b.dataset.side;
+  document.querySelectorAll('#side-seg button').forEach(x=>x.classList.toggle('on',x===b));
+  const map={receivable:['รับชำระ (AR)','ar'],payable:['จ่ายชำระ (AP)','ap'],both:['ใช้ได้ทั้งสองฝั่ง','both']};
+  const p=document.getElementById('prev-side'); p.textContent=map[state.side][0]; p.className='tag-side '+map[state.side][1];
+});
+document.getElementById('discount-formula').addEventListener('input',e=>{ state.discountFormula=e.target.value; renderTermLines(); });
+exDateInput.addEventListener('input', ()=>{ validateFormula(); renderTermLines(); });
+exAmountInput.addEventListener('input', renderTermLines);
+
+/* ============================ screen 2 render ============================ */
+let wizType='outbound';
+const wizTerm = document.getElementById('wiz-term');
+const wizDateInput = document.getElementById('wiz-date');
+const wizAmountInput = document.getElementById('wiz-amount');
+
+function allowedSides(pt){ return pt==='outbound' ? ['payable','both'] : ['receivable','both']; }
+const sideLabel = s => ({payable:'จ่ายชำระ (AP)',receivable:'รับชำระ (AR)',both:'ใช้ได้ทั้งสองฝั่ง'})[s];
+
+function renderWizardTerms(){
+  const allowed = allowedSides(wizType);
+  const current = wizTerm.value;
+  wizTerm.innerHTML='';
+  termLibrary.filter(t=> allowed.includes(t.side)).forEach(t=>{
+    const o=document.createElement('option'); o.value=t.id;
+    o.textContent = t.name+'  ·  '+sideLabel(t.side);
+    wizTerm.appendChild(o);
+  });
+  if([...wizTerm.options].some(o=>o.value===current)) wizTerm.value=current;
+  document.getElementById('wiz-term-hint').textContent =
+    wizType==='outbound'
+      ? 'แสดงเฉพาะเงื่อนไขฝั่ง “จ่ายชำระ” และ “ทั้งสองฝั่ง” (ซ่อนฝั่งลูกค้า)'
+      : 'แสดงเฉพาะเงื่อนไขฝั่ง “รับชำระ” และ “ทั้งสองฝั่ง” (ซ่อนฝั่งผู้ขาย)';
+}
+
+function renderWizardPreview(){
+  const base = parseDate(wizDateInput.value) || new Date();
+  const amount = parseFloat(wizAmountInput.value) || 0;
+  const term = termLibrary.find(t=>t.id===wizTerm.value);
+  const box = document.getElementById('wiz-preview');
+  box.innerHTML='';
+  if(!term) return;
+  term.lines.forEach((ln,i)=>{
+    const r = computeDue(ln.formula, base);
+    const amt = amount*ln.pct/100;
+    const div=document.createElement('div');
+    div.className='row';
+    div.innerHTML = `<span>งวด ${i+1}/${term.lines.length} · ${ln.pct}%</span><span>${money(amt)} · ครบกำหนด <b>${r.error?'—':fmt(r.date)}</b> <span class="hint">(${ln.formula})</span></span>`;
+    box.appendChild(div);
+  });
+}
+
+document.querySelectorAll('#wiz-type button').forEach(b=>b.onclick=()=>{
+  wizType=b.dataset.pt;
+  document.querySelectorAll('#wiz-type button').forEach(x=>x.classList.toggle('on',x===b));
+  document.getElementById('wiz-partner').value = wizType==='outbound' ? 'บริษัท ABC จำกัด (ผู้ขาย)' : 'บริษัท XYZ จำกัด (ลูกค้า)';
+  renderWizardTerms(); renderWizardPreview();
+});
+wizTerm.addEventListener('change', renderWizardPreview);
+wizDateInput.addEventListener('input', renderWizardPreview);
+wizAmountInput.addEventListener('input', renderWizardPreview);
+
+/* ============================ init ============================ */
+pickLine(0);
+renderTermLines();
+renderWizardTerms();
+renderWizardPreview();
+</script>
+</body>
+</html>

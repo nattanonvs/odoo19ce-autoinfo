@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ศูนย์รวมความต้องการซื้อ — Purchase Demand Consolidation (Mockup)</title>
+<style>
+  :root{
+    --purple:#714B67;
+    --purple-dark:#5a3d52;
+    --purple-tint:#f7f4f9;
+    --purple-tint2:#efe8f1;
+    --ink:#2b2b33;
+    --ink2:#4a4a55;
+    --muted:#7a7a86;
+    --line:#e8e8ef;
+    --line-soft:#f0f0f5;
+    --bg:#f4f5f7;
+    --card:#ffffff;
+    --teal:#0e7c86;
+    --amber:#b26a00;
+    --green:#1f8a4c;
+    --blue:#2f6fd0;
+    --shadow:0 1px 2px rgba(35,25,45,.05), 0 6px 18px rgba(35,25,45,.06);
+    --shadow-sm:0 1px 2px rgba(35,25,45,.06);
+    --glass:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.72));
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:Tahoma,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    font-size:14px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 20px 96px}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    display:flex;align-items:center;gap:14px;
+    padding:16px 18px;margin-bottom:16px;
+    background:var(--glass);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(8px);
+  }
+  .brand{
+    width:40px;height:40px;flex:0 0 40px;border-radius:12px;
+    background:radial-gradient(120% 120% at 30% 20%, #8f5f85 0%, var(--purple) 55%, var(--purple-dark) 100%);
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 4px 10px rgba(113,75,103,.28);
+  }
+  .topbar h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.1px}
+  .topbar .sub{font-size:12px;color:var(--muted);margin-top:1px}
+  .topbar .spacer{flex:1}
+  .asof{
+    font-size:12px;color:var(--ink2);
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;white-space:nowrap;
+  }
+  .asof b{color:var(--purple-dark)}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px;
+  }
+  .seg{
+    display:inline-flex;background:#fff;border:1px solid var(--line);
+    border-radius:10px;padding:3px;box-shadow:var(--shadow-sm);
+  }
+  .seg button{
+    border:0;background:transparent;font-family:inherit;font-size:13px;color:var(--ink2);
+    padding:7px 14px;border-radius:8px;cursor:pointer;transition:.15s;
+  }
+  .seg button:hover{color:var(--purple)}
+  .seg button.on{
+    background:var(--purple-tint2);color:var(--purple-dark);font-weight:700;
+    box-shadow:inset 0 0 0 1px rgba(113,75,103,.18);
+  }
+  .search{
+    flex:1;min-width:220px;display:flex;align-items:center;gap:8px;
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:0 12px;height:40px;box-shadow:var(--shadow-sm);
+  }
+  .search svg{flex:0 0 16px}
+  .search input{
+    border:0;outline:0;background:transparent;font-family:inherit;font-size:13.5px;
+    color:var(--ink);width:100%;height:100%;
+  }
+  .search input::placeholder{color:#b3b3bd}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:8px 13px;font-size:12.5px;color:var(--ink2);cursor:pointer;box-shadow:var(--shadow-sm);
+    white-space:nowrap;
+  }
+  .pill:hover{border-color:#d9cfe0;color:var(--purple)}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--purple)}
+
+  /* ---------- KPIs ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+  .kpi{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:15px 16px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+  }
+  .kpi::after{
+    content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,var(--purple),#a9839f);
+  }
+  .kpi .k-label{font-size:12px;color:var(--muted);margin-bottom:7px}
+  .kpi .k-value{font-size:23px;font-weight:700;color:var(--purple-dark);letter-spacing:.2px}
+  .kpi .k-value small{font-size:13px;font-weight:400;color:var(--muted);margin-left:4px}
+  .kpi .k-foot{font-size:11.5px;color:var(--muted);margin-top:6px}
+
+  /* ---------- Panel / Table ---------- */
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  table{width:100%;border-collapse:collapse}
+  thead th{
+    position:sticky;top:0;z-index:3;
+    background:#fbfbfd;
+    font-size:11.5px;font-weight:700;color:var(--muted);text-transform:none;
+    text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);
+    letter-spacing:.2px;white-space:nowrap;
+  }
+  th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+
+  /* vendor group header row */
+  tr.grp > td{
+    background:var(--purple-tint);
+    border-top:1px solid var(--purple-tint2);
+    border-bottom:1px solid var(--purple-tint2);
+    padding:11px 14px;
+  }
+  .grp-inner{display:flex;align-items:center;gap:12px}
+  .vav{
+    width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:grid;place-items:center;
+    background:#fff;border:1px solid var(--purple-tint2);color:var(--purple);
+    font-weight:700;font-size:13px;
+  }
+  .vmeta{display:flex;flex-direction:column;min-width:0}
+  .vmeta .vn{font-weight:700;color:var(--purple-dark);font-size:13.5px}
+  .vmeta .vt{font-size:11.5px;color:var(--muted)}
+  .grp-inner .gspacer{flex:1}
+  .gtag{
+    font-size:11.5px;color:var(--ink2);background:#fff;border:1px solid var(--purple-tint2);
+    border-radius:999px;padding:4px 10px;white-space:nowrap;
+  }
+  .gtag b{color:var(--purple-dark)}
+  .gval{font-size:14px;font-weight:700;color:var(--purple-dark);min-width:118px;text-align:right}
+
+  /* product rows */
+  tr.row{transition:background .12s}
+  tr.row:hover{background:#faf9fc}
+  tr.row.sel{background:#f6f2f8;box-shadow:inset 3px 0 0 var(--purple)}
+  td{border-bottom:1px solid var(--line-soft);padding:11px 14px;vertical-align:middle;font-size:13.5px}
+  td.name{font-weight:600;color:var(--ink)}
+  td.name .uom{font-weight:400;color:var(--muted);font-size:12px}
+  .prchips{display:flex;flex-wrap:wrap;gap:5px}
+  .prchip{
+    font-size:11px;color:var(--blue);background:#f0f5fe;border:1px solid #dbe7fb;
+    border-radius:6px;padding:2px 7px;white-space:nowrap;
+  }
+  .dept{font-size:11.5px;color:var(--muted)}
+  .qty b{font-size:14.5px;color:var(--ink)}
+  .disc{color:var(--green);font-weight:700}
+  .disc.zero{color:#c0c0ca;font-weight:400}
+  .money{font-weight:700;color:var(--ink)}
+  .check{
+    width:17px;height:17px;border:1.5px solid #c9c9d4;border-radius:5px;display:inline-block;
+    position:relative;cursor:pointer;background:#fff;transition:.12s;vertical-align:middle;
+  }
+  .check:hover{border-color:var(--purple)}
+  .check.on{background:var(--purple);border-color:var(--purple)}
+  .check.on::after{
+    content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(43deg);
+  }
+  .leverage{
+    font-size:11px;color:var(--amber);background:#fff8ec;border:1px solid #f3e2c4;
+    border-radius:6px;padding:2px 7px;white-space:nowrap;
+  }
+  .tablescroll{max-height:none}
+
+  /* ---------- Pivot view ---------- */
+  .pivot{padding:18px 20px 24px}
+  .pivot .ptitle{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .barrow{display:grid;grid-template-columns:240px 1fr 130px;align-items:center;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line-soft)}
+  .barrow .bname{font-weight:600;font-size:13px;color:var(--ink2)}
+  .barrow .bname .bsub{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+  .bartrack{height:22px;background:#f2f2f6;border-radius:6px;overflow:hidden;position:relative}
+  .barfill{
+    height:100%;border-radius:6px;
+    background:linear-gradient(90deg,#8f5f85,var(--purple));
+    transition:width .5s ease;
+  }
+  .barfill.soft{background:linear-gradient(90deg,#c3a9bd,#a9839f)}
+  .barrow .bval{text-align:right;font-weight:700;color:var(--purple-dark);font-variant-numeric:tabular-nums}
+  .legend{display:flex;gap:18px;font-size:11.5px;color:var(--muted);margin-bottom:16px;flex-wrap:wrap}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .swatch{width:12px;height:12px;border-radius:3px;background:linear-gradient(90deg,#8f5f85,var(--purple))}
+  .swatch.soft{background:linear-gradient(90deg,#c3a9bd,#a9839f)}
+
+  /* ---------- Sticky footer action bar ---------- */
+  .footbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:var(--glass);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    box-shadow:0 -6px 20px rgba(35,25,45,.07);
+  }
+  .footbar .inner{
+    max-width:1180px;margin:0 auto;padding:12px 20px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .footbar .selinfo{font-size:13px;color:var(--ink2)}
+  .footbar .selinfo b{color:var(--purple-dark)}
+  .footbar .fspacer{flex:1}
+  .btn{
+    font-family:inherit;font-size:13.5px;border-radius:10px;cursor:pointer;
+    padding:11px 20px;border:1px solid transparent;transition:.15s;font-weight:600;
+  }
+  .btn.primary{
+    background:linear-gradient(180deg,#815a77,var(--purple));color:#fff;
+    box-shadow:0 4px 12px rgba(113,75,103,.32);
+  }
+  .btn.primary:hover{filter:brightness(1.05)}
+  .btn.primary:disabled{background:#d8d2dc;color:#fff;box-shadow:none;cursor:not-allowed}
+  .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink2)}
+  .btn.ghost:hover{border-color:#d9cfe0;color:var(--purple)}
+
+  .hint{
+    display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);
+    margin:0 0 14px 2px;
+  }
+  .hint .badge{
+    background:var(--purple-tint2);color:var(--purple-dark);border-radius:6px;
+    padding:2px 8px;font-weight:700;font-size:11px;
+  }
+  .hidden{display:none !important}
+
+  @media (max-width:820px){
+    .kpis{grid-template-columns:1fr}
+    .barrow{grid-template-columns:150px 1fr 90px}
+    thead th:nth-child(3),td.col-pr{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Top bar ===== -->
+  <div class="topbar">
+    <div class="brand">A</div>
+    <div>
+      <h1>ศูนย์รวมความต้องการซื้อ</h1>
+      <div class="sub">Purchase Demand Consolidation · รวมใบขอซื้อที่อนุมัติแล้ว (ยังไม่สั่ง) เพื่อเจรจาต่อรองราคา</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="asof">ข้อมูล ณ วันที่ <b>22/12/2026</b></div>
+  </div>
+
+  <!-- ===== Toolbar ===== -->
+  <div class="toolbar">
+    <div class="seg" id="segView">
+      <button class="on" data-view="list">ตาราง (List)</button>
+      <button data-view="pivot">สรุปผู้ขาย (Pivot)</button>
+    </div>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a9aa6" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="text" placeholder="ค้นหา สินค้า / ผู้ขาย / เลขที่ใบขอซื้อ…" />
+    </div>
+    <div class="pill" id="deptFilter"><span class="dot"></span> ทุกแผนก</div>
+    <div class="pill">งบปี 2570</div>
+  </div>
+
+  <!-- ===== KPIs ===== -->
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k-label">มูลค่าความต้องการที่ยังไม่สั่ง (รวมทุกผู้ขาย)</div>
+      <div class="k-value" id="kpiTotal">—</div>
+      <div class="k-foot">ใช้เป็นตัวเลขตั้งต้นในการเจรจาต่อรอง</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">ผู้ขายที่รอรวมซื้อ</div>
+      <div class="k-value" id="kpiVendors">— <small>ราย</small></div>
+      <div class="k-foot">จำนวนผู้ขายที่มีความต้องการค้างอยู่</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">รายการสินค้าที่พร้อมรวม</div>
+      <div class="k-value" id="kpiLines">— <small>รายการ</small></div>
+      <div class="k-foot">รวมจากใบขอซื้อที่ได้รับอนุมัติแล้ว</div>
+    </div>
+  </div>
+
+  <div class="hint"><span class="badge">ชั้นที่ 1</span> มุมมองรวมเพื่อเจรจา — ผู้ขอซื้อไม่ต้องทำงานเพิ่ม · ผู้จัดซื้อเห็นยอดรวมต่อผู้ขายในหน้าเดียว</div>
+
+  <!-- ===== List view ===== -->
+  <div class="panel" id="viewList">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:42px"></th>
+          <th>สินค้า / รายการ</th>
+          <th class="col-pr">ใบขอซื้อ</th>
+          <th class="num">จำนวนรวม</th>
+          <th style="width:70px">หน่วย</th>
+          <th class="num">ราคา/หน่วย</th>
+          <th class="num">ส่วนลด</th>
+          <th class="num">มูลค่ารวมประมาณ</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- ===== Pivot view ===== -->
+  <div class="panel hidden" id="viewPivot">
+    <div class="pivot">
+      <div class="ptitle">มูลค่าความต้องการรวม แยกตามผู้ขาย — ใช้เปรียบเทียบอำนาจต่อรอง</div>
+      <div class="legend">
+        <span><i class="swatch"></i> รอบรวมซื้อนี้ (รวมทุกแผนก)</span>
+        <span><i class="swatch soft"></i> ยอดซื้อปกติต่อครั้ง (อ้างอิง)</span>
+      </div>
+      <div id="pivotBody"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== Sticky footer ===== -->
+<div class="footbar">
+  <div class="inner">
+    <div class="selinfo">เลือกแล้ว <b id="selCount">0</b> รายการ · มูลค่า <b id="selValue">฿0</b></div>
+    <div class="fspacer"></div>
+    <button class="btn ghost" id="btnAll">เลือกทั้งหมด</button>
+    <button class="btn primary" id="btnRFQ" disabled>สร้างใบขอราคา (RFQ)</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   Mock data — ตัวเลขสมมติเพื่อสาธิตหน้าจอ (ไม่ใช่ข้อมูลจริง)
+   ========================================================= */
+const VENDORS = [
+  { id:'v1', name:'บริษัท สยามอะไหล่ จำกัด',     terms:'เครดิต 30 วัน',           normal:96000  },
+  { id:'v2', name:'หจก. พูลทรัพย์ยางยนต์',        terms:'เครดิต 45 วัน',           normal:82000  },
+  { id:'v3', name:'บริษัท พีเอสเอ็น เบรก จำกัด',   terms:'เงินสด / ส่วนลดเงินสด 2%', normal:61000  },
+  { id:'v4', name:'บริษัท เชลล์ ลูบริแคนท์ส (ไทย) จำกัด', terms:'เครดิต 30 วัน',   normal:43000  }
+];
+
+/* ใบขอซื้อที่อนุมัติแล้ว (ยังไม่สั่ง) — 1 บรรทัด = 1 บรรทัดของ PR */
+const PR_LINES = [
+  { vendor:'v1', product:'น้ำมันเครื่องสังเคราะห์ 5W-30', uom:'ลิตร', pr:'PR2026-0412', dept:'ฝ่ายซ่อมบำรุง', qty:120, price:320, disc:0 },
+  { vendor:'v1', product:'น้ำมันเครื่องสังเคราะห์ 5W-30', uom:'ลิตร', pr:'PR2026-0431', dept:'ศูนย์บริการ',   qty:80,  price:320, disc:5 },
+  { vendor:'v1', product:'ไส้กรองอากาศ',                 uom:'ชิ้น', pr:'PR2026-0412', dept:'ฝ่ายซ่อมบำรุง', qty:40,  price:250, disc:0 },
+  { vendor:'v1', product:'ไส้กรองอากาศ',                 uom:'ชิ้น', pr:'PR2026-0438', dept:'จัดซื้อกลาง',   qty:25,  price:245, disc:0 },
+  { vendor:'v1', product:'น้ำยาหล่อเย็น (แกลลอน)',        uom:'แกลลอน', pr:'PR2026-0431', dept:'ศูนย์บริการ', qty:30, price:180, disc:0 },
+
+  { vendor:'v2', product:'ยางรถยนต์ 265/65 R17',         uom:'เส้น', pr:'PR2026-0420', dept:'ฝ่ายขนส่ง',    qty:16, price:4850, disc:0 },
+  { vendor:'v2', product:'ยางรถยนต์ 265/65 R17',         uom:'เส้น', pr:'PR2026-0445', dept:'ฝ่ายขนส่ง',    qty:8,  price:4800, disc:0 },
+  { vendor:'v2', product:'แบตเตอรี่ 100Ah',              uom:'ลูก',  pr:'PR2026-0420', dept:'ฝ่ายขนส่ง',    qty:10, price:2950, disc:0 },
+
+  { vendor:'v3', product:'ผ้าเบรกหน้า',                  uom:'ชุด',  pr:'PR2026-0425', dept:'ศูนย์บริการ',   qty:50, price:890,  disc:3 },
+  { vendor:'v3', product:'ผ้าเบรกหน้า',                  uom:'ชุด',  pr:'PR2026-0451', dept:'ศูนย์บริการ',   qty:20, price:880,  disc:0 },
+  { vendor:'v3', product:'จานเบรก',                      uom:'ใบ',   pr:'PR2026-0425', dept:'ศูนย์บริการ',   qty:24, price:1450, disc:0 },
+
+  { vendor:'v4', product:'จาระบีอเนกประสงค์',             uom:'กระปุก', pr:'PR2026-0455', dept:'ฝ่ายซ่อมบำรุง', qty:60, price:210, disc:0 }
+];
+
+/* =========================================================
+   Aggregate: group by vendor -> product (รวม PR ที่เป็นสินค้าเดียวกัน)
+   ========================================================= */
+let activeDept = 'ทุกแผนก';
+
+function getActiveLines(){
+  return PR_LINES.filter(l => activeDept === 'ทุกแผนก' || l.dept === activeDept);
+}
+
+function buildGroups(lines){
+  const map = new Map();              // key = vendor|product
+  lines.forEach(l=>{
+    const key = l.vendor + '||' + l.product + '||' + l.uom;
+    if(!map.has(key)) map.set(key, { vendor:l.vendor, product:l.product, uom:l.uom, qty:0, value:0, prs:[], depts:new Set(), disc:0 });
+    const g = map.get(key);
+    g.qty += l.qty;
+    const lineValue = l.qty * l.price * (1 - l.disc/100);
+    g.value += lineValue;
+    g.prs.push(l.pr);
+    g.depts.add(l.dept);
+    if(l.disc > g.disc) g.disc = l.disc;
+  });
+  const byVendor = new Map();
+  VENDORS.forEach(v=> byVendor.set(v.id, { vendor:v, rows:[] }));
+  for(const g of map.values()){
+    g.price_avg = g.value / g.qty;    // ราคาเฉลี่ยถ่วงน้ำหนักหลังหักส่วนลด
+    byVendor.get(g.vendor).rows.push(g);
+  }
+  return byVendor;
+}
+
+const baht = n => '฿' + n.toLocaleString('en-US',{maximumFractionDigits:0});
+
+const selected = new Set();   // key = vendor|product|uom
+
+/* ---------- Render list ---------- */
+function renderList(){
+  const GRP = buildGroups(getActiveLines());
+  const q = (document.getElementById('q').value || '').trim().toLowerCase();
+  const tb = document.getElementById('tbody');
+  tb.innerHTML = '';
+  let lineCount = 0, totalValue = 0, vendorCount = 0;
+
+  VENDORS.forEach(v=>{
+    const grp = GRP.get(v.id);
+    let rows = grp.rows;
+
+    // filter by search
+    if(q){
+      rows = rows.filter(r =>
+        r.product.toLowerCase().includes(q) ||
+        v.name.toLowerCase().includes(q) ||
+        r.prs.join(' ').toLowerCase().includes(q)
+      );
+    }
+    if(!rows.length) return;
+
+    vendorCount++;
+    const vValue = rows.reduce((s,r)=> s + r.value, 0);
+    const vPRs = new Set(rows.flatMap(r=>r.prs)).size;
+    const vItems = rows.length;
+    totalValue += vValue;
+    lineCount += vItems;
+
+    // vendor group header
+    const trh = document.createElement('tr');
+    trh.className = 'grp';
+    trh.innerHTML = `<td colspan="8">
+      <div class="grp-inner">
+        <div class="vav">${v.name.replace(/^(บริษัท|หจก\.)\s*/,'').charAt(0)}</div>
+        <div class="vmeta">
+          <span class="vn">${v.name}</span>
+          <span class="vt">${v.terms}</span>
+        </div>
+        <div class="gspacer"></div>
+        <span class="gtag">${vItems} รายการ · ${vPRs} ใบขอซื้อ</span>
+        <span class="gval">${baht(vValue)}</span>
+      </div>
+    </td>`;
+    tb.appendChild(trh);
+
+    // product rows
+    rows.forEach(r=>{
+      const key = r.vendor+'|'+r.product+'|'+r.uom;
+      const isSel = selected.has(key);
+      const uplift = vValue > v.normal ? Math.round((vValue/v.normal - 1)*100) : 0;
+      const tr = document.createElement('tr');
+      tr.className = 'row' + (isSel ? ' sel' : '');
+      tr.innerHTML = `
+        <td><span class="check ${isSel?'on':''}" data-key="${key}"></span></td>
+        <td class="name">${r.product} <span class="uom">· ${[...r.depts].join(', ')}</span>
+            ${uplift>=25 ? `<span class="leverage">ยอดรวมผู้ขายนี้ +${uplift}% จากปกติ</span>`:''}
+        </td>
+        <td class="col-pr"><div class="prchips">${[...new Set(r.prs)].map(p=>`<span class="prchip">${p}</span>`).join('')}</div></td>
+        <td class="num qty"><b>${r.qty.toLocaleString('en-US')}</b></td>
+        <td>${r.uom}</td>
+        <td class="num">${baht(r.price_avg)}</td>
+        <td class="num"><span class="disc ${r.disc?'':'zero'}">${r.disc?r.disc+'%':'—'}</span></td>
+        <td class="num money">${baht(r.value)}</td>`;
+      tb.appendChild(tr);
+    });
+  });
+
+  // KPIs
+  document.getElementById('kpiTotal').textContent = baht(totalValue);
+  document.getElementById('kpiVendors').innerHTML = vendorCount + ' <small>ราย</small>';
+  document.getElementById('kpiLines').innerHTML = lineCount + ' <small>รายการ</small>';
+
+  updateFooter();
+}
+
+/* ---------- Render pivot ---------- */
+function renderPivot(){
+  const GRP = buildGroups(getActiveLines());
+  const body = document.getElementById('pivotBody');
+  body.innerHTML = '';
+  const q = (document.getElementById('q').value || '').trim().toLowerCase();
+  let max = 1;
+  const data = VENDORS.map(v=>{
+    let rows = GRP.get(v.id).rows;
+    if(q) rows = rows.filter(r=> r.product.toLowerCase().includes(q) || v.name.toLowerCase().includes(q));
+    const val = rows.reduce((s,r)=> s + r.value, 0);
+    max = Math.max(max, val, v.normal);
+    return { v, val, items: rows.length };
+  }).filter(d=> d.val>0);
+
+  data.forEach(d=>{
+    const pct = Math.round(d.val/max*100);
+    const pctNormal = Math.round(d.v.normal/max*100);
+    const uplift = d.val > d.v.normal ? Math.round((d.val/d.v.normal - 1)*100) : 0;
+    const el = document.createElement('div');
+    el.className = 'barrow';
+    el.innerHTML = `
+      <div class="bname">${d.v.name}
+        <span class="bsub">${d.items} รายการ${uplift?` · <b style="color:#b26a00">+${uplift}%</b> เทียบยอดปกติ`:''}</span>
+      </div>
+      <div>
+        <div class="bartrack"><div class="barfill" style="width:${pct}%"></div></div>
+        <div class="bartrack" style="height:7px;margin-top:5px;background:transparent">
+          <div class="barfill soft" style="width:${pctNormal}%;height:7px"></div>
+        </div>
+      </div>
+      <div class="bval">${baht(d.val)}</div>`;
+    body.appendChild(el);
+  });
+}
+
+/* ---------- Footer ---------- */
+function updateFooter(){
+  let val = 0, cnt = 0;
+  buildGroups(getActiveLines()).forEach(grp=> grp.rows.forEach(r=>{
+    const key = r.vendor+'|'+r.product+'|'+r.uom;
+    if(selected.has(key)){ val += r.value; cnt++; }
+  }));
+  document.getElementById('selCount').textContent = cnt;
+  document.getElementById('selValue').textContent = baht(val);
+  document.getElementById('btnRFQ').disabled = cnt === 0;
+  const vendors = new Set([...selected].map(k=>k.split('|')[0]));
+  document.getElementById('btnRFQ').textContent = vendors.size>1 ? `สร้างใบขอราคา (${vendors.size} ผู้ขาย)` : 'สร้างใบขอราคา (RFQ)';
+}
+
+/* ---------- Events ---------- */
+document.getElementById('tbody').addEventListener('click', e=>{
+  const c = e.target.closest('.check');
+  if(!c) return;
+  const key = c.dataset.key;
+  if(selected.has(key)) selected.delete(key); else selected.add(key);
+  renderList();
+});
+
+document.getElementById('q').addEventListener('input', ()=>{ renderList(); renderPivot(); });
+
+document.querySelectorAll('#segView button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('#segView button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    const isList = b.dataset.view === 'list';
+    document.getElementById('viewList').classList.toggle('hidden', !isList);
+    document.getElementById('viewPivot').classList.toggle('hidden', isList);
+  });
+});
+
+document.getElementById('btnAll').addEventListener('click', ()=>{
+  const all = [];
+  buildGroups(getActiveLines()).forEach(grp=> grp.rows.forEach(r=> all.push(r.vendor+'|'+r.product+'|'+r.uom)));
+  const everySelected = all.length && all.every(k=> selected.has(k));
+  selected.clear();
+  if(!everySelected) all.forEach(k=> selected.add(k));
+  renderList();
+});
+
+document.getElementById('deptFilter').addEventListener('click', function(){
+  const opts = ['ทุกแผนก','ฝ่ายซ่อมบำรุง','ศูนย์บริการ','ฝ่ายขนส่ง','จัดซื้อกลาง'];
+  const i = opts.indexOf(activeDept);
+  activeDept = opts[(i+1)%opts.length];
+  this.innerHTML = `<span class="dot"></span> ${activeDept}`;
+  selected.clear();
+  renderList(); renderPivot();
+});
+
+document.getElementById('btnRFQ').addEventListener('click', ()=>{
+  const vendors = new Set([...selected].map(k=>k.split('|')[0]));
+  alert('เฟสถัดไป (ชั้นที่ 2): ระบบจะแยกสร้าง RFQ อัตโนมัติ ' + vendors.size + ' ฉบับ\n(1 ฉบับต่อ 1 ผู้ขาย)');
+});
+
+/* init */
+renderList();
+renderPivot();
+</script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AutoInfo · แนวทางปันส่วนส่วนลดเอกสารต้นทาง (Mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --maroon:#9E2424;
+    --maroon-2:#c33a3a;
+    --ink:#1d1f24;
+    --ink-2:#4b4f58;
+    --ink-3:#8a8f99;
+    --line:rgba(120,120,140,.16);
+    --glass:rgba(255,255,255,.62);
+    --glass-strong:rgba(255,255,255,.82);
+    --ok:#0f8a5f;
+    --warn:#b7791f;
+    --shadow:0 10px 30px rgba(35,20,60,.10), 0 2px 8px rgba(35,20,60,.06);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Sarabun','Noto Sans Thai',Tahoma,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 600px at 8% -8%, #ffe9e6 0%, rgba(255,233,230,0) 60%),
+      radial-gradient(900px 500px at 100% 0%, #e9f0ff 0%, rgba(233,240,255,0) 55%),
+      radial-gradient(900px 700px at 80% 100%, #eafaf3 0%, rgba(234,250,243,0) 60%),
+      linear-gradient(180deg,#f7f8fb 0%,#eef0f6 100%);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    border-radius:26px;padding:34px 34px 30px;
+    background:linear-gradient(135deg, rgba(158,36,36,.96), rgba(120,24,60,.94) 55%, rgba(66,26,86,.94));
+    color:#fff;box-shadow:0 22px 50px rgba(110,30,60,.28);
+  }
+  .hero:after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(520px 220px at 88% 10%, rgba(255,255,255,.30), rgba(255,255,255,0) 60%);
+    pointer-events:none;
+  }
+  .hero .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;font-weight:600}
+  .hero h1{margin:8px 0 6px;font-size:30px;font-weight:700;letter-spacing:-.01em}
+  .hero p{margin:0;max-width:760px;opacity:.94;font-size:15.5px}
+  .hero .chips{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+    backdrop-filter:blur(6px);
+  }
+
+  h2.sec{
+    font-size:19px;font-weight:700;margin:42px 0 8px;
+    display:flex;align-items:center;gap:10px;
+  }
+  h2.sec .n{
+    display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;
+    background:linear-gradient(135deg,var(--maroon),var(--maroon-2));color:#fff;font-size:14px;
+    box-shadow:0 6px 14px rgba(158,36,36,.35)
+  }
+  .sec-sub{color:var(--ink-3);font-size:14px;margin:0 0 16px}
+
+  .glass{
+    background:var(--glass);border:1px solid rgba(255,255,255,.65);
+    backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+  }
+
+  /* ---------- Problem cards ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .pcard{padding:18px 18px 16px}
+  .pcard .ic{
+    width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;
+    background:linear-gradient(135deg,#ffe7e5,#ffd9d7);color:var(--maroon);margin-bottom:10px;
+    border:1px solid rgba(158,36,36,.14)
+  }
+  .pcard h3{margin:0 0 5px;font-size:15px}
+  .pcard p{margin:0;font-size:13.5px;color:var(--ink-2)}
+
+  /* ---------- Principle strip ---------- */
+  .principles{display:flex;flex-wrap:wrap;gap:10px}
+  .pr{
+    flex:1 1 210px;padding:14px 16px;border-radius:14px;
+    background:var(--glass-strong);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow)
+  }
+  .pr b{display:block;font-size:14px;margin-bottom:3px}
+  .pr span{font-size:12.8px;color:var(--ink-3)}
+  .pr .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--maroon);margin-right:8px;vertical-align:middle}
+
+  /* ---------- Screen frame ---------- */
+  .screen{margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid rgba(120,120,140,.18);background:#fff;box-shadow:var(--shadow)}
+  .sbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(180deg,#f6f6f9,#eceef3);border-bottom:1px solid var(--line)}
+  .sbar .lights{display:flex;gap:6px}
+  .sbar .lights i{width:11px;height:11px;border-radius:50%;display:block}
+  .sbar .lights i:nth-child(1){background:#ff5f57}
+  .sbar .lights i:nth-child(2){background:#febc2e}
+  .sbar .lights i:nth-child(3){background:#28c840}
+  .sbar .title{font-size:13px;color:var(--ink-2);font-weight:600}
+  .sbar .tag{margin-left:auto;font-size:11.5px;color:#fff;background:linear-gradient(135deg,var(--maroon),var(--maroon-2));padding:3px 10px;border-radius:999px;font-weight:600}
+
+  .odo{padding:0}
+  .topbar{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);background:#fff}
+  .topbar .crumb{font-size:12.6px;color:var(--ink-3)}
+  .topbar .crumb b{color:var(--ink);font-weight:600}
+  .topbar .status{margin-left:auto;display:flex;gap:6px}
+  .st{font-size:12px;font-weight:600;padding:3px 12px;border-radius:999px;background:#eef0f4;color:var(--ink-3)}
+  .st.on{background:linear-gradient(135deg,var(--maroon),var(--maroon-2));color:#fff}
+
+  .sheet{padding:18px 20px 22px}
+  .frow{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;align-items:center;padding:6px 0}
+  .frow label{font-size:13px;color:var(--ink-3);text-align:right}
+  .fval{font-size:13.6px;font-weight:500}
+  .fval .pill{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:12.6px}
+
+  /* ---------- Allocation panel ---------- */
+  .alloc{
+    margin-top:14px;border-radius:16px;padding:16px 18px;
+    background:linear-gradient(135deg, rgba(158,36,36,.06), rgba(80,40,140,.05));
+    border:1px solid rgba(158,36,36,.20);
+  }
+  .alloc .hd{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+  .alloc .hd .ii{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--maroon),var(--maroon-2));color:#fff;font-size:15px}
+  .alloc .hd h4{margin:0;font-size:15px}
+  .alloc .hd .src{margin-left:auto;font-size:12.4px;color:var(--maroon);font-weight:600;background:rgba(158,36,36,.08);padding:3px 10px;border-radius:999px}
+  .alloc .cells{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .cell{background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.8);border-radius:12px;padding:11px 13px;box-shadow:0 2px 8px rgba(35,20,60,.05)}
+  .cell .k{font-size:12px;color:var(--ink-3)}
+  .cell .v{font-size:17px;font-weight:700;margin-top:2px}
+  .cell .v small{font-size:12px;font-weight:500;color:var(--ink-3)}
+  .cell.hl{background:linear-gradient(135deg,rgba(15,138,95,.10),rgba(15,138,95,.04));border-color:rgba(15,138,95,.25)}
+  .cell.editable .v{color:var(--maroon)}
+  .inp{
+    display:inline-flex;align-items:center;gap:6px;border:1.5px dashed rgba(158,36,36,.5);
+    border-radius:9px;padding:2px 10px;background:#fff;margin-top:2px
+  }
+  .inp b{font-size:17px}
+  .inp .pen{font-size:11px;color:var(--maroon);font-weight:600}
+  .bar{margin-top:12px;height:9px;border-radius:999px;background:#eceef3;overflow:hidden;display:flex}
+  .bar i{display:block;height:100%}
+  .bar .b1{background:linear-gradient(90deg,var(--maroon),var(--maroon-2));width:40%}
+  .bar .b2{background:linear-gradient(90deg,#9b7bd6,#7b5bd6);width:35%}
+  .bar .b3{background:linear-gradient(90deg,#8fd6bd,#6cc3a3);width:25%}
+  .barlegend{display:flex;gap:16px;margin-top:8px;font-size:12.2px;color:var(--ink-2);flex-wrap:wrap}
+  .barlegend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+  /* ---------- Table ---------- */
+  table.t{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+  table.t th{text-align:left;font-weight:600;color:var(--ink-3);font-size:12.2px;padding:9px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+  table.t td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.t td.num,table.t th.num{text-align:right;font-variant-numeric:tabular-nums}
+  table.t tr:last-child td{border-bottom:none}
+  table.t .prod{font-weight:600}
+  table.t .desc{font-size:11.8px;color:var(--ink-3)}
+  .badge{font-size:11.4px;font-weight:600;padding:2px 9px;border-radius:999px;display:inline-block}
+  .badge.b-doc{background:rgba(158,36,36,.10);color:var(--maroon)}
+  .badge.b-line{background:rgba(90,90,120,.10);color:#5a5a78}
+  .badge.b-net{background:rgba(15,138,95,.12);color:var(--ok)}
+  .tfoot td{font-weight:700;background:#fafbfd}
+  .tfoot .lbl{text-align:right;color:var(--ink-2);font-weight:600}
+
+  /* ---------- Ledger ---------- */
+  .ledger{margin-top:6px}
+  .ledger .tie{
+    display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 16px;border-radius:12px;
+    background:linear-gradient(135deg,rgba(15,138,95,.12),rgba(15,138,95,.04));border:1px solid rgba(15,138,95,.28);color:#0b6b4a;font-weight:600;font-size:13.4px
+  }
+  .ledger .tie .ck{width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:13px}
+  .rem{color:var(--ok);font-weight:700}
+  .rem.zero{color:var(--ink-3)}
+
+  /* ---------- Pointer ---------- */
+  .pointer{position:relative}
+  .pn{
+    position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;
+    background:linear-gradient(135deg,#ffd86b,#f5a623);color:#3a2a00;font-weight:800;font-size:13px;
+    display:grid;place-items:center;box-shadow:0 4px 12px rgba(245,166,35,.5);border:2px solid #fff;z-index:5
+  }
+
+  /* ---------- Options compare ---------- */
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .opt{padding:0;overflow:hidden}
+  .opt .hd{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .opt .hd h4{margin:0;font-size:15px}
+  .opt .hd .badge{margin-left:auto}
+  .opt .bd{padding:16px}
+  .opt .bd p{margin:0 0 10px;font-size:13.4px;color:var(--ink-2)}
+  .opt ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--ink-2)}
+  .opt ul li{margin:4px 0}
+  .rec{border:1.6px solid rgba(158,36,36,.4)}
+  .mini-field{
+    margin-top:6px;border:1.5px solid rgba(158,36,36,.35);border-radius:11px;padding:10px 12px;background:#fff;
+    display:flex;align-items:center;gap:10px
+  }
+  .mini-field .lbl{font-size:12.4px;color:var(--ink-3)}
+  .mini-field .amt{margin-left:auto;font-weight:700;font-size:16px;color:var(--maroon)}
+
+  .note{
+    margin-top:14px;padding:13px 16px;border-radius:12px;font-size:13px;color:var(--ink-2);
+    background:rgba(183,121,31,.08);border:1px solid rgba(183,121,31,.25)
+  }
+  .note b{color:var(--warn)}
+  .formula{
+    margin-top:14px;padding:15px 18px;border-radius:14px;font-size:13.6px;
+    background:#20122b;color:#f4ecff;font-family:'SFMono-Regular',Consolas,monospace;overflow:auto
+  }
+  .formula .c{color:#c8a6ff}
+  .formula .g{color:#92e6c1}
+  .lead{font-size:13.6px;color:var(--ink-2);margin:0 0 14px}
+
+  .foot{margin-top:44px;text-align:center;color:var(--ink-3);font-size:12.6px}
+
+  @media (max-width:900px){
+    .grid3,.opts{grid-template-columns:1fr}
+    .alloc .cells{grid-template-columns:1fr 1fr}
+    .frow{grid-template-columns:110px 1fr}
+    .hero h1{font-size:23px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="kicker">AutoInfo · Odoo 19 CE · แนวทางที่เสนอ</div>
+    <h1>ปันส่วน "ส่วนลดเอกสารต้นทาง" ให้ถูกต้อง เมื่อเปิดบิลไม่ครบ และแยกหลายบิล</h1>
+    <p>เอกสารต้นทาง (ใบสั่งซื้อ / ใบรับของ) มีส่วนลดทั้งแบบรายบรรทัดและแบบเหมาท้ายเอกสาร
+       แต่พนักงานเปิดบิลไม่ครบทุกราย และแยกเป็นหลายใบในเวลาต่างกัน — แนวทางนี้ออกแบบให้ยอดส่วนลด
+       ถูกปันอย่างเที่ยงธรรม ตรวจสอบย้อนกลับได้ และรวมได้เต็ม 0.00 พอดีในบิลใบสุดท้าย</p>
+    <div class="chips">
+      <span class="chip">AP ใบแจ้งหนี้ผู้ขาย</span>
+      <span class="chip">AR ใบแจ้งหนี้ขาย</span>
+      <span class="chip">ปันตามสัดส่วน</span>
+      <span class="chip">บัญชีปรับแก้ได้</span>
+      <span class="chip">ฐาน VAT ถูกต้อง</span>
+    </div>
+  </div>
+
+  <!-- 1 · ปัญหา -->
+  <h2 class="sec"><span class="n">1</span> ปัญหาที่ต้องแก้</h2>
+  <p class="sec-sub">อ่านจากบริบทจริงของงานบัญชีในปัจจุบัน</p>
+  <div class="grid3">
+    <div class="glass pcard">
+      <div class="ic">◔</div>
+      <h3>เปิดบิลไม่ครบรายการ</h3>
+      <p>เอกสารต้นทางมีหลายรายการ แต่เปิดบิลทีละส่วน — ส่วนลดที่ผูกกับการเปิดครั้งนั้นจึงยังไม่ถูกหัก</p>
+    </div>
+    <div class="glass pcard">
+      <div class="ic">⧉</div>
+      <h3>แยกหลายบิล ต่างวัน/เวลา</h3>
+      <p>บิลถูกเปิดกระจายตามช่วงวันเวลา ไม่มีตัวคุมยอดสะสม ทำให้เสี่ยงหักส่วนลดซ้ำ หรือหักไม่ครบ</p>
+    </div>
+    <div class="glass pcard">
+      <div class="ic">§</div>
+      <h3>ส่วนลดเหมาท้ายบิล</h3>
+      <p>ส่วนลดก้อนเดียวยอดท้ายเอกสาร ไม่ผูกกับบรรทัด — ถ้าปันเองด้วยมือ เสี่ยงคลาดเคลื่อนและไม่เที่ยงธรรม</p>
+    </div>
+  </div>
+
+  <!-- 2 · หลักการ -->
+  <h2 class="sec"><span class="n">2</span> หลักการออกแบบ (หัวใจ)</h2>
+  <p class="sec-sub">ยึด 5 หลักนี้เป็นเส้นตายคุณภาพ</p>
+  <div class="principles">
+    <div class="pr"><b><span class="dot"></span>รากเดียว</b><span>ส่วนลดเหมาถือเป็น "กองกลาง" ผูกกับเอกสารต้นทาง มีเจ้าของเพียงหนึ่งเดียว</span></div>
+    <div class="pr"><b><span class="dot"></span>ปันตามสัดส่วน</b><span>แบ่งตามมูลค่าสุทธิที่เปิดบิลจริงในแต่ละใบ ไม่ใช่แบ่งเท่ากัน</span></div>
+    <div class="pr"><b><span class="dot"></span>บิลปิดยอดดูดเศษ</b><span>บิลใบสุดท้ายรับส่วนต่างปัดเศษ เพื่อให้รวม = ยอดส่วนลดต้นทาง พอดี 0.00</span></div>
+    <div class="pr"><b><span class="dot"></span>แจกแจงลงบรรทัด</b><span>กระจายเป็นส่วนลดรายบรรทัด → ฐาน VAT/WHT ถูกต้องตามกฎหมายไทย</span></div>
+    <div class="pr"><b><span class="dot"></span>ตรวจสอบย้อนกลับได้</b><span>มี Ledger คุมยอด "ปันแล้ว / คงเหลือ" ของทุกบิลที่อ้างเอกสารเดียวกัน</span></div>
+  </div>
+
+  <!-- 3 · จุดจัดเก็บส่วนลด -->
+  <h2 class="sec"><span class="n">3</span> จุดจัดเก็บส่วนลด — 2 แนวทางให้เลือก</h2>
+  <p class="sec-sub">นี่คือประเด็นที่ยังต้องตัดสินใจ (ดู mockup ประกอบ)</p>
+  <div class="opts">
+
+    <div class="glass opt rec">
+      <div class="hd">
+        <h4>แนวทาง C · บนต้นทาง + ปรับแก้ได้ + มียอดคงเหลือกลาง</h4>
+        <span class="badge b-doc">เสนอแนะ</span>
+      </div>
+      <div class="bd">
+        <p>กรอกส่วนลดเหมาครั้งเดียวบนหัวเอกสารต้นทาง ระบบกัน "ยอดคงเหลือ" ไว้ แล้วปันให้แต่ละบิลอัตโนมัติ บัญชีปรับแก้ได้</p>
+        <div class="mini-field">
+          <span class="lbl">ส่วนลดเหมาท้ายเอกสาร (ต้นทาง)</span>
+          <span class="amt">6,000.00</span>
+        </div>
+        <div class="mini-field" style="border-color:rgba(15,138,95,.35)">
+          <span class="lbl">ปันแล้ว 3 บิล / คงเหลือ</span>
+          <span class="amt" style="color:var(--ok)">6,000.00 · 0.00</span>
+        </div>
+        <ul>
+          <li>รากเดียว ตรวจสอบย้อนกลับได้ครบ</li>
+          <li>กันส่วนลดซ้ำ/ตกหล่นข้ามบิลได้จริง</li>
+          <li>รองรับบัญชีปรับแก้ต่อบิล</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="glass opt">
+      <div class="hd">
+        <h4>แนวทาง A · เก็บเฉพาะบนหัวเอกสารต้นทาง</h4>
+        <span class="badge b-line">เรียบง่ายกว่า</span>
+      </div>
+      <div class="bd">
+        <p>กรอกส่วนลดเหมาบนหัวเอกสารต้นทางเท่านั้น บิลปันตามสัดส่วนอัตโนมัติ ไม่เก็บยอดคงเหลือเป็นก้อนกลาง</p>
+        <div class="mini-field">
+          <span class="lbl">ส่วนลดเหมาท้ายเอกสาร (ต้นทาง)</span>
+          <span class="amt">6,000.00</span>
+        </div>
+        <ul>
+          <li>ใช้งานน้อยชิ้น ดูแลง่าย</li>
+          <li>ติดตามยอดคงเหลือได้ยากกว่า</li>
+          <li>ปรับแก้ต่อบิลได้จำกัด</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 4 · Walkthrough -->
+  <h2 class="sec"><span class="n">4</span> จำลองหน้าจอ (Simulated Walkthrough)</h2>
+  <p class="sec-sub">ตัวอย่างจริง — PO/ใบรับของ 3 รายการ มูลค่าสุทธิรวม 100,000 · ส่วนลดเหมา 6,000 · แยกเปิด 3 บิล</p>
+
+  <!-- Screen 1 -->
+  <div class="screen">
+    <div class="sbar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div class="title">หน้าจอ 1 · เอกสารต้นทาง (ใบสั่งซื้อ / ใบรับของ)</div>
+      <div class="tag">ต้นทาง</div>
+    </div>
+    <div class="odo">
+      <div class="topbar">
+        <div class="crumb">การซื้อ › <b>ใบสั่งซื้อ PO00042</b></div>
+        <div class="status"><span class="st">ฉบับร่าง</span><span class="st on">ยืนยันแล้ว</span></div>
+      </div>
+      <div class="sheet">
+        <div class="frow"><label>คู่ค้า</label><div class="fval">บริษัท สยามซัพพลาย จำกัด</div></div>
+        <div class="frow"><label>อ้างอิงใบรับของ</label><div class="fval"><span class="pill">WH/IN/00077</span> &nbsp; <span class="pill">ใบกำกับภาษีผู้ขาย IV-2569/0143</span></div></div>
+
+        <div class="alloc pointer">
+          <span class="pn" style="top:-12px;left:-12px;transform:none">3</span>
+          <div class="hd">
+            <div class="ii">%</div>
+            <h4>ส่วนลดเอกสารต้นทาง (รากเดียว)</h4>
+            <span class="src">ผูกกับ PO00042 + WH/IN/00077</span>
+          </div>
+          <div class="cells">
+            <div class="cell editable">
+              <div class="k">ส่วนลดเหมาท้ายเอกสาร</div>
+              <div class="v"><span class="inp"><b>6,000.00</b><span class="pen">แก้ไข</span></span></div>
+            </div>
+            <div class="cell">
+              <div class="k">เกณฑ์ปันส่วน</div>
+              <div class="v" style="font-size:14px">ตามมูลค่าสุทธิที่เปิดบิล</div>
+            </div>
+            <div class="cell hl">
+              <div class="k">ปันแล้ว</div>
+              <div class="v" style="color:var(--ok)">6,000.00</div>
+            </div>
+            <div class="cell hl">
+              <div class="k">คงเหลือ</div>
+              <div class="v" style="color:var(--ok)">0.00</div>
+            </div>
+          </div>
+          <div class="bar">
+            <i class="b1" title="บิล 1"></i><i class="b2" title="บิล 2"></i><i class="b3" title="บิล 3"></i>
+          </div>
+          <div class="barlegend">
+            <span><i style="background:var(--maroon)"></i>บิลใบที่ 1 · 2,400.00</span>
+            <span><i style="background:#7b5bd6"></i>บิลใบที่ 2 · 2,100.00</span>
+            <span><i style="background:#6cc3a3"></i>บิลใบที่ 3 · 1,500.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 2 -->
+  <div class="screen" style="margin-top:18px">
+    <div class="sbar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div class="title">หน้าจอ 2 · เปิดบิลผู้ขาย (Vendor Bill) ครั้งที่ 1</div>
+      <div class="tag">ปลายทาง</div>
+    </div>
+    <div class="odo">
+      <div class="topbar">
+        <div class="crumb">การบัญชี › <b>ใบแจ้งหนี้ผู้ขาย ใหม่</b></div>
+        <div class="status"><span class="st on">ฉบับร่าง</span><span class="st">ยืนยันแล้ว</span></div>
+      </div>
+      <div class="sheet">
+        <div class="frow"><label>เอกสารต้นทาง</label><div class="fval"><span class="pill">PO00042</span> &nbsp; <span class="pill">WH/IN/00077</span></div></div>
+
+        <div class="alloc pointer">
+          <span class="pn" style="top:-13px;left:-70px;transform:none">4</span>
+          <div class="hd">
+            <div class="ii">⇄</div>
+            <h4>แผงปันส่วนส่วนลด (ดึงจากต้นทางอัตโนมัติ)</h4>
+            <span class="src">เปิดครั้งที่ 1 / 3</span>
+          </div>
+          <div class="cells">
+            <div class="cell">
+              <div class="k">มูลค่าที่เปิดบิลครั้งนี้</div>
+              <div class="v">40,000.00 <small>บาท</small></div>
+            </div>
+            <div class="cell">
+              <div class="k">สัดส่วนจากต้นทาง</div>
+              <div class="v">40.00<small>%</small></div>
+            </div>
+            <div class="cell editable">
+              <div class="k">ส่วนลดที่ปันให้บิลนี้</div>
+              <div class="v"><span class="inp"><b>2,400.00</b><span class="pen">ปรับได้</span></span></div>
+            </div>
+            <div class="cell hl">
+              <div class="k">คงเหลือส่วนลดหลังใบนี้</div>
+              <div class="v" style="color:var(--ok)">3,600.00</div>
+            </div>
+          </div>
+          <div class="note" style="margin-top:12px">
+            <b>หมายเหตุ:</b> ระบบเสนอ <b>2,400.00</b> = 6,000 × (40,000 ÷ 100,000) — บัญชีแก้ได้ แต่เมื่อแก้ ระบบจะคำนวณ "คงเหลือ" ใหม่ทันที
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 3 -->
+  <div class="screen" style="margin-top:18px">
+    <div class="sbar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div class="title">หน้าจอ 3 · รายการบิลหลังแจกแจงส่วนลดลงบรรทัด</div>
+      <div class="tag">ฐาน VAT</div>
+    </div>
+    <div class="odo">
+      <div class="sheet">
+        <table class="t">
+          <thead>
+            <tr>
+              <th>รายการ</th>
+              <th class="num">จำนวน</th>
+              <th class="num">ราคา/หน่วย</th>
+              <th class="num">ส่วนลดรายบรรทัด</th>
+              <th class="num">ส่วนลดเหมา<br>(ปันให้บรรทัด)</th>
+              <th class="num">มูลค่าสุทธิ</th>
+              <th class="num">VAT 7%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="prod">สินค้า A — อะไหล่ชุดปั๊ม</span><div class="desc">มาจาก PO00042 บรรทัดที่ 1</div></td>
+              <td class="num">100</td>
+              <td class="num">400.00</td>
+              <td class="num"><span class="badge b-line">−400.00 · 1.0%</span></td>
+              <td class="num"><span class="badge b-doc">−2,400.00</span></td>
+              <td class="num"><b>37,600.00</b></td>
+              <td class="num">2,632.00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="tfoot">
+              <td class="lbl" colspan="5">รวมก่อนภาษี (สุทธิ)</td>
+              <td class="num">37,600.00</td>
+              <td class="num">2,632.00</td>
+            </tr>
+            <tr class="tfoot">
+              <td class="lbl" colspan="5">ยอดรวมทั้งสิ้น</td>
+              <td class="num" colspan="2">40,232.00 บาท</td>
+            </tr>
+          </tfoot>
+        </table>
+        <div class="note">
+          <b>ทำไมต้องลงรายบรรทัด:</b> เมื่อส่วนลดถูกกระจายเป็น <span class="badge b-doc">ส่วนลดรายบรรทัด</span>
+          ระบบจะคำนวณ VAT จากมูลค่าสุทธิของแต่ละบรรทัดเอง → สอดคล้องกับใบกำกับภาษีและรายงานภาษีซื้อ/ขายของไทย
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 4 -->
+  <div class="screen" style="margin-top:18px">
+    <div class="sbar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div class="title">หน้าจอ 4 · ตารางคุมส่วนลด (Discount Allocation Ledger) ของเอกสารต้นทาง</div>
+      <div class="tag">ตรวจสอบย้อนกลับ</div>
+    </div>
+    <div class="odo">
+      <div class="sheet ledger">
+        <table class="t">
+          <thead>
+            <tr>
+              <th>บิล</th><th>วันที่/เวลาเปิด</th>
+              <th class="num">มูลค่าที่เปิด</th><th class="num">สัดส่วน</th>
+              <th class="num">ส่วนลดที่ปัน</th><th class="num">ปันสะสม</th><th class="num">คงเหลือ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="prod">INV/2569/0001</span></td>
+              <td>16/12/2569 09:12</td>
+              <td class="num">40,000.00</td><td class="num">40.00%</td>
+              <td class="num">2,400.00</td><td class="num">2,400.00</td>
+              <td class="num rem">3,600.00</td>
+            </tr>
+            <tr>
+              <td><span class="prod">INV/2569/0004</span></td>
+              <td>16/12/2569 15:40</td>
+              <td class="num">35,000.00</td><td class="num">35.00%</td>
+              <td class="num">2,100.00</td><td class="num">4,500.00</td>
+              <td class="num rem">1,500.00</td>
+            </tr>
+            <tr>
+              <td><span class="prod">INV/2569/0009</span> <span class="badge b-net">บิลปิดยอด</span></td>
+              <td>17/12/2569 08:05</td>
+              <td class="num">25,000.00</td><td class="num">25.00%</td>
+              <td class="num">1,500.00 <span class="desc">· ดูดเศษ</span></td><td class="num">6,000.00</td>
+              <td class="num rem zero">0.00</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="tie">
+          <span class="ck">✓</span>
+          ยอดส่วนลดต้นทาง <b>6,000.00</b> = ปันสะสมทั้งสิ้น <b>6,000.00</b> · คงเหลือ <b>0.00</b> — ครบถ้วน ตรงกันทุกไบต์
+        </div>
+        <div class="formula">
+<span class="c"># กฎการปันส่วน (ทุกบิลอ้างเอกสารต้นทางเดียวกัน)</span>
+allocated(bill) = round( <span class="g">Y_disctotal</span> × ( net(bill) ÷ <span class="g">net(source)</span> ) , 2 )
+<span class="c"># บิลใบสุดท้าย (เมื่อเปิดครบทุกบรรทัด):</span>
+allocated(last) = <span class="g">Y_disctotal</span> − Σ allocated(previous)   <span class="c"># ดูดเศษให้ลงตัว 0.00</span>
+</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 · กฎและตัวคุม -->
+  <h2 class="sec"><span class="n">5</span> กฎและตัวควบคุม (Controls)</h2>
+  <div class="grid3" style="margin-top:4px">
+    <div class="glass pcard">
+      <div class="ic">⊘</div>
+      <h3>กันหักซ้ำ / เกินยอด</h3>
+      <p>ส่วนลดที่ปันให้ทุกบิลรวมกันห้ามเกินยอดส่วนลดต้นทาง ถ้าเกิน ระบบบล็อกและแจ้งเหตุผล</p>
+    </div>
+    <div class="glass pcard">
+      <div class="ic">⇱</div>
+      <h3>รายการที่ยังไม่เปิด</h3>
+      <p>ส่วนลดของบรรทัดที่ยังไม่ได้เปิดบิล จะค้างอยู่ใน "คงเหลือ" ไม่ถูกใช้ จนกว่าจะเปิดครบ</p>
+    </div>
+    <div class="glass pcard">
+      <div class="ic">✎</div>
+      <h3>บัญชีปรับแก้ได้</h3>
+      <p>แก้จำนวนส่วนลดต่อบิลได้ตามจริง แต่ระบบคำนวณคงเหลือใหม่และเตือนเมื่อไม่ตรงสัดส่วน</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    AutoInfo · เอกสารประกอบการตัดสินใจ (ไม่ใช่โค้ดจริง) — ตัวเลขเป็นตัวอย่างเพื่อการสาธิต<br>
+    สไตล์ Liquid Glass · ธีมหลัก Maroon #9E2424 · ฟอนต์ Sarabun
+  </div>
+
+</div>
+</body>
+</html>

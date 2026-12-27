@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sale Order Form — UX Mockup (เปรียบเทียบ 3 แบบ)</title>
+<style>
+  :root{
+    --bg:#eef0f4;
+    --sheet:#ffffff;
+    --line:#e2e5ea;
+    --line-strong:#d3d7de;
+    --ink:#1f2430;
+    --muted:#6b7280;
+    --label:#838a97;
+    --accent:#6c5ce7;
+    --accent-soft:#efedfd;
+    --glass:rgba(255,255,255,.72);
+    --glass-line:rgba(255,255,255,.9);
+    --glass-shadow:0 8px 24px rgba(31,36,48,.08);
+    --req:#9E2424;
+    --radius:12px;
+    --font:"Sarabun","Noto Sans Thai",Tahoma,"Arial Unicode MS",-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:var(--font);
+    background:
+      radial-gradient(1200px 500px at 12% -10%, #e7e3fb 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 0%, #dff1f0 0%, transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    padding:28px 18px 80px;
+  }
+  .wrap{max-width:1220px;margin:0 auto}
+
+  /* ---------- page header ---------- */
+  .page-head h1{font-size:22px;margin:0 0 6px}
+  .page-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+  .pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:#4b3fd0;font-weight:600;margin-inline-start:6px;vertical-align:middle}
+
+  /* ---------- sticky nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:20;margin:18px 0 22px;
+    background:var(--glass);backdrop-filter:blur(14px);
+    border:1px solid var(--glass-line);border-radius:14px;
+    box-shadow:var(--glass-shadow);
+    display:flex;gap:6px;padding:8px;flex-wrap:wrap;
+  }
+  .nav a{
+    text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;
+    padding:8px 14px;border-radius:10px;transition:.15s;
+  }
+  .nav a:hover{background:#fff}
+  .nav a .n{color:var(--accent);font-weight:800;margin-inline-end:4px}
+
+  /* ---------- section ---------- */
+  section{margin:0 0 34px;scroll-margin-top:76px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-head h2{font-size:17px;margin:0}
+  .badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+  .badge.bad{background:#fdecec;color:#b3261e}
+  .badge.ok{background:#e8f5ee;color:#1f7a4d}
+  .badge.rec{background:#efe9ff;color:#5b46e0}
+  .sec-desc{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 14px;max-width:900px}
+
+  /* ---------- odoo sheet ---------- */
+  .sheet{
+    background:var(--sheet);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 10px 30px rgba(31,36,48,.06);
+    overflow:hidden;
+  }
+  .sheet.plain{box-shadow:none}
+  .chatbar{height:42px;background:#71639e;display:flex;align-items:center;padding:0 16px;gap:10px}
+  .chatbar .dot{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.25)}
+  .chatbar .bar{height:8px;width:120px;border-radius:4px;background:rgba(255,255,255,.28)}
+  .chatbar .spacer{flex:1}
+  .toolbar{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}
+  .toolbar .tname{font-weight:700;font-size:15px}
+  .toolbar .tstat{font-size:11px;color:#fff;background:#9aa0ad;padding:2px 9px;border-radius:999px}
+  .toolbar .spacer{flex:1}
+  .btn{font-size:12px;font-weight:600;padding:7px 13px;border-radius:9px;border:1px solid var(--line-strong);background:#fff;color:var(--ink)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+
+  .sheet-body{padding:20px 22px 26px}
+
+  /* stat buttons */
+  .statbox{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .stat{
+    display:flex;align-items:center;gap:8px;border:1px solid var(--line);
+    border-radius:11px;padding:8px 12px;font-size:12px;color:var(--muted);background:#fbfbfd;
+  }
+  .stat b{color:var(--ink);font-size:15px;font-weight:800}
+  .stat .ic{width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:#5b46e0;display:grid;place-items:center;font-size:11px}
+
+  /* title */
+  .doc-title{font-size:20px;font-weight:800;margin:2px 0 4px}
+  .doc-sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+
+  /* layout of fields */
+  .row{display:grid;gap:16px}
+  .row.c2{grid-template-columns:1fr 1fr}
+  .row.c3{grid-template-columns:1fr 1fr 1fr}
+  @media(max-width:900px){.row.c2,.row.c3{grid-template-columns:1fr}}
+
+  /* section (group) title inside sheet */
+  .grp{margin:0 0 6px}
+  .grp + .grp{margin-top:18px}
+  .grp-title{
+    display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.3px;color:#5b46e0;margin:0 0 12px;
+  }
+  .grp-title::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--accent)}
+  .grp-title .hint{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:500;font-size:11px}
+  .divider{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:20px 0 18px}
+
+  /* field (odoo 17/19 filled style) */
+  .fields{display:grid;gap:10px}
+  .fields.two{grid-template-columns:1fr 1fr}
+  .fields.three{grid-template-columns:1fr 1fr 1fr}
+  @media(max-width:760px){.fields.two,.fields.three{grid-template-columns:1fr}}
+  .fld{
+    border:1px solid var(--line-strong);border-radius:9px;background:#fff;
+    padding:6px 11px 7px;min-height:44px;display:flex;flex-direction:column;justify-content:center;
+  }
+  .fld .lbl{font-size:11px;color:var(--label);line-height:1.2;margin-bottom:2px}
+  .fld .val{font-size:13.5px;color:var(--ink);line-height:1.35}
+  .fld .val.ph{color:#b6bbc5}
+  .fld.req-empty{box-shadow:inset 0 -2px 0 var(--req);border-color:#e6c9c9}
+  .fld.readonly{background:#f7f8fa}
+  .fld.tall{min-height:60px}
+  .fld.wide{grid-column:1 / -1}
+
+  /* option C: glass cards */
+  .glasscard{
+    background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.62));
+    border:1px solid var(--glass-line);border-radius:16px;padding:16px 18px;
+    box-shadow:var(--glass-shadow);backdrop-filter:blur(10px);margin-bottom:16px;
+  }
+  .glasscard .ghead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .glasscard .ghead .ic{width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:#5b46e0;display:grid;place-items:center;font-size:13px}
+  .glasscard .ghead h3{margin:0;font-size:13.5px;font-weight:800}
+  .glasscard .ghead .tag{margin-inline-start:auto;font-size:10.5px;color:var(--muted)}
+
+  /* annotation callouts */
+  .note{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#4b5563;background:#f6f7fb;border:1px dashed var(--line-strong);border-radius:10px;padding:10px 12px;margin-top:14px}
+  .note .k{font-weight:800;color:var(--accent)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0 18px}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-inline-end:5px;vertical-align:middle}
+
+  /* comparison table */
+  table.cmp{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px}
+  table.cmp th,table.cmp td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+  table.cmp th{background:#f7f8fb;font-size:12px;color:#4b5563}
+  table.cmp tr:last-child td{border-bottom:none}
+  table.cmp td.score{font-weight:800;color:var(--accent)}
+  .foot{margin-top:26px;font-size:12.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+  code{background:#f1f2f6;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="page-head">
+    <h1>Sale Order — ปรับหน้าฟอร์มให้ “ครีน โล่ง สะอาด”<span class="pill">UX Mockup · 3 ทางเลือก</span></h1>
+    <p>โจทย์จากทีมเซลล์: หน้าฟอร์มรก และฟิลด์ที่เกี่ยวข้องกันกระจัดกระจาย — ต้องการให้อ่านง่าย เป็นกลุ่ม เป็นหมวด และอยู่ใกล้กัน<br/>
+       เอกสารนี้เป็น <b>ตัวอย่างให้เลือก</b> เท่านั้น ยังไม่มีการแก้โค้ดจริง</p>
+  </div>
+
+  <nav class="nav">
+    <a href="#problem"><span class="n">0</span>สภาพปัจจุบัน (ปัญหา)</a>
+    <a href="#optA"><span class="n">A</span>จัดกลุ่มในหัวฟอร์ม</a>
+    <a href="#optB"><span class="n">B</span>หัวมินิมอล + แท็บ</a>
+    <a href="#optC"><span class="n">C</span>การ์ด Glass</a>
+    <a href="#cmp"><span class="n">✓</span>ตารางเปรียบเทียบ</a>
+  </nav>
+
+  <div class="legend">
+    <span><i style="background:#e2e5ea"></i>ฟิลด์ปกติ</span>
+    <span><i style="background:#f7f8fa"></i>อ่านอย่างเดียว (ระบบคำนวณ)</span>
+    <span><i style="background:#9E2424"></i>จำเป็น-ยังว่าง (ขีดเส้นใต้แดง)</span>
+    <span><i style="background:#6c5ce7"></i>หัวข้อกลุ่ม</span>
+  </div>
+
+  <!-- ================= 0. PROBLEM ================= -->
+  <section id="problem">
+    <div class="sec-head">
+      <h2>0 · สภาพปัจจุบัน — ต้นเหตุความรก</h2>
+      <span class="badge bad">ปัญหา</span>
+    </div>
+    <p class="sec-desc">ฟิลด์ 13+ รายการถูกยัดเรียงลงในกรุ๊ปเดียวของหัวฟอร์ม (ถูกเพิ่มทีละโมดูล) โดยไม่มีหัวข้อแบ่งกลุ่ม บางฟิลด์ที่เกี่ยวข้องกันกลับอยู่คนละฝั่ง และปุ่มสถิติ (stat buttons) ก็เพิ่มขึ้นหลายปุ่ม</p>
+
+    <div class="sheet plain">
+      <div class="chatbar"><span class="dot"></span><span class="bar"></span><span class="spacer"></span><span class="bar" style="width:40px"></span></div>
+      <div class="toolbar">
+        <span class="tname">S00042</span><span class="tstat">Quotation</span>
+        <span class="spacer"></span>
+        <span class="btn ghost">ส่งอีเมล</span><span class="btn primary">ยืนยัน</span>
+      </div>
+      <div class="sheet-body">
+        <div class="statbox">
+          <span class="stat"><span class="ic">฿</span><b>2</b> Invoices</span>
+          <span class="stat"><span class="ic">▤</span><b>1</b> Deliveries</span>
+          <span class="stat"><span class="ic">◷</span><b>8</b> Unbilled TS</span>
+          <span class="stat"><span class="ic">✓</span> Billing Request</span>
+          <span class="stat"><span class="ic">∿</span> Delivery</span>
+          <span class="stat"><span class="ic">◱</span> Cost &amp; Profit</span>
+        </div>
+        <div class="doc-title">S00042</div>
+        <div class="doc-sub">ABC Construction Co., Ltd.</div>
+
+        <div class="fields two">
+          <div class="fld req-empty"><span class="lbl">Customer</span><span class="val ph">เลือกคู่ค้า…</span></div>
+          <div class="fld"><span class="lbl">Expiration Date</span><span class="val">31/12/2026</span></div>
+          <div class="fld"><span class="lbl">Contact Person</span><span class="val">คุณสมชาย</span></div>
+          <div class="fld"><span class="lbl">Quotation Date</span><span class="val">22/12/2026</span></div>
+          <div class="fld"><span class="lbl">Contact Phone</span><span class="val">081-234-5678</span></div>
+          <div class="fld"><span class="lbl">Pricelist</span><span class="val">ราคาขาย 2026</span></div>
+          <div class="fld"><span class="lbl">Contact Email</span><span class="val">somchai@abc.co.th</span></div>
+          <div class="fld"><span class="lbl">Payment Terms</span><span class="val">30 วัน</span></div>
+          <div class="fld"><span class="lbl">Sale Mode</span><span class="val">Project</span></div>
+          <div class="fld"><span class="lbl">Department</span><span class="val">ขายโครงการ</span></div>
+          <div class="fld"><span class="lbl">Customer Project</span><span class="val">สนามบินเชียงใหม่ เฟส 2</span></div>
+          <div class="fld readonly"><span class="lbl">Job Number</span><span class="val">J-26002</span></div>
+          <div class="fld readonly"><span class="lbl">Analytic Account</span><span class="val">PRJ-26002</span></div>
+          <div class="fld"><span class="lbl">Invoice Address</span><span class="val">สำนักงานใหญ่</span></div>
+          <div class="fld"><span class="lbl">Project Owner</span><span class="val">คุณวิภา</span></div>
+          <div class="fld"><span class="lbl">Delivery Address</span><span class="val">ไซต์งาน จ.เชียงใหม่</span></div>
+          <div class="fld"><span class="lbl">Contract</span><span class="val">CT-2026-014</span></div>
+          <div class="fld readonly"><span class="lbl">Billing Readiness</span><span class="val">พร้อม</span></div>
+        </div>
+
+        <div class="note"><span class="k">ปัญหาที่พบ →</span>
+          คู่ค้า/ผู้ติดต่อ/ที่อยู่ ปนกับฟิลด์โครงการ · ข้อมูลโครงการ (Project, Job No, Analytic, Owner) กระจาย · ไม่มีหัวข้อแบ่งกลุ่ม · ใช้พื้นที่แนวตั้งมาก
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OPTION A ================= -->
+  <section id="optA">
+    <div class="sec-head">
+      <h2>A · จัดกลุ่มในหัวฟอร์ม (In-header grouping)</h2>
+      <span class="badge ok">เสี่ยงต่ำ · Odoo-native</span>
+    </div>
+    <p class="sec-desc">คงโครง 2 คอลัมน์เดิม แต่แทรก <b>หัวข้อกลุ่มย่อย</b> และเพิ่มแถวกลุ่มล่างแบบ 3 คอลัมน์ — จัดฟิลด์เป็น 3 กลุ่มชัดเจน: Customer / Quotation / Project · Commercial · Sales &amp; Org</p>
+
+    <div class="sheet plain">
+      <div class="chatbar"><span class="dot"></span><span class="bar"></span><span class="spacer"></span></div>
+      <div class="toolbar">
+        <span class="tname">S00042</span><span class="tstat">Quotation</span>
+        <span class="spacer"></span><span class="btn ghost">ส่งอีเมล</span><span class="btn primary">ยืนยัน</span>
+      </div>
+      <div class="sheet-body">
+        <div class="doc-title">S00042</div><div class="doc-sub">ABC Construction Co., Ltd.</div>
+
+        <div class="row c2">
+          <div class="grp">
+            <div class="grp-title">Customer</div>
+            <div class="fields two">
+              <div class="fld req-empty"><span class="lbl">Customer</span><span class="val ph">เลือกคู่ค้า…</span></div>
+              <div class="fld"><span class="lbl">Contact Person</span><span class="val">คุณสมชาย</span></div>
+              <div class="fld"><span class="lbl">Contact Phone</span><span class="val">081-234-5678</span></div>
+              <div class="fld"><span class="lbl">Contact Email</span><span class="val">somchai@abc.co.th</span></div>
+              <div class="fld"><span class="lbl">Invoice Address</span><span class="val">สำนักงานใหญ่</span></div>
+              <div class="fld"><span class="lbl">Delivery Address</span><span class="val">ไซต์งาน จ.เชียงใหม่</span></div>
+            </div>
+          </div>
+          <div class="grp">
+            <div class="grp-title">Quotation</div>
+            <div class="fields two">
+              <div class="fld"><span class="lbl">Quotation Date</span><span class="val">22/12/2026</span></div>
+              <div class="fld"><span class="lbl">Expiration</span><span class="val">31/12/2026</span></div>
+              <div class="fld"><span class="lbl">Pricelist</span><span class="val">ราคาขาย 2026</span></div>
+              <div class="fld"><span class="lbl">Payment Terms</span><span class="val">30 วัน</span></div>
+              <div class="fld wide"><span class="lbl">Salesperson</span><span class="val">คุณนัท</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row c3">
+          <div class="grp">
+            <div class="grp-title">Project</div>
+            <div class="fields">
+              <div class="fld"><span class="lbl">Sale Mode</span><span class="val">Project</span></div>
+              <div class="fld"><span class="lbl">Customer Project</span><span class="val">สนามบินเชียงใหม่ เฟส 2</span></div>
+              <div class="fld readonly"><span class="lbl">Job Number</span><span class="val">J-26002</span></div>
+              <div class="fld"><span class="lbl">Project Owner</span><span class="val">คุณวิภา</span></div>
+            </div>
+          </div>
+          <div class="grp">
+            <div class="grp-title">Commercial</div>
+            <div class="fields">
+              <div class="fld"><span class="lbl">Contract</span><span class="val">CT-2026-014</span></div>
+              <div class="fld readonly"><span class="lbl">Analytic Account</span><span class="val">PRJ-26002</span></div>
+              <div class="fld readonly"><span class="lbl">Billing Readiness</span><span class="val">พร้อม</span></div>
+            </div>
+          </div>
+          <div class="grp">
+            <div class="grp-title">Sales &amp; Org</div>
+            <div class="fields">
+              <div class="fld"><span class="lbl">Sales Team</span><span class="val">ขายโครงการ</span></div>
+              <div class="fld"><span class="lbl">Department</span><span class="val">ขายโครงการ</span></div>
+              <div class="fld"><span class="lbl">Company</span><span class="val">AUTO-INFO</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note"><span class="k">ข้อดี →</span> ใช้ Odoo describe/XML เดิมได้ · ไม่ต้องเขียน CSS/OWL เพิ่ม · กลุ่มชัดเจนขึ้นทันที · <b>ข้อควรระวัง:</b> ต้องย้าย xpath ของหลายโมดูลให้ตรงกลุ่ม</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OPTION B ================= -->
+  <section id="optB">
+    <div class="sec-head">
+      <h2>B · หัวฟอร์มมินิมอล + แท็บเฉพาะทาง</h2>
+      <span class="badge rec">แนะนำ</span>
+    </div>
+    <p class="sec-desc">หัวฟอร์มเหลือเฉพาะสิ่งที่เซลล์ต้องใช้บ่อย (6–7 ฟิลด์) ที่เหลือย้ายเข้าแท็บที่มีหัวข้อชัดเจน — ได้ความ “ครีน โล่ง” สูงสุด โดยยังเป็น Odoo-native</p>
+
+    <div class="sheet plain">
+      <div class="chatbar"><span class="dot"></span><span class="bar"></span><span class="spacer"></span></div>
+      <div class="toolbar">
+        <span class="tname">S00042</span><span class="tstat">Quotation</span>
+        <span class="spacer"></span><span class="btn ghost">ส่งอีเมล</span><span class="btn primary">ยืนยัน</span>
+      </div>
+      <div class="sheet-body">
+        <div class="doc-title">S00042</div><div class="doc-sub">ABC Construction Co., Ltd.</div>
+
+        <div class="row c2">
+          <div class="grp">
+            <div class="grp-title">Customer</div>
+            <div class="fields">
+              <div class="fld req-empty"><span class="lbl">Customer</span><span class="val ph">เลือกคู่ค้า…</span></div>
+              <div class="fld"><span class="lbl">Contact Person</span><span class="val">คุณสมชาย</span></div>
+              <div class="fld"><span class="lbl">Contact Phone</span><span class="val">081-234-5678</span></div>
+              <div class="fld"><span class="lbl">Contact Email</span><span class="val">somchai@abc.co.th</span></div>
+            </div>
+          </div>
+          <div class="grp">
+            <div class="grp-title">Quotation</div>
+            <div class="fields">
+              <div class="fld"><span class="lbl">Quotation Date</span><span class="val">22/12/2026</span></div>
+              <div class="fld"><span class="lbl">Expiration</span><span class="val">31/12/2026</span></div>
+              <div class="fld"><span class="lbl">Pricelist</span><span class="val">ราคาขาย 2026</span></div>
+              <div class="fld"><span class="lbl">Payment Terms</span><span class="val">30 วัน</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fld readonly" style="margin-top:14px">
+          <span class="lbl">Invoice to &nbsp;/&nbsp; Deliver to</span>
+          <span class="val">สำนักงานใหญ่ &nbsp;·&nbsp; ไซต์งาน จ.เชียงใหม่ &nbsp;<span style="color:#5b46e0;font-size:11.5px">▾ แก้ไข</span></span>
+        </div>
+
+        <!-- tabs -->
+        <div style="display:flex;gap:4px;margin:20px 0 -1px;border-bottom:1px solid var(--line);flex-wrap:wrap">
+          <span style="font-size:12.5px;font-weight:700;color:#5b46e0;padding:8px 12px;border-bottom:2px solid var(--accent)">Order Lines</span>
+          <span style="font-size:12.5px;padding:8px 12px;color:var(--muted)">Project &amp; Billing</span>
+          <span style="font-size:12.5px;padding:8px 12px;color:var(--muted)">Other Info</span>
+          <span style="font-size:12.5px;padding:8px 12px;color:var(--muted)">Terms</span>
+        </div>
+        <div style="padding:16px 2px 2px">
+          <div class="grp-title">แท็บ “Project &amp; Billing” <span class="hint">(ย้ายฟิลด์โครงการทั้งหมดมารวมที่เดียว)</span></div>
+          <div class="row c3">
+            <div class="fields">
+              <div class="fld"><span class="lbl">Sale Mode</span><span class="val">Project</span></div>
+              <div class="fld"><span class="lbl">Customer Project</span><span class="val">สนามบินเชียงใหม่ เฟส 2</span></div>
+              <div class="fld readonly"><span class="lbl">Job Number</span><span class="val">J-26002</span></div>
+            </div>
+            <div class="fields">
+              <div class="fld"><span class="lbl">Project Owner</span><span class="val">คุณวิภา</span></div>
+              <div class="fld"><span class="lbl">Contract</span><span class="val">CT-2026-014</span></div>
+              <div class="fld readonly"><span class="lbl">Analytic Account</span><span class="val">PRJ-26002</span></div>
+            </div>
+            <div class="fields">
+              <div class="fld readonly"><span class="lbl">Billing Readiness</span><span class="val">พร้อม</span></div>
+              <div class="fld"><span class="lbl">Assigned Admin</span><span class="val">คุณปิยะ</span></div>
+              <div class="fld"><span class="lbl">Requested Delivery</span><span class="val">15/01/2027</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note"><span class="k">ข้อดี →</span> หัวฟอร์มโล่งที่สุด · กลุ่มชัดเจน · <b>ข้อควรระวัง:</b> เซลล์ต้องคลิกเข้าแท็บเพื่อดูข้อมูลโครงการ (ชดเชยด้วย stat button “Project” ที่กดแล้วเปิดแท็บได้ทันที)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OPTION C ================= -->
+  <section id="optC">
+    <div class="sec-head">
+      <h2>C · การ์ด Glass แบ่งกลุ่มชัดเจน</h2>
+      <span class="badge ok">สวยเด่น · ต้องเพิ่ม SCSS</span>
+    </div>
+    <p class="sec-desc">ใช้สไตล์ Liquid Glass ที่ชอบ — แต่ละกลุ่มเป็น “การ์ด” โปร่งแสง มีหัวข้อและช่องว่างชัดเจน ที่สุดของความเป็นกลุ่มและความโล่ง แต่ต้องเขียน SCSS/QWeb ช่วย</p>
+
+    <div class="sheet plain" style="background:linear-gradient(160deg,#f4f2fd,#eef6f5);border:none">
+      <div class="chatbar"><span class="dot"></span><span class="bar"></span><span class="spacer"></span></div>
+      <div class="toolbar" style="background:transparent;border-bottom:none">
+        <span class="tname">S00042</span><span class="tstat">Quotation</span>
+        <span class="spacer"></span><span class="btn ghost">ส่งอีเมล</span><span class="btn primary">ยืนยัน</span>
+      </div>
+      <div class="sheet-body">
+        <div class="glasscard">
+          <div class="ghead"><span class="ic">◉</span><h3>Customer</h3><span class="tag">คู่ค้า &amp; ผู้ติดต่อ &amp; ที่อยู่</span></div>
+          <div class="fields three">
+            <div class="fld req-empty"><span class="lbl">Customer</span><span class="val ph">เลือกคู่ค้า…</span></div>
+            <div class="fld"><span class="lbl">Contact Person</span><span class="val">คุณสมชาย</span></div>
+            <div class="fld"><span class="lbl">Contact Phone</span><span class="val">081-234-5678</span></div>
+            <div class="fld"><span class="lbl">Contact Email</span><span class="val">somchai@abc.co.th</span></div>
+            <div class="fld"><span class="lbl">Invoice Address</span><span class="val">สำนักงานใหญ่</span></div>
+            <div class="fld"><span class="lbl">Delivery Address</span><span class="val">ไซต์งาน จ.เชียงใหม่</span></div>
+          </div>
+        </div>
+        <div class="glasscard">
+          <div class="ghead"><span class="ic">฿</span><h3>Commercial Terms</h3><span class="tag">ราคา &amp; การชำระ</span></div>
+          <div class="fields three">
+            <div class="fld"><span class="lbl">Quotation Date</span><span class="val">22/12/2026</span></div>
+            <div class="fld"><span class="lbl">Expiration</span><span class="val">31/12/2026</span></div>
+            <div class="fld"><span class="lbl">Payment Terms</span><span class="val">30 วัน</span></div>
+            <div class="fld"><span class="lbl">Pricelist</span><span class="val">ราคาขาย 2026</span></div>
+            <div class="fld"><span class="lbl">Salesperson</span><span class="val">คุณนัท</span></div>
+            <div class="fld"><span class="lbl">Department</span><span class="val">ขายโครงการ</span></div>
+          </div>
+        </div>
+        <div class="glasscard">
+          <div class="ghead"><span class="ic">◱</span><h3>Project &amp; Billing</h3><span class="tag">เชื่อมโยงโครงการ</span></div>
+          <div class="fields three">
+            <div class="fld"><span class="lbl">Customer Project</span><span class="val">สนามบินเชียงใหม่ เฟส 2</span></div>
+            <div class="fld readonly"><span class="lbl">Job Number</span><span class="val">J-26002</span></div>
+            <div class="fld"><span class="lbl">Project Owner</span><span class="val">คุณวิภา</span></div>
+            <div class="fld"><span class="lbl">Contract</span><span class="val">CT-2026-014</span></div>
+            <div class="fld readonly"><span class="lbl">Analytic Account</span><span class="val">PRJ-26002</span></div>
+            <div class="fld readonly"><span class="lbl">Billing Readiness</span><span class="val">พร้อม</span></div>
+          </div>
+        </div>
+        <div class="note"><span class="k">ข้อดี →</span> กลุ่มชัดที่สุด ตรงสไตล์ Glass · <b>ข้อควรระวัง:</b> ต้องเพิ่ม SCSS + อาจต้อง custom field widget และดูแลต่อเมื่อ Odoo อัปเดต</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPARISON ================= -->
+  <section id="cmp">
+    <div class="sec-head"><h2>ตารางเปรียบเทียบ</h2></div>
+    <table class="cmp">
+      <tr>
+        <th>เกณฑ์</th><th>A · จัดกลุ่มในหัวฟอร์ม</th><th>B · หัวมินิมอล + แท็บ</th><th>C · การ์ด Glass</th>
+      </tr>
+      <tr><td>ความครีน/โล่ง</td><td>ปานกลาง</td><td class="score">สูงสุด</td><td>สูง</td></tr>
+      <tr><td>การจัดกลุ่มที่ชัด</td><td>ดี</td><td>ดีมาก</td><td class="score">ดีที่สุด</td></tr>
+      <tr><td>ความเสี่ยง/งาน</td><td class="score">ต่ำสุด (XML เดิม)</td><td>ต่ำ (XML + ย้าย xpath)</td><td>สูง (ต้องเขียน SCSS/OWL)</td></tr>
+      <tr><td>จำนวนคลิกของเซลล์</td><td>ต่ำสุด (เห็นครบ)</td><td>ต้องคลิกแท็บ</td><td>ต่ำสุด</td></tr>
+      <tr><td>ความคงทนต่อการอัปเดต Odoo</td><td class="score">สูง</td><td>สูง</td><td>ปานกลาง</td></tr>
+      <tr><td>ความสวยเด่น</td><td>เรียบ</td><td>เรียบ สะอาด</td><td class="score">โดดเด่น</td></tr>
+    </table>
+
+    <div class="foot">
+      <b>ข้อเสนอแนะ:</b> เริ่มจาก <b>B (หัวมินิมอล + แท็บ)</b> เป็นค่าตั้งต้น เพราะตอบโจทย์ “ครีน โล่ง” ตรงที่สุดและเสี่ยงต่ำ ·
+      หากต้องการเด่นด้านภาพค่อยต่อยอดด้วย <b>C (Glass)</b> เฉพาะบางกลุ่ม ·
+      และสามารถผสม <b>A+B</b>: หัวฟอร์มใช้สไตล์ A (กลุ่ม Customer/Quotation) แล้วย้ายส่วนที่เหลือเข้าแท็บตาม B<br/><br/>
+      หมายเหตุ: ชื่อฟิลด์ในภาพเป็นข้อมูลตัวอย่างเพื่อสาธิตการจัดวาง — การจัดกลุ่มอิงจากฟิลด์จริงบน <code>sale.order</code>
+      (partner_id, od19_contact_person, od19_project_id, od19_job_no, od19_analytic_account_id, od19_project_owner_id, od19_contract_id, od19_sale_mode, department_id ฯลฯ)
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
