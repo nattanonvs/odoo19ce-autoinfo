@@ -1,5 +1,6 @@
 from . import sale_order_form
 from . import sale_quotation_form
+from . import sale_quotation_stamp_form
 from . import sale_order_proforma_form
 from . import warranty_card_form
 from . import sale_order_outstanding_report

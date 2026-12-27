@@ -2,7 +2,7 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
 from odoo import fields
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests.common import TransactionCase
 
 
@@ -23,6 +23,12 @@ class TestIsoTraining(TransactionCase):
         vals.update(overrides)
         return self.env["od19.iso.training.course"].create(vals)
 
+    def _add_participant(self, course):
+        return self.env["od19.iso.training.participant"].create({
+            "course_id": course.id,
+            "employee_id": self.employee.id,
+        })
+
     def test_create_course_with_minimal_fields(self):
         course = self._create_course()
         self.assertTrue(course)
@@ -39,6 +45,7 @@ class TestIsoTraining(TransactionCase):
         course.action_start()
         self.assertEqual(course.state, "in_progress")
 
+        self._add_participant(course)
         course.action_complete()
         self.assertEqual(course.state, "completed")
 
@@ -47,6 +54,33 @@ class TestIsoTraining(TransactionCase):
 
         course.action_cancel()
         self.assertEqual(course.state, "cancelled")
+
+    def test_complete_blocked_without_participants(self):
+        course = self._create_course()
+        course.action_plan()
+        course.action_start()
+        with self.assertRaises(UserError) as ctx:
+            course.action_complete()
+        self.assertEqual(course.state, "in_progress")
+        message = str(ctx.exception)
+        self.assertIn("Participants", message)
+        self.assertIn("at least one participant", message)
+
+    def test_complete_gate_is_server_side(self):
+        course = self._create_course()
+        course.action_plan()
+        course.action_start()
+        with self.assertRaises(UserError):
+            course.sudo().action_complete()
+        self.assertEqual(course.state, "in_progress")
+
+    def test_complete_allowed_with_participant(self):
+        course = self._create_course()
+        course.action_plan()
+        course.action_start()
+        self._add_participant(course)
+        course.action_complete()
+        self.assertEqual(course.state, "completed")
 
     def test_max_participants_constraint(self):
         with self.assertRaises(ValidationError):
@@ -124,3 +158,26 @@ class TestIsoTraining(TransactionCase):
         count = len(self._competence_activities(emp_comp))
         Competence._cron_competence_expiry_reminder()
         self.assertEqual(len(self._competence_activities(emp_comp)), count)
+
+
+class TestIsoTrainingActionableFeedback(TransactionCase):
+    """P5: validation messages must be actionable (What / Where / fix)."""
+
+    def _assert_actionable(self, message, *needles):
+        for needle in needles:
+            self.assertIn(needle, message)
+        self.assertIn("try again", message)
+
+    def test_max_participants_message_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.iso.training.course"].create({
+                "name": "Bad Course",
+                "course_type": "internal",
+                "date": fields.Date.today(),
+                "max_participants": -1,
+            })
+        self._assert_actionable(
+            str(ctx.exception),
+            "Training Course",
+            "Maximum Number of Attendees",
+        )

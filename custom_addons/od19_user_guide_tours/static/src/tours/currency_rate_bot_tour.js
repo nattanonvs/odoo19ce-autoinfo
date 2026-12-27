@@ -17,19 +17,19 @@ registry.category("web_tour.tours").add("od19_currency_rate_bot_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "account.menu_finance",
-            markup(_t("มาเรียนรู้การดึง <b>อัตราแลกเปลี่ยนจากธนาคารแห่งประเทศไทย (BOT)</b> กัน"))
+            markup(_t("Let's learn how to fetch <b>exchange rates from the Bank of Thailand (BOT)</b>."))
         ),
 
         // --- Currency Rates Providers ---
         {
             trigger: navSection("Configuration"),
-            content: markup(_t("เปิดเมนู <b>Configuration / ตั้งค่า</b>")),
+            content: markup(_t("Open the <b>Configuration</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Currency Rates Providers"),
-            content: markup(_t("เปิด <b>Currency Rates Providers / ผู้ให้บริการอัตราแลกเปลี่ยน</b>")),
+            content: markup(_t("Open <b>Currency Rates Providers</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -37,36 +37,36 @@ registry.category("web_tour.tours").add("od19_currency_rate_bot_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "ที่นี่รวมผู้ให้บริการอัตราแลกเปลี่ยนทั้งหมด รวมถึง <b>BOT — Bank of Thailand</b> " +
-                "ที่โมดูลนี้เพิ่มเข้ามา โดยดึงอัตราอ้างอิงจากธนาคารแห่งประเทศไทยเป็นฐาน THB"
+                "This lists all exchange rate providers, including <b>BOT — Bank of Thailand</b> " +
+                "added by this module to pull the reference rates from the Bank of Thailand based on THB."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_list_button_add",
-            content: markup(_t("กด <b>New</b> เพื่อสร้างผู้ให้บริการใหม่")),
+            content: markup(_t("Click <b>New</b> to create a new provider.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_field_widget[name='service'] .o_select_menu_toggler",
             content: markup(_t(
-                "เลือก <b>Service = BOT (Bank of Thailand)</b> แล้วกำหนดสกุลเงินที่ต้องการดึง " +
-                "และรอบการอัปเดต (กด <b>Update Rates Now</b> เพื่อดึงทันที)"
+                "Choose <b>Service = BOT (Bank of Thailand)</b>, set the currencies to fetch " +
+                "and the update schedule (click <b>Update Rates Now</b> to fetch immediately)."
             )),
             run: "click",
         },
         {
             trigger: ".o_select_menu_item:contains('Bank of Thailand')",
-            content: markup(_t("เลือกผู้ให้บริการ <b>Bank of Thailand</b>")),
+            content: markup(_t("Select the <b>Bank of Thailand</b> provider.")),
             run: "click",
         },
         {
             trigger: ".o_form_view",
             content: markup(_t(
-                "หมายเหตุ: BOT ให้อัตราอ้างอิงจากเงินบาท (THB) เท่านั้น หากสกุลเงินหลักของบริษัท " +
-                "ไม่ใช่ THB ระบบจะแสดงคำเตือนว่าอัตราที่แปลงได้อาจคลาดเคลื่อน"
+                "Note: BOT only provides reference rates based on the Thai Baht (THB). If the " +
+                "company's main currency is not THB, the system shows a warning that the converted rates may be inaccurate."
             )),
             run: "click",
         },
@@ -74,18 +74,18 @@ registry.category("web_tour.tours").add("od19_currency_rate_bot_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "ตั้งค่า Token ของ BOT ได้ที่ <b>Configuration ▸ Settings</b> หัวข้อ " +
-                "<b>BOT Provider</b> และบนเอกสาร (ใบแจ้งหนี้/ใบสั่งซื้อ/ใบสั่งขาย/รายการจ่าย) " +
-                "จะมี <b>แถบสกุลเงิน (currency mini bar)</b> โชว์อัตราแลกเปลี่ยนล่าสุด " +
-                "พร้อมปุ่มรีเฟรชอัตราให้"
+                "Configure the BOT token under <b>Configuration ▸ Settings</b>, section " +
+                "<b>BOT Provider</b>. On documents (invoices / purchase orders / sales orders / " +
+                "payments) a <b>currency mini bar</b> shows the latest exchange rate, " +
+                "with a button to refresh it."
             )),
             run: "click",
         },
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "Currency Rate BOT tour complete! ใช้ผู้ให้บริการ <b>BOT</b> ดึงอัตราแลกเปลี่ยน " +
-                "อัตโนมัติ และดูอัตราล่าสุดได้จากแถบสกุลเงินบนเอกสาร"
+                "Currency Rate BOT tour complete! Use the <b>BOT</b> provider to fetch exchange " +
+                "rates automatically and see the latest rate in the currency mini bar on documents."
             )),
             run: "click",
         },

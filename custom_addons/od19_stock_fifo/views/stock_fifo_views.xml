@@ -7,7 +7,7 @@
         <field name="name">od19.stock.fifo.tree</field>
         <field name="model">od19.stock.fifo</field>
         <field name="arch" type="xml">
-            <list string="FIFO Stock Valuation / มูลค่าสินค้า FIFO" editable="bottom">
+            <list string="FIFO Stock Valuation" editable="bottom">
                 <field name="od19_date"/>
                 <field name="od19_product_id"/>
                 <field name="od19_quantity" sum="Total Qty"/>
@@ -22,7 +22,7 @@
         <field name="name">od19.stock.fifo.form</field>
         <field name="model">od19.stock.fifo</field>
         <field name="arch" type="xml">
-            <form string="FIFO Stock Valuation / มูลค่าสินค้า FIFO">
+            <form string="FIFO Stock Valuation">
                 <sheet>
                     <group>
                         <group>
@@ -67,7 +67,7 @@
         <field name="name">od19.stock.fifo.asof.line.tree</field>
         <field name="model">od19.stock.fifo.asof.line</field>
         <field name="arch" type="xml">
-            <list string="FIFO Valuation Results / ผลการประเมินมูลค่า FIFO">
+            <list string="FIFO Valuation Results">
                 <field name="od19_product_id"/>
                 <field name="od19_quantity" sum="Total Qty"/>
                 <field name="od19_unit_cost"/>
@@ -80,7 +80,7 @@
         <field name="name">od19.stock.fifo.asof.line.form</field>
         <field name="model">od19.stock.fifo.asof.line</field>
         <field name="arch" type="xml">
-            <form string="FIFO Valuation Result / ผลการประเมินมูลค่า FIFO">
+            <form string="FIFO Valuation Result">
                 <sheet>
                     <group>
                         <field name="od19_product_id"/>
@@ -125,24 +125,24 @@
 
     <!-- Top-level menu under Inventory -->
     <menuitem id="menu_od19_stock_fifo_root"
-              name="FIFO Valuation / มูลค่า FIFO"
+              name="FIFO Valuation"
               parent="stock.menu_stock_root"
               sequence="90"/>
 
     <menuitem id="menu_od19_stock_fifo_records"
-              name="FIFO Valuation Records / บันทึกมูลค่า FIFO"
+              name="FIFO Valuation Records"
               parent="menu_od19_stock_fifo_root"
               action="action_od19_stock_fifo"
               sequence="10"/>
 
     <menuitem id="menu_od19_stock_fifo_asof"
-              name="FIFO As-Of / ประเมิน FIFO ณ วันที่"
+              name="FIFO As-Of"
               parent="menu_od19_stock_fifo_root"
               action="action_od19_stock_fifo_asof"
               sequence="20"/>
 
     <menuitem id="menu_od19_stock_bf_revaluation"
-              name="BF Revaluation / ปรับมูลค่ายกมา"
+              name="BF Revaluation"
               parent="menu_od19_stock_fifo_root"
               action="action_od19_stock_bf_revaluation"
               sequence="30"/>

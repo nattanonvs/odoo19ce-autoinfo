@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 18 · ตั้งค่า &amp; เครื่องมือ — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 18 · ตั้งค่า &amp; เครื่องมือ<br>Settings &amp; Tools — ทีละหน้าจอ</h1>
+    <h2>ตัวกรองแอป → Taskbar → นำทางเว็บ → แจ้งเตือนหลายช่องทาง → เรตเงินตรา → ฟอนต์ไทย → Barcode/กล้อง → Field hints/ค่าเริ่มต้น UI → ประกาศ → ฟิลด์ไทยคู่ค้า → ร่างอัตโนมัติ → ฟีเจอร์เบ็ดเตล็ด</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอ <b>การตั้งค่า &amp; เครื่องมือ</b> ของ AutoInfo ที่ทำให้ระบบ “เป็นไทย” และพร้อมใช้งานจริง
+      ตั้งแต่ตัวกรองแอป แถบแอปแบบ Taskbar ปุ่มย้อนกลับ/ไปข้างหน้า การแจ้งเตือนหลายช่องทาง (อีเมล · Odoo Inbox · LINE)
+      การปรับเรตเงินตราจากธนาคารแห่งประเทศไทย ฟอนต์ไทย (Sarabun) และปีพุทธศักราช คำใบ้ในช่องกรอก ค่าเริ่มต้น UI
+      ประกาศบริษัท ฟิลด์ไทยของคู่ค้า/เลขที่รหัสคู่ค้า ร่างอัตโนมัติ และฟีเจอร์เบ็ดเตล็ด อ้างอิงโมดูล
+      <code>od19_apps_filter</code> · <code>od19_app_taskbar</code> · <code>od19_web_navigation</code> · <code>od19_thai_font_support</code> ·
+      <code>od19_thai_localization_base</code> · <code>od19_notification_multi_channel</code> · <code>od19_currency_rate_bot</code> ·
+      <code>od19_barcode_camera</code> · <code>od19_field_hints</code> · <code>od19_ui_defaults</code> · <code>od19_announcement</code> ·
+      <code>od19_partner_thai_fields</code> · <code>od19_partner_document_sequence</code> · <code>od19_offline_draft</code> ·
+      <code>od19_misc_features</code> ที่ติดตั้งในระบบจริง หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 18 · ตั้งค่า &amp; เครื่องมือ</strong></div>
+      <div><span>จำนวนขั้น</span><strong>12 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิงของแต่ละขั้น
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของการตั้งค่า &amp; เครื่องมือ</h3>
+    <div class="strip">
+      <span class="s">1 ตัวกรองแอป</span><span class="a">›</span>
+      <span class="s">2 Taskbar</span><span class="a">›</span>
+      <span class="s">3 นำทางเว็บ</span><span class="a">›</span>
+      <span class="s">4 แจ้งเตือนหลายช่องทาง</span><span class="a">›</span>
+      <span class="s">5 เรตเงินตรา (BOT)</span><span class="a">›</span>
+      <span class="s">6 ฟอนต์ไทย/พ.ศ.</span><span class="a">›</span>
+      <span class="s">7 Barcode/กล้อง</span><span class="a">›</span>
+      <span class="s">8 Field hints/UI</span><span class="a">›</span>
+      <span class="s">9 ประกาศบริษัท</span><span class="a">›</span>
+      <span class="s">10 ฟิลด์ไทยคู่ค้า</span><span class="a">›</span>
+      <span class="s">11 ร่างอัตโนมัติ</span><span class="a">›</span>
+      <span class="s">12 Runtime Guard</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เปิดตัวกรองแอป (แสดงเฉพาะโมดูล od19_)</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › แอป (Apps) › ตัวกรอง <b>OD19 Modules</b> › ติดตั้ง/อัปเกรด</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧩</span> แอป</div>
+              <div class="mi active">แอป</div>
+              <div class="mi">อัปเดตแอป</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>แอป</span><span>›</span><span class="cur">แอป</span><span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">รายการแอป (Apps) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost"><span class="mk">2</span>&nbsp;ตัวกรอง: OD19 Modules</span></div></div>
+              <div class="tabs"><span class="tb on">OD19 Modules <span class="mk">2</span></span><span class="tb">New Apps</span><span class="tb">New OD19 Apps <span class="mk">3</span></span></div>
+              <table class="lines">
+                <thead><tr><th>โมดูล</th><th>ชื่อ</th><th>สถานะ</th><th>การทำงาน <span class="mk">4</span></th></tr></thead>
+                <tbody>
+                  <tr><td>od19_app_taskbar</td><td>OD19 App Taskbar</td><td><span class="badge gray">ติดตั้งแล้ว</span></td><td>อัปเกรด (Upgrade)</td></tr>
+                  <tr><td>od19_barcode_camera</td><td>OD19 Barcode Camera</td><td><span class="badge gray">ติดตั้งแล้ว</span></td><td>อัปเกรด (Upgrade)</td></tr>
+                  <tr><td>od19_web_navigation</td><td>OD19 Web Navigation</td><td><span class="badge ok">พร้อมติดตั้ง</span></td><td>ติดตั้ง (Install)</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>เมนูลัด <b>การตั้งค่า › ตัวกรองแอป (OD19 Modules)</b> เปิดรายการนี้ได้โดยตรง</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดหน้ารวมแอป แล้วไปที่ “แอป (Apps)”</li>
+            <li>เลือกตัวกรอง <b>OD19 Modules</b> — เห็นเฉพาะโมดูลที่ชื่อขึ้นต้นด้วย <code>od19_</code></li>
+            <li>ใช้ตัวกรอง <b>New OD19 Apps</b> ดูโมดูลของเราที่ยังไม่ได้ติดตั้ง</li>
+            <li>กด <b>ติดตั้ง (Install)</b> หรือ <b>อัปเกรด (Upgrade)</b> ตามต้องการ</li>
+          </ol>
+          <div class="tip">ใช้คู่กับตัวกรอง “New OD19 Apps” เพื่อดูว่าโมดูลของเราตัวไหนยังไม่ได้ติดตั้งบ้างในที่เดียว</div>
+          <div class="mod">โมดูล: <code>od19_apps_filter</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>แถบแอปด้านล่างแบบ Taskbar (ปักหมุด + ช่องค้นหา)</h3>
+          <div class="path">เส้นทาง: หน้าจอทำงาน › <b>แถบล่าง (Taskbar)</b> › ปุ่ม “แอปทั้งหมด” › ปักหมุด/ถอดหมุด › ช่องค้นหา (ชิดขวา)</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧭</span> แอป</div>
+              <div class="mi active">ขาย</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ขาย</span><span>›</span><span class="cur">ใบสั่งขาย</span></div>
+            <div class="sheet">
+              <div class="grp"><div class="gt">แถบล่างสไตล์ Windows (Taskbar)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ไอคอนที่ปักหมุดไว้ <span class="mk">1</span></div><div class="vv chip">🛒 · 📦 · 🧾 · 🧰</div></div>
+                  <div class="fld"><div class="lb">ปุ่ม “แอปทั้งหมด” <span class="mk">2</span></div><div class="vv sel">เปิดหน้าต่างเลือก/ค้นหาแอป</div></div>
+                  <div class="fld"><div class="lb">ช่องค้นหาข้อมูล (ชิดขวา) <span class="mk">3</span></div><div class="vv">ค้นเฉพาะเมนูปัจจุบัน</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>คลิกไอคอน = เปิดแอปทันที · คลิกขวา = ถอดหมุด · ซ่อน/แสดงแถบได้ และจดจำสถานะไว้ในเบราว์เซอร์</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ดู <b>ไอคอนที่ปักหมุด</b> บนแถบล่าง — คลิกเปิดแอปได้ทันที</li>
+            <li>กดปุ่ม <b>“แอปทั้งหมด”</b> เพื่อเลือก/ค้นหาแอป แล้วปักหมุดหรือถอดหมุด</li>
+            <li>ใช้ <b>ช่องค้นหาข้อมูล</b> (ชิดขวา) ค้นเฉพาะข้อมูลในเมนูปัจจุบัน</li>
+            <li>กำหนดขอบเขตการค้นหาได้ที่ <b>Settings ▸ Technical ▸ ขอบเขตการค้นหาแถบแอป</b></li>
+          </ol>
+          <div class="tip">รายการที่ปักหมุดเก็บ <b>แยกตามผู้ใช้</b> (<code>res.users.od19_taskbar_apps</code>) — แต่ละคนตั้งแถบของตัวเองได้</div>
+          <div class="mod">โมดูล: <code>od19_app_taskbar</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>ปุ่มย้อนกลับ / ไปข้างหน้า บนแถบนำทาง (Web Navigation)</h3>
+          <div class="path">เส้นทาง: แถบนำทาง (NavBar) ด้านบน › ปุ่ม <b>◀ ย้อนกลับ</b> / <b>▶ ไปข้างหน้า</b> ถัดจาก Home Menu</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏠</span> หน้าแรก</div>
+              <div class="mi"><span class="mk">1</span>&nbsp;◀ ย้อนกลับ</div>
+              <div class="mi"><span class="mk">2</span>&nbsp;▶ ไปข้างหน้า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ขาย</span><span>›</span><span>ใบสั่งขาย</span><span>›</span><span class="cur">S00042</span></div>
+            <div class="sheet">
+              <div class="grp"><div class="gt">การนำทางเร็ว</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ย้อนกลับ <span class="mk">3</span></div><div class="vv">คีย์ลัด <code>Alt</code> + <code>←</code></div></div>
+                  <div class="fld"><div class="lb">ไปข้างหน้า <span class="mk">3</span></div><div class="vv">คีย์ลัด <code>Alt</code> + <code>→</code></div></div>
+                  <div class="fld"><div class="lb">ความจุประวัติ <span class="mk">4</span></div><div class="vv">สูงสุด 60 หน้า</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>Odoo เขียนทับประวัติเบราว์เซอร์ทุกครั้งที่เปลี่ยนเมนู — โมดูลนี้เก็บประวัติของตัวเองจึงย้อนกลับได้จริงแบบทีละหน้า</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กดปุ่ม <b>◀ ย้อนกลับ</b> เพื่อกลับหน้าที่เปิดก่อนหน้า</li>
+            <li>กดปุ่ม <b>▶ ไปข้างหน้า</b> เพื่อกลับหน้าที่เพิ่งย้อน (ปุ่มจะปิดเมื่อไม่มีประวัติ)</li>
+            <li>ใช้คีย์ลัด <code>Alt</code> + <code>←</code> / <code>Alt</code> + <code>→</code></li>
+            <li>ระบบเก็บประวัติของตัวเองสูงสุด <b>60 หน้า</b></li>
+          </ol>
+          <div class="tip">หน้ารายละเอียดที่เปิดในหน้าต่างใหม่ (Dialog) จะไม่ถูกนับเป็น “หน้า” — ปุ่มย้อนกลับยังใช้ได้ตามปกติ</div>
+          <div class="mod">โมดูล: <code>od19_web_navigation</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>การแจ้งเตือนหลายช่องทาง (Email · Inbox · LINE)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › <b>การแจ้งเตือนหลายช่องทาง</b> › ตั้งค่าช่องทาง/ผู้รับ › <b>ทดสอบส่ง (Send Test)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🔔</span> การแจ้งเตือน</div>
+              <div class="mi active">ช่องทาง</div>
+              <div class="mi">คิวการส่ง</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">การแจ้งเตือนหลายช่องทาง</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ช่องทางแจ้งเตือน (Notification Channels) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;ทดสอบส่ง (Send Test)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>ช่องทาง (Channel) <span class="mk">1</span></th><th>ผู้ให้บริการ</th><th>สถานะ</th></tr></thead>
+                <tbody>
+                  <tr><td>อีเมล (Email)</td><td>SMTP</td><td><span class="badge ok">เปิด</span></td></tr>
+                  <tr><td>กล่องขาเข้า Odoo (Inbox)</td><td>mail</td><td><span class="badge ok">เปิด</span></td></tr>
+                  <tr><td>LINE</td><td>LINE Messaging API</td><td><span class="badge ok">เปิด</span></td></tr>
+                </tbody>
+              </table>
+              <div class="grp"><div class="gt">ผู้รับและคิว</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ตั้งค่าที่คู่ค้า/บริษัท <span class="mk">2</span></div><div class="vv sel">res.partner · res.company</div></div>
+                  <div class="fld"><div class="lb">การรับของผู้ใช้ <span class="mk">3</span></div><div class="vv sel">Notification Preference</div></div>
+                  <div class="fld"><div class="lb">คิวการส่ง (Queue) + cron</div><div class="vv">Notification Queue</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตั้งค่า <b>ช่องทาง (Channel)</b> — Email + Odoo Inbox + LINE Messaging API</li>
+            <li>กำหนดช่องทางผู้รับที่หน้า <b>คู่ค้า/บริษัท</b></li>
+            <li>ตั้ง <b>ความต้องการรับ</b> ของผู้ใช้แต่ละคน (Notification Preference)</li>
+            <li>กด <b>ทดสอบส่ง (Send Test)</b> แล้วเฝ้าดู <b>คิวการส่ง (Queue)</b> ที่ทำงานผ่าน cron</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ถ้าตั้งค่า LINE Messaging API ไม่ครบ (token/ปลายทาง) การส่งผ่าน LINE จะล้มเหลวและค้างในคิว</div>
+          <div class="mod">โมดูล: <code>od19_notification_multi_channel</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>ปรับเรตเงินตราจากธปท. (Currency Rate Bot + Mini Bar)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › <b>สกุลเงิน (Currencies)</b> › เปิดผู้ให้บริการ <b>ธปท. (BOT)</b> › ดูเรต + mini bar บนเอกสาร</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">💱</span> สกุลเงิน</div>
+              <div class="mi active">เรตเงินตรา</div>
+              <div class="mi">ผู้ให้บริการ</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">เรตเงินตรา (Currency Rates)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">เรตเงินตรา (res.currency.rate) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost"><span class="mk">3</span>&nbsp;ดึงเรตล่าสุด (Update)</span><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt">ผู้ให้บริการ (Provider)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ผู้ให้บริการ <span class="mk">1</span></div><div class="vv sel">ธนาคารแห่งประเทศไทย (BOT)</div></div>
+                  <div class="fld"><div class="lb">สกุลเงินเป้าหมาย <span class="mk">2</span></div><div class="vv sel">USD · EUR · CNY (เทียบ THB)</div></div>
+                  <div class="fld"><div class="lb">Smart Date Fallback</div><div class="vv sel">ใช้เรตล่าสุดที่มีเมื่อวันนั้นไม่มี</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>สกุลเงิน</th><th>วันที่</th><th>เรต (เทียบ THB)</th></tr></thead>
+                <tbody>
+                  <tr><td>USD</td><td>2026-12-10</td><td class="num">35.2400</td></tr>
+                  <tr><td>EUR</td><td>2026-12-10</td><td class="num">37.8100</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>Mini Bar แสดงเรตอ้างอิงบนเอกสาร (ใบกำกับ/ใบสั่งขาย/ใบสั่งซื้อ) เปิด-ปิดได้ผ่าน config parameter <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดผู้ให้บริการเรต <b>ธนาคารแห่งประเทศไทย (BOT)</b></li>
+            <li>เลือกสกุลเงินที่ต้องการดึงเรต (USD/EUR/CNY เทียบ THB)</li>
+            <li>กด <b>ดึงเรตล่าสุด (Update)</b> — ระบบดึงตามกำหนดเวลา</li>
+            <li>เปิด/ปิด <b>Mini Bar</b> บนเอกสารผ่าน config parameter</li>
+          </ol>
+          <div class="tip">Smart Date Fallback ใช้เรตล่าสุดที่มีเมื่อวันนั้นไม่มีเรต — เหมาะกับวันที่ย้อนหลัง/วันหยุด</div>
+          <div class="mod">โมดูล: <code>od19_currency_rate_bot</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>ฟอนต์ไทย (Sarabun) และปีพุทธศักราช (พ.ศ.)</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › ทั่วไป (General Settings) › <b>การแปลท้องถิ่นไทย (Thai Localization)</b> › ตั้งค่า พ.ศ. + ฟอนต์</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚙️</span> การตั้งค่า</div>
+              <div class="mi active">ทั่วไป</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">ทั่วไป (General Settings)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">การแปลท้องถิ่นไทย (Thai Localization) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ค่าเริ่มต้นที่ระบบตั้งให้</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ใช้ปีพุทธศักราช (Use Buddhist Year) <span class="mk">1</span></div><div class="vv sel">เปิด (พ.ศ.)</div></div>
+                  <div class="fld"><div class="lb">ฟอนต์บริษัท (font) <span class="mk">2</span></div><div class="vv">Sarabun</div></div>
+                  <div class="fld"><div class="lb">ฟอนต์สำรอง</div><div class="vv">Noto Sans Thai · Tahoma</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>โมดูลฟอนต์ไม่มีเมนูตั้งค่า — บังคับ Sarabun ทั้งหน้าเว็บและรายงาน PDF ผ่าน <code>@font-face</code> โดยแนบไฟล์ฟอนต์มาด้วย <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>การตั้งค่า › ทั่วไป › การแปลท้องถิ่นไทย</b> แล้วติ๊ก/ถอด <b>Use Buddhist Year (พ.ศ.)</b></li>
+            <li>ตรวจช่อง <b>ฟอนต์บริษัท (font)</b> = <code>Sarabun</code></li>
+            <li>เปิดรายงานไทยฉบับใดก็ได้ — ปีในวันที่จะแสดงเป็น <b>พ.ศ.</b> (เช่น 2568 แทน 2025)</li>
+            <li>ฟอนต์ทำงานอัตโนมัติทั้งหน้าเว็บและรายงาน QWeb PDF</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: “Use Buddhist Year” เป็นการตั้งค่า <b>ต่อบริษัท</b> — ถ้ามีหลายบริษัทต้องตั้งแยกกัน</div>
+          <div class="tip">เมื่อติดตั้งครั้งแรก ระบบตั้งค่าให้อัตโนมัติ (ฟอนต์ Sarabun + เปิดปี พ.ศ.) ให้ทุกบริษัทในฐานข้อมูล</div>
+          <div class="mod">โมดูล: <code>od19_thai_localization_base</code> (+ <code>od19_thai_font_support</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>สแกนบาร์โค้ดด้วยกล้อง (Barcode Camera)</h3>
+          <div class="path">เส้นทาง: แอปการสแกน › <b>สแกนบาร์โค้ด (Scan)</b> › เลือกงาน (รับ/ส่ง/นับสต็อก) › ยิงกล้อง › บันทึกผล + ประวัติ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📷</span> สแกนบาร์โค้ด</div>
+              <div class="mi active">สแกน</div>
+              <div class="mi">ประวัติการสแกน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>สแกนบาร์โค้ด</span><span>›</span><span class="cur">สแกน (WH/IN/00042)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สแกนบาร์โค้ดด้วยกล้อง <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">2</span>&nbsp;เปิดกล้อง (Start Camera)</span></div></div>
+              <div class="grp"><div class="gt">งานที่กำลังทำ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ประเภทงาน (Operation) <span class="mk">1</span></div><div class="vv sel">รับสินค้า (Receipt)</div></div>
+                  <div class="fld"><div class="lb">เอกสารอ้างอิง</div><div class="vv">WH/IN/00042</div></div>
+                  <div class="fld"><div class="lb">รหัสที่สแกน (Barcode) <span class="mk">3</span></div><div class="vv">8850001234567</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>เวลา</th><th>รหัสบาร์โค้ด</th><th>สินค้า</th><th>จำนวน <span class="mk">4</span></th></tr></thead>
+                <tbody>
+                  <tr><td>09:14:02</td><td>8850001234567</td><td>ท่อ PVC 2 นิ้ว</td><td class="num">50</td></tr>
+                  <tr><td>09:14:37</td><td>8850007654321</td><td>ข้อต่อ PVC 2 นิ้ว</td><td class="num">80</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>ทุกการสแกนถูกบันทึกใน <b>ประวัติการสแกน (Scan Log)</b> เพื่อตรวจสอบย้อนหลังได้</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดงานที่ต้องการ — <b>รับสินค้า / ส่งสินค้า / นับสต็อก</b></li>
+            <li>กด <b>เปิดกล้อง (Start Camera)</b> แล้วเล็งไปที่บาร์โค้ด</li>
+            <li>ระบบอ่านรหัสและเพิ่มจำนวนให้อัตโนมัติ</li>
+            <li>ตรวจและบันทึกผล — ทุกการสแกนลง <b>ประวัติการสแกน (Scan Log)</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: กล้องต้องได้รับอนุญาตเข้าถึง (permission) ในเบราว์เซอร์/อุปกรณ์ มิฉะนั้นจะเปิดกล้องไม่ได้</div>
+          <div class="mod">โมดูล: <code>od19_barcode_camera</code> (depends <code>stock</code> · <code>barcodes</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>คำใบ้ในช่องกรอก และค่าเริ่มต้น UI</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › ทั่วไป › <b>ข้อความแนะนำในช่องกรอก (Field Hints)</b> › เปิด/ปิด › รีเฟรชหน้าเว็บ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚙️</span> การตั้งค่า</div>
+              <div class="mi active">ทั่วไป</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">ทั่วไป (General Settings)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ข้อความแนะนำในช่องกรอก (Field Hints) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">การตั้งค่า</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">เปิดใช้ข้อความแนะนำ <span class="mk">1</span></div><div class="vv sel">เปิด (ค่าเริ่มต้น)</div></div>
+                  <div class="fld"><div class="lb">ใช้กับโมดูลมาตรฐาน (Core/OCA) ด้วย <span class="mk">2</span></div><div class="vv sel">ปิด (เฉพาะโมดูล od19_)</div></div>
+                  <div class="fld"><div class="lb">ตัวอย่างที่แสดงในช่องกรอก <span class="mk">3</span></div><div class="vv empty">ตัวอย่าง: 08x-xxx-xxxx</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ค่าเริ่มต้น UI อัตโนมัติ: เมนูตั้งค่าอยู่ท้ายแอปเสมอ · จัดกลุ่มเมนู NavBar · เปิดช่อง “ส่วนลด (Discount)” ในใบเสนอราคา <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>การตั้งค่า › ทั่วไป › ข้อความแนะนำในช่องกรอก</b></li>
+            <li>เปิด/ปิดสวิตช์ “ข้อความแนะนำในช่องกรอก” (ค่าเริ่มต้นเปิด)</li>
+            <li>ติ๊ก <b>“ใช้กับโมดูลมาตรฐาน (Core/OCA) ด้วย”</b> หากต้องการให้แสดงกับทุกโมดูล</li>
+            <li>รีเฟรชหน้าเว็บ เพื่อให้ค่าที่เปลี่ยนมีผล</li>
+          </ol>
+          <div class="tip">ค่าเริ่มต้น UI (<code>od19_ui_defaults</code>) ทำงานอัตโนมัติ — ปรับเมนูตั้งค่าให้อยู่ท้าย จัดกลุ่ม NavBar และเปิดช่องส่วนลดให้</div>
+          <div class="mod">โมดูล: <code>od19_field_hints</code> (+ <code>od19_ui_defaults</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>ประกาศบริษัท (Announcement) พร้อมใบรับทราบ</h3>
+          <div class="path">เส้นทาง: แอป <b>ประกาศ (Announcements)</b> › สร้างใหม่ › เลือกประเภท + เป้าหมาย › <b>เผยแพร่ (Publish)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📢</span> ประกาศ</div>
+              <div class="mi active">ประกาศ</div>
+              <div class="mi">กำหนดการหมดอายุ</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ประกาศ (Announcements)</span><span>›</span><span class="cur">ประกาศ</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ประกาศบริษัท (announcement) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;เผยแพร่ (Publish)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>หัวข้อ (Title) <span class="mk">1</span></th><th>ประเภท (Type)</th><th>เป้าหมาย (Target)</th><th>สถานะ</th><th>อ่านแล้ว</th></tr></thead>
+                <tbody>
+                  <tr><td>ประชุมประจำเดือน ธันวาคม</td><td><span class="badge gray">Info</span></td><td>ทั้งบริษัท (Company-wide)</td><td><span class="badge ok">เผยแพร่แล้ว</span></td><td class="num">24</td></tr>
+                  <tr><td>ปิดระบบปรับปรุงคืนนี้ 22:00 น.</td><td><span class="badge warn">Mandatory</span></td><td>ทั้งบริษัท (Company-wide)</td><td><span class="badge ok">เผยแพร่แล้ว</span></td><td class="num">31</td></tr>
+                  <tr><td>อบรมความปลอดภัยในโรงงาน</td><td><span class="badge bad">Warning</span></td><td>แผนก (Department)</td><td><span class="badge gray">ร่าง</span></td><td class="num">0</td></tr>
+                </tbody>
+              </table>
+              <div class="grp"><div class="gt">เนื้อหา และการรับรู้</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">เนื้อหา (Content) <span class="mk">2</span></div><div class="vv sel">แท็บ Content (HTML)</div></div>
+                  <div class="fld"><div class="lb">ใบรับทราบ (Read Receipts) <span class="mk">3</span></div><div class="vv sel">24/35 คน · ลงเวลาอ่าน</div></div>
+                  <div class="fld"><div class="lb">การแจ้งเตือนหลายช่องทาง</div><div class="vv sel">Email · Inbox · LINE</div></div>
+                </div>
+              </div>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>ประกาศชนิด <b>Warning / Mandatory</b> จะ push ผ่านช่องทางที่ตั้งไว้ทันทีที่กดเผยแพร่ และมี cron <b>“Announcement: unpublish expired”</b> ปิดประกาศที่เลยวันหมดอายุทุกวัน</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดแอป <b>ประกาศ (Announcements)</b> แล้วสร้างรายการใหม่</li>
+            <li>เลือก <b>ประเภท (Info / Warning / Mandatory)</b> และ <b>เป้าหมาย (ทั้งบริษัท / แผนก / บทบาท)</b></li>
+            <li>เขียนเนื้อหาในแท็บ <b>Content</b> และตั้ง <b>วันหมดอายุ (Expiry Date)</b></li>
+            <li>กด <b>เผยแพร่ (Publish)</b> — ชนิด Warning/Mandatory จะส่งผ่าน Email · Inbox · LINE อัตโนมัติ</li>
+            <li>ดูผู้รับรู้ในแท็บ <b>ใบรับทราบ (Read Receipts)</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ต้องระบุวันหมดอายุ — cron จะปิดประกาศที่เลยกำหนดให้เอง</div>
+          <div class="mod">โมดูล: <code>od19_announcement</code> (depends <code>od19_notification_multi_channel</code> · <code>base_user_role</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>ฟิลด์ไทยของคู่ค้า และรหัสคู่ค้าอัตโนมัติ (C / V)</h3>
+          <div class="path">เส้นทาง: ผู้ติดต่อ (Contacts) › <b>คู่ค้าใหม่/แก้ไข</b> › กรอกข้อมูลภาษี + ที่อยู่ไทย › <b>บันทึก</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> ผู้ติดต่อ</div>
+              <div class="mi active">ผู้ติดต่อ</div>
+              <div class="mi">การกำหนดค่า</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ผู้ติดต่อ (Contacts)</span><span>›</span><span class="cur">คู่ค้าใหม่</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ข้อมูลคู่ค้าไทย (res.partner) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลภาษี และชื่อภาษาไทย/อังกฤษ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อในใบกำกับภาษี (Tax Name) <span class="mk">1</span></div><div class="vv sel">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">รหัสสาขา (Branch Code) 5 หลัก <span class="mk">2</span></div><div class="vv sel">00000</div></div>
+                  <div class="fld"><div class="lb">ชื่อ/ที่อยู่อังกฤษ (Name/Address EN)</div><div class="vv sel">Siam Construction Co., Ltd.</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">ที่อยู่ไทยเพิ่มเติม</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ตำบล/แขวง (Subdistrict)</div><div class="vv sel">สีลม</div></div>
+                  <div class="fld"><div class="lb">อำเภอ/เขต (Amphoe)</div><div class="vv sel">เขตบางรัก</div></div>
+                  <div class="fld"><div class="lb">โทรสาร (Fax)</div><div class="vv empty">02-xxx-xxxx</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">รหัสคู่ค้าอัตโนมัติ (od19_partner_document_sequence)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">รหัสลูกค้า (Customer · C) <span class="mk">3</span></div><div class="vv sel">C0043</div></div>
+                  <div class="fld"><div class="lb">รหัสผู้จำหน่าย (Vendor · V)</div><div class="vv sel">V0012</div></div>
+                  <div class="fld"><div class="lb">ตั้งรหัสอัตโนมัติ (Auto Running)</div><div class="vv sel">เปิด</div></div>
+                </div>
+              </div>
+              <div class="alert warn" style="margin-top:8px"><span>⚠️</span><span>ถ้าคู่ค้าเป็น <b>ทั้งลูกค้า + ผู้จำหน่าย</b> ระบบจะปิด Auto Running ให้เอง (ไม่สร้างรหัสอัตโนมัติ) — ต้องกรอก Reference เองเพื่อไม่ให้รหัสซ้ำสองแบบ <span class="mk">4</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>ผู้ติดต่อ</b> แล้วสร้าง/แก้ไขคู่ค้า</li>
+            <li>กรอก <b>ชื่อในใบกำกับภาษี (Tax Name)</b> และชื่อ/ที่อยู่อังกฤษ</li>
+            <li>ใส่ <b>รหัสสาขา 5 หลัก</b> (สำนักงานใหญ่ = <code>00000</code>)</li>
+            <li>ตรวจ <b>รหัสอัตโนมัติ</b> — ลูกค้าได้ <code>C####</code> ผู้จำหน่ายได้ <code>V####</code></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: รหัสสาขาต้องเป็นตัวเลข 5 หลักเท่านั้น มิฉะนั้นระบบบล็อกการบันทึก</div>
+          <div class="tip">คู่ค้าเป็นทั้งลูกค้า + ผู้จำหน่าย: ระบบตั้ง Auto Running = ปิด ให้ ผู้ใช้ต้องกรอก Reference เอง</div>
+          <div class="mod">โมดูล: <code>od19_partner_thai_fields</code> (+ <code>od19_partner_document_sequence</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>ร่างอัตโนมัติ (Offline Draft) กู้คืนได้</h3>
+          <div class="path">เส้นทาง: พิมพ์เอกสาร › <b>บันทึกร่างอัตโนมัติ</b> › เปิดเดิมอีกครั้ง › กู้คืน/ทิ้ง (Restore / Discard)</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📝</span> การตั้งค่า</div>
+              <div class="mi active">ร่างของฉัน</div>
+              <div class="mi">หมดอายุ</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">ร่างอัตโนมัติ (Offline Draft)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ร่างอัตโนมัติ (od19.draft) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn ghost"><span class="mk">4</span>&nbsp;บันทึกร่างเดี๋ยวนี้ (Save now)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>เอกสาร (Model)</th><th>เลขที่</th><th>สถานะ</th><th>ปรับปรุงล่าสุด</th><th>หมดอายุ</th></tr></thead>
+                <tbody>
+                  <tr><td>ใบสั่งขาย (sale.order)</td><td>ใหม่ (new)</td><td><span class="badge ok">ใช้งาน (Active)</span></td><td>2026-12-11 10:24</td><td>2026-12-18</td></tr>
+                  <tr><td>ใบสั่งซื้อ (purchase.order)</td><td>PO00015</td><td><span class="badge ok">ใช้งาน (Active)</span></td><td>2026-12-10 16:02</td><td>2026-12-17</td></tr>
+                </tbody>
+              </table>
+              <div class="grp"><div class="gt">การตั้งค่า</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">หน่วงก่อนบันทึก (Debounce) <span class="mk">1</span></div><div class="vv sel">2 วินาที</div></div>
+                  <div class="fld"><div class="lb">อายุร่าง (TTL) <span class="mk">2</span></div><div class="vv sel">7 วัน</div></div>
+                  <div class="fld"><div class="lb">ขนาดไฟล์แนบสูงสุด <span class="mk">3</span></div><div class="vv sel">5 MB</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">เอกสารที่เปิดใช้</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ขาย / จัดซื้อ</div><div class="vv sel">sale.order · purchase.order · purchase.request</div></div>
+                  <div class="fld"><div class="lb">อื่น ๆ</div><div class="vv sel">account.analytic.line</div></div>
+                  <div class="fld"><div class="lb">ฝั่งพอร์ทัล</div><div class="vv sel">บันทึกฝั่งพอร์ทัลด้วย (frontend)</div></div>
+                </div>
+              </div>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>เมื่อเปิดเอกสารเดิมอีกครั้ง จะมีแบนเนอร์ <b>“มีร่างที่บันทึกไว้”</b> ให้กู้คืน (Restore) หรือทิ้ง (Discard)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>พิมพ์เอกสาร (ใบสั่งขาย/ใบสั่งซื้อ ฯลฯ) — ระบบบันทึกร่างให้อัตโนมัติหลังหยุดพิมพ์ <b>2 วินาที</b></li>
+            <li>ร่างมีอายุ <b>7 วัน</b> — ครบกำหนด cron จะลบทิ้งให้เอง</li>
+            <li>ไฟล์แนบในร่างจำกัดไม่เกิน <b>5 MB</b></li>
+            <li>เปิดเอกสารเดิมอีกครั้ง → เลือก <b>กู้คืน (Restore)</b> หรือ <b>ทิ้ง (Discard)</b></li>
+          </ol>
+          <div class="tip">ร่างเก็บแยกตามผู้ใช้ + เอกสาร และเก็บเฉพาะฟิลด์เชิงเดี่ยว — ไม่เก็บฟิลด์ความสัมพันธ์ (Many2one/Many2many)</div>
+          <div class="mod">โมดูล: <code>od19_offline_draft</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 12 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">12</div>
+        <div>
+          <h3>ฟีเจอร์เบ็ดเตล็ด &amp; Runtime Guard</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › เทคนิค › <b>Misc Features</b> › Runtime Guard › <b>เรียกตรวจรันไทม์ (Run Runtime Check)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚙️</span> การตั้งค่า</div>
+              <div class="mi active">เทคนิค</div>
+              <div class="mi">Misc Features</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>เทคนิค</span><span>›</span><span class="cur">Runtime Guard</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สแนปช็อตการรันไทม์ (od19.runtime.guard) <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;เรียกตรวจรันไทม์ (Run Check)</span></div></div>
+              <table class="lines">
+                <thead><tr><th>วันที่ตรวจ</th><th>เวอร์ชัน Odoo</th><th>เวอร์ชัน Python</th><th>จำนวนโมดูล</th><th>ขนาดฐานข้อมูล (MB)</th></tr></thead>
+                <tbody>
+                  <tr><td>2026-12-11 09:00</td><td>19.0</td><td>3.12</td><td class="num">412</td><td class="num">268.4</td></tr>
+                </tbody>
+              </table>
+              <div class="grp"><div class="gt">ฟีเจอร์เบ็ดเตล็ดในโมดูลเดียวกัน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">โลโก้ ISO (ISO Logo) <span class="mk">2</span></div><div class="vv sel">od19_logo_iso (บนเอกสาร/รายงาน)</div></div>
+                  <div class="fld"><div class="lb">อีเมลบนเอกสาร (Document E-mails) <span class="mk">3</span></div><div class="vv sel">sales@ / accounts@auto-info.co.th</div></div>
+                  <div class="fld"><div class="lb">รายงานลูกค้าซื้อซ้ำ (Repeat Customer Enhanced) <span class="mk">4</span></div><div class="vv sel">Sales ▸ Reporting</div></div>
+                </div>
+              </div>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>Runtime Guard ทำงานแบบ <b>เรียกด้วยมือเท่านั้น (manual trigger)</b> — กล่องยืนยันมีปุ่ม “Run Check” ไม่ตั้งเป็น cron</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ไป <b>การตั้งค่า › เทคนิค › Misc Features › Runtime Guard</b> แล้วกด <b>เรียกตรวจรันไทม์</b></li>
+            <li>ระบบเก็บสแนปช็อต (เวอร์ชัน Odoo/Python · จำนวนโมดูล · ขนาดฐานข้อมูล) ไว้ให้ตรวจย้อนหลัง</li>
+            <li>อัปโหลด <b>โลโก้ ISO</b> ได้ที่ การตั้งค่า › บริษัท</li>
+            <li>ตั้ง <b>อีเมลบนเอกสาร</b> (ฝ่ายขาย/บัญชี) และดูรายงาน <b>ลูกค้าซื้อซ้ำ</b> ที่ Sales ▸ Reporting</li>
+          </ol>
+          <div class="tip">Runtime Guard เป็นเครื่องมือวินิจฉัย ไม่ใช่ด่านบังคับ — เรียกเมื่อต้องการตรวจสุขภาพระบบเท่านั้น</div>
+          <div class="mod">โมดูล: <code>od19_misc_features</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาคตั้งค่า &amp; เครื่องมือ)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>ฟอนต์ไทยไม่มีเมนูตั้งค่า</b> โมดูลฟอนต์ทำงานอัตโนมัติทั้งหน้าเว็บและรายงาน PDF — ผู้ออกแบบตั้งใจไม่ให้ผู้ใช้สลับฟอนต์เอง เพื่อให้หน้าจอสอดคล้องกัน</div>
+      <div class="ec"><b>ปีพุทธศักราชเป็นค่าต่อบริษัท</b> การตั้งค่า “Use Buddhist Year (พ.ศ.)” แยกตามบริษัท — ถ้ามีหลายบริษัทต้องตรวจสอบและตั้งค่าแต่ละบริษัทแยกกัน</div>
+      <div class="ec"><b>รหัสสาขาต้อง 5 หลัก</b> ช่อง Branch Code ยอมรับเฉพาะตัวเลข 5 หลัก (สำนักงานใหญ่ <code>00000</code>) — กรอกผิดระบบไม่ยอมบันทึก</div>
+      <div class="ec"><b>คู่ค้าเป็นทั้งลูกค้า + ผู้จำหน่าย</b> ระบบจะไม่สร้างรหัสอัตโนมัติ (C/V) ให้ — ผู้ใช้ต้องกรอกรหัสอ้างอิงเองเพื่อไม่ให้รหัสซ้ำสองแบบ</div>
+      <div class="ec"><b>รหัสคู่ค้าที่ออกแล้วไม่ทับ</b> ถ้าต้องการรหัสชุดใหม่ ต้องยืนยันว่าช่อง Reference ว่างจริงก่อนบันทึก (อย่าใส่ “New” หรือ “/”)</div>
+      <div class="ec"><b>Taskbar ค้นหาเฉพาะเมนูปัจจุบัน</b> ช่องค้นหาบนแถบแอปค้นข้อมูลในเมนูที่เปิดอยู่เท่านั้น ไม่ค้นข้ามเมนู</div>
+      <div class="ec"><b>คำใบ้ช่องกรอกแสดงเฉพาะฟิลด์ od19_</b> โดยค่าเริ่มต้นคำใบ้ (Field Hints) แสดงเฉพาะฟิลด์ที่โมดูลของเราเพิ่ม — ต้องติ๊ก “ใช้กับ Core/OCA” จึงจะเห็นในโมดูลมาตรฐาน</div>
+      <div class="ec"><b>ร่างอัตโนมัติเก็บเฉพาะฟิลด์เชิงเดี่ยว</b> ร่าง (Offline Draft) ไม่เก็บฟิลด์ความสัมพันธ์ (Many2one/Many2many) และจำกัดไฟล์แนบไม่เกิน 5 MB · ร่างเก็บแยกตามผู้ใช้ + เอกสาร</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 18 ตั้งค่า &amp; เครื่องมือ</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

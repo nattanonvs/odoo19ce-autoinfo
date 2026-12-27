@@ -8,7 +8,7 @@ from odoo.exceptions import UserError
 class ServiceCard(models.Model):
     _name = 'od19.service.card'
     _description = 'Service Card'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'od19.validation.mixin']
     _order = 'service_date desc'
 
     name = fields.Char(
@@ -172,26 +172,83 @@ class ServiceCard(models.Model):
                 vals['name'] = self.env['ir.sequence'].next_by_code('od19.service.card') or _('New')
         return super().create(vals_list)
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Document checks enforced before a service card moves forward.
+
+        Confirming a service card requires knowing who will perform the
+        service; completing it requires a record of the work that was done.
+        The messages answer What / Where / What-to-do.
+        """
+        section = _('Service Card')
+        confirm_fields = ['technician_id']
+        done_fields = ['description']
+        return {
+            'confirm': (
+                confirm_fields,
+                {field_name: section for field_name in confirm_fields},
+                {
+                    'technician_id': _(
+                        'assign the technician who will perform the service'
+                    ),
+                },
+            ),
+            'done': (
+                done_fields,
+                {field_name: section for field_name in done_fields},
+                {
+                    'description': _('record what was done during the service'),
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_confirm(self):
         for card in self:
             if card.state != 'draft':
-                raise UserError(_('Only draft service cards can be confirmed.'))
+                raise UserError(_(
+                    "Cannot confirm this service card because it is in "
+                    "'%(state)s' status. Only draft service cards can be confirmed."
+                ) % {'state': card.state})
+            card._od19_gate('confirm', _('confirm this service card'))
             card.state = 'confirmed'
 
     def action_done(self):
         for card in self:
             if card.state != 'confirmed':
-                raise UserError(_('Only confirmed service cards can be marked done.'))
+                raise UserError(_(
+                    "Cannot mark this service card as done because it is in "
+                    "'%(state)s' status. Only confirmed service cards can be "
+                    "marked done."
+                ) % {'state': card.state})
+            card._od19_gate('done', _('mark this service card as done'))
             card.state = 'done'
 
     def action_cancel(self):
         for card in self:
             if card.state == 'done':
-                raise UserError(_('Cannot cancel a done service card.'))
+                raise UserError(_(
+                    "Cannot cancel this service card because it is in 'done' "
+                    "status. A completed service card cannot be cancelled."
+                ))
             card.state = 'cancelled'
 
     def action_reset_to_draft(self):
         for card in self:
             if card.state == 'done':
-                raise UserError(_('Cannot reset a done service card to draft.'))
+                raise UserError(_(
+                    "Cannot reset this service card to draft because it is in "
+                    "'done' status. A completed service card cannot be reset."
+                ))
             card.state = 'draft'

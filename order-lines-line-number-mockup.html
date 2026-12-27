@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AutoInfo · คอลัมน์ "ลำดับที่" ในบรรทัดเอกสาร (Mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --maroon:#9E2424;
+    --maroon-2:#c33a3a;
+    --ink:#1d1f24;
+    --ink-2:#4b4f58;
+    --ink-3:#8a8f99;
+    --line:rgba(120,120,140,.16);
+    --glass:rgba(255,255,255,.62);
+    --glass-strong:rgba(255,255,255,.82);
+    --ok:#0f8a5f;
+    --warn:#b7791f;
+    --shadow:0 10px 30px rgba(35,20,60,.10), 0 2px 8px rgba(35,20,60,.06);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Sarabun','Noto Sans Thai',Tahoma,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 600px at 8% -8%, #ffe9e6 0%, rgba(255,233,230,0) 60%),
+      radial-gradient(900px 500px at 100% 0%, #e9f0ff 0%, rgba(233,240,255,0) 55%),
+      radial-gradient(900px 700px at 80% 100%, #eafaf3 0%, rgba(234,250,243,0) 60%),
+      linear-gradient(180deg,#f7f8fb 0%,#eef0f6 100%);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    border-radius:26px;padding:34px 34px 30px;
+    background:linear-gradient(135deg, rgba(158,36,36,.96), rgba(120,24,60,.94) 55%, rgba(66,26,86,.94));
+    color:#fff;box-shadow:0 22px 50px rgba(110,30,60,.28);
+  }
+  .hero:after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(520px 220px at 88% 10%, rgba(255,255,255,.30), rgba(255,255,255,0) 60%);
+    pointer-events:none;
+  }
+  .hero .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;font-weight:600}
+  .hero h1{margin:8px 0 6px;font-size:30px;font-weight:700;letter-spacing:-.01em}
+  .hero p{margin:0;max-width:780px;opacity:.94;font-size:15.5px}
+  .hero .chips{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+    backdrop-filter:blur(6px);
+  }
+
+  h2.sec{
+    font-size:19px;font-weight:700;margin:42px 0 8px;
+    display:flex;align-items:center;gap:10px;
+  }
+  h2.sec .n{
+    display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;
+    background:linear-gradient(135deg,var(--maroon),var(--maroon-2));color:#fff;font-size:14px;
+    box-shadow:0 6px 14px rgba(158,36,36,.35)
+  }
+  .sec-sub{color:var(--ink-3);font-size:14px;margin:0 0 16px}
+
+  .glass{
+    background:var(--glass);border:1px solid rgba(255,255,255,.65);
+    backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+  }
+
+  /* ---------- Cards ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .pcard{padding:18px 18px 16px}
+  .pcard .ic{
+    width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;
+    background:linear-gradient(135deg,#ffe7e5,#ffd9d7);color:var(--maroon);margin-bottom:10px;
+    border:1px solid rgba(158,36,36,.14)
+  }
+  .pcard h3{margin:0 0 5px;font-size:15px}
+  .pcard p{margin:0;font-size:13.5px;color:var(--ink-2)}
+
+  .principles{display:flex;flex-wrap:wrap;gap:10px}
+  .pr{
+    flex:1 1 210px;padding:14px 16px;border-radius:14px;
+    background:var(--glass-strong);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow)
+  }
+  .pr b{display:block;font-size:14px;margin-bottom:3px}
+  .pr span{font-size:12.8px;color:var(--ink-3)}
+  .pr .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--maroon);margin-right:8px;vertical-align:middle}
+
+  /* ---------- Screen frame ---------- */
+  .screen{margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid rgba(120,120,140,.18);background:#fff;box-shadow:var(--shadow)}
+  .sbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(180deg,#f6f6f9,#eceef3);border-bottom:1px solid var(--line)}
+  .sbar .lights{display:flex;gap:6px}
+  .sbar .lights i{width:11px;height:11px;border-radius:50%;display:block}
+  .sbar .lights i:nth-child(1){background:#ff5f57}
+  .sbar .lights i:nth-child(2){background:#febc2e}
+  .sbar .lights i:nth-child(3){background:#28c840}
+  .sbar .title{font-size:13px;color:var(--ink-2);font-weight:600}
+  .sbar .tag{margin-left:auto;font-size:11.5px;color:#fff;background:linear-gradient(135deg,var(--maroon),var(--maroon-2));padding:3px 10px;border-radius:999px;font-weight:600}
+
+  .topbar{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);background:#fff}
+  .topbar .crumb{font-size:12.6px;color:var(--ink-3)}
+  .topbar .crumb b{color:var(--ink);font-weight:600}
+  .topbar .status{margin-left:auto;display:flex;gap:6px}
+  .st{font-size:12px;font-weight:600;padding:3px 12px;border-radius:999px;background:#eef0f4;color:var(--ink-3)}
+  .st.on{background:linear-gradient(135deg,var(--maroon),var(--maroon-2));color:#fff}
+
+  .sheet{padding:18px 20px 22px}
+  .docid{font-size:19px;font-weight:700;margin:0}
+  .docid small{font-size:12.6px;color:var(--ink-3);font-weight:500;margin-left:6px}
+  .frow{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;align-items:center;padding:5px 0}
+  .frow label{font-size:13px;color:var(--ink-3);text-align:right}
+  .fval{font-size:13.6px;font-weight:500}
+  .fval .pill{background:#f2f4f8;border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:12.6px}
+
+  /* ---------- Odoo list ---------- */
+  .olist{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  table.t{width:100%;border-collapse:collapse;font-size:13px}
+  table.t th{text-align:left;font-weight:600;color:var(--ink-3);font-size:12.1px;padding:9px 9px;border-bottom:1.5px solid var(--line);white-space:nowrap;background:#fafbfd}
+  table.t td{padding:9px;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.t td.num,table.t th.num{text-align:right;font-variant-numeric:tabular-nums}
+  table.t tr:last-child td{border-bottom:none}
+  table.t .prod{font-weight:600}
+  table.t .desc{font-size:11.6px;color:var(--ink-3)}
+  .tfoot td{font-weight:700;background:#fafbfd}
+  .tfoot .lbl{text-align:right;color:var(--ink-2);font-weight:600}
+
+  /* NEW: the line-number column */
+  table.t th.colno,table.t td.colno{
+    width:52px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  table.t td.colno{color:var(--ink-3);font-weight:600;font-size:12.6px}
+  table.t.dim td.colno{color:#c3c7d1}
+  .hl-col{background:linear-gradient(180deg, rgba(158,36,36,.06), rgba(158,36,36,.02));}
+  .hl-col th.hl-col{background:linear-gradient(180deg, rgba(158,36,36,.14), rgba(158,36,36,.06));color:var(--maroon)}
+  .chip-num{
+    display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;
+    background:rgba(158,36,36,.10);color:var(--maroon);font-weight:700;font-size:11.8px
+  }
+  .grip{color:#c3c7d1;font-size:14px;margin-right:4px}
+  .newband{background:rgba(158,36,36,.05)}
+
+  /* ---------- Points & pointers ---------- */
+  .pointer{position:relative}
+  .pn{
+    position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;
+    background:linear-gradient(135deg,#ffd86b,#f5a623);color:#3a2a00;font-weight:800;font-size:13px;
+    display:grid;place-items:center;box-shadow:0 4px 12px rgba(245,166,35,.5);border:2px solid #fff;z-index:5
+  }
+
+  /* ---------- Options compare ---------- */
+  .opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .opt{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .opt .hd{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .opt .hd h4{margin:0;font-size:14.6px}
+  .opt .hd .badge{margin-left:auto}
+  .opt .bd{padding:16px}
+  .opt .bd p{margin:0 0 10px;font-size:13.2px;color:var(--ink-2)}
+  .opt ul{margin:6px 0 0;padding-left:18px;font-size:12.8px;color:var(--ink-2)}
+  .opt ul li{margin:4px 0}
+  .rec{border:1.6px solid rgba(158,36,36,.42)}
+  .badge{font-size:11.2px;font-weight:600;padding:2px 9px;border-radius:999px;display:inline-block}
+  .badge.b-rec{background:rgba(15,138,95,.14);color:var(--ok)}
+  .badge.b-alt{background:rgba(90,90,120,.10);color:#5a5a78}
+  .demo{margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .demo table{width:100%;border-collapse:collapse;font-size:12.4px}
+  .demo td{padding:7px 9px;border-bottom:1px solid var(--line)}
+  .demo tr:last-child td{border-bottom:none}
+
+  /* ---------- Scope table ---------- */
+  .scope td .mod{font-weight:600}
+  .scope td .mdl{font-family:'SFMono-Regular',Consolas,monospace;font-size:11.8px;color:var(--ink-3)}
+  .tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+  .tag.std{background:#eef0f4;color:#5a5a78}
+  .tag.own{background:rgba(158,36,36,.10);color:var(--maroon)}
+
+  .note{
+    margin-top:14px;padding:13px 16px;border-radius:12px;font-size:13px;color:var(--ink-2);
+    background:rgba(183,121,31,.08);border:1px solid rgba(183,121,31,.25)
+  }
+  .note b{color:var(--warn)}
+  .formula{
+    margin-top:14px;padding:15px 18px;border-radius:14px;font-size:13.4px;
+    background:#20122b;color:#f4ecff;font-family:'SFMono-Regular',Consolas,monospace;overflow:auto;line-height:1.7
+  }
+  .formula .c{color:#c8a6ff}
+  .formula .g{color:#92e6c1}
+  .formula .y{color:#ffd86b}
+  .lead{font-size:13.6px;color:var(--ink-2);margin:0 0 14px}
+  .ask{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .ask .q{flex:1 1 320px;padding:15px 16px;border-radius:14px;background:var(--glass-strong);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow)}
+  .ask .q b{display:block;font-size:13.8px;margin-bottom:4px}
+  .ask .q p{margin:0;font-size:12.9px;color:var(--ink-2)}
+  .foot{margin-top:44px;text-align:center;color:var(--ink-3);font-size:12.6px}
+
+  @media (max-width:900px){
+    .grid3,.opts{grid-template-columns:1fr}
+    .frow{grid-template-columns:110px 1fr}
+    .hero h1{font-size:23px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="kicker">AutoInfo · Odoo 19 CE · ตัวอย่างหน้าจอ (Mockup)</div>
+    <h1>เพิ่มคอลัมน์ "ลำดับที่" ในบรรทัดเอกสาร (Order Lines)</h1>
+    <p>แสดงเลขลำดับ 1, 2, 3 … หน้าแต่ละแถวในหน้ารายการของเอกสาร (ใบสั่งขาย · ใบสั่งซื้อ · ใบแจ้งหนี้/บิล · ใบรับ/ใบส่งของ · ใบเบิกค่าใช้จ่าย ฯลฯ)
+       เพื่อให้ทุกคนอ้างอิงถึง "บรรทัดที่เท่าไร" ได้ตรงกันทั้งการคุยงาน การแจ้งปัญหา และการตรวจสอบย้อนหลัง</p>
+    <div class="chips">
+      <span class="chip">แสดงอัตโนมัติ · ไม่ต้องคีย์</span>
+      <span class="chip">เรียงตามลำดับแถวจริง</span>
+      <span class="chip">ใช้ทั่วทุกโมดูลที่มีบรรทัดเอกสาร</span>
+      <span class="chip">ยืนยัน: ตัวเลขล้วน · นับเฉพาะแถวสินค้า · พิมพ์ด้วย</span>
+    </div>
+  </div>
+
+  <!-- 1. Why -->
+  <h2 class="sec"><span class="n">1</span> ทำไมต้องมี "ลำดับที่"</h2>
+  <p class="sec-sub">ปัญหาที่พบบ่อยเมื่อบรรทัดเอกสารไม่มีเลขกำกับ</p>
+  <div class="grid3">
+    <div class="glass pcard">
+      <div class="ic">🔢</div>
+      <h3>อ้างอิงบรรทัดได้ตรงกัน</h3>
+      <p>เวลาโทรคุย/แชทกัน จะบอกได้ว่า "บรรทัดที่ 3 ราคาไม่ตรง" แทนที่จะต้องไล่อ่านชื่อสินค้าทั้งหมด</p>
+    </div>
+    <div class="glass pcard">
+      <div class="ic">🧾</div>
+      <h3>ตรงกับเอกสารและรายงาน</h3>
+      <p>จำนวนบรรทัดบนหน้าจอ ไม่สลับกับจำนวนบรรทัดในใบพิมพ์/รายงาน ทำให้ตรวจสอบย้อนกลับง่าย</p>
+    </div>
+    <div class="glass pcard">
+      <div class="ic">🔎</div>
+      <h3>ตรวจสอบ–แก้ไขเร็วขึ้น</h3>
+      <p>เวลาแจ้งกลับให้แก้ หรือตรวจทานกับลูกค้า/ผู้ขาย ระบุตำแหน่งแถวได้ทันที ลดการเข้าใจผิด</p>
+    </div>
+  </div>
+
+  <div class="principles" style="margin-top:14px">
+    <div class="pr"><b><span class="dot"></span>ไม่กระทบข้อมูลเดิม</b><span>เป็นเลขที่คำนวณสดจากการแสดงผล ไม่บันทึกในฐานข้อมูล ไม่ผูกกับเอกสาร</span></div>
+    <div class="pr"><b><span class="dot"></span>แถวเพิ่ม/ลบ จัดเรียงใหม่เอง</b><span>เลข 1…n เรียงตามตำแหน่งแถวปัจจุบันเสมอ</span></div>
+    <div class="pr"><b><span class="dot"></span>ไม่กีดขวางการใช้งาน</b><span>แถบคอลัมน์แคบ ไม่มีช่องให้พิมพ์ แสดงเฉพาะมุมมองฟอร์ม</span></div>
+    <div class="pr"><b><span class="dot"></span>สไตล์ Minimalist</b><span>โทนสีเทาอ่อน ตัวเลขจัดชิด ขวา/กึ่งกลาง ไม่แย่งความสนใจกับข้อมูลจริง</span></div>
+  </div>
+
+  <!-- 2. Before / After -->
+  <h2 class="sec"><span class="n">2</span> ตัวอย่างหน้าจอ · ส่วนบรรทัดเอกสาร (ใบสั่งขาย)</h2>
+  <p class="sec-sub">เทียบ ก่อน–หลัง เฉพาะส่วนหน้ารายการ โดยหน้าจออื่นเหมือนเดิมทั้งหมด</p>
+
+  <div class="screen">
+    <div class="sbar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div class="title">Odoo · Sales / Orders / S00042</div>
+      <div class="tag">ก่อน (ปัจจุบัน)</div>
+    </div>
+    <div class="topbar">
+      <div class="crumb">การขาย ‣ คำสั่งขาย ‣ <b>S00042</b></div>
+      <div class="status"><span class="st on">ใบสั่งขาย</span><span class="st">ร่าง</span></div>
+    </div>
+    <div class="sheet">
+      <div class="frow"><label>ลูกค้า</label><div class="fval">บริษัท เอ็นเตอร์ไพรส์ จำกัด (สำนักงานใหญ่)</div></div>
+      <div class="frow"><label>วันที่</label><div class="fval">21/12/2026</div></div>
+
+      <div class="olist">
+        <table class="t dim">
+          <thead>
+            <tr>
+              <th>สินค้า</th>
+              <th class="num">จำนวน</th>
+              <th class="num">ราคาต่อหน่วย</th>
+              <th class="num">ส่วนลด</th>
+              <th class="num">ภาษี</th>
+              <th class="num">รวม</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="prod">[A-PUMP-01] ปั๊มน้ำอุตสาหกรรม 2HP</span><div class="desc">รับประกัน 12 เดือน</div></td>
+              <td class="num">10</td><td class="num">2,500.00</td><td class="num">5%</td><td class="num">7%</td><td class="num">24,937.50</td>
+            </tr>
+            <tr>
+              <td><span class="prod">[A-PIPE-32] ท่อ PVC ขนาด 32 มม.</span><div class="desc">ยาว 4 เมตร/เส้น</div></td>
+              <td class="num">60</td><td class="num">85.00</td><td class="num">–</td><td class="num">7%</td><td class="num">5,457.00</td>
+            </tr>
+            <tr>
+              <td><span class="prod">[A-VALVE-15] วาล์วทองเหลือง 15 มม.</span></td>
+              <td class="num">40</td><td class="num">120.00</td><td class="num">–</td><td class="num">7%</td><td class="num">5,136.00</td>
+            </tr>
+            <tr>
+              <td><span class="prod">ค่าบริการติดตั้งหน้างาน</span><div class="desc">เหมาจ่ายต่อครั้ง</div></td>
+              <td class="num">1</td><td class="num">3,000.00</td><td class="num">–</td><td class="num">7%</td><td class="num">3,210.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">ปัญหาที่เจอ: เมื่อมีบรรทัดหลายสิบแถว จะระบุตำแหน่งให้กันไม่ตรง เพราะไม่มีเลขกำกับ</div>
+    </div>
+  </div>
+
+  <div class="screen" style="margin-top:22px">
+    <div class="sbar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div class="title">Odoo · Sales / Orders / S00042</div>
+      <div class="tag">หลัง (ที่เสนอ)</div>
+    </div>
+    <div class="topbar">
+      <div class="crumb">การขาย ‣ คำสั่งขาย ‣ <b>S00042</b></div>
+      <div class="status"><span class="st on">ใบสั่งขาย</span><span class="st">ร่าง</span></div>
+    </div>
+    <div class="sheet">
+      <div class="frow"><label>ลูกค้า</label><div class="fval">บริษัท เอ็นเตอร์ไพรส์ จำกัด (สำนักงานใหญ่)</div></div>
+      <div class="frow"><label>วันที่</label><div class="fval">21/12/2026</div></div>
+
+      <div class="olist pointer">
+        <span class="pn" style="left:34px;top:14px">1</span>
+        <table class="t hl-col">
+          <thead>
+            <tr>
+              <th class="colno hl-col">ลำดับที่</th>
+              <th>สินค้า</th>
+              <th class="num">จำนวน</th>
+              <th class="num">ราคาต่อหน่วย</th>
+              <th class="num">ส่วนลด</th>
+              <th class="num">ภาษี</th>
+              <th class="num">รวม</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="colno hl-col">1</td>
+              <td><span class="prod">[A-PUMP-01] ปั๊มน้ำอุตสาหกรรม 2HP</span><div class="desc">รับประกัน 12 เดือน</div></td>
+              <td class="num">10</td><td class="num">2,500.00</td><td class="num">5%</td><td class="num">7%</td><td class="num">24,937.50</td>
+            </tr>
+            <tr>
+              <td class="colno hl-col">2</td>
+              <td><span class="prod">[A-PIPE-32] ท่อ PVC ขนาด 32 มม.</span><div class="desc">ยาว 4 เมตร/เส้น</div></td>
+              <td class="num">60</td><td class="num">85.00</td><td class="num">–</td><td class="num">7%</td><td class="num">5,457.00</td>
+            </tr>
+            <tr>
+              <td class="colno hl-col">3</td>
+              <td><span class="prod">[A-VALVE-15] วาล์วทองเหลือง 15 มม.</span></td>
+              <td class="num">40</td><td class="num">120.00</td><td class="num">–</td><td class="num">7%</td><td class="num">5,136.00</td>
+            </tr>
+            <tr>
+              <td class="colno hl-col">4</td>
+              <td><span class="prod">ค่าบริการติดตั้งหน้างาน</span><div class="desc">เหมาจ่ายต่อครั้ง</div></td>
+              <td class="num">1</td><td class="num">3,000.00</td><td class="num">–</td><td class="num">7%</td><td class="num">3,210.00</td>
+            </tr>
+          </tbody>
+          <tfoot class="tfoot">
+            <tr>
+              <td class="colno hl-col"></td>
+              <td class="lbl" colspan="5">ยอดรวมทั้งสิ้น</td>
+              <td class="num">38,740.50</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="note" style="background:rgba(15,138,95,.08);border-color:rgba(15,138,95,.25);color:#0b6b4a">
+        <b style="color:var(--ok)">ผลลัพธ์:</b> ผู้ใช้เห็นและอ้างอิง "บรรทัดที่ 3" ได้ทันที และแถวใหม่จะได้เลขต่อเนื่องให้เองโดยอัตโนมัติ
+      </div>
+    </div>
+  </div>
+
+  <!-- 2b. Print preview -->
+  <div class="screen" style="margin-top:22px">
+    <div class="sbar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div class="title">ตัวอย่างใบพิมพ์ · ใบสั่งขาย S00042 (.pdf)</div>
+      <div class="tag">ใบพิมพ์ (ที่เสนอ)</div>
+    </div>
+    <div style="background:#eef0f6;padding:18px">
+      <div style="background:#fff;max-width:660px;margin:0 auto;padding:26px 30px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(35,20,60,.10);border-radius:4px;font-size:12.6px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--maroon);padding-bottom:12px">
+          <div>
+            <div style="font-weight:700;font-size:15px">บริษัท แอพพลาย จำกัด</div>
+            <div style="color:var(--ink-3)">123/45 ถนนสุขุมวิท กรุงเทพฯ 10110<br/>เลขประจำตัวผู้เสียภาษี 0105500000000</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:700;font-size:14px;color:var(--maroon)">ใบสั่งขาย / QUOTATION</div>
+            <div style="color:var(--ink-3)">เลขที่ S00042<br/>วันที่ 21/12/2026</div>
+          </div>
+        </div>
+        <div style="margin:12px 0;font-size:12.4px">ลูกค้า: <b>บริษัท เอ็นเตอร์ไพรส์ จำกัด (สำนักงานใหญ่)</b></div>
+        <table class="t" style="font-size:12px">
+          <thead>
+            <tr>
+              <th class="colno">ลำดับที่</th>
+              <th>รายการ</th>
+              <th class="num">จำนวน</th>
+              <th class="num">ราคา/หน่วย</th>
+              <th class="num">ส่วนลด</th>
+              <th class="num">ภาษี</th>
+              <th class="num">จำนวนเงิน</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="colno">1</td><td>ปั๊มน้ำอุตสาหกรรม 2HP [A-PUMP-01]</td><td class="num">10</td><td class="num">2,500.00</td><td class="num">5%</td><td class="num">7%</td><td class="num">24,937.50</td></tr>
+            <tr><td class="colno">2</td><td>ท่อ PVC ขนาด 32 มม. [A-PIPE-32]</td><td class="num">60</td><td class="num">85.00</td><td class="num">–</td><td class="num">7%</td><td class="num">5,457.00</td></tr>
+            <tr><td class="colno">3</td><td>วาล์วทองเหลือง 15 มม. [A-VALVE-15]</td><td class="num">40</td><td class="num">120.00</td><td class="num">–</td><td class="num">7%</td><td class="num">5,136.00</td></tr>
+            <tr><td class="colno">4</td><td>ค่าบริการติดตั้งหน้างาน</td><td class="num">1</td><td class="num">3,000.00</td><td class="num">–</td><td class="num">7%</td><td class="num">3,210.00</td></tr>
+          </tbody>
+          <tfoot class="tfoot">
+            <tr><td class="colno"></td><td class="lbl" colspan="5">ยอดรวมทั้งสิ้น</td><td class="num">38,740.50</td></tr>
+          </tfoot>
+        </table>
+        <div style="margin-top:14px;font-size:11.6px;color:var(--ink-3)">หมายเหตุ: เลข "ลำดับที่" ใช้ชุดเดียวกันกับบนหน้าจอ ลูกค้าและฝ่ายขายอ้างอิงบรรทัดได้ตรงกัน</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Options -->
+  <h2 class="sec"><span class="n">3</span> รูปแบบการแสดงเลข (เลือกได้)</h2>
+  <p class="sec-sub">ทั้ง 3 แบบเป็นเลขลำดับเหมือนกัน ต่างกันแค่หน้าตา — <b>เลือกแบบ A แล้ว</b> (เก็บ B/C ไว้เป็นทางเลือกสำรอง)</p>
+
+  <div class="opts">
+    <div class="glass opt rec">
+      <div class="hd"><h4>A · ตัวเลขล้วน</h4><span class="badge b-rec">เลือกแล้ว ✓</span></div>
+      <div class="bd">
+        <p>หัวคอลัมน์ "ลำดับที่" ตัวเลขเทาอ่อนจัดกึ่งกลาง เข้าชุดกับตารางเดิม Minimalist ที่สุด</p>
+        <div class="demo">
+          <table>
+            <tr><td style="width:44px;text-align:center;color:#8a8f99;font-weight:600">1</td><td>ปั๊มน้ำอุตสาหกรรม 2HP</td><td style="text-align:right">10</td></tr>
+            <tr><td style="text-align:center;color:#8a8f99;font-weight:600">2</td><td>ท่อ PVC 32 มม.</td><td style="text-align:right">60</td></tr>
+            <tr><td style="text-align:center;color:#8a8f99;font-weight:600">3</td><td>วาล์วทองเหลือง 15 มม.</td><td style="text-align:right">40</td></tr>
+          </table>
+        </div>
+        <ul><li>เรียบ สบายตา ไม่แย่งความสนใจ</li><li>ความกว้างแคบ (~44px)</li></ul>
+      </div>
+    </div>
+
+    <div class="glass opt">
+      <div class="hd"><h4>B · ตัวเลขในชิป</h4><span class="badge b-alt">ทางเลือก</span></div>
+      <div class="bd">
+        <p>ตัวเลขอยู่ในวงกลม/ชิปสีน้ำตาลอ่อน เด่นขึ้น แต่จะดูหนักกว่าตารางรอบข้างเล็กน้อย</p>
+        <div class="demo">
+          <table>
+            <tr><td style="width:56px;text-align:center"><span class="chip-num">1</span></td><td>ปั๊มน้ำอุตสาหกรรม 2HP</td><td style="text-align:right">10</td></tr>
+            <tr><td style="text-align:center"><span class="chip-num">2</span></td><td>ท่อ PVC 32 มม.</td><td style="text-align:right">60</td></tr>
+            <tr><td style="text-align:center"><span class="chip-num">3</span></td><td>วาล์วทองเหลือง 15 มม.</td><td style="text-align:right">40</td></tr>
+          </table>
+        </div>
+        <ul><li>เด่นกว่า มองเห็นง่ายเมื่อบรรทัดเยอะ</li><li>แต่อาจดูรกกว่าแบบ A</li></ul>
+      </div>
+    </div>
+
+    <div class="glass opt">
+      <div class="hd"><h4>C · เลข + ที่จับลาก</h4><span class="badge b-alt">ทางเลือก</span></div>
+      <div class="bd">
+        <p>รวมเลขลำดับกับไอคอนลากสลับแถวไว้คอลัมน์เดียว (เฉพาะเอกสารที่ลากเรียงได้)</p>
+        <div class="demo">
+          <table>
+            <tr><td style="width:56px;text-align:center"><span class="grip">⠿</span>1</td><td>ปั๊มน้ำอุตสาหกรรม 2HP</td><td style="text-align:right">10</td></tr>
+            <tr><td style="text-align:center"><span class="grip">⠿</span>2</td><td>ท่อ PVC 32 มม.</td><td style="text-align:right">60</td></tr>
+            <tr><td style="text-align:center"><span class="grip">⠿</span>3</td><td>วาล์วทองเหลือง 15 มม.</td><td style="text-align:right">40</td></tr>
+          </table>
+        </div>
+        <ul><li>ใช้คอลัมน์เดียวประหยัดที่</li><li>แต่ไอคอนอาจสับสนกับของเดิม</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Behavior -->
+  <h2 class="sec"><span class="n">4</span> กติกาการทำงาน</h2>
+  <p class="sec-sub">ข้อกำหนดที่แนะนำให้ใช้เหมือนกันทุกโมดูล เพื่อความสม่ำเสมอ</p>
+  <div class="glass" style="padding:6px 18px 14px">
+    <table class="t scope" style="margin-top:8px">
+      <thead>
+        <tr><th style="width:230px">หัวข้อ</th><th>กติกา</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>ค่าเริ่มต้น</b></td><td>นับ 1, 2, 3 … ตามลำดับแถวที่แสดงจริงบนจอ</td></tr>
+        <tr><td><b>แถวใหม่ / ลบแถว</b></td><td>จัดเลขใหม่ให้ต่อเนื่องอัตโนมัติทันที ไม่มีเลขหาย</td></tr>
+        <tr><td><b>แก้ไขได้หรือไม่</b></td><td>แก้ไม่ได้ (อ่านอย่างเดียว) · ไม่มีช่องพิมพ์ · ไม่บันทึกในฐานข้อมูล</td></tr>
+        <tr><td><b>แสดงที่ไหน</b></td><td>เฉพาะหน้ารายการในมุมมองฟอร์มของเอกสาร (ไม่แตะมุมมองลิสต์รวม)</td></tr>
+        <tr><td><b>หัวคอลัมน์</b></td><td>"ลำดับที่" (ย่อเป็น "ที่" ได้ถ้าพื้นที่แคบ)</td></tr>
+        <tr><td><b>ตำแหน่งคอลัมน์</b></td><td>ซ้ายสุด ก่อนคอลัมน์สินค้า/รายละเอียด</td></tr>
+        <tr><td><b>แถวหมายเหตุ/หัวข้อ</b></td><td><b>นับเฉพาะแถวสินค้า</b> (ยืนยันแล้ว) — แถวหัวข้อ/หมายเหตุไม่นับเลข</td></tr>
+        <tr><td><b>การพิมพ์</b></td><td><b>แสดงในใบพิมพ์/PDF ด้วย</b> (ยืนยันแล้ว) — ใช้เลขชุดเดียวกับบนจอ ตรงกันทั้งสองที่</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 5. Scope -->
+  <h2 class="sec"><span class="n">5</span> ขอบเขตโมดูลที่จะปรับใช้</h2>
+  <p class="sec-sub">ทุกที่ที่มี "บรรทัดเอกสาร" ทั้งที่มีอยู่แล้วและที่จะใช้แนวทางเดียวกัน</p>
+
+  <div class="glass" style="padding:6px 18px 16px">
+    <table class="t scope" style="margin-top:8px">
+      <thead>
+        <tr><th>กลุ่มงาน</th><th>โมดูล / เอกสาร</th><th>ตารางบรรทัด</th><th>ที่มา</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>การขาย</b></td><td class="mod">Sales</td><td class="mdl">sale.order.line</td><td><span class="tag std">มาตรฐาน</span></td></tr>
+        <tr><td><b>การขาย</b></td><td class="mod">สัญญาขาย (od19_sales_contract_core)</td><td class="mdl">*contract.line</td><td><span class="tag own">ของเรา</span></td></tr>
+        <tr><td><b>จัดซื้อ</b></td><td class="mod">Purchase</td><td class="mdl">purchase.order.line</td><td><span class="tag std">มาตรฐาน</span></td></tr>
+        <tr><td><b>บัญชี</b></td><td class="mod">ใบแจ้งหนี้/บิล/ใบลดหนี้ (account)</td><td class="mdl">account.move.line</td><td><span class="tag std">มาตรฐาน</span></td></tr>
+        <tr><td><b>บัญชี</b></td><td class="mod">รับเงิน/จ่ายเงิน (od19_accounting_features)</td><td class="mdl">payment.wht.line, payment.vat.line</td><td><span class="tag own">ของเรา</span></td></tr>
+        <tr><td><b>บัญชี</b></td><td class="mod">ค่าธรรมเนียมจ่าย (od19_accounting_payment_fee)</td><td class="mdl">payment.fee.line</td><td><span class="tag own">ของเรา</span></td></tr>
+        <tr><td><b>บัญชี</b></td><td class="mod">ตั้งหนี้/ตัดหนี้สงสัยจะสูญ (od19_accounting_doubtful_debt)</td><td class="mdl">writeoff/provision lines</td><td><span class="tag own">ของเรา</span></td></tr>
+        <tr><td><b>สินค้าคงคลัง</b></td><td class="mod">ใบรับ/ใบส่งของ (stock)</td><td class="mdl">stock.move</td><td><span class="tag std">มาตรฐาน</span></td></tr>
+        <tr><td><b>สินค้าคงคลัง</b></td><td class="mod">นับสต็อก (od19_inventory_audit_count)</td><td class="mdl">stock.count.session.line</td><td><span class="tag own">ของเรา</span></td></tr>
+        <tr><td><b>ค่าใช้จ่าย</b></td><td class="mod">ใบเบิกค่าใช้จ่าย (od19_hr_expense_claim)</td><td class="mdl">expense claim line</td><td><span class="tag own">ของเรา</span></td></tr>
+        <tr><td><b>สินทรัพย์</b></td><td class="mod">ยืม–คืนสินทรัพย์ (od19_asset_loan)</td><td class="mdl">asset.loan.line</td><td><span class="tag own">ของเรา</span></td></tr>
+        <tr><td><b>ให้บริการ</b></td><td class="mod">Service Center (od19_sc_core / od19_sc_portal)</td><td class="mdl">SC lines</td><td><span class="tag own">ของเรา</span></td></tr>
+        <tr><td><b>ISO</b></td><td class="mod">DAR / แผนประจำปี / เอกสาร (od19_iso_*)</td><td class="mdl">iso lines</td><td><span class="tag own">ของเรา</span></td></tr>
+        <tr><td><b>อื่น ๆ</b></td><td class="mod">ใบสั่งนำส่ง / ใบนำส่งเอกสาร / ลงนาม ฯลฯ</td><td class="mdl">instruction / pull / sign lines</td><td><span class="tag own">ของเรา</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <b>หมายเหตุ:</b> ตารางนี้เป็นภาพรวมจากโค้ดปัจจุบัน — ก่อนลงมือจริงจะไล่ตรวจทุกหน้ารายการ (one2many ในมุมมองฟอร์ม) อีกครั้ง
+      แล้วสรุปเป็นรายการโมเดล+วิวที่แน่นอนให้ยืนยันก่อนเริ่มแก้ เพื่อไม่ให้ตกหล่นหรือเกินความจำเป็น
+    </div>
+  </div>
+
+  <!-- 6. Implementation -->
+  <h2 class="sec"><span class="n">6</span> แนวทางที่เสนอ (เชิงเทคนิคโดยย่อ)</h2>
+  <p class="sec-sub">ทำครั้งเดียวใช้ได้ทั่วระบบ ไม่แก้ไฟล์หลักของ Odoo</p>
+  <div class="formula">
+<span class="c">// 1) โมดูลใหม่เล็ก ๆ เช่น "od19_line_number"</span>
+<span class="c">//    สร้าง OWL field widget "row_index" ที่อ่านตำแหน่งแถวปัจจุบันจาก list renderer</span>
+registry.category(<span class="y">"fields"</span>).add(<span class="g">"row_index"</span>, rowIndexField);
+
+<span class="c">// 2) แทรกคอลัมน์เข้า x2many list ของแต่ละเอกสาร ผ่าน inherited view</span>
+&lt;xpath expr=<span class="y">"//field[@name='order_line']/list/field[1]"</span> position=<span class="g">"before"</span>&gt;
+    &lt;field name=<span class="y">"sequence"</span> widget=<span class="g">"row_index"</span> string=<span class="y">"ลำดับที่"</span> readonly=<span class="g">"1"</span>/&gt;
+&lt;/xpath&gt;
+
+<span class="c">// 3) ทำซ้ำกับทุกโมเดลที่มีบรรทัดเอกสาร (ตามตารางข้อ 5)</span>
+<span class="c">//    → 1 โมดูลเดียวคุมทั้งหมด, ติดตั้ง/อัปเดตพร้อมกันทั้ง odoo19_pdev และ odoo19_hist</span>
+  </div>
+  <div class="note">
+    <b>ข้อดีของวิธีนี้:</b> ค่าเลขคำนวณสดจากการแสดงผล (ไม่เก็บ DB) · ไม่กระทบข้อมูลเดิม · รีสตาร์ท/อัปเดตตามกระบวนการปกติ ·
+    ถ้าภายหลังไม่ต้องการ ก็ปิด/ถอนคอลัมน์ได้โดยไม่เสียข้อมูล
+  </div>
+
+  <!-- 7. Confirmed -->
+  <h2 class="sec"><span class="n">7</span> สรุปสิ่งที่ยืนยันแล้ว</h2>
+  <p class="sec-sub">บันทึกการตัดสินใจล่าสุด — ใช้เป็นข้อกำหนดตั้งต้นก่อนลงมือ</p>
+  <div class="ask">
+    <div class="q"><b>① รูปแบบตัวเลข</b><p><b>A · ตัวเลขล้วน</b> — หัวคอลัมน์ "ลำดับที่" ตัวเลขเทาอ่อนจัดกึ่งกลาง</p></div>
+    <div class="q"><b>② การนับแถว</b><p><b>นับเฉพาะแถวสินค้า</b> — แถวหัวข้อ/หมายเหตุไม่นับเลข</p></div>
+    <div class="q"><b>③ การพิมพ์</b><p><b>แสดงทั้งจอและใบพิมพ์/PDF</b> — ใช้เลขชุดเดียวกัน ตรงกันทั้งสองที่</p></div>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <b>ข้อ ③ ทำให้ขอบเขตงานเพิ่มขึ้น:</b> นอกจากหน้ารายการบนจอ ต้องเติมเลขลงใบพิมพ์/รายงานด้วย
+    (QWeb report มาตรฐาน เช่น ใบสั่งขาย · ใบแจ้งหนี้ · ใบสั่งซื้อ · ใบรับของ/ใบส่งของ และเทมเพลต Jasper ที่เกี่ยวข้อง)
+    — จะไล่สรุปรายการใบพิมพ์ปลายทางให้ยืนยันอีกครั้งก่อนแก้จริง
+  </div>
+
+  <div class="foot">
+    AutoInfo · ตัวอย่างหน้าจอเพื่อการตัดสินใจ · ยังไม่มีการแก้ไขโค้ดใด ๆ ในขั้นตอนนี้
+  </div>
+
+</div>
+</body>
+</html>

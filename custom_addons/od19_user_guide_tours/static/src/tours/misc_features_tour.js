@@ -22,8 +22,8 @@ registry.category("web_tour.tours").add("od19_misc_features_tour", {
 
         // --- Runtime Guard (Settings > Misc Features > Runtime Guard) ---
         {
-            trigger: navSection("Misc Features"),
-            content: markup(_t("Open the <b>Misc Features</b> menu.")),
+            trigger: navSection("OD19 Tools"),
+            content: markup(_t("Open the <b>OD19 Tools</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },

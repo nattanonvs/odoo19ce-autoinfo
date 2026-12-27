@@ -124,12 +124,13 @@ class Od19EwhtSubmission(models.Model):
         if self.state == "accepted":
             raise UserError(
                 self.env._(
-                    "รายการนำส่งนี้ธนาคารตอบรับแล้ว ไม่สามารถนำส่งซ้ำได้"
+                    "This submission has already been acknowledged by the "
+                    "bank and cannot be resubmitted"
                 )
             )
         if not self.move_ids:
             raise UserError(
-                self.env._("กรุณาเลือกรายการหัก ณ ที่จ่ายที่ต้องการนำส่งก่อน")
+                self.env._("Please select the withholding tax entries to submit first")
             )
         gateway = get_gateway(self.company_id)
         references = []
@@ -173,8 +174,8 @@ class Od19EwhtSubmission(models.Model):
         )
         self.message_post(
             body=self.env._(
-                "นำส่งรายการหัก ณ ที่จ่าย %(count)s รายการผ่านช่องทาง "
-                "%(channel)s — ผลลัพธ์: %(state)s",
+                "Submitted %(count)s withholding tax entries via %(channel)s "
+                "— result: %(state)s",
                 count=len(self.move_ids),
                 channel=gateway.mode,
                 state=dict(self._fields["state"].selection).get(state, state),

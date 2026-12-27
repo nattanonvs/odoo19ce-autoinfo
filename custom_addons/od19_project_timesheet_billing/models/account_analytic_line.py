@@ -16,8 +16,7 @@ class AccountAnalyticLine(models.Model):
         string="Billable (Unbilled)",
         compute="_compute_od19_is_billable_unbilled",
         search="_search_od19_is_billable_unbilled",
-        help="Timesheet ที่ผูกกับรายการขายซึ่งเรียกเก็บตามเวลาที่ใช้ "
-             "และยังไม่ได้ออกใบแจ้งหนี้",
+        help="Timesheets linked to sales order lines that are billed on time spent and not yet invoiced",
     )
 
     @api.depends("so_line", "so_line.product_id", "timesheet_invoice_id")
@@ -39,7 +38,12 @@ class AccountAnalyticLine(models.Model):
     def _search_od19_is_billable_unbilled(self, operator, value):
         if operator not in ("=", "!=") or not isinstance(value, bool):
             raise UserError(
-                _("ไม่รองรับเงื่อนไขการค้นหาสำหรับตัวกรอง 'Billable (Unbilled)'")
+                _(
+                    "Cannot filter timesheets by 'Billable (Unbilled)' with these "
+                    "conditions. Go to the Timesheets list › Filters, then use the "
+                    "'Billable (Unbilled)' filter with 'is set' or 'is not set' and "
+                    "try again."
+                )
             )
         leaves = [
             ("so_line", "!=", False),
@@ -58,7 +62,13 @@ class AccountAnalyticLine(models.Model):
         self.ensure_one()
         order = self.so_line.order_id
         if not order:
-            raise UserError(_("Timesheet นี้ยังไม่ได้ผูกกับรายการขาย"))
+            raise UserError(
+                _(
+                    "Cannot open the sales order because this timesheet is not "
+                    "linked to a sales order line. Go to the Timesheet form, then "
+                    "set the 'Sales Order Item' on the line and try again."
+                )
+            )
         return {
             "type": "ir.actions.act_window",
             "res_model": "sale.order",

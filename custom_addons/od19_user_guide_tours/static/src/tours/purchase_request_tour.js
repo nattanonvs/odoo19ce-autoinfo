@@ -22,18 +22,18 @@ registry.category("web_tour.tours").add("od19_purchase_request_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "purchase_request.parent_menu_purchase_request",
-            markup(_t("มาทำความรู้จักแอป <b>คำขอซื้อ / Purchase Requests</b> พร้อมฟิลด์เฉพาะของ OD19 กัน"))
+            markup(_t("Let's get to know the <b>Purchase Requests</b> app along with the OD19-specific fields."))
         ),
 
         {
             trigger: navSection("Purchase Requests"),
-            content: markup(_t("เปิดเมนู <b>Purchase Requests</b>")),
+            content: markup(_t("Open the <b>Purchase Requests</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Purchase Requests"),
-            content: markup(_t("เปิดทะเบียน <b>คำขอซื้อ</b> ทั้งหมด")),
+            content: markup(_t("Open the full register of <b>Purchase Requests</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -41,63 +41,58 @@ registry.category("web_tour.tours").add("od19_purchase_request_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "แต่ละแถวคือคำขอซื้อหนึ่งใบ ระบบแสดง <b>ความเร่งด่วน</b> เป็น badge " +
-                "และสถานะการอนุมัติของคำขอ"
+                "Each row is a purchase request; the system shows <b>Priority</b> as a badge and the " +
+                "approval status of the request."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_list_button_add",
-            content: markup(_t("กด <b>New</b> เพื่อสร้างคำขอซื้อใหม่")),
+            content: markup(_t("Click <b>New</b> to create a new purchase request.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_field_widget[name='od19_priority']",
-            content: markup(_t(
-                "เลือก <b>ความเร่งด่วน / Priority</b>: ปกติ (Normal), ด่วน (Urgent) " +
-                "หรือ ด่วนพิเศษ (Emergency)"
-            )),
+            content: markup(_t("Select <b>Priority</b>: Normal, Urgent or Emergency.")),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='department_id']",
             content: markup(_t(
-                "ระบุ <b>หน่วยงานที่ขอ / Requesting Department</b> " +
-                "(ระบบดึงจากแผนกของพนักงานผู้ขอให้อัตโนมัติ)"
+                "Set the <b>Requesting Department</b> " +
+                "(the system fills it automatically from the requester's department)."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='od19_budget_year']",
-            content: markup(_t(
-                "กรอก <b>ปีงบประมาณ / Budget Year</b> (ค่าเริ่มต้นเป็น พ.ศ. ของปีปัจจุบัน)"
-            )),
+            content: markup(_t("Enter the <b>Budget Year</b> (defaults to the current year in B.E.).")),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='od19_issue_id']",
             content: markup(_t(
-                "ผูก <b>แหล่งที่มาจากแจ้งปัญหา / Source Issue</b> " +
-                "เมื่อคำขอซื้อนี้มาจากใบแจ้งปัญหาของ Helpdesk"
+                "Link the <b>Source Issue</b> " +
+                "when this purchase request originates from a Helpdesk issue."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='od19_request_reason']",
             content: markup(_t(
-                "กรอก <b>เหตุผลในการขอซื้อ / Request Reason</b> — บังคับเมื่อเลือกความเร่งด่วน " +
-                "เป็น ด่วน หรือ ด่วนพิเศษ ไม่งั้นระบบจะไม่ให้ส่งขออนุมัติ"
+                "Enter the <b>Request Reason</b> — mandatory when the priority is Urgent or Emergency; " +
+                "otherwise the system will not allow submitting for approval."
             )),
             tooltipPosition: "bottom",
         },
         {
             trigger: ".o_field_widget[name='line_ids'] .o_field_x2many_list_row_add a",
             content: markup(_t(
-                "เพิ่ม <b>รายการขอซื้อ</b> แล้วกดปุ่ม <b>Show Details</b> ของรายการ " +
-                "เพื่อใส่ <b>od19_asset_id</b> (ทรัพย์สิน) และ <b>od19_justification</b> " +
-                "(เหตุผลรายบรรทัด)"
+                "Add a <b>purchase request line</b>, then click the line's <b>Show Details</b> button " +
+                "to fill in <b>od19_asset_id</b> (asset) and <b>od19_justification</b> " +
+                "(line-level reason)."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -106,9 +101,9 @@ registry.category("web_tour.tours").add("od19_purchase_request_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "ทัวร์คำขอซื้อเสร็จสิ้น! สร้าง <b>New</b> → กรอก Thai Info (OD19): ความเร่งด่วน, " +
-                "หน่วยงาน, ปีงบประมาณ, แหล่งที่มา และเหตุผล → เพิ่มรายการ → กด <b>Submit</b> " +
-                "เพื่อส่งขออนุมัติ (มีปุ่ม Create RFQ / Done ต่อเมื่ออนุมัติแล้ว)"
+                "Purchase Request tour complete! Click <b>New</b> → fill in the Thai Info (OD19): " +
+                "priority, department, budget year, source and reason → add a line → click <b>Submit</b> " +
+                "to send for approval (the Create RFQ / Done buttons appear only after approval)."
             )),
             run: "click",
         },

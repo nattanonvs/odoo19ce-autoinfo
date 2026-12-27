@@ -14,11 +14,11 @@ class HrDepartment(models.Model):
     code = fields.Char(
         string="Department Code",
         copy=False,
-        help="รหัสย่อของแผนก ใช้แสดงบนหน้าผู้ใช้และอ้างอิงขอบเขตข้อมูล",
+        help="Department short code, shown on the user page and used to reference data scope",
     )
     od19_member_user_ids = fields.One2many(
         "res.users",
         "od19_department_id",
         string="Scoped Users",
-        help="ผู้ใช้ที่ถูกกำหนดขอบเขตข้อมูลตามแผนกนี้",
+        help="Users whose data scope is restricted by this department",
     )

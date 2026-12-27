@@ -180,7 +180,7 @@ Dashboard and reporting enablement work is **not** a domain wave in the Wave 0�
 | --- | --- | --- | --- |
 | Internal Operations / reporting enablement | W6-DASH-FORMULA-RULES | Implemented | `docs/superpowers/specs/2026-10-16-odoo19-dashboard-formula-and-status-rules-design.md`; extends module `od19_dashboard` |
 | Internal Operations / reporting enablement | W6-DASH-PHASE2 | Implemented | `docs/superpowers/specs/2026-10-16-odoo19-dashboard-phase2-presentation-design.md` |
-| Internal Operations / reporting enablement | W6-DASH-PHASE3 | Draft | `docs/superpowers/specs/2026-10-22-odoo19-dashboard-phase3-completion-design.md`; `check_access()` cleanup + per-domain boards (D1 Finance / D2 Logistics / D3 HR) + doc sync |
+| Internal Operations / reporting enablement | W6-DASH-PHASE3 | Implemented | `docs/superpowers/specs/2026-10-22-odoo19-dashboard-phase3-completion-design.md`; `check_access()` cleanup + per-domain boards (D1 Finance / D2 Logistics / D3 HR) + doc sync — ตรวจสอบบนดิสก์ 2026-12-08 |
 
 Keep this track aligned with the `## Cross-Cutting Reporting Track` section in `backlog/domain-spec-index.md`.
 

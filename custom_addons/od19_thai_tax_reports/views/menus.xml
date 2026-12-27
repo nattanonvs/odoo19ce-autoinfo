@@ -8,21 +8,21 @@
     />
     <menuitem
         id="menu_vat_sales_register"
-        name="VAT Sales Register (สมุดรายการภาษีขาย)"
+        name="VAT Sales Register"
         parent="menu_thai_tax_reports"
         action="action_thai_tax_report_wizard"
         sequence="10"
     />
     <menuitem
         id="menu_vat_purchase_register"
-        name="VAT Purchase Register (สมุดรายการภาษีซื้อ)"
+        name="VAT Purchase Register"
         parent="menu_thai_tax_reports"
         action="action_thai_tax_report_wizard"
         sequence="20"
     />
     <menuitem
         id="menu_wht_register"
-        name="WHT Register (สมุดภาษีหัก ณ ที่จ่าย)"
+        name="WHT Register"
         parent="menu_thai_tax_reports"
         action="action_thai_tax_report_wizard"
         sequence="30"
@@ -71,7 +71,7 @@
     />
     <menuitem
         id="menu_npae_financial_statement"
-        name="NPAE Financial Statement (งบการเงินตามแบบ NPAE)"
+        name="NPAE Financial Statement"
         parent="menu_thai_tax_reports"
         action="action_thai_tax_report_wizard"
         sequence="60"
@@ -106,34 +106,34 @@
     />
     <menuitem
         id="menu_deferred_tax"
-        name="Deferred Tax (TAS 12 — ภาษีเงินได้รอตัดบัญชี)"
+        name="Deferred Tax (TAS 12)"
         parent="menu_thai_tax_reports"
         action="action_od19_deferred_tax_worksheet"
         sequence="85"
     />
     <menuitem
         id="menu_stamp_duty"
-        name="Stamp Duty (อากรแสตมป์)"
+        name="Stamp Duty"
         parent="menu_thai_tax_reports"
         sequence="66"
     />
     <menuitem
         id="menu_stamp_duty_register"
-        name="Stamp Duty Register (ทะเบียนอากรแสตมป์)"
+        name="Stamp Duty Register"
         parent="menu_stamp_duty"
         action="action_od19_stamp_duty"
         sequence="10"
     />
     <menuitem
         id="menu_stamp_duty_rate"
-        name="Stamp Duty Rates (บัญชีอัตราอากรแสตมป์)"
+        name="Stamp Duty Rates"
         parent="menu_stamp_duty"
         action="action_od19_stamp_duty_rate"
         sequence="20"
     />
     <menuitem
         id="menu_stamp_duty_report"
-        name="Stamp Duty Report (รายงานทะเบียนอากรแสตมป์)"
+        name="Stamp Duty Report"
         parent="menu_stamp_duty"
         action="action_thai_tax_report_wizard"
         sequence="30"

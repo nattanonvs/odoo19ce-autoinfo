@@ -5,8 +5,14 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='od19_project_owner_id']" position="after">
-                <field name="od19_contract_id"/>
+            <!-- The contract link belongs with the rest of the project data in the
+                 "Project &amp; Billing" tab. The page is created by
+                 od19_sales_project_context (a dependency, loaded with priority 15)
+                 so it always exists before this view is applied. -->
+            <xpath expr="//page[@name='od19_project_billing']" position="inside">
+                <group name="od19_contract_billing" string="Contract &amp; Billing">
+                    <field name="od19_contract_id"/>
+                </group>
             </xpath>
         </field>
     </record>

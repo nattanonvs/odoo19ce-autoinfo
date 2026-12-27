@@ -6,7 +6,7 @@ from odoo.exceptions import UserError
 class QcInspection(models.Model):
     _name = 'od19.qc.inspection'
     _description = 'QC Inspection'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'od19.validation.mixin']
     _order = 'create_date desc'
 
     name = fields.Char(
@@ -77,13 +77,24 @@ class QcInspection(models.Model):
     def _check_quantities(self):
         for rec in self:
             if rec.qty_tested < 0:
-                raise UserError(_('Quantity Tested cannot be negative.'))
+                raise UserError(_(
+                    "Cannot save this inspection because Quantity Tested is "
+                    "negative (%(qty)s). Go to Inspection \u203a Quantity Tested "
+                    "and enter a value of zero or greater."
+                ) % {'qty': rec.qty_tested})
             if rec.qty_accepted < 0:
-                raise UserError(_('Quantity Accepted cannot be negative.'))
+                raise UserError(_(
+                    "Cannot save this inspection because Quantity Accepted is "
+                    "negative (%(qty)s). Go to Inspection \u203a Quantity Accepted "
+                    "and enter a value of zero or greater."
+                ) % {'qty': rec.qty_accepted})
             if rec.qty_accepted > rec.qty_tested:
-                raise UserError(
-                    _('Quantity Accepted cannot exceed Quantity Tested.')
-                )
+                raise UserError(_(
+                    "Cannot save this inspection because Quantity Accepted "
+                    "(%(accepted)s) is greater than Quantity Tested (%(tested)s). "
+                    "Go to Inspection \u203a Quantity Accepted and reduce it to "
+                    "the quantity tested or less."
+                ) % {'accepted': rec.qty_accepted, 'tested': rec.qty_tested})
 
     @api.depends('qty_tested', 'qty_accepted')
     def _compute_qty_rejected(self):
@@ -106,30 +117,87 @@ class QcInspection(models.Model):
                 vals['name'] = self.env['ir.sequence'].next_by_code('od19.qc.inspection') or _('New')
         return super().create(vals_list)
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Document checks enforced before an inspection can be completed.
+
+        Completing an inspection (pass/fail) needs the product, a positive
+        tested quantity, the inspection date and the inspector. The messages
+        answer What / Where / What-to-do.
+        """
+        section = _('Inspection')
+        fields_required = [
+            'product_id',
+            'qty_tested',
+            'inspection_date',
+            'inspector_id',
+        ]
+        section_map = {field_name: section for field_name in fields_required}
+        fix_map = {
+            'product_id': _('select the product being inspected'),
+            'qty_tested': _('enter the quantity tested (must be greater than zero)'),
+            'inspection_date': _('set the inspection date'),
+            'inspector_id': _('select the inspector'),
+        }
+        return {'complete': (fields_required, section_map, fix_map)}
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_start(self):
         for rec in self:
             if rec.state != 'draft':
-                raise UserError(_('Only draft inspections can be started.'))
+                raise UserError(_(
+                    "Cannot start this inspection because it is in '%(state)s' "
+                    "status. Only draft inspections can be started."
+                ) % {'state': rec.state})
             rec.state = 'in_progress'
 
     def action_pass(self):
         for rec in self:
             if rec.state not in ('draft', 'in_progress'):
-                raise UserError(_('Cannot pass this inspection.'))
+                raise UserError(_(
+                    "Cannot mark this inspection as passed because it is in "
+                    "'%(state)s' status. Only draft or in-progress inspections "
+                    "can be passed."
+                ) % {'state': rec.state})
+            rec._od19_gate('complete', _('mark this inspection as passed'))
             if rec.result == 'fail':
-                raise UserError(_('Inspection result is Fail. Cannot mark as Passed.'))
+                raise UserError(_(
+                    "Cannot mark this inspection as passed because its result "
+                    "is 'Fail'. Record the accepted and rejected quantities so "
+                    "the result becomes 'Pass', then try again."
+                ))
             rec.state = 'passed'
 
     def action_fail(self):
         for rec in self:
             if rec.state not in ('draft', 'in_progress'):
-                raise UserError(_('Cannot fail this inspection.'))
+                raise UserError(_(
+                    "Cannot mark this inspection as failed because it is in "
+                    "'%(state)s' status. Only draft or in-progress inspections "
+                    "can be failed."
+                ) % {'state': rec.state})
+            rec._od19_gate('complete', _('mark this inspection as failed'))
             rec.state = 'failed'
 
     def action_cancel(self):
         for rec in self:
             if rec.state in ('passed', 'failed'):
-                raise UserError(_('Cannot cancel a completed inspection.'))
+                raise UserError(_(
+                    "Cannot cancel this inspection because it is in '%(state)s' "
+                    "status. Completed inspections (Passed or Failed) cannot be "
+                    "cancelled."
+                ) % {'state': rec.state})
             rec.state = 'cancelled'
 
     def action_create_nonconformity(self):
@@ -138,9 +206,11 @@ class QcInspection(models.Model):
             if rec.nc_id:
                 continue
             if rec.result != 'fail':
-                raise UserError(
-                    _('Only failed inspections can raise a nonconformity.')
-                )
+                raise UserError(_(
+                    "Cannot raise a nonconformity for this inspection because "
+                    "it is not failed. Mark the inspection as Failed (result "
+                    "'Fail') first, then raise the nonconformity."
+                ))
             nc = self.env['od19.iso.nonconformity'].create({
                 'title': _('QC Inspection %s failed') % rec.name,
                 'severity': 'major',

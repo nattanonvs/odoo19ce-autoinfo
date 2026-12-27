@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 15 · แดชบอร์ด &amp; AI — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 15 · แดชบอร์ด &amp; AI<br>Dashboard &amp; AI — ทีละหน้าจอ</h1>
+    <h2>แดชบอร์ดตามบทบาท → ตัวออกแบบแดชบอร์ด → กฎสถานะ+สูตร → แหล่งข้อมูล → ผู้ช่วย AI (แชท) → ตั้งค่าปลายทาง AI → ประวัติการสนทนา → รายงานวิเคราะห์การขาย</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอเครื่องมือช่วยตัดสินใจและช่วยทำงานปลายทางของข้อมูลทั้งระบบ พร้อมหมายเลขชี้จุดที่ต้องกด
+      อ้างอิงฟอร์ม เมนู ปุ่ม และฟิลด์ของโมดูล <code>od19_dashboard</code> · <code>od19_ai_assistant</code> ·
+      <code>od19_sales_reporting</code> ที่ติดตั้งในระบบจริง หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 15 · แดชบอร์ด &amp; AI</strong></div>
+      <div><span>จำนวนขั้น</span><strong>10 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิง
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของงานแดชบอร์ด &amp; AI</h3>
+    <div class="strip">
+      <span class="s">1 แดชบอร์ดของฉัน</span><span class="a">›</span>
+      <span class="s">2 วิดเจ็ต+สีสถานะ</span><span class="a">›</span>
+      <span class="s">3 โหมดออกแบบ</span><span class="a">›</span>
+      <span class="s">4 กฎสถานะ+สูตร</span><span class="a">›</span>
+      <span class="s">5 แหล่งข้อมูล</span><span class="a">›</span>
+      <span class="s">6 เปิดแชท AI</span><span class="a">›</span>
+      <span class="s">7 ถาม-ตอบ</span><span class="a">›</span>
+      <span class="s">8 ตั้งค่าปลายทาง AI</span><span class="a">›</span>
+      <span class="s">9 ประวัติสนทนา</span><span class="a">›</span>
+      <span class="s">10 รายงานการขาย</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เปิดแดชบอร์ดตามบทบาท แล้วเลือกช่วงเวลา</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › แดชบอร์ด (Dashboards) › <b>แดชบอร์ดแบบกำหนดเอง (Custom Dashboards) › แดชบอร์ดของฉัน (My Dashboards)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> แดชบอร์ด</div>
+              <div class="mi active">แดชบอร์ดแบบกำหนดเอง</div><div class="mi">การตั้งค่า</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>แดชบอร์ดแบบกำหนดเอง</span><span>›</span><span class="cur">แดชบอร์ดของฉัน</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">แดชบอร์ดของฉัน (My Dashboards)</div>
+                <div class="btns"><span class="btn ghost">ช่วงเวลา <span class="mk">3</span></span><span class="btn pri"><span class="mk">2</span>&nbsp;รีเฟรชข้อมูล (Refresh data)</span></div></div>
+              <div class="grp"><div class="gt">เลือกแดชบอร์ด</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">แดชบอร์ด (Dashboard) <span class="mk">1</span></div><div class="vv sel">Owner Executive Dashboard</div></div>
+                  <div class="fld"><div class="lb">กลุ่มเป้าหมาย (Audience)</div><div class="vv sel">Owner / Executive</div></div>
+                </div>
+              </div>
+              <div class="row three">
+                <div class="grp" style="margin:0"><div class="gt">รายได้เดือนนี้</div><div style="font-size:22px;font-weight:700;color:var(--maroon)">฿1,250,000</div><div class="small muted">▲ 12% เทียบเดือนก่อน</div></div>
+                <div class="grp" style="margin:0"><div class="gt">ลูกหนี้ค้างชำระ</div><div style="font-size:22px;font-weight:700;color:var(--maroon)">฿320,000</div><div class="small muted">6 ใบแจ้งหนี้</div></div>
+                <div class="grp" style="margin:0"><div class="gt">งานส่งล่าช้า</div><div style="font-size:22px;font-weight:700;color:var(--maroon)">4</div><div class="small muted">เกินกำหนดส่ง</div></div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>แดชบอร์ดสำเร็จรูปมี 3 ชุด: <b>Owner Executive · Management · Operational Lead</b> (ติดตั้งแบบ <code>noupdate</code>)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>แดชบอร์ด (Dashboard)</b> ที่ต้องการจากแถบเครื่องมือ</li>
+            <li>กด <b>รีเฟรชข้อมูล (Refresh data)</b> เพื่อโหลดค่าใหม่</li>
+            <li>เลือก <b>ช่วงเวลา (Period)</b> เช่น 30 วันล่าสุด / เดือนนี้ / ปีนี้</li>
+          </ol>
+          <div class="tip">ตัวออกแบบถูกวางไว้ <b>ในแอป “แดชบอร์ด” มาตรฐาน</b> ไม่ได้สร้างแอปใหม่ซ้ำซ้อน</div>
+          <div class="mod">โมดูล: <code>od19_dashboard</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>อ่านวิดเจ็ต 5 แบบ และสีสถานะ</h3>
+          <div class="path">เส้นทาง: แดชบอร์ดของฉัน › พื้นที่วิดเจ็ต › อ่านค่า KPI · แผนภูมิ · สีตามกฎสถานะ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> แดชบอร์ด</div>
+              <div class="mi active">แดชบอร์ดแบบกำหนดเอง</div><div class="mi">การตั้งค่า</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>แดชบอร์ดแบบกำหนดเอง</span><span>›</span><span class="cur">Owner Executive Dashboard</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">Owner Executive Dashboard</div>
+                <div class="btns"><span class="btn ghost">Customize <span class="mk">1</span></span></div></div>
+              <div class="row">
+                <div class="grp" style="margin:0"><div class="gt">KPI Value · รายได้เดือนนี้ <span class="mk">2</span></div>
+                  <div style="font-size:26px;font-weight:700;color:var(--ok)">฿1,250,000</div>
+                  <div class="small muted">เทียบช่วงก่อนหน้า: +12%</div></div>
+                <div class="grp" style="margin:0"><div class="gt">Bar Chart · ยอดขายตามพนักงานขาย</div>
+                  <div class="row" style="grid-template-columns:1fr;gap:6px;margin-top:6px">
+                    <div class="row" style="grid-template-columns:90px 1fr;gap:8px"><span class="small">สมชาย</span><div style="background:#71639e;height:12px;border-radius:4px;width:90%"></div></div>
+                    <div class="row" style="grid-template-columns:90px 1fr;gap:8px"><span class="small">มาลี</span><div style="background:#71639e;height:12px;border-radius:4px;width:60%"></div></div>
+                  </div></div>
+              </div>
+              <div class="grp" style="margin:0"><div class="gt">กฎสีสถานะ (จากบนลงล่าง ใช้กฎแรกที่เข้าข่าย) <span class="mk">3</span></div>
+                <div class="row" style="gap:6px">
+                  <span class="badge bad">แดง = วิกฤต</span>
+                  <span class="badge warn">เหลือง = เฝ้าระวัง</span>
+                  <span class="badge ok">เขียว = ปกติ</span>
+                  <span class="badge gray">เทา = ไม่มีข้อมูล</span>
+                </div></div>
+              <div class="alert info"><span>ℹ️</span><span>วิดเจ็ต 5 แบบ: <b>KPI Value · Bar · Line · Pie · List</b> (KPI เทียบช่วงก่อนหน้าเป็น % ได้)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กด <b>Customize</b> เมื่อต้องการแก้ไขแดชบอร์ด (ดูขั้นที่ 3)</li>
+            <li>อ่านค่า <b>KPI Value</b> พร้อมส่วนต่างเทียบช่วงก่อนหน้า</li>
+            <li>สังเกต <b>สีสถานะ</b> ของวิดเจ็ต/แท่งกราฟ/ชิ้นพาย/แถวรายการ ตามกฎที่เรียงลำดับ</li>
+          </ol>
+          <div class="tip">กฎสถานะประเมินจากบนลงล่าง ใช้กฎแรกที่เข้าข่าย (first-match-wins) จึงลงสีทุกแท่ง/จุด/ชิ้น/แถวตามสถานะของตัวเอง</div>
+          <div class="mod">โมดูล: <code>od19_dashboard</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>โหมดออกแบบ — เพิ่มวิดเจ็ตและจัดวาง</h3>
+          <div class="path">เส้นทาง: แดชบอร์ดของฉัน › <b>Customize</b> › เพิ่มวิดเจ็ต › เลือกแหล่งข้อมูล+ประเภท › ลากจัดวาง/ย่อ-ขยาย</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> แดชบอร์ด</div>
+              <div class="mi active">แดชบอร์ดแบบกำหนดเอง</div><div class="mi">การตั้งค่า</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>แดชบอร์ดแบบกำหนดเอง</span><span>›</span><span class="cur">โหมดออกแบบ</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">แก้ไขวิดเจ็ต (Edit Widget)</div>
+                <div class="btns"><span class="btn ghost">ยกเลิก</span><span class="btn pri"><span class="mk">4</span>&nbsp;บันทึกวิดเจ็ต</span></div></div>
+              <div class="grp"><div class="gt">รายละเอียดวิดเจ็ต</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อวิดเจ็ต <span class="mk">1</span></div><div class="vv">ยอดขายตามพนักงาน</div></div>
+                  <div class="fld"><div class="lb">แหล่งข้อมูล (Data Source)</div><div class="vv sel">คำสั่งขาย (sale.order) <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb">ประเภทวิดเจ็ต <span class="mk">3</span></div><div class="vv sel">แผนภูมิแท่ง (Bar Chart)</div></div>
+                  <div class="fld"><div class="lb">รูปแบบค่า</div><div class="vv sel">สกุลเงิน (Currency)</div></div>
+                  <div class="fld"><div class="lb">ขนาดกริด (กว้าง × สูง)</div><div class="vv">6 × 3 <span class="mk">4</span></div></div>
+                  <div class="fld"><div class="lb">เป้าหมาย (goal_value)</div><div class="vv">1,000,000</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ลากเพื่อจัดลำดับ · ย่อ/ขยายผ่านขนาดกริด (กว้าง 2–12 คอลัมน์ · สูง 1–6 แถว) · ตัวเลือกช่วงเวลา All Time / Today / Last 7/30/90 Days / This Month ฯลฯ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กด <b>Customize</b> แล้วกด “สร้าง”/“เพิ่มวิดเจ็ต” เพื่อตั้งชื่อวิดเจ็ต</li>
+            <li>เลือก <b>แหล่งข้อมูล (Data Source)</b> ที่ประกาศไว้ (เช่น <code>sale.order</code>)</li>
+            <li>เลือก <b>ประเภทวิดเจ็ต</b> (KPI/Bar/Line/Pie/List) พร้อมหน่วยแสดงผล</li>
+            <li>กำหนด <b>ขนาดกริด</b> แล้วลากจัดวาง/ย่อ-ขยาย และกด <b>บันทึกวิดเจ็ต</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: วิดเจ็ตอ่านได้เฉพาะโมเดล/ฟิลด์ที่ประกาศใน <b>Data Sources</b> เท่านั้น — สุ่มดึงตารางใดก็ไม่ได้</div>
+          <div class="mod">โมดูล: <code>od19_dashboard</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>ตั้งกฎสถานะและสูตรคำนวณ (Formula Engine)</h3>
+          <div class="path">เส้นทาง: แก้ไขวิดเจ็ต › กลุ่ม <b>กฎสถานะ (Status Rules)</b> › กลุ่ม <b>สูตรคำนวณ (Formula)</b> › ดู <b>Live Preview</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> แดชบอร์ด</div>
+              <div class="mi active">แดชบอร์ดแบบกำหนดเอง</div><div class="mi">การตั้งค่า</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>แดชบอร์ดแบบกำหนดเอง</span><span>›</span><span class="cur">กฎสถานะ &amp; สูตร</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">กฎสถานะ &amp; สูตรคำนวณ</div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;บันทึก</span></div></div>
+              <div class="grp"><div class="gt">สูตรคำนวณ (Formula)</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">โหมดสูตร <span class="mk">1</span></div><div class="vv sel">สูตรสำเร็จรูป (Preset formula)</div></div>
+                  <div class="fld"><div class="lb">เลือกสูตร</div><div class="vv sel">Growth % (อัตราเติบโต)</div></div>
+                  <div class="fld"><div class="lb">นิพจน์กำหนดเอง (Custom expression) <span class="mk">2</span></div><div class="vv">(A - B) / B * 100</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>ลำดับ</th><th>ตัวเทียบ (Compare Type)</th><th>ค่า</th><th>สี</th></tr></thead>
+                <tbody>
+                  <tr><td>10</td><td>Percent of goal</td><td>&lt; 50%</td><td><span class="badge bad">แดง</span></td></tr>
+                  <tr><td>20</td><td>Percent of goal</td><td>&lt; 90%</td><td><span class="badge warn">เหลือง</span></td></tr>
+                  <tr><td>30</td><td>Goal</td><td>≥ 90%</td><td><span class="badge ok">เขียว</span></td></tr>
+                </tbody>
+              </table>
+              <div class="alert ok"><span>✅</span><span><b>Live Preview:</b> ค่าที่คำนวณได้ = 1,250,000 · จำนวนเรคคอร์ดที่จะดึง = 1,842 <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>โหมดสูตร</b> (Single measure / Preset formula / Custom expression / Library formula)</li>
+            <li>พิมพ์ <b>นิพจน์กำหนดเอง</b> หรือเลือกสูตรสำเร็จรูปจากไลบรารี</li>
+            <li>ดู <b>Live Preview</b> ค่าที่คำนวณได้และจำนวนเรคคอร์ดก่อนบันทึกจริง</li>
+            <li>ตั้ง <b>กฎสถานะ</b> (ตัวเทียบ: Constant / Goal / Percent of goal / Another widget / Previous·YtY·MtM·QtQ) แล้วบันทึก</li>
+          </ol>
+          <div class="tip">มีสูตรสำเร็จรูป 14 แบบ เช่น Ratio · Difference · Growth % · Share % · Variance · Sum · Average · % of Goal · Run Rate และตั้ง <b>สูตรที่ตั้งชื่อไว้ใช้ซ้ำ (Library Formula)</b> ให้หลายวิดเจ็ตใช้ร่วมกันได้</div>
+          <div class="mod">โมดูล: <code>od19_dashboard</code> (โมเดล <code>od19.dashboard.formula</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>จัดการแหล่งข้อมูล (Data Sources) — เฉพาะผู้จัดการ</h3>
+          <div class="path">เส้นทาง: แดชบอร์ด › การตั้งค่า (Configuration) › <b>แหล่งข้อมูล (Data Sources)</b> › สร้างรายการใหม่</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📊</span> แดชบอร์ด</div>
+              <div class="mi">แดชบอร์ดแบบกำหนดเอง</div><div class="mi active">การตั้งค่า</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span class="cur">แหล่งข้อมูล</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">แหล่งข้อมูล</span> · คำสั่งขาย (sale.order)</div>
+                <div class="btns"><span class="btn ghost">เก็บถาวร</span><span class="btn pri"><span class="mk">4</span>&nbsp;บันทึก</span></div></div>
+              <div class="grp"><div class="gt">รายละเอียดแหล่งข้อมูล</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">ชื่อ (Name) <span class="mk">1</span></div><div class="vv">คำสั่งขาย (Sales Orders)</div></div>
+                  <div class="fld"><div class="lb">โมเดล (Model) <span class="mk">2</span></div><div class="vv sel">sale.order</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>ฟิลด์ที่ใช้ได้ (Available Fields)</th><th>ชนิด (Type) <span class="mk">3</span></th></tr></thead>
+                <tbody>
+                  <tr><td>amount_total</td><td>measure</td></tr>
+                  <tr><td>user_id</td><td>group by</td></tr>
+                  <tr><td>date_order</td><td>date</td></tr>
+                </tbody>
+              </table>
+              <div class="alert warn"><span>⚠️</span><span>เมนู <b>การตั้งค่า</b> เห็นเฉพาะผู้ที่อยู่ในกลุ่ม <b>Dashboard Manager</b> (ผู้ดูแลระบบได้บทบาทนี้โดยอัตโนมัติ)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>การตั้งค่า (Configuration) › แหล่งข้อมูล (Data Sources)</b> แล้วสร้างรายการใหม่</li>
+            <li>ระบุ <b>โมเดล (Model)</b> ต้นทาง (เช่น <code>sale.order</code>)</li>
+            <li>เพิ่ม <b>ฟิลด์ที่ใช้ได้ (Available Fields)</b> พร้อมกำหนดชนิดเป็น measure / group by / date</li>
+            <li>กด <b>บันทึก</b> — จากนี้วิดเจ็ตจึงเลือกใช้แหล่งนี้ได้</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: การเพิ่มแหล่งข้อมูลใหม่ทำได้โดย <b>Dashboard Manager</b> เท่านั้น เพื่อไม่ให้ดึงข้อมูลได้อิสระจากหน้าจอ</div>
+          <div class="mod">โมดูล: <code>od19_dashboard</code> (โมเดล <code>od19.dashboard.source</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>เปิดแชทผู้ช่วย AI แล้วเริ่มบทสนทนาใหม่</h3>
+          <div class="path">เส้นทาง: <b>ผู้ช่วย AI (AI Assistant) › แชทผู้ช่วย AI (AI Assistant Chat)</b> › สร้าง › กรอกคำถาม › ส่ง</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🤖</span> ผู้ช่วย AI</div>
+              <div class="mi active">แชทผู้ช่วย AI</div><div class="mi">ประวัติการสนทนา</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ผู้ช่วย AI</span><span>›</span><span class="cur">แชทผู้ช่วย AI</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">แชทผู้ช่วย AI (AI Assistant Chat)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;สร้าง (New)</span></div></div>
+              <div class="statbar"><span class="st on">ฉบับร่าง (Draft) <span class="mk">3</span></span><span class="a">›</span><span class="st">สำเร็จ (Done)</span></div>
+              <div class="grp"><div class="gt">ข้อมูลบทสนทนา</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">ผู้ถาม (Asked by)</div><div class="vv">คุณสมชาย (อัตโนมัติ)</div></div>
+                  <div class="fld"><div class="lb">จำนวนข้อความ (Message Count)</div><div class="vv">0</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">คำถามถัดไป (Next Prompt)</div>
+                <div class="fld"><div class="vv" style="min-height:44px">สรุปยอดขายเดือนนี้แยกตามพนักงานขายให้หน่อย <span class="mk">2</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เข้าเมนู <b>แชทผู้ช่วย AI</b> แล้วกด <b>สร้าง (New)</b> เพื่อเริ่มบทสนทนาใหม่</li>
+            <li>พิมพ์คำถามในช่อง <b>คำถามถัดไป (Next Prompt)</b> (เช่น “สรุปยอดขายเดือนนี้”)</li>
+            <li>ตรวจว่าสถานะเป็น <b>ฉบับร่าง (Draft)</b> และเจ้าของคือผู้ใช้ปัจจุบัน</li>
+          </ol>
+          <div class="tip">ผู้ช่วยอ่านข้อมูลจริงจาก Odoo ด้วย <b>สิทธิ์ของผู้ใช้ที่ถาม</b> (ไม่ใช้สิทธิ์ผู้ดูแล) จึงเห็นได้เฉพาะข้อมูลที่ตัวเองมีสิทธิ์</div>
+          <div class="mod">โมดูล: <code>od19_ai_assistant</code> (โมเดล <code>od19.ai.chat</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>ส่งคำถามและอ่านคำตอบ</h3>
+          <div class="path">เส้นทาง: แชทผู้ช่วย AI › กด <b>ส่ง (Send)</b> › อ่านบทสนทนา (ผู้ใช้/ผู้ช่วย/ระบบ/เครื่องมือ) › ดู <b>โมเดลที่ใช้</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🤖</span> ผู้ช่วย AI</div>
+              <div class="mi active">แชทผู้ช่วย AI</div><div class="mi">ประวัติการสนทนา</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ผู้ช่วย AI</span><span>›</span><span class="cur">แชทผู้ช่วย AI</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">แชทผู้ช่วย AI</div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;ส่ง (Send)</span></div></div>
+              <div class="statbar"><span class="st done">สำเร็จ (Done) <span class="mk">3</span></span></div>
+              <table class="lines">
+                <thead><tr><th>บทบาท (Role)</th><th>เวลา</th><th>เนื้อหา</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="badge info">ผู้ใช้ (User)</span></td><td>10:02</td><td>สรุปยอดขายเดือนนี้แยกตามพนักงานขาย</td></tr>
+                  <tr><td><span class="badge warn">เครื่องมือ (Tool)</span> <span class="mk">2</span></td><td>10:02</td><td>sales_summary (เดือน 12/2026)</td></tr>
+                  <tr><td><span class="badge ok">ผู้ช่วย (Assistant)</span></td><td>10:03</td><td>ยอดขายเดือนนี้ ฿1,250,000 — สมชาย ฿750,000 · มาลี ฿500,000</td></tr>
+                </tbody>
+              </table>
+              <div class="grp" style="margin-top:10px"><div class="gt">โมเดลที่ใช้ (Model Used)</div><div class="vv">qwen2.5:7b · โหมดอ่านอย่างเดียว (read_only)</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กด <b>ส่ง (Send)</b> — ระบบส่งคำถามพร้อมประวัติทั้งหมดไปยังปลายทาง AI</li>
+            <li>อ่านแต่ละข้อความพร้อม <b>ป้ายบทบาท</b> (ผู้ใช้ / ผู้ช่วย / ระบบ / เครื่องมือ)</li>
+            <li>ตรวจสถานะ <b>สำเร็จ (Done)</b> และ <b>โมเดลที่ใช้</b> ที่บันทึกไว้</li>
+            <li>หากเจอ Error (เชื่อมต่อปลายทางไม่ได้) ให้ดูข้อความแจ้งเตือนในบทสนทนา</li>
+          </ol>
+          <div class="tip">ผู้ช่วยเรียก <b>เครื่องมือ</b> ตามคำถามเอง (จำกัดไม่เกิน 5 รอบต่อคำถาม) และตอบตามข้อมูลที่พบจริงเท่านั้น (ห้ามสมมติเอง)</div>
+          <div class="gate">ด่านบังคับ: โหมดค่าเริ่มต้นเป็น <b>read_only</b> (อ่านอย่างเดียว) — การสร้างเอกสารร่างต้องเปิดโหมด <code>read_draft</code> และต้องยืนยันก่อนสร้างจริง</div>
+          <div class="mod">โมดูล: <code>od19_ai_assistant</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>ตั้งค่าปลายทาง AI</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › <b>ทั่วไป (General Settings) › ผู้ช่วย AI (AI Assistant)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚙️</span> การตั้งค่า</div>
+              <div class="mi active">ทั่วไป</div><div class="mi">ผู้ใช้</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>ทั่วไป</span><span>›</span><span class="cur">ผู้ช่วย AI</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ผู้ช่วย AI (AI Assistant)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;บันทึก</span></div></div>
+              <div class="grp"><div class="gt">ปลายทาง (Provider)</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">ปลายทาง (Provider) <span class="mk">1</span></div><div class="vv sel">Ollama</div></div>
+                  <div class="fld"><div class="lb">Base URL</div><div class="vv">http://localhost:11434/v1</div></div>
+                  <div class="fld"><div class="lb">โมเดล (Model) <span class="mk">2</span></div><div class="vv">qwen2.5:7b</div></div>
+                  <div class="fld"><div class="lb">API Key</div><div class="vv empty">•••••••• (เว้นว่างได้หากใช้ Ollama)</div></div>
+                  <div class="fld"><div class="lb">Timeout (วินาที)</div><div class="vv">60</div></div>
+                  <div class="fld"><div class="lb">โหมดความสามารถ (Capability Mode) <span class="mk">3</span></div><div class="vv sel">อ่านอย่างเดียว (read_only)</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ค่าปลายทาง/คีย์อ่านจากไฟล์ <code>odoo.conf</code> ได้ด้วยคีย์ <code>od19_ai_provider</code> · <code>od19_ai_base_url</code> · <code>od19_ai_model</code> · <code>od19_ai_api_key</code></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ปลายทาง (Provider)</b> — ค่าเริ่มต้น Ollama (ทางเลือก Groq)</li>
+            <li>ตั้ง <b>โมเดล (Model)</b> และ Base URL ให้ตรงกับปลายทาง</li>
+            <li>กำหนด <b>โหมดความสามารถ (Capability Mode)</b>: read_only หรือ read_draft</li>
+            <li>กด <b>บันทึก</b> (เว้น API Key ว่างได้หากใช้ Ollama ภายในเครื่อง)</li>
+          </ol>
+          <div class="edge"><b>กรณีปลีกย่อย</b> หากสถานะขึ้น <b>ผิดพลาด (Error)</b> ให้ตรวจว่าบริการปลายทาง AI ทำงานอยู่ และค่า Base URL / โมเดล ถูกต้อง</div>
+          <div class="mod">โมดูล: <code>od19_ai_assistant</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>เปิดประวัติการสนทนา (Conversation History)</h3>
+          <div class="path">เส้นทาง: ผู้ช่วย AI › <b>ประวัติการสนทนา (Conversation History)</b> › กรองตามผู้ใช้/สถานะ › เปิดฟอร์ม</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🤖</span> ผู้ช่วย AI</div>
+              <div class="mi">แชทผู้ช่วย AI</div><div class="mi active">ประวัติการสนทนา</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ผู้ช่วย AI</span><span>›</span><span class="cur">ประวัติการสนทนา</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ประวัติการสนทนา (Conversation History)</div>
+                <div class="btns"><span class="btn ghost">ตัวกรอง <span class="mk">2</span></span></div></div>
+              <table class="lines">
+                <thead><tr><th>วันที่</th><th>หัวข้อ (Name)</th><th>ผู้ถาม (user_id)</th><th>จำนวนข้อความ</th><th>สถานะ</th><th>โมเดลที่ใช้</th></tr></thead>
+                <tbody>
+                  <tr><td>2026-12-11 10:03</td><td>ยอดขายเดือนนี้ <span class="mk">1</span></td><td>คุณสมชาย</td><td class="num">3</td><td><span class="badge ok">สำเร็จ</span></td><td>qwen2.5:7b</td></tr>
+                  <tr><td>2026-12-11 09:20</td><td>ลูกหนี้ค้างชำระ</td><td>คุณมาลี</td><td class="num">2</td><td><span class="badge ok">สำเร็จ</span></td><td>qwen2.5:7b</td></tr>
+                  <tr><td>2026-12-10 16:40</td><td>ทดสอบปลายทาง</td><td>คุณสมชาย</td><td class="num">1</td><td><span class="badge bad">ผิดพลาด</span></td><td>—</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>เปิดเรคคอร์ดเพื่อดูบทสนทนาย้อนหลังแบบ <b>อ่านอย่างเดียว</b> · ผู้ใช้ทั่วไปเห็นเฉพาะของตัวเอง ผู้ดูแลระบบเห็นทั้งหมด <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดรายการ <b>ประวัติการสนทนา</b> แล้วดูรายการทั้งหมด (แบบฟอร์ม/ลิสต์)</li>
+            <li>ใช้ <b>ตัวกรอง</b> ตามผู้ถามหรือสถานะ (สำเร็จ/ผิดพลาด)</li>
+            <li>เปิดเรคคอร์ดเพื่อดูรายละเอียดบทสนทนาย้อนหลัง (แสดงแบบอ่านอย่างเดียว)</li>
+          </ol>
+          <div class="tip">ทุกครั้งที่เรียกเครื่องมือจะถูกบันทึกพร้อมผู้ใช้ ผลลัพธ์ และเวลา (ข้อมูลลับอย่างรหัสผ่าน/คีย์ถูกปิดบังอัตโนมัติ)</div>
+          <div class="mod">โมดูล: <code>od19_ai_assistant</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>รายงานวิเคราะห์การขาย</h3>
+          <div class="path">เส้นทาง: การขาย (Sales) › <b>รายงาน (Reporting)</b> › <b>Project Revenue</b> · <b>Repeat Business</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">📈</span> การขาย</div>
+              <div class="mi">คำสั่ง</div><div class="mi active">รายงาน</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การขาย</span><span>›</span><span>รายงาน</span><span>›</span><span class="cur">Project Revenue</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">Project Revenue Overview</div></div>
+              <table class="lines">
+                <thead><tr><th>โครงการ (Project)</th><th>ลูกค้า (Customer)</th><th>ผู้ดูแลโครงการ</th><th>จำนวนคำสั่ง</th><th>มูลค่าก่อนภาษี</th></tr></thead>
+                <tbody>
+                  <tr><td>ติดตั้งระบบไฟฟ้า เฟส A <span class="mk">1</span></td><td>บริษัท สยาม ก่อสร้าง จำกัด</td><td>สมชาย</td><td class="num">3</td><td class="num">1,250,000.00</td></tr>
+                  <tr><td>งาน Automation อาคาร B</td><td>บริษัท ไทย อุตสาหกรรม จำกัด</td><td>มาลี</td><td class="num">2</td><td class="num">860,000.00</td></tr>
+                </tbody>
+              </table>
+              <div class="alert info" style="margin-top:8px"><span>ℹ️</span><span>เมนู <b>Project Revenue</b> และ <b>Repeat Business</b> แสดงเฉพาะ <span class="mk">2</span> ผู้จัดการขาย (<code>sales_team.group_sale_manager</code>) และผู้จัดการบัญชี</span></div>
+              <div class="alert warn"><span>⚠️</span><span>รายงานคิดจากคำสั่งขายที่ยืนยันแล้ว — ตรวจ <b>Repeat Business</b> เพื่อดูลูกค้าที่ซื้อซ้ำ <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดรายงาน <b>Project Revenue</b> (โครงการ · ลูกค้า · ผู้ดูแล · จำนวนคำสั่ง · มูลค่า)</li>
+            <li>เปิดรายงาน <b>Repeat Business</b> — เฉพาะผู้จัดการขายและผู้จัดการบัญชี</li>
+            <li>ใช้ข้อมูลทั้งสองรายงานประกอบการตัดสินใจ (ลูกค้าซื้อซ้ำ / มูลค่าตามโครงการ)</li>
+          </ol>
+          <div class="tip">ทั้งสองเป็นมุมมองรายงาน (list) ผูกกับข้อมูลจริงของคำสั่งขาย — ส่งออกได้</div>
+          <div class="mod">โมดูล: <code>od19_sales_reporting</code> (โมเดล <code>od19.sales.project.revenue.report</code> · <code>od19.sales.repeat.business.report</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาคแดชบอร์ด &amp; AI)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>วิดเจ็ตดึงแหล่งข้อมูลไม่ได้</b> ต้องให้ผู้จัดการเพิ่มโมเดล/ฟิลด์ที่ Data Sources ก่อน — วิดเจ็ตเรียกตารางใดก็ได้ไม่ได้</div>
+      <div class="ec"><b>กฎสถานะทับกัน</b> ระบบใช้กฎแรกที่เข้าข่าย (first-match-wins) — จัดลำดับกฎให้ถูกก่อนบันทึก</div>
+      <div class="ec"><b>สูตรคำนวณผิด</b> ใช้ Live Preview ตรวจค่าที่คำนวณได้และจำนวนเรคคอร์ดก่อนบันทึก</div>
+      <div class="ec"><b>AI ตอบผิดพลาด (Error)</b> เกิดเมื่อเชื่อมต่อปลายทางไม่ได้ — ตรวจบริการ Ollama และค่า Base URL / โมเดล</div>
+      <div class="ec"><b>คำถามกว้างเกินจนต้องเรียกเครื่องมือเกิน 5 รอบ</b> ระบบจะแจ้งให้ตั้งคำถามให้เฉพาะเจาะจงขึ้น</div>
+      <div class="ec"><b>โหมด read_draft</b> สร้างได้เฉพาะเอกสารร่างด้วยสิทธิ์ของผู้ใช้ และต้องยืนยันก่อนสร้างจริงเสมอ</div>
+      <div class="ec"><b>รายงานการขายซ่อนจากผู้ใช้ทั่วไป</b> Project Revenue / Repeat Business เห็นเฉพาะผู้จัดการขายและผู้จัดการบัญชี</div>
+      <div class="ec"><b>แดชบอร์ดสำเร็จรูปถูกปรับแต่งไว้</b> ชุด Owner/Management/Operational ติดตั้งแบบ <code>noupdate</code> จึงไม่ทับการปรับแต่งของผู้ใช้</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 15 แดชบอร์ด &amp; AI</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

@@ -39,7 +39,7 @@
 
     <menuitem
         id="menu_asset_card_form"
-        name="(J-Report OD15) ทะเบียนทรัพย์สิน (ฟอร์ม)"
+        name="(J-Report OD15) Asset Register (Form)"
         parent="account.menu_finance_reports"
         action="action_asset_card_form"
         groups="account.group_account_user,account.group_account_manager"

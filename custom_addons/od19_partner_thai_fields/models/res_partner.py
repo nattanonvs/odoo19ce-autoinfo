@@ -8,8 +8,7 @@ class ResPartner(models.Model):
 
     tax_name = fields.Char(
         string="Tax Name",
-        help="Name as shown on tax invoice (ใบกำกับภาษี). "
-        "If empty, the partner name is used.",
+        help="Name as shown on tax invoice. If empty, the partner name is used.",
     )
     branch_code = fields.Char(
         string="Branch Code",
@@ -27,11 +26,11 @@ class ResPartner(models.Model):
     fax = fields.Char(string="Fax")
     od19_amphoe = fields.Char(
         string="Amphoe / District",
-        help="District (อำเภอ) or Khet (เขต) of the Thai address.",
+        help="District or Khet of the Thai address.",
     )
     od19_subdistrict = fields.Char(
         string="Subdistrict / Tambon",
-        help="Sub-district (ตำบล) or Khwaeng (แขวง) of the Thai address.",
+        help="Sub-district or Khwaeng of the Thai address.",
     )
 
     @api.constrains("branch_code")
@@ -45,6 +44,27 @@ class ResPartner(models.Model):
                         "(use '00000' for the head office), got '%(code)s'.",
                         code=partner.branch_code,
                     )
+                )
+
+    @api.depends("is_company", "country_code", "branch_code", "company_registry")
+    def _compute_l10n_th_branch_name(self):
+        """Drive the Thai branch label from ``branch_code`` when it is set.
+
+        Core l10n_th only fills ``l10n_th_branch_name`` for companies whose
+        country is Thailand, deriving it from ``company_registry``. Thai
+        partners here often have no country set, so the core value stays empty
+        even when ``branch_code`` is filled in. Keep the core result as a
+        fallback, then override it with the 5-digit branch code
+        (``00000`` = head office).
+        """
+        super()._compute_l10n_th_branch_name()
+        for partner in self:
+            code = (partner.branch_code or "").strip()
+            if partner.is_company and code:
+                partner.l10n_th_branch_name = (
+                    self.env._("Headquarter")
+                    if code == "00000"
+                    else self.env._("Branch %(code)s", code=code)
                 )
 
 

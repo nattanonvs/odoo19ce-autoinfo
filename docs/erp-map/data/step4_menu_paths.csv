@@ -1,0 +1,1091 @@
+module,lvl,path,action,res_model,view_mode
+account,1,Accounting,,,
+account,2,Accounting > Accounting Entries,,,
+account,3,Accounting > Accounting Entries > Closing,,,
+od19_accounting_bring_forward,4,Accounting > Accounting Entries > Closing > Bring Forward,"ir.actions.act_window,1481",od19.bring.forward,"list,form"
+account,4,Accounting > Accounting Entries > Closing > Secure Entries,"ir.actions.act_window,311",account.secure.entries.wizard,form
+account_move_template,3,Accounting > Accounting Entries > Create Entry from Template,"ir.actions.act_window,1286",account.move.template.run,form
+account_lock_date_update,3,Accounting > Accounting Entries > Lock Dates,"ir.actions.act_window,1046",account.update.lock_date,form
+od19_accounting_features,3,Accounting > Accounting Entries > Period Clearing,"ir.actions.act_window,1142",od19.account.period.clear.wizard,form
+account_reconcile_oca,3,Accounting > Accounting Entries > Reconcile,"ir.actions.act_window,1108",account.account.reconcile,kanban
+od19_accounting_features,3,Accounting > Accounting Entries > Suspense / Intercompany Clearing,"ir.actions.act_window,1217",od19.account.suspense.clear.wizard,form
+l10n_th_account_tax,3,Accounting > Accounting Entries > Tax Invoices,"ir.actions.act_window,720",account.move.tax.invoice,"list,form"
+account,3,Accounting > Accounting Entries > Transactions,,,
+account,4,Accounting > Accounting Entries > Transactions > Analytic Items,"ir.actions.act_window,161",account.analytic.line,"list,kanban,form,graph,pivot"
+account,4,Accounting > Accounting Entries > Transactions > Journal Entries,"ir.actions.act_window,265",account.move,"list,kanban,form,activity"
+od19_accounting_features,3,Accounting > Accounting Entries > VAT Clearing,"ir.actions.act_window,1215",od19.account.vat.clear.wizard,form
+od19_accounting_features,3,Accounting > Accounting Entries > WHT Clearing,"ir.actions.act_window,1216",od19.account.wht.clear.wizard,form
+l10n_th_account_tax,3,Accounting > Accounting Entries > Withholding Tax Move,"ir.actions.act_window,724",account.withholding.move,"list,form"
+account_asset_management,2,Accounting > Assets,,,
+account_asset_management,3,Accounting > Assets > Assets,"ir.actions.act_window,704",account.asset,"list,form"
+account_asset_management,3,Accounting > Assets > Compute Assets,"ir.actions.act_window,703",account.asset.compute,"list,form"
+account,2,Accounting > Configuration,,,
+account,3,Accounting > Configuration > Accounting,,,
+account,4,Accounting > Configuration > Accounting > Cash Roundings,"ir.actions.act_window,299",account.cash.rounding,"list,form"
+account,4,Accounting > Configuration > Accounting > Chart of Accounts,"ir.actions.act_window,281",account.account,"list,kanban,form"
+account,4,Accounting > Configuration > Accounting > Currencies,"ir.actions.act_window,66",res.currency,"list,kanban,form"
+currency_rate_update,4,Accounting > Configuration > Accounting > Currency Rates Providers,"ir.actions.act_window,972",res.currency.rate.provider,"list,form"
+account,4,Accounting > Configuration > Accounting > Fiscal Positions,"ir.actions.act_window,304",account.fiscal.position,"list,kanban,form"
+account_fiscal_year,4,Accounting > Configuration > Accounting > Fiscal Years,"ir.actions.act_window,718",account.fiscal.year,"list,form"
+account_move_template,4,Accounting > Configuration > Accounting > Journal Entry Templates,"ir.actions.act_window,1287",account.move.template,"list,form"
+account,4,Accounting > Configuration > Accounting > Journals,"ir.actions.act_window,283",account.journal,"list,kanban,form"
+account,4,Accounting > Configuration > Accounting > Multi-Ledger,"ir.actions.act_window,284",account.journal.group,"list,form"
+l10n_th_account_tax,4,Accounting > Configuration > Accounting > PIT Rate,"ir.actions.act_window,726",personal.income.tax,"list,form"
+account_reconcile_oca,4,Accounting > Configuration > Accounting > Reconciliation Models,"ir.actions.act_window,288",account.reconcile.model,"list,form"
+account,4,Accounting > Configuration > Accounting > Reporting,,,
+account,4,Accounting > Configuration > Accounting > Tax Groups,"ir.actions.act_window,290",account.tax.group,"list,form"
+account,4,Accounting > Configuration > Accounting > Taxes,"ir.actions.act_window,289",account.tax,"list,kanban,form"
+l10n_th_account_tax,4,Accounting > Configuration > Accounting > WHT Income Code,"ir.actions.act_window,723",withholding.tax.code.income,"list,form"
+l10n_th_account_tax,4,Accounting > Configuration > Accounting > Withholding Tax,"ir.actions.act_window,722",account.withholding.tax,"list,form"
+account,3,Accounting > Configuration > Analytic Accounting,,,
+account,4,Accounting > Configuration > Analytic Accounting > Analytic Accounts,"ir.actions.act_window,163",account.analytic.account,"list,kanban,form"
+account,4,Accounting > Configuration > Analytic Accounting > Analytic Distribution Models,"ir.actions.act_window,165",account.analytic.distribution.model,"list,form"
+account,4,Accounting > Configuration > Analytic Accounting > Analytic Plans,"ir.actions.act_window,164",account.analytic.plan,"list,form"
+account_analytic_tag,4,Accounting > Configuration > Analytic Accounting > Analytic Tags,"ir.actions.act_window,1148",account.analytic.tag,"list,form"
+account_asset_management,3,Accounting > Configuration > Assets,,,
+account_asset_management,4,Accounting > Configuration > Assets > Asset Groups,"ir.actions.act_window,706",account.asset.group,"list,form"
+account_asset_management,4,Accounting > Configuration > Assets > Asset Profiles,"ir.actions.act_window,707",account.asset.profile,"list,form"
+od19_accounting_cheque,3,Accounting > Configuration > Cheque Books,"ir.actions.act_window,661",account.cheque.book,"list,form"
+contract,3,Accounting > Configuration > Contracts,,,
+contract,4,Accounting > Configuration > Contracts > Contract Tag,"ir.actions.act_window,1330",contract.tag,"list,form"
+contract,4,Accounting > Configuration > Contracts > Contract Templates,"ir.actions.act_window,1331",contract.template,"list,form"
+od19_accounting_dncn,3,Accounting > Configuration > DN/CN Reasons,"ir.actions.act_window,663",account.move.dncn.reason,"list,form"
+date_range_account,3,Accounting > Configuration > Date Ranges,,,
+date_range_account,4,Accounting > Configuration > Date Ranges > Date Range Types,"ir.actions.act_window,1056",date.range.type,"list,form"
+date_range_account,4,Accounting > Configuration > Date Ranges > Date Ranges,"ir.actions.act_window,1055",date.range,"list,form"
+date_range_account,4,Accounting > Configuration > Date Ranges > Generate Date Ranges,"ir.actions.act_window,1057",date.range.generator,form
+account,3,Accounting > Configuration > Invoicing,,,
+account,4,Accounting > Configuration > Invoicing > Incoterms,"ir.actions.act_window,310",account.incoterms,"list,form"
+account,4,Accounting > Configuration > Invoicing > Payment Terms,"ir.actions.act_window,291",account.payment.term,"list,kanban,form"
+account,4,Accounting > Configuration > Invoicing > Product Categories,"ir.actions.act_window,189",product.category,"list,form"
+mis_builder,3,Accounting > Configuration > MIS Reporting,,,
+mis_builder,4,Accounting > Configuration > MIS Reporting > MIS Report Styles,"ir.actions.act_window,1154",mis.report.style,"list,form"
+mis_builder,4,Accounting > Configuration > MIS Reporting > MIS Report Templates,"ir.actions.act_window,1151",mis.report,"list,form"
+account,3,Accounting > Configuration > Online Payments,,,
+account_payment,4,Accounting > Configuration > Online Payments > Payment Methods,"ir.actions.act_window,230",payment.method,"list,kanban,form"
+account_payment,4,Accounting > Configuration > Online Payments > Payment Providers,"ir.actions.act_window,229",payment.provider,"kanban,list,form"
+account_payment,4,Accounting > Configuration > Online Payments > Payment Tokens,"ir.actions.act_window,233",payment.token,"list,form"
+account_payment,4,Accounting > Configuration > Online Payments > Payment Transactions,"ir.actions.act_window,231",payment.transaction,"list,kanban,form,graph,pivot"
+od19_reporting_jasper,3,Accounting > Configuration > Reports,,,
+od19_reporting_jasper,4,Accounting > Configuration > Reports > Jasper Database Connection,"ir.actions.act_window,1029",od19.jasper.db,"list,form"
+od19_reporting_jasper,4,Accounting > Configuration > Reports > Report Actions,"ir.actions.act_window,659",jasper.report.action,"list,form"
+od19_reporting_jasper,4,Accounting > Configuration > Reports > Report Templates,"ir.actions.act_window,658",jasper.report.template,"list,form"
+account,3,Accounting > Configuration > Settings,"ir.actions.act_window,302",res.config.settings,form
+od19_accounting_doubtful_debt,3,Accounting > Configuration > ช่วงอายุหนี้ (Aging Buckets),"ir.actions.act_window,1325",od19.doubtful.debt.aging.line,"list,form"
+account,2,Accounting > Customers,,,
+account,3,Accounting > Customers > All Payments,"ir.actions.act_window,243",account.payment,"list,kanban,form,graph,activity"
+account_billing,3,Accounting > Customers > Billing,"ir.actions.act_window,1060",account.billing,"list,form"
+account_check_deposit,3,Accounting > Customers > Checks Deposits,"ir.actions.act_window,1064",account.check.deposit,"list,form,pivot"
+account,3,Accounting > Customers > Credit Notes,"ir.actions.act_window,269",account.move,"list,kanban,form,activity"
+contract,3,Accounting > Customers > Customer Contracts,"ir.actions.act_window,1332",contract.contract,"list,form"
+account,3,Accounting > Customers > Customers,"ir.actions.act_window,305",res.partner,"list,kanban,form"
+od19_accounting_doubtful_debt,3,Accounting > Customers > Doubtful Debt,,,
+od19_accounting_doubtful_debt,4,Accounting > Customers > Doubtful Debt > ตัดหนี้สูญ,"ir.actions.act_window,1327",od19.doubtful.debt.writeoff,"list,form"
+od19_accounting_doubtful_debt,4,Accounting > Customers > Doubtful Debt > ตั้งค่าเผื่อหนี้สงสัยจะสูญ,"ir.actions.act_window,1326",od19.doubtful.debt.provision,"list,form"
+account,3,Accounting > Customers > Invoices,"ir.actions.act_window,268",account.move,"list,kanban,form,activity"
+contract,3,Accounting > Customers > Manually Invoice Sale Contracts,"ir.actions.act_window,1336",contract.manually.create.invoice,form
+account_invoice_pricelist,3,Accounting > Customers > Pricelists,"ir.actions.act_window,191",product.pricelist,"list,kanban,form"
+account,3,Accounting > Customers > Products,"ir.actions.act_window,294",product.template,"list,form"
+od19_accounting_payment_voucher_reports,3,Accounting > Customers > Receipt Vouchers,"ir.actions.act_window,1352",account.payment,"list,form"
+od19_service_contract,3,Accounting > Customers > Service Contracts,"ir.actions.act_window,1340",contract.contract,"list,form"
+od19_ui_defaults,2,Accounting > Dashboards,,,
+account,3,Accounting > Dashboards > Dashboard,"ir.actions.act_window,307",account.journal,"kanban,form"
+od19_accounting_reporting,3,Accounting > Dashboards > Finance Control Board,"ir.actions.client,1026",,
+account,2,Accounting > Reporting,,,
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) AR/AP Aging,"ir.actions.act_window,1032",ar.ap.aging.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) AR/AP Card,"ir.actions.act_window,1220",ar.ap.card.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Advance Clear Form,"ir.actions.act_window,1247",dtr.adv.clear.form,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Advance Request At Date,"ir.actions.act_window,1249",dtr.adv.request.at.date.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Advance Request Condition,"ir.actions.act_window,1248",dtr.adv.request.condition.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Advance Request Form,"ir.actions.act_window,1246",dtr.adv.request.form,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Balance Sheet,"ir.actions.act_window,1045",balance.sheet.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Billing Condition,"ir.actions.act_window,1226",billing.condition.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Cheque Balance Report,"ir.actions.act_window,1239",cheque.balance.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Credit/Debit Note Report,"ir.actions.act_window,1223",credit.debit.note.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) General Ledger,"ir.actions.act_window,1034",general.ledger.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Invoice Actual Due Date,"ir.actions.act_window,1225",invoice.actual.due.date.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Invoice Condition,"ir.actions.act_window,1224",invoice.condition.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Payment Down Payment,"ir.actions.act_window,1228",payment.down.payment.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Payment Inbound,"ir.actions.act_window,1221",payment.inbound.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Payment Outbound,"ir.actions.act_window,1222",payment.outbound.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Petty Cash Payment Report,"ir.actions.act_window,1241",petty.cash.payment.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Petty Cash Request Report,"ir.actions.act_window,1240",petty.cash.request.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Prepayment Condition,"ir.actions.act_window,1227",prepayment.condition.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Profit and Loss,"ir.actions.act_window,1044",profit.loss.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Purchase Tax Report,"ir.actions.act_window,1243",purchase.tax.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Receipt Report,"ir.actions.act_window,1231",receipt.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Sales Tax Report,"ir.actions.act_window,1242",sales.tax.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Tax Invoice Report,"ir.actions.act_window,1244",tax.invoice.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) Trial Balance,"ir.actions.act_window,1042",trial.balance.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) ค่าเสื่อมราคา,"ir.actions.act_window,1236",asset.depreciation.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) ค่าเสื่อมราคา (รายบรรทัด),"ir.actions.act_window,1237",asset.depreciation.line.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) งบการเงิน (ระดับ 3),"ir.actions.act_window,1218",pl.bs.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) งบการเงิน (ระดับ 4),"ir.actions.act_window,1219",pl.bs.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) งบการเงิน (หัวข้อบัญชี),"ir.actions.act_window,1479",pl.bs.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) ทะเบียนทรัพย์สิน,"ir.actions.act_window,1233",asset.card.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) ทะเบียนทรัพย์สิน (QR),"ir.actions.act_window,1235",asset.card.qrcode.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) ทะเบียนทรัพย์สิน (บาร์โค้ด),"ir.actions.act_window,1234",asset.card.barcode.report,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) ทะเบียนทรัพย์สิน (ฟอร์ม),"ir.actions.act_window,1232",asset.card.form,form
+od19_reporting_jasper,3,Accounting > Reporting > (J-Report OD15) มูลค่าตามบัญชี,"ir.actions.act_window,1238",book.value.report,form
+od19_ar_ap_billing_summary,3,Accounting > Reporting > AR / AP Billing Board,"ir.actions.client,1578",,
+od19_ar_ap_billing_summary,3,Accounting > Reporting > AR / AP Billing Summary,,,
+od19_ar_ap_billing_summary,4,Accounting > Reporting > AR / AP Billing Summary > By Document,"ir.actions.act_window,1574",od19.ar.ap.billing.summary,"list,pivot,graph"
+od19_ar_ap_billing_summary,4,Accounting > Reporting > AR / AP Billing Summary > By Partner,"ir.actions.act_window,1575",od19.ar.ap.billing.summary,"pivot,list,graph"
+od19_ar_ap_billing_summary,4,Accounting > Reporting > AR / AP Billing Summary > By Period,"ir.actions.act_window,1576",od19.ar.ap.billing.summary,"graph,pivot,list"
+od19_ar_ap_billing_summary,4,Accounting > Reporting > AR / AP Billing Summary > Generate Report,"ir.actions.act_window,1577",od19.ar.ap.billing.summary.wizard,form
+od19_accounting_reporting,3,Accounting > Reporting > Accounting Operational Closure,"ir.actions.act_window,501",od19.report.accounting.operational.closure,list
+contract,3,Accounting > Reporting > Contracts,,,
+contract,4,Accounting > Reporting > Contracts > Customer Contract lines,"ir.actions.act_window,1335",contract.line,"list,pivot,form"
+contract,4,Accounting > Reporting > Contracts > Supplier Contract lines,"ir.actions.act_window,1334",contract.line,"list,pivot,form"
+account_asset_management,3,Accounting > Reporting > Financial Assets,,,
+account_asset_management,4,Accounting > Reporting > Financial Assets > Financial Assets report,"ir.actions.act_window,709",wiz.account.asset.report,form
+mis_builder,3,Accounting > Reporting > MIS Reporting,,,
+mis_builder_cash_flow,4,Accounting > Reporting > MIS Reporting > Cash Flow Forecast Line,"ir.actions.act_window,1159",mis.cash_flow.forecast_line,"list,form"
+mis_builder_cash_flow,4,Accounting > Reporting > MIS Reporting > Forecast Planner,"ir.actions.act_window,1160",mis.cash.flow.plan,"list,form"
+mis_builder,4,Accounting > Reporting > MIS Reporting > Last Reports Generated,"ir.actions.act_window,1153",mis.report.instance,"list,form"
+mis_builder_budget,4,Accounting > Reporting > MIS Reporting > MIS Budgets (by KPIs),"ir.actions.act_window,1491",mis.budget,"list,form"
+mis_builder_budget,4,Accounting > Reporting > MIS Reporting > MIS Budgets (by accounts),"ir.actions.act_window,1493",mis.budget.by.account,"list,form"
+mis_builder,4,Accounting > Reporting > MIS Reporting > MIS Reports,"ir.actions.act_window,1152",mis.report.instance,"list,form"
+account,3,Accounting > Reporting > Management,,,
+account,4,Accounting > Reporting > Management > Analytic Report,"ir.actions.act_window,296",account.analytic.line,"list,form"
+account,4,Accounting > Reporting > Management > Invoice Analysis,"ir.actions.act_window,298",account.invoice.report,"graph,pivot"
+account_invoice_transmit_method,4,Accounting > Reporting > Management > Transmit Methods,"ir.actions.act_window,1285",transmit.method,"list,form"
+od19_accounting_money_in_report,3,Accounting > Reporting > Money In Analysis,,,
+od19_accounting_money_in_report,4,Accounting > Reporting > Money In Analysis > Analysis Lines,"ir.actions.act_window,573",od19.money.in.report.line,"list,pivot,graph"
+od19_accounting_money_in_report,4,Accounting > Reporting > Money In Analysis > Generate Report,"ir.actions.act_window,571",od19.money.in.report.wizard,form
+od19_accounting_money_in_report,4,Accounting > Reporting > Money In Analysis > Report Runs,"ir.actions.act_window,572",od19.money.in.report.run,"list,form"
+account_financial_report,3,Accounting > Reporting > OCA accounting reports,,,
+account_financial_report,4,Accounting > Reporting > OCA accounting reports > Aged Partner Balance,"ir.actions.act_window,1065",aged.partner.balance.report.wizard,form
+account_financial_report,4,Accounting > Reporting > OCA accounting reports > General Ledger,"ir.actions.act_window,1066",general.ledger.report.wizard,form
+account_financial_report,4,Accounting > Reporting > OCA accounting reports > Journal Ledger,"ir.actions.act_window,1068",journal.ledger.report.wizard,form
+account_financial_report,4,Accounting > Reporting > OCA accounting reports > Open Items,"ir.actions.act_window,1069",open.items.report.wizard,form
+account_financial_report,4,Accounting > Reporting > OCA accounting reports > Trial Balance,"ir.actions.act_window,1071",trial.balance.report.wizard,form
+account_financial_report,4,Accounting > Reporting > OCA accounting reports > VAT Report,"ir.actions.act_window,1072",vat.report.wizard,form
+account,3,Accounting > Reporting > Partner Reports,,,
+account,3,Accounting > Reporting > Statement Reports,,,
+account,3,Accounting > Reporting > Taxes & Fiscal,,,
+account_tax_balance,3,Accounting > Reporting > Taxes Balance,,,
+account_tax_balance,4,Accounting > Reporting > Taxes Balance > Taxes Balance,"ir.actions.act_window,1094",wizard.open.tax.balances,form
+l10n_th_account_tax,3,Accounting > Reporting > Thai Accounting Reports,,,
+l10n_th_account_tax,4,Accounting > Reporting > Thai Accounting Reports > Personal Income Tax,"ir.actions.act_window,725",account.withholding.move,"pivot,list,graph"
+od19_thai_tax_reports,3,Accounting > Reporting > Thai Tax Reports,,,
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > Deferred Tax (TAS 12 — ภาษีเงินได้รอตัดบัญชี),"ir.actions.act_window,1131",od19.deferred.tax.worksheet,"list,form"
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > NPAE Financial Statement (งบการเงินตามแบบ NPAE),"ir.actions.act_window,664",thai.tax.report.wizard,form
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > PND3 Register (แบบแสดงรายการ ภ.ง.ด.3),"ir.actions.act_window,664",thai.tax.report.wizard,form
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > PND50 Register (แบบแสดงรายการ ภ.ง.ด.50),"ir.actions.act_window,664",thai.tax.report.wizard,form
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > PND51 Register (แบบแสดงรายการ ภ.ง.ด.51),"ir.actions.act_window,664",thai.tax.report.wizard,form
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > PND53 Register (แบบแสดงรายการ ภ.ง.ด.53),"ir.actions.act_window,664",thai.tax.report.wizard,form
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > PND54 Register (แบบแสดงรายการ ภ.ง.ด.54),"ir.actions.act_window,664",thai.tax.report.wizard,form
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > PP30 Register (แบบแสดงรายการภาษีมูลค่าเพิ่ม ภ.พ.30),"ir.actions.act_window,664",thai.tax.report.wizard,form
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > PP36 Register (รายงานภาษีนำส่ง ภ.พ.36),"ir.actions.act_window,664",thai.tax.report.wizard,form
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > PP40 SBT Register (รายงานภาษีธุรกิจเฉพาะ ภ.ธ.40),"ir.actions.act_window,664",thai.tax.report.wizard,form
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > SBC3 DBD Filing (งบการเงินนำส่ง DBD ส.บช.3),"ir.actions.act_window,664",thai.tax.report.wizard,form
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > Stamp Duty (อากรแสตมป์),,,
+od19_thai_tax_reports,5,Accounting > Reporting > Thai Tax Reports > Stamp Duty (อากรแสตมป์) > Stamp Duty Rates (บัญชีอัตราอากรแสตมป์),"ir.actions.act_window,1136",od19.stamp.duty.rate,"list,form"
+od19_thai_tax_reports,5,Accounting > Reporting > Thai Tax Reports > Stamp Duty (อากรแสตมป์) > Stamp Duty Register (ทะเบียนอากรแสตมป์),"ir.actions.act_window,1137",od19.stamp.duty,"list,form"
+od19_thai_tax_reports,5,Accounting > Reporting > Thai Tax Reports > Stamp Duty (อากรแสตมป์) > Stamp Duty Report (รายงานทะเบียนอากรแสตมป์),"ir.actions.act_window,664",thai.tax.report.wizard,form
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > VAT Purchase Register (สมุดรายการภาษีซื้อ),"ir.actions.act_window,664",thai.tax.report.wizard,form
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > VAT Sales Register (สมุดรายการภาษีขาย),"ir.actions.act_window,664",thai.tax.report.wizard,form
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > WHT Register (สมุดภาษีหัก ณ ที่จ่าย),"ir.actions.act_window,664",thai.tax.report.wizard,form
+od19_thai_tax_reports,4,Accounting > Reporting > Thai Tax Reports > e-Withholding Tax (นำส่ง ภ.ง.ด. อิเล็กทรอนิกส์),"ir.actions.act_window,1128",od19.ewht.submission,"list,form"
+account,2,Accounting > Review,,,
+account,3,Accounting > Review > Control,,,
+account,4,Accounting > Review > Control > Journal Items,"ir.actions.act_window,264",account.move.line,"list,pivot,graph,kanban"
+account,3,Accounting > Review > Logs,,,
+account,4,Accounting > Review > Logs > Audit Trail,"ir.actions.act_window,312",mail.message,list
+od19_ui_defaults,2,Accounting > Treasury,,,
+od19_accounting_advance,3,Accounting > Treasury > Advance Payments,"ir.actions.act_window,651",account.advance,"list,form"
+od19_accounting_cheque,3,Accounting > Treasury > Cheques,"ir.actions.act_window,660",account.cheque,"list,form"
+od19_accounting_petty_cash,3,Accounting > Treasury > Petty Cash,,,
+od19_accounting_petty_cash,4,Accounting > Treasury > Petty Cash > Funds,"ir.actions.act_window,655",petty.cash.fund,"list,form"
+od19_accounting_petty_cash,4,Accounting > Treasury > Petty Cash > Transactions,"ir.actions.act_window,656",petty.cash.transaction,"list,form"
+account,2,Accounting > Vendors,,,
+account,3,Accounting > Vendors > All Payments,"ir.actions.act_window,244",account.payment,"list,kanban,form,graph,activity"
+account,3,Accounting > Vendors > Bills,"ir.actions.act_window,271",account.move,"list,kanban,form,activity"
+hr_expense,3,Accounting > Vendors > Employee Expenses (Legacy),"ir.actions.act_window,624",hr.expense,"list,kanban,form,pivot,graph"
+contract,3,Accounting > Vendors > Manually Invoice Purchase Contracts,"ir.actions.act_window,1337",contract.manually.create.invoice,form
+od19_accounting_payment_voucher_reports,3,Accounting > Vendors > Payment Vouchers,"ir.actions.act_window,1351",account.payment,"list,form"
+account_billing,3,Accounting > Vendors > Prepare Payments,"ir.actions.act_window,1061",account.billing,"list,form"
+account,3,Accounting > Vendors > Products,"ir.actions.act_window,295",product.template,"list,form"
+account,3,Accounting > Vendors > Refunds,"ir.actions.act_window,272",account.move,"list,kanban,form,activity"
+contract,3,Accounting > Vendors > Supplier Contracts,"ir.actions.act_window,1333",contract.contract,"list,form"
+account,3,Accounting > Vendors > Vendors,"ir.actions.act_window,306",res.partner,"list,kanban,form"
+l10n_th_account_tax,3,Accounting > Vendors > WHT Certificates,"ir.actions.act_window,721",withholding.tax.cert,"list,form"
+od19_etax_invoice,2,Accounting > e-Tax Invoice,,,
+od19_etax_invoice,3,Accounting > e-Tax Invoice > Import Purchase e-Tax,"ir.actions.act_window,1345",od19.etax.import,form
+od19_etax_invoice,3,Accounting > e-Tax Invoice > RD Submissions,"ir.actions.act_window,1126",od19.etax.submission,"list,form"
+od19_etax_invoice,3,Accounting > e-Tax Invoice > Signing Certificates,"ir.actions.act_window,1039",od19.etax.certificate,"list,form"
+od19_etax_invoice,3,Accounting > e-Tax Invoice > e-Tax Documents,"ir.actions.act_window,1040",od19.etax.document,"list,form"
+od19_announcement,1,Announcements,,,
+od19_announcement,2,Announcements > Announcements,"ir.actions.act_window,861",announcement,"list,form"
+base,1,Apps,,,
+base,2,Apps > Apply Scheduled Upgrades,"ir.actions.act_window,46",base.module.upgrade,form
+base,2,Apps > Apps,,,
+base,3,Apps > Apps > Main Apps,"ir.actions.act_window,39",ir.module.module,"kanban,list,form"
+base,3,Apps > Apps > Theme Store,,,
+base,3,Apps > Apps > Theme Store,"ir.actions.act_url,41",,
+base,3,Apps > Apps > Third-Party Apps,"ir.actions.act_url,40",,
+base_import_module,2,Apps > Import Module,"ir.actions.act_window,84",base.import.module,form
+base,2,Apps > Update Apps List,"ir.actions.act_window,43",base.module.update,form
+hr_attendance,1,Attendances,,,
+hr_attendance,2,Attendances > Configuration,,,
+hr_attendance,3,Attendances > Configuration > Onboarding,"ir.actions.server,926",,
+hr_attendance,3,Attendances > Configuration > Overtime Rulesets,"ir.actions.act_window,936",hr.attendance.overtime.ruleset,"list,form"
+hr_attendance,3,Attendances > Configuration > Settings,"ir.actions.act_window,934",res.config.settings,form
+od19_hr_attendance_zkteco,3,Attendances > Configuration > ZKTeco Devices,,,
+od19_hr_attendance_zkteco,4,Attendances > Configuration > ZKTeco Devices > Devices,"ir.actions.act_window,968",hr.attendance.device,"list,form"
+od19_hr_attendance_zkteco,4,Attendances > Configuration > ZKTeco Devices > Punch Logs,"ir.actions.act_window,969",hr.attendance.device.log,"list,form"
+od19_hr_attendance_zkteco,2,Attendances > HR Attendance Board,"ir.actions.client,1025",,
+hr_attendance,2,Attendances > Kiosk Mode,"ir.actions.server,932",,
+hr_attendance,2,Attendances > Management,"ir.actions.act_window,930",hr.attendance,"list,form"
+hr_attendance,2,Attendances > Overview,,,
+hr_attendance,3,Attendances > Overview > Dashboard,"ir.actions.act_window,928",hr.attendance,"list,form"
+hr_attendance,3,Attendances > Overview > Employees,"ir.actions.act_window,933",hr.employee.public,kanban
+hr_attendance,2,Attendances > Reporting,,,
+hr_attendance,3,Attendances > Reporting > Attendances,"ir.actions.act_window,929",hr.attendance,"pivot,graph"
+hr_holidays_attendance,3,Attendances > Reporting > Time Off Ledger,"ir.actions.act_window,966",hr.leave.attendance.report,"list,pivot,form"
+od19_billing_request,1,Billing Requests,,,
+od19_billing_request,2,Billing Requests > All Requests,"ir.actions.act_window,1346",od19.billing.request,"list,kanban,form"
+od19_billing_request,2,Billing Requests > Billing Queue,"ir.actions.act_window,1347",od19.billing.request,"list,kanban,form"
+crm,1,CRM,,,
+crm,2,CRM > Configuration,"ir.actions.server,772",,
+crm,3,CRM > Configuration > Activities,,,
+crm,4,CRM > Configuration > Activities > Activity Plans,"ir.actions.act_window,793",mail.activity.plan,"list,kanban,form"
+crm,4,CRM > Configuration > Activities > Activity Types,"ir.actions.act_window,209",mail.activity.type,"list,kanban,form"
+crm_iap_mine,3,CRM > Configuration > Lead Generation,,,
+crm_iap_mine,4,CRM > Configuration > Lead Generation > Lead Mining Requests,"ir.actions.act_window,869",crm.iap.lead.mining.request,"list,form"
+crm,3,CRM > Configuration > Opportunities,,,
+crm,3,CRM > Configuration > Pipeline,,,
+crm,4,CRM > Configuration > Pipeline > Lost Reasons,"ir.actions.act_window,781",crm.lost.reason,"list,form"
+crm,4,CRM > Configuration > Pipeline > Stages,"ir.actions.act_window,782",crm.stage,"list,form"
+crm,4,CRM > Configuration > Pipeline > Tags,"ir.actions.act_window,204",crm.tag,"list,form"
+crm,3,CRM > Configuration > Recurring Plans,"ir.actions.act_window,780",crm.recurring.plan,list
+crm,3,CRM > Configuration > Sales Teams,"ir.actions.act_window,207",crm.team,"list,form"
+crm,3,CRM > Configuration > Settings,"ir.actions.act_window,794",res.config.settings,form
+crm,3,CRM > Configuration > Teams Members,"ir.actions.act_window,208",crm.team.member,"kanban,list,form"
+crm,2,CRM > Import & Synchronize,,,
+crm,2,CRM > Leads,"ir.actions.act_window,786",crm.lead,"list,kanban,graph,pivot,calendar,form,activity"
+crm,2,CRM > Reporting,,,
+crm,3,CRM > Reporting > Activities,"ir.actions.act_window,795",crm.activity.report,"graph,pivot,list"
+crm,3,CRM > Reporting > Forecast,"ir.actions.server,773",,
+crm,3,CRM > Reporting > Leads,"ir.actions.act_window,798",crm.lead,"graph,pivot,list"
+crm,3,CRM > Reporting > Pipeline,"ir.actions.act_window,797",crm.lead,"graph,pivot,list,form"
+crm,2,CRM > Sales,,,
+crm,3,CRM > Sales > Customers,"ir.actions.act_window,55",res.partner,"list,kanban,form,activity"
+crm,3,CRM > Sales > My Activities,"ir.actions.act_window,787",crm.lead,"list,kanban,graph,pivot,calendar,form,activity"
+crm,3,CRM > Sales > My Pipeline,"ir.actions.server,772",,
+crm,3,CRM > Sales > Teams,"ir.actions.act_window,206",crm.team,"kanban,form"
+calendar,1,Calendar,,,
+calendar,2,Calendar > Calendar,"ir.actions.act_window,743",calendar.event,"calendar,list,form"
+calendar,2,Calendar > Configuration,"ir.actions.act_window,743",calendar.event,"calendar,list,form"
+calendar,3,Calendar > Configuration > Reminders,"ir.actions.act_window,742",calendar.alarm,"list,form"
+calendar,3,Calendar > Configuration > Settings,"ir.actions.act_window,744",res.config.settings,form
+od19_meeting_room_booking,2,Calendar > Meeting Rooms,,,
+od19_meeting_room_booking,3,Calendar > Meeting Rooms > Bookings,"ir.actions.act_window,1001",od19.meeting.room.booking,"calendar,list,form"
+od19_meeting_room_booking,3,Calendar > Meeting Rooms > Room Catalog,"ir.actions.act_window,1000",od19.meeting.room,"list,form"
+contacts,1,Contacts,,,
+contacts,2,Contacts > Configuration,,,
+contacts,3,Contacts > Configuration > Bank Accounts,,,
+contacts,4,Contacts > Configuration > Bank Accounts > Bank Accounts,"ir.actions.act_window,61",res.partner.bank,"list,form"
+contacts,4,Contacts > Configuration > Bank Accounts > Banks,"ir.actions.act_window,60",res.bank,"list,form"
+contacts,3,Contacts > Configuration > Contact Tags,"ir.actions.act_window,58",res.partner.category,"list,form"
+contacts,3,Contacts > Configuration > Industries,"ir.actions.act_window,59",res.partner.industry,"list,form"
+contacts,3,Contacts > Configuration > Localization,,,
+contacts,4,Contacts > Configuration > Localization > Countries,"ir.actions.act_window,62",res.country,"list,form"
+contacts,4,Contacts > Configuration > Localization > Country Group,"ir.actions.act_window,63",res.country.group,"list,form"
+contacts,4,Contacts > Configuration > Localization > Fed. States,"ir.actions.act_window,64",res.country.state,"list,form"
+contacts,2,Contacts > Contacts,"ir.actions.act_window,746",res.partner,"list,kanban,form,activity"
+spreadsheet_dashboard,1,Dashboards,"ir.actions.client,314",,
+spreadsheet_dashboard,2,Dashboards > Configuration,,,
+spreadsheet_dashboard,3,Dashboards > Configuration > Dashboards,"ir.actions.act_window,315",spreadsheet.dashboard.group,"list,form"
+kpi,3,Dashboards > Configuration > Key Performance Indicators,,,
+kpi,4,Dashboards > Configuration > Key Performance Indicators > Categories,"ir.actions.act_window,1291",kpi.category,"list,form"
+kpi,4,Dashboards > Configuration > Key Performance Indicators > Data Sources,"ir.actions.act_window,1251",base.external.dbsource,"list,form"
+kpi,4,Dashboards > Configuration > Key Performance Indicators > Key Performance Indicators,"ir.actions.act_window,1295",kpi,"list,form"
+kpi,4,Dashboards > Configuration > Key Performance Indicators > Ranges,"ir.actions.act_window,1292",kpi.threshold.range,"list,form"
+kpi,4,Dashboards > Configuration > Key Performance Indicators > Thresholds,"ir.actions.act_window,1293",kpi.threshold,"list,form"
+bi_sql_editor,3,Dashboards > Configuration > SQL Views,"ir.actions.act_window,1290",bi.sql.view,"list,form"
+od19_dashboard,2,Dashboards > Custom Dashboards,,,
+od19_dashboard,3,Dashboards > Custom Dashboards > Configuration,,,
+od19_dashboard,4,Dashboards > Custom Dashboards > Configuration > Dashboards,"ir.actions.act_window,973",od19.dashboard,"list,form"
+od19_dashboard,4,Dashboards > Custom Dashboards > Configuration > Data Sources,"ir.actions.act_window,974",od19.dashboard.source,"list,form"
+od19_dashboard,3,Dashboards > Custom Dashboards > My Dashboards,"ir.actions.client,975",,
+spreadsheet_dashboard,2,Dashboards > Dashboards,"ir.actions.client,314",,
+kpi,2,Dashboards > Key Performance Indicators,"ir.actions.act_window,1294",kpi,"kanban,list,form"
+board,2,Dashboards > My Dashboard,"ir.actions.act_window,1149",board.board,form
+bi_sql_editor,2,Dashboards > SQL Reports,,,
+mail,1,Discuss,"ir.actions.client,131",,
+mail,2,Discuss > Channels,"ir.actions.act_window,130",discuss.channel,"kanban,form"
+mail,2,Discuss > Configuration,,,
+mail,3,Discuss > Configuration > Canned Responses,"ir.actions.act_window,132",mail.canned.response,"list,form,kanban"
+mail,3,Discuss > Configuration > Notifications,"ir.actions.client,147",,
+mail,3,Discuss > Configuration > Roles,"ir.actions.act_window,133",res.role,"list,form"
+mail,3,Discuss > Configuration > Voice & Video,"ir.actions.client,148",,
+mail,2,Discuss > Discuss,"ir.actions.client,131",,
+mail,2,Discuss > Integrations,,,
+mail,2,Discuss > Technical,,,
+mail,3,Discuss > Technical > Call History,"ir.actions.act_window,159",discuss.call.history,"list,form"
+hr,1,Employees,,,
+hr,2,Employees > Configuration,,,
+hr,3,Employees > Configuration > Employee,,,
+hr,4,Employees > Configuration > Employee > Departure Reasons,"ir.actions.act_window,597",hr.departure.reason,list
+hr,4,Employees > Configuration > Employee > Onboarding / Offboarding,"ir.actions.act_window,593",mail.activity.plan,"list,kanban,form"
+hr_skills,4,Employees > Configuration > Employee > Skill Types,"ir.actions.act_window,635",hr.skill.type,"list,form"
+hr,4,Employees > Configuration > Employee > Tags,"ir.actions.act_window,601",hr.employee.category,"list,form"
+hr,4,Employees > Configuration > Employee > Work Locations,"ir.actions.act_window,612",hr.work.location,"list,form"
+hr,4,Employees > Configuration > Employee > Working Schedules,"ir.actions.act_window,104",resource.calendar,"list,form"
+hr,3,Employees > Configuration > Recruitment,,,
+hr,4,Employees > Configuration > Recruitment > Contract Templates,"ir.actions.act_window,596",hr.version,"list,form"
+hr,4,Employees > Configuration > Recruitment > Employment Types,"ir.actions.act_window,598",hr.contract.type,list
+hr,4,Employees > Configuration > Recruitment > Job Positions,"ir.actions.act_window,600",hr.job,"list,form"
+hr_skills,3,Employees > Configuration > Resume,,,
+hr_skills,4,Employees > Configuration > Resume > Sections,"ir.actions.act_window,633",hr.resume.line.type,"list,form"
+hr,3,Employees > Configuration > Settings,"ir.actions.act_window,613",res.config.settings,form
+hr,2,Employees > Departments,"ir.actions.act_window,611",hr.department,"kanban,list,form"
+hr,2,Employees > Directory,"ir.actions.act_window,602",hr.employee.public,"kanban,list,form"
+hr,2,Employees > Employees,"ir.actions.act_window,605",hr.employee,"kanban,list,form,activity,graph,pivot"
+hr,2,Employees > Human Resources,,,
+hr_skills,2,Employees > Learning,,,
+hr_skills,3,Employees > Learning > Certifications,"ir.actions.act_window,636",hr.employee.skill,"list,form"
+hr_skills,3,Employees > Learning > Training Attendances,"ir.actions.act_window,634",hr.resume.line,"list,kanban,form,calendar"
+od19_recognition,2,Employees > Recognition,,,
+od19_recognition,3,Employees > Recognition > Badges,"ir.actions.act_window,1413",od19.recognition.badge,"list,form"
+od19_recognition,3,Employees > Recognition > Kudos,"ir.actions.act_window,1412",od19.recognition,"list,form"
+hr,2,Employees > Reporting,,,
+hr_skills,3,Employees > Reporting > Skills,,,
+hr_skills,4,Employees > Reporting > Skills > Certifications,"ir.actions.act_window,640",hr.employee.certification.report,"list,pivot"
+hr_skills,4,Employees > Reporting > Skills > Skills Inventory,"ir.actions.act_window,641",hr.employee.skill.report,"list,pivot"
+fleet,1,Fleet,,,
+fleet,2,Fleet > Configuration,,,
+fleet,3,Fleet > Configuration > Activity Types,"ir.actions.act_window,587",mail.activity.type,"list,kanban,form"
+fleet,3,Fleet > Configuration > Models,,,
+fleet,4,Fleet > Configuration > Models > Categories,"ir.actions.act_window,577",fleet.vehicle.model.category,list
+fleet,4,Fleet > Configuration > Models > Manufacturers,"ir.actions.act_window,576",fleet.vehicle.model.brand,"kanban,list,form"
+fleet,4,Fleet > Configuration > Models > Models,"ir.actions.act_window,575",fleet.vehicle.model,"list,form"
+fleet,3,Fleet > Configuration > Services,,,
+fleet,4,Fleet > Configuration > Services > Types,"ir.actions.act_window,580",fleet.service.type,"list,form"
+fleet,3,Fleet > Configuration > Settings,"ir.actions.act_window,588",res.config.settings,form
+fleet,3,Fleet > Configuration > Vehicle,,,
+fleet,4,Fleet > Configuration > Vehicle > Status,"ir.actions.act_window,581",fleet.vehicle.state,"list,form"
+fleet,4,Fleet > Configuration > Vehicle > Tags,"ir.actions.act_window,582",fleet.vehicle.tag,"list,form"
+fleet,2,Fleet > Fleet,,,
+fleet,3,Fleet > Fleet > Contracts,"ir.actions.act_window,584",fleet.vehicle.log.contract,"list,kanban,form,graph,pivot,activity"
+fleet,3,Fleet > Fleet > Fleet,"ir.actions.act_window,578",fleet.vehicle,"kanban,list,form,pivot,activity"
+od19_fleet_accounting,3,Fleet > Fleet > Fleet Accounting,,,
+od19_fleet_accounting,4,Fleet > Fleet > Fleet Accounting > Expense Categories,"ir.actions.act_window,648",od19.vehicle.expense.category,"list,form"
+fleet,3,Fleet > Fleet > Odometers,"ir.actions.act_window,579",fleet.vehicle.odometer,"list,form,graph"
+fleet,3,Fleet > Fleet > Services,"ir.actions.act_window,585",fleet.vehicle.log.services,"list,kanban,form,graph,pivot,activity"
+fleet,2,Fleet > Reporting,,,
+fleet,3,Fleet > Reporting > Costs,"ir.actions.act_window,586",fleet.vehicle.cost.report,"graph,pivot"
+fleet,3,Fleet > Reporting > Odometers,"ir.actions.act_window,589",fleet.vehicle.odometer.report,graph
+helpdesk_mgmt,1,Helpdesk,,,
+helpdesk_mgmt,2,Helpdesk > Configuration,,,
+helpdesk_mgmt,3,Helpdesk > Configuration > Categories,"ir.actions.act_window,693",helpdesk.ticket.category,"list,form"
+helpdesk_mgmt,3,Helpdesk > Configuration > Channels,"ir.actions.act_window,692",helpdesk.ticket.channel,"list,form"
+helpdesk_mgmt,3,Helpdesk > Configuration > Settings,"ir.actions.act_window,687",res.config.settings,form
+helpdesk_mgmt,3,Helpdesk > Configuration > Stages,"ir.actions.act_window,695",helpdesk.ticket.stage,"list,form"
+helpdesk_mgmt,3,Helpdesk > Configuration > Teams,"ir.actions.act_window,694",helpdesk.ticket.team,"list,form"
+helpdesk_mgmt,3,Helpdesk > Configuration > Ticket Tags,"ir.actions.act_window,696",helpdesk.ticket.tag,"list,form"
+od19_internal_issue,3,Helpdesk > Configuration > กฎการส่งเรื่องอัตโนมัติ,"ir.actions.act_window,1423",helpdesk.routing.rule,"list,form"
+helpdesk_mgmt,2,Helpdesk > Dashboard,"ir.actions.act_window,688",helpdesk.ticket.team,"kanban,list,form,pivot"
+od19_internal_issue,2,Helpdesk > IT Support,"ir.actions.act_window,1426",helpdesk.ticket,"list,kanban,form,pivot"
+od19_helpdesk_extension,2,Helpdesk > Internal Helpdesk,,,
+od19_helpdesk_extension,3,Helpdesk > Internal Helpdesk > Internal Tickets,"ir.actions.act_window,727",helpdesk.ticket,"kanban,list,form,pivot"
+od19_helpdesk_extension,3,Helpdesk > Internal Helpdesk > My Internal Tickets,"ir.actions.act_window,728",helpdesk.ticket,"kanban,list,form"
+helpdesk_product,2,Helpdesk > Products,"ir.actions.act_window,702",product.template,"kanban,list,form,activity"
+helpdesk_mgmt,2,Helpdesk > Reporting,,,
+helpdesk_mgmt,3,Helpdesk > Reporting > Tickets,"ir.actions.act_window,691",helpdesk.ticket,"pivot,graph"
+helpdesk_mgmt,2,Helpdesk > Tickets,,,
+helpdesk_mgmt,3,Helpdesk > Tickets > All Tickets,"ir.actions.act_window,689",helpdesk.ticket,"list,kanban,form,pivot"
+helpdesk_mgmt,3,Helpdesk > Tickets > My Tickets,"ir.actions.act_window,690",helpdesk.ticket,"kanban,list,pivot,form"
+od19_internal_issue,2,Helpdesk > Triage,"ir.actions.act_window,1428",helpdesk.ticket,"list,kanban,form,pivot"
+od19_internal_issue,2,Helpdesk > คำขอแซงคิว,"ir.actions.act_window,1422",helpdesk.queue.request,"list,form"
+od19_internal_issue,2,Helpdesk > ปรับปรุง-ISO,"ir.actions.act_window,1427",helpdesk.ticket,"list,kanban,form,pivot"
+od19_internal_issue,2,Helpdesk > เรื่องของฉัน,"ir.actions.act_window,1424",helpdesk.ticket,"list,kanban,form"
+od19_iso_document_control,1,ISO Management,,,
+od19_iso_document_control,2,ISO Management > การจัดการ ISO,,,
+od19_iso_nonconformity,3,ISO Management > การจัดการ ISO > Nonconformity & CAPA,,,
+od19_iso_nonconformity,4,ISO Management > การจัดการ ISO > Nonconformity & CAPA > รายการไม่สอดคล้อง,"ir.actions.act_window,912",od19.iso.nonconformity,"list,form"
+od19_iso_management_review,3,ISO Management > การจัดการ ISO > การทบทวนระบบจัดการ,,,
+od19_iso_management_review,4,ISO Management > การจัดการ ISO > การทบทวนระบบจัดการ > รายการการทบทวน,"ir.actions.act_window,917",od19.iso.management.review,"list,form"
+od19_iso_training,3,ISO Management > การจัดการ ISO > การฝึกอบรมและความสามารถ,,,
+od19_iso_training,4,ISO Management > การจัดการ ISO > การฝึกอบรมและความสามารถ > ความสามารถ/ทักษะ,"ir.actions.act_window,897",od19.iso.competence,"list,form"
+od19_iso_training,4,ISO Management > การจัดการ ISO > การฝึกอบรมและความสามารถ > ตารางความสามารถพนักงาน,"ir.actions.act_window,898",od19.iso.employee.competence,"list,form"
+od19_iso_training,4,ISO Management > การจัดการ ISO > การฝึกอบรมและความสามารถ > หลักสูตรการฝึกอบรม,"ir.actions.act_window,896",od19.iso.training.course,"list,form"
+od19_iso_calibration,3,ISO Management > การจัดการ ISO > การสอบเทียบเครื่องมือ,,,
+od19_iso_calibration,4,ISO Management > การจัดการ ISO > การสอบเทียบเครื่องมือ > บันทึกการสอบเทียบ,"ir.actions.act_window,887",od19.iso.calibration.record,"list,form"
+od19_iso_calibration,4,ISO Management > การจัดการ ISO > การสอบเทียบเครื่องมือ > เครื่องมือวัดและสอบเทียบ,"ir.actions.act_window,886",od19.iso.calibration.equipment,"list,form"
+od19_iso_customer_satisfaction,3,ISO Management > การจัดการ ISO > ความพึงพอใจลูกค้า,,,
+od19_iso_customer_satisfaction,4,ISO Management > การจัดการ ISO > ความพึงพอใจลูกค้า > รายงานรายงวด,"ir.actions.act_window,889",od19.iso.csat.period.report,"list,form"
+od19_iso_customer_satisfaction,4,ISO Management > การจัดการ ISO > ความพึงพอใจลูกค้า > แบบสอบถามความพึงพอใจ,"ir.actions.act_window,888",od19.iso.customer.satisfaction,"list,form"
+od19_iso_risk,3,ISO Management > การจัดการ ISO > ความเสี่ยงและโอกาส,,,
+od19_iso_risk,4,ISO Management > การจัดการ ISO > ความเสี่ยงและโอกาส > รายการความเสี่ยง/โอกาส,"ir.actions.act_window,893",od19.iso.risk,"list,form"
+od19_iso_supplier_quality,3,ISO Management > การจัดการ ISO > คุณภาพผู้จำหน่าย,,,
+od19_iso_supplier_quality,4,ISO Management > การจัดการ ISO > คุณภาพผู้จำหน่าย > การประเมินผู้จำหน่าย,"ir.actions.act_window,894",od19.iso.supplier.evaluation,"list,form"
+od19_iso_supplier_quality,4,ISO Management > การจัดการ ISO > คุณภาพผู้จำหน่าย > รายชื่อผู้จำหน่ายที่อนุมัติ (ASL),"ir.actions.act_window,895",res.partner,"list,form"
+od19_iso_internal_audit,2,ISO Management > การตรวจสอบภายใน,,,
+od19_iso_internal_audit,3,ISO Management > การตรวจสอบภายใน > การตรวจสอบ,"ir.actions.act_window,891",od19.iso.audit,"list,form"
+od19_iso_internal_audit,3,ISO Management > การตรวจสอบภายใน > ผลการตรวจสอบ,"ir.actions.act_window,892",od19.iso.audit.finding,"list,form"
+od19_iso_internal_audit,3,ISO Management > การตรวจสอบภายใน > แผนการตรวจสอบประจำปี,"ir.actions.act_window,890",od19.iso.audit.program,"list,form"
+od19_iso_document_control,2,ISO Management > ควบคุมเอกสาร,,,
+od19_iso_dar,3,ISO Management > ควบคุมเอกสาร > ทะเบียนสำเนา,"ir.actions.act_window,1417",od19.iso.dar.copy.record,"list,form"
+od19_iso_print_control,3,ISO Management > ควบคุมเอกสาร > ทะเบียนสำเนาควบคุม,"ir.actions.act_window,1437",od19.iso.print.copy,"list,kanban,form"
+od19_iso_print_control,3,ISO Management > ควบคุมเอกสาร > ทะเบียนแจกจ่าย,"ir.actions.act_window,1435",od19.iso.distribution.list,"list,form"
+od19_iso_print_control,3,ISO Management > ควบคุมเอกสาร > รายงานการพิมพ์,,,
+od19_iso_print_control,4,ISO Management > ควบคุมเอกสาร > รายงานการพิมพ์ > ทะเบียนพิมพ์,"ir.actions.act_window,1442",od19.iso.print.copy,"list,form"
+od19_iso_print_control,4,ISO Management > ควบคุมเอกสาร > รายงานการพิมพ์ > ทะเบียนแจกจ่าย,"ir.actions.act_window,1443",od19.iso.distribution.list,"list,form"
+od19_iso_print_control,4,ISO Management > ควบคุมเอกสาร > รายงานการพิมพ์ > สำเนาค้างคืน,"ir.actions.act_window,1444",od19.iso.print.copy,"list,form"
+od19_iso_dar,3,ISO Management > ควบคุมเอกสาร > รายงานสรุป DAR,"ir.actions.act_window,1418",od19.iso.dar,"pivot,graph,list"
+od19_iso_document_control,3,ISO Management > ควบคุมเอกสาร > เอกสารควบคุม,"ir.actions.act_window,862",od19.iso.document,"list,form"
+od19_iso_print_control,3,ISO Management > ควบคุมเอกสาร > ใบขอพิมพ์,"ir.actions.act_window,1436",od19.iso.print.request,"list,kanban,form"
+od19_iso_dar,3,ISO Management > ควบคุมเอกสาร > ใบคำขอ DAR,"ir.actions.act_window,1416",od19.iso.dar,"list,kanban,form"
+od19_iso_document_control,2,ISO Management > ตั้งค่า,,,
+od19_iso_print_control,3,ISO Management > ตั้งค่า > ตั้งค่า ISO Print,,,
+od19_iso_print_control,4,ISO Management > ตั้งค่า > ตั้งค่า ISO Print > Sequences (ISO Print),"ir.actions.act_window,1445",ir.sequence,"list,form"
+od19_iso_annual_plan,3,ISO Management > ตั้งค่า > ประเภทกิจกรรมแผนงาน ISO,"ir.actions.act_window,1475",od19.iso.plan.activity.type,"list,form"
+od19_iso_document_control,3,ISO Management > ตั้งค่า > ประเภทเอกสาร,"ir.actions.act_window,863",od19.iso.document.category,"list,form"
+od19_iso_document_control,3,ISO Management > ตั้งค่า > มาตรฐาน ISO,"ir.actions.act_window,864",od19.iso.standard,"list,form"
+od19_iso_reporting,2,ISO Management > รายงาน ISO,,,
+od19_iso_reporting,3,ISO Management > รายงาน ISO > คำขอที่ใช้งานอยู่,"ir.actions.act_window,1451",od19.iso.dar,"list,kanban,form"
+od19_iso_reporting,3,ISO Management > รายงาน ISO > งานค้างรออนุมัติ,"ir.actions.act_window,1450",od19.iso.dar,"list,kanban,form"
+od19_iso_reporting,3,ISO Management > รายงาน ISO > ทะเบียนการพิมพ์,"ir.actions.act_window,1457",od19.iso.print.copy,"list,kanban,form"
+od19_iso_reporting,3,ISO Management > รายงาน ISO > ทะเบียนเอกสารควบคุม,"ir.actions.act_window,1454",od19.iso.document,list
+od19_iso_reporting,3,ISO Management > รายงาน ISO > รายงานทะเบียนแจกจ่าย,"ir.actions.act_window,1456",od19.iso.distribution.line,list
+od19_iso_reporting,3,ISO Management > รายงาน ISO > รายงานประวัติการแก้ไข,"ir.actions.act_window,1455",od19.iso.document.revision,list
+od19_iso_reporting,3,ISO Management > รายงาน ISO > เอกสาร ISO ทั้งหมด,"ir.actions.act_window,1453",od19.iso.document,"list,form"
+od19_iso_reporting,3,ISO Management > รายงาน ISO > เอกสารขึ้นทะเบียน,"ir.actions.act_window,1452",od19.iso.document,"list,form"
+od19_iso_reporting,2,ISO Management > แดชบอร์ด ISO,"ir.actions.client,1458",,
+od19_iso_annual_plan,2,ISO Management > แผนงาน ISO ประจำปี,,,
+od19_iso_annual_plan,3,ISO Management > แผนงาน ISO ประจำปี > ตารางแผนงานทั้งปี,"ir.actions.act_window,1477",od19.iso.annual.plan.line,"list,form"
+od19_iso_annual_plan,3,ISO Management > แผนงาน ISO ประจำปี > แผนงานประจำปี,"ir.actions.act_window,1476",od19.iso.annual.plan,"list,kanban,form"
+stock,1,Inventory,,,
+stock,2,Inventory > Configuration,,,
+stock,3,Inventory > Configuration > Delivery,,,
+stock_delivery,4,Inventory > Configuration > Delivery > Delivery Methods,"ir.actions.act_window,649",delivery.carrier,"list,form"
+stock,4,Inventory > Configuration > Delivery > Package Types,"ir.actions.act_window,466",stock.package.type,"list,form"
+stock_delivery,4,Inventory > Configuration > Delivery > Zip Prefix,"ir.actions.act_window,650",delivery.zip.prefix,"list,form"
+stock,3,Inventory > Configuration > Products,,,
+stock,4,Inventory > Configuration > Products > Attributes,"ir.actions.act_window,188",product.attribute,"list,form"
+stock,4,Inventory > Configuration > Products > Barcode Nomenclatures,"ir.actions.act_window,371",barcode.nomenclature,"list,kanban,form"
+stock,4,Inventory > Configuration > Products > Categories,"ir.actions.act_window,189",product.category,"list,form"
+stock,4,Inventory > Configuration > Products > Units & Packagings,"ir.actions.act_window,95",uom.uom,"list,form"
+stock,3,Inventory > Configuration > Settings,"ir.actions.act_window,464",res.config.settings,form
+stock,3,Inventory > Configuration > Warehouse Management,,,
+stock,4,Inventory > Configuration > Warehouse Management > Locations,"ir.actions.act_window,456",stock.location,"list,form"
+stock,4,Inventory > Configuration > Warehouse Management > Operations Types,"ir.actions.act_window,445",stock.picking.type,"list,form"
+stock,4,Inventory > Configuration > Warehouse Management > Putaway Rules,"ir.actions.act_window,404",stock.putaway.rule,list
+stock,4,Inventory > Configuration > Warehouse Management > Routes,"ir.actions.act_window,458",stock.route,"list,form"
+stock,4,Inventory > Configuration > Warehouse Management > Rules,"ir.actions.act_window,465",stock.rule,"list,form"
+stock,4,Inventory > Configuration > Warehouse Management > Storage Categories,"ir.actions.act_window,462",stock.storage.category,"list,form"
+stock,4,Inventory > Configuration > Warehouse Management > Warehouses,"ir.actions.act_window,416",stock.warehouse,"list,form"
+od19_ui_defaults,2,Inventory > Dashboards,,,
+od19_inventory_reporting,3,Inventory > Dashboards > Logistics Board,"ir.actions.client,1028",,
+stock,3,Inventory > Dashboards > Overview,"ir.actions.act_window,446",stock.picking.type,"kanban,form"
+od19_stock_fifo,2,Inventory > FIFO Valuation / มูลค่า FIFO,,,
+od19_stock_fifo,3,Inventory > FIFO Valuation / มูลค่า FIFO > BF Revaluation / ปรับมูลค่ายกมา,"ir.actions.act_window,903",od19.stock.bf.revaluation,form
+od19_stock_fifo,3,Inventory > FIFO Valuation / มูลค่า FIFO > FIFO As-Of / ประเมิน FIFO ณ วันที่,"ir.actions.act_window,902",od19.stock.fifo.asof,form
+od19_stock_fifo,3,Inventory > FIFO Valuation / มูลค่า FIFO > FIFO Valuation Records / บันทึกมูลค่า FIFO,"ir.actions.act_window,901",od19.stock.fifo,"list,form"
+stock,2,Inventory > Operations,,,
+stock,3,Inventory > Operations > Adjustments,,,
+stock_landed_costs,4,Inventory > Operations > Adjustments > Landed Costs,"ir.actions.act_window,1027",stock.landed.cost,"list,form,kanban"
+stock,4,Inventory > Operations > Adjustments > Physical Inventory,"ir.actions.server,410",,
+stock,4,Inventory > Operations > Adjustments > Scrap,"ir.actions.act_window,409",stock.scrap,"list,form,kanban,pivot,graph"
+stock,3,Inventory > Operations > Procurement,,,
+stock,4,Inventory > Operations > Procurement > References,"ir.actions.act_window,470",stock.reference,"list,form"
+stock,4,Inventory > Operations > Procurement > Replenishment,"ir.actions.server,461",,
+stock,3,Inventory > Operations > Procurement: run scheduler,"ir.actions.server,372",,
+stock,3,Inventory > Operations > Transfers,,,
+stock,4,Inventory > Operations > Transfers > Deliveries,"ir.actions.server,432",,
+stock,4,Inventory > Operations > Transfers > Internal,"ir.actions.server,433",,
+stock,4,Inventory > Operations > Transfers > Receipts,"ir.actions.server,431",,
+stock,2,Inventory > Products,,,
+od19_inventory_audit_count,3,Inventory > Products > Audit Counts,"ir.actions.act_window,737",od19.stock.count.session,"list,form"
+stock,3,Inventory > Products > Lots / Serial Numbers,"ir.actions.act_window,407",stock.lot,"list,form"
+stock,3,Inventory > Products > Packages,"ir.actions.act_window,467",stock.package,"list,kanban,form"
+stock,3,Inventory > Products > Product Variants,"ir.actions.act_window,453",product.product,"list,form,kanban"
+stock,3,Inventory > Products > Products,"ir.actions.act_window,452",product.template,"kanban,list,form"
+od19_quality_control,3,Inventory > Products > QC Inspections,"ir.actions.act_window,645",od19.qc.inspection,"list,form"
+od19_service_card,3,Inventory > Products > Service Cards,"ir.actions.act_window,646",od19.service.card,"list,form"
+od19_transportation,3,Inventory > Products > Transportation,,,
+od19_transportation,4,Inventory > Products > Transportation > Transport Orders,"ir.actions.act_window,668",od19.transport.order,"list,form"
+od19_transportation,4,Inventory > Products > Transportation > Transport Routes,"ir.actions.act_window,669",od19.transport.route,"list,form"
+od19_stock_valuation_adjustment,3,Inventory > Products > Valuation Adjustments,"ir.actions.act_window,647",od19.stock.valuation.adjustment,"list,form"
+od19_inventory_execution_control,3,Inventory > Products > Valuation by Lot,"ir.actions.act_window,736",od19.stock.valuation.by.lot,list
+stock,2,Inventory > Reporting,,,
+od19_inventory_reporting,3,Inventory > Reporting > Inventory Accuracy,"ir.actions.act_window,515",od19.report.inventory.accuracy,list
+stock,3,Inventory > Reporting > Locations,"ir.actions.server,411",,
+od19_inventory_reporting,3,Inventory > Reporting > Movement Backlog,"ir.actions.act_window,514",od19.report.inventory.movement.backlog,list
+stock,3,Inventory > Reporting > Moves Analysis,"ir.actions.act_window,419",stock.move,"list,form"
+stock,3,Inventory > Reporting > Moves History,"ir.actions.act_window,418",stock.move.line,"list,kanban,pivot,form"
+stock,3,Inventory > Reporting > Stock,"ir.actions.act_window,451",product.product,"list,form"
+od19_stock_jasper,3,Inventory > Reporting > Stock Reports (J-Report OD15),,,
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Dead Stock,"ir.actions.act_window,1182",dead.stock.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Inventory Valuation,"ir.actions.act_window,1177",inventory.valuation.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) LOT or S/N Barcode,"ir.actions.act_window,1171",product.lot.barcode.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) LOT or S/N QR Code,"ir.actions.act_window,1172",product.lot.qrcode.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Location Barcode,"ir.actions.act_window,1173",location.barcode.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Location QR Code,"ir.actions.act_window,1174",location.qrcode.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Product Barcode,"ir.actions.act_window,1169",product.barcode.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Product Move (Aging),"ir.actions.act_window,1180",inventory.move.aging.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Product Move (Special),"ir.actions.act_window,1178",inventory.move.special.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Product Moves,"ir.actions.act_window,1176",inventory.move.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Product QR Code,"ir.actions.act_window,1170",product.qrcode.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Product Valuation (Aging),"ir.actions.act_window,1181",inventory.valuation.aging.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Product Valuation (Special),"ir.actions.act_window,1179",inventory.valuation.special.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Stock Card,"ir.actions.act_window,1175",stock.card.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Stock Card (Purchase Return),"ir.actions.act_window,1195",stock.card.po.return.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Stock Card (Purchase),"ir.actions.act_window,1193",stock.card.po.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Stock Card (Sale Return),"ir.actions.act_window,1196",stock.card.so.return.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Stock Card (Sale),"ir.actions.act_window,1194",stock.card.so.report,form
+od19_stock_jasper,4,Inventory > Reporting > Stock Reports (J-Report OD15) > (J-Report OD15) Stock Card (Stock Moving),"ir.actions.act_window,1197",stock.card.stock.moving.report,form
+od19_barcode_camera,2,Inventory > ประวัติการสแกน,"ir.actions.act_window,1488",od19.barcode.scan.log,"list,form"
+od19_barcode_camera,2,Inventory > สแกนบาร์โค้ด,"ir.actions.client,1489",,
+document_knowledge,1,Knowledge,,,
+document_knowledge,2,Knowledge > Configuration,,,
+document_knowledge,3,Knowledge > Configuration > Settings,"ir.actions.act_window,739",res.config.settings,form
+document_page_tag,3,Knowledge > Configuration > Tags,"ir.actions.act_window,1280",document.page.tag,"list,form"
+od19_ui_defaults,2,Knowledge > Content,,,
+od19_knowledge_enhanced,3,Knowledge > Content > Articles,"ir.actions.act_window,899",document.page,"list,form"
+document_page,3,Knowledge > Content > Browse Wiki Content,"ir.actions.act_window,750",document.page,"kanban,list,form"
+document_knowledge,3,Knowledge > Content > Documents,,,
+document_knowledge,4,Knowledge > Content > Documents > Documents,"ir.actions.act_window,738",ir.attachment,"kanban,list,form"
+document_page,3,Knowledge > Content > Pages,,,
+document_page,4,Knowledge > Content > Pages > Categories,"ir.actions.act_window,752",document.page,"list,form"
+document_page_approval,4,Knowledge > Content > Pages > Change Requests,"ir.actions.act_window,1279",document.page.history,"list,form"
+document_page,4,Knowledge > Content > Pages > Pages,"ir.actions.act_window,749",document.page,"list,form"
+document_page,4,Knowledge > Content > Pages > Pages history,"ir.actions.act_window,753",document.page.history,"list,form"
+od19_document_scan,2,Knowledge > สแกนเป็นบทความ,"ir.actions.act_window,1487",od19.scan.article.wizard,form
+utm,1,Link Tracker,,,
+utm,2,Link Tracker > UTMs,,,
+utm,3,Link Tracker > UTMs > Campaigns,"ir.actions.act_window,105",utm.campaign,"list,kanban,form"
+utm,3,Link Tracker > UTMs > Mediums,"ir.actions.act_window,106",utm.medium,"list,form"
+utm,3,Link Tracker > UTMs > Sources,"ir.actions.act_window,107",utm.source,"list,form"
+maintenance,1,Maintenance,,,
+maintenance,2,Maintenance > Configuration,,,
+maintenance,3,Maintenance > Configuration > Activity Types,"ir.actions.act_window,768",mail.activity.type,"list,kanban,form"
+maintenance,3,Maintenance > Configuration > Equipment Categories,"ir.actions.act_window,764",maintenance.equipment.category,"list,kanban,form"
+maintenance,3,Maintenance > Configuration > Maintenance Stages,"ir.actions.act_window,765",maintenance.stage,"list,kanban,form"
+maintenance,3,Maintenance > Configuration > Maintenance Teams,"ir.actions.act_window,766",maintenance.team,"list,kanban,form"
+maintenance,3,Maintenance > Configuration > Settings,"ir.actions.act_window,769",res.config.settings,form
+od19_asset_loan,4,Maintenance > Configuration > Settings > Asset Loan,,,
+od19_asset_loan,5,Maintenance > Configuration > Settings > Asset Loan > Loans,"ir.actions.act_window,882",asset.loan,"list,form"
+maintenance,2,Maintenance > Dashboard,"ir.actions.act_window,767",maintenance.team,"kanban,form"
+maintenance,2,Maintenance > Equipment,"ir.actions.act_window,762",maintenance.equipment,"kanban,list,form"
+maintenance,2,Maintenance > Maintenance,,,
+maintenance,3,Maintenance > Maintenance > Maintenance Calendar,"ir.actions.act_window,760",maintenance.request,"calendar,kanban,list,form,pivot,graph,activity"
+maintenance,3,Maintenance > Maintenance > Maintenance Requests,"ir.actions.act_window,756",maintenance.request,"kanban,list,form,pivot,graph,calendar,activity"
+maintenance,2,Maintenance > Reporting,,,
+maintenance,2,Maintenance > Reporting,,,
+maintenance,3,Maintenance > Reporting > Losses Analysis,,,
+maintenance,3,Maintenance > Reporting > Maintenance Requests Analysis,"ir.actions.act_window,761",maintenance.request,"graph,pivot,kanban,list,form,calendar,activity"
+maintenance,3,Maintenance > Reporting > Overall Equipment Effectiveness (OEE),,,
+project,1,Project,,,
+project,2,Project > Configuration,,,
+project,3,Project > Configuration > Activity Plans,"ir.actions.act_window,554",mail.activity.plan,"list,kanban,form"
+project,3,Project > Configuration > Activity Types,"ir.actions.act_window,555",mail.activity.type,"list,kanban,form"
+project,3,Project > Configuration > Project Roles,"ir.actions.act_window,550",project.role,"list,kanban,form"
+project,3,Project > Configuration > Project Stages,"ir.actions.act_window,522",project.project.stage,"list,kanban,form"
+project,3,Project > Configuration > Projects,"ir.actions.act_window,533",project.project,"list,kanban,form,calendar,activity"
+project,3,Project > Configuration > Projects,"ir.actions.act_window,532",project.project,"list,kanban,form"
+project,3,Project > Configuration > Settings,"ir.actions.act_window,553",res.config.settings,form
+project,3,Project > Configuration > Tags,"ir.actions.act_window,551",project.tags,"list,form"
+project,3,Project > Configuration > Task Stages,"ir.actions.act_window,525",project.task.type,"list,kanban,form"
+od19_ui_defaults,2,Project > Project Reports,,,
+od19_project_enhanced,3,Project > Project Reports > P&L Report,"ir.actions.act_window,997",od19.project.pnl.report,form
+od19_project_enhanced,3,Project > Project Reports > Projects without Analytic Account,"ir.actions.act_window,996",project.project,"list,form"
+od19_project_enhanced,3,Project > Project Reports > Projects without Job Number,"ir.actions.act_window,995",project.project,"list,form"
+od19_project_enhanced,3,Project > Project Reports > Risk Report,"ir.actions.act_window,920",od19.project.risk.report,"list,graph,pivot"
+od19_project_enhanced,2,Project > Project Types,"ir.actions.act_window,919",od19.project.type,"list,form"
+project,2,Project > Projects,"ir.actions.act_window,530",project.project,"kanban,list,form"
+project,2,Project > Projects by Stage,"ir.actions.act_window,531",project.project,"kanban,list,form,calendar,activity"
+project,2,Project > Reporting,,,
+project,3,Project > Reporting > Customer Ratings,"ir.actions.act_window,520",rating.rating,"kanban,list,pivot,graph,form"
+project,3,Project > Reporting > Tasks Analysis,"ir.actions.act_window,560",report.project.task.user,"graph,pivot"
+project,2,Project > Tasks,,,
+project,3,Project > Tasks > All Tasks,"ir.actions.act_window,541",project.task,"list,kanban,form,calendar,activity,pivot,graph"
+project,3,Project > Tasks > My Tasks,"ir.actions.act_window,540",project.task,"kanban,list,form,calendar,activity,pivot,graph"
+purchase,1,Purchase,,,
+purchase,2,Purchase > Configuration,,,
+purchase,3,Purchase > Configuration > Products,,,
+purchase,4,Purchase > Configuration > Products > Attributes,"ir.actions.act_window,188",product.attribute,"list,form"
+purchase,4,Purchase > Configuration > Products > Categories,"ir.actions.act_window,189",product.category,"list,form"
+purchase,4,Purchase > Configuration > Products > Units & Packagings,"ir.actions.act_window,95",uom.uom,"list,form"
+purchase_order_type,3,Purchase > Configuration > Purchase Order Types,"ir.actions.act_window,1297",purchase.order.type,"form,list"
+od19_purchase_terms,3,Purchase > Configuration > Purchase Term Templates,"ir.actions.act_window,916",od19.purchase.term.template,"list,form"
+purchase,3,Purchase > Configuration > Settings,"ir.actions.act_window,486",res.config.settings,form
+purchase,3,Purchase > Configuration > Vendor Pricelists,"ir.actions.act_window,193",product.supplierinfo,"list,form,kanban"
+purchase,2,Purchase > Orders,,,
+purchase_requisition,3,Purchase > Orders > Purchase Agreements,"ir.actions.act_window,498",purchase.requisition,"list,kanban,form"
+purchase,3,Purchase > Orders > Purchase Orders,"ir.actions.act_window,478",purchase.order,"list,kanban,form,pivot,graph,calendar,activity"
+purchase_request,3,Purchase > Orders > Purchase Request Lines,"ir.actions.act_window,716",purchase.request.line,"list,form"
+purchase_request,3,Purchase > Orders > Purchase Requests,"ir.actions.act_window,714",purchase.request,"list,kanban,form"
+purchase,3,Purchase > Orders > Requests for Quotation,"ir.actions.act_window,477",purchase.order,"list,kanban,form,pivot,graph,calendar,activity"
+purchase,3,Purchase > Orders > Vendors,"ir.actions.act_window,306",res.partner,"list,kanban,form"
+purchase,2,Purchase > Products,,,
+purchase,3,Purchase > Products > Product Variants,"ir.actions.act_window,476",product.product,"list,kanban,form,activity"
+purchase,3,Purchase > Products > Products,"ir.actions.act_window,475",product.template,"list,form"
+purchase,2,Purchase > Reporting,,,
+od19_document_pull,3,Purchase > Reporting > GRNI (Received Not Invoiced),"ir.actions.act_window,1043",purchase.order.line,"list,pivot,form"
+purchase,3,Purchase > Reporting > Purchase,"ir.actions.act_window,489",purchase.report,"graph,pivot"
+od19_purchase_jasper,3,Purchase > Reporting > Purchases Report (J-Report OD15),,,
+od19_purchase_jasper,4,Purchase > Reporting > Purchases Report (J-Report OD15) > (J-Report OD15) Purchase Order By Period,"ir.actions.act_window,1145",purchase.order.period.report,form
+od19_purchase_jasper,4,Purchase > Reporting > Purchases Report (J-Report OD15) > (J-Report OD15) Purchase Order Outstanding By Period,"ir.actions.act_window,1146",purchase.order.outstanding.report,form
+od19_purchase_jasper,4,Purchase > Reporting > Purchases Report (J-Report OD15) > (J-Report OD15) Received Order By Period,"ir.actions.act_window,1147",received.purchase.order.period.report,form
+purchase_request,1,Purchase Requests,,,
+purchase_request,2,Purchase Requests > Purchase Requests,,,
+purchase_request,3,Purchase Requests > Purchase Requests > Purchase Request Lines,"ir.actions.act_window,716",purchase.request.line,"list,form"
+purchase_request,3,Purchase Requests > Purchase Requests > Purchase Requests,"ir.actions.act_window,714",purchase.request,"list,kanban,form"
+hr_recruitment,1,Recruitment,,,
+hr_recruitment,2,Recruitment > Applications,,,
+hr_recruitment,3,Recruitment > Applications > All Applications,"ir.actions.act_window,840",hr.applicant,"kanban,list,form,pivot,graph,calendar,activity"
+hr_recruitment,3,Recruitment > Applications > By Job Positions,"ir.actions.act_window,855",hr.job,"kanban,form"
+hr_recruitment,3,Recruitment > Applications > By Job Positions,"ir.actions.act_window,854",hr.job,"kanban,list,form"
+hr_recruitment,3,Recruitment > Applications > By Talent Pools,"ir.actions.act_window,847",hr.talent.pool,"kanban,list,form"
+hr_recruitment,2,Recruitment > Configuration,,,
+hr_recruitment,3,Recruitment > Configuration > Activities,,,
+hr_recruitment,4,Recruitment > Configuration > Activities > Activity Plans,"ir.actions.act_window,858",mail.activity.plan,"list,kanban,form"
+hr_recruitment,4,Recruitment > Configuration > Activities > Activity Types,"ir.actions.act_window,857",mail.activity.type,"list,kanban,form"
+hr_recruitment,3,Recruitment > Configuration > Applications,,,
+hr_recruitment,4,Recruitment > Configuration > Applications > Degrees,"ir.actions.act_window,831",hr.recruitment.degree,"list,form"
+hr_recruitment,4,Recruitment > Configuration > Applications > Refuse Reasons,"ir.actions.act_window,836",hr.applicant.refuse.reason,"list,form"
+hr_recruitment,4,Recruitment > Configuration > Applications > Tags,"ir.actions.act_window,835",hr.applicant.category,"list,form"
+hr_recruitment,3,Recruitment > Configuration > Employees,,,
+hr_recruitment,4,Recruitment > Configuration > Employees > Departments,"ir.actions.act_window,849",hr.department,"list,form"
+hr_recruitment_skills,4,Recruitment > Configuration > Employees > Skill Types,"ir.actions.act_window,635",hr.skill.type,"list,form"
+hr_recruitment,3,Recruitment > Configuration > Job Boards,,,
+hr_recruitment,4,Recruitment > Configuration > Job Boards > Emails,"ir.actions.act_window,856",hr.job.platform,"list,form"
+hr_recruitment,3,Recruitment > Configuration > Job Positions,,,
+hr_recruitment,4,Recruitment > Configuration > Job Positions > Employment Types,"ir.actions.act_window,598",hr.contract.type,list
+hr_recruitment,4,Recruitment > Configuration > Job Positions > Stages,"ir.actions.act_window,834",hr.recruitment.stage,"list,kanban,form"
+hr_recruitment,3,Recruitment > Configuration > Settings,"ir.actions.act_window,848",res.config.settings,form
+hr_recruitment,3,Recruitment > Configuration > UTMs,,,
+hr_recruitment,4,Recruitment > Configuration > UTMs > Mediums,"ir.actions.act_window,106",utm.medium,"list,form"
+hr_recruitment,4,Recruitment > Configuration > UTMs > Sources,"ir.actions.act_window,107",utm.source,"list,form"
+hr_recruitment,2,Recruitment > Reporting,,,
+hr_recruitment,3,Recruitment > Reporting > Recruitment Analysis,"ir.actions.act_window,842",hr.applicant,"graph,pivot"
+repair,1,Repairs,,,
+repair,2,Repairs > Configuration,,,
+repair,3,Repairs > Configuration > Product Variants,"ir.actions.act_window,453",product.product,"list,form,kanban"
+repair,3,Repairs > Configuration > Products,"ir.actions.act_window,452",product.template,"kanban,list,form"
+repair,3,Repairs > Configuration > Repair Orders Tags,"ir.actions.act_window,676",repair.tags,"list,form"
+repair,2,Repairs > Repair Orders,"ir.actions.act_window,672",repair.order,"list,kanban,graph,pivot,form,activity"
+repair,2,Repairs > Reporting,,,
+repair,3,Repairs > Reporting > Repairs,"ir.actions.act_window,673",repair.order,"list,kanban,graph,pivot,form"
+od19_service_warranty,2,Repairs > Warranty Claims,"ir.actions.act_window,681",od19.warranty.claim,"list,form"
+sale,1,Sales,,,
+od19_ui_defaults,2,Sales > After-Sales,,,
+od19_after_sales_reporting,3,Sales > After-Sales > After-Sales Reporting,,,
+od19_after_sales_reporting,4,Sales > After-Sales > After-Sales Reporting > After-Sales Dashboard,"ir.actions.client,1013",,
+od19_after_sales_reporting,4,Sales > After-Sales > After-Sales Reporting > Customer Satisfaction,"ir.actions.act_window,1012",od19.report.after.sales.csat.period,"pivot,graph,list"
+od19_after_sales_reporting,4,Sales > After-Sales > After-Sales Reporting > Product Returns,"ir.actions.act_window,1010",od19.report.after.sales.product.return,"pivot,graph,list"
+od19_after_sales_reporting,4,Sales > After-Sales > After-Sales Reporting > Quality Control,"ir.actions.act_window,1011",od19.report.after.sales.qc.inspection,"pivot,graph,list"
+od19_after_sales_reporting,4,Sales > After-Sales > After-Sales Reporting > Service Cards,"ir.actions.act_window,1009",od19.report.after.sales.service.card,"pivot,graph,list"
+od19_after_sales_reporting,4,Sales > After-Sales > After-Sales Reporting > Service Tickets,"ir.actions.act_window,1007",od19.report.after.sales.ticket,"pivot,graph,list"
+od19_after_sales_reporting,4,Sales > After-Sales > After-Sales Reporting > Warranty Claims,"ir.actions.act_window,1008",od19.report.after.sales.warranty.claim,"pivot,graph,list"
+od19_helpdesk_extension,3,Sales > After-Sales > Sales Services,,,
+od19_helpdesk_extension,4,Sales > After-Sales > Sales Services > My Service Tickets,"ir.actions.act_window,730",helpdesk.ticket,"kanban,list,form"
+od19_helpdesk_extension,4,Sales > After-Sales > Sales Services > Service Tickets,"ir.actions.act_window,729",helpdesk.ticket,"kanban,list,form,pivot"
+sale,2,Sales > Configuration,,,
+sale,3,Sales > Configuration > Activities,,,
+sale,4,Sales > Configuration > Activities > Activity Plans,"ir.actions.act_window,353",mail.activity.plan,"list,kanban,form"
+sale,4,Sales > Configuration > Activities > Activity Types,"ir.actions.act_window,352",mail.activity.type,"list,kanban,form"
+sale_automatic_workflow,3,Sales > Configuration > Automatic Workflow,,,
+sale_automatic_workflow,4,Sales > Configuration > Automatic Workflow > Automatic Workflow,"ir.actions.act_window,1298",sale.workflow.process,"list,form"
+sale,3,Sales > Configuration > Online Payments,,,
+sale,4,Sales > Configuration > Online Payments > Payment Methods,"ir.actions.act_window,230",payment.method,"list,kanban,form"
+sale,4,Sales > Configuration > Online Payments > Payment Providers,"ir.actions.act_window,229",payment.provider,"kanban,list,form"
+sale,4,Sales > Configuration > Online Payments > Payment Tokens,"ir.actions.act_window,233",payment.token,"list,form"
+sale,4,Sales > Configuration > Online Payments > Payment Transactions,"ir.actions.act_window,231",payment.transaction,"list,kanban,form,graph,pivot"
+sale,3,Sales > Configuration > Products,,,
+sale,4,Sales > Configuration > Products > Attributes,"ir.actions.act_window,188",product.attribute,"list,form"
+sale,4,Sales > Configuration > Products > Categories,"ir.actions.act_window,189",product.category,"list,form"
+sale,4,Sales > Configuration > Products > Combo Choices,"ir.actions.act_window,190",product.combo,"list,form"
+sale,4,Sales > Configuration > Products > Product Tags,"ir.actions.act_window,181",product.tag,"list,form"
+sale,4,Sales > Configuration > Products > Units & Packagings,"ir.actions.act_window,95",uom.uom,"list,form"
+sale_cancel_reason,3,Sales > Configuration > Sale Order Cancel Reasons,"ir.actions.act_window,1300",sale.order.cancel.reason,"list,form"
+od19_sale_terms,3,Sales > Configuration > Sale Term Templates,"ir.actions.act_window,921",od19.sale.term.template,"list,form"
+sale,3,Sales > Configuration > Sales Orders,,,
+sale_stock_picking_blocking,4,Sales > Configuration > Sales Orders > Delivery Block Reason,"ir.actions.act_window,1304",sale.delivery.block.reason,"list,form"
+delivery,4,Sales > Configuration > Sales Orders > Delivery Methods,"ir.actions.act_window,649",delivery.carrier,"list,form"
+sale_pdf_quote_builder,4,Sales > Configuration > Sales Orders > Headers/Footers,"ir.actions.act_window,367",quotation.document,"kanban,list,form"
+sale_management,4,Sales > Configuration > Sales Orders > Quotation Templates,"ir.actions.act_window,359",sale.order.template,"list,form"
+sale_exception,4,Sales > Configuration > Sales Orders > Sale Exception Rules,"ir.actions.act_window,358",exception.rule,"list,form"
+sale_order_type,4,Sales > Configuration > Sales Orders > Sales Order Types,"ir.actions.act_window,1301",sale.order.type,"form,list"
+sale,4,Sales > Configuration > Sales Orders > Tags,"ir.actions.act_window,204",crm.tag,"list,form"
+sale,3,Sales > Configuration > Sales Teams,"ir.actions.act_window,207",crm.team,"list,form"
+sale,3,Sales > Configuration > Settings,"ir.actions.act_window,336",res.config.settings,form
+od19_ui_defaults,2,Sales > Contracts,,,
+od19_sales_retention,3,Sales > Contracts > Retentions (เงินประกันผลงาน),"ir.actions.act_window,1320",od19.sales.retention,"list,form"
+od19_sales_retention,4,Sales > Contracts > Retentions (เงินประกันผลงาน) > Retention Outstanding (ค้างคืน),"ir.actions.act_window,1321",od19.sales.retention,"pivot,list,form"
+od19_sales_contract_core,3,Sales > Contracts > Revenue Recognition Schedule,"ir.actions.act_window,1306",od19.contract.revenue.line,list
+od19_sales_contract_core,3,Sales > Contracts > Sales Contracts,"ir.actions.act_window,369",od19.sales.contract,"list,form"
+sale,2,Sales > Orders,,,
+sale_blanket_order,3,Sales > Orders > Blanket Order Lines,"ir.actions.act_window,363",sale.blanket.order.line,"list,form"
+sale_blanket_order,3,Sales > Orders > Blanket Orders,"ir.actions.act_window,362",sale.blanket.order,"list,form"
+sale,3,Sales > Orders > Customers,"ir.actions.act_window,305",res.partner,"list,kanban,form"
+sale,3,Sales > Orders > Orders,"ir.actions.act_window,338",sale.order,"list,kanban,form,calendar,pivot,graph,activity"
+od19_product_return,3,Sales > Orders > Product Returns,"ir.actions.act_window,733",od19.product.return,"list,form"
+sale,3,Sales > Orders > Quotations,"ir.actions.act_window,339",sale.order,"list,kanban,form,calendar,pivot,graph,activity"
+sale,3,Sales > Orders > Sales Teams,"ir.actions.act_window,205",crm.team,"kanban,form"
+sale,2,Sales > Products,,,
+sale,3,Sales > Products > Pricelists,"ir.actions.act_window,191",product.pricelist,"list,kanban,form"
+sale,3,Sales > Products > Product Variants,"ir.actions.act_window,185",product.product,"kanban,list,form,activity"
+sale_product_set,3,Sales > Products > Product set,"ir.actions.act_window,1281",product.set,"list,form"
+sale_product_set,3,Sales > Products > Product set line,"ir.actions.act_window,1282",product.set.line,"list,form"
+sale,3,Sales > Products > Products,"ir.actions.act_window,354",product.template,"list,form"
+sale,2,Sales > Reporting,,,
+od19_sales_customer_risk_gate,3,Sales > Reporting > Credit Gate,,,
+od19_sales_customer_risk_gate,4,Sales > Reporting > Credit Gate > Blocked Documents,"ir.actions.act_window,510",od19.credit.gate.event,tree
+od19_sales_customer_risk_gate,4,Sales > Reporting > Credit Gate > Credit Pending,"ir.actions.act_window,511",res.partner,"list,form"
+sale,3,Sales > Reporting > Customers,"ir.actions.act_window,326",sale.report,"graph,pivot"
+sale,3,Sales > Reporting > Products,"ir.actions.act_window,325",sale.report,"graph,pivot"
+od19_sales_reporting,3,Sales > Reporting > Project Revenue,"ir.actions.act_window,512",od19.sales.project.revenue.report,list
+od19_sales_reporting,3,Sales > Reporting > Repeat Business,"ir.actions.act_window,513",od19.sales.repeat.business.report,list
+od19_misc_features,3,Sales > Reporting > Repeat Customer Enhanced,"ir.actions.act_window,915",od19.repeat.customer.enhanced,list
+sale,3,Sales > Reporting > Sales,"ir.actions.act_window,323",sale.report,"graph,pivot,list,form"
+sale,3,Sales > Reporting > Salespersons,"ir.actions.act_window,324",sale.report,"graph,pivot"
+od19_sales_stamp_report,3,Sales > Reporting > Stamp Date Analysis,"ir.actions.act_window,1514",od19.sales.stamp.report,"list,pivot,graph"
+od19_sales_stamp_report,3,Sales > Reporting > Stamp Date Report (PDF / Excel),"ir.actions.act_window,1515",od19.sales.stamp.report.wizard,form
+od19_sales_project_context,2,Sales > Sale Projects,"ir.actions.act_window,368",project.project,"list,kanban,form"
+sale,2,Sales > To Invoice,,,
+od19_project_timesheet_billing,3,Sales > To Invoice > Invoice Timesheets,"ir.actions.act_window,1396",od19.timesheet.invoice.wizard,form
+sale,3,Sales > To Invoice > Orders to Invoice,"ir.actions.act_window,341",sale.order,"list,form,calendar,graph,pivot,kanban,activity"
+sale,3,Sales > To Invoice > Orders to Upsell,"ir.actions.act_window,342",sale.order,"list,form,calendar,graph,pivot,kanban,activity"
+od19_sc_core,1,Service Center,,,
+od19_sc_core,2,Service Center > Designed Templates,"ir.actions.act_window,1501",od19.sc.template,"list,form"
+od19_sc_designer,2,Service Center > Designer,"ir.actions.client,1505",,
+(oc)/core,2,Service Center > Finance,,,
+(oc)/core,3,Service Center > Finance > Accounting Analytics,,,
+(oc)/core,4,Service Center > Finance > Accounting Analytics > All Entries,"ir.actions.act_window,1567",account.move,"list,form"
+(oc)/core,4,Service Center > Finance > Accounting Analytics > Payment Analysis,"ir.actions.act_window,1569",account.payment,"list,form"
+(oc)/core,3,Service Center > Finance > Finance Service Desk,,,
+(oc)/core,4,Service Center > Finance > Finance Service Desk > Customer Invoices,"ir.actions.act_window,1566",account.move,"list,kanban,form"
+(oc)/core,4,Service Center > Finance > Finance Service Desk > Journals,"ir.actions.act_window,1571",account.journal,"list,form"
+(oc)/core,4,Service Center > Finance > Finance Service Desk > Vendor Bills,"ir.actions.act_window,1568",account.move,"list,form"
+od19_sc_core,2,Service Center > Formulas,"ir.actions.act_window,1502",od19.sc.formula,"list,form"
+(oc)/core,2,Service Center > HR,,,
+(oc)/core,3,Service Center > HR > HR Service Desk,,,
+(oc)/core,4,Service Center > HR > HR Service Desk > Departments,"ir.actions.act_window,1560",hr.department,"list,form"
+(oc)/core,4,Service Center > HR > HR Service Desk > Employees,"ir.actions.act_window,1558",hr.employee,"list,kanban,form"
+(oc)/core,4,Service Center > HR > HR Service Desk > Job Positions,"ir.actions.act_window,1563",hr.job,"list,form"
+(oc)/core,3,Service Center > HR > Workforce Analytics,,,
+(oc)/core,4,Service Center > HR > Workforce Analytics > All Employees,"ir.actions.act_window,1559",hr.employee,"list,form"
+(oc)/core,4,Service Center > HR > Workforce Analytics > Department Analysis,"ir.actions.act_window,1561",hr.department,"list,form"
+(oc)/core,2,Service Center > ISO,,,
+(oc)/core,3,Service Center > ISO > Compliance Monitoring,,,
+(oc)/core,4,Service Center > ISO > Compliance Monitoring > All Documents,"ir.actions.act_window,1551",od19.iso.document,"list,form"
+(oc)/core,4,Service Center > ISO > Compliance Monitoring > Departments,"ir.actions.act_window,1553",hr.department,"list,form"
+(oc)/core,3,Service Center > ISO > ISO Document Control,,,
+(oc)/core,4,Service Center > ISO > ISO Document Control > Controlled Documents,"ir.actions.act_window,1550",od19.iso.document,"list,form"
+(oc)/core,4,Service Center > ISO > ISO Document Control > Document Categories,"ir.actions.act_window,1552",od19.iso.document.category,"list,form"
+(oc)/core,4,Service Center > ISO > ISO Document Control > ISO Standards,"ir.actions.act_window,1555",od19.iso.standard,"list,form"
+od19_sc_core,2,Service Center > Integrations,"ir.actions.act_window,1503",od19.sc.integration.endpoint,"list,form"
+od19_sc_portal,2,Service Center > KPI Cards,"ir.actions.act_window,1518",od19.sc.portal.kpi,"list,form"
+od19_sc_portal,2,Service Center > Portal Pages,"ir.actions.act_window,1517",od19.sc.portal.page,"list,form"
+od19_sc_core,2,Service Center > Revisions,"ir.actions.act_window,1504",od19.sc.revision,"list,form"
+(oc)/core,2,Service Center > SD,,,
+(oc)/core,3,Service Center > SD > Resolution Monitoring,,,
+(oc)/core,4,Service Center > SD > Resolution Monitoring > All Tickets,"ir.actions.act_window,1520",helpdesk.ticket,"list,form"
+(oc)/core,4,Service Center > SD > Resolution Monitoring > Customers,"ir.actions.act_window,1522",res.partner,"list,form"
+(oc)/core,3,Service Center > SD > SD Service Desk,,,
+(oc)/core,4,Service Center > SD > SD Service Desk > Categories,"ir.actions.act_window,1524",helpdesk.ticket.category,"list,form"
+(oc)/core,4,Service Center > SD > SD Service Desk > Teams,"ir.actions.act_window,1521",helpdesk.ticket.team,"list,form"
+(oc)/core,4,Service Center > SD > SD Service Desk > Tickets,"ir.actions.act_window,1519",helpdesk.ticket,"list,kanban,form"
+(oc)/core,2,Service Center > TA,,,
+(oc)/core,3,Service Center > TA > TA Service,,,
+(oc)/core,4,Service Center > TA > TA Service > Equipment Categories,"ir.actions.act_window,1511",maintenance.equipment.category,"list,form"
+(oc)/core,4,Service Center > TA > TA Service > Equipment Register,"ir.actions.act_window,1506",maintenance.equipment,"list,form"
+(oc)/core,4,Service Center > TA > TA Service > Service Requests,"ir.actions.act_window,1508",maintenance.request,"list,kanban,form"
+(oc)/core,3,Service Center > TA > Workload Monitoring,,,
+(oc)/core,4,Service Center > TA > Workload Monitoring > All Service Requests,"ir.actions.act_window,1507",maintenance.request,"list,form"
+(oc)/core,4,Service Center > TA > Workload Monitoring > Customers,"ir.actions.act_window,1509",res.partner,"list,form"
+base,1,Settings,,,
+base,2,Settings > Custom Shortcuts,,,
+base_setup,2,Settings > General Settings,"ir.actions.act_window,85",res.config.settings,form
+base,2,Settings > General Settings,,,
+od19_ui_defaults,2,Settings > OD19 Tools,,,
+od19_approval_center,3,Settings > OD19 Tools > Approval Center,,,
+od19_approval_center,4,Settings > OD19 Tools > Approval Center > Approval Sources,"ir.actions.act_window,1250",od19.approval.source,"list,form"
+od19_misc_features,3,Settings > OD19 Tools > Misc Features,,,
+od19_misc_features,4,Settings > OD19 Tools > Misc Features > Runtime Guard,"ir.actions.act_window,913",od19.runtime.guard,"list,form"
+od19_misc_features,5,Settings > OD19 Tools > Misc Features > Runtime Guard > Run Runtime Check,"ir.actions.act_window,914",od19.runtime.guard.wizard,form
+od19_notification_multi_channel,3,Settings > OD19 Tools > Notifications,,,
+od19_notification_multi_channel,4,Settings > OD19 Tools > Notifications > Channels,"ir.actions.act_window,685",notification.channel,"list,form"
+od19_notification_multi_channel,4,Settings > OD19 Tools > Notifications > My Preferences,"ir.actions.act_window,686",notification.preference,"list,form"
+od19_notification_multi_channel,4,Settings > OD19 Tools > Notifications > Queue,"ir.actions.act_window,735",od19.notification.queue,"list,form"
+od19_apps_filter,3,Settings > OD19 Tools > OD19 Modules,"ir.actions.act_window,574",ir.module.module,"kanban,list"
+base,2,Settings > Technical,,,
+base,3,Settings > Technical > Actions,,,
+base,4,Settings > Technical > Actions > Actions,"ir.actions.act_window,6",ir.actions.actions,"list,form"
+base,4,Settings > Technical > Actions > Client Actions,"ir.actions.act_window,9",ir.actions.client,"list,form"
+base,4,Settings > Technical > Actions > Configuration Wizards,"ir.actions.act_window,12",ir.actions.todo,"list,form"
+base,4,Settings > Technical > Actions > Embedded Actions,"ir.actions.act_window,11",ir.embedded.actions,"list,form"
+base,4,Settings > Technical > Actions > Reports,"ir.actions.act_window,7",ir.actions.report,"list,form"
+base,4,Settings > Technical > Actions > Server Actions,"ir.actions.act_window,10",ir.actions.server,"list,form"
+base,4,Settings > Technical > Actions > User-defined Defaults,"ir.actions.act_window,34",ir.default,"list,form"
+base,4,Settings > Technical > Actions > Window Actions,"ir.actions.act_window,8",ir.actions.act_window,"list,form"
+mail,3,Settings > Technical > Activities,,,
+mail,4,Settings > Technical > Activities > Activity Overview,"ir.actions.act_window,135",mail.activity,"list,form"
+mail,4,Settings > Technical > Activities > Activity Plans,"ir.actions.act_window,138",mail.activity.plan,"list,kanban,form"
+mail,4,Settings > Technical > Activities > Activity Types,"ir.actions.act_window,134",mail.activity.type,"list,kanban,form"
+auditlog,3,Settings > Technical > Audit,,,
+auditlog,4,Settings > Technical > Audit > HTTP Requests,"ir.actions.act_window,1049",auditlog.http.request,"list,form"
+auditlog,4,Settings > Technical > Audit > Log Lines,"ir.actions.act_window,1051",auditlog.log.line.view,list
+auditlog,4,Settings > Technical > Audit > Logs,"ir.actions.act_window,1052",auditlog.log,"list,form"
+auditlog,4,Settings > Technical > Audit > Rules,"ir.actions.act_window,1053",auditlog.rule,"list,form"
+auditlog,4,Settings > Technical > Audit > User sessions,"ir.actions.act_window,1050",auditlog.http.session,"list,form"
+base,3,Settings > Technical > Automation,,,
+base_automation,4,Settings > Technical > Automation > Automation Rules,"ir.actions.act_window,503",base.automation,"kanban,list,form"
+base,4,Settings > Technical > Automation > Scheduled Actions,"ir.actions.act_window,16",ir.cron,"list,form,calendar"
+base,4,Settings > Technical > Automation > Scheduled Actions Triggers,"ir.actions.act_window,17",ir.cron.trigger,"list,form"
+calendar,3,Settings > Technical > Calendar,,,
+calendar,4,Settings > Technical > Calendar > Calendar Alarm,"ir.actions.act_window,742",calendar.alarm,"list,form"
+calendar,4,Settings > Technical > Calendar > Meeting Types,"ir.actions.act_window,741",calendar.event.type,"list,form"
+base,3,Settings > Technical > Database Structure,,,
+base,4,Settings > Technical > Database Structure > Assets,"ir.actions.act_window,14",ir.asset,"list,form"
+base,4,Settings > Technical > Database Structure > Attachments,"ir.actions.act_window,27",ir.attachment,"kanban,list,form"
+auto_backup,4,Settings > Technical > Database Structure > Automated Backups,"ir.actions.act_window,1274",db.backup,"list,form"
+base_external_dbsource,4,Settings > Technical > Database Structure > Database Sources,"ir.actions.act_window,1251",base.external.dbsource,"list,form"
+base,4,Settings > Technical > Database Structure > Decimal Accuracy,"ir.actions.act_window,5",decimal.precision,"list,form"
+base,4,Settings > Technical > Database Structure > Fields,"ir.actions.act_window,21",ir.model.fields,"list,form"
+base,4,Settings > Technical > Database Structure > Fields Selection,"ir.actions.act_window,22",ir.model.fields.selection,"list,form"
+base,4,Settings > Technical > Database Structure > Logging,"ir.actions.act_window,38",ir.logging,"list,form"
+base,4,Settings > Technical > Database Structure > ManyToMany Relations,"ir.actions.act_window,25",ir.model.relation,"list,form"
+base,4,Settings > Technical > Database Structure > Model Constraints,"ir.actions.act_window,24",ir.model.constraint,"list,form"
+base,4,Settings > Technical > Database Structure > Models,"ir.actions.act_window,20",ir.model,"list,form"
+base,4,Settings > Technical > Database Structure > Profiling,"ir.actions.act_window,52",ir.profile,"list,form"
+base_search_fuzzy,4,Settings > Technical > Database Structure > Trigram Index,"ir.actions.act_window,1253",trgm.index,"list,form"
+database_cleanup,3,Settings > Technical > Database cleanup,,,
+database_cleanup,4,Settings > Technical > Database cleanup > Create missing indexes,"ir.actions.server,1268",,
+database_cleanup,4,Settings > Technical > Database cleanup > Purge obsolete columns,"ir.actions.server,1262",,
+database_cleanup,4,Settings > Technical > Database cleanup > Purge obsolete data entries,"ir.actions.server,1266",,
+database_cleanup,4,Settings > Technical > Database cleanup > Purge obsolete fields,"ir.actions.server,1260",,
+database_cleanup,4,Settings > Technical > Database cleanup > Purge obsolete menu entries,"ir.actions.server,1254",,
+database_cleanup,4,Settings > Technical > Database cleanup > Purge obsolete models,"ir.actions.server,1258",,
+database_cleanup,4,Settings > Technical > Database cleanup > Purge obsolete modules,"ir.actions.server,1256",,
+database_cleanup,4,Settings > Technical > Database cleanup > Purge obsolete tables,"ir.actions.server,1264",,
+date_range,3,Settings > Technical > Date ranges,,,
+date_range,4,Settings > Technical > Date ranges > Date Range Types,"ir.actions.act_window,1056",date.range.type,"list,form"
+date_range,4,Settings > Technical > Date ranges > Date Ranges,"ir.actions.act_window,1055",date.range,"list,form"
+date_range,4,Settings > Technical > Date ranges > Generate Date Ranges,"ir.actions.act_window,1057",date.range.generator,form
+mail,3,Settings > Technical > Discuss,,,
+mail,4,Settings > Technical > Discuss > Email Blacklist,"ir.actions.act_window,158",mail.blacklist,"list,form"
+mail,4,Settings > Technical > Discuss > Followers,"ir.actions.act_window,123",mail.followers,"list,form"
+mail,4,Settings > Technical > Discuss > GIF favorite,"ir.actions.act_window,128",discuss.gif.favorite,"list,form"
+mail,4,Settings > Technical > Discuss > Guests,"ir.actions.act_window,152",mail.guest,"list,form"
+mail,4,Settings > Technical > Discuss > ICE Servers,"ir.actions.act_window,124",mail.ice.server,"list,form,kanban"
+mail,4,Settings > Technical > Discuss > Link Previews,"ir.actions.act_window,127",mail.link.preview,"list,form"
+mail,4,Settings > Technical > Discuss > Message Reactions,"ir.actions.act_window,153",mail.message.reaction,"list,form"
+mail,4,Settings > Technical > Discuss > Messages,"ir.actions.act_window,119",mail.message,"list,form"
+mail,4,Settings > Technical > Discuss > Notifications,"ir.actions.act_window,118",mail.notification,"list,form"
+mail,4,Settings > Technical > Discuss > RTC sessions,"ir.actions.act_window,126",discuss.channel.rtc.session,"list,form"
+rating,4,Settings > Technical > Discuss > Ratings,"ir.actions.act_window,516",rating.rating,"kanban,list,graph,pivot,form"
+mail,4,Settings > Technical > Discuss > Scheduled Messages,"ir.actions.act_window,120",mail.message.schedule,"list,form"
+mail,4,Settings > Technical > Discuss > Subtypes,"ir.actions.act_window,116",mail.message.subtype,"list,form"
+mail,4,Settings > Technical > Discuss > Tracking Values,"ir.actions.act_window,117",mail.tracking.value,"list,form"
+mail,4,Settings > Technical > Discuss > User Settings,"ir.actions.act_window,155",res.users.settings,"list,form"
+base,3,Settings > Technical > Email,,,
+mail,4,Settings > Technical > Email > Alias Domains,"ir.actions.act_window,149",mail.alias.domain,"list,form"
+mail,4,Settings > Technical > Email > Aliases,"ir.actions.act_window,150",mail.alias,"list,form"
+mail,4,Settings > Technical > Email > Channels,"ir.actions.act_window,129",discuss.channel,"kanban,list,form"
+mail,4,Settings > Technical > Email > Channels/Members,"ir.actions.act_window,125",discuss.channel.member,"list,form"
+digest,4,Settings > Technical > Email > Digest Emails,"ir.actions.act_window,225",digest.digest,"list,form"
+digest,4,Settings > Technical > Email > Digest Tips,"ir.actions.act_window,226",digest.tip,"list,form"
+mail,4,Settings > Technical > Email > Email Templates,"ir.actions.act_window,156",mail.template,"form,list"
+mail,4,Settings > Technical > Email > Emails,"ir.actions.act_window,121",mail.mail,"list,form"
+mail,4,Settings > Technical > Email > Incoming Mail Servers,"ir.actions.act_window,115",fetchmail.server,"list,form"
+mail,4,Settings > Technical > Email > Mail Gateway Allowed,"ir.actions.act_window,151",mail.gateway.allowed,list
+base,4,Settings > Technical > Email > Outgoing Mail Servers,"ir.actions.act_window,19",ir.mail_server,"list,form"
+snailmail,4,Settings > Technical > Email > Snailmail Letters,"ir.actions.act_window,223",snailmail.letter,"form,list"
+base_exception,3,Settings > Technical > Exception Rules,"ir.actions.act_window,111",exception.rule,"list,form"
+iap,3,Settings > Technical > IAP,,,
+iap,4,Settings > Technical > IAP > IAP Accounts,"ir.actions.act_window,89",iap.account,"list,form"
+base_kanban_stage,3,Settings > Technical > Kanban,,,
+base_kanban_stage,4,Settings > Technical > Kanban > Stages,"ir.actions.act_window,1252",base.kanban.stage,"list,form"
+od19_offline_draft,3,Settings > Technical > Offline Drafts,"ir.actions.act_window,1408",od19.draft,"list,form"
+base,3,Settings > Technical > Parameters,,,
+server_environment,4,Settings > Technical > Parameters > Server Environment,"ir.actions.act_window,1446",server.config,form
+base,4,Settings > Technical > Parameters > System Parameters,"ir.actions.act_window,15",ir.config_parameter,"list,form"
+phone_validation,3,Settings > Technical > Phone / SMS,,,
+phone_validation,4,Settings > Technical > Phone / SMS > Phone Blacklist,"ir.actions.act_window,171",phone.blacklist,"list,form"
+sms,4,Settings > Technical > Phone / SMS > SMS,"ir.actions.act_window,219",sms.sms,"list,form"
+sms,4,Settings > Technical > Phone / SMS > SMS Templates,"ir.actions.act_window,221",sms.template,"list,form"
+privacy_lookup,3,Settings > Technical > Privacy,,,
+privacy_lookup,4,Settings > Technical > Privacy > Privacy Logs,"ir.actions.act_window,176",privacy.log,"list,form"
+base,3,Settings > Technical > Reporting,,,
+base_comment_template,4,Settings > Technical > Reporting > Comment Templates,"ir.actions.act_window,1277",base.comment.template,"list,form"
+base,4,Settings > Technical > Reporting > Paper Format,"ir.actions.act_window,76",report.paperformat,"list,form"
+report_py3o,4,Settings > Technical > Reporting > Py3o Templates,"ir.actions.act_window,1271",py3o.template,"list,form"
+base,4,Settings > Technical > Reporting > Reports,"ir.actions.act_window,77",ir.actions.report,"list,form"
+resource,3,Settings > Technical > Resource,,,
+resource,4,Settings > Technical > Resource > Resource Time Off,"ir.actions.act_window,100",resource.calendar.leaves,"list,form,calendar"
+resource,4,Settings > Technical > Resource > Resources,"ir.actions.act_window,98",resource.resource,"list,form"
+resource,4,Settings > Technical > Resource > Working Schedules,"ir.actions.act_window,104",resource.calendar,"list,form"
+base,3,Settings > Technical > Security,,,
+base,4,Settings > Technical > Security > Access Rights,"ir.actions.act_window,26",ir.model.access,"list,form"
+base,4,Settings > Technical > Security > Record Rules,"ir.actions.act_window,28",ir.rule,"list,form"
+base,4,Settings > Technical > Security > User Devices,"ir.actions.act_window,74",res.device,"list,kanban,form"
+base,3,Settings > Technical > Sequences & Identifiers,,,
+base,4,Settings > Technical > Sequences & Identifiers > External Identifiers,"ir.actions.act_window,23",ir.model.data,"list,form"
+base,4,Settings > Technical > Sequences & Identifiers > Sequences,"ir.actions.act_window,29",ir.sequence,"list,form"
+base_tier_validation,3,Settings > Technical > Tier Validations,,,
+base_tier_validation,4,Settings > Technical > Tier Validations > Tier Definition,"ir.actions.act_window,683",tier.definition,"list,form"
+base_tier_validation,4,Settings > Technical > Tier Validations > Tier Validation Exception,"ir.actions.act_window,684",tier.validation.exception,"list,form"
+base,3,Settings > Technical > User Interface,,,
+base,4,Settings > Technical > User Interface > Customized Views,"ir.actions.act_window,33",ir.ui.view.custom,"list,form"
+base_export_manager,4,Settings > Technical > User Interface > Export Profiles,"ir.actions.act_window,1270",ir.exports,"list,form"
+base,4,Settings > Technical > User Interface > Menu Items,"ir.actions.act_window,30",ir.ui.menu,"list,form"
+onboarding,4,Settings > Technical > User Interface > Onboardings,"ir.actions.act_window,96",onboarding.onboarding,"list,form"
+onboarding,4,Settings > Technical > User Interface > Onboardings Steps,"ir.actions.act_window,97",onboarding.onboarding.step,"list,form"
+web_tour,4,Settings > Technical > User Interface > Tours,"ir.actions.act_window,86",web_tour.tour,"list,form"
+base,4,Settings > Technical > User Interface > User-defined Filters,"ir.actions.act_window,18",ir.filters,"list,form"
+base,4,Settings > Technical > User Interface > Views,"ir.actions.act_window,31",ir.ui.view,"list,form"
+base,2,Settings > Translations,,,
+base,3,Settings > Translations > Application Terms,,,
+base,3,Settings > Translations > Import / Export,,,
+base,4,Settings > Translations > Import / Export > Export Translation,"ir.actions.act_window,48",base.language.export,form
+base,4,Settings > Translations > Import / Export > Import Translation,"ir.actions.act_window,45",base.language.import,form
+base,3,Settings > Translations > Languages,"ir.actions.act_window,54",res.lang,"list,form"
+base,2,Settings > Users & Companies,,,
+base,3,Settings > Users & Companies > Companies,"ir.actions.act_window,53",res.company,"list,kanban,form"
+base,3,Settings > Users & Companies > Groups,"ir.actions.act_window,68",res.groups,"list,form"
+base,3,Settings > Users & Companies > Privileges,"ir.actions.act_window,67",res.groups.privilege,"list,form"
+base_user_role,3,Settings > Users & Companies > User Roles,"ir.actions.act_window,92",res.users.role,"list,form"
+base,3,Settings > Users & Companies > Users,"ir.actions.act_window,70",res.users,"list,kanban,form"
+od19_document_sign,1,Signing,,,
+od19_document_sign,2,Signing > Documents,"ir.actions.act_window,989",od19.document,"list,form"
+od19_document_sign,2,Signing > Templates,"ir.actions.act_window,988",od19.document.template,"list,form"
+stock_request,1,Stock Requests,,,
+stock_request,2,Stock Requests > Master Data,,,
+od19_goods_issue,3,Stock Requests > Master Data > ประเภทการเบิก / Issue Types,"ir.actions.act_window,1021",od19.goods.issue.type,"list,form"
+stock_request,2,Stock Requests > Operations,,,
+stock_request,3,Stock Requests > Operations > Stock Request Orders,"ir.actions.act_window,1017",stock.request.order,"list,form"
+stock_request,3,Stock Requests > Operations > Stock Requests,"ir.actions.act_window,1016",stock.request,"list,form,pivot"
+od19_goods_issue,3,Stock Requests > Operations > ใบเบิกสินค้า / Goods Issue,"ir.actions.act_window,1022",stock.request.order,"list,form"
+stock_request,2,Stock Requests > Settings,"ir.actions.act_window,1018",res.config.settings,form
+od19_system_monitor,1,System Health,,,
+od19_system_monitor,2,System Health > AI Triage,"ir.actions.act_window,1545",od19.health.ai.triage,"list,form"
+od19_system_monitor,2,System Health > Capacity Forecast,"ir.actions.act_window,1547",od19.health.capacity.wizard,form
+od19_system_monitor,2,System Health > Checks,"ir.actions.act_window,1537",od19.health.check,"kanban,list,form,graph"
+od19_system_monitor,2,System Health > Configuration,,,
+od19_system_monitor,3,System Health > Configuration > Alert Rules,"ir.actions.act_window,1540",od19.health.rule,"list,form"
+od19_system_monitor,3,System Health > Configuration > Maintenance Windows,"ir.actions.act_window,1544",od19.health.maintenance,"list,calendar,form"
+od19_system_monitor,3,System Health > Configuration > Settings,"ir.actions.act_window,1548",res.config.settings,form
+od19_system_monitor,2,System Health > Dashboard,"ir.actions.act_window,1546",od19.health.check,"kanban,list,graph"
+od19_system_monitor,2,System Health > Incidents,"ir.actions.act_window,1542",od19.health.incident,"list,form,graph"
+od19_system_monitor,2,System Health > Results,"ir.actions.act_window,1538",od19.health.result,"list,form,graph,pivot"
+od19_system_monitor,2,System Health > Watchdogs,"ir.actions.act_window,1543",od19.health.watchdog,"kanban,list,form"
+od19_ta_asset,1,TA Asset Register,,,
+od19_ta_asset,2,TA Asset Register > ATG Equipment,"ir.actions.act_window,1494",maintenance.equipment,"kanban,list,form"
+od19_ta_asset,2,TA Asset Register > Plants & Tanks,"ir.actions.act_window,1496",od19.ta.plant,"list,form"
+od19_ta_asset,3,TA Asset Register > Plants & Tanks > Tanks,"ir.actions.act_window,1497",od19.ta.tank,"list,form"
+od19_ta_service,2,TA Asset Register > Service,,,
+od19_ta_service,3,TA Asset Register > Service > My Service Tickets,"ir.actions.act_window,1500",helpdesk.ticket,"kanban,list,form"
+od19_ta_service,3,TA Asset Register > Service > Service Tickets,"ir.actions.act_window,1499",helpdesk.ticket,"kanban,list,form,pivot"
+od19_ta_asset,2,TA Asset Register > TA Companies,"ir.actions.act_window,1498",res.partner,"list,kanban,form"
+base,1,Tests,,,
+hr_holidays,1,Time Off,,,
+hr_holidays,2,Time Off > Configuration,,,
+hr_holidays,3,Time Off > Configuration > Accrual Plans,"ir.actions.act_window,955",hr.leave.accrual.plan,"list,form"
+hr_holidays,3,Time Off > Configuration > Activity Types,"ir.actions.act_window,957",mail.activity.type,"list,kanban,form"
+hr_holidays,3,Time Off > Configuration > Mandatory Days,"ir.actions.act_window,956",hr.leave.mandatory.day,"list,form"
+hr_holidays,3,Time Off > Configuration > Public Holidays,"ir.actions.act_window,943",resource.calendar.leaves,"list,form"
+hr_holidays,3,Time Off > Configuration > Time Off Types,"ir.actions.act_window,950",hr.leave.type,"list,kanban,form"
+hr_holidays,2,Time Off > Management,,,
+hr_holidays,3,Time Off > Management > Allocations,"ir.actions.act_window,954",hr.leave.allocation,"kanban,list,form,activity"
+hr_holidays,3,Time Off > Management > Time Off,"ir.actions.act_window,947",hr.leave,"kanban,list,form,calendar,activity"
+hr_holidays,2,Time Off > My Time,,,
+hr_holidays,3,Time Off > My Time > Dashboard,"ir.actions.act_window,944",hr.leave,"calendar,list,form,activity"
+hr_holidays,3,Time Off > My Time > My Allocations,"ir.actions.act_window,951",hr.leave.allocation,"list,kanban,form,activity"
+hr_holidays,3,Time Off > My Time > My Time Off,"ir.actions.act_window,946",hr.leave,"list,form,kanban,activity"
+hr_holidays,2,Time Off > Overview,"ir.actions.act_window,961",hr.leave.report.calendar,calendar
+hr_holidays,2,Time Off > Reporting,,,
+hr_holidays,3,Time Off > Reporting > Balance,"ir.actions.server,963",,
+hr_holidays,3,Time Off > Reporting > by Employee,"ir.actions.act_window,949",hr.leave,"list,graph,pivot,calendar,form"
+hr_holidays,3,Time Off > Reporting > by Type,"ir.actions.act_window,959",hr.leave.report,"graph,list,pivot"
+hr_timesheet,1,Timesheets,,,
+hr_timesheet,2,Timesheets > Configuration,"ir.actions.act_window,1375",res.config.settings,form
+hr_timesheet,2,Timesheets > My Timesheets,"ir.actions.act_window,1369",account.analytic.line,"list,form,kanban,pivot,graph"
+hr_timesheet,2,Timesheets > Reporting,,,
+hr_timesheet,3,Timesheets > Reporting > Timesheets,,,
+hr_timesheet_attendance,3,Timesheets > Reporting > Timesheets / Attendance Analysis,"ir.actions.act_window,1384",hr.timesheet.attendance.report,"graph,pivot"
+sale_timesheet,4,Timesheets > Reporting > Timesheets > By Billing Type,"ir.actions.act_window,1393",timesheets.analysis.report,"pivot,graph"
+hr_timesheet,4,Timesheets > Reporting > Timesheets > By Employee,"ir.actions.act_window,1376",timesheets.analysis.report,"pivot,graph"
+hr_timesheet,4,Timesheets > Reporting > Timesheets > By Project,"ir.actions.act_window,1377",timesheets.analysis.report,"pivot,graph"
+hr_timesheet,4,Timesheets > Reporting > Timesheets > By Task,"ir.actions.act_window,1378",timesheets.analysis.report,"pivot,graph"
+hr_timesheet,2,Timesheets > Timesheets,,,
+hr_timesheet,3,Timesheets > Timesheets > All Timesheets,"ir.actions.act_window,1372",account.analytic.line,"list,form,kanban,pivot,graph"
+hr_timesheet,3,Timesheets > Timesheets > My Timesheets,"ir.actions.act_window,1369",account.analytic.line,"list,form,kanban,pivot,graph"
+project_todo,1,To-do,"ir.actions.act_window,564",project.task,"kanban,form,list,calendar,activity"
+od19_user_guide_tours,1,User Guide,,,
+od19_user_guide_tours,2,User Guide > Interactive Tours,"ir.actions.act_window,86",web_tour.tour,"list,form"
+od19_user_guide_manual,2,User Guide > คู่มือการใช้งาน (ฉบับเต็ม),"ir.actions.act_url,1420",,
+website,1,Website,,,
+website,2,Website > Configuration,,,
+website,3,Website > Configuration > Apps,"ir.actions.act_window,809",ir.module.module,"kanban,list,form"
+website_blog,3,Website > Configuration > Blog,,,
+website_blog,4,Website > Configuration > Blog > Blogs,"ir.actions.act_window,905",blog.blog,"list,form"
+website_blog,4,Website > Configuration > Blog > Tag Categories,"ir.actions.act_window,907",blog.tag.category,"list,form"
+website_blog,4,Website > Configuration > Blog > Tags,"ir.actions.act_window,906",blog.tag,"list,form"
+website,3,Website > Configuration > Menus,"ir.actions.act_window,812",website.menu,"list,form"
+website,3,Website > Configuration > Redirects,"ir.actions.act_window,828",website.rewrite,"list,form"
+website,3,Website > Configuration > Settings,"ir.actions.act_window,827",res.config.settings,form
+website,3,Website > Configuration > Websites,"ir.actions.act_window,811",website,"list,form"
+od19_website,2,Website > Customer Portal,,,
+od19_website,3,Website > Customer Portal > Customer Notices,"ir.actions.act_window,1582",od19.customer.notice,"list,form"
+od19_website,2,Website > Recruitment,,,
+od19_website,3,Website > Recruitment > Applications,"ir.actions.act_window,982",od19.job.application,"list,form"
+od19_website,3,Website > Recruitment > Configuration,,,
+od19_website,4,Website > Recruitment > Configuration > Published Jobs,"ir.actions.act_window,984",od19.job.opening,"list,form"
+od19_website,3,Website > Recruitment > Job Openings,"ir.actions.act_window,983",od19.job.opening,"list,form"
+website,2,Website > Reporting,,,
+website,3,Website > Reporting > Analytics,"ir.actions.server,817",,
+website,3,Website > Reporting > Page Views,"ir.actions.act_window,826",website.track,list
+website,3,Website > Reporting > Visitors,"ir.actions.act_window,825",website.visitor,"kanban,list,form,graph"
+website,3,Website > Reporting > eCommerce,"ir.actions.server,816",,
+website,2,Website > Site,,,
+website,3,Website > Site > Content,,,
+website_blog,4,Website > Site > Content > Blog Posts,"ir.actions.act_window,908",blog.post,"list,kanban,form"
+website_hr_recruitment,4,Website > Site > Content > Jobs,"ir.actions.act_window,911",hr.job,"list,kanban,form"
+website,4,Website > Site > Content > Model Pages,"ir.actions.act_window,822",website.controller.page,"list,kanban,form"
+website,4,Website > Site > Content > Pages,"ir.actions.act_window,821",website.page,"list,kanban"
+website,4,Website > Site > Content > Technical Pages,"ir.actions.act_window,808",website.technical.page,list
+website,3,Website > Site > Homepage,"ir.actions.client,814",,
+website,3,Website > Site > Menu Editor,"ir.actions.client,814",,
+website,3,Website > Site > This page,,,
+website,4,Website > Site > This page > Edit Menu,"ir.actions.client,814",,
+website,4,Website > Site > This page > HTML / CSS Editor,"ir.actions.client,814",,
+website,4,Website > Site > This page > Optimize SEO,"ir.actions.client,814",,
+website,4,Website > Site > This page > Properties,"ir.actions.client,814",,
+hr_expense,1,ค่าใช้จ่าย,"ir.actions.act_window,1429",od19.expense.claim,"kanban,list,form"
+hr_expense,2,ค่าใช้จ่าย > Configuration,,,
+hr_expense,3,ค่าใช้จ่าย > Configuration > Activity Types,"ir.actions.act_window,627",mail.activity.type,"list,kanban,form"
+hr_expense,3,ค่าใช้จ่าย > Configuration > Expense Categories,"ir.actions.act_window,620",product.product,"list,kanban,form"
+hr_expense,3,ค่าใช้จ่าย > Configuration > Settings,"ir.actions.act_window,630",res.config.settings,form
+od19_hr_advance,2,ค่าใช้จ่าย > Employee Advances,"ir.actions.act_window,1305",od19.hr.advance,"list,form"
+hr_expense,2,ค่าใช้จ่าย > My Expenses,,,
+hr_expense,3,ค่าใช้จ่าย > My Expenses > Expenses to Process,"ir.actions.act_window,622",hr.expense,"list,kanban,form,graph,pivot,activity"
+hr_expense,3,ค่าใช้จ่าย > My Expenses > My Expenses,"ir.actions.act_window,621",hr.expense,"list,kanban,form,graph,pivot,activity"
+hr_expense,2,ค่าใช้จ่าย > Reporting,,,
+hr_expense,3,ค่าใช้จ่าย > Reporting > Expenses Analysis,"ir.actions.act_window,623",hr.expense,"graph,pivot,list,form"
+od19_hr_expense_portal,2,ค่าใช้จ่าย > ยื่นใบเบิกค่าใช้จ่าย,"ir.actions.act_window,1400",od19.expense.quick.create,form
+od19_hr_expense_enhanced,2,ค่าใช้จ่าย > รถของฉัน,"ir.actions.act_window,1402",od19.employee.vehicle,"list,form"
+od19_hr_expense_claim,2,ค่าใช้จ่าย > ศูนย์งานฝ่ายบัญชี (Employee Expenses),"ir.actions.act_window,1485",od19.expense.claim,"list,kanban,form"
+od19_hr_expense_claim,2,ค่าใช้จ่าย > เงินสดย่อย (ฝ่ายบัญชี),"ir.actions.act_window,1484",od19.expense.claim,"list,kanban,form"
+od19_hr_expense_claim,2,ค่าใช้จ่าย > ใบขอเงินทดรอง,"ir.actions.act_window,1483",od19.expense.claim,"kanban,list,form"
+od19_hr_expense_claim,2,ค่าใช้จ่าย > ใบเบิกของฉัน,"ir.actions.act_window,1429",od19.expense.claim,"kanban,list,form"
+od19_hr_expense_portal,2,ค่าใช้จ่าย > ใบเบิกของฉัน,"ir.actions.act_window,1401",hr.expense,"kanban,list,form"
+od19_hr_expense_claim,2,ค่าใช้จ่าย > ใบเบิกทั้งหมด,"ir.actions.act_window,1430",od19.expense.claim,"list,kanban,form"
+od19_ai_assistant,1,ผู้ช่วย AI,,,
+od19_ai_assistant,2,ผู้ช่วย AI > ประวัติการสนทนา,"ir.actions.act_window,1403",od19.ai.chat,"list,form"
+od19_ai_assistant,2,ผู้ช่วย AI > แชทผู้ช่วย AI,"ir.actions.client,1406",,
+od19_document_hub,1,ศูนย์เอกสาร,,,
+od19_document_intake,2,ศูนย์เอกสาร > กฎจัดหมวด,"ir.actions.act_window,1530",od19.document.classify.rule,"list,form"
+od19_document_intake,2,ศูนย์เอกสาร > กล่องรับเข้า,"ir.actions.act_window,1531",od19.document.inbox,"kanban,list,form"
+od19_document_hub,2,ศูนย์เอกสาร > คลังเอกสารกลาง,"ir.actions.act_window,1411",ir.attachment,"list,form"
+od19_document_intake,2,ศูนย์เอกสาร > ช่องทางรับเอกสาร,"ir.actions.act_window,1529",od19.document.channel,"list,form"
+od19_claim_document,2,ศูนย์เอกสาร > ทะเบียนแบบฟอร์ม,"ir.actions.act_window,1447",od19.claim.form,"list,form"
+od19_document_hub,2,ศูนย์เอกสาร > นโยบายการเก็บรักษา,"ir.actions.act_window,1410",od19.document.retention.policy,"list,form"
+od19_document_hub,2,ศูนย์เอกสาร > หมวดหมู่เอกสาร,"ir.actions.act_window,1409",od19.document.category,"list,form"
+od19_document_intake,2,ศูนย์เอกสาร > อัปโหลดยกชุด,"ir.actions.act_window,1532",od19.document.intake.upload.wizard,form
+od19_claim_document,2,ศูนย์เอกสาร > แฟ้มเรื่องเรียกร้อง,"ir.actions.act_window,1448",od19.claim.request,"list,form"

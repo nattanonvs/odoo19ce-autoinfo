@@ -2,7 +2,7 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
 from odoo import fields
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -28,6 +28,15 @@ class TestIsoCustomerSatisfaction(TransactionCase):
         }
         vals.update(overrides)
         return self.env["od19.iso.customer.satisfaction"].create(vals)
+
+    def _add_item(self, survey, score=4):
+        return self.env["od19.iso.csat.item"].create({
+            "survey_id": survey.id,
+            "name": "Quality",
+            "category": "quality",
+            "max_score": 5,
+            "score": score,
+        })
 
     def test_create_survey_with_minimal_fields(self):
         survey = self._create_survey()
@@ -88,6 +97,7 @@ class TestIsoCustomerSatisfaction(TransactionCase):
         survey.action_sent()
         self.assertEqual(survey.status, "sent")
 
+        self._add_item(survey)
         survey.action_complete()
         self.assertEqual(survey.status, "completed")
 
@@ -97,8 +107,33 @@ class TestIsoCustomerSatisfaction(TransactionCase):
         survey.action_cancel()
         self.assertEqual(survey.status, "cancelled")
 
+    def test_complete_blocked_without_items(self):
+        survey = self._create_survey()
+        survey.action_sent()
+        with self.assertRaises(UserError) as ctx:
+            survey.action_complete()
+        self.assertEqual(survey.status, "sent")
+        message = str(ctx.exception)
+        self.assertIn("Assessment Items", message)
+        self.assertIn("at least one assessment item", message)
+
+    def test_close_blocked_without_items(self):
+        survey = self._create_survey()
+        with self.assertRaises(UserError):
+            survey.action_close()
+        self.assertEqual(survey.status, "draft")
+        self.assertFalse(survey.close_date)
+
+    def test_complete_gate_is_server_side(self):
+        survey = self._create_survey()
+        survey.action_sent()
+        with self.assertRaises(UserError):
+            survey.sudo().action_complete()
+        self.assertEqual(survey.status, "sent")
+
     def test_survey_close_sets_date(self):
         survey = self._create_survey()
+        self._add_item(survey)
         survey.action_close()
         self.assertEqual(survey.status, "completed")
         self.assertTrue(survey.close_date)
@@ -122,3 +157,55 @@ class TestIsoCustomerSatisfaction(TransactionCase):
 
         report.action_done()
         self.assertEqual(report.state, "done")
+
+
+@tagged("post_install", "-at_install")
+class TestIsoCustomerSatisfactionActionableFeedback(TransactionCase):
+    """P5: validation messages must be actionable (What / Where / fix)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.partner = cls.env["res.partner"].create(
+            {"name": "CSAT Feedback Customer"}
+        )
+
+    def _create_survey(self):
+        return self.env["od19.iso.customer.satisfaction"].create({
+            "partner_id": self.partner.id,
+            "date": fields.Date.today(),
+            "method": "questionnaire",
+        })
+
+    def _assert_actionable(self, message, *needles):
+        for needle in needles:
+            self.assertIn(needle, message)
+        self.assertIn("try again", message)
+
+    def test_score_above_max_message_is_actionable(self):
+        survey = self._create_survey()
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.iso.csat.item"].create({
+                "survey_id": survey.id,
+                "name": "Bad Item",
+                "category": "quality",
+                "max_score": 5,
+                "score": 10,
+            })
+        self._assert_actionable(
+            str(ctx.exception), "Customer Satisfaction", "Achieved Score"
+        )
+
+    def test_score_negative_message_is_actionable(self):
+        survey = self._create_survey()
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.iso.csat.item"].create({
+                "survey_id": survey.id,
+                "name": "Negative Item",
+                "category": "quality",
+                "max_score": 5,
+                "score": -1,
+            })
+        self._assert_actionable(
+            str(ctx.exception), "Customer Satisfaction", "Achieved Score"
+        )

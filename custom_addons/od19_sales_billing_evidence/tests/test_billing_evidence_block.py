@@ -69,9 +69,13 @@ class TestBillingEvidenceInvoiceBlock(TransactionCase):
         )
         # Not verified -> no attachment required
         self.assertFalse(evidence.attachment_ids)
-        # Try to verify without attachment -> should fail
-        with self.assertRaises(ValidationError):
+        # Try to verify without attachment -> should fail with an actionable
+        # message (What / Where / What-to-do).
+        with self.assertRaises(ValidationError) as cm:
             evidence.is_verified = True
+        message = str(cm.exception)
+        self.assertIn("Go to", message)
+        self.assertIn("Attachments", message)
 
     def test_verified_evidence_with_attachment_succeeds(self):
         order = self._make_order()
@@ -131,8 +135,11 @@ class TestBillingEvidenceInvoiceBlock(TransactionCase):
         order.action_confirm()
         order._compute_od19_billing_readiness_state()
         self.assertEqual(order.od19_billing_readiness_state, "waiting")
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as cm:
             order._create_invoices(final=True)
+        message = str(cm.exception)
+        self.assertIn("Go to", message)
+        self.assertIn("Billing Evidence", message)
 
     def test_create_invoice_allowed_when_ready(self):
         order = self._make_order()

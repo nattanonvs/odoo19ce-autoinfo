@@ -11,7 +11,7 @@ class AccountMove(models.Model):
     _inherit = "account.move"
 
     od19_downpayment_origin = fields.Char(
-        string="Downpayment Origin / ต้นทางเงินมัดจำ",
+        string="Downpayment Origin",
         copy=False,
         help=(
             "Name of the Sale Order or Purchase Order that this "
@@ -23,12 +23,12 @@ class AccountMove(models.Model):
             ("sale", "Sale Order / ใบสั่งขาย"),
             ("purchase", "Purchase Order / ใบสั่งซื้อ"),
         ],
-        string="Downpayment Source / แหล่งเงินมัดจำ",
+        string="Downpayment Source",
         copy=False,
         help="Whether this downpayment invoice came from a SO or a PO.",
     )
     od19_source_po_name = fields.Char(
-        string="Source PO Name / เลขที่ใบสั่งซื้อ",
+        string="Source PO Name",
         copy=False,
         help="Purchase Order name that this downpayment invoice relates to.",
     )

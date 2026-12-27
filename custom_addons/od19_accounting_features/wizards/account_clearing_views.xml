@@ -4,13 +4,13 @@
 <odoo>
 
     <!-- ============================================================== -->
-    <!-- VAT Clearing (ภ.พ.30)                                          -->
+    <!-- VAT Clearing                                          -->
     <!-- ============================================================== -->
     <record id="view_od19_account_vat_clear_wizard_form" model="ir.ui.view">
         <field name="name">od19.account.vat.clear.wizard.form</field>
         <field name="model">od19.account.vat.clear.wizard</field>
         <field name="arch" type="xml">
-            <form string="VAT Clearing (ภ.พ.30)">
+            <form string="VAT Clearing">
                 <group>
                     <group>
                         <field name="company_id" groups="base.group_multi_company"/>
@@ -61,7 +61,7 @@
     </record>
 
     <record id="action_od19_account_vat_clear_wizard" model="ir.actions.act_window">
-        <field name="name">VAT Clearing (ภ.พ.30)</field>
+        <field name="name">VAT Clearing</field>
         <field name="res_model">od19.account.vat.clear.wizard</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>
@@ -69,7 +69,7 @@
 
     <menuitem
         id="menu_od19_account_vat_clear_wizard"
-        name="VAT Clearing (ภ.พ.30)"
+        name="VAT Clearing"
         parent="account.menu_finance_entries"
         action="action_od19_account_vat_clear_wizard"
         groups="account.group_account_user,account.group_account_manager"
@@ -83,7 +83,7 @@
         <field name="name">od19.account.wht.clear.wizard.form</field>
         <field name="model">od19.account.wht.clear.wizard</field>
         <field name="arch" type="xml">
-            <form string="WHT Clearing (ภาษีหัก ณ ที่จ่าย)">
+            <form string="WHT Clearing">
                 <group>
                     <group>
                         <field name="company_id" groups="base.group_multi_company"/>
@@ -122,7 +122,7 @@
     </record>
 
     <record id="action_od19_account_wht_clear_wizard" model="ir.actions.act_window">
-        <field name="name">WHT Clearing (ภาษีหัก ณ ที่จ่าย)</field>
+        <field name="name">WHT Clearing</field>
         <field name="res_model">od19.account.wht.clear.wizard</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>
@@ -130,7 +130,7 @@
 
     <menuitem
         id="menu_od19_account_wht_clear_wizard"
-        name="WHT Clearing (ภาษีหัก ณ ที่จ่าย)"
+        name="WHT Clearing"
         parent="account.menu_finance_entries"
         action="action_od19_account_wht_clear_wizard"
         groups="account.group_account_user,account.group_account_manager"
@@ -144,7 +144,7 @@
         <field name="name">od19.account.suspense.clear.wizard.form</field>
         <field name="model">od19.account.suspense.clear.wizard</field>
         <field name="arch" type="xml">
-            <form string="Suspense / Intercompany Clearing (บัญชีพัก)">
+            <form string="Suspense / Intercompany Clearing">
                 <group>
                     <group>
                         <field name="company_id" groups="base.group_multi_company"/>
@@ -180,7 +180,7 @@
     </record>
 
     <record id="action_od19_account_suspense_clear_wizard" model="ir.actions.act_window">
-        <field name="name">Suspense / Intercompany Clearing (บัญชีพัก)</field>
+        <field name="name">Suspense / Intercompany Clearing</field>
         <field name="res_model">od19.account.suspense.clear.wizard</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>
@@ -188,7 +188,7 @@
 
     <menuitem
         id="menu_od19_account_suspense_clear_wizard"
-        name="Suspense / Intercompany Clearing (บัญชีพัก)"
+        name="Suspense / Intercompany Clearing"
         parent="account.menu_finance_entries"
         action="action_od19_account_suspense_clear_wizard"
         groups="account.group_account_user,account.group_account_manager"

@@ -6,7 +6,12 @@ from odoo.fields import Command
 class Od19Document(models.Model):
     _name = "od19.document"
     _description = "Document to Sign"
-    _inherit = ["mail.thread", "mail.activity.mixin", "portal.mixin"]
+    _inherit = [
+        "mail.thread",
+        "mail.activity.mixin",
+        "portal.mixin",
+        "od19.validation.mixin",
+    ]
     _order = "id desc"
 
     name = fields.Char(string="Number", default="/", readonly=True, copy=False)
@@ -141,11 +146,45 @@ class Od19Document(models.Model):
     # ------------------------------------------------------------------
     # Workflow
     # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Document checks enforced before a signing request leaves draft.
+
+        A request can only be sent once it carries at least one signer; the
+        messages answer What / Where / What-to-do.
+        """
+        section = _("Document Signing")
+        send_fields = ["signer_ids"]
+        return {
+            "send": (
+                send_fields,
+                {field_name: section for field_name in send_fields},
+                {
+                    "signer_ids": _(
+                        "add at least one signer to the signing request"
+                    ),
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_send(self):
-        self._check_signers_ready()
         for document in self:
             if document.state != "draft":
-                continue
+                raise UserError(_(
+                    "Cannot send this document because it is in '%(state)s' "
+                    "status. Only draft documents can be sent for signature."
+                ) % {"state": document.state})
+            document._od19_gate("send", _("send this document for signature"))
+            document._check_signers_ready()
             document.signer_ids._prepare_for_signing()
             document.state = "sent"
             document.message_post(
@@ -163,10 +202,14 @@ class Od19Document(models.Model):
         Signers may be added or corrected while the request is in the ``sent``
         state; this action pushes the notification again.
         """
-        self._check_signers_ready()
         for document in self:
             if document.state != "sent":
-                continue
+                raise UserError(_(
+                    "Cannot resend this document because it is in '%(state)s' "
+                    "status. Only documents that have been sent can be resent."
+                ) % {"state": document.state})
+            document._od19_gate("send", _("resend this document for signature"))
+            document._check_signers_ready()
             document.signer_ids.filtered(
                 lambda s: s.state != "signed"
             )._prepare_for_signing()
@@ -175,40 +218,62 @@ class Od19Document(models.Model):
         return True
 
     def action_reset_draft(self):
-        self.write({
-            "state": "draft",
-            "signature": False,
-            "signed_by": False,
-            "signed_on": False,
-            "refusal_reason": False,
-        })
-        self.signer_ids.write({
-            "state": "draft",
-            "signature": False,
-            "signed_by": False,
-            "signed_on": False,
-            "refusal_reason": False,
-        })
+        for document in self:
+            if document.state == "draft":
+                raise UserError(_(
+                    "Cannot reset this document to draft because it is already "
+                    "in 'draft' status."
+                ))
+            document.write({
+                "state": "draft",
+                "signature": False,
+                "signed_by": False,
+                "signed_on": False,
+                "refusal_reason": False,
+            })
+            document.signer_ids.write({
+                "state": "draft",
+                "signature": False,
+                "signed_by": False,
+                "signed_on": False,
+                "refusal_reason": False,
+            })
         return True
 
     def action_expire(self):
-        self.filtered(lambda d: d.state == "sent").write({"state": "expired"})
+        for document in self:
+            if document.state != "sent":
+                raise UserError(_(
+                    "Cannot mark this document as expired because it is in "
+                    "'%(state)s' status. Only documents that are out for "
+                    "signature can be expired."
+                ) % {"state": document.state})
+            document.state = "expired"
         return True
 
     def _check_signers_ready(self):
+        """Require a contact and an email on every signer (actionable errors)."""
         for document in self:
-            if not document.signer_ids:
-                raise UserError(
-                    _("Please add at least one signer before sending the document.")
-                )
-            if document.signer_ids.filtered(lambda s: not s.partner_id):
-                raise UserError(
-                    _("Every signer must have a contact defined.")
-                )
-            if document.signer_ids.filtered(lambda s: not s.partner_id.email):
-                raise UserError(
-                    _("Every signer must have an email address defined.")
-                )
+            missing_contact = document.signer_ids.filtered(
+                lambda s: not s.partner_id
+            )
+            if missing_contact:
+                raise UserError(_(
+                    "Cannot send this document for signature because "
+                    "%(count)s signer(s) have no contact. Go to Document "
+                    "Signing \u203a Signers, then select a contact for every "
+                    "signer and try again."
+                ) % {"count": len(missing_contact)})
+            missing_email = document.signer_ids.filtered(
+                lambda s: s.partner_id and not s.partner_id.email
+            )
+            if missing_email:
+                raise UserError(_(
+                    "Cannot send this document for signature because "
+                    "%(count)s signer(s) have no email address. Go to Document "
+                    "Signing \u203a Signers, then set an email on the signer's "
+                    "contact and try again."
+                ) % {"count": len(missing_email)})
 
     def _send_signer_emails(self):
         template = self.env.ref(

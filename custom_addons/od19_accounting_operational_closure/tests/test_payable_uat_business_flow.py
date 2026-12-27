@@ -198,7 +198,7 @@ class TestPayableUatBusinessFlow(AccountTestInvoicingCommon):
         self.assertEqual(payment.od19_prepare_state, "draft")
 
         # ยังไม่อนุมัติ → ยืนยันรายการจ่ายไม่ได้
-        with self.assertRaisesRegex(UserError, "ยังไม่ผ่านการอนุมัติ"):
+        with self.assertRaisesRegex(UserError, "has not been approved"):
             payment.action_post()
 
         payment.action_od19_prepare()
@@ -252,7 +252,7 @@ class TestPayableUatBusinessFlow(AccountTestInvoicingCommon):
         self.company.od19_require_vendor_bill_for_payment = True
         self.company.od19_enforce_prepare_approval = False
         payment = self._manual_payment()
-        with self.assertRaisesRegex(UserError, "ไม่พบการตั้งหนี้"):
+        with self.assertRaisesRegex(UserError, "no Vendor Bill is"):
             payment.action_post()
         self.assertEqual(payment.state, "draft")
 
@@ -273,7 +273,7 @@ class TestPayableUatBusinessFlow(AccountTestInvoicingCommon):
         self.company.od19_require_vendor_bill_for_payment = False
         self.company.od19_enforce_prepare_approval = True
         payment = self._manual_payment()
-        with self.assertRaisesRegex(UserError, "ยังไม่ผ่านการอนุมัติ"):
+        with self.assertRaisesRegex(UserError, "has not been approved"):
             payment.action_post()
         self.assertEqual(payment.state, "draft")
 
@@ -302,7 +302,7 @@ class TestPayableUatBusinessFlow(AccountTestInvoicingCommon):
         self.company.od19_enforce_prepare_sod = True
         payment = self._manual_payment()
         self._force_prepared(payment, self.maker)
-        with self.assertRaisesRegex(UserError, "แยกหน้าที่"):
+        with self.assertRaisesRegex(UserError, "Segregation of Duties"):
             payment.with_user(self.maker).action_od19_approve()
         self.assertEqual(payment.od19_prepare_state, "prepared")
 
@@ -325,7 +325,7 @@ class TestPayableUatBusinessFlow(AccountTestInvoicingCommon):
         self.company.od19_enforce_prepare_approval = True
         payment = self._manual_payment()
 
-        with self.assertRaisesRegex(UserError, "เหตุผล"):
+        with self.assertRaisesRegex(UserError, "override reason"):
             payment.action_od19_override()
 
         payment.od19_override_reason = "จ่ายเร่งด่วนตามคำสั่งผู้บริหาร"

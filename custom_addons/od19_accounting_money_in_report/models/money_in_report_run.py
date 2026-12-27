@@ -96,20 +96,21 @@ class MoneyInReportRun(models.Model):
                 lambda run: run.status == "done" and vals["status"] != "done"
             )
             if reverting_runs:
-                raise UserError(
-                    _("A report run cannot be reverted from done to another status.")
-                )
+                raise UserError(_(
+                    "Cannot revert the report run because it is already marked "
+                    "done. Go to the report run status, keep it as done and "
+                    "generate a new run instead, then try again."
+                ))
         locked_fields = self._get_locked_snapshot_field_names()
         touched_locked_fields = sorted(locked_fields.intersection(vals))
         if touched_locked_fields:
             locked_runs = self.filtered(lambda run: run.status == "done")
             if locked_runs:
-                raise UserError(
-                    _(
-                        "Snapshot fields cannot be changed after the run is marked done: %s"
-                    )
-                    % ", ".join(touched_locked_fields)
-                )
+                raise UserError(_(
+                    "Cannot change the snapshot fields because the run is "
+                    "already marked done: %s. Go to the report run, generate a "
+                    "new run with the desired filters instead, then try again."
+                ) % ", ".join(touched_locked_fields))
         return super().write(vals)
 
     def action_open_lines(self):

@@ -8,5 +8,5 @@ class ResConfigSettings(models.TransientModel):
     l10n_th_buddhist_year = fields.Boolean(
         related="company_id.l10n_th_buddhist_year",
         readonly=False,
-        string="Use Buddhist Year (พ.ศ.)",
+        string="Use Buddhist Year (B.E.)",
     )

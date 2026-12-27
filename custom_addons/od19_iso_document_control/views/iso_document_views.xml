@@ -6,7 +6,7 @@
         <field name="name">od19.iso.document.tree</field>
         <field name="model">od19.iso.document</field>
         <field name="arch" type="xml">
-            <list string="เอกสารควบคุม">
+            <list string="Controlled Document">
                 <field name="code"/>
                 <field name="document_title"/>
                 <field name="category_id"/>
@@ -29,65 +29,69 @@
         <field name="name">od19.iso.document.form</field>
         <field name="model">od19.iso.document</field>
         <field name="arch" type="xml">
-            <form string="เอกสารควบคุม">
+            <form string="Controlled Document">
                 <header>
                     <!-- Draft actions -->
                     <button name="action_submit_for_review"
                             type="object"
-                            string="ส่งตรวจทาน"
+                            string="Send for Review"
                             class="btn-primary"
                             invisible="status != 'draft'"/>
                     <button name="action_reset_to_draft"
                             type="object"
-                            string="ดึงกลับเป็นร่าง"
+                            string="Reset to Draft"
                             invisible="status not in ('review','approval','final_approval')"/>
 
                     <!-- Review actions -->
                     <button name="action_review_approve"
                             type="object"
-                            string="ตรวจทานผ่าน"
+                            string="Review Passed"
                             class="btn-success"
                             invisible="status != 'review'"/>
                     <button name="action_review_reject"
                             type="object"
-                            string="ตรวจทานไม่ผ่าน"
+                            string="Review Failed"
                             class="btn-danger"
                             invisible="status != 'review'"/>
 
                     <!-- Approval actions -->
                     <button name="action_approve"
                             type="object"
-                            string="อนุมัติ"
+                            string="Approve"
                             class="btn-success"
                             invisible="status != 'approval'"/>
                     <button name="action_approve_reject"
                             type="object"
-                            string="ไม่อนุมัติ"
+                            string="Not Approved"
                             class="btn-danger"
                             invisible="status != 'approval'"/>
 
                     <!-- Final approval actions -->
                     <button name="action_final_approve"
                             type="object"
-                            string="อนุมัติสุดท้าย"
+                            string="Final Approval"
                             class="btn-success"
                             invisible="status != 'final_approval'"/>
                     <button name="action_final_reject"
                             type="object"
-                            string="ไม่อนุมัติสุดท้าย"
+                            string="Final Rejection"
                             class="btn-danger"
                             invisible="status != 'final_approval'"/>
 
                     <!-- Approved actions -->
                     <button name="action_new_revision"
                             type="object"
-                            string="สร้าง Revision ใหม่"
+                            string="Create New Revision"
                             invisible="status not in ('approved','obsolete')"/>
                     <button name="action_mark_obsolete"
                             type="object"
-                            string="เลิกใช้"
+                            string="Retire"
                             class="btn-danger"
                             invisible="status != 'approved'"/>
+
+                    <button name="action_print_controlled_document"
+                            type="object"
+                            string="Print Controlled Document"/>
 
                     <field name="status" widget="statusbar"
                            statusbar_visible="draft,review,approval,final_approval,approved"
@@ -105,14 +109,14 @@
                     </div>
 
                     <group>
-                        <group string="ข้อมูลทั่วไป">
+                        <group string="General Information">
                             <field name="category_id"/>
                             <field name="department_id"/>
                             <field name="department_code" readonly="1"/>
                             <field name="standard_ids" widget="many2many_tags"/>
                             <field name="iso_clause" placeholder="เช่น 7.5, 8.6"/>
                         </group>
-                        <group string="การควบคุม">
+                        <group string="Control">
                             <field name="revision"/>
                             <field name="effective_date"/>
                             <field name="review_date"/>
@@ -120,7 +124,7 @@
                         </group>
                     </group>
 
-                    <group string="ผู้เกี่ยวข้อง (วงจรอนุมัติ 4 ชั้น)">
+                    <group string="Stakeholders (4-level approval cycle)">
                         <group>
                             <field name="drafter_id"/>
                             <field name="reviewer_id"/>
@@ -131,7 +135,7 @@
                         </group>
                     </group>
 
-                    <group string="รูปแบบการแสดงผล">
+                    <group string="Display Format">
                         <group>
                             <field name="date_type"/>
                             <field name="date_format"/>
@@ -142,14 +146,15 @@
                         </group>
                     </group>
 
-                    <group string="ไฟล์เอกสาร">
+                    <group string="Document File">
                         <field name="filename_pattern" readonly="1"/>
                         <field name="document_attachment_ids"
                                widget="many2many_binary"/>
+                        <field name="print_cover_page" widget="boolean_toggle"/>
                     </group>
 
                     <notebook>
-                        <page string="ประวัติการแก้ไข" name="revision_history">
+                        <page string="Revision History" name="revision_history">
                             <field name="revision_history_ids">
                                 <list editable="bottom">
                                     <field name="revision"/>
@@ -159,7 +164,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="ข้อความ" name="chatter">
+                        <page string="Message" name="chatter">
                             <field name="message_ids" widget="mail_thread"/>
                         </page>
                     </notebook>
@@ -183,22 +188,22 @@
                 <field name="document_title"/>
                 <field name="category_id"/>
                 <field name="department_code"/>
-                <filter string="ร่าง" name="filter_draft"
+                <filter string="Draft" name="filter_draft"
                         domain="[('status','=','draft')]"/>
-                <filter string="รอตรวจทาน" name="filter_review"
+                <filter string="Waiting for Review" name="filter_review"
                         domain="[('status','=','review')]"/>
-                <filter string="รออนุมัติ" name="filter_approval"
+                <filter string="Waiting for Approval" name="filter_approval"
                         domain="[('status','in',['approval','final_approval'])]"/>
-                <filter string="อนุมัติแล้ว" name="filter_approved"
+                <filter string="Approved" name="filter_approved"
                         domain="[('status','=','approved')]"/>
-                <filter string="เลิกใช้" name="filter_obsolete"
+                <filter string="Retire" name="filter_obsolete"
                         domain="[('status','=','obsolete')]"/>
                 <group>
-                    <filter string="ประเภทเอกสาร" name="group_category"
+                    <filter string="Document Type" name="group_category"
                             context="{'group_by':'category_id'}"/>
-                    <filter string="สถานะ" name="group_status"
+                    <filter string="Status" name="group_status"
                             context="{'group_by':'status'}"/>
-                    <filter string="แผนก" name="group_dept"
+                    <filter string="Department" name="group_dept"
                             context="{'group_by':'department_code'}"/>
                 </group>
             </search>

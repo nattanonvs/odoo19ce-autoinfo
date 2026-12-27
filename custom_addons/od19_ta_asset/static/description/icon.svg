@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="TA Asset Register">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B02A2A"/>
+      <stop offset="1" stop-color="#7A1B1B"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <rect x="24" y="46" width="36" height="58" rx="6" fill="#ffffff"/>
+  <rect x="68" y="28" width="36" height="76" rx="6" fill="#ffffff" opacity="0.88"/>
+  <g fill="#9E2424">
+    <rect x="32" y="56" width="8" height="8" rx="2"/>
+    <rect x="45" y="56" width="8" height="8" rx="2"/>
+    <rect x="32" y="70" width="8" height="8" rx="2"/>
+    <rect x="45" y="70" width="8" height="8" rx="2"/>
+    <rect x="76" y="38" width="8" height="8" rx="2"/>
+    <rect x="89" y="38" width="8" height="8" rx="2"/>
+    <rect x="76" y="52" width="8" height="8" rx="2"/>
+    <rect x="89" y="52" width="8" height="8" rx="2"/>
+    <rect x="76" y="66" width="8" height="8" rx="2"/>
+    <rect x="89" y="66" width="8" height="8" rx="2"/>
+  </g>
+</svg>

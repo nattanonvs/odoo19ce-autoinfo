@@ -1,7 +1,7 @@
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 # Bookings in these states no longer hold the room.
 RELEASED_STATES = ("cancelled",)
@@ -19,7 +19,7 @@ class MeetingRoomBooking(models.Model):
 
     _name = "od19.meeting.room.booking"
     _description = "Meeting Room Booking"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "start_datetime desc, id desc"
     _check_company_auto = True
 
@@ -253,17 +253,80 @@ class MeetingRoomBooking(models.Model):
         return super().write(vals)
 
     # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        return {
+            "start": (
+                ["purpose"],
+                {"purpose": _("Meeting Brief")},
+                {"purpose": _("describe the meeting agenda")},
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
+    # ------------------------------------------------------------------
     # State actions
     # ------------------------------------------------------------------
     def action_start_meeting(self):
-        self.write({"state": "in_use"})
+        for booking in self:
+            if booking.state != "booked":
+                raise UserError(
+                    _(
+                        "Cannot start this meeting because the booking is in "
+                        "'%(state)s' status. Only a booking that is still "
+                        "'Booked' can be started."
+                    )
+                    % {"state": booking.state}
+                )
+            booking._od19_gate("start", _("start this meeting"))
+            booking.write({"state": "in_use"})
 
     def action_complete(self):
-        self.write({"state": "done"})
+        for booking in self:
+            if booking.state != "in_use":
+                raise UserError(
+                    _(
+                        "Cannot finish this meeting because the booking is in "
+                        "'%(state)s' status. Only a meeting that is 'In Use' "
+                        "can be finished."
+                    )
+                    % {"state": booking.state}
+                )
+            booking.write({"state": "done"})
 
     def action_cancel(self):
-        self.write({"state": "cancelled"})
+        for booking in self:
+            if booking.state in ("done", "cancelled"):
+                raise UserError(
+                    _(
+                        "Cannot cancel this booking because it is in '%(state)s' "
+                        "status. Bookings that are 'Done' or 'Cancelled' cannot "
+                        "be cancelled."
+                    )
+                    % {"state": booking.state}
+                )
+            booking.write({"state": "cancelled"})
 
     def action_reopen(self):
         """Put a cancelled or finished booking back into the booked state."""
-        self.write({"state": "booked"})
+        for booking in self:
+            if booking.state not in ("done", "cancelled"):
+                raise UserError(
+                    _(
+                        "Cannot reopen this booking because it is in '%(state)s' "
+                        "status. Only bookings that are 'Done' or 'Cancelled' "
+                        "can be reopened."
+                    )
+                    % {"state": booking.state}
+                )
+            booking.write({"state": "booked"})

@@ -13,6 +13,7 @@
         "sale_timesheet",
         "project",
         "account",
+        "od19_validation",
     ],
     "data": [
         "security/ir.model.access.csv",

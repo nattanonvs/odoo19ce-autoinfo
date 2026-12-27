@@ -8,7 +8,7 @@ class ResConfigSettings(models.TransientModel):
     od19_enforce_86_4_validation = fields.Boolean(
         related="company_id.od19_enforce_86_4_validation",
         readonly=False,
-        string="ตรวจสอบรายการใบกำกับภาษีเต็มรูป (ม.86/4)",
+        string="Validate full tax invoice items (Section 86/4)",
     )
     od19_ewht_enabled = fields.Boolean(
         related="company_id.od19_ewht_enabled",
@@ -34,25 +34,25 @@ class ResConfigSettings(models.TransientModel):
     od19_deferred_tax_asset_account_id = fields.Many2one(
         related="company_id.od19_deferred_tax_asset_account_id",
         readonly=False,
-        string="บัญชีสินทรัพย์ภาษีเงินได้รอตัดบัญชี (DTA)",
+        string="Deferred Tax Asset Account (DTA)",
     )
     od19_deferred_tax_liability_account_id = fields.Many2one(
         related="company_id.od19_deferred_tax_liability_account_id",
         readonly=False,
-        string="บัญชีหนี้สินภาษีเงินได้รอตัดบัญชี (DTL)",
+        string="Deferred Tax Liability Account (DTL)",
     )
     od19_deferred_tax_expense_account_id = fields.Many2one(
         related="company_id.od19_deferred_tax_expense_account_id",
         readonly=False,
-        string="บัญชีค่าใช้จ่ายภาษีเงินได้รอตัดบัญชี",
+        string="Deferred Tax Expense Account",
     )
     od19_deferred_tax_journal_id = fields.Many2one(
         related="company_id.od19_deferred_tax_journal_id",
         readonly=False,
-        string="สมุดรายวันภาษีเงินได้รอตัดบัญชี",
+        string="Deferred tax journal",
     )
     od19_deferred_tax_rate = fields.Float(
         related="company_id.od19_deferred_tax_rate",
         readonly=False,
-        string="อัตราภาษีเงินได้รอตัดบัญชี (%)",
+        string="Deferred Income Tax Rate (%)",
     )

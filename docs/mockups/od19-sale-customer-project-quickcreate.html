@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mockup — Customer Project ในใบสั่งขาย (Quick Select &amp; Create)</title>
+<style>
+  :root{
+    --maroon:#9E2424;
+    --purple:#71639e;          /* Odoo 19 primary */
+    --purple-d:#5a4f80;
+    --ink:#1f2937;
+    --muted:#6b7280;
+    --line:#e5e7eb;
+    --bg:#f4f5f7;
+    --card:#ffffff;
+    --ok:#0f9d58;
+    --warn:#c77700;
+    --glass:rgba(255,255,255,.65);
+    --shadow:0 10px 30px rgba(31,41,55,.10);
+    --shadow-soft:0 4px 14px rgba(31,41,55,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Sarabun","Noto Sans Thai","Tahoma","Arial Unicode MS",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #efe9f7 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 0%, #fdeceb 0%, transparent 55%),
+      var(--bg);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1160px;margin:0 auto;padding:28px 22px 80px}
+
+  /* ---------- document header ---------- */
+  .doc-head{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .doc-head h1{font-size:26px;margin:0 0 4px;letter-spacing:-.2px}
+  .doc-head p{margin:0;color:var(--muted);font-size:15px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(180deg,#fff,#f7f4fb);
+    border:1px solid #e6e1f0;border-radius:999px;
+    padding:7px 14px;font-size:13px;font-weight:600;color:var(--purple-d);
+    box-shadow:var(--shadow-soft)
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--purple)}
+
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+  .chip{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+  .chip b{color:var(--ink)}
+  .chip.now{border-color:#f3c9c9;background:#fdf1f1;color:#8a3030}
+
+  /* ---------- section ---------- */
+  section{margin-top:34px}
+  .sec-title{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+  .sec-num{
+    width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(160deg,var(--purple),var(--purple-d));
+    color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px;
+    box-shadow:var(--shadow-soft)
+  }
+  .sec-title h2{font-size:19px;margin:0}
+  .sec-title span{color:var(--muted);font-size:14px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:880px){.grid2{grid-template-columns:1fr}}
+
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);overflow:hidden
+  }
+  .panel .p-head{
+    padding:12px 16px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:10px;background:#fbfbfd
+  }
+  .panel .p-head .tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px}
+  .tag.before{background:#fdf1f1;color:#9E2424;border:1px solid #f3c9c9}
+  .tag.after{background:#eef7f1;color:#0f7a44;border:1px solid #c7e9d5}
+  .panel .p-head b{font-size:14.5px}
+  .p-body{padding:16px}
+
+  /* ---------- mock odoo form ---------- */
+  .odoo{
+    font-family:"Sarabun","Noto Sans Thai",Tahoma,sans-serif;
+    border:1px solid #d9dbe1;border-radius:12px;overflow:hidden;background:#fff;
+  }
+  .odoo .nav{
+    background:#7a6f9f;color:#fff;font-size:12.5px;padding:8px 12px;
+    display:flex;align-items:center;gap:14px;letter-spacing:.2px
+  }
+  .odoo .nav .k{opacity:.85}
+  .odoo .sheet{padding:16px 18px}
+  .odoo .status{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .odoo h3{margin:0;font-size:16px}
+  .odoo .st{font-size:12px;color:#fff;background:#aaaaaa;border-radius:999px;padding:2px 10px}
+  .frow{display:flex;gap:14px;align-items:flex-start;margin:9px 0}
+  .frow .lbl{width:132px;color:var(--muted);font-size:13px;padding-top:7px;text-align:right}
+  .frow .val{flex:1;min-width:0}
+  .input{
+    width:100%;border:1px solid #cfd3da;border-radius:8px;padding:7px 10px;font-size:13.5px;background:#fff;
+    font-family:inherit;color:var(--ink)
+  }
+  .input[disabled]{background:#f5f6f8;color:#5f6672}
+  .ro{background:#f5f6f8;color:#5f6672;border:1px dashed #cfd3da}
+  .m2o{position:relative}
+  .m2o .field{
+    display:flex;align-items:center;gap:8px;border:1px solid #cfd3da;border-radius:8px;padding:7px 10px;
+    font-size:13.5px;cursor:pointer;background:#fff;transition:.15s
+  }
+  .m2o .field:hover{border-color:var(--purple);box-shadow:0 0 0 3px rgba(113,99,158,.12)}
+  .m2o .field.empty{color:#9aa1ab}
+  .m2o .field .caret{margin-left:auto;color:#9aa1ab}
+  .m2o.open .field{border-color:var(--purple);box-shadow:0 0 0 3px rgba(113,99,158,.12)}
+  .dd{
+    position:absolute;z-index:30;top:calc(100% + 6px);left:0;right:0;background:#fff;
+    border:1px solid #d9dbe1;border-radius:10px;box-shadow:var(--shadow);overflow:hidden;display:none
+  }
+  .m2o.open .dd{display:block;animation:pop .14s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .dd .search{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .dd .search input{border:0;outline:0;flex:1;font-size:13.5px;font-family:inherit}
+  .dd .opt{padding:9px 12px;font-size:13.5px;cursor:pointer;display:flex;gap:10px;align-items:center}
+  .dd .opt:hover,.dd .opt.hi{background:#f3f1f8}
+  .dd .opt .job{font-weight:700;color:var(--purple-d);font-size:12.5px;background:#efeaf7;border-radius:6px;padding:2px 7px}
+  .dd .opt .nm{color:var(--ink)}
+  .dd .opt small{color:var(--muted);margin-left:auto}
+  .dd .new{
+    border-top:1px solid var(--line);padding:10px 12px;font-size:13.5px;font-weight:700;color:var(--purple-d);
+    cursor:pointer;display:flex;gap:8px;align-items:center;background:#faf9fd
+  }
+  .dd .new:hover{background:#f3f1f8}
+  .hint{font-size:12px;color:var(--muted);margin:5px 2px 0}
+
+  .steps-box{margin-top:12px;border-left:3px solid #f0b7b7;background:#fdf6f6;padding:10px 12px;border-radius:0 8px 8px 0;font-size:13px}
+  .steps-box.ok{border-color:#b7e0c6;background:#f4fbf6}
+  .steps-box h4{margin:0 0 6px;font-size:13px}
+  .steps-box ol{margin:0;padding-left:18px}
+  .steps-box li{margin:2px 0;color:#444}
+
+  /* ---------- modal ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(24,26,33,.45);backdrop-filter:blur(2px);
+    display:none;align-items:center;justify-content:center;z-index:100;padding:20px
+  }
+  .overlay.show{display:flex}
+  .modal{
+    width:min(560px,96vw);background:#fff;border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.3);
+    overflow:hidden;animation:up .18s ease
+  }
+  @keyframes up{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  .modal .m-head{background:linear-gradient(160deg,var(--purple),var(--purple-d));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px}
+  .modal .m-head b{font-size:15px}
+  .modal .m-head small{opacity:.85;font-size:12px;margin-left:auto}
+  .modal .m-body{padding:18px}
+  .modal .m-foot{display:flex;gap:10px;justify-content:flex-end;padding:14px 18px;border-top:1px solid var(--line);background:#fbfbfd}
+  .fld{margin-bottom:13px}
+  .fld label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+  .fld .req{color:var(--maroon)}
+  .auto-chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 2px}
+  .auto{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;padding:6px 11px;border-radius:999px;background:#f4f5f8;border:1px solid #e3e5ea;color:#555}
+  .auto b{color:var(--purple-d)}
+  .auto .lock{color:#9aa1ab}
+  .btn{border:1px solid transparent;border-radius:9px;padding:9px 16px;font-size:14px;font-family:inherit;cursor:pointer;font-weight:600}
+  .btn.primary{background:var(--purple);color:#fff}
+  .btn.primary:hover{background:var(--purple-d)}
+  .btn.ghost{background:#fff;border-color:#cfd3da;color:var(--ink)}
+  .btn.maroon{background:var(--maroon);color:#fff}
+  .mini-note{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+  /* ---------- compare table ---------- */
+  table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  table.cmp th,table.cmp td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.cmp thead th{background:#fbfbfd;font-size:13px;color:#4b5563}
+  table.cmp td.now{color:#8a3030;background:#fdf9f9}
+  table.cmp td.new{color:#0f7a44;background:#f7fdf9}
+  .pill{display:inline-block;font-weight:700;border-radius:999px;padding:2px 10px;font-size:12.5px}
+  .pill.bad{background:#fbe9e9;color:#9E2424}
+  .pill.good{background:#e7f6ec;color:#0f7a44}
+
+  /* ---------- choice ---------- */
+  .choice{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+  @media (max-width:880px){.choice{grid-template-columns:1fr}}
+  .opt-card{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:#fff;box-shadow:var(--shadow-soft)}
+  .opt-card.rec{border-color:var(--purple);box-shadow:0 10px 30px rgba(113,99,158,.18)}
+  .opt-card h4{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .opt-card .rec-tag{font-size:11.5px;background:var(--purple);color:#fff;border-radius:999px;padding:2px 9px}
+  .opt-card ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#444}
+  .opt-card ul li{margin:3px 0}
+
+  .footnote{margin-top:26px;font-size:12.5px;color:var(--muted)}
+  .kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#f3f4f6;border:1px solid #e3e5ea;border-bottom-width:2px;border-radius:5px;padding:1px 6px}
+  .hl{background:linear-gradient(transparent 60%, #ffe8a3 60%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HEADER ================= -->
+  <div class="doc-head">
+    <div>
+      <h1>Mockup — “Customer Project” ในใบสั่งขาย</h1>
+      <p>ทำให้ <b>เลือก</b> และ <b>สร้าง</b> โครงการลูกค้า ง่ายขึ้น เหลือเพียงไม่กี่ขั้นตอน (ยังไม่แก้โค้ดจริง)</p>
+    </div>
+    <span class="badge"><span class="dot"></span> ตัวอย่างเพื่อขอความเห็น · ยังไม่ implement</span>
+  </div>
+
+  <div class="legend">
+    <span class="chip now">ขั้นตอนเดิม <b>≥ 8 ขั้น</b></span>
+    <span class="chip">ข้อเสนอ <b>2 ขั้น</b></span>
+    <span class="chip">โมดูลที่เกี่ยวข้อง: <b>od19_sales_project_context</b></span>
+  </div>
+
+  <!-- ================= 1) ปัญหาปัจจุบัน ================= -->
+  <section>
+    <div class="sec-title"><div class="sec-num">1</div><h2>ปัญหาปัจจุบัน</h2><span>· ทำไมผู้ใช้สับสน</span></div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="p-head"><span class="tag before">ก่อน</span><b>หน้าจอใบสั่งขาย</b></div>
+        <div class="p-body">
+          <div class="odoo">
+            <div class="nav"><span class="k">Sales</span><span>·</span><span>Orders</span><span class="k" style="margin-left:auto">Salesperson</span></div>
+            <div class="sheet">
+              <div class="status"><h3>S00042</h3><span class="st">Quotation</span></div>
+              <div class="frow"><div class="lbl">Customer</div><div class="val"><input class="input" value="บริษัท ตัวอย่าง จำกัด" disabled/></div></div>
+              <div class="frow"><div class="lbl">Sale Mode</div><div class="val"><input class="input" value="One-time" disabled/></div></div>
+              <div class="frow"><div class="lbl">Customer Project</div><div class="val"><input class="input" placeholder="เลือกโครงการลูกค้า…" disabled/></div></div>
+              <div class="frow"><div class="lbl">Project (end-user)</div><div class="val"><input class="input" placeholder="เลือกผู้ใช้งาน…" disabled/></div></div>
+            </div>
+          </div>
+          <p class="hint">กดที่ช่อง Customer Project → มี 2 ทาง คือ <b>เลือกของเดิม</b> หรือ <b>สร้างใหม่</b></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="p-head"><span class="tag before">ปัญหา</span><b>“สร้างใหม่” เด้งไปฟอร์มโครงการเต็ม</b></div>
+        <div class="p-body">
+          <div class="steps-box">
+            <h4>เส้นทางที่ผู้ใช้ต้องเจอ</h4>
+            <ol>
+              <li>กดช่อง Customer Project</li>
+              <li>กด “สร้างและแก้ไข” (Create and edit)</li>
+              <li>เจอฟอร์มโครงการ <b>ยาวหลายฟิลด์</b> → งง</li>
+              <li>ตั้งชื่อ</li>
+              <li>เลือก Project Type (Job / PM / Service / Sales)</li>
+              <li>เลือกแผนก</li>
+              <li>เลือก Salesperson</li>
+              <li>เลือก Project Category / end-user</li>
+              <li>รอเลข Job No. &amp; Analytic สร้างเอง…</li>
+              <li>กดบันทึก แล้วย้อนกลับมาที่ใบสั่งขาย</li>
+            </ol>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13px">
+            <span class="pill bad">สะดุดบ่อย: ไม่รู้ว่าฟิลด์ไหน “ต้องกรอกจริง”</span>
+            <span class="pill bad">ออกจากหน้าใบสั่งขาย = เสีย context</span>
+            <span class="pill bad">เลือกของเดิมก็ไม่เห็นเลข Job No.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2) ข้อเสนอ + prototype ================= -->
+  <section>
+    <div class="sec-title"><div class="sec-num">2</div><h2>ข้อเสนอ: เลือกเร็ว + สร้างเร็ว (ทดลองกดได้จริง)</h2><span>· 2 ขั้นตอน</span></div>
+
+    <div class="grid2">
+      <!-- LEFT: interactive prototype -->
+      <div class="panel">
+        <div class="p-head"><span class="tag after">หลัง</span><b>ใบสั่งขาย — กดเล่นได้</b></div>
+        <div class="p-body">
+          <div class="odoo">
+            <div class="nav"><span class="k">Sales</span><span>·</span><span>Orders</span><span class="k" style="margin-left:auto">Salesperson</span></div>
+            <div class="sheet">
+              <div class="status"><h3>S00042</h3><span class="st" style="background:var(--purple)">Quotation</span></div>
+              <div class="frow"><div class="lbl">Customer</div><div class="val"><input class="input" value="บริษัท ตัวอย่าง จำกัด" disabled/></div></div>
+              <div class="frow"><div class="lbl">Sale Mode</div><div class="val"><input class="input" value="Contract-based" disabled/></div></div>
+
+              <div class="frow">
+                <div class="lbl">Customer Project</div>
+                <div class="val">
+                  <div class="m2o" id="m2o">
+                    <div class="field" id="m2oField">
+                      <span id="m2oText" class="empty">พิมพ์ชื่อ หรือ เลข Job No.…</span>
+                      <span class="caret">▾</span>
+                    </div>
+                    <div class="dd" id="m2oDD">
+                      <div class="search"><span>🔍</span><input id="m2oSearch" placeholder="ค้นหา: ชื่อโครงการ หรือ Job No. (เช่น JB26)" /></div>
+                      <div class="opt" data-job="JBNV26-0007" data-nm="งานติดตั้งระบบ ATG">
+                        <span class="job">JBNV26-0007</span><span class="nm">งานติดตั้งระบบ ATG</span><small>Job</small>
+                      </div>
+                      <div class="opt" data-job="SNV26-0012" data-nm="สัญญา MA อาคาร A">
+                        <span class="job">SNV26-0012</span><span class="nm">สัญญา MA อาคาร A</span><small>Sales</small>
+                      </div>
+                      <div class="opt" data-job="PM26-0003" data-nm="PM Pump Station 2">
+                        <span class="job">PM26-0003</span><span class="nm">PM Pump Station 2</span><small>PM</small>
+                      </div>
+                      <div class="new" id="openCreate">＋ สร้างโครงการใหม่ (ใช้เวลา ~15 วินาที)</div>
+                    </div>
+                  </div>
+                  <p class="hint" id="selHint">เลือกของเดิม = <b>1 ขั้น</b> · ยังไม่มี = กดสร้างใหม่ = <b>2 ขั้น</b></p>
+                </div>
+              </div>
+
+              <div class="frow"><div class="lbl">Project (end-user)</div><div class="val"><input class="input ro" id="ownerRo" value="— ล็อกไว้ให้อัตโนมัติจากโครงการ —" disabled/></div></div>
+            </div>
+          </div>
+
+          <div class="steps-box ok" style="margin-top:14px">
+            <h4>ผลลัพธ์: ลดจาก ≥ 8 ขั้น เหลือ 2 ขั้น</h4>
+            <ol>
+              <li><b>เลือก</b> โครงการเดิมจากรายการ (เห็นเลข Job No. ชัดเจน) — จบ</li>
+              <li>ถ้าไม่มี → <b>สร้างใหม่</b> กรอกแค่ 2 ช่อง → ระบบผูกกลับให้ทันที</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: what the quick-create contains -->
+      <div class="panel">
+        <div class="p-head"><span class="tag after">หลัง</span><b>หน้าต่าง “สร้างโครงการใหม่” (แบบย่อ)</b></div>
+        <div class="p-body">
+          <p style="margin-top:0;font-size:13.5px;color:#444">
+            ถอดฟิลด์ที่ระบบเติมได้เองออกจากสายตาผู้ใช้ เหลือ <span class="hl">เฉพาะสิ่งที่ต้องตัดสินใจ</span>
+          </p>
+          <div class="fld">
+            <label>ชื่อโครงการ <span class="req">*</span></label>
+            <input class="input" placeholder="เช่น งานติดตั้งระบบ ATG">
+          </div>
+          <div class="fld">
+            <label>ประเภทโครงการ <span class="req">*</span></label>
+            <select class="input">
+              <option>Sales (ขาย)</option>
+              <option>Job</option>
+              <option>Preventive Maintenance (PM)</option>
+              <option>Service</option>
+            </select>
+          </div>
+          <div class="auto-chips">
+            <span class="auto">🔒 แผนก: <b>ฝ่ายขาย</b></span>
+            <span class="auto">🔒 Salesperson: <b>คุณ NV (คุณ)</b></span>
+            <span class="auto">🔒 end-user: <b>บริษัท ตัวอย่าง จำกัด</b></span>
+            <span class="auto">🧩 Job No.: <b>SNV26-0013</b> (อัตโนมัติ)</span>
+            <span class="auto">🧩 Analytic: <b>สร้างให้เอง</b></span>
+          </div>
+          <p class="mini-note">ช่องที่มี 🔒 = ระบบเติมจากใบสั่งขาย/ผู้ใช้ปัจจุบัน และแก้ได้ภายหลังในฟอร์มโครงการ </p>
+          <div class="footnote">หลังกดบันทึก → ระบบตั้ง Customer Project + end-user ให้ใบสั่งขายเสร็จในครั้งเดียว</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3) MODAL ================= -->
+  <section>
+    <div class="sec-title"><div class="sec-num">3</div><h2>ปุ่ม “สร้างโครงการใหม่” ที่จะเด้งขึ้นมา</h2><span>· ตัวอย่างจริง (กดปุ่มด้านบนก็ได้)</span></div>
+    <div class="panel p-body" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <button class="btn maroon" id="openCreate2">＋ เปิดหน้าต่างสร้างโครงการ (ทดลอง)</button>
+      <span class="mini-note">กรอก 2 ช่อง → กด “สร้างและผูกกับใบสั่งขาย” → กลับมาที่ใบสั่งขายพร้อมข้อมูลครบ</span>
+    </div>
+  </section>
+
+  <!-- ================= 4) compare ================= -->
+  <section>
+    <div class="sec-title"><div class="sec-num">4</div><h2>เทียบจำนวนขั้นตอน</h2></div>
+    <table class="cmp">
+      <thead><tr><th style="width:34%">การทำงาน</th><th style="width:33%">ตอนนี้</th><th style="width:33%">ข้อเสนอ</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>เลือกโครงการเดิม</b></td>
+          <td class="now">เห็นแค่ชื่อ ไม่มี Job No. → คลิกแล้วต้องเดา</td>
+          <td class="new">เห็น <code>(Job No.) ชื่อ</code> ค้นด้วยเลข Job No. ได้ → <span class="pill good">1 ขั้น</span></td>
+        </tr>
+        <tr>
+          <td><b>สร้างโครงการใหม่</b></td>
+          <td class="now">เปิดฟอร์มโครงการเต็ม ~10 ขั้น <span class="pill bad">≥ 8 ขั้น</span></td>
+          <td class="new">กรอกชื่อ + ประเภท → ที่เหลืออัตโนมัติ <span class="pill good">2 ขั้น</span></td>
+        </tr>
+        <tr>
+          <td><b>end-user / ลูกค้า</b></td>
+          <td class="now">ต้องเลือกเอง เสี่ยงไม่ตรงกับโครงการ</td>
+          <td class="new">ดึงจากโครงการ/ใบสั่งขายให้ (ล็อกให้) → ลดความผิดพลาด</td>
+        </tr>
+        <tr>
+          <td><b>เลข Job No. &amp; Analytic</b></td>
+          <td class="now">ผู้ใช้ไม่เห็นตอนเลือก อาจกังวลว่าสร้างไม่ครบ</td>
+          <td class="new">โชว์พรีวิว Job No. + ยืนยันสร้าง Analytic ให้อัตโนมัติ</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= 5) choice ================= -->
+  <section>
+    <div class="sec-title"><div class="sec-num">5</div><h2>เลือกแนวทางที่ต้องการให้ทำจริง</h2></div>
+    <div class="choice">
+      <div class="opt-card rec">
+        <h4>A · Quick Select + Quick Create <span class="rec-tag">แนะนำ</span></h4>
+        <ul>
+          <li>คงช่อง Customer Project เดิม แต่ปรับดรอปดาวน์ให้ค้นด้วย Job No.</li>
+          <li>เพิ่มหน้าต่างสร้างโครงการแบบย่อ 2 ช่อง ภายในหน้าใบสั่งขาย</li>
+          <li>แตะโค้ดน้อยสุด — เพิ่ม wizard + ปรับวิว</li>
+        </ul>
+      </div>
+      <div class="opt-card">
+        <h4>B · สร้างบนใบสั่งขายเลย (Inline)</h4>
+        <ul>
+          <li>เพิ่มสวิตช์ “โครงการเดิม / โครงการใหม่”</li>
+          <li>ถ้าเลือกใหม่ → กรอกชื่อในใบสั่งขาย แล้วสร้างตอนบันทึกใบสั่งขาย</li>
+          <li>ขั้นน้อยกว่า แต่แก้พฤติกรรมการบันทึก (ซับซ้อนกว่า)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footnote">
+      * Mockup นี้ยังไม่แก้ไขโค้ด/ฐานข้อมูลใด ๆ — รอคุณเลือกแนวทาง (A/B) และยืนยันรายละเอียดก่อนเริ่ม S1<br/>
+      ค่าที่แสดง (Job No., ชื่อโครงการ) เป็นตัวอย่างประกอบเท่านั้น
+    </p>
+  </section>
+
+</div>
+
+<!-- ================= MODAL ================= -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="m-head"><b>สร้างโครงการลูกค้าใหม่</b><small>ผูกกับใบสั่งขาย S00042 อัตโนมัติ</small></div>
+    <div class="m-body">
+      <div class="fld">
+        <label>ชื่อโครงการ <span class="req">*</span></label>
+        <input class="input" id="qName" placeholder="เช่น งานติดตั้งระบบ ATG">
+      </div>
+      <div class="fld">
+        <label>ประเภทโครงการ <span class="req">*</span></label>
+        <select class="input" id="qType">
+          <option>Sales (ขาย)</option>
+          <option>Job</option>
+          <option>Preventive Maintenance (PM)</option>
+          <option>Service</option>
+        </select>
+      </div>
+      <div class="auto-chips">
+        <span class="auto">🔒 แผนก: <b>ฝ่ายขาย</b></span>
+        <span class="auto">🔒 end-user: <b>บริษัท ตัวอย่าง จำกัด</b></span>
+        <span class="auto">🧩 Job No.: <b>SNV26-0013</b></span>
+      </div>
+      <p class="mini-note">Job No. และ Analytic จะถูกสร้างให้อัตโนมัติ (แก้ภายหลังได้ในฟอร์มโครงการ)</p>
+    </div>
+    <div class="m-foot">
+      <button class="btn ghost" id="cancelCreate">ยกเลิก</button>
+      <button class="btn primary" id="confirmCreate">สร้างและผูกกับใบสั่งขาย</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const m2o = document.getElementById('m2o');
+  const field = document.getElementById('m2oField');
+  const text = document.getElementById('m2oText');
+  const dd = document.getElementById('m2oDD');
+  const search = document.getElementById('m2oSearch');
+  const overlay = document.getElementById('overlay');
+
+  field.addEventListener('click', (e) => {
+    e.stopPropagation();
+    m2o.classList.toggle('open');
+    if (m2o.classList.contains('open')) search.focus();
+  });
+
+  document.querySelectorAll('.dd .opt').forEach(opt => {
+    opt.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const job = opt.dataset.job, nm = opt.dataset.nm;
+      text.classList.remove('empty');
+      text.innerHTML = '<span class="job">'+job+'</span> &nbsp;'+nm;
+      m2o.classList.remove('open');
+      document.getElementById('ownerRo').value = 'บริษัท ตัวอย่าง จำกัด (จากโครงการ)';
+      document.getElementById('selHint').innerHTML = 'ผูกโครงการแล้ว ✓ · end-user เติมให้อัตโนมัติ';
+    });
+  });
+
+  // filter options
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    let any = false;
+    document.querySelectorAll('.dd .opt').forEach(o => {
+      const hit = (o.dataset.job+' '+o.dataset.nm).toLowerCase().includes(q);
+      o.style.display = hit ? 'flex' : 'none';
+      if (hit) any = true;
+    });
+  });
+
+  function openModal(e){ e && e.stopPropagation(); m2o.classList.remove('open'); overlay.classList.add('show'); }
+  document.getElementById('openCreate').addEventListener('click', openModal);
+  document.getElementById('openCreate2').addEventListener('click', openModal);
+  document.getElementById('cancelCreate').addEventListener('click', () => overlay.classList.remove('show'));
+
+  document.getElementById('confirmCreate').addEventListener('click', () => {
+    const nm = document.getElementById('qName').value || 'โครงการใหม่';
+    text.classList.remove('empty');
+    text.innerHTML = '<span class="job">SNV26-0013</span> &nbsp;'+nm;
+    document.getElementById('ownerRo').value = 'บริษัท ตัวอย่าง จำกัด (อัตโนมัติ)';
+    document.getElementById('selHint').innerHTML = 'สร้างโครงการใหม่ + ผูกใบสั่งขายสำเร็จ ✓';
+    overlay.classList.remove('show');
+  });
+
+  document.addEventListener('click', () => m2o.classList.remove('open'));
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('show'); });
+</script>
+</body>
+</html>

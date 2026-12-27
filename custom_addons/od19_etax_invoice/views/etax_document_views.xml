@@ -28,6 +28,7 @@
             <form string="e-Tax Document">
                 <header>
                     <field name="od19_etax_enabled" invisible="1"/>
+                    <field name="od19_issue_ready" invisible="1"/>
                     <button name="action_generate_xml" type="object"
                             string="Generate XML" class="btn-primary"
                             invisible="state in ('signed', 'cancelled') or not od19_etax_enabled"/>
@@ -58,6 +59,13 @@
                         <h1>
                             <field name="name" placeholder="e.g. INV/2026/00001"/>
                         </h1>
+                    </div>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="od19_issue_ready or state in ('signed', 'cancelled')">
+                        This document is not ready to issue. The issuing company
+                        and the customer must have a Tax ID (VAT) and the journal
+                        entry needs at least one billable line — click
+                        <b>Generate XML</b> to see exactly what is missing.
                     </div>
                     <group>
                         <group>

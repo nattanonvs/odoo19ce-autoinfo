@@ -107,8 +107,10 @@ class TestBillingScheduleInvoice(TransactionCase):
         order.action_confirm()
         order._compute_od19_billing_readiness_state()
         line = self._make_line(contract, order, "Installment 1", 1, 30.0)
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as cm:
             line.action_create_invoice()
+        self.assertIn("Go to", str(cm.exception))
+        self.assertIn("Billing Evidence", str(cm.exception))
         self.assertEqual(line.state, "draft")
 
     def test_installment_invoice_created_when_evidence_verified(self):

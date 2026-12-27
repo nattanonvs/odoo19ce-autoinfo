@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ===================== Layer 4 - Source-lineage audit =====================
+         Searches, actions and menus that let accounting surface documents whose
+         source lineage is missing (R2) and documents whose figures no longer add
+         up (R3 - over-billed). Every item lives under the "Source Lineage Audit"
+         menu so the follow-up work sits in one place. -->
+
+    <!-- Transfers (receipts / deliveries) with no source lineage -->
+    <record id="view_picking_search_od19_source" model="ir.ui.view">
+        <field name="name">stock.picking.search.od19.source</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='backorder']" position="after">
+                <separator/>
+                <filter name="od19_no_source"
+                        string="No Source Lineage"
+                        domain="[('od19_has_source', '=', False), ('state', '=', 'done'), ('picking_type_code', 'in', ('incoming', 'outgoing'))]"
+                        help="Receipts and deliveries that were never linked to a sale or purchase order."/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Invoices / bills with an empty source-document label -->
+    <record id="view_move_search_od19_source" model="ir.ui.view">
+        <field name="name">account.move.search.od19.source</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='late']" position="after">
+                <separator/>
+                <filter name="od19_no_origin"
+                        string="No Source Document"
+                        domain="[('invoice_origin', '=', False), ('move_type', 'in', ('out_invoice', 'in_invoice'))]"
+                        help="Invoices and bills that carry no source-document label - the accountant may still need to pull the source lines."/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Over-billed documents in the AR / AP billing summary -->
+    <record id="view_od19_ar_ap_billing_summary_search_od19" model="ir.ui.view">
+        <field name="name">od19.ar.ap.billing.summary.search.od19</field>
+        <field name="model">od19.ar.ap.billing.summary</field>
+        <field name="inherit_id" ref="od19_ar_ap_billing_summary.view_od19_ar_ap_billing_summary_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='filter_settled']" position="after">
+                <filter name="od19_over_billed"
+                        string="Over-billed"
+                        domain="[('od19_over_billed', '=', True)]"
+                        help="More was invoiced than the order is worth - the same line may have been billed twice."/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ===================== Actions ===================== -->
+
+    <record id="action_od19_move_no_source" model="ir.actions.act_window">
+        <field name="name">Invoices without Source Document</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('invoice_origin', '=', False), ('move_type', 'in', ('out_invoice', 'in_invoice'))]</field>
+        <field name="context">{'search_default_od19_no_origin': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Every invoice / bill carries a source document.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_od19_picking_no_source" model="ir.actions.act_window">
+        <field name="name">Transfers without Source Lineage</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('od19_has_source', '=', False), ('state', '=', 'done'), ('picking_type_code', 'in', ('incoming', 'outgoing'))]</field>
+        <field name="context">{'search_default_od19_no_source': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Every receipt / delivery is linked to its source document.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_od19_over_billed" model="ir.actions.act_window">
+        <field name="name">Over-billed Documents</field>
+        <field name="res_model">od19.ar.ap.billing.summary</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="domain">[('od19_over_billed', '=', True)]</field>
+        <field name="search_view_id" ref="od19_ar_ap_billing_summary.view_od19_ar_ap_billing_summary_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No document is billed above its order value.
+            </p>
+        </field>
+    </record>
+
+    <!-- ===================== Menus ===================== -->
+
+    <menuitem id="menu_od19_lineage_audit"
+              name="Source Lineage Audit"
+              parent="account.menu_finance_reports"
+              groups="account.group_account_user,account.group_account_manager"
+              sequence="9"/>
+
+    <menuitem id="menu_od19_move_no_source"
+              name="Invoices without Source"
+              parent="menu_od19_lineage_audit"
+              action="action_od19_move_no_source"
+              sequence="10"/>
+
+    <menuitem id="menu_od19_picking_no_source"
+              name="Transfers without Source"
+              parent="menu_od19_lineage_audit"
+              action="action_od19_picking_no_source"
+              sequence="20"/>
+
+    <menuitem id="menu_od19_over_billed"
+              name="Over-billed Documents"
+              parent="menu_od19_lineage_audit"
+              action="action_od19_over_billed"
+              sequence="30"/>
+
+</odoo>

@@ -42,6 +42,10 @@ class TestCreditAgingHold(CreditGateCommon):
                             "product_id": self.product.id,
                             "quantity": 1,
                             "price_unit": amount,
+                            # Clear any default tax so the residual amount used
+                            # by the rolling-limit assertions is deterministic
+                            # regardless of the localisation's default taxes.
+                            "tax_ids": [(6, 0, [])],
                         },
                     )
                 ],
@@ -98,10 +102,11 @@ class TestCreditAgingHold(CreditGateCommon):
         # is caused by the ageing hold and not by lack of credit.
         self.customer._compute_od19_credit_sale_allowed()
         self.assertTrue(self.customer.od19_credit_sale_allowed)
-        with self.assertRaisesRegex(UserError, "credit_hold"):
+        with self.assertRaisesRegex(UserError, "on credit hold") as cm:
             self.env["sale.order"].create(
                 self._quotation_vals(self.contact, self.term_30)
             )
+        self.assertIn("Go to", str(cm.exception))
 
     def test_hold_not_applied_when_credit_not_approved(self):
         # Not approved -> the customer is already blocked for credit sales;

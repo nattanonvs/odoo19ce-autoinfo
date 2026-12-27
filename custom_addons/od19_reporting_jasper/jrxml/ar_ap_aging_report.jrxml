@@ -168,7 +168,7 @@ order by am.name, am.date, am.invoice_date, am.invoice_date_due]]>
 		<![CDATA[SELECT
     p.id as partner_id,
     p.ref as partner_ref,
-    p.name,
+    p.name as name,
     sum(case when coalesce(am.invoice_date_due, am.date) > $P{p_As_Date}::date then agl.res_amount else 0.0 end) as sum_undue_amount,
     sum(case when coalesce(am.invoice_date_due, am.date) between $P{p_As_Date}::date - (1*$P{p_Days}) and $P{p_As_Date}::date then agl.res_amount else 0.0 end) as sum_overdue1,
     sum(case when coalesce(am.invoice_date_due, am.date) between $P{p_As_Date}::date - (2*$P{p_Days}) and $P{p_As_Date}::date - (1*$P{p_Days}+1) then agl.res_amount else 0.0 end) as sum_overdue2,
@@ -198,7 +198,7 @@ FROM
     and aa.account_type = case when '$P!{p_Type}' = 'ap' then 'liability_payable' else 'asset_receivable' end
     and (aml.account_id = any($P!{account_ids}) or $P!{account_ids} is null)
     and (aml.partner_id = any($P!{partner_ids}) or $P!{partner_ids} is null)
-	and (case when '$P!{p_Type}' = 'ap' then rp.supplier_rank > 0 else rp.customer_rank > 0 end)
+	and (case when '$P!{p_Type}' = 'ap' then rp.supplier else rp.customer end)
     and (
         (am.move_type = 'entry' and am.date <= $P{p_As_Date}::date)
         OR (am.move_type != 'entry' and am.invoice_date <= $P{p_As_Date}::date)

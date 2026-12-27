@@ -10,7 +10,7 @@ class PurchaseOrder(models.Model):
     _inherit = ["purchase.order", "od19.document.pull.mixin"]
 
     od19_pull_source_label = fields.Char(
-        string="Source Documents / เอกสารต้นทาง",
+        string="Source Documents",
         compute="_compute_od19_pull_source_label",
     )
 
@@ -35,8 +35,11 @@ class PurchaseOrder(models.Model):
         return [
             {
                 "model": "purchase.request",
-                "label": _("Purchase Request / ใบขอซื้อ"),
-                "domain": [("state", "in", ("approved", "in_progress"))],
+                "label": _("Purchase Request"),
+                "domain": [
+                    ("state", "in", ("approved", "in_progress")),
+                    ("line_ids.supplier_id", "=", self.partner_id.id),
+                ],
             },
         ]
 

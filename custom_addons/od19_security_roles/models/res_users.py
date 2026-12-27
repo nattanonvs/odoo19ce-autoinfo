@@ -42,8 +42,7 @@ class ResUsers(models.Model):
         string="Department",
         index=True,
         copy=False,
-        help="แผนกที่ใช้กำหนดขอบเขตการเข้าถึงข้อมูลของผู้ใช้นี้ "
-        "(mirror มาจากแผนกของพนักงานที่ผูกกับผู้ใช้)",
+        help="Department used to define this user's data access scope (mirrored from the department of the employee linked to the user)",
     )
     od19_department_code = fields.Char(
         string="Department Code",

@@ -153,6 +153,12 @@
         <field name="url">/odoo</field>
         <field name="custom">True</field>
     </record>
+    <record id="tour_od19_mis_reports" model="web_tour.tour">
+        <field name="name">od19_mis_reports_tour</field>
+        <field name="sequence">260</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
 
     <!-- HR Expense -->
     <record id="tour_od19_hr_expense" model="web_tour.tour">
@@ -648,6 +654,147 @@
     <record id="tour_od19_partner_thai_fields" model="web_tour.tour">
         <field name="name">od19_partner_thai_fields_tour</field>
         <field name="sequence">249</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+
+    <!--
+        Platform / settings add-ons (document sequencing, role catalogue,
+        Thai localization, offline drafts, timesheet billing, OCA sales
+        bridge, and the User Guide tours browser itself).
+    -->
+    <record id="tour_od19_user_guide" model="web_tour.tour">
+        <field name="name">od19_user_guide_tour</field>
+        <field name="sequence">250</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_partner_document_sequence" model="web_tour.tour">
+        <field name="name">od19_partner_document_sequence_tour</field>
+        <field name="sequence">251</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_project_document_sequence" model="web_tour.tour">
+        <field name="name">od19_project_document_sequence_tour</field>
+        <field name="sequence">252</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_purchase_document_sequence" model="web_tour.tour">
+        <field name="name">od19_purchase_document_sequence_tour</field>
+        <field name="sequence">253</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_quotation_document_sequence" model="web_tour.tour">
+        <field name="name">od19_quotation_document_sequence_tour</field>
+        <field name="sequence">254</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_role_catalog" model="web_tour.tour">
+        <field name="name">od19_role_catalog_tour</field>
+        <field name="sequence">255</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_thai_localization" model="web_tour.tour">
+        <field name="name">od19_thai_localization_tour</field>
+        <field name="sequence">256</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_offline_draft" model="web_tour.tour">
+        <field name="name">od19_offline_draft_tour</field>
+        <field name="sequence">257</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_timesheet_billing" model="web_tour.tour">
+        <field name="name">od19_timesheet_billing_tour</field>
+        <field name="sequence">258</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_sales_oca_bridge" model="web_tour.tour">
+        <field name="name">od19_sales_oca_bridge_tour</field>
+        <field name="sequence">259</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+
+    <!--
+        Accounting > Reporting coverage: MIS Builder, the OCA financial reports,
+        the native Management analysis views and the Jasper financial
+        statements. All live inside the Invoicing/Accounting app, so they are
+        reachable from the User Guide menu or /odoo?tour=<name>.
+    -->
+    <record id="tour_od19_mis_reports" model="web_tour.tour">
+        <field name="name">od19_mis_reports_tour</field>
+        <field name="sequence">260</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_accounting_oca_reports" model="web_tour.tour">
+        <field name="name">od19_accounting_oca_reports_tour</field>
+        <field name="sequence">261</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_accounting_native_reports" model="web_tour.tour">
+        <field name="name">od19_accounting_native_reports_tour</field>
+        <field name="sequence">262</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_accounting_jasper_finance" model="web_tour.tour">
+        <field name="name">od19_accounting_jasper_finance_tour</field>
+        <field name="sequence">263</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_accounting_jasper_docs" model="web_tour.tour">
+        <field name="name">od19_accounting_jasper_docs_tour</field>
+        <field name="sequence">264</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_accounting_jasper_asset" model="web_tour.tour">
+        <field name="name">od19_accounting_jasper_asset_tour</field>
+        <field name="sequence">265</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+
+    <!--
+        Remaining OD19 applications / sub-menus that had no guide yet:
+        the Document Hub application and two sub-menus living
+        inside other applications (ISO DAR under ISO Management, Recognition
+        under Employees). Sub-menu guides stay reachable from the User Guide
+        menu or /odoo?tour=<name>.
+    -->
+    <record id="tour_od19_document_hub" model="web_tour.tour">
+        <field name="name">od19_document_hub_tour</field>
+        <field name="sequence">266</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_iso_dar" model="web_tour.tour">
+        <field name="name">od19_iso_dar_tour</field>
+        <field name="sequence">267</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_recognition" model="web_tour.tour">
+        <field name="name">od19_recognition_tour</field>
+        <field name="sequence">268</field>
+        <field name="url">/odoo</field>
+        <field name="custom">True</field>
+    </record>
+    <record id="tour_od19_delivery_instruction" model="web_tour.tour">
+        <field name="name">od19_delivery_instruction_tour</field>
+        <field name="sequence">269</field>
         <field name="url">/odoo</field>
         <field name="custom">True</field>
     </record>

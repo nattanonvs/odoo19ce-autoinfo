@@ -1,3 +1,5 @@
+from datetime import date
+
 from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase, tagged
 
@@ -163,3 +165,106 @@ class TestTimesheetBilling(TransactionCase):
         invoices = self.env["account.move"].browse(action["domain"][0][2])
         self.assertEqual(len(invoices), 1)
         self.assertEqual(timesheet.timesheet_invoice_id, invoices)
+
+
+@tagged("post_install", "-at_install")
+class TestTimesheetBillingValidationGates(TransactionCase):
+    """Tests for the OD19 actionable validation gates (P5).
+
+    Every blocking error must answer What / Where / What-to-do, and the gates
+    must live on the server so they cannot be bypassed through RPC/import
+    (standard test case T12).
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.uom_hour = cls.env.ref("uom.product_uom_hour")
+        cls.income_account = cls.env["account.account"].create(
+            {
+                "name": "Service Income TSBG",
+                "code": "400998",
+                "account_type": "income",
+            }
+        )
+        cls.customer = cls.env["res.partner"].create(
+            {"name": "Customer TSBG", "is_company": True}
+        )
+        cls.product = cls.env["product.product"].create(
+            {
+                "name": "Service Timesheet TSBG",
+                "type": "service",
+                "invoice_policy": "delivery",
+                "service_type": "timesheet",
+                "service_tracking": "no",
+                "uom_id": cls.uom_hour.id,
+                "list_price": 100.0,
+                "taxes_id": False,
+                "property_account_income_id": cls.income_account.id,
+            }
+        )
+
+    def _make_order(self):
+        order = self.env["sale.order"].create({"partner_id": self.customer.id})
+        self.env["sale.order.line"].create(
+            {
+                "order_id": order.id,
+                "product_id": self.product.id,
+                "product_uom_qty": 10.0,
+            }
+        )
+        return order
+
+    def test_invoice_state_guard_is_actionable(self):
+        order = self._make_order()
+        with self.assertRaises(UserError) as ctx:
+            order.action_od19_create_invoice_from_timesheets()
+        message = str(ctx.exception)
+        self.assertIn("Confirm", message)
+        self.assertIn("draft", message)
+
+    def test_gate_specs_declared(self):
+        order = self._make_order()
+        specs = order._od19_gate_specs()
+        self.assertIn("bill", specs)
+        fields, section_map, fix_map = specs["bill"]
+        self.assertIn("order_line", fields)
+        self.assertIn("partner_invoice_id", fields)
+        self.assertEqual(set(section_map), set(fields))
+        self.assertEqual(set(fix_map), set(fields))
+
+    def test_gate_blocks_order_without_lines(self):
+        order = self.env["sale.order"].create({"partner_id": self.customer.id})
+        with self.assertRaises(UserError) as ctx:
+            order._od19_gate("bill", "invoice the timesheets")
+        self.assertIn("Order Lines", str(ctx.exception))
+
+    def test_wizard_gate_requires_order_selection(self):
+        wizard = self.env["od19.timesheet.invoice.wizard"].create({})
+        with self.assertRaises(UserError) as ctx:
+            wizard.action_create_invoices()
+        message = str(ctx.exception)
+        self.assertIn("Sales Orders", message)
+        self.assertIn("try again", message)
+
+    def test_wizard_date_range_rejected(self):
+        order = self._make_order()
+        order.action_confirm()
+        with self.assertRaises(UserError) as ctx:
+            self.env["od19.timesheet.invoice.wizard"].create(
+                {
+                    "sale_order_ids": [(6, 0, order.ids)],
+                    "date_start": date(2026, 1, 10),
+                    "date_end": date(2026, 1, 1),
+                }
+            )
+        self.assertIn("Start Date", str(ctx.exception))
+
+    def test_wizard_unconfirmed_order_message_is_actionable(self):
+        order = self._make_order()
+        wizard = self.env["od19.timesheet.invoice.wizard"].create(
+            {"sale_order_ids": [(6, 0, order.ids)]}
+        )
+        with self.assertRaises(UserError) as ctx:
+            wizard.action_create_invoices()
+        self.assertIn("Confirm", str(ctx.exception))

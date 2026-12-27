@@ -1,10 +1,14 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
+import logging
+
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
+
+_logger = logging.getLogger(__name__)
 
 
 class AccountMove(models.Model):
-    _inherit = "account.move"
+    _inherit = ["account.move", "od19.validation.mixin"]
 
     dncn = fields.Selection(
         [
@@ -52,7 +56,7 @@ class AccountMove(models.Model):
 
     @api.constrains("dncn", "reason_id")
     def _check_dncn_reason(self):
-        """Posted DN/CN/Remaster invoices must keep their reason.
+        """A posted DN/CN/Remaster must keep its reason.
 
         Draft documents may be saved without one so the user can complete the
         form; :meth:`action_post` blocks the posting until a reason is set.
@@ -60,8 +64,12 @@ class AccountMove(models.Model):
         for move in self:
             if move.state == "posted" and move.dncn and not move.reason_id:
                 raise ValidationError(_(
-                    "A reason is required for %s documents."
-                ) % move._get_dncn_label())
+                    "Cannot remove the reason from this %(label)s because it "
+                    "is already posted. Go to the invoice form header, set the "
+                    "Reason again \u2014 or reset the document to draft first "
+                    "\u2014 then try again.",
+                    label=move._get_dncn_label(),
+                ))
 
     def _get_dncn_label(self):
         self.ensure_one()
@@ -72,13 +80,75 @@ class AccountMove(models.Model):
         }
         return mapping.get(self.dncn, "")
 
+    # ------------------------------------------------------------------
+    # Validation (P5)
+    # ------------------------------------------------------------------
+    def _od19_state_label(self):
+        """Human label of the current state, for actionable error messages."""
+        self.ensure_one()
+        return dict(self._fields["state"].selection).get(self.state, self.state)
+
+    def _od19_gate_specs(self):
+        """Required data enforced before a DN/CN/Remaster document is posted.
+
+        A regular invoice/refund carries no ``dncn`` value, so the reason gate
+        only applies to documents created through the DN/CN flow.
+        """
+        if not self.dncn:
+            return {}
+        section = _("the invoice form header")
+        return {
+            "post": (
+                ["reason_id"],
+                {"reason_id": section},
+                {"reason_id": _(
+                    "select the Reason for this %s", self._get_dncn_label()
+                )},
+            )
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        specs = self._od19_gate_specs()
+        if stage not in specs:
+            return
+        fields_required, section_map, fix_map = specs[stage]
+        self._od19_require(
+            fields_required, action_label,
+            section_map=section_map, fix_map=fix_map,
+        )
+
+    def _od19_check_can_create_dncn(self, action_label):
+        """Server-side guard for the DN/CN/Remaster buttons.
+
+        The buttons are hidden in the view when the invoice is not posted or is
+        itself a DN/CN, but that is a UI hint only: an RPC/import caller could
+        still trigger the action, so the rule is enforced here as well.
+        """
+        self.ensure_one()
+        if self.dncn:
+            raise UserError(_(
+                "Cannot %(action)s because this document is already a "
+                "%(label)s. Open the parent invoice to create another note, "
+                "then try again.",
+                action=action_label, label=self._get_dncn_label(),
+            ))
+        if self.state != "posted":
+            raise UserError(_(
+                "Cannot %(action)s because the invoice is in the '%(state)s' "
+                "state. Only a posted invoice can produce a note, so post the "
+                "invoice first and then try again.",
+                action=action_label, state=self._od19_state_label(),
+            ))
+
     def action_post(self):
         """Validate DN/CN reason before posting and settle credit notes."""
         for move in self:
-            if move.dncn and not move.reason_id:
-                raise ValidationError(_(
-                    "Please select a reason before posting this %s."
-                ) % move._get_dncn_label())
+            label = move._get_dncn_label()
+            action = (
+                _("post this %s", label) if label else _("post this document")
+            )
+            move._od19_gate("post", action)
         res = super().action_post()
         credit_notes = self.filtered(lambda move: move.dncn == "cn")
         if credit_notes:
@@ -105,22 +175,50 @@ class AccountMove(models.Model):
         """
         self.ensure_one()
         parent = self.parent_id or self.reversed_entry_id
-        if (
-            not parent
-            or parent.state != "posted"
-            or self.state != "posted"
-            or parent.partner_id != self.partner_id
-        ):
+        if not parent:
+            _logger.info(
+                "Credit note %s cannot be reconciled: no parent document found.",
+                self.name or self.id,
+            )
+            return False
+        if parent.state != "posted" or self.state != "posted":
+            _logger.info(
+                "Credit note %s cannot be reconciled: parent %s (state=%s) or "
+                "credit note (state=%s) is not posted.",
+                self.name or self.id, parent.name or parent.id,
+                parent.state, self.state,
+            )
+            return False
+        if parent.partner_id != self.partner_id:
+            _logger.info(
+                "Credit note %s cannot be reconciled: partner %s differs from "
+                "parent %s partner %s.",
+                self.name or self.id, self.partner_id.display_name,
+                parent.name or parent.id, parent.partner_id.display_name,
+            )
             return False
         account = self._od19_get_dncn_open_account()
         if not account:
+            _logger.info(
+                "Credit note %s cannot be reconciled: no open receivable/"
+                "payable account resolved.",
+                self.name or self.id,
+            )
             return False
         lines = (parent.line_ids + self.line_ids).filtered_domain([
             ("account_id", "=", account.id),
             ("parent_state", "=", "posted"),
             ("reconciled", "=", False),
         ])
-        return self._od19_reconcile_move_lines(lines)
+        result = self._od19_reconcile_move_lines(lines)
+        if not result:
+            _logger.info(
+                "Credit note %s could not be matched against parent %s on "
+                "account %s (open lines: %s).",
+                self.name or self.id, parent.name or parent.id,
+                account.display_name, len(lines),
+            )
+        return result
 
     def _prepare_dncn_defaults(self, dncn_type):
         self.ensure_one()
@@ -141,6 +239,7 @@ class AccountMove(models.Model):
     def action_create_debit_note(self):
         """Create a Debit Note (ใบเพิ่มหนี้) from the current invoice."""
         self.ensure_one()
+        self._od19_check_can_create_dncn(_("create a Debit Note"))
         defaults = self._prepare_dncn_defaults("dn")
         defaults["move_type"] = self.move_type  # same type as parent
         defaults["journal_id"] = self.journal_id.id
@@ -171,40 +270,36 @@ class AccountMove(models.Model):
     def action_create_credit_note(self):
         """Create a Credit Note (ใบลดหนี้) - works for both customer and vendor."""
         self.ensure_one()
-        # Determine the correct refund move type based on the original
-        if self.move_type == "out_invoice":
-            refund_type = "out_refund"
-        elif self.move_type == "in_invoice":
-            refund_type = "in_refund"
-        elif self.move_type == "out_refund":
-            refund_type = "out_invoice"
-        elif self.move_type == "in_refund":
-            refund_type = "in_invoice"
-        else:
-            refund_type = self.move_type
-
-        ctx = dict(self.env.context)
-        ctx.update({
-            "default_move_type": refund_type,
-            "default_dncn": "cn",
-            "default_parent_id": self.id,
-            "default_partner_tax_name": self.partner_id.tax_name or self.partner_id.name,
-            "default_partner_branch_code": self.partner_id.branch_code,
-            "default_invoice_origin": self.name,
-            "default_reversed_entry_id": self.id,
+        self._od19_check_can_create_dncn(_("create a Credit Note"))
+        default_values = {
+            "journal_id": self.journal_id.id,
+            "date": fields.Date.context_today(self),
+            "invoice_date": fields.Date.context_today(self),
+            "ref": _("Reversal of: %s", self.name),
+            "invoice_origin": self.name,  # Source Document points to the original
+        }
+        new_move = self._reverse_moves([default_values], cancel=False)
+        new_move.write({
+            "dncn": "cn",
+            "parent_id": self.id,  # required for Jasper / stat button
+            "reason_id": self.reason_id.id if self.reason_id else False,
+            "remark": self.remark,
+            "partner_tax_name": self.partner_id.tax_name or self.partner_id.name,
+            "partner_branch_code": self.partner_id.branch_code,
         })
         return {
             "type": "ir.actions.act_window",
             "name": "Credit Note",
             "res_model": "account.move",
+            "res_id": new_move.id,
             "view_mode": "form",
             "target": "current",
-            "context": ctx,
         }
 
     def action_remaster_invoice(self):
         """Create a Remaster Invoice (ออกใบแจ้งหนี้ใหม่) - copy of original."""
         self.ensure_one()
+        self._od19_check_can_create_dncn(_("create a Remaster Invoice"))
         defaults = self._prepare_dncn_defaults("re")
         defaults["move_type"] = self.move_type
         defaults["journal_id"] = self.journal_id.id

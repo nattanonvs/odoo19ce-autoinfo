@@ -46,20 +46,20 @@ class StockPicking(models.Model):
     # ------------------------------------------------------------------
     # Delivery reasons (เหตุผลการส่ง)
     # ------------------------------------------------------------------
-    od19_reason_claim = fields.Boolean(string="สินค้าเคลม", copy=False)
-    od19_reason_return = fields.Boolean(string="สินค้าส่งคืน", copy=False)
-    od19_reason_damaged = fields.Boolean(string="สินค้าชำรุด", copy=False)
+    od19_reason_claim = fields.Boolean(string="Claimed Goods", copy=False)
+    od19_reason_return = fields.Boolean(string="Returned Goods", copy=False)
+    od19_reason_damaged = fields.Boolean(string="Damaged Goods", copy=False)
     od19_reason_under_warranty = fields.Boolean(
-        string="สินค้าอยู่ในประกัน", copy=False
+        string="Goods Under Warranty", copy=False
     )
     od19_reason_delivery = fields.Boolean(
-        string="ส่งมอบสินค้า", copy=False, default=True
+        string="Deliver Goods", copy=False, default=True
     )
     od19_reason_important_document = fields.Boolean(
-        string="เอกสารสำคัญ", copy=False
+        string="Key Document", copy=False
     )
     od19_delivery_reason_display = fields.Char(
-        string="เหตุผลการส่ง",
+        string="Submission Reason",
         compute="_compute_od19_delivery_reason_display",
         store=True,
         help="Concatenated delivery reasons shown on the delivery label.",
@@ -69,12 +69,12 @@ class StockPicking(models.Model):
     # Delivery contact (ผู้ติดต่อสำหรับจัดส่ง)
     # ------------------------------------------------------------------
     od19_contact_name = fields.Char(
-        string="ผู้ติดต่อ",
+        string="Contact",
         help="Contact person name for delivery.",
         copy=False,
     )
     od19_contact_phone = fields.Char(
-        string="เบอร์ติดต่อ",
+        string="Contact Number",
         help="Contact phone number for delivery.",
         copy=False,
     )

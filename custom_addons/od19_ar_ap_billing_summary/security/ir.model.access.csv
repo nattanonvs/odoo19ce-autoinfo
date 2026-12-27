@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_od19_ar_ap_billing_summary_user,access.od19.ar.ap.billing.summary.user,model_od19_ar_ap_billing_summary,account.group_account_user,1,0,0,0
+access_od19_ar_ap_billing_summary_wizard_user,access.od19.ar.ap.billing.summary.wizard.user,model_od19_ar_ap_billing_summary_wizard,account.group_account_user,1,1,1,1
+access_od19_ar_ap_billing_summary_wizard_line_user,access.od19.ar.ap.billing.summary.wizard.line.user,model_od19_ar_ap_billing_summary_wizard_line,account.group_account_user,1,1,1,1

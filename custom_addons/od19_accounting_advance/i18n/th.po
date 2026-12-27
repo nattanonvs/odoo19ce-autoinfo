@@ -1,0 +1,23 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* od19_accounting_advance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-21 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_accounting_advance
+#. odoo-python
+#: code:addons/od19_accounting_advance/models/:0
+msgid "Cannot post this advance because the VAT '%(tax)s' has no tax account. Go to Accounting › Configuration › Taxes, set an account on this VAT, then try again."
+msgstr "ไม่สามารถผ่านรายการเงินทดรองนี้ได้ เนื่องจากภาษีมูลค่าเพิ่ม '%(tax)s' ยังไม่ได้กำหนดบัญชีภาษี กรุณาไปที่ บัญชี › ตั้งค่า › ภาษี กำหนดบัญชีให้ภาษีมูลค่าเพิ่มนี้ แล้วลองอีกครั้ง"
+

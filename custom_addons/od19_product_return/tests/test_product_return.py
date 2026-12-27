@@ -105,6 +105,101 @@ class TestProductReturn(TransactionCase):
         self.assertEqual(ret.rejection_reason, "Out of warranty period")
 
     # ------------------------------------------------------------------
+    # OD19 validation gates -- actionable feedback
+    # ------------------------------------------------------------------
+    def test_confirm_when_not_draft_reports_current_state(self):
+        ret = self._create_return()
+        ret.action_confirm()
+        ret.action_approve()
+        with self.assertRaises(UserError) as ctx:
+            ret.action_confirm()
+        message = str(ctx.exception)
+        self.assertIn("Cannot confirm this product return", message)
+        self.assertIn("'approved'", message)
+
+    def test_confirm_requires_lot_for_tracked_product(self):
+        tracked = self.env["product.product"].create(
+            {
+                "name": "Serialized Return Product",
+                "type": "consu",
+                "is_storable": True,
+                "tracking": "serial",
+            }
+        )
+        ret = self._create_return(product_id=tracked.id)
+        with self.assertRaises(UserError) as ctx:
+            ret.action_confirm()
+        message = str(ctx.exception)
+        self.assertIn("Cannot confirm this product return", message)
+        self.assertIn("Serial/Lot", message)
+        self.assertIn("select the Serial/Lot being returned", message)
+        self.assertEqual(ret.state, "draft")
+
+    def test_confirm_gate_reports_missing_fields_actionably(self):
+        """The gate stays server-side and names the missing field.
+
+        ``new()`` builds an in-memory record that skips the database required
+        check, standing in for an RPC/import caller that never filled the form.
+        """
+        rec = self.Return.new(
+            {
+                "product_id": self.product.id,
+                "quantity": 1.0,
+                "reason": "defective",
+                "return_date": fields.Date.today(),
+            }
+        )
+        with self.assertRaises(UserError) as ctx:
+            rec._od19_gate("confirm", "confirm this product return")
+        message = str(ctx.exception)
+        self.assertIn("Cannot confirm this product return", message)
+        self.assertIn("Customer", message)
+
+    def test_confirm_gate_cannot_be_bypassed_server_side(self):
+        """Calling the action directly (as RPC would) still hits the gate."""
+        ret = self._create_return()
+        # Force a non-draft status the way a rogue caller might.
+        ret.write({"state": "approved"})
+        with self.assertRaises(UserError) as ctx:
+            ret.action_confirm()
+        self.assertIn("Cannot confirm this product return", str(ctx.exception))
+
+    def test_approve_when_not_confirmed_reports_current_state(self):
+        ret = self._create_return()
+        with self.assertRaises(UserError) as ctx:
+            ret.action_approve()
+        message = str(ctx.exception)
+        self.assertIn("Cannot approve this product return", message)
+        self.assertIn("'draft'", message)
+
+    def test_return_when_not_approved_reports_current_state(self):
+        ret = self._create_return()
+        with self.assertRaises(UserError) as ctx:
+            ret.action_return()
+        message = str(ctx.exception)
+        self.assertIn("Cannot receive this product return", message)
+        self.assertIn("'draft'", message)
+
+    def test_refund_when_invalid_state_reports_current_state(self):
+        ret = self._create_return()
+        with self.assertRaises(UserError) as ctx:
+            ret.action_refund()
+        message = str(ctx.exception)
+        self.assertIn("Cannot refund this product return", message)
+        self.assertIn("'draft'", message)
+
+    def test_reject_when_already_returned_reports_current_state(self):
+        ret = self._create_return()
+        ret.action_confirm()
+        ret.action_approve()
+        ret.action_return()
+        with self.assertRaises(UserError) as ctx:
+            ret.action_reject()
+        message = str(ctx.exception)
+        self.assertIn("Cannot reject this product return", message)
+        self.assertIn("'returned'", message)
+
+    # ------------------------------------------------------------------
     # action_return
     # ------------------------------------------------------------------
     def test_action_return_requires_approved_state(self):

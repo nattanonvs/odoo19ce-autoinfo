@@ -21,7 +21,13 @@ registry.category("web_tour.tours").add("od19_inventory_reporting_tour", {
 
         // --- Logistics Board ---
         {
-            trigger: navSection("Logistics Board"),
+            trigger: navSection("Dashboards"),
+            content: markup(_t("Open the <b>Dashboards</b> menu.")),
+            tooltipPosition: "bottom",
+            run: "click",
+        },
+        {
+            trigger: navItem("Logistics Board"),
             content: markup(_t("Open the <b>Logistics Board</b>, the warehouse control dashboard.")),
             tooltipPosition: "bottom",
             run: "click",

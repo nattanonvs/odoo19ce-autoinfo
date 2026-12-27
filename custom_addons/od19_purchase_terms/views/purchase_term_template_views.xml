@@ -29,7 +29,7 @@
                             <field name="active"/>
                         </group>
                     </group>
-                    <group string="Content / เนื้อหาเงื่อนไข">
+                    <group string="Content">
                         <field name="content" nolabel="1" placeholder="Enter the terms text that will appear on the purchase order..."/>
                     </group>
                 </sheet>

@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 5 · จัดซื้อ–รับของ–จ่ายผู้ขาย — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 5 · จัดซื้อ–รับของ–จ่ายผู้ขาย<br>Purchase to Pay — ทีละหน้าจอ</h1>
+    <h2>ใบขอซื้อ → อนุมัติ → ใบสั่งซื้อ (RFQ) → ส่วนลดการค้า → ด่านอนุมัติจัดซื้อ → Revision → รับของ → สร้างใบวางบิลผู้ขาย → พิมพ์ Jasper</h2>
+    <p class="lede">
+      ภาคนี้จำลองหน้าจอการจัดซื้อครบวงจร (Purchase-to-Pay) พร้อมหมายเลขชี้จุดที่ต้องกด
+      อ้างอิงฟอร์ม เมนู ปุ่ม และฟิลด์ของโมดูล <code>od19_purchase_procurement_core</code> ·
+      <code>od19_purchase_request_extend</code> · <code>od19_purchase_wizards</code> ·
+      <code>od19_purchase_revision</code> · <code>od19_purchase_terms</code> ·
+      <code>od19_purchase_document_sequence</code> · <code>od19_purchase_jasper</code>
+      ที่ติดตั้งในระบบจริง หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 5 · จัดซื้อ</strong></div>
+      <div><span>จำนวนขั้น</span><strong>11 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิงของแต่ละหน้าจอ
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวมของงานจัดซื้อ</h3>
+    <div class="strip">
+      <span class="s">1 เข้าแอปจัดซื้อ</span><span class="a">›</span>
+      <span class="s">2 ใบขอซื้อ</span><span class="a">›</span>
+      <span class="s">3 ส่งขออนุมัติ</span><span class="a">›</span>
+      <span class="s">4 อนุมัติ + สร้าง RFQ</span><span class="a">›</span>
+      <span class="s">5 ปรับแต่งใบสั่งซื้อ</span><span class="a">›</span>
+      <span class="s">6 ส่วนลดการค้า</span><span class="a">›</span>
+      <span class="s">7 ด่านอนุมัติ + ยืนยัน</span><span class="a">›</span>
+      <span class="s">8 Revision</span><span class="a">›</span>
+      <span class="s">9 รับของ</span><span class="a">›</span>
+      <span class="s">10 สร้างใบวางบิล</span><span class="a">›</span>
+      <span class="s">11 พิมพ์ Jasper</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>เข้าแอปจัดซื้อ แล้วดูภาพรวมงานจัดซื้อ</h3>
+          <div class="path">เส้นทาง: <b>ตัวสลับแอป</b> › จัดซื้อ (Purchase) › <b>คำสั่งซื้อ (Orders)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> จัดซื้อ</div>
+              <div class="mi active">คำสั่งซื้อ</div>
+              <div class="mi">ใบขอซื้อ</div>
+              <div class="mi">ผลิตภัณฑ์</div>
+              <div class="mi">การรายงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>จัดซื้อ</span><span>›</span><span class="cur">คำสั่งซื้อ</span>
+              <span class="sp"></span><span class="ctl">⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">คำสั่งซื้อ (Purchase Orders)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;สร้าง</span></div></div>
+              <div class="row three">
+                <div class="grp" style="margin:0"><div class="gt">ใบขออนุมัติ</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">5</div><div class="small muted">รออนุมัติจัดซื้อ</div></div>
+                <div class="grp" style="margin:0"><div class="gt">คำสั่งซื้อที่ยืนยันแล้ว</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">23</div><div class="small muted">รอรับของ</div></div>
+                <div class="grp" style="margin:0"><div class="gt">รอวางบิล</div><div style="font-size:24px;font-weight:700;color:var(--maroon)">7</div><div class="small muted">รอวางบิลผู้ขาย</div></div>
+              </div>
+              <div class="grp"><div class="gt">เมนูหลัก</div>
+                <div class="small"><b>คำสั่งซื้อ (Orders)</b> › ใบเสนอราคา (RFQ) · คำสั่งซื้อ · ใบขอซื้อ (Purchase Requests) · ข้อตกลงการซื้อ (Purchase Agreements) · <b>การตั้งค่า (Configuration) › เทมเพลตเงื่อนไขการซื้อ</b></div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ใบสั่งซื้อที่สร้างจากใบขอซื้อจะมีป้าย <b>โหมดนำเข้า: ใบขอซื้อ (Requisition)</b> — สร้างตรงจะมีป้าย “สร้างตรง (Direct)” (ดูขั้นที่ 5)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>คลิกตัวสลับแอป แล้วเลือก <b>จัดซื้อ (Purchase)</b></li>
+            <li>ตรวจงาน 3 กลุ่ม: <b>คำสั่งซื้อ</b>, <b>ใบขอซื้อ</b>, และ <b>ข้อตกลงการซื้อ</b></li>
+            <li>กด <b>สร้าง (New)</b> เพื่อเปิดใบสั่งซื้อใหม่ หรือไปที่เมนู ใบขอซื้อ</li>
+          </ol>
+          <div class="tip">ใบสั่งซื้อที่ยังไม่ยืนยันมีสถานะเป็น <b>ใบเสนอราคา (RFQ)</b> — ยืนยันเมื่อใดจึงเป็น “คำสั่งซื้อ”</div>
+          <div class="edge"><b>กรณีปลีกย่อย &amp; ข้อยกเว้น</b> ใบสั่งซื้อที่ถูก “ยึดล็อก (Locked)” หลังยืนยัน จะแก้ไขไม่ได้ — ต้องผ่านกระบวนการทบทวนจัดซื้อหรือออกเวอร์ชันแก้ไข (ดูขั้นที่ 8)</div>
+          <div class="mod">โมดูล: <code>purchase</code> (มาตรฐาน) + <code>od19_purchase_procurement_core</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>สร้างใบขอซื้อ (Purchase Request)</h3>
+          <div class="path">เส้นทาง: จัดซื้อ › <b>ใบขอซื้อ › สร้าง</b> › กรอก “ข้อมูลไทย (OD19)” › เพิ่มบรรทัดสินค้า › <b>บันทึก</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> จัดซื้อ</div>
+              <div class="mi active">ใบขอซื้อ</div><div class="mi">คำสั่งซื้อ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ใบขอซื้อ</span><span>›</span><span class="cur">ใหม่ (New)</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t">ใบขอซื้อ <span class="badge gray">มาตรฐาน + ปรับแต่ง</span></div>
+                <div class="btns"><span class="btn pri">บันทึก</span><span class="btn ghost">ยกเลิก</span></div>
+              </div>
+              <div class="statbar"><span class="st on">ฉบับร่าง (Draft)</span></div>
+              <div class="grp"><div class="gt">ข้อมูลไทย (OD19)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ความสำคัญ <span class="req">*</span></div><div class="vv sel">ด่วน / Urgent <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> หน่วยงานผู้ขอ</div><div class="vv">BA <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ปีงบประมาณ</div><div class="vv">2569 <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ปัญหาต้นทาง</div><div class="vv empty">— ไม่ระบุ —</div></div>
+                </div>
+                <div class="row" style="margin-top:8px">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> เหตุผลในการขอซื้อ <span class="req">*</span></div><div class="vv">เร่งซื้อเพิ่มเพื่อรองรับ طرحงวดเดือนนี้ <span class="mk">4</span></div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>สินค้า</th><th>จำนวน</th><th>หน่วย</th><th>ราคา/หน่วย</th><th>ส่วนลด %</th></tr></thead>
+                <tbody>
+                  <tr><td>ท่อ PVC 2 นิ้ว</td><td class="num">120</td><td>เส้น</td><td class="num">85.00</td><td class="num">5</td></tr>
+                  <tr><td>ข้อต่อ PVC 2 นิ้ว</td><td class="num">200</td><td>ชิ้น</td><td class="num">12.00</td><td class="num">0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ความสำคัญ</b>: ปกติ / ด่วน / ด่วนพิเศษ</li>
+            <li>ระบบเติม <b>หน่วยงานผู้ขอ</b> จากแผนกของพนักงานผู้ขอให้อัตโนมัติ (แก้ได้)</li>
+            <li>กรอก <b>ปีงบประมาณ</b> (ค่าเริ่มต้นเป็น พ.ศ. อัตโนมัติ)</li>
+            <li>กรอก <b>เหตุผลในการขอซื้อ</b> — บังคับเมื่อเลือก ด่วน/ด่วนพิเศษ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ถ้าเลือก <b>ด่วน (Urgent)</b> หรือ <b>ด่วนพิเศษ (Emergency)</b> ต้องระบุ “เหตุผลในการขอซื้อ” มิฉะนั้นระบบไม่ให้ส่งอนุมัติ</div>
+          <div class="tip">ในบรรทัดมีช่อง “เหตุผลรายบรรทัด (Justification)” และ “สินทรัพย์ที่เกี่ยวข้อง (Related Asset)” ให้เปิดจากตัวเลือกคอลัมน์</div>
+          <div class="mod">โมดูล: <code>od19_purchase_request_extend</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>ส่งใบขอซื้อเพื่อขออนุมัติ (Submit)</h3>
+          <div class="path">เส้นทาง: เปิดใบขอซื้อ › กด <b>ส่งขออนุมัติ (To Approve)</b> › ระบบแจ้งเตือนผู้อนุมัติ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> จัดซื้อ</div>
+              <div class="mi active">ใบขอซื้อ</div><div class="mi">คำสั่งซื้อ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ใบขอซื้อ</span><span>›</span><span class="cur">PRB256912-0012</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">PRB256912-0012</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;ส่งขออนุมัติ</span><span class="btn ghost">ยกเลิก</span></div>
+              </div>
+              <div class="statbar"><span class="st">ฉบับร่าง</span><span class="a">›</span><span class="st on">รออนุมัติ</span></div>
+              <div class="grp"><div class="gt">สรุปคำขอ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ผู้ขอ</div><div class="vv">สมชาย (BA) <span class="mk">2</span></div></div>
+                  <div class="fld"><div class="lb">หน่วยงาน</div><div class="vv">BA</div></div>
+                  <div class="fld"><div class="lb">ความสำคัญ</div><div class="vv"><span class="badge warn">ด่วน</span></div></div>
+                  <div class="fld"><div class="lb">ประมาณการราคา</div><div class="vv">฿ 12,600.00</div></div>
+                  <div class="fld"><div class="lb">ผู้อนุมัติที่กำหนด</div><div class="vv">คุณมาลี (ผู้จัดการจัดซื้อ) <span class="mk">3</span></div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>🔔</span><span>ระบบส่งแจ้งเตือนหลายช่องทางถึงผู้อนุมัติ และจะแจ้งผล (อนุมัติ/ไม่อนุมัติ) กลับถึงผู้ขอ</span></div>
+              <div class="alert warn"><span>⚠️</span><span>ป้ายเลขที่ใช้รูปแบบตาม <b>หน่วยงาน + ปี/เดือน</b> เช่น <b>PRB256912-0012</b> (PRB = แผนก BA)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กด <b>ส่งขออนุมัติ (To Approve)</b> เมื่อคำขอครบถ้วน</li>
+            <li>ตรวจว่ามี <b>ผู้ขอ</b> และ <b>หน่วยงานผู้ขอ</b> ครบ (ด่านตรวจก่อนส่ง)</li>
+            <li>รอผลจากผู้อนุมัติ — ระบบแจ้งเตือนอัตโนมัติ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ก่อนส่ง ระบบตรวจ <b>ผู้ขอ</b> และ <b>หน่วยงานผู้ขอ</b> — ขาดอย่างใดอย่างหนึ่งจะส่งไม่ได้ (ตรวจฝั่งเซิร์ฟเวอร์ ไม่สามารถข้ามผ่าน RPC/นำเข้าได้)</div>
+          <div class="tip">ใบขอซื้อที่ไม่อนุมัติจะมีสถานะ “ถูกปฏิเสธ (Rejected)” และแจ้งกลับผู้ขออัตโนมัติ</div>
+          <div class="mod">โมดูล: <code>od19_purchase_request_extend</code> + <code>od19_notification_multi_channel</code> + <code>od19_validation</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>อนุมัติใบขอซื้อ แล้วสร้างใบสั่งซื้อ (RFQ)</h3>
+          <div class="path">เส้นทาง: ใบขอซื้อ › <b>อนุมัติ (Approve)</b> › <b>สร้างคำสั่งซื้อ (Create RFQ)</b> › เปิดใบ RFQ</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> จัดซื้อ</div>
+              <div class="mi active">ใบขอซื้อ</div><div class="mi">คำสั่งซื้อ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ใบขอซื้อ</span><span>›</span><span class="cur">PRB256912-0012</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">PRB256912-0012</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;อนุมัติ</span><span class="btn ghost"><span class="mk">2</span>&nbsp;สร้างคำสั่งซื้อ</span><span class="btn ghost">ปฏิเสธ</span></div>
+              </div>
+              <div class="statbar"><span class="st">รออนุมัติ</span><span class="a">›</span><span class="st on done">อนุมัติแล้ว</span></div>
+              <div class="grp"><div class="gt">รายการที่อนุมัติ</div>
+                <table class="lines">
+                  <thead><tr><th>สินค้า</th><th>จำนวน</th><th>ราคา/หน่วย</th><th>ส่วนลด %</th></tr></thead>
+                  <tbody>
+                    <tr><td>ท่อ PVC 2 นิ้ว</td><td class="num">120</td><td class="num">85.00</td><td class="num">5</td></tr>
+                    <tr><td>ข้อต่อ PVC 2 นิ้ว</td><td class="num">200</td><td class="num">12.00</td><td class="num">0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="alert ok"><span>✅</span><span>อนุมัติโดย <b>คุณมาลี (ผู้จัดการจัดซื้อ)</b> · ผู้อนุมัติต้องอยู่ในกลุ่ม <b>ผู้จัดการจัดซื้อ (purchase.group_purchase_manager)</b></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ผู้อนุมัติกด <b>อนุมัติ (Approve)</b></li>
+            <li>กด <b>สร้างคำสั่งซื้อ (Create RFQ)</b> เพื่อดึงรายการไปเป็นใบเสนอราคา</li>
+            <li>เปิดใบ RFQ ที่สร้าง แล้วเลือกผู้ขายปลายทาง</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ผู้อนุมัติต้องมีสิทธิ์ <b>ผู้จัดการจัดซื้อ</b> เท่านั้นจึงกดอนุมัติได้</div>
+          <div class="tip">ราคา/ส่วนลด/ภาษีจากใบขอซื้อจะถูกส่งต่อไปยังบรรทัดใบสั่งซื้ออัตโนมัติ</div>
+          <div class="mod">โมดูล: <code>od19_purchase_procurement_core</code> + <code>od19_purchase_wizards</code> (ราคาบรรทัด PR)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>ปรับแต่งใบสั่งซื้อ — โหมดนำเข้า วัตถุประสงค์ และโครงการ</h3>
+          <div class="path">เส้นทาง: ใบสั่งซื้อ (RFQ) › ตรวจ <b>โหมดนำเข้า (Entry Mode)</b> › ตั้ง <b>วัตถุประสงค์จัดซื้อ</b> รายบรรทัด › ระบุ <b>โครงการ / ปีงบอ้างอิง</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> จัดซื้อ</div>
+              <div class="mi active">คำสั่งซื้อ</div><div class="mi">ใบขอซื้อ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คำสั่งซื้อ</span><span>›</span><span class="cur">RFQ PB256912-0007</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">PB256912-0007</span> <span class="badge warn">ใบเสนอราคา (RFQ)</span></div>
+                <div class="btns"><span class="btn ghost">พิมพ์</span><span class="btn pri">ยืนยันคำสั่งซื้อ</span></div>
+              </div>
+              <div class="grp"><div class="gt">ข้อมูลใบสั่งซื้อ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ผู้ขาย (Vendor)</div><div class="vv">บริษัท วัสดุก่อสร้างไทย จำกัด</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> โหมดนำเข้า (Entry Mode)</div><div class="vv">ใบขอซื้อ (Requisition) <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ค่าจัดส่ง/ที่อยู่ส่งของ</div><div class="vv sel">ที่อยู่ผู้ขาย</div></div>
+                </div>
+                <div class="row three" style="margin-top:8px">
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> สถานะอนุมัติจัดซื้อ</div><div class="vv">ฉบับร่าง (Draft) <span class="mk">5</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> ระดับที่ต้องอนุมัติ</div><div class="vv">ผู้จัดการ (Manager) <span class="mk">5</span></div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จำนวนแจ้งเตือนงบประมาณ</div><div class="vv">1 <span class="mk">4</span></div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>สินค้า</th><th>จำนวน</th><th>วัตถุประสงค์</th><th>โครงการ</th><th>ปีงบอ้างอิง</th></tr></thead>
+                <tbody>
+                  <tr><td>ท่อ PVC 2 นิ้ว <span class="badge gray">สินค้า</span></td><td class="num">120</td><td><span class="mk">2</span> โครงการ</td><td>PRJ-ไฟฟ้าเฟสA</td><td>BG-2569-A</td></tr>
+                  <tr><td>ค่าแรงติดตั้ง <span class="badge gray">บริการ</span></td><td class="num">1</td><td>โครงการ</td><td>PRJ-ไฟฟ้าเฟสA</td><td>BG-2569-A</td></tr>
+                </tbody>
+              </table>
+              <div class="alert warn" style="margin-top:8px"><span>⚠️</span><span>บรรทัดที่ตั้งวัตถุประสงค์ = <b>โครงการ</b> แต่ยังไม่ระบุปีงบอ้างอิง → ระบบขึ้น <b>คำเตือนงบประมาณ</b> ที่หัวเอกสาร</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตรวจ <b>โหมดนำเข้า (Entry Mode)</b> — มาจากใบขอซื้อ ระบบจะติดป้ายอัตโนมัติ</li>
+            <li>ตั้ง <b>วัตถุประสงค์จัดซื้อ (Procurement Purpose)</b> รายบรรทัด: ใช้ภายใน / โครงการ</li>
+            <li>เลือก <b>โครงการ (Project)</b> เมื่อตั้งเป็น “โครงการ” (บังคับ)</li>
+            <li>กรอก <b>ปีงบอ้างอิง (Budget Reference)</b> เพื่อเลี่ยงคำเตือนงบประมาณ</li>
+            <li>ตรวจ <b>สถานะอนุมัติจัดซื้อ</b> และ <b>ระดับที่ต้องอนุมัติ</b> (คำนวณจากยอดรวม)</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ถ้าบรรทัดตั้งวัตถุประสงค์ = <b>โครงการ</b> ต้องเลือก <b>โครงการ</b> ทุกบรรทัด มิฉะนั้นระบบไม่ให้บันทึก</div>
+          <div class="tip">ระดับอนุมัติคำนวณจาก <b>ยอดรวมใบสั่งซื้อ</b> เทียบ “เพดานอนุมัติผู้อำนวยการจัดซื้อ” (ค่าเริ่มต้น ฿100,000)</div>
+          <div class="mod">โมดูล: <code>od19_purchase_procurement_core</code> (+ <code>res.company.od19_po_director_approval_threshold</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>ใช้ตัวช่วยส่วนลดการค้า (Trade Discount)</h3>
+          <div class="path">เส้นทาง: ใบสั่งซื้อ (ฉบับร่าง) › ปุ่ม <b>ส่วนลดการค้า (Trade Discount)</b> › เลือกแบบ % หรือจำนวนเงิน › <b>ใช้ส่วนลด</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> จัดซื้อ</div>
+              <div class="mi active">คำสั่งซื้อ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คำสั่งซื้อ</span><span>›</span><span class="cur">ส่วนลดการค้า</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ตัวช่วยส่วนลดการค้า (Trade Discount)</div></div>
+              <div class="grp"><div class="gt">ตั้งค่าส่วนลด</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">ประเภทส่วนลด <span class="req">*</span></div><div class="vv sel">เปอร์เซ็นต์ (Percent) <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb">มูลค่าส่วนลด <span class="req">*</span></div><div class="vv">5.00 <span class="mk">2</span></div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>แบบ <b>เปอร์เซ็นต์</b> คิดทบกับส่วนลดเดิมของแต่ละบรรทัด · แบบ <b>จำนวนเงิน</b> กระจายตามสัดส่วนยอดแต่ละบรรทัด</span></div>
+              <table class="lines">
+                <thead><tr><th>สินค้า</th><th>ส่วนลดเดิม</th><th>ส่วนลดใหม่</th></tr></thead>
+                <tbody>
+                  <tr><td>ท่อ PVC 2 นิ้ว</td><td class="num">5%</td><td class="num">9.75%</td></tr>
+                  <tr><td>ข้อต่อ PVC 2 นิ้ว</td><td class="num">0%</td><td class="num">5%</td></tr>
+                </tbody>
+              </table>
+              <div class="btns" style="margin-top:10px"><span class="btn pri"><span class="mk">3</span>&nbsp;ใช้ส่วนลด</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>ประเภทส่วนลด</b> (เปอร์เซ็นต์ / จำนวนเงิน)</li>
+            <li>กรอก <b>มูลค่าส่วนลด</b></li>
+            <li>กด <b>ใช้ส่วนลด</b> — ระบบปรับส่วนลดทุกบรรทัดพร้อมกัน</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ตัวช่วยนี้ใช้ได้เฉพาะใบสั่งซื้อสถานะ <b>ฉบับร่าง (Draft)</b> เท่านั้น — ถ้ายืนยันแล้วระบบจะไม่ให้ใช้</div>
+          <div class="tip">แบบเปอร์เซ็นต์ต้องอยู่ระหว่าง 0–100 · แบบจำนวนเงินต้องมากกว่า 0 และมียอดรวมมากกว่า 0</div>
+          <div class="mod">โมดูล: <code>od19_purchase_wizards</code> (<code>od19.purchase.trade.discount</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>ผ่านด่านอนุมัติจัดซื้อ แล้วยืนยันใบสั่งซื้อ</h3>
+          <div class="path">เส้นทาง: ใบสั่งซื้อ › <b>ส่งอนุมัติ (Submit)</b> › <b>อนุมัติ (Approve)</b> › <b>ยืนยันคำสั่งซื้อ (Confirm Order)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> จัดซื้อ</div>
+              <div class="mi active">คำสั่งซื้อ</div><div class="mi">ใบขอซื้อ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คำสั่งซื้อ</span><span>›</span><span class="cur">PB256912-0007</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">PB256912-0007</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">1</span>&nbsp;ส่งอนุมัติ</span><span class="btn pri"><span class="mk">2</span>&nbsp;อนุมัติ</span><span class="btn"><span class="mk">3</span>&nbsp;ยืนยันคำสั่งซื้อ</span></div>
+              </div>
+              <div class="statbar"><span class="st">ฉบับร่าง</span><span class="a">›</span><span class="st on">ส่งอนุมัติแล้ว</span><span class="a">›</span><span class="st done">อนุมัติแล้ว</span></div>
+              <div class="grp"><div class="gt">ด่านอนุมัติจัดซื้อ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ยอดรวมใบสั่งซื้อ</div><div class="vv">฿ 12,600.00</div></div>
+                  <div class="fld"><div class="lb">ระดับที่ต้องอนุมัติ</div><div class="vv">ผู้จัดการ (Manager) <span class="mk">4</span></div></div>
+                  <div class="fld"><div class="lb">เพดานผู้อำนวยการ</div><div class="vv">฿ 100,000.00</div></div>
+                </div>
+              </div>
+              <div class="alert bad"><span>🔒</span><span><b>ยืนยันคำสั่งซื้อจะโผล่เฉพาะเมื่ออนุมัติจัดซื้อแล้ว</b> — กดก่อนอนุมัติจะถูกบล็อก (ตรวจฝั่งเซิร์ฟเวอร์)</span></div>
+              <div class="alert info"><span>ℹ️</span><span>ถ้ายอด ≥ เพดาน ผู้อนุมัติต้องเป็น <b>ผู้อำนวยการจัดซื้อ</b> — ผู้จัดการกดอนุมัติจะไม่ผ่าน</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กด <b>ส่งอนุมัติ (Submit)</b> — สถานะอนุมัติเป็น “ส่งแล้ว”</li>
+            <li>ผู้อนุมัติกด <b>อนุมัติ (Approve)</b></li>
+            <li>กด <b>ยืนยันคำสั่งซื้อ (Confirm Order)</b> — ใบจึงเป็นคำสั่งซื้อจริง</li>
+            <li>ตรวจ <b>ระดับที่ต้องอนุมัติ</b> ตามยอดรวมกับเพดานผู้อำนวยการ</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ทุกใบสั่งซื้อต้อง <b>อนุมัติจัดซื้อก่อนยืนยัน</b> — และอนุมัติได้เฉพาะ “ส่งอนุมัติแล้ว” เท่านั้น</div>
+          <div class="tip">ถ้าแก้ไขฟิลด์สำคัญ (ผู้ขาย/วัน/รายการ/ภาษี ฯลฯ) หลังอนุมัติ ระบบจะ <b>รีเซ็ตสถานะอนุมัติกลับเป็นฉบับร่าง</b> อัตโนมัติ</div>
+          <div class="mod">โมดูล: <code>od19_purchase_procurement_core</code> (กลุ่ม <code>group_purchase_director</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>ออกเวอร์ชันแก้ไขใบสั่งซื้อ (Revision /R00)</h3>
+          <div class="path">เส้นทาง: เปิดใบสั่งซื้อ (ยืนยันแล้ว) › ปุ่ม <b>สร้างเวอร์ชันแก้ไข (Create Revision)</b> › ระบบเปิดใบใหม่ <b>/R00</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> จัดซื้อ</div>
+              <div class="mi active">คำสั่งซื้อ</div><div class="mi">ใบขอซื้อ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คำสั่งซื้อ</span><span>›</span><span class="cur">PB256912-0007/R00</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">PB256912-0007/R00</span> <span class="badge info">แก้ไข (Revision)</span></div>
+                <div class="btns"><span class="btn ghost"><span class="mk">3</span>&nbsp;ดูเวอร์ชันทั้งหมด</span></div>
+              </div>
+              <div class="grp"><div class="gt">สายเวอร์ชัน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">อ้างอิงจาก (Revised From)</div><div class="vv">PB256912-0007 <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb">เลขแก้ไข (Revision No.)</div><div class="vv">0</div></div>
+                  <div class="fld"><div class="lb">สถานะเวอร์ชัน</div><div class="vv">ปัจจุบัน (Current) <span class="mk">2</span></div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ใบเดิมจะถูกตั้งเป็น <b>ถูกแทนที่ (Superseded)</b> และ <b>ล็อกแก้ไขไม่ได้อีก</b> — ต้องใช้เวอร์ชันล่าสุด</span></div>
+              <div class="alert info"><span>ℹ️</span><span>สร้างเวอร์ชันแก้ไขได้เฉพาะ <b>ผู้อำนวยการจัดซื้อ</b> และเฉพาะใบที่ <b>ยืนยันแล้ว</b></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดใบสั่งซื้อที่ยืนยันแล้ว แล้วกด <b>สร้างเวอร์ชันแก้ไข</b></li>
+            <li>ระบบสร้างใบใหม่ <b>/R00</b> และผูกกับใบเดิม</li>
+            <li>แก้ไขเนื้อหาในเวอร์ชันใหม่ — ใบเดิมจะถูกล็อก</li>
+            <li>กด <b>ดูเวอร์ชันทั้งหมด</b> เพื่อดูสายเอกสารทั้งชุด</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ต้องเป็นสมาชิกกลุ่ม <b>ผู้อำนวยการจัดซื้อ</b> เท่านั้น · ใบที่ “ถูกแทนที่” แก้ไข/เขียนทับไม่ได้</div>
+          <div class="tip">เลขเวอร์ชันเดินเป็น /R00, /R01, … ต่อจากฐานชื่อเดิมเสมอ (ISO document control)</div>
+          <div class="mod">โมดูล: <code>od19_purchase_revision</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>รับของตามใบสั่งซื้อ (ตรวจรับ + รับไม่ครบ)</h3>
+          <div class="path">เส้นทาง: จัดซื้อ › ใบสั่งซื้อ › ปุ่ม <b>การรับสินค้า (Receipts)</b> › เปิดใบรับ › กรอกจำนวน › <b>ตรวจสอบ (Validate)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🏭</span> คลังสินค้า</div>
+              <div class="mi active">ปฏิบัติการ</div><div class="mi">ผลิตภัณฑ์</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>ปฏิบัติการ</span><span>›</span><span>การรับสินค้า</span><span>›</span><span class="cur">WH/IN/00051</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h">
+                <div class="t"><span class="nm">WH/IN/00051</span> <span class="badge gray">จากใบสั่งซื้อ PB256912-0007</span></div>
+                <div class="btns"><span class="btn pri"><span class="mk">3</span>&nbsp;ตรวจสอบ (Validate)</span></div>
+              </div>
+              <div class="grp"><div class="gt">ข้อมูลการรับ</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ผู้ขาย (From)</div><div class="vv">บริษัท วัสดุก่อสร้างไทย จำกัด</div></div>
+                  <div class="fld"><div class="lb">ปลายทาง</div><div class="vv sel">WH/Stock</div></div>
+                  <div class="fld"><div class="lb">เอกสารอ้างอิง</div><div class="vv">PB256912-0007</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>สินค้า</th><th>สั่งซื้อ</th><th>รับแล้ว</th><th>รับครั้งนี้</th></tr></thead>
+                <tbody>
+                  <tr><td>ท่อ PVC 2 นิ้ว</td><td class="num">120</td><td class="num">0</td><td class="num">100 <span class="mk">1</span></td></tr>
+                  <tr><td>ข้อต่อ PVC 2 นิ้ว</td><td class="num">200</td><td class="num">0</td><td class="num">200</td></tr>
+                </tbody>
+              </table>
+              <div class="alert warn" style="margin-top:8px"><span>⚠️</span><span>รับ “ท่อ PVC” ไม่ครบ → ระบบจะสร้าง <b>ใบรับค้าง (Backorder)</b> สำหรับ 20 หน่วยที่เหลือ</span></div>
+              <div class="alert info"><span>ℹ️</span><span>รายการที่เป็น <b>บริการ</b> ต้องมี <b>การตรวจรับงานบริการ (Service Acceptance)</b> ก่อนปิด</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กดปุ่ม <b>การรับสินค้า</b> จากใบสั่งซื้อเพื่อเปิดใบรับ</li>
+            <li>กรอก <b>รับครั้งนี้ (Quantity)</b> ให้ตรงของจริง</li>
+            <li>กด <b>ตรวจสอบ (Validate)</b></li>
+            <li>ตรวจรายการบริการว่ามีการ <b>ตรวจรับงาน</b> แล้ว</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: บรรทัดที่เป็น <b>บริการ</b> ต้องผ่าน <b>การตรวจรับงานบริการ (Requires Service Acceptance)</b></div>
+          <div class="tip">รับไม่ครบจะเกิด <b>ใบส่งของ/ใบรับค้าง (Backorder)</b> อัตโนมัติ — ต้องจัดส่งงวดที่เหลือให้ครบ</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ใบรับที่ผูกกับ <b>ข้อตกลงการซื้อ (Blanket Order)</b> จะเติมยอด “รับแล้ว” ให้เทียบกับยอดในสัญญาโดยอัตโนมัติ</div>
+          <div class="mod">โมดูล: <code>purchase_stock</code> + <code>od19_purchase_procurement_core</code> (ยอดรับแล้วในข้อตกลง)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>สร้างใบวางบิลผู้ขายจากใบสั่งซื้อ</h3>
+          <div class="path">เส้นทาง: ใบสั่งซื้อ (ยืนยันแล้ว) › ปุ่ม <b>สร้างใบวางบิล (Create Vendor Bill)</b> › ตั้งวันที่บิล + เลขอ้างอิง › <b>สร้างใบวางบิล</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> จัดซื้อ</div>
+              <div class="mi active">คำสั่งซื้อ</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คำสั่งซื้อ</span><span>›</span><span class="cur">สร้างใบวางบิล</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สร้างใบวางบิลผู้ขาย (Create Vendor Bill)</div></div>
+              <div class="grp"><div class="gt">รายละเอียดบิล</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">วันที่บิล <span class="req">*</span></div><div class="vv">2026-12-20 <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb">เลขที่บิลผู้ขาย (Bill Reference)</div><div class="vv">INV-2569-1187 <span class="mk">2</span></div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ระบบดึงเฉพาะบรรทัดที่ <b>ยังเหลือให้วางบิล (qty_to_invoice &gt; 0)</b> — ใบที่วางบิลบางส่วนแล้วจะไม่ถูกวางบิลซ้ำ</span></div>
+              <div class="btns" style="margin-top:10px"><span class="btn pri"><span class="mk">3</span>&nbsp;สร้างใบวางบิล</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตั้ง <b>วันที่บิล (Bill Date)</b> และ <b>เลขที่บิลผู้ขาย (Bill Reference)</b></li>
+            <li>กด <b>สร้างใบวางบิล</b> — ระบบเปิดใบวางบิลผู้ขาย (account.move) ให้</li>
+            <li>ตรวจยอดในบรรทัดที่สร้างตามจำนวนที่ <b>รับ/วางบิลได้จริง</b></li>
+          </ol>
+          <div class="gate">ด่านบังคับ: สร้างใบวางบิลได้เฉพาะใบสั่งซื้อสถานะ <b>คำสั่งซื้อ (Purchase)</b> หรือ <b>เสร็จสิ้น (Done)</b></div>
+          <div class="tip">ระบบเป็นไปตามหลัก <b>ตรวจสามทาง (3-Way Match)</b>: ใบสั่งซื้อ ↔ ใบรับของ ↔ ใบวางบิล — ยอดไม่ตรงจะตั้งสาเหตุไว้ในบัญชี (Account) ที่เกี่ยวข้อง</div>
+          <div class="mod">โมดูล: <code>od19_purchase_wizards</code> (<code>od19.purchase.create.vendor.bill</code>) · ปลายทางบัญชีอยู่ที่ภาค 6</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>พิมพ์ใบสั่งซื้อและรายงานจัดซื้อ (Jasper)</h3>
+          <div class="path">เส้นทาง: ใบสั่งซื้อ › <b>พิมพ์ (Print)</b> › เลือกแบบฟอร์ม · หรือเมนู <b>การรายงาน (Reporting)</b> › รายงานตามช่วงเวลา</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> จัดซื้อ</div>
+              <div class="mi active">คำสั่งซื้อ</div><div class="mi">การรายงาน</div><div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คำสั่งซื้อ</span><span>›</span><span class="cur">พิมพ์</span>
+              <span class="sp"></span><span class="ctl">🖨 ⚙</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">แบบพิมพ์และรายงาน (Jasper)</div></div>
+              <div class="grp"><div class="gt">แบบพิมพ์เอกสาร</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">แบบฟอร์ม</div><div class="vv">ใบสั่งซื้อ (Purchase Order Form) <span class="mk">1</span></div></div>
+                  <div class="fld"><div class="lb">แบบฟอร์ม</div><div class="vv">ใบขอใบเสนอราคา (RFQ Form)</div></div>
+                  <div class="fld"><div class="lb">แบบฟอร์ม</div><div class="vv">ใบสั่งซื้อที่อ้างใบขอซื้อ (PO ↔ PR)</div></div>
+                </div>
+              </div>
+              <div class="grp"><div class="gt">รายงานตามช่วงเวลา</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">แบบฟอร์ม</div><div class="vv"><span class="mk">2</span> รายงานคำสั่งซื้อตามช่วงเวลา</div></div>
+                  <div class="fld"><div class="lb">แบบฟอร์ม</div><div class="vv">รายงานคำสั่งซื้อค้าง</div></div>
+                  <div class="fld"><div class="lb">แบบฟอร์ม</div><div class="vv">รายงานคำสั่งซื้อที่ได้รับแล้ว</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>เทมเพลตเงื่อนไข (ประกัน/สถานที่ส่ง/การชำระ/ขนส่ง/น้ำหนัก) ตั้งที่ <b>การตั้งค่า › เทมเพลตเงื่อนไขการซื้อ</b></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>กด <b>พิมพ์</b> แล้วเลือกแบบฟอร์ม: ใบสั่งซื้อ / RFQ / ใบสั่งซื้อที่อ้างใบขอซื้อ</li>
+            <li>ไปที่ <b>การรายงาน (Reporting)</b> เลือกรายงานตามช่วงเวลา / งานค้าง / ที่รับแล้ว</li>
+            <li>ตรวจเทมเพลต <b>เงื่อนไขการซื้อ</b> ให้ดึงข้อความมาตรฐานมาใช้</li>
+          </ol>
+          <div class="tip">เทมเพลตเงื่อนไขมี 5 ประเภท: การรับประกัน · สถานที่จัดส่ง · เงื่อนไขชำระ · การขนส่ง · น้ำหนัก</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> เทมเพลตชื่อ+ประเภทซ้ำกันจะถูกบล็อก (unique name + term type) — ตั้งชื่อให้แตกต่างก่อนบันทึก</div>
+          <div class="mod">โมดูล: <code>od19_purchase_jasper</code> · <code>od19_purchase_terms</code> · <code>od19_reporting_jasper</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาคจัดซื้อ)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>คำขอด่วนแต่ไม่ใส่เหตุผล</b> เลือก ด่วน/ด่วนพิเศษ ต้องกรอกเหตุผล ไม่งั้นส่งอนุมัติไม่ผ่าน</div>
+      <div class="ec"><b>ยอดเกินเพดานผู้อำนวยการ</b> ผู้จัดการกดอนุมัติไม่ผ่าน — ต้องให้ผู้อำนวยการจัดซื้ออนุมัติ</div>
+      <div class="ec"><b>แก้ไขหลังอนุมัติ</b> ระบบรีเซ็ตสถานะอนุมัติกลับเป็นฉบับร่าง ต้องส่งอนุมัติใหม่ก่อนยืนยัน</div>
+      <div class="ec"><b>ใบสั่งซื้อถูกยึดล็อก</b> แก้ไขตรงไม่ได้ → ใช้กระบวนการทบทวนจัดซื้อ หรือออกเวอร์ชันแก้ไข /R00</div>
+      <div class="ec"><b>สร้างตรง (Direct PO)</b> ไม่ผ่านใบขอซื้อ — โหมดนำเข้าจะเป็น “สร้างตรง” (ไม่สามารถอนุมัติจัดซื้อข้ามขั้น)</div>
+      <div class="ec"><b>บรรทัดงานบริการ</b> ต้องตรวจรับงาน (Service Acceptance) ก่อนปิดยอด ไม่งั้นวางบิลไม่ได้ครบ</div>
+      <div class="ec"><b>รับของไม่ครบ</b> เกิดใบรับค้าง (Backorder) — ต้องติดตามงวดที่เหลือ (ดูภาค 4 ขั้นรับสินค้า)</div>
+      <div class="ec"><b>วางบิลซ้ำหลังรับบางส่วน</b> ระบบข้ามบรรทัดที่วางบิลครบแล้ว (qty_to_invoice = 0) ให้อัตโนมัติ</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 5 จัดซื้อ–รับของ–จ่ายผู้ขาย</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
