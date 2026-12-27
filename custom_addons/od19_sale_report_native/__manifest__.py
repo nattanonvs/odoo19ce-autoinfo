@@ -1,7 +1,7 @@
 {
     "name": "OD19 Sales - Native Sale Order Report (QWeb)",
     "author": "OD19",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "category": "Sales",
     "summary": "ใบสั่งขายรูปแบบ Odoo 19 Native (QWeb PDF) - รูปแบบดั้งเดิม และ รูปแบบปรับปรุง",
     "description": """

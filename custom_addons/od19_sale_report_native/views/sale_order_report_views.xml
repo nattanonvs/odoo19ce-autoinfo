@@ -8,4 +8,20 @@
          report/sale_order_report.xml (binding_model_id = sale.model_sale_order).
          The former test menu under Sales > Reporting has been removed. -->
 
+    <!-- Show, on the sale order form, the gross amount (before the line/trade
+         discount and taxes) and the net trade discount, right above the
+         standard amount totals. The field labels follow the user language
+         (Thai translation in i18n/th.po, English otherwise). -->
+    <record id="view_order_form_od19_report_amounts" model="ir.ui.view">
+        <field name="name">sale.order.form.od19.report.amounts</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tax_totals']" position="before">
+                <field name="od19_amount_gross"/>
+                <field name="od19_amount_trade_discount"/>
+            </xpath>
+        </field>
+    </record>
+
 </odoo>
