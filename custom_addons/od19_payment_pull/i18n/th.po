@@ -269,3 +269,40 @@ msgstr "วิซาร์ด"
 #. module: od19_payment_pull
 msgid "voucher(s)"
 msgstr "ใบ"
+
+#. module: od19_payment_pull
+#: model_terms:ir.ui.view,arch_db:od19_payment_pull.view_od19_payment_pull_wizard_form
+#: model_terms:ir.ui.view,arch_db:od19_payment_pull.view_od19_payment_pull_add_wizard_form
+msgid "Add bills"
+msgstr "เพิ่มบิล"
+
+#. module: od19_payment_pull
+#: model_terms:ir.ui.view,arch_db:od19_payment_pull.view_od19_payment_pull_add_wizard_form
+msgid "Add selected"
+msgstr "เพิ่มรายการที่เลือก"
+
+#. module: od19_payment_pull
+#: model:ir.model.fields,field_description:od19_payment_pull.field_od19_payment_pull_add_wizard__res_model
+msgid "Destination Model"
+msgstr "โมเดลปลายทาง"
+
+#. module: od19_payment_pull
+#: model:ir.model.fields,field_description:od19_payment_pull.field_od19_payment_pull_add_wizard__res_id
+msgid "Destination ID"
+msgstr "รหัสปลายทาง"
+
+#. module: od19_payment_pull
+#: model:ir.model,name:od19_payment_pull.model_od19_payment_pull_add_wizard
+msgid "OD19 Payment Pull Add Bills Wizard"
+msgstr "วิซาร์ดเพิ่มบิลเอง OD19"
+
+#. module: od19_payment_pull
+#: model:ir.model,name:od19_payment_pull.model_od19_payment_pull_add_wizard_line
+msgid "OD19 Payment Pull Add Bills Wizard Line"
+msgstr "รายการในวิซาร์ดเพิ่มบิลเอง OD19"
+
+#. module: od19_payment_pull
+#. odoo-python
+#: code:addons/od19_payment_pull/wizards/od19_payment_pull_add_wizard.py:0
+msgid "The destination voucher is no longer available."
+msgstr "ไม่พบใบสำคัญปลายทางแล้ว"

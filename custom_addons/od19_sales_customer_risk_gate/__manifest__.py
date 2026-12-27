@@ -5,7 +5,7 @@
     "version": "19.0.3.1.0",
     "category": "Sales/Sales",
     "license": "LGPL-3",
-    "depends": ["sale_management", "purchase", "account", "mail", "od19_validation"],
+    "depends": ["sale_management", "purchase", "account", "mail", "od19_validation", "od19_sales_project_context"],
     "data": [
         "security/od19_credit_gate_security.xml",
         "security/ir.model.access.csv",

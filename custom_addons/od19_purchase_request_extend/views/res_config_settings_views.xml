@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Add the shortfall tolerance to the Purchase settings -->
+    <record id="res_config_settings_view_form_od19_pr_shortfall" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.od19.pr.shortfall</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='purchase_setting_container']" position="after">
+                <block title="Purchase Request Shortfall"
+                       name="od19_pr_shortfall_settings">
+                    <setting
+                        id="od19_pr_shortfall_tolerance"
+                        string="Closing requests with a shortfall"
+                        help="A purchase request may be closed although some quantity was never ordered. Meeting either limit below lets the operator close it on their own; beyond both, a Purchase Request Manager must close."
+                        company_dependent="1">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="od19_pr_shortfall_tol_pct"
+                                       class="col-lg-3 o_light_label"/>
+                                <field name="od19_pr_shortfall_tol_pct" class="oe_inline"/>
+                                <span class="ms-2">%</span>
+                            </div>
+                            <div class="row">
+                                <label for="od19_pr_shortfall_tol_amount"
+                                       class="col-lg-3 o_light_label"/>
+                                <field name="od19_pr_shortfall_tol_amount" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

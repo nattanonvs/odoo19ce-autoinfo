@@ -118,6 +118,40 @@ function Compare-Tree($MapA, $MapB) {
     return $diffs
 }
 
+# ---- Pre-flight guard (per-module): แต่ละโมดูลที่จะซิงก์ต้องตรง release state (origin/19.0) ----
+# เหตุผล: B = working tree ของ repo ที่รันสคริปต์ ซึ่งเปลี่ยนตาม branch ปัจจุบัน
+# ถ้าโมดูลใน B ไม่ตรง release state แล้วรัน mirror (robocopy /MIR) จะทับ C (production)
+# ด้วยโค้ดที่ยังไม่ merge -> production ย้อนกลับ / ไฟล์ใน C หายไป
+# เช็ค "รายโมดูล" (ไม่ใช่ทั้ง HEAD เป๊ะ) เพื่อให้ยังรันได้แม้ checkout อยู่ commit อื่น
+# ตราบใดที่โมดูลที่จะซิงก์ไม่มีความต่างจาก origin/19.0
+$ExpectedRef = 'origin/19.0'
+$RefSpec     = "refs/remotes/$ExpectedRef"
+$RefSha = $null
+try { $RefSha = "$(& git -C $Root rev-parse --verify --quiet $RefSpec 2>$null)".Trim() } catch { $RefSha = $null }
+
+if ([string]::IsNullOrWhiteSpace($RefSha)) {
+    Write-Log "[ยกเลิก] หา ref '$ExpectedRef' ไม่ได้ใน repo นี้ (ยังไม่ fetch?) — รัน: git fetch origin" 'Red'
+    if (-not $NoPause) { Read-Host "`nกด Enter เพื่อปิดหน้าต่างนี้" }
+    exit 1
+}
+
+$DriftModules = @()
+foreach ($m in $Modules) {
+    $rel = "custom_addons/$m"
+    & git -C $Root diff --quiet $ExpectedRef -- $rel 2>$null
+    $hasDiff   = ($LASTEXITCODE -ne 0)
+    $untracked = "$(& git -C $Root ls-files --others --exclude-standard -- $rel 2>$null)".Trim()
+    if ($hasDiff -or $untracked) { $DriftModules += $m }
+}
+if ($DriftModules.Count -gt 0) {
+    Write-Log "[ยกเลิก] โมดูลต่อไปนี้ไม่ตรง release state ($ExpectedRef) — ยังไม่ merge หรือมีไฟล์ค้าง:" 'Red'
+    foreach ($m in $DriftModules) { Write-Log "  - $m" 'Red' }
+    Write-Log "  ทางแก้: merge ให้ตรง 19.0 ก่อน แล้วลองใหม่ (หรือรันจาก checkout ของ 19.0)" 'Yellow'
+    if (-not $NoPause) { Read-Host "`nกด Enter เพื่อปิดหน้าต่างนี้" }
+    exit 1
+}
+Write-Log ("Pre-flight: $($Modules.Count) module(s) ตรง $ExpectedRef (" + $RefSha.Substring(0, 12) + ")") 'Green'
+
 Write-Log "=== STEP-SYNC deploy custom_addons  B -> C ===" 'Cyan'
 Write-Log "B (canonical) : $SourceRoot"
 Write-Log "C (deploy)    : $TargetRoot"

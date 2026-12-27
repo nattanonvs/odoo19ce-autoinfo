@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 OD19
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0) -->
+<odoo>
+
+    <record id="view_purchase_request_line_make_purchase_order_od19_seq" model="ir.ui.view">
+        <field name="name">purchase.request.line.make.purchase.order.od19.seq</field>
+        <field name="model">purchase.request.line.make.purchase.order</field>
+        <field name="inherit_id" ref="purchase_request.view_purchase_request_line_make_purchase_order"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='supplier_id']" position="after">
+                <field name="department_id" required="1"/>
+                <field name="od19_purchase_type" required="1"/>
+                <field name="od19_sequence_preview" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

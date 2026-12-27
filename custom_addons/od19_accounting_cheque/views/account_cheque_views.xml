@@ -40,6 +40,7 @@
                     <button name="action_deposit" type="object" string="Deposit"
                             invisible="state not in ('confirmed', 'to_pay')"/>
                     <button name="action_clear" type="object" string="Clear"
+                            help="Record that the bank cleared this cheque. No journal entry is created here: the money already entered the bank account when the cheque was Deposited."
                             invisible="state != 'deposited'"/>
                     <button name="action_paid" type="object" string="Mark Paid"
                             invisible="state not in ('to_pay', 'deposited', 'cleared')"/>
@@ -64,6 +65,12 @@
                             <span>Print Cheque</span>
                         </button>
                     </div>
+                    <div class="alert alert-info" role="status"
+                         invisible="state not in ('deposited', 'cleared')">
+                        The bank entry (Dr Bank / Cr Cheque Received) is created when this cheque is
+                        <b>Deposited</b>. "Clear" only records that the bank has cleared the cheque —
+                        it does not post an additional journal entry.
+                    </div>
                     <group>
                         <group>
                             <field name="name"/>
@@ -78,7 +85,12 @@
                             <field name="currency_id"/>
                             <field name="cheque_date"/>
                             <field name="due_date"/>
+                            <field name="od19_due_formula_preset"/>
+                            <field name="od19_due_formula"
+                                   placeholder="e.g. document_date + 30d"/>
                             <field name="clear_date"/>
+                            <field name="od19_clear_formula"
+                                   placeholder="e.g. document_date + 45d"/>
                             <field name="ac_payee"/>
                         </group>
                     </group>
@@ -132,23 +144,43 @@
     </record>
 
     <record id="action_account_cheque" model="ir.actions.act_window">
-        <field name="name">Cheques</field>
+        <field name="name">Customer Cheques</field>
         <field name="res_model">account.cheque</field>
         <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_customer': 1}</field>
+        <field name="context">{'search_default_customer': 1, 'default_cheque_type': 'customer'}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                Create a new cheque
+                Create a new customer cheque
+            </p>
+        </field>
+    </record>
+
+    <record id="action_account_cheque_supplier" model="ir.actions.act_window">
+        <field name="name">Supplier Cheques</field>
+        <field name="res_model">account.cheque</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_supplier': 1, 'default_cheque_type': 'supplier'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new supplier cheque
             </p>
         </field>
     </record>
 
     <menuitem
         id="menu_account_cheque"
-        name="Cheques"
+        name="Customer Cheques"
         parent="account.menu_finance"
         action="action_account_cheque"
         sequence="11"
+    />
+
+    <menuitem
+        id="menu_account_cheque_supplier"
+        name="Supplier Cheques"
+        parent="account.menu_finance"
+        action="action_account_cheque_supplier"
+        sequence="12"
     />
 
 </odoo>

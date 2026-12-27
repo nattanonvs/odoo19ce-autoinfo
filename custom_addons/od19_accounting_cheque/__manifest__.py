@@ -8,6 +8,7 @@
     "license": "LGPL-3",
     "depends": [
         "account",
+        "od19_accounting_date_formula",
         "od19_partner_thai_fields",
         "od19_accounting_features",
         "od19_validation",

@@ -1,6 +1,6 @@
 from odoo import fields
 from odoo.exceptions import UserError
-from odoo.tests.common import TransactionCase
+from odoo.tests.common import TransactionCase, new_test_user
 
 
 class TestPurchaseRequestExtend(TransactionCase):
@@ -154,3 +154,156 @@ class TestPurchaseRequestGate(TransactionCase):
         with self.assertRaises(UserError):
             request.sudo().button_to_approve()
         self.assertEqual(request.state, "draft")
+
+
+class TestPurchaseRequestShortfall(TransactionCase):
+    """Shortfall handling: closing a request while some qty was not ordered.
+
+    A purchase request may be closed although a quantity was never ordered.
+    The ordered quantity never closes the request on its own; the decision
+    stays with a human, and a shortfall beyond the company tolerance needs a
+    Purchase Request Manager (server-side gate in ``button_done``).
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.Request = cls.env["purchase.request"]
+        cls.Line = cls.env["purchase.request.line"]
+        cls.PurchaseOrder = cls.env["purchase.order"]
+        cls.PurchaseOrderLine = cls.env["purchase.order.line"]
+        cls.department = cls.env["hr.department"].create(
+            {"name": "Shortfall Dept"}
+        )
+        cls.product = cls.env["product.product"].create(
+            {"name": "Shortfall Product", "type": "consu", "purchase_ok": True}
+        )
+        cls.supplier = cls.env["res.partner"].create(
+            {"name": "Shortfall Supplier", "is_company": True, "supplier_rank": 1}
+        )
+        cls.regular = new_test_user(
+            cls.env,
+            login="od19_pr_shortfall_user",
+            name="Shortfall User",
+            groups="base.group_user,"
+            "purchase_request.group_purchase_request_user",
+        )
+        cls.manager = new_test_user(
+            cls.env,
+            login="od19_pr_shortfall_manager",
+            name="Shortfall Manager",
+            groups="base.group_user,"
+            "purchase_request.group_purchase_request_user,"
+            "purchase_request.group_purchase_request_manager",
+        )
+        for user in (cls.regular, cls.manager):
+            cls.env["hr.employee"].create(
+                {
+                    "name": user.name,
+                    "user_id": user.id,
+                    "department_id": cls.department.id,
+                }
+            )
+
+    def _make_request(self, requested_qty, ordered_qty, unit_cost=100.0):
+        """Build a request whose line was ordered for ``ordered_qty`` units."""
+        request = self.Request.create({"requested_by": self.regular.id})
+        line = self.Line.create(
+            {
+                "request_id": request.id,
+                "product_id": self.product.id,
+                "product_uom_id": self.product.uom_id.id,
+                "product_qty": requested_qty,
+                "estimated_cost": unit_cost,
+            }
+        )
+        if ordered_qty:
+            po = self.PurchaseOrder.create({"partner_id": self.supplier.id})
+            po_line = self.PurchaseOrderLine.create(
+                {
+                    "order_id": po.id,
+                    "product_id": self.product.id,
+                    "product_uom_id": self.product.uom_id.id,
+                    "name": self.product.name,
+                    "product_qty": ordered_qty,
+                    "price_unit": 10.0,
+                    "date_planned": fields.Datetime.now(),
+                }
+            )
+            line.write({"purchase_lines": [(6, 0, po_line.ids)]})
+        self.env.invalidate_all()
+        request.write({"state": "in_progress"})
+        return request, line
+
+    # ------------------------------------------------------------------
+    # Computes
+    # ------------------------------------------------------------------
+    def test_line_shortfall_compute(self):
+        _request, line = self._make_request(10.0, 6.0, unit_cost=1000.0)
+        self.assertAlmostEqual(line.od19_qty_shortfall, 4.0, places=2)
+        self.assertAlmostEqual(line.od19_shortfall_value, 400.0, places=2)
+
+    def test_line_shortfall_zero_when_fully_ordered(self):
+        _request, line = self._make_request(10.0, 10.0, unit_cost=1000.0)
+        self.assertAlmostEqual(line.od19_qty_shortfall, 0.0, places=2)
+        self.assertAlmostEqual(line.od19_shortfall_value, 0.0, places=2)
+
+    def test_request_shortfall_compute(self):
+        request, _line = self._make_request(10.0, 6.0, unit_cost=1000.0)
+        self.assertTrue(request.od19_has_shortfall)
+        self.assertAlmostEqual(request.od19_shortfall_value, 400.0, places=2)
+        self.assertAlmostEqual(request.od19_shortfall_pct, 40.0, places=2)
+
+    def test_request_has_no_shortfall_when_fully_ordered(self):
+        request, _line = self._make_request(10.0, 10.0, unit_cost=1000.0)
+        self.assertFalse(request.od19_has_shortfall)
+        self.assertAlmostEqual(request.od19_shortfall_pct, 0.0, places=2)
+
+    # ------------------------------------------------------------------
+    # button_done gate
+    # ------------------------------------------------------------------
+    def test_done_without_shortfall_needs_no_reason(self):
+        request, _line = self._make_request(10.0, 10.0, unit_cost=1000.0)
+        request.button_done()
+        self.assertEqual(request.state, "done")
+        self.assertFalse(request.od19_closed_shortfall)
+
+    def test_done_with_shortfall_requires_reason(self):
+        request, _line = self._make_request(100.0, 98.0, unit_cost=1000.0)
+        with self.assertRaises(UserError) as ctx:
+            request.with_user(self.regular).button_done()
+        self.assertEqual(request.state, "in_progress")
+        self.assertIn("Shortfall Reason", str(ctx.exception))
+
+    def test_done_over_tolerance_blocked_for_non_manager(self):
+        request, _line = self._make_request(10.0, 6.0, unit_cost=1000.0)
+        request.od19_shortfall_reason = "Supplier could not deliver"
+        with self.assertRaises(UserError) as ctx:
+            request.with_user(self.regular).button_done()
+        self.assertEqual(request.state, "in_progress")
+        self.assertIn("Manager", str(ctx.exception))
+
+    def test_done_within_tolerance_allowed_for_non_manager(self):
+        request, _line = self._make_request(100.0, 98.0, unit_cost=1000.0)
+        request.od19_shortfall_reason = "Small remainder dropped"
+        request.with_user(self.regular).button_done()
+        self.assertEqual(request.state, "done")
+        self.assertTrue(request.od19_closed_shortfall)
+
+    def test_done_over_tolerance_allowed_for_manager(self):
+        request, _line = self._make_request(10.0, 6.0, unit_cost=1000.0)
+        request.od19_shortfall_reason = "Budget cut, order reduced"
+        request.with_user(self.manager).button_done()
+        self.assertEqual(request.state, "done")
+        self.assertTrue(request.od19_closed_shortfall)
+
+    def test_amount_ceiling_allows_close_over_pct(self):
+        # A large percentage but a small absolute value stays within the
+        # amount ceiling, so the operator may close it on their own (OR rule).
+        self.env.company.od19_pr_shortfall_tol_pct = 5.0
+        self.env.company.od19_pr_shortfall_tol_amount = 1000.0
+        request, _line = self._make_request(10.0, 6.0, unit_cost=1000.0)
+        request.od19_shortfall_reason = "Within the amount ceiling"
+        request.with_user(self.regular).button_done()
+        self.assertEqual(request.state, "done")
+        self.assertTrue(request.od19_closed_shortfall)

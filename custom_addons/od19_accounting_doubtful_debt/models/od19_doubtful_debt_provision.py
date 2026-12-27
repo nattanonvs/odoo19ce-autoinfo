@@ -5,7 +5,7 @@ from odoo.exceptions import UserError
 class Od19DoubtfulDebtProvision(models.Model):
     _name = "od19.doubtful.debt.provision"
     _description = "Doubtful Debt Provision"
-    _inherit = ["mail.thread", "od19.validation.mixin"]
+    _inherit = ["mail.thread", "od19.date.formula.mixin", "od19.validation.mixin"]
     _order = "date desc, id desc"
 
     name = fields.Char(default="New", copy=False, required=True)
@@ -75,6 +75,22 @@ class Od19DoubtfulDebtProvision(models.Model):
             provision.total_provision_amount = sum(
                 provision.line_ids.mapped("provision_amount")
             )
+
+    @api.onchange("od19_due_formula")
+    def _onchange_od19_provision_date(self):
+        """Pre-fill the provision date from the editable date formula.
+
+        The formula is relative to today, which lets the accountant schedule the
+        provision with a preset such as ``end_of_month`` while still being able
+        to type a custom formula. Without a formula the existing default (today)
+        is kept.
+        """
+        for provision in self:
+            computed = provision._od19_formula_date(
+                fields.Date.context_today(provision)
+            )
+            if computed:
+                provision.date = computed
 
     @api.model_create_multi
     def create(self, vals_list):

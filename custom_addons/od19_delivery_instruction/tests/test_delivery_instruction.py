@@ -16,6 +16,31 @@ class TestDeliveryInstruction(TransactionCase):
         super().setUpClass()
         cls.company = cls.env.ref("base.main_company")
         cls.uom = cls.env.ref("uom.product_uom_unit")
+        # od19_delivery_label requires a DEPT code on the outgoing picking that
+        # ``action_confirm`` creates. The default DEPT is resolved from the
+        # current user's employee department, so give the environment user one
+        # (same setup as od19_billing_request tests).
+        cls.department = cls.env["hr.department"].sudo().create(
+            {"name": "DI Test Department", "code": "DIT"}
+        )
+        cls.env["hr.employee"].sudo().create(
+            {
+                "name": "DI Test Employee",
+                "user_id": cls.env.uid,
+                "department_id": cls.department.id,
+            }
+        )
+        # The instruction is numbered from the salesperson's department, so keep
+        # the order assigned to a department-free user to retain the default
+        # "GEN" sequence (the env user's department above is only there to
+        # satisfy the outgoing picking's DEPT requirement).
+        cls.salesperson = cls.env["res.users"].create(
+            {
+                "name": "DI Salesperson No Dept",
+                "login": "od19_di_salesperson_no_dept",
+                "email": "od19_di_salesperson_no_dept@example.com",
+            }
+        )
         cls.partner = cls.env["res.partner"].create({"name": "DI Customer"})
         cls.product_a = cls.env["product.product"].create(
             {
@@ -56,6 +81,7 @@ class TestDeliveryInstruction(TransactionCase):
                 ],
             }
         )
+        cls.so.user_id = cls.salesperson
         cls.so.action_confirm()
 
     # ------------------------------------------------------------------

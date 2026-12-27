@@ -24,6 +24,7 @@ OD19 Accounting - Doubtful Debt (หนี้สงสัยจะสูญ)
     "depends": [
         "account",
         "mail",
+        "od19_accounting_date_formula",
         "od19_validation",
     ],
     "data": [

@@ -87,7 +87,6 @@ class Od19DeliveryInstructionLine(models.Model):
         string="Billing Intent",
         default="bill_on_delivered",
         required=True,
-        tracking=True,
     )
 
     # Execution artefacts (populated when the instruction is started).
@@ -167,9 +166,13 @@ class Od19DeliveryInstructionLine(models.Model):
                     ("picking_code", "=", "incoming"),
                     ("state", "not in", ("done", "cancel")),
                 ]
-                if so and so.procurement_group_id:
+                # Odoo 19 replaced procurement groups with stock.reference:
+                # the sales order and its supply chain (e.g. purchase receipts)
+                # share the same stock references, so incoming moves linked to
+                # this order are those carrying any of its references.
+                if so and so.stock_reference_ids:
                     domain.append(
-                        ("group_id", "=", so.procurement_group_id.id)
+                        ("reference_ids", "in", so.stock_reference_ids.ids)
                     )
                 moves = Move.search(domain)
                 incoming = sum(moves.mapped("product_uom_qty"))

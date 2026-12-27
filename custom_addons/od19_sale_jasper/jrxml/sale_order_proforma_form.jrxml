@@ -58,8 +58,8 @@
 	,(SELECT e.name FROM hr_employee e WHERE e.user_id = so.user_id LIMIT 1) AS sale_name
 	,pn.ref AS customer_code
 	,pn.complete_name AS customer_name
-	,COALESCE(NULLIF(cp.name,''), pn.name, '') AS customer_contact
-	,COALESCE(NULLIF(cp.phone,''), pn.phone, '') AS customer_phone
+	,COALESCE(NULLIF(so.od19_contact_person,''), pn.name, '') AS customer_contact
+	,COALESCE(NULLIF(so.od19_contact_phone,''), pn.phone, '') AS customer_phone
 	,COALESCE(pn.fax,'') AS customer_fax
 	,COALESCE(pn.vat,'') AS customer_tax
 	,COALESCE(pn.branch_code,'') AS customer_branch
@@ -136,13 +136,19 @@
 	,(SELECT j.name->>'th_TH' FROM hr_employee e LEFT JOIN hr_version v ON v.id = e.current_version_id LEFT JOIN hr_job j ON j.id = v.job_id WHERE e.user_id = (SELECT done_by FROM tier_review WHERE model = 'sale.order' AND res_id = so.id AND status = 'approved' ORDER BY sequence DESC LIMIT 1) LIMIT 1) AS approved_position
 	,(SELECT reviewed_date FROM tier_review WHERE model = 'sale.order' AND res_id = so.id AND status = 'approved' ORDER BY sequence DESC LIMIT 1) AS approved_date_decided
 	,(SELECT a.store_fname FROM ir_attachment a LEFT JOIN hr_employee e ON e.id = a.res_id WHERE a.res_model = 'hr.employee' AND a.res_field = 'signature' AND e.user_id = (SELECT done_by FROM tier_review WHERE model = 'sale.order' AND res_id = so.id AND status = 'approved' ORDER BY sequence DESC LIMIT 1) LIMIT 1) AS approved_signature
+	,COALESCE(NULLIF(so.od19_price_term_text,''), (SELECT t.content FROM od19_sale_term_template t WHERE t.id = so.od19_price_term_id), '') AS terms_price
+	,COALESCE(NULLIF(so.od19_delivery_term_text,''), (SELECT t.content FROM od19_sale_term_template t WHERE t.id = so.od19_delivery_term_id), '') AS terms_delivery
+	,COALESCE(NULLIF(so.od19_payment_product_term_text,''), (SELECT t.content FROM od19_sale_term_template t WHERE t.id = so.od19_payment_product_term_id), '') AS terms_payment_product
+	,COALESCE(NULLIF(so.od19_payment_engineering_term_text,''), (SELECT t.content FROM od19_sale_term_template t WHERE t.id = so.od19_payment_engineering_term_id), '') AS terms_payment_engineering
+	,COALESCE(NULLIF(so.od19_validity_term_text,''), (SELECT t.content FROM od19_sale_term_template t WHERE t.id = so.od19_validity_term_id), '') AS terms_validity
+	,COALESCE(NULLIF(so.od19_warranty_term_text,''), (SELECT t.content FROM od19_sale_term_template t WHERE t.id = so.od19_warranty_term_id), '') AS terms_warranty
+	,COALESCE(NULLIF(so.od19_credit_term_text,''), (SELECT t.content FROM od19_sale_term_template t WHERE t.id = so.od19_credit_term_id), '') AS terms_credit
 FROM sale_order so
 LEFT JOIN sale_order_line sl ON sl.order_id = so.id
 LEFT JOIN company_address_header_report c ON c.id = so.company_id
 LEFT JOIN res_partner pn ON pn.id = so.partner_id
 LEFT JOIN res_partner pn1 ON pn1.id = so.partner_shipping_id
 LEFT JOIN res_partner pn2 ON pn2.id = so.partner_invoice_id
-LEFT JOIN res_partner cp ON cp.id = so.od19_contact_person_id
 LEFT JOIN uom_uom pu ON pu.id = sl.product_uom_id
 $P!{p_Where}
 ORDER BY so.id, sl.sequence, sl.id]]>
@@ -360,6 +366,27 @@ ORDER BY so.id, sl.sequence, sl.id]]>
 	<field name="note" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="note"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="sale_order"/>
+	</field>
+	<field name="terms_price" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="terms_price"/>
+	</field>
+	<field name="terms_delivery" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="terms_delivery"/>
+	</field>
+	<field name="terms_payment_product" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="terms_payment_product"/>
+	</field>
+	<field name="terms_payment_engineering" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="terms_payment_engineering"/>
+	</field>
+	<field name="terms_validity" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="terms_validity"/>
+	</field>
+	<field name="terms_warranty" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="terms_warranty"/>
+	</field>
+	<field name="terms_credit" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="terms_credit"/>
 	</field>
 	<field name="so_taxes" class="java.math.BigDecimal">
 		<property name="com.jaspersoft.studio.field.label" value="so_taxes"/>
@@ -658,8 +685,8 @@ ORDER BY so.id, sl.sequence, sl.id]]>
 						<paragraph leftIndent="7"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{partner_invoice_address2}
-+ "\n" + IF($P{p_language}.toString().equals("thai"),"ผู้ติดต่อ : ","Contact : ") + $F{customer_contact}
-+ "\n" + IF($P{p_language}.toString().equals("thai"),"เบอร์โทร  : ","Tel :  ") + $F{customer_phone}]]></textFieldExpression>
++ "  " + IF($P{p_language}.toString().equals("thai"),"ผู้ติดต่อ : ","Contact : ") + $F{customer_contact}
++ "  " + IF($P{p_language}.toString().equals("thai"),"เบอร์โทร : ","Tel :  ") + $F{customer_phone}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="100" y="25" width="320" height="89" uuid="53da1aaf-e5a5-4369-9fc2-06f6dcd9cc78">
@@ -1119,7 +1146,45 @@ IF($P{p_language}.toString().equals("thai"),"   ผู้ติดต่อ : ",
 			</band>
 		</groupHeader>
 		<groupFooter>
-			<band height="240">
+			<band height="490">
+				<rectangle>
+					<reportElement mode="Opaque" x="0" y="0" width="552" height="250" backcolor="#FFFFFF" uuid="10000000-0000-4000-8000-000000000001"/>
+				</rectangle>
+				<textField isStretchWithOverflow="false">
+					<reportElement mode="Opaque" x="0" y="0" width="552" height="250" backcolor="#FFFFFF" uuid="10000000-0000-4000-8000-000000000002">
+						<printWhenExpression><![CDATA[
+	($F{terms_price} != null && $F{terms_price}.trim().length() > 0)
+	|| ($F{terms_delivery} != null && $F{terms_delivery}.trim().length() > 0)
+	|| ($F{terms_payment_product} != null && $F{terms_payment_product}.trim().length() > 0)
+	|| ($F{terms_payment_engineering} != null && $F{terms_payment_engineering}.trim().length() > 0)
+	|| ($F{terms_validity} != null && $F{terms_validity}.trim().length() > 0)
+	|| ($F{terms_warranty} != null && $F{terms_warranty}.trim().length() > 0)
+	|| ($F{terms_credit} != null && $F{terms_credit}.trim().length() > 0)
+						]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
+						<font fontName="TH Sarabun New" size="10"/>
+						<paragraph leftIndent="4" rightIndent="4"/>
+					</textElement>
+					<textFieldExpression><![CDATA[
+"<font color=\"#9E2424\"><b><u>เงื่อนไขการขาย / Terms & Conditions</u></b></font><br/><br/>"
++ (($F{terms_price} != null && $F{terms_price}.trim().length() > 0) ? "<b>1. ราคาการขาย / Price Terms</b><br/>" + $F{terms_price} + "<br/><br/>" : "")
++ (($F{terms_delivery} != null && $F{terms_delivery}.trim().length() > 0) ? "<b>2. เงื่อนไขการจัดส่ง / Delivery Terms</b><br/>" + $F{terms_delivery} + "<br/><br/>" : "")
++ (($F{terms_payment_product} != null && $F{terms_payment_product}.trim().length() > 0) ? "<b>3. เงื่อนไขชำระเงินสินค้า / Payment Terms (Product)</b><br/>" + $F{terms_payment_product} + "<br/><br/>" : "")
++ (($F{terms_payment_engineering} != null && $F{terms_payment_engineering}.trim().length() > 0) ? "<b>4. เงื่อนไขชำระเงินวิศวกรรม / Payment Terms (Engineering)</b><br/>" + $F{terms_payment_engineering} + "<br/><br/>" : "")
++ (($F{terms_validity} != null && $F{terms_validity}.trim().length() > 0) ? "<b>5. ระยะเวลาความถูกต้อง / Validity Terms</b><br/>" + $F{terms_validity} + "<br/><br/>" : "")
++ (($F{terms_warranty} != null && $F{terms_warranty}.trim().length() > 0) ? "<b>6. การรับประกัน / Warranty Terms</b><br/>" + $F{terms_warranty} + "<br/><br/>" : "")
++ (($F{terms_credit} != null && $F{terms_credit}.trim().length() > 0) ? "<b>7. เครดิต / Credit Terms</b><br/>" + $F{terms_credit} + "<br/><br/>" : "")
+					]]></textFieldExpression>
+				</textField>
+				<frame>
+					<reportElement x="0" y="250" width="552" height="240" uuid="10000000-0000-4000-8000-000000000003"/>
 				<rectangle>
 					<reportElement mode="Opaque" x="0" y="120" width="360" height="120" uuid="b9c1093f-4ded-4c6a-9e61-a8502b273648">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -1526,6 +1591,7 @@ IF($P{p_language}.toString().equals("thai"),"   ผู้ติดต่อ : ",
 	"........................................."
 )]]></textFieldExpression>
 				</textField>
+				</frame>
 			</band>
 		</groupFooter>
 	</group>

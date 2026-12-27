@@ -364,6 +364,29 @@ class AccountPayment(models.Model):
                 payment.od19_voucher_no = number
         return True
 
+    def action_open_add_bill(self):
+        """Open the tick-to-select dialog to append extra source documents.
+
+        The "Invoices" tab already lists the partner's documents; this dialog
+        gives the clerk a wider list (any partner's open documents) so extra
+        bills can be ticked and appended in one go.
+        """
+        self.ensure_one()
+        wizard = self.env["od19.payment.add.bill.wizard"].create(
+            {
+                "res_model": self._name,
+                "res_id": self.id,
+            }
+        )
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Add bills"),
+            "res_model": wizard._name,
+            "res_id": wizard.id,
+            "view_mode": "form",
+            "target": "new",
+        }
+
     def action_od19_prepare(self):
         """Prepare step: draw the voucher number and record who prepared it.
 

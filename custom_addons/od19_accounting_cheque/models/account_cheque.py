@@ -2,11 +2,20 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError, ValidationError
 
+from odoo.addons.od19_accounting_date_formula.models.od19_date_formula import (
+    OD19_DATE_FORMULA_HELP,
+)
+
 
 class AccountCheque(models.Model):
     _name = "account.cheque"
     _description = "Cheque"
-    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
+    _inherit = [
+        "mail.thread",
+        "mail.activity.mixin",
+        "od19.validation.mixin",
+        "od19.date.formula.mixin",
+    ]
     _order = "due_date desc, id desc"
 
     name = fields.Char(
@@ -74,6 +83,10 @@ class AccountCheque(models.Model):
         tracking=True,
     )
     clear_date = fields.Date(string="Clearing Date")
+    od19_clear_formula = fields.Char(
+        string="Clearing Date Formula",
+        help=OD19_DATE_FORMULA_HELP,
+    )
     pay_to = fields.Char(string="Pay To")
     memo = fields.Char(string="Memo")
     ac_payee = fields.Boolean("A/C Payee", default=False)
@@ -274,6 +287,32 @@ class AccountCheque(models.Model):
                         "then set a date on or after the cheque date and try "
                         "again."
                     ))
+
+    @api.onchange("cheque_date", "od19_due_formula", "od19_clear_formula")
+    def _onchange_od19_date_formula(self):
+        """Pre-fill the cheque dates from the editable formulas.
+
+        The due date follows ``od19_due_formula`` relative to the cheque date;
+        when no formula is set it is pre-filled with the cheque date itself so
+        the accountant has a sensible starting point. The clearing date follows
+        ``od19_clear_formula`` (also relative to the cheque date).
+        """
+        for cheque in self:
+            due = cheque._od19_formula_date(cheque.cheque_date)
+            if due:
+                cheque.due_date = due
+            elif cheque.cheque_date and not cheque.due_date:
+                cheque.due_date = cheque.cheque_date
+            clear = cheque._od19_formula_date_for(
+                cheque.od19_clear_formula, cheque.cheque_date
+            )
+            if clear:
+                cheque.clear_date = clear
+
+    @api.constrains("od19_clear_formula")
+    def _check_od19_clear_formula(self):
+        for cheque in self:
+            cheque._od19_validate_formula(cheque.od19_clear_formula)
 
     @api.constrains("name", "cheque_book_id")
     def _check_unique_cheque_no(self):

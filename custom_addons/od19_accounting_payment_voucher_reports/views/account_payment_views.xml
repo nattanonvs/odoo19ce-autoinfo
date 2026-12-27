@@ -127,6 +127,10 @@
                          The document type (in/out invoice·refund) is only an
                          initial filter, never a rigid one. -->
                     <page string="Invoices" name="od19_invoices">
+                        <div class="mb-2" invisible="state != 'draft'">
+                            <button name="action_open_add_bill" type="object"
+                                    string="Add bills" class="btn-secondary"/>
+                        </div>
                         <field name="od19_source_move_ids" nolabel="1"
                                readonly="state != 'draft'"
                                options="{'no_create': True, 'no_quick_create': True, 'no_create_edit': True}"
@@ -208,6 +212,46 @@
                 <field name="od19_payment_term_preview" nolabel="1" colspan="2"
                        invisible="not od19_payment_term_preview"/>
             </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================
+         Wizard: เพิ่มบิลเองในใบสำคัญ (ติ๊กเลือกจากรายการที่ยังค้าง)
+         เปิดจากปุ่ม "Add bills" ในแท็บ Invoices
+         ============================================================ -->
+    <record id="view_od19_payment_add_bill_wizard_form" model="ir.ui.view">
+        <field name="name">od19.payment.add.bill.wizard.form</field>
+        <field name="model">od19.payment.add.bill.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add bills">
+                <group>
+                    <field name="partner_id" options="{'no_create': True, 'no_open': True}"/>
+                </group>
+                <div class="mb-2 text-muted">
+                    <span>Selected: <field name="selected_count" class="oe_inline"/></span>
+                </div>
+                <field name="line_ids" nolabel="1">
+                    <list create="false" delete="false" editable="bottom"
+                          decoration-info="selected">
+                        <field name="selected"/>
+                        <field name="move_id" column_invisible="1" force_save="1"/>
+                        <field name="ref" optional="show"/>
+                        <field name="partner_id" optional="show"/>
+                        <field name="invoice_date" optional="show"/>
+                        <field name="date_due" optional="show"/>
+                        <field name="amount_residual"/>
+                        <field name="currency_id" column_invisible="1"/>
+                    </list>
+                </field>
+                <field name="company_id" invisible="1"/>
+                <field name="res_model" invisible="1"/>
+                <field name="res_id" invisible="1"/>
+                <footer>
+                    <button name="action_add" type="object"
+                            string="Add selected" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
         </field>
     </record>
 
