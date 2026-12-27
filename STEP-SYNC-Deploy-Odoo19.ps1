@@ -118,6 +118,32 @@ function Compare-Tree($MapA, $MapB) {
     return $diffs
 }
 
+# ---- Pre-flight guard (Option A): B (canonical) ต้องเป็น release state (origin/19.0) เท่านั้น ----
+# เหตุผล: B = working tree ของ repo ที่รันสคริปต์ ซึ่งเปลี่ยนตาม branch ปัจจุบัน
+# ถ้า B ไม่ใช่ release state แล้วรัน mirror (robocopy /MIR) จะทับ C (production)
+# ด้วยโค้ดที่ยังไม่ merge -> production ย้อนกลับ / ไฟล์ใน C หายไป
+$ExpectedRef = 'origin/19.0'
+$RefSpec     = "refs/remotes/$ExpectedRef"
+$HeadSha = $null
+$RefSha  = $null
+try { $HeadSha = "$(& git -C $Root rev-parse HEAD 2>$null)".Trim() }             catch { $HeadSha = $null }
+try { $RefSha  = "$(& git -C $Root rev-parse --verify --quiet $RefSpec 2>$null)".Trim() } catch { $RefSha = $null }
+
+if ([string]::IsNullOrWhiteSpace($RefSha)) {
+    Write-Log "[ยกเลิก] หา ref '$ExpectedRef' ไม่ได้ใน repo นี้ (ยังไม่ fetch?) — รัน: git fetch origin" 'Red'
+    if (-not $NoPause) { Read-Host "`nกด Enter เพื่อปิดหน้าต่างนี้" }
+    exit 1
+}
+if ($HeadSha -ne $RefSha) {
+    Write-Log "[ยกเลิก] B ต้องเป็น release state ($ExpectedRef) เท่านั้น" 'Red'
+    Write-Log ("  HEAD              : " + $HeadSha) 'Red'
+    Write-Log ("  $ExpectedRef : " + $RefSha) 'Red'
+    Write-Log "  ทางแก้: รันสคริปต์จาก checkout ที่อยู่บน 19.0 (เช่น worktree ของ 19.0) แล้วลองใหม่" 'Yellow'
+    if (-not $NoPause) { Read-Host "`nกด Enter เพื่อปิดหน้าต่างนี้" }
+    exit 1
+}
+Write-Log ("Pre-flight: B = $ExpectedRef (" + $HeadSha.Substring(0, 12) + ")") 'Green'
+
 Write-Log "=== STEP-SYNC deploy custom_addons  B -> C ===" 'Cyan'
 Write-Log "B (canonical) : $SourceRoot"
 Write-Log "C (deploy)    : $TargetRoot"
