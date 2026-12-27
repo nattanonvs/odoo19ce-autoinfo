@@ -14,7 +14,7 @@ import json
 import logging
 import re
 
-from odoo import api, models, tools
+from odoo import _, api, models, tools
 from odoo.exceptions import UserError
 
 from ..lib.client import AiClientError, chat_completion, chat_completion_stream
@@ -339,7 +339,7 @@ class Od19AiAssistant(models.AbstractModel):
         """Run the tool loop once and return a structured result dict."""
         question = (question or "").strip()
         if not question:
-            raise UserError("กรุณากรอกคำถามก่อน")
+            raise UserError(_("Please enter a question first"))
 
         config = self._get_ai_config()
         system_prompt = self._build_system_prompt(config["system_prompt"], ctx=ctx)

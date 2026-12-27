@@ -6,3 +6,4 @@ from . import od19_document_pull_wizard_line
 from . import od19_document_pull_remove_line
 from . import od19_document_pull_wizard
 from . import od19_document_pull_remove_wizard
+from . import od19_picking_assign_source

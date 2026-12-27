@@ -3,7 +3,7 @@
 
 {
     "name": "OD19 e-Tax Invoice & e-Receipt",
-    "version": "19.0.1.3.0",
+    "version": "19.0.1.4.0",
     "author": "OD19",
     "category": "Accounting/Localizations",
     "summary": "Thai e-Tax Invoice & e-Receipt (ขมธอ.3-2560) XML with XAdES digital signature",
@@ -13,6 +13,7 @@
         "mail",
         "od19_partner_thai_fields",
         "od19_accounting_dncn",
+        "od19_validation",
     ],
     "external_dependencies": {
         "python": [

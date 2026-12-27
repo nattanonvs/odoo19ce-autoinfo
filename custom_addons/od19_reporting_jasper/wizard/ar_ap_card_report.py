@@ -54,7 +54,7 @@ class ArApCardReport(models.TransientModel):
         string="Date Type",
         default="AD",
         required=True,
-        help="AD = คริสตศักราช\nBE = พุทธศักราช",
+        help="AD = Christian Era\nBE = Buddhist Era",
     )
     date_format = fields.Selection(
         [(value, value) for value in DATE_FORMATS],

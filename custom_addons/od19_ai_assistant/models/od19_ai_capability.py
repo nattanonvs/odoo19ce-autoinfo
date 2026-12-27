@@ -11,7 +11,7 @@ for whitelisted models, and always forces a non-posting ``draft`` state.
 import json
 import logging
 
-from odoo import api, models
+from odoo import _, api, models
 from odoo.exceptions import UserError
 
 from ..lib import orm_guard
@@ -108,7 +108,7 @@ class Od19AiCapability(models.AbstractModel):
     @api.model
     def preview_draft(self, model_name, values):
         if model_name not in self._draft_whitelist():
-            raise UserError("โมเดล %s ไม่อยู่ในรายการที่อนุญาต" % model_name)
+            raise UserError(_("Model %s is not in the allowed list") % model_name)
         cleaned = self._sanitize_values(model_name, values)
         # Keep native types: these values round-trip through the chat UI and
         # are handed straight back to ``create_draft``. Stringifying them would
@@ -124,7 +124,9 @@ class Od19AiCapability(models.AbstractModel):
     def create_draft(self, model_name, values):
         """Create a draft record with the current user's rights (never sudo)."""
         if not self.can_draft(model_name):
-            raise UserError("โหมดปัจจุบันไม่อนุญาตให้สร้างเอกสารร่าง")
+            raise UserError(
+                _("The current mode does not allow creating draft records")
+            )
         cleaned = self._sanitize_values(model_name, values)
         record = self.env[model_name].create(cleaned)
         self.log_call(

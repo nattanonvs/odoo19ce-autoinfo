@@ -1,0 +1,117 @@
+# OD19 Validation/i18n guard — regex allowlist.
+#
+# One regular expression per line (Python `re` syntax). Any source line that
+# matches a pattern is exempt from the guard. Blank lines and lines starting
+# with `#` are ignored.
+#
+# Prefer fixing the code (English msgid + i18n/th.po). Add an entry here only
+# for accepted, documented technical debt.
+#
+# NOTE: patterns are applied per source LINE, so an entry for a multi-line
+# attribute must only cover the text that sits on the attribute's own line.
+
+# --- R3: user-guide tour steps quote the Thai UI button label --------------
+# The ISO modules still label their workflow buttons in Thai (no i18n/th.po
+# yet), and the tours consistently quote that Thai label inside `_t()`:
+#   "Click <b>วางแผน</b> (Plan) to ..."
+# Convert together with the button i18n during the P6 label migration.
+Click <b>วางแผน</b> \(Plan\)
+
+# --- R1 false positives: English-only text that keeps a literal ' / ' -------
+# Accounting Dr/Cr pairs, Thai admin terms (Amphoe/Subdistrict), equipment
+# families (TA/ATG), file formats (PKCS#8), CV/portfolio labels, and similar
+# E2/E3 technical slashes. These are English msgids; the slash is meaningful.
+# Accept attendance punches pushed by ZKTeco ADMS / iClock compatible terminals.
+Accept attendance punches pushed by ZKTeco ADMS / iClock compatible terminals\.
+# Amphoe / District
+Amphoe / District
+# ATG / TA
+ATG / TA
+# Condition hiding the widget when it evaluates to 0 / False. Empty means the widget is always shown.
+Condition hiding the widget when it evaluates to 0 / False\. 
+# Cover Letter / Message
+Cover Letter / Message
+# Cumulative progress (percentage of completion) used to recognize revenue when the method is 'Progress / POC'.
+Cumulative progress \(percentage of completion\) used to recognize 
+# Customer cheque deposit entry (Dr Bank / Cr Cheque Received).
+Customer cheque deposit entry \(Dr Bank / Cr Cheque Received\)\.
+# Customer cheque received entry (Dr Cheque Received / Cr AR).
+Customer cheque received entry \(Dr Cheque Received / Cr AR\)\.
+# Expression evaluated by the dashboard formula engine, e.g. 'a / b * 100'.
+Expression evaluated by the dashboard formula engine, e\.g\. 'a / b \* 100'\.
+# Free text, e.g. 'THB 35,000 - 55,000 / month'. Leave empty to hide.
+Free text, e\.g\. 'THB 35,000 \- 55,000 / month'\. Leave empty to hide\.
+# Intercompany due to / due from accounts reconciled at period close.
+Intercompany due to / due from accounts reconciled at period close\.
+# Intercompany due to / due from accounts reconciled by the Intercompany Clearing wizard.
+Intercompany due to / due from accounts reconciled by the Intercompany Clearing wizard\.
+# Invoice / bill lines staged when the payment was created in Prepare mode; they are reconciled automatically on Post.
+Invoice / bill lines staged when the payment was created in 
+# LinkedIn / Portfolio URL
+LinkedIn / Portfolio URL
+# Lots / serials whose warranty is covered by this contract.
+Lots / serials whose warranty is covered by this contract\.
+# Net received / paid amount = amount − WHT − Fees. VAT is not deducted from the received amount (decision K9).
+Net received / paid amount = amount − WHT − Fees\. VAT is not 
+# Payments that settled / are staged to settle this document, including the ones held for reconciliation.
+Payments that settled / are staged to settle this document, 
+# PKCS#8 / PKCS#1 PEM private key matching the certificate.
+PKCS\#8 / PKCS\#1 PEM private key matching the certificate\.
+# Portal: Expenses / Advances entries
+Portal: Expenses / Advances entries
+# Raw PIN / Badge ID read from the device.
+Raw PIN / Badge ID read from the device\.
+# Receipt / delivery the quantity of this line was pulled from (style B: bill by receipt / delivery).
+Receipt / delivery the quantity of this line was pulled from 
+# Reference period of the period comparison shown on a KPI. Previous month / quarter shift the whole period window back by one month or three months, keeping its length.
+Reference period of the period comparison shown on a KPI\. 
+# Resume / CV
+Resume / CV
+# Secondary / accent brand color used across the website (hex).
+Secondary / accent brand color used across the website \(hex\)\.
+# Select the type of receipt document, which drives the document number series (receipt RE… / tax invoice TI…). Not used for outbound payments.
+Select the type of receipt document, which drives the document 
+# Service / Customer
+Service / Customer
+# Subdistrict / Tambon
+Subdistrict / Tambon
+# Summary of voucher numbers, prepare / approve state and payment state, shown on the bill for retrospective audit.
+Summary of voucher numbers, prepare / approve state and payment 
+# Supplier cheque issued entry (Dr AP / Cr Cheque Issued).
+Supplier cheque issued entry \(Dr AP / Cr Cheque Issued\)\.
+# Supplier cheque paid entry (Dr Cheque Issued / Cr Bank).
+Supplier cheque paid entry \(Dr Cheque Issued / Cr Bank\)\.
+# Suspense / Intercompany Clearing
+Suspense / Intercompany Clearing
+# Suspense / pending-investigation accounts cleared at period close.
+Suspense / pending\-investigation accounts cleared at period close\.
+# Suspense / pending-investigation accounts reconciled by the Suspense Clearing wizard.
+Suspense / pending\-investigation accounts reconciled by the Suspense Clearing wizard\.
+# System / Version
+System / Version
+# TA / ATG
+TA / ATG
+# TA / ATG Equipment
+TA / ATG Equipment
+# Tick to manage this contract as a recurring service contract (PM / AMC). Service contracts appear under Accounting > Customers > Service Contracts.
+Tick to manage this contract as a recurring service contract 
+# Willing to Travel / Work on Site
+Willing to Travel / Work on Site
+
+# --- P1c E1 official Thai form codes (bilingual kept as-is) ---
+Account receiving the consolidated WHT payable before remitting 
+Account receiving the net VAT payable at period close \(ภ\.พ\.30\)\.
+Control account accumulating input VAT cleared by the VAT Clearing \(ภ\.พ\.30\) wizard\.
+Control account accumulating output VAT cleared by the VAT Clearing \(ภ\.พ\.30\) wizard\.
+Issue Thai e\-Tax Invoice \& e\-Receipt \(ขมธอ\.3\-2560\) for customer 
+PND3 Register \(แบบแสดงรายการ ภ\.ง\.ด\.3\)
+PND50 Register \(แบบแสดงรายการ ภ\.ง\.ด\.50\)
+PND51 Register \(แบบแสดงรายการ ภ\.ง\.ด\.51\)
+PND53 Register \(แบบแสดงรายการ ภ\.ง\.ด\.53\)
+PND54 Register \(แบบแสดงรายการ ภ\.ง\.ด\.54\)
+PP30 Register \(แบบแสดงรายการภาษีมูลค่าเพิ่ม ภ\.พ\.30\)
+PP36 Register \(รายงานภาษีนำส่ง ภ\.พ\.36\)
+PP40 SBT Register \(รายงานภาษีธุรกิจเฉพาะ ภ\.ธ\.40\)
+SBC3 DBD Filing \(งบการเงินนำส่ง DBD ส\.บช\.3\)
+e\-Withholding Tax \(นำส่ง ภ\.ง\.ด\. อิเล็กทรอนิกส์\)
+ลูกหนี้เงินประกันผลงาน \- the account the withheld retention is 

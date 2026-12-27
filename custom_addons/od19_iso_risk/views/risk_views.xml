@@ -5,7 +5,7 @@
         <field name="name">od19.iso.risk.tree</field>
         <field name="model">od19.iso.risk</field>
         <field name="arch" type="xml">
-            <list string="ความเสี่ยงและโอกาส" decoration-danger="risk_level == 'critical'" decoration-warning="risk_level in ('high','medium')">
+            <list string="Risk &amp; Opportunity" decoration-danger="risk_level == 'critical'" decoration-warning="risk_level in ('high','medium')">
                 <field name="name"/>
                 <field name="title"/>
                 <field name="risk_type"/>
@@ -23,16 +23,16 @@
         <field name="name">od19.iso.risk.form</field>
         <field name="model">od19.iso.risk</field>
         <field name="arch" type="xml">
-            <form string="ความเสี่ยงและโอกาส">
+            <form string="Risk &amp; Opportunity">
                 <header>
-                    <button name="action_identified" type="object" string="ระบุ" invisible="state != 'draft'"/>
-                    <button name="action_analyzed" type="object" string="วิเคราะห์" invisible="state not in ('draft','identified')"/>
-                    <button name="action_evaluated" type="object" string="ประเมิน" invisible="state not in ('identified','analyzed')"/>
-                    <button name="action_treated" type="object" string="ดำเนินการ" invisible="state not in ('analyzed','evaluated')"/>
-                    <button name="action_monitored" type="object" string="เฝ้าดู" invisible="state not in ('treated','evaluated')"/>
-                    <button name="action_close" type="object" string="ปิด" class="btn-primary" invisible="state not in ('treated','monitored')"/>
-                    <button name="action_cancel" type="object" string="ยกเลิก" invisible="state in ('closed','cancel')"/>
-                    <button name="action_reset_to_draft" type="object" string="กลับเป็นร่าง" invisible="state not in ('cancel','identified')"/>
+                    <button name="action_identified" type="object" string="Specify" invisible="state != 'draft'"/>
+                    <button name="action_analyzed" type="object" string="Analyze" invisible="state not in ('draft','identified')"/>
+                    <button name="action_evaluated" type="object" string="Assess" invisible="state not in ('identified','analyzed')"/>
+                    <button name="action_treated" type="object" string="Process" invisible="state not in ('analyzed','evaluated')"/>
+                    <button name="action_monitored" type="object" string="Watch" invisible="state not in ('treated','evaluated')"/>
+                    <button name="action_close" type="object" string="Close" class="btn-primary" invisible="state not in ('treated','monitored')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('closed','cancel')"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state not in ('cancel','identified')"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -55,14 +55,14 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="รายละเอียด">
+                        <page string="Details">
                             <group>
                                 <field name="description" colspan="2"/>
                                 <field name="cause" colspan="2"/>
                                 <field name="consequence" colspan="2"/>
                             </group>
                         </page>
-                        <page string="วิเคราะห์และประเมิน">
+                        <page string="Analyze and Assess">
                             <group>
                                 <field name="likelihood"/>
                                 <field name="severity"/>
@@ -70,7 +70,7 @@
                                 <field name="risk_level" readonly="1"/>
                             </group>
                         </page>
-                        <page string="การดำเนินการ">
+                        <page string="Action">
                             <group>
                                 <field name="treatment_type"/>
                                 <field name="treatment_plan" colspan="2"/>
@@ -89,7 +89,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="ผลหลังดำเนินการ">
+                        <page string="Result After Action">
                             <group>
                                 <field name="residual_likelihood"/>
                                 <field name="residual_severity"/>

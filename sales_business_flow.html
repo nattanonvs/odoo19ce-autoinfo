@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผนภาพกระบวนการธุรกิจฝ่ายขาย — Sales Business Flow · Odoo 19 AutoInfo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#9E2424; --maroon-dark:#7c1b1b; --maroon-soft:#fbf5f5; --maroon-line:#ecd7d7;
+    --ink:#24211f; --muted:#6b6560; --line:#e3e3e3; --paper:#ffffff; --bg:#eceef1;
+    --ok:#1f7a4d; --okbg:#e8f5ee; --warn:#8a6a1b; --warnbg:#fdf6e3;
+    --info:#1f5fa8; --infobg:#ecf3fb; --danger:#a12b2b; --dangerbg:#fdeeee;
+    --radius:14px; --shadow:0 6px 20px rgba(36,33,31,.08);
+    /* role colors */
+    --c-admin:#6b6560; --c-sales:#9E2424; --c-approver:#a06a12; --c-project:#1f5fa8;
+    --c-wh:#1f7a4d; --c-acc:#6b3fa0; --c-service:#0e7490; --c-cust:#b45309;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Sarabun","Noto Sans Thai",Tahoma,"Arial Unicode MS",sans-serif;
+    font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .doc{max-width:1240px;margin:0 auto;background:var(--paper);box-shadow:var(--shadow)}
+  a{color:var(--maroon);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:"Cascadia Code",Consolas,"Courier New",monospace;background:#f4f1ef;
+    border:1px solid #e7e2df;border-radius:5px;padding:1px 6px;font-size:12.5px;color:#5a3b3b}
+
+  /* ---------- Cover ---------- */
+  .cover{background:linear-gradient(150deg,#8f2020 0%,#b13a3a 55%,#9E2424 100%);
+    color:#fff;padding:52px 56px 44px;position:relative;overflow:hidden}
+  .cover::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;
+    border-radius:50%;background:rgba(255,255,255,.07)}
+  .cover::before{content:"";position:absolute;left:-100px;bottom:-150px;width:300px;height:300px;
+    border-radius:50%;background:rgba(255,255,255,.05)}
+  .brandline{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .brandmark{width:38px;height:38px;border-radius:10px;background:#fff;color:var(--maroon);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.18)}
+  .brandline small{font-size:12.5px;letter-spacing:.08em;opacity:.9;text-transform:uppercase}
+  .cover h1{font-size:30px;line-height:1.4;margin:0 0 8px;font-weight:700}
+  .cover h2{font-size:17px;font-weight:400;margin:0 0 22px;opacity:.95}
+  .cover .lede{font-size:14.5px;max-width:780px;opacity:.95;border-left:3px solid rgba(255,255,255,.55);
+    padding-left:16px;margin:0 0 26px}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;position:relative;z-index:2}
+  .meta div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    border-radius:10px;padding:9px 13px;backdrop-filter:blur(4px)}
+  .meta span{display:block;font-size:11px;opacity:.85;letter-spacing:.03em}
+  .meta strong{font-size:13.5px;font-weight:600}
+
+  .body{padding:0 56px 60px}
+  h2.sec{font-size:21px;font-weight:700;color:var(--maroon-dark);margin:48px 0 6px;padding-bottom:10px;
+    border-bottom:2px solid var(--maroon-line);display:flex;align-items:center;gap:12px}
+  h2.sec .num{flex:0 0 auto;background:var(--maroon);color:#fff;width:32px;height:32px;border-radius:9px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+  h3{font-size:17px;font-weight:600;margin:26px 0 8px}
+  p{margin:8px 0}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+
+  /* ---------- Legend ---------- */
+  .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+  .lg{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;
+    padding:9px 12px;background:#fff;font-size:13px}
+  .lg .sw{width:14px;height:14px;border-radius:4px;flex:0 0 auto}
+  .lg-admin .sw{background:var(--c-admin)} .lg-sales .sw{background:var(--c-sales)}
+  .lg-approver .sw{background:var(--c-approver)} .lg-project .sw{background:var(--c-project)}
+  .lg-wh .sw{background:var(--c-wh)} .lg-acc .sw{background:var(--c-acc)}
+  .lg-service .sw{background:var(--c-service)} .lg-cust .sw{background:var(--c-cust)}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border:1px solid var(--maroon-line);
+    border-radius:12px;padding:9px 12px;margin:18px 0 12px;box-shadow:var(--shadow)}
+  .toolbar .grp{display:flex;align-items:center;gap:6px}
+  .toolbar .sep{width:1px;height:22px;background:var(--maroon-line);margin:0 4px}
+  .btn{font-family:inherit;font-size:13px;font-weight:600;color:var(--maroon-dark);background:#fff;
+    border:1px solid var(--maroon-line);border-radius:9px;padding:6px 12px;cursor:pointer;line-height:1}
+  .btn:hover{background:var(--maroon-soft)}
+  .btn.primary{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+  .btn.primary:hover{background:var(--maroon-dark)}
+  .btn.icon{padding:6px 11px;font-size:15px}
+  .zoomval{font-variant-numeric:tabular-nums;font-weight:700;color:var(--maroon-dark);min-width:46px;text-align:center}
+  .hint{font-size:12.5px;color:var(--muted);margin-left:auto}
+
+  /* ---------- Diagram viewport / canvas ---------- */
+  .viewport{position:relative;height:74vh;min-height:520px;overflow:hidden;border:1px solid var(--maroon-line);
+    border-radius:14px;background:
+      linear-gradient(0deg,rgba(158,36,36,.02),rgba(158,36,36,.02)),
+      repeating-linear-gradient(0deg,#fff 0 23px,#f7f5f4 23px 24px),
+      repeating-linear-gradient(90deg,#fff 0 23px,#f7f5f4 23px 24px);
+    background-blend-mode:normal;cursor:grab}
+  .viewport.grabbing{cursor:grabbing}
+  .canvas{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform}
+  .grid{position:relative;display:grid;
+    grid-template-columns:158px repeat(13,190px);
+    grid-auto-rows:auto;gap:6px 8px;padding:12px;width:max-content}
+
+  /* stage header row */
+  .hd{grid-row:1;display:flex;align-items:center;gap:7px;background:linear-gradient(120deg,#8f2020,#a93030);
+    color:#fff;border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:600;position:relative}
+  .hd .hn{flex:0 0 auto;background:rgba(255,255,255,.22);border-radius:6px;font-weight:700;
+    font-size:11.5px;padding:1px 7px}
+  .hd .ht{line-height:1.25}
+  .hd .ha{position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--maroon);
+    font-weight:700;font-size:15px;z-index:3}
+
+  /* lane band + label */
+  .band{grid-column:1/-1;border-radius:10px;align-self:stretch;z-index:0;
+    background:#fcfbfb;border:1px solid #f0ecec}
+  .band.alt{background:#faf7f7}
+  .lane-label{grid-column:1;display:flex;flex-direction:column;justify-content:center;gap:2px;
+    border-radius:10px;padding:8px 10px;color:#fff;font-size:12.5px;font-weight:600;z-index:2;position:relative}
+  .lane-label .ll-role{font-size:13px}
+  .lane-label .ll-en{font-size:10.5px;font-weight:400;opacity:.85}
+  .l-admin{background:var(--c-admin)} .l-sales{background:var(--c-sales)} .l-approver{background:var(--c-approver)}
+  .l-project{background:var(--c-project)} .l-wh{background:var(--c-wh)} .l-acc{background:var(--c-acc)}
+  .l-service{background:var(--c-service)} .l-cust{background:var(--c-cust)}
+
+  .colbg{grid-row:2/-1;align-self:stretch;z-index:0;border-radius:8px;background:transparent}
+  .colbg.tint{background:rgba(158,36,36,.035)}
+
+  /* node stack + cards */
+  .stack{display:flex;flex-direction:column;gap:7px;z-index:1;align-self:start}
+  .nd{display:block;background:#fff;border:1px solid var(--line);border-left:4px solid var(--c,var(--maroon));
+    border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--ink);text-align:left;
+    box-shadow:0 2px 6px rgba(36,33,31,.06);transition:transform .14s,box-shadow .14s,border-color .14s;font-family:inherit}
+  .nd:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(36,33,31,.15);border-color:var(--c,var(--maroon))}
+  .nd.active{outline:2px solid var(--c,var(--maroon));outline-offset:1px}
+  .nd .t{display:flex;gap:6px;align-items:flex-start;font-weight:600;font-size:12.8px;line-height:1.3}
+  .nd .k{flex:0 0 auto;font-size:10px;font-weight:700;background:var(--maroon-soft);color:var(--maroon);
+    border:1px solid var(--maroon-line);border-radius:5px;padding:0 5px;line-height:1.55}
+  .nd .st{font-size:10.8px;color:var(--muted);margin-top:3px;line-height:1.4}
+  .nd .mo{display:inline-block;font-size:9.8px;color:#8a6a1b;background:var(--warnbg);border:1px solid #efe0b3;
+    border-radius:5px;padding:0 5px;margin-top:4px}
+  .nd .tag{display:inline-block;font-size:9.8px;font-weight:700;border-radius:5px;padding:0 6px;margin-top:4px}
+  .tag.gate{background:var(--dangerbg);color:#7c2020;border:1px solid #f1cccc}
+  .tag.appr{background:var(--warnbg);color:#6b5214;border:1px solid #efe0b3}
+  .tag.evid{background:var(--okbg);color:#155e3b;border:1px solid #cdeddc}
+  .tag.doc{background:var(--infobg);color:#173f6e;border:1px solid #cfe0f3}
+
+  /* role coloring of nodes */
+  .r-sales{--c:var(--c-sales)} .r-admin{--c:var(--c-admin)} .r-approver{--c:var(--c-approver)}
+  .r-project{--c:var(--c-project)} .r-wh{--c:var(--c-wh)} .r-acc{--c:var(--c-acc)}
+  .r-cust{--c:var(--c-cust)}
+
+  /* ---------- State machine strips ---------- */
+  .sm{border:1px solid var(--maroon-line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+  .sm .sm-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;color:var(--maroon-dark);
+    font-size:14.5px;margin-bottom:8px}
+  .sm .sm-h code{font-size:11.5px}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 2px}
+  .flow .stp{background:#fff;border:1px solid var(--maroon-line);border-radius:8px;padding:5px 12px;font-size:12.8px;font-weight:500}
+  .flow .stp.cur{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+  .flow .stp.end{background:var(--okbg);border-color:#cdeddc;color:#155e3b}
+  .flow .stp.bad{background:var(--dangerbg);border-color:#f1cccc;color:#7c2020}
+  .flow .arrow{color:var(--maroon);font-weight:700}
+  .flow .lbl{font-size:11.5px;color:var(--muted);margin-left:6px}
+
+  /* ---------- Tables ---------- */
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.3px;border:1px solid var(--maroon-line);
+    border-radius:10px;overflow:hidden}
+  thead th{background:var(--maroon);color:#fff;font-weight:600;text-align:left;padding:9px 12px;font-size:13px}
+  tbody td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}
+  tbody tr:nth-child(even){background:#fcfafa}
+  td code{font-size:11.5px}
+
+  /* ---------- Detail drawer ---------- */
+  .drawer{position:fixed;top:0;right:0;height:100%;width:420px;max-width:92vw;background:#fff;z-index:200;
+    box-shadow:-10px 0 34px rgba(36,33,31,.22);transform:translateX(105%);transition:transform .25s ease;
+    display:flex;flex-direction:column}
+  .drawer.open{transform:translateX(0)}
+  .drawer .dr-head{background:linear-gradient(120deg,#8f2020,#a93030);color:#fff;padding:16px 18px;position:relative}
+  .drawer .dr-head .dr-stage{font-size:11.5px;opacity:.9;letter-spacing:.03em}
+  .drawer .dr-head h3{margin:2px 0 6px;color:#fff;font-size:18px}
+  .drawer .dr-head .dr-role{font-size:12.5px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
+    border-radius:999px;padding:1px 10px;display:inline-block}
+  .drawer .dr-close{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.18);color:#fff;border:none;
+    border-radius:8px;width:30px;height:30px;font-size:15px;cursor:pointer;font-family:inherit}
+  .drawer .dr-close:hover{background:rgba(255,255,255,.32)}
+  .drawer .dr-body{padding:16px 18px 40px;overflow:auto}
+  .drawer h4{font-size:12.5px;color:var(--maroon-dark);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+  .drawer h4:first-child{margin-top:0}
+  .drawer ul{margin:0;padding-left:18px}
+  .drawer li{margin:4px 0;font-size:13.3px}
+  .drawer .dr-doc{font-size:13.3px;display:flex;flex-wrap:wrap;gap:6px}
+  .drawer .dr-doc span{background:var(--infobg);border:1px solid #cfe0f3;color:#173f6e;border-radius:7px;
+    padding:2px 9px;font-size:12px;font-family:Consolas,monospace}
+  .drawer .dr-mods{display:flex;flex-direction:column;gap:5px}
+  .drawer .dr-mods span{background:var(--warnbg);border:1px solid #efe0b3;color:#6b5214;border-radius:7px;
+    padding:3px 10px;font-size:12.3px;font-family:Consolas,monospace}
+  .drawer .dr-gate{background:var(--dangerbg);border:1px solid #f1cccc;color:#7c2020;border-radius:10px;
+    padding:9px 12px;font-size:13px;margin-top:6px}
+  .drawer .dr-ref{font-size:11.5px;color:var(--muted);font-family:Consolas,monospace;margin-top:6px;word-break:break-all}
+  .scrim{position:fixed;inset:0;background:rgba(36,33,31,.35);z-index:150;opacity:0;pointer-events:none;transition:opacity .25s}
+  .scrim.open{opacity:1;pointer-events:auto}
+
+  .callout{border-radius:12px;padding:12px 15px 12px 42px;margin:14px 0;position:relative;border:1px solid;font-size:13.8px}
+  .callout::before{position:absolute;left:14px;top:11px;font-size:15px;font-weight:700}
+  .callout.note{background:var(--infobg);border-color:#cfe0f3;color:#173f6e}
+  .callout.note::before{content:"i";font-style:italic}
+  .callout.tip{background:var(--okbg);border-color:#cdeddc;color:#155e3b}
+  .callout.tip::before{content:"\2713"}
+
+  .doc-footer{text-align:center;color:var(--muted);font-size:12.3px;padding:20px 56px 32px;border-top:1px solid var(--line)}
+  .toplink{position:fixed;right:22px;bottom:22px;z-index:80;background:var(--maroon);color:#fff;border:none;
+    border-radius:999px;padding:10px 16px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    box-shadow:0 6px 18px rgba(158,36,36,.35);display:none}
+  .toplink.show{display:block}
+
+  @media (max-width:820px){
+    .cover,.body,.doc-footer{padding-left:20px;padding-right:20px}
+    .cover h1{font-size:23px}
+    .hint{display:none}
+  }
+  @media print{
+    body{background:#fff;font-size:11pt}
+    .doc{max-width:none;box-shadow:none}
+    .toolbar,.toplink,.drawer,.scrim{display:none !important}
+    .viewport{height:auto;min-height:0;overflow:visible;border:none;background:none}
+    .canvas{position:static;transform:none !important}
+    .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .hd,.lane-label,.nd,.band,.sm,.callout{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    h2.sec{page-break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<article class="doc" id="top">
+
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">S</div>
+      <small>AutoInfo · Odoo 19 Community · Sales Business Flow</small>
+    </div>
+    <h1>แผนภาพกระบวนการธุรกิจฝ่ายขาย<br>Sales Business Flow — End-to-End</h1>
+    <h2>ตั้งแต่เตรียมทีมขาย → ใบเสนอราคา → อนุมัติ → สัญญา → คำสั่งส่งของ (DI) → ส่งมอบ → วางบิล/e-Tax → รับชำระ → หลังการขาย</h2>
+    <p class="lede">
+      แผนภาพ “การใช้งานตามกระบวนการธุรกิจการขาย” ของระบบ AutoInfo จัดทำจากโค้ดจริงของโมดูล custom
+      (<code>od19_*</code>) โดยแสดง <strong>2 มุมมองในหน้าเดียว</strong> — (1) <strong>Swimlane ตามบทบาท/แผนก</strong>
+      ว่าใครทำอะไรในแต่ละขั้น และ (2) <strong>ลำดับสถานะเอกสาร</strong> (state machine) ของแต่ละเอกสาร
+      พร้อม <strong>จุดตรวจสอบ/การอนุมัติ (gate)</strong> และ <strong>จุดส่งต่อระหว่างฝ่าย (handoff)</strong>
+      คลิกที่กล่องในแผนภาพเพื่อดูรายละเอียดวิธีใช้ได้ทันที
+    </p>
+    <div class="meta">
+      <div><span>ระบบพื้นฐาน</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ครบวงจร รวมโมดูล custom</strong></div>
+      <div><span>มุมมอง</span><strong>Swimlane ตามบทบาท + สถานะเอกสาร</strong></div>
+      <div><span>อ้างอิง</span><strong>custom_addons/od19_sales_* · od19_sale_* · od19_delivery_instruction</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ================= LEGEND ================= -->
+    <h2 class="sec"><span class="num">1</span> วิธีอ่านแผนภาพ (Legend)</h2>
+    <p class="small muted">แถว (row) = แผนก/บทบาทที่รับผิดชอบ · คอลัมน์ (column) = ขั้นตอนที่ 1→13 จากซ้ายไปขวา · สีขอบซ้ายของกล่องบอกบทบาทเจ้าของงาน</p>
+    <div class="legend">
+      <div class="lg lg-admin"><span class="sw"></span> ผู้ดูแลระบบ / ฝ่ายบุคคล (Admin · HR)</div>
+      <div class="lg lg-sales"><span class="sw"></span> ฝ่ายขาย (Sales)</div>
+      <div class="lg lg-approver"><span class="sw"></span> ผู้จัดการ / ผู้อำนวยการ (Approver)</div>
+      <div class="lg lg-project"><span class="sw"></span> ฝ่ายโครงการ / วิศวกรรม (Project)</div>
+      <div class="lg lg-wh"><span class="sw"></span> ฝ่ายคลังสินค้า (Warehouse)</div>
+      <div class="lg lg-acc"><span class="sw"></span> ฝ่ายบัญชี–การเงิน (Accounting)</div>
+      <div class="lg lg-service"><span class="sw"></span> ฝ่ายบริการหลังการขาย (After-Sales)</div>
+      <div class="lg lg-cust"><span class="sw"></span> ลูกค้า (ภายนอก)</div>
+    </div>
+    <div class="legend">
+      <div class="lg"><span class="tag gate" style="margin:0">gate</span> จุดตรวจสอบ/ด่านบล็อก</div>
+      <div class="lg"><span class="tag appr" style="margin:0">approval</span> จุดอนุมัติ</div>
+      <div class="lg"><span class="tag evid" style="margin:0">evidence</span> ต้องมีหลักฐาน</div>
+      <div class="lg"><span class="tag doc" style="margin:0">doc</span> เอกสาร/สถานะที่เปลี่ยน</div>
+    </div>
+
+    <!-- ================= DIAGRAM ================= -->
+    <h2 class="sec"><span class="num">2</span> Swimlane ตามบทบาท (Role Swimlane)</h2>
+    <p class="small muted">ใช้ปุ่ม <strong>ซูม / พอดีจอ</strong> ด้านล่าง · เลื่อนเมาส์เพื่อซูม · ลากเพื่อเลื่อนแผนภาพ · คลิกกล่องเพื่อดูวิธีใช้</p>
+
+    <div class="toolbar">
+      <div class="grp">
+        <button class="btn icon" id="zoomOut" title="ซูมออก">−</button>
+        <span class="zoomval" id="zoomVal">100%</span>
+        <button class="btn icon" id="zoomIn" title="ซูมเข้า">+</button>
+      </div>
+      <div class="sep"></div>
+      <button class="btn" id="fitBtn">พอดีจอ</button>
+      <button class="btn" id="resetBtn">รีเซ็ต 100%</button>
+      <div class="sep"></div>
+      <button class="btn" id="printBtn">พิมพ์ / บันทึก PDF</button>
+      <span class="hint">เลื่อนเมาส์ = ซูม · ลากพื้นที่ว่าง = เลื่อน · ดับเบิลคลิก = รีเซ็ต</span>
+    </div>
+
+    <div class="viewport" id="viewport">
+      <div class="canvas" id="canvas">
+        <div class="grid" id="grid">
+
+          <!-- ---------- lane bands (behind) ---------- -->
+          <div class="band" style="grid-row:2"></div>
+          <div class="band alt" style="grid-row:3"></div>
+          <div class="band" style="grid-row:4"></div>
+          <div class="band alt" style="grid-row:5"></div>
+          <div class="band" style="grid-row:6"></div>
+          <div class="band alt" style="grid-row:7"></div>
+          <div class="band" style="grid-row:8"></div>
+          <div class="band alt" style="grid-row:9"></div>
+          <!-- column tints -->
+          <div class="colbg tint" style="grid-column:3"></div>
+          <div class="colbg tint" style="grid-column:5"></div>
+          <div class="colbg tint" style="grid-column:7"></div>
+          <div class="colbg tint" style="grid-column:9"></div>
+          <div class="colbg tint" style="grid-column:11"></div>
+          <div class="colbg tint" style="grid-column:13"></div>
+
+          <!-- ---------- stage headers (row 1) ---------- -->
+          <div class="hd" style="grid-column:2;grid-row:1"><span class="hn">1</span><span class="ht">เตรียมทีมขาย</span><span class="ha">›</span></div>
+          <div class="hd" style="grid-column:3;grid-row:1"><span class="hn">2</span><span class="ht">ตรวจความเสี่ยง / วงเงินเชื่อ</span><span class="ha">›</span></div>
+          <div class="hd" style="grid-column:4;grid-row:1"><span class="hn">3</span><span class="ht">สร้างใบเสนอราคา</span><span class="ha">›</span></div>
+          <div class="hd" style="grid-column:5;grid-row:1"><span class="hn">4</span><span class="ht">อนุมัติตามวงเงิน</span><span class="ha">›</span></div>
+          <div class="hd" style="grid-column:6;grid-row:1"><span class="hn">5</span><span class="ht">ยืนยันใบสั่งขาย</span><span class="ha">›</span></div>
+          <div class="hd" style="grid-column:7;grid-row:1"><span class="hn">6</span><span class="ht">สัญญา &amp; งวดวางบิล</span><span class="ha">›</span></div>
+          <div class="hd" style="grid-column:8;grid-row:1"><span class="hn">7</span><span class="ht">คำสั่งส่งของ (Delivery Instruction)</span><span class="ha">›</span></div>
+          <div class="hd" style="grid-column:9;grid-row:1"><span class="hn">8</span><span class="ht">เปิดโครงการ / เตรียมส่ง</span><span class="ha">›</span></div>
+          <div class="hd" style="grid-column:10;grid-row:1"><span class="hn">9</span><span class="ht">ส่งมอบ &amp; เก็บหลักฐาน</span><span class="ha">›</span></div>
+          <div class="hd" style="grid-column:11;grid-row:1"><span class="hn">10</span><span class="ht">คำขอเปิดบิลกลาง</span><span class="ha">›</span></div>
+          <div class="hd" style="grid-column:12;grid-row:1"><span class="hn">11</span><span class="ht">ใบกำกับภาษี &amp; e-Tax</span><span class="ha">›</span></div>
+          <div class="hd" style="grid-column:13;grid-row:1"><span class="hn">12</span><span class="ht">รับชำระ &amp; Retention</span><span class="ha">›</span></div>
+          <div class="hd" style="grid-column:14;grid-row:1"><span class="hn">13</span><span class="ht">หลังการขาย &amp; บริการ</span></div>
+
+          <!-- ---------- lane labels ---------- -->
+          <div class="lane-label l-admin" style="grid-column:1;grid-row:2"><span class="ll-role">ผู้ดูแลระบบ / HR</span><span class="ll-en">Admin · HR</span></div>
+          <div class="lane-label l-sales" style="grid-column:1;grid-row:3"><span class="ll-role">ฝ่ายขาย</span><span class="ll-en">Sales</span></div>
+          <div class="lane-label l-approver" style="grid-column:1;grid-row:4"><span class="ll-role">ผู้จัดการ/ผู้อำนวยการ</span><span class="ll-en">Approver</span></div>
+          <div class="lane-label l-project" style="grid-column:1;grid-row:5"><span class="ll-role">โครงการ/วิศวกรรม</span><span class="ll-en">Project</span></div>
+          <div class="lane-label l-wh" style="grid-column:1;grid-row:6"><span class="ll-role">คลังสินค้า</span><span class="ll-en">Warehouse</span></div>
+          <div class="lane-label l-acc" style="grid-column:1;grid-row:7"><span class="ll-role">บัญชี–การเงิน</span><span class="ll-en">Accounting</span></div>
+          <div class="lane-label l-service" style="grid-column:1;grid-row:8"><span class="ll-role">บริการหลังการขาย</span><span class="ll-en">After-Sales</span></div>
+          <div class="lane-label l-cust" style="grid-column:1;grid-row:9"><span class="ll-role">ลูกค้า</span><span class="ll-en">Customer</span></div>
+
+          <!-- ================= ROW 2 · Admin / HR ================= -->
+          <div class="stack" style="grid-column:2;grid-row:2">
+            <button class="nd r-admin" data-key="n_setup">
+              <span class="t"><span class="k">1</span>เตรียมทีมขาย &amp; สิทธิ์ผู้ใช้</span>
+              <span class="st">สร้างพนักงาน → ผูก User → มอบบทบาท → ตั้งลำดับเลขเอกสารต่อแผนก</span>
+              <span class="mo">od19_role_catalog</span>
+            </button>
+          </div>
+
+          <!-- ================= ROW 3 · Sales ================= -->
+          <div class="stack" style="grid-column:3;grid-row:3">
+            <button class="nd r-sales" data-key="n_reqcredit">
+              <span class="t"><span class="k">2</span>ขอวงเงินเชื่อลูกค้า</span>
+              <span class="st">ปุ่ม “Request Credit” บนฟอร์มลูกค้า → สถานะ Pending</span>
+              <span class="tag gate">gate</span> <span class="mo">od19_sales_customer_risk_gate</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:4;grid-row:3">
+            <button class="nd r-sales" data-key="n_quote">
+              <span class="t"><span class="k">3</span>สร้างใบเสนอราคา</span>
+              <span class="st">sale.order: draft → sent · ออกเลข QB/QT/QI/QD อัตโนมัติ</span>
+              <span class="mo">od19_quotation_document_sequence</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:6;grid-row:3">
+            <button class="nd r-sales" data-key="n_confirm">
+              <span class="t"><span class="k">5</span>ยืนยันใบสั่งขาย (SO)</span>
+              <span class="st">sale.order: waiting_approval → sale · ประทับตรา CONFIRMED</span>
+              <span class="tag appr">confirm</span> <span class="mo">od19_sales_confirm_stamp</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:7;grid-row:3">
+            <button class="nd r-sales" data-key="n_contract">
+              <span class="t"><span class="k">6</span>สร้าง/อนุมัติสัญญา</span>
+              <span class="st">od19.sales.contract: draft → approved → active</span>
+              <span class="mo">od19_sales_contract_core</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:8;grid-row:3">
+            <button class="nd r-sales" data-key="n_di_sales">
+              <span class="t"><span class="k">7</span>สร้างคำสั่งส่งของ (DI)</span>
+              <span class="st">od19.delivery.instruction: draft → submitted · ระบุ qty/วันส่ง/การวางบิล</span>
+              <span class="tag doc">doc</span> <span class="mo">od19_delivery_instruction</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:10;grid-row:3">
+            <button class="nd r-sales" data-key="n_evidence">
+              <span class="t"><span class="k">9</span>อัปโหลดหลักฐานวางบิล</span>
+              <span class="st">readiness: waiting → ready (ต้องติ๊ก Verified)</span>
+              <span class="tag evid">evidence</span> <span class="mo">od19_sales_billing_evidence</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:11;grid-row:3">
+            <button class="nd r-sales" data-key="n_breq">
+              <span class="t"><span class="k">10</span>สร้างคำขอเปิดบิล</span>
+              <span class="st">จาก SO (invoice_policy = order) → Submit</span>
+              <span class="mo">od19_billing_request</span>
+            </button>
+          </div>
+
+          <!-- ================= ROW 4 · Approver ================= -->
+          <div class="stack" style="grid-column:5;grid-row:4">
+            <button class="nd r-approver" data-key="n_tier">
+              <span class="t"><span class="k">4</span>Tier Validation ตามวงเงิน</span>
+              <span class="st">Manager → Director กด Approve ครบทุกชั้น</span>
+              <span class="tag appr">approval</span> <span class="mo">od19_sales_oca_bridge_workflow</span>
+            </button>
+          </div>
+
+          <!-- ================= ROW 5 · Project ================= -->
+          <div class="stack" style="grid-column:9;grid-row:5">
+            <button class="nd r-project" data-key="n_project">
+              <span class="t"><span class="k">8</span>เปิดโครงการ / แบ่งงาน</span>
+              <span class="st">สร้าง project, มอบหมายวิศวกร, ลงเวลา, วิเคราะห์ P&amp;L</span>
+              <span class="mo">od19_sales_project_context</span>
+            </button>
+          </div>
+
+          <!-- ================= ROW 6 · Warehouse ================= -->
+          <div class="stack" style="grid-column:8;grid-row:6">
+            <button class="nd r-wh" data-key="n_di_wh">
+              <span class="t"><span class="k">7</span>รับ &amp; ดำเนินการตาม DI</span>
+              <span class="st">received → in_progress → completed · ผูก move เข้าใบส่งของ</span>
+              <span class="tag gate">gate</span> <span class="mo">od19_delivery_instruction</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:9;grid-row:6">
+            <button class="nd r-wh" data-key="n_whprep">
+              <span class="t"><span class="k">8</span>เตรียมส่งของ</span>
+              <span class="st">ใบส่งของ WH/{DEPT}/OUT · ใบปะหน้า FM-PU-12 · ใบเบิกของ</span>
+              <span class="tag doc">doc</span> <span class="mo">od19_delivery_label</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:10;grid-row:6">
+            <button class="nd r-wh" data-key="n_deliver">
+              <span class="t"><span class="k">9</span>ส่งมอบ (Validate)</span>
+              <span class="st">stock.picking: assigned → done</span>
+              <span class="mo">od19_delivery_label</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:11;grid-row:6">
+            <button class="nd r-wh" data-key="n_breq_wh">
+              <span class="t"><span class="k">10</span>ขอเปิดบิลจากใบส่งของ</span>
+              <span class="st">Create Billing Request จาก stock.picking (ส่งแล้ว)</span>
+              <span class="mo">od19_billing_request</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:14;grid-row:6">
+            <button class="nd r-wh" data-key="n_rma">
+              <span class="t"><span class="k">13</span>รับคืนสินค้า (RMA)</span>
+              <span class="st">สร้างใบรับคืน (incoming picking)</span>
+              <span class="mo">od19_product_return</span>
+            </button>
+          </div>
+
+          <!-- ================= ROW 7 · Accounting ================= -->
+          <div class="stack" style="grid-column:3;grid-row:7">
+            <button class="nd r-acc" data-key="n_approvecredit">
+              <span class="t"><span class="k">2</span>อนุมัติวงเงินเชื่อ</span>
+              <span class="st">Approve/Reject Credit · ตั้งวงเงิน · Blacklist/Aging Hold</span>
+              <span class="tag appr">approval</span> <span class="mo">od19_sales_customer_risk_gate</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:7;grid-row:7">
+            <button class="nd r-acc" data-key="n_tfrs">
+              <span class="t"><span class="k">6</span>ตั้งรับรู้รายได้ TFRS 15</span>
+              <span class="st">revenue line: pending → partial → recognized · ตั้ง retention</span>
+              <span class="mo">od19_sales_contract_core</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:11;grid-row:7">
+            <button class="nd r-acc" data-key="n_breq_acc">
+              <span class="t"><span class="k">10</span>ตรวจคำขอ → ออกบิล</span>
+              <span class="st">billing.request: submitted → invoiced (1 คำขอ = 1 ใบ)</span>
+              <span class="tag evid">evidence</span> <span class="mo">od19_billing_request</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:12;grid-row:7">
+            <button class="nd r-acc" data-key="n_invoice">
+              <span class="t"><span class="k">11</span>ออกใบแจ้งหนี้ / ใบกำกับ</span>
+              <span class="st">account.move: draft → posted (เต็มจำนวน · มัดจำ)</span>
+              <span class="tag doc">doc</span> <span class="mo">od19_sale_wizards</span>
+            </button>
+            <button class="nd r-acc" data-key="n_etax">
+              <span class="t"><span class="k">11</span>e-Tax Invoice / e-Receipt</span>
+              <span class="st">etax.document: draft → generated → signed (XAdES-BES)</span>
+              <span class="mo">od19_etax_invoice</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:13;grid-row:7">
+            <button class="nd r-acc" data-key="n_payment">
+              <span class="t"><span class="k">12</span>รับชำระ &amp; กระทบยอด</span>
+              <span class="st">payment: posted → paid · retention: held → released</span>
+              <span class="tag doc">doc</span> <span class="mo">od19_payment_pull</span>
+            </button>
+          </div>
+
+          <!-- ================= ROW 8 · After-Sales ================= -->
+          <div class="stack" style="grid-column:14;grid-row:8">
+            <button class="nd r-service" data-key="n_service">
+              <span class="t"><span class="k">13</span>บริการ / เคลม / สัญญาบริการ</span>
+              <span class="st">ประกัน → เคลม → Repair · RMA คืนเงิน · PM/AMC ต่ออายุอัตโนมัติ</span>
+              <span class="mo">od19_service_warranty</span>
+            </button>
+          </div>
+
+          <!-- ================= ROW 9 · Customer ================= -->
+          <div class="stack" style="grid-column:10;grid-row:9">
+            <button class="nd r-cust" data-key="n_receive">
+              <span class="t"><span class="k">9</span>ตรวจรับงาน/สินค้า</span>
+              <span class="st">ตรวจรับและลงนามในใบส่งของ/ใบตรวจรับ</span>
+              <span class="tag doc">doc</span>
+            </button>
+          </div>
+          <div class="stack" style="grid-column:13;grid-row:9">
+            <button class="nd r-cust" data-key="n_pay">
+              <span class="t"><span class="k">12</span>ชำระเงิน</span>
+              <span class="st">โอน / เช็ค ตามเงื่อนไขการชำระที่ตกลง</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= STATE MACHINES ================= -->
+    <h2 class="sec"><span class="num">3</span> ลำดับสถานะเอกสาร (Document State Flow)</h2>
+    <p class="small muted">มุมมองที่สองของ flow เดียวกัน — แสดงการเปลี่ยนสถานะ (state) ของเอกสารแต่ละชนิด พร้อมปุ่ม/การกระทำหลักที่ทำให้สถานะเปลี่ยน</p>
+
+    <div class="sm">
+      <div class="sm-h">ใบเสนอราคา / ใบสั่งขาย <code>sale.order</code></div>
+      <div class="flow">
+        <span class="stp">Quotation (draft)</span><span class="arrow">→</span>
+        <span class="stp">Quotation Sent</span><span class="arrow">→</span>
+        <span class="stp">Waiting Approval</span><span class="arrow">→</span>
+        <span class="stp cur">Sales Order (sale)</span><span class="arrow">→</span>
+        <span class="stp end">Done / Locked</span>
+      </div>
+      <p class="small muted">ปุ่ม: <span class="pill">Send</span> · <span class="pill">Confirm</span> (ถ้าเกินวงเงิน → Waiting Approval ผ่าน Tier Validation) · <span class="pill">Create Revision</span> → เลขต่อท้าย <code>/R01, /R02</code></p>
+    </div>
+
+    <div class="sm">
+      <div class="sm-h">วงเงินเชื่อ / ความเสี่ยงลูกค้า <code>res.partner</code></div>
+      <div class="flow">
+        <span class="stp">Not Requested</span><span class="arrow">→</span>
+        <span class="stp">Pending</span><span class="arrow">→</span>
+        <span class="stp cur">Approved</span><span class="arrow">/</span>
+        <span class="stp bad">Rejected</span>
+      </div>
+      <div class="flow">
+        <span class="stp">Blacklist: Normal</span><span class="arrow">⇄</span>
+        <span class="stp bad">Blacklisted</span>
+        <span class="lbl">· Aging Hold ตั้งอัตโนมัติเมื่อค้างชำระเกินเกณฑ์ (cron รายวัน)</span>
+      </div>
+    </div>
+
+    <div class="sm">
+      <div class="sm-h">สัญญาการขาย <code>od19.sales.contract</code></div>
+      <div class="flow">
+        <span class="stp">Draft</span><span class="arrow">→</span>
+        <span class="stp">Approved</span><span class="arrow">→</span>
+        <span class="stp cur">Active</span><span class="arrow">→</span>
+        <span class="stp end">Closed</span>
+      </div>
+      <div class="flow">
+        <span class="stp">Billing line: Draft</span><span class="arrow">→</span><span class="stp end">Invoiced</span>
+        <span class="lbl">·</span>
+        <span class="stp">Revenue line: Pending</span><span class="arrow">→</span><span class="stp">Partial</span><span class="arrow">→</span><span class="stp end">Recognized</span>
+      </div>
+    </div>
+
+    <div class="sm">
+      <div class="sm-h">คำสั่งส่งของ <code>od19.delivery.instruction</code></div>
+      <div class="flow">
+        <span class="stp">Draft</span><span class="arrow">→</span>
+        <span class="stp">Submitted</span><span class="arrow">→</span>
+        <span class="stp cur">Received</span><span class="arrow">→</span>
+        <span class="stp">In Progress</span><span class="arrow">→</span>
+        <span class="stp">Partially Completed</span><span class="arrow">→</span>
+        <span class="stp end">Completed</span>
+      </div>
+      <div class="flow">
+        <span class="stp bad">On Hold</span>
+        <span class="lbl">(resume → Received) ·</span>
+        <span class="stp bad">Cancelled</span>
+        <span class="lbl">· แก้หลังส่งแล้ว → Revise (ฉบับใหม่) · สร้างคำขอเปิดบิลได้จาก DI</span>
+      </div>
+      <p class="small muted">หลักการสำคัญ: <em>“สินค้าคงเหลือเป็นเพียงข้อมูล — คำสั่งส่งของคือการอนุญาต (Availability is information. Delivery Instruction is authorization.)”</em></p>
+    </div>
+
+    <div class="sm">
+      <div class="sm-h">ความพร้อมวางบิล / หลักฐาน <code>od19.billing.evidence</code></div>
+      <div class="flow">
+        <span class="stp">Draft</span><span class="arrow">→</span>
+        <span class="stp">Waiting</span><span class="arrow">→</span>
+        <span class="stp cur">Ready</span><span class="arrow">→</span>
+        <span class="stp end">Billed</span>
+      </div>
+      <p class="small muted">ติ๊ก <strong>Verified</strong> ได้เฉพาะเมื่อมีไฟล์แนบจริง · ถ้าไม่ถึง Ready จะออกใบแจ้งหนี้ไม่ได้</p>
+    </div>
+
+    <div class="sm">
+      <div class="sm-h">คำขอเปิดบิลกลาง <code>od19.billing.request</code></div>
+      <div class="flow">
+        <span class="stp">Draft</span><span class="arrow">→</span>
+        <span class="stp">Submitted</span><span class="arrow">→</span>
+        <span class="stp cur">Invoiced</span>
+        <span class="lbl">· ทางเลือก:</span>
+        <span class="stp bad">Rejected</span><span class="arrow">/</span>
+        <span class="stp bad">Cancelled</span>
+      </div>
+    </div>
+
+    <div class="sm">
+      <div class="sm-h">ใบแจ้งหนี้ / ใบกำกับภาษี <code>account.move</code> · e-Tax <code>od19.etax.document</code></div>
+      <div class="flow">
+        <span class="stp">Invoice Draft</span><span class="arrow">→</span>
+        <span class="stp cur">Posted</span><span class="arrow">→</span>
+        <span class="stp end">Paid</span>
+      </div>
+      <div class="flow">
+        <span class="stp">e-Tax Draft</span><span class="arrow">→</span>
+        <span class="stp">Generated (XML/XSD)</span><span class="arrow">→</span>
+        <span class="stp end">Signed (XAdES-BES)</span>
+        <span class="lbl">· ยกเลิกได้ → Cancelled</span>
+      </div>
+    </div>
+
+    <div class="sm">
+      <div class="sm-h">เงินประกันผลงาน (Retention) <code>od19.sales.retention</code></div>
+      <div class="flow">
+        <span class="stp">Draft</span><span class="arrow">→</span>
+        <span class="stp cur">Held</span><span class="arrow">→</span>
+        <span class="stp end">Released</span><span class="arrow">→</span>
+        <span class="stp end">Closed</span>
+        <span class="lbl">· ยกเลิกได้ → Cancelled</span>
+      </div>
+    </div>
+
+    <div class="sm">
+      <div class="sm-h">คืนสินค้า (RMA) <code>od19.product.return</code> · ใบเคลมประกัน <code>od19.warranty.claim</code></div>
+      <div class="flow">
+        <span class="stp">Draft</span><span class="arrow">→</span>
+        <span class="stp">Confirmed</span><span class="arrow">→</span>
+        <span class="stp">Approved</span><span class="arrow">→</span>
+        <span class="stp">Returned</span><span class="arrow">→</span>
+        <span class="stp end">Refunded</span>
+        <span class="lbl">/ Rejected</span>
+      </div>
+      <div class="flow">
+        <span class="stp">Claim Draft</span><span class="arrow">→</span>
+        <span class="stp">Confirmed</span><span class="arrow">→</span>
+        <span class="stp cur">In Progress</span><span class="arrow">→</span>
+        <span class="stp end">Done</span>
+        <span class="lbl">/ Rejected / Cancelled · สร้าง Repair Order ได้</span>
+      </div>
+    </div>
+
+    <!-- ================= HANDOFF MATRIX ================= -->
+    <h2 class="sec"><span class="num">4</span> ตารางจุดส่งต่อระหว่างฝ่าย (Handoff Matrix)</h2>
+    <table>
+      <thead><tr><th>จากฝ่าย</th><th>ไปฝ่าย</th><th>เอกสาร/สิ่งที่ส่งต่อ</th><th>จุดกระตุ้น (trigger)</th></tr></thead>
+      <tbody>
+        <tr><td>ฝ่ายบุคคล</td><td>ฝ่ายขาย</td><td>บัญชีผู้ใช้ + บทบาทธุรกิจ</td><td>พนักงานพร้อมทำงาน</td></tr>
+        <tr><td>ฝ่ายขาย</td><td>ฝ่ายบัญชี</td><td>คำขอวงเงินเชื่อ</td><td>Request Credit</td></tr>
+        <tr><td>ฝ่ายขาย</td><td>ผู้จัดการ/ผู้อำนวยการ</td><td>ใบสั่งขายรออนุมัติ</td><td>Tier Validation (เกินวงเงิน)</td></tr>
+        <tr><td>ฝ่ายขาย</td><td>ฝ่ายโครงการ/คลัง</td><td>ใบสั่งขาย (CONFIRMED)</td><td>ยืนยันใบสั่งขาย</td></tr>
+        <tr><td>ฝ่ายขาย</td><td>ฝ่ายคลัง</td><td>คำสั่งส่งของ (Delivery Instruction)</td><td>Create / Submit Delivery Instruction</td></tr>
+        <tr><td>ฝ่ายคลัง</td><td>ฝ่ายขาย</td><td>ผลการส่งมอบ / Backorder (DI ครบหรือบางส่วน)</td><td>Complete DI</td></tr>
+        <tr><td>ฝ่ายโครงการ/คลัง</td><td>ฝ่ายขาย</td><td>ใบส่งของ + หลักฐานส่งมอบ</td><td>ส่งมอบงาน/สินค้าเสร็จ</td></tr>
+        <tr><td>ฝ่ายขาย/คลัง</td><td>ฝ่ายบัญชี</td><td>คำขอเปิดบิล (Billing Request)</td><td>Submit Billing Request</td></tr>
+        <tr><td>ฝ่ายบัญชี</td><td>ลูกค้า</td><td>ใบกำกับภาษี + e-Tax</td><td>Post Invoice</td></tr>
+        <tr><td>ลูกค้า</td><td>ฝ่ายบัญชี</td><td>เงินโอน/เช็ค</td><td>รับชำระเงิน</td></tr>
+        <tr><td>ฝ่ายขาย/คลัง</td><td>ฝ่ายบริการ</td><td>ทะเบียนประกันสินค้า/งาน</td><td>ส่งมอบสินค้า/งาน</td></tr>
+        <tr><td>ฝ่ายบริการ</td><td>ฝ่ายคลัง</td><td>ใบคืนสินค้า (RMA)</td><td>อนุมัติการคืน</td></tr>
+        <tr><td>ฝ่ายบริการ</td><td>ฝ่ายบัญชี</td><td>Credit Note (ใบลดหนี้)</td><td>อนุมัติคืนเงิน</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ================= MODULE REFERENCE ================= -->
+    <h2 class="sec"><span class="num">5</span> โมดูล custom ที่ขับเคลื่อนแต่ละขั้น</h2>
+    <table>
+      <thead><tr><th>โมดูล</th><th>บทบาทหลัก</th><th>หน้าที่ในกระบวนการขาย</th><th>ขั้น</th></tr></thead>
+      <tbody>
+        <tr><td><code>od19_sales_customer_risk_gate</code></td><td>ขาย + บัญชี</td><td>ด่านความเสี่ยงลูกค้า: Blacklist · วงเงินเชื่อ · Aging Hold (ตรวจ 3 จุด)</td><td>2</td></tr>
+        <tr><td><code>od19_quotation_document_sequence</code></td><td>ขาย</td><td>เลขใบเสนอราคาตามแผนก (QB/QT/QI/QD) + Revision</td><td>3</td></tr>
+        <tr><td><code>od19_sale_terms</code></td><td>ขาย</td><td>เทมเพลตเงื่อนไขการขายนำกลับมาใช้ซ้ำ</td><td>3</td></tr>
+        <tr><td><code>od19_sales_currency_amount</code></td><td>ขาย</td><td>แสดงยอดสองสกุล (สกุลเอกสาร + สกุลบริษัท)</td><td>3</td></tr>
+        <tr><td><code>od19_sales_oca_bridge_workflow</code></td><td>อนุมัติ</td><td>อนุมัติตามวงเงิน (Tier Validation) · เพิ่ม state <code>waiting_approval</code></td><td>4</td></tr>
+        <tr><td><code>od19_sales_confirm_stamp</code></td><td>ขาย</td><td>ตรา CONFIRMED บนเอกสาร + บันทึกผู้ยืนยัน/วันที่</td><td>5</td></tr>
+        <tr><td><code>od19_sales_contract_core</code></td><td>ขาย + บัญชี</td><td>สัญญา · งวดวางบิล · รับรู้รายได้ TFRS 15</td><td>6</td></tr>
+        <tr><td><code>od19_sales_retention</code></td><td>บัญชี</td><td>เงินประกันผลงาน: Hold/Release ยอดไปบัญชีลูกหนี้เงินประกัน</td><td>6 · 12</td></tr>
+        <tr><td><code>od19_delivery_instruction</code></td><td>ขาย → คลัง</td><td>คำสั่งส่งของ: อนุญาตการส่ง · ผูก move · ติดตามส่งครบ/บางส่วน · Revise/On Hold</td><td>7</td></tr>
+        <tr><td><code>od19_sales_project_context</code></td><td>โครงการ</td><td>ผูกงานขายกับโครงการ/ผู้ดูแล · วิเคราะห์ P&amp;L</td><td>8</td></tr>
+        <tr><td><code>od19_delivery_label</code></td><td>คลัง</td><td>ใบปะหน้าสินค้ารอส่ง FM-PU-12 · เลข picking ตามรหัสแผนก</td><td>8 · 9</td></tr>
+        <tr><td><code>od19_goods_issue</code></td><td>คลัง</td><td>ใบเบิกสินค้า (Goods Issue) บน stock.request</td><td>8</td></tr>
+        <tr><td><code>od19_sales_billing_evidence</code></td><td>ขาย</td><td>บังคับหลักฐานก่อนวางบิล · สถานะความพร้อม Ready</td><td>9</td></tr>
+        <tr><td><code>od19_billing_request</code></td><td>ขาย/คลัง → บัญชี</td><td>คำขอเปิดบิลกลาง (AR/AP) จาก SO/PO/Picking</td><td>10</td></tr>
+        <tr><td><code>od19_etax_invoice</code></td><td>บัญชี</td><td>ใบกำกับภาษีอิเล็กทรอนิกส์ (XML → XAdES-BES · QR)</td><td>11</td></tr>
+        <tr><td><code>od19_sale_wizards</code></td><td>ขาย</td><td>วิซาร์ดเปลี่ยนวันจัดส่ง · ข้อมูลเงินมัดจำ</td><td>8 · 11</td></tr>
+        <tr><td><code>od19_payment_pull</code></td><td>บัญชี</td><td>ดึงใบแจ้งหนี้ค้างเข้าสู่ใบสำคัญรับ/จ่ายเงิน</td><td>12</td></tr>
+        <tr><td><code>od19_service_warranty</code></td><td>บริการ</td><td>ประกันสินค้า + ใบเคลม → Repair Order</td><td>13</td></tr>
+        <tr><td><code>od19_product_return</code></td><td>บริการ/คลัง</td><td>คืนสินค้า (RMA) → รับคืน → Credit Note</td><td>13</td></tr>
+        <tr><td><code>od19_service_contract</code></td><td>บริการ</td><td>สัญญาบริการรายงวด (PM/AMC) · ต่ออายุอัตโนมัติ</td><td>13</td></tr>
+        <tr><td><code>od19_after_sales_reporting</code></td><td>บริการ/ผู้บริหาร</td><td>KPI หลังการขาย (Ticket/Warranty/CSAT/Return)</td><td>13</td></tr>
+        <tr><td><code>od19_sales_reporting</code></td><td>ผู้บริหาร</td><td>รายงานรายได้ตามโครงการ · ลูกค้าประจำ</td><td>รายงาน</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout note">
+      <strong>หมายเหตุความแม่นยำ:</strong> แผนภาพนี้จัดทำจากการตรวจสอบโค้ดจริงใน <code>custom_addons/</code>
+      (models/views/manifest) ของโมดูลที่ระบุ และสอดคล้องกับคู่มือผู้ใช้เดิม (ส่วนที่ 2 เส้นทางกระบวนการธุรกิจ และส่วนที่ 5 การขาย)
+      · โมดูล <code>od19_sales_reporting</code> และ <code>od19_after_sales_reporting</code> เป็นรายงานอ่านอย่างเดียว
+      · <code>od19_sales_currency_amount</code> มีผลเพียงการแสดงผล ไม่เปลี่ยน flow
+    </div>
+
+  </div>
+
+  <div class="doc-footer">
+    แผนภาพกระบวนการธุรกิจฝ่ายขาย · AutoInfo ERP (Odoo 19 Community) · จัดทำโดยอ้างอิงโค้ดจริงของโมดูล od19_*
+  </div>
+</article>
+
+<!-- ================= DETAIL DRAWER ================= -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dr-head">
+    <button class="dr-close" id="drClose" title="ปิด">✕</button>
+    <div class="dr-stage" id="drStage"></div>
+    <h3 id="drTitle"></h3>
+    <span class="dr-role" id="drRole"></span>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+</aside>
+
+<button class="toplink" id="toTop">↑ กลับด้านบน</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- Detail data ---------------- */
+  var DATA = {
+    n_setup:{stage:"ขั้น 1 · เตรียมทีมขาย", title:"เตรียมทีมขาย & สิทธิ์ผู้ใช้", role:"ผู้ดูแลระบบ + ฝ่ายบุคคล",
+      docs:["hr.employee","res.users","บทบาทธุรกิจ"],
+      steps:["สร้างข้อมูลพนักงาน (แผนก/ตำแหน่ง)","ผูกบัญชีผู้ใช้ (User) กับพนักงาน","มอบบทบาทธุรกิจ “พนักงานขาย” ให้ทำหน้าที่ขายได้","ตั้งสิทธิ์เมนู/ข้อมูลตามบทบาท","ตั้งลำดับเลขเอกสาร (ir.sequence) ต่อแผนก"],
+      gate:"ผู้ดูแลโครงการ (Project Owner) ต้องมีบทบาท od19_is_project_owner จึงจะกำหนดเป็นเจ้าของงานขายได้",
+      mods:["od19_role_catalog","od19_contacts_partner_roles","od19_quotation_document_sequence"],
+      ref:"docs/od19_user_guide/parts/01_business_flow.html · custom_addons/od19_role_catalog"},
+    n_reqcredit:{stage:"ขั้น 2 · ตรวจความเสี่ยง/วงเงินเชื่อ", title:"ขอวงเงินเชื่อลูกค้า", role:"ฝ่ายขาย",
+      docs:["res.partner: od19_credit_request_state"],
+      steps:["เปิดฟอร์มลูกค้า (res.partner)","กดปุ่ม “Request Credit”","สถานะเปลี่ยนเป็น Pending เพื่อรอฝ่ายบัญชีอนุมัติ"],
+      gate:"ด่านตรวจความเสี่ยงทำงานอัตโนมัติที่ 3 จุด บนใบสั่งขาย: ตอนสร้าง, ตอนแก้ไข และตอนยืนยัน",
+      mods:["od19_sales_customer_risk_gate"],
+      ref:"custom_addons/od19_sales_customer_risk_gate/models/res_partner.py"},
+    n_approvecredit:{stage:"ขั้น 2 · ตรวจความเสี่ยง/วงเงินเชื่อ", title:"อนุมัติวงเงินเชื่อ", role:"ฝ่ายบัญชี (Credit Reviewer)",
+      docs:["res.partner: od19_credit_request_state","od19.credit.gate.event"],
+      steps:["ตรวจสอบเครดิตของลูกค้า","กด “Approve Credit” หรือ “Reject Credit”","กำหนดวงเงิน od19_credit_limit_amount","ตั้ง Blacklist / ปลด Blacklist ได้","กดคำนวณ Aging ใหม่ (recheck) เมื่อจำเป็น"],
+      gate:"บล็อกใบสั่งขายถ้า: ถูก Blacklist · ยังไม่อนุมัติเครดิต · อยู่บน Credit Hold · เหลือวงเงินไม่พอ · Aging Hold (ตั้งอัตโนมัติจาก cron รายวัน)",
+      mods:["od19_sales_customer_risk_gate"],
+      ref:"custom_addons/od19_sales_customer_risk_gate/models/res_partner.py"},
+    n_quote:{stage:"ขั้น 3 · สร้างใบเสนอราคา", title:"สร้างใบเสนอราคา", role:"ฝ่ายขาย",
+      docs:["sale.order (draft → sent)","hr.department"],
+      steps:["เลือกลูกค้า, สินค้า/บริการ, ราคา, ส่วนลด","เลือกเงื่อนไขการขาย (ราคา/ส่งมอบ/ชำระเงิน/อายุราคา/ประกัน/เครดิต)","เลือกโครงการ (Linked Project) และผู้ดูแลโครงการ → ระบบ mirror ไปยัง project_id","ระบบเลือกผู้ติดต่ออัตโนมัติตามบทบาทเอกสาร (SO = Purchasing)","ระบบออกเลขที่อัตโนมัติตามแผนก: QB (BA) / QT (TA) / QI (IA) / QD (F/DES) + ปี+เดือน+รัน 4 หลัก","ส่งใบเสนอราคา (Send) → สถานะ Sent"],
+      gate:"Credit Gate ถูกตรวจตอน create/write — ถ้าถูกบล็อกจะบันทึกใบเสนอราคาไม่ได้",
+      mods:["od19_quotation_document_sequence","od19_sale_terms","od19_sales_project_context","od19_sales_currency_amount"],
+      ref:"custom_addons/od19_quotation_document_sequence/models/sale_order.py · od19_sale_terms/models/sale_order.py"},
+    n_tier:{stage:"ขั้น 4 · อนุมัติตามวงเงิน", title:"อนุมัติตามวงเงิน (Tier Validation)", role:"ผู้จัดการ/ผู้อำนวยการฝ่ายขาย",
+      docs:["sale.order (draft/sent → waiting_approval → sale)"],
+      steps:["พนักงานขายกด Confirm บนใบเสนอราคา","ถ้ายอดเกินเกณฑ์ ระบบเปลี่ยนสถานะเป็น waiting_approval แทนการยืนยันทันที","ผู้อนุมัติแต่ละชั้น (Manager → Director) กด Approve","เมื่ออนุมัติครบทุกชั้น จึงยืนยันใบสั่งขายได้สำเร็จ"],
+      gate:"เกณฑ์วงเงิน Manager / Director ตั้งค่าที่ res.company (อิง OCA base_tier_validation)",
+      mods:["od19_sales_oca_bridge_workflow"],
+      ref:"custom_addons/od19_sales_oca_bridge_workflow/models/sale_order_bridge.py"},
+    n_confirm:{stage:"ขั้น 5 · ยืนยันใบสั่งขาย", title:"ยืนยันใบสั่งขาย (Confirm SO)", role:"ฝ่ายขาย",
+      docs:["sale.order (→ sale)","stamp_date / stamp_code / confirmed_by_id"],
+      steps:["กด Confirm (หลังผ่าน Tier Validation แล้ว)","ระบบบันทึกผู้ยืนยันและวันที่ ประทับตรา CONFIRMED อัตโนมัติ","ระบบ snapshot สถานะความเสี่ยงและเครดิตของลูกค้าไว้ในเอกสาร","ถ้ามีสัญญา ระบบตรวจวงเงินสัญญา (over_limit_policy: warn / approval / block)"],
+      gate:"ถ้ายอดเกินวงเงินสัญญาและนโยบายเป็น block จะยืนยันไม่ได้",
+      mods:["od19_sales_confirm_stamp","od19_sales_customer_risk_gate","od19_sales_contract_core"],
+      ref:"custom_addons/od19_sales_confirm_stamp/models/sale_order.py"},
+    n_contract:{stage:"ขั้น 6 · สัญญา & งวดวางบิล", title:"สร้าง/อนุมัติสัญญาการขาย", role:"ฝ่ายขาย",
+      docs:["od19.sales.contract (draft → approved → active)","od19.contract.billing.line"],
+      steps:["สร้างสัญญา กำหนดวงเงิน ช่วงวันที่ และนโยบายเกินวงเงิน","กด Approve แล้ว Activate","จัดตารางงวดวางบิล (milestone / periodic / percent)","ออกเอกสารเพิ่มเติมสัญญา (amendment) เมื่อมีการแก้ไข","ตั้งค่าเงินประกันผลงาน (Retention): อัตรา/จำนวนวันคืน/บัญชี/สมุดรายวัน"],
+      gate:"ต้องตั้งค่า retention journal และ account บนสัญญาก่อนใช้ฟังก์ชันเงินประกันผลงาน",
+      mods:["od19_sales_contract_core","od19_sales_retention"],
+      ref:"custom_addons/od19_sales_contract_core/models/sales_contract.py"},
+    n_tfrs:{stage:"ขั้น 6 · สัญญา & งวดวางบิล", title:"ตั้งรับรู้รายได้ TFRS 15", role:"ฝ่ายบัญชี",
+      docs:["od19.contract.revenue.line (pending → partial → recognized)"],
+      steps:["จัดตารางรับรู้รายได้ตาม TFRS 15","กด “Recognize Revenue” ตามงวด","ตั้งค่า retention (journal/account/days) บนสัญญาให้พร้อมใช้"],
+      gate:"ต้องมีตารางรับรู้รายได้ก่อนจึงจะรับรู้ตามงวดได้ถูกต้อง",
+      mods:["od19_sales_contract_core","od19_sales_retention"],
+      ref:"custom_addons/od19_sales_contract_core/models/contract_revenue_line.py"},
+    n_di_sales:{stage:"ขั้น 7 · คำสั่งส่งของ (Delivery Instruction)", title:"สร้างคำสั่งส่งของ (DI)", role:"ฝ่ายขาย",
+      docs:["od19.delivery.instruction (draft → submitted)","od19.delivery.instruction.line"],
+      steps:["จากใบสั่งขาย (state sale/done) กด “Create Delivery Instruction”","ระบบดึงบรรทัดที่ยังเหลือ (remaining) มาเป็นรายการคำสั่ง","ระบุจำนวนที่สั่งส่ง (qty_instructed) และวันส่งที่ต้องการ","เลือกวิธีการวางบิลของแต่ละบรรทัด (billing_intent)","กด Submit เพื่อส่งคำสั่งให้ฝ่ายคลัง (submitted)"],
+      gate:"สร้าง DI ได้เฉพาะจากใบสั่งขายที่ยืนยันแล้ว · หลัง Submit จะล็อก SO/วันส่ง/รายการ (แก้ได้เฉพาะสถานะ Draft) · ถ้าตั้งค่า บริษัทกำหนด admin ผู้รับผิดชอบ",
+      mods:["od19_delivery_instruction"],
+      ref:"custom_addons/od19_delivery_instruction/models/delivery_instruction.py"},
+    n_di_wh:{stage:"ขั้น 7 · คำสั่งส่งของ (Delivery Instruction)", title:"รับ & ดำเนินการตามคำสั่งส่งของ", role:"ฝ่ายคลังสินค้า",
+      docs:["od19.delivery.instruction (received → in_progress → partially_completed → completed)","stock.picking.od19_instruction_id"],
+      steps:["รับคำสั่ง (Receive) → ระบบผูก/ปรับจำนวน move ตามที่สั่ง","เริ่มดำเนินการ (Start) → เชื่อม move เข้าใบส่งของ","ส่งของบางส่วน → partially_completed (รองรับ backorder)","ส่งครบ → Complete เพื่อปิดผลการส่งมอบ","ถ้าต้องแก้หลังส่งแล้ว ใช้ Revise (สร้างฉบับใหม่ผูก previous)"],
+      gate:"สถานะสินค้าคงเหลือ (On Hand) เป็นเพียง “ข้อมูล” ประกอบการตัดสินใจ — การส่งต้องถูก “อนุญาต” ด้วยคำสั่งส่งของ · พัก/ยกเลิกได้พร้อมเหตุผล (On Hold / Cancel)",
+      mods:["od19_delivery_instruction","od19_delivery_label"],
+      ref:"custom_addons/od19_delivery_instruction/models/delivery_instruction.py · models/stock_picking.py"},
+    n_project:{stage:"ขั้น 8 · เปิดโครงการ / เตรียมส่ง", title:"เปิดโครงการ & แบ่งงาน", role:"ฝ่ายโครงการ/วิศวกรรม",
+      docs:["project.project","account.analytic.account","account.analytic.line"],
+      steps:["สร้าง/เปิดโครงการที่ผูกกับงานขาย","แบ่งงานและมอบหมายวิศวกร","บันทึกเวลาทำงาน (Timesheet)","เปิดหน้าวิเคราะห์ต้นทุน–กำไร (P&L Analysis) ของงานขาย"],
+      mods:["od19_sales_project_context","od19_project_enhanced","od19_project_timesheet_billing"],
+      ref:"custom_addons/od19_sales_project_context/models/sale_order.py"},
+    n_whprep:{stage:"ขั้น 8 · เปิดโครงการ / เตรียมส่ง", title:"เตรียมส่งของ", role:"ฝ่ายคลังสินค้า",
+      docs:["stock.picking (WH/{DEPT}/OUT/00001)","hr.department.code"],
+      steps:["สร้างใบส่งของ (Delivery Order)","ระบบเติมรหัสแผนก (DEPT) อัตโนมัติ และตั้งชื่อ picking เป็น WH/{DEPT}/OUT/00001","พิมพ์ใบปะหน้าสินค้ารอส่ง FM-PU-12","ออกใบเบิกสินค้า (Goods Issue) เมื่อต้องเบิกของ"],
+      gate:"รหัสแผนก (DEPT) เป็นฟิลด์บังคับบนใบส่งของขาออก",
+      mods:["od19_delivery_label","od19_goods_issue"],
+      ref:"custom_addons/od19_delivery_label/models/stock_picking.py"},
+    n_deliver:{stage:"ขั้น 9 · ส่งมอบ & เก็บหลักฐาน", title:"ส่งมอบงาน/สินค้า", role:"ฝ่ายคลังสินค้า",
+      docs:["stock.picking (assigned → done)"],
+      steps:["ส่งมอบของ/งานให้ลูกค้า","กด Validate เพื่อปิดการส่งของ (done)"],
+      mods:["od19_delivery_label"],
+      ref:"custom_addons/od19_delivery_label/models/stock_picking.py"},
+    n_receive:{stage:"ขั้น 9 · ส่งมอบ & เก็บหลักฐาน", title:"ตรวจรับงาน/สินค้า", role:"ลูกค้า",
+      docs:["ใบส่งของ / ใบตรวจรับ"],
+      steps:["ตรวจรับสินค้า/งานตามที่ส่งมอบ","ลงนามยืนยันในใบส่งของ/ใบตรวจรับ"],
+      ref:"docs/od19_user_guide/parts/01_business_flow.html (เส้นทาง D)"},
+    n_evidence:{stage:"ขั้น 9 · ส่งมอบ & เก็บหลักฐาน", title:"อัปโหลดหลักฐานวางบิล", role:"ฝ่ายขาย/โครงการ",
+      docs:["sale.order: od19_billing_readiness_state (waiting → ready)","od19.billing.evidence"],
+      steps:["รวบรวมเอกสารยืนยัน (ใบส่งของ/ใบตรวจรับ/เอกสารบริการ)","อัปโหลดเข้า Billing Evidence บนใบสั่งขาย","ติ๊ก “Verified”","ระบบเปลี่ยนสถานะความพร้อมวางบิลเป็น Ready"],
+      gate:"ติ๊ก Verified ได้เฉพาะเมื่อมีไฟล์แนบจริง · ถ้าสถานะไม่ถึง Ready/billed จะออกใบแจ้งหนี้ไม่ได้",
+      mods:["od19_sales_billing_evidence"],
+      ref:"custom_addons/od19_sales_billing_evidence/models/sale_order.py"},
+    n_breq:{stage:"ขั้น 10 · คำขอเปิดบิลกลาง", title:"สร้างคำขอเปิดบิล (จาก SO)", role:"ฝ่ายขาย",
+      docs:["od19.billing.request (draft → submitted)","BRI/AR/xxxxx"],
+      steps:["จากใบสั่งขาย กด “Create Billing Request” (บรรทัดที่ invoice_policy = order)","ตรวจสอบรายการในคำขอ","กด Submit เพื่อส่งให้ฝ่ายบัญชี","ระบบแจ้งเตือนฝ่ายบัญชี (activity/todo)"],
+      gate:"ถ้าบริษัทเปิดใช้ ต้องมีหลักฐานที่ Verified แล้วจึง Submit ได้",
+      mods:["od19_billing_request"],
+      ref:"custom_addons/od19_billing_request/models/billing_request.py"},
+    n_breq_wh:{stage:"ขั้น 10 · คำขอเปิดบิลกลาง", title:"สร้างคำขอเปิดบิล (จากใบส่งของ)", role:"ฝ่ายคลังสินค้า",
+      docs:["od19.billing.request","stock.picking"],
+      steps:["จากใบส่งของ (stock.picking) กด “Create Billing Request”","ระบบสร้างคำขออ้างอิงรายการที่ส่งแล้ว (ชื่อรันตามใบส่งของ)"],
+      mods:["od19_billing_request"],
+      ref:"custom_addons/od19_billing_request/models/stock_picking.py"},
+    n_breq_acc:{stage:"ขั้น 10 · คำขอเปิดบิลกลาง", title:"ตรวจคำขอ → ออกใบแจ้งหนี้", role:"ฝ่ายบัญชี–การเงิน",
+      docs:["od19.billing.request (submitted → invoiced)"],
+      steps:["ตรวจสอบความถูกต้องและหลักฐานของคำขอ","กด “Create Invoice” เพื่อสร้างใบแจ้งหนี้/ใบวางบิล"],
+      gate:"1 คำขอ = 1 ใบแจ้งหนี้ (มี row-level lock ป้องกันออกซ้ำ) · AP ต้องมีหลักฐาน+ต้นฉบับเอกสาร",
+      mods:["od19_billing_request"],
+      ref:"custom_addons/od19_billing_request/models/billing_request.py"},
+    n_invoice:{stage:"ขั้น 11 · ใบกำกับภาษี & e-Tax", title:"ออกใบแจ้งหนี้ / ใบกำกับภาษี", role:"ฝ่ายบัญชี–การเงิน",
+      docs:["account.move (draft → posted)","เงินมัดจำ (downpayment)"],
+      steps:["ตรวจสอบใบแจ้งหนี้ที่สร้างจากคำขอเปิดบิล","กด Post เพื่อลงบัญชี","ออกใบกำกับเต็มจำนวน (กรณีมี retention จะแยกยอดภายหลัง)"],
+      mods:["od19_sale_wizards","od19_accounting_features"],
+      ref:"custom_addons/od19_sale_wizards/wizards/sale_change_delivery_date.py"},
+    n_etax:{stage:"ขั้น 11 · ใบกำกับภาษี & e-Tax", title:"ออก e-Tax Invoice / e-Receipt", role:"ฝ่ายบัญชี–การเงิน",
+      docs:["od19.etax.document (draft → generated → signed)"],
+      steps:["กด “Create e-Tax Document” จากใบแจ้งหนี้","Generate XML และตรวจสอบ XSD","เซ็นด้วยใบรับรองดิจิทัล (XAdES-BES)","พิมพ์ PDF e-Tax พร้อม QR code"],
+      gate:"ต้องผ่าน XSD validation ก่อนเซ็นชื่ออิเล็กทรอนิกส์",
+      mods:["od19_etax_invoice"],
+      ref:"custom_addons/od19_etax_invoice/models/account_move.py"},
+    n_payment:{stage:"ขั้น 12 · รับชำระ & Retention", title:"รับชำระเงิน & กระทบยอด", role:"ฝ่ายบัญชี–การเงิน",
+      docs:["account.move (posted → paid)","od19.sales.retention (held → released → closed)"],
+      steps:["ใช้ Payment Pull ดึงใบแจ้งหนี้ค้างเข้าสู่ใบสำคัญรับ/จ่ายเงิน","บันทึกรับเงินและกระทบยอดกับใบแจ้งหนี้","ติดตามหนี้ค้าง (Aging / หนี้สงสัยจะสูญ) และปิดงวด","ครบกำหนดคืน retention → กด Release คืนเงินประกันผลงาน"],
+      mods:["od19_payment_pull","od19_sales_retention","od19_accounting_doubtful_debt"],
+      ref:"custom_addons/od19_sales_retention/models/sales_retention.py"},
+    n_pay:{stage:"ขั้น 12 · รับชำระ & Retention", title:"ชำระเงิน", role:"ลูกค้า",
+      docs:["หลักฐานการโอน / เช็ค"],
+      steps:["ชำระเงินตามเงื่อนไขที่ตกลง (โอน/เช็ค)","ยืนยันการชำระกับฝ่ายบัญชี"],
+      ref:"docs/od19_user_guide/parts/01_business_flow.html (เส้นทาง D)"},
+    n_service:{stage:"ขั้น 13 · หลังการขาย & บริการ", title:"บริการ / เคลม / สัญญาบริการ", role:"ฝ่ายบริการหลังการขาย",
+      docs:["od19.warranty.claim","od19.product.return","contract.contract (PM/AMC)","od19.service.card"],
+      steps:["ลงทะเบียนประกันสินค้า/งาน","รับแจ้งปัญหา → สร้างใบเคลม (Warranty Claim) → สร้าง Repair Order","คืนสินค้า (RMA): อนุมัติ → รับคืน → คืนเงิน (Credit Note)","สัญญาบริการรายงวด: ออกใบแจ้งหนี้อัตโนมัติ + ต่ออายุอัตโนมัติ","ติดตาม KPI หลังการขาย (SLA/CSAT)"],
+      gate:"การคืนเงินต้องผ่านสถานะ returned/approved ก่อน",
+      mods:["od19_service_warranty","od19_product_return","od19_service_contract","od19_after_sales_reporting"],
+      ref:"custom_addons/od19_service_warranty/models/warranty_claim.py · od19_product_return/models/product_return.py"},
+    n_rma:{stage:"ขั้น 13 · หลังการขาย & บริการ", title:"รับคืนสินค้า (RMA)", role:"ฝ่ายคลังสินค้า",
+      docs:["od19.product.return (approved → returned)","stock.picking (incoming)"],
+      steps:["รับใบอนุมัติคืนสินค้า (Approved)","กด “Return” เพื่อสร้าง picking รับคืน","รับสินค้าเข้าคลัง"],
+      mods:["od19_product_return"],
+      ref:"custom_addons/od19_product_return/models/product_return.py"}
+  };
+
+  /* ---------------- Zoom / Pan ---------------- */
+  var viewport = document.getElementById('viewport');
+  var canvas = document.getElementById('canvas');
+  var grid = document.getElementById('grid');
+  var zoomVal = document.getElementById('zoomVal');
+  var scale = 1, tx = 0, ty = 0, MIN = 0.3, MAX = 2.6;
+
+  function apply(){
+    canvas.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ")";
+    zoomVal.textContent = Math.round(scale * 100) + "%";
+  }
+  function clamp(v){ return Math.max(MIN, Math.min(MAX, v)); }
+  function setScale(ns, cx, cy){
+    ns = clamp(ns);
+    if (cx == null){ cx = viewport.clientWidth / 2; cy = viewport.clientHeight / 2; }
+    var k = ns / scale;
+    tx = cx - (cx - tx) * k;
+    ty = cy - (cy - ty) * k;
+    scale = ns;
+    apply();
+  }
+  function fit(){
+    scale = 1; tx = 0; ty = 0;
+    var gw = grid.offsetWidth, vw = viewport.clientWidth;
+    var s = (vw - 40) / gw;
+    scale = clamp(s);
+    tx = 20; ty = 20;
+    apply();
+  }
+  function reset(){ scale = 1; tx = 0; ty = 0; apply(); }
+
+  document.getElementById('zoomIn').addEventListener('click', function(){ setScale(scale * 1.2); });
+  document.getElementById('zoomOut').addEventListener('click', function(){ setScale(scale / 1.2); });
+  document.getElementById('fitBtn').addEventListener('click', fit);
+  document.getElementById('resetBtn').addEventListener('click', reset);
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+
+  viewport.addEventListener('wheel', function(e){
+    if (e.ctrlKey || !e.shiftKey){
+      e.preventDefault();
+      var r = viewport.getBoundingClientRect();
+      var factor = e.deltaY < 0 ? 1.12 : 1/1.12;
+      setScale(scale * factor, e.clientX - r.left, e.clientY - r.top);
+    }
+  }, {passive:false});
+
+  var dragging = false, lastX = 0, lastY = 0, moved = false;
+  viewport.addEventListener('mousedown', function(e){
+    if (e.target.closest('.nd')) return;
+    dragging = true; moved = false; lastX = e.clientX; lastY = e.clientY;
+    viewport.classList.add('grabbing');
+  });
+  window.addEventListener('mousemove', function(e){
+    if (!dragging) return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+    tx += dx; ty += dy; lastX = e.clientX; lastY = e.clientY; apply();
+  });
+  window.addEventListener('mouseup', function(){ dragging = false; viewport.classList.remove('grabbing'); });
+  viewport.addEventListener('dblclick', function(e){ if (!e.target.closest('.nd')) reset(); });
+
+  /* ---------------- Drawer ---------------- */
+  var drawer = document.getElementById('drawer');
+  var scrim = document.getElementById('scrim');
+  var drStage = document.getElementById('drStage');
+  var drTitle = document.getElementById('drTitle');
+  var drRole = document.getElementById('drRole');
+  var drBody = document.getElementById('drBody');
+
+  function esc(s){ var d = document.createElement('div'); d.textContent = s == null ? "" : s; return d.innerHTML; }
+
+  function openDrawer(key){
+    var d = DATA[key];
+    if (!d) return;
+    drStage.textContent = d.stage || "";
+    drTitle.textContent = d.title || "";
+    drRole.textContent = d.role || "";
+    var html = "";
+    if (d.steps && d.steps.length){
+      html += "<h4>ขั้นตอนการใช้งาน</h4><ul>";
+      d.steps.forEach(function(s){ html += "<li>" + esc(s) + "</li>"; });
+      html += "</ul>";
+    }
+    if (d.docs && d.docs.length){
+      html += "<h4>เอกสาร / สถานะที่เปลี่ยน</h4><div class='dr-doc'>";
+      d.docs.forEach(function(s){ html += "<span>" + esc(s) + "</span>"; });
+      html += "</div>";
+    }
+    if (d.gate){
+      html += "<h4>จุดตรวจสอบ / การอนุมัติ</h4><div class='dr-gate'>" + esc(d.gate) + "</div>";
+    }
+    if (d.mods && d.mods.length){
+      html += "<h4>โมดูลที่รับผิดชอบ</h4><div class='dr-mods'>";
+      d.mods.forEach(function(s){ html += "<span>" + esc(s) + "</span>"; });
+      html += "</div>";
+    }
+    if (d.ref){
+      html += "<h4>ไฟล์อ้างอิง</h4><div class='dr-ref'>" + esc(d.ref) + "</div>";
+    }
+    drBody.innerHTML = html;
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden','false');
+    scrim.classList.add('open');
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden','true');
+    scrim.classList.remove('open');
+    var a = document.querySelector('.nd.active');
+    if (a) a.classList.remove('active');
+  }
+
+  document.querySelectorAll('.nd').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      var prev = document.querySelector('.nd.active');
+      if (prev) prev.classList.remove('active');
+      btn.classList.add('active');
+      openDrawer(btn.getAttribute('data-key'));
+    });
+  });
+  document.getElementById('drClose').addEventListener('click', closeDrawer);
+  scrim.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDrawer(); });
+
+  /* ---------------- Back to top ---------------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if (window.scrollY > 400) toTop.classList.add('show'); else toTop.classList.remove('show');
+  });
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  apply();
+  window.addEventListener('load', function(){ setTimeout(fit, 60); });
+})();
+</script>
+</body>
+</html>

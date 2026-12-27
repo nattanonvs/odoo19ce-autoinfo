@@ -6,31 +6,31 @@ class PurchaseOrder(models.Model):
 
     od19_warranty_term_id = fields.Many2one(
         "od19.purchase.term.template",
-        string="Warranty / การรับประกัน",
+        string="Warranty",
         domain=[("term_type", "=", "warranty")],
     )
     od19_delivery_to_term_id = fields.Many2one(
         "od19.purchase.term.template",
-        string="Delivery To / สถานที่จัดส่ง",
+        string="Delivery To",
         domain=[("term_type", "=", "delivery_to")],
     )
     od19_payment_term_id = fields.Many2one(
         "od19.purchase.term.template",
-        string="Payment Term / เงื่อนไขการชำระเงิน",
+        string="Payment Term",
         domain=[("term_type", "=", "payment_term")],
     )
     od19_shipment_term_id = fields.Many2one(
         "od19.purchase.term.template",
-        string="Shipment / เงื่อนไขการขนส่ง",
+        string="Shipment",
         domain=[("term_type", "=", "shipment")],
     )
     od19_weight_term_id = fields.Many2one(
         "od19.purchase.term.template",
-        string="Weight / น้ำหนัก",
+        string="Weight",
         domain=[("term_type", "=", "weight")],
     )
     od19_terms_text = fields.Text(
-        string="Terms Text / ข้อความเงื่อนไขทั้งหมด",
+        string="Terms Text",
         compute="_compute_od19_terms_text",
         help="Concatenated text of all selected term templates for report display.",
     )

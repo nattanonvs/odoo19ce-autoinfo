@@ -8,7 +8,7 @@ sub=เว็บไซต์องค์กรสาธารณะ · เมน
 <section class="part" id="website">
 
   <div class="part-head">
-    <h2 class="part-title"><span class="part-icon">🌐</span> ส่วนที่ 14 · เว็บไซต์และบุคลากร</h2>
+    <h2 class="part-title"><span class="part-icon">🌐</span> ส่วนที่ 15 · เว็บไซต์และบุคลากร</h2>
     <p class="part-sub">
       โมดูล <code>od19_website</code> ประกอบด้วยสองด้านที่ทำงานร่วมกัน — <strong>เว็บไซต์องค์กรสาธารณะ</strong>
       (แนะนำบริการ สินค้า ผลงาน ข่าว และช่องทางติดต่อ) และ <strong>พอร์ทัลพนักงาน</strong>
@@ -29,6 +29,24 @@ sub=เว็บไซต์องค์กรสาธารณะ · เมน
       <li><a href="#web-7">การตั้งค่าเว็บไซต์และข้อมูลแบรนด์</a></li>
     </ol>
   </nav>
+
+  <div class="handoff in">
+    <p class="hd-head">⬅️ จุดเริ่มต้น: ลูกค้า/ผู้สมัครเข้าถึงบริษัทผ่านเว็บไซต์ <span class="hd-tag">handoff · in</span></p>
+    <div class="hd-flow">
+      <a href="#web-1">เว็บไซต์สาธารณะ (ที่นี่)</a>
+    </div>
+    <p class="hd-note">นี่คือจุดเริ่มต้นของเส้นทาง — ลูกค้าและผู้สมัครงานเข้าถึงบริษัทผ่านเว็บไซต์สาธารณะเป็นด่านแรก (สาธารณะ เข้าได้โดยไม่ต้องล็อกอิน)</p>
+  </div>
+
+  <div class="handoff out">
+    <p class="hd-head">➡️ ส่วนนี้ส่งต่อไปยัง <span class="hd-tag">handoff · out</span></p>
+    <div class="hd-flow">
+      <strong>ส่วนนี้ (ส่วนที่ 15)</strong><span class="hd-arrow">→</span>
+      <a href="#web-3">Careers (รับสมัครงาน)</a><span class="hd-arrow">→</span>
+      <a href="#hr">ส่วนที่ 8 · บุคคลฯ → รับพนักงาน (เส้นทาง A)</a>
+    </div>
+    <p class="hd-note">ผู้สมัครจากหน้า Careers เข้าสู่กระบวนการรับพนักงาน</p>
+  </div>
 
   <h3 class="mod" id="web-1"><span class="mtag">od19_website</span> ภาพรวมโมดูลและหน้าเว็บสาธารณะ</h3>
   <p>
@@ -112,9 +130,9 @@ sub=เว็บไซต์องค์กรสาธารณะ · เมน
   <h4>เมนูหลังบ้าน</h4>
   <p>อยู่ในแอป <strong>Website</strong> (ไม่แยกแอปใหม่):</p>
   <ul>
-    <li><span class="path">Website › Configuration › Recruitment › Job Openings</span> — จัดการตำแหน่งงาน</li>
-    <li><span class="path">Website › Configuration › Recruitment › Applications</span> — ดูใบสมัครทั้งหมด</li>
-    <li><span class="path">Website › Configuration › Recruitment › Configuration › Published Jobs</span> — เฉพาะตำแหน่งที่ยังเปิดรับ (กลุ่มผู้ดูแลระบบ)</li>
+    <li><span class="path">เว็บไซต์ (Website) › การตั้งค่า (Configuration) › การสรรหา (Recruitment) › ตำแหน่งงาน (Job Openings)</span> — จัดการตำแหน่งงาน</li>
+    <li><span class="path">เว็บไซต์ (Website) › การตั้งค่า (Configuration) › การสรรหา (Recruitment) › ใบสมัคร (Applications)</span> — ดูใบสมัครทั้งหมด</li>
+    <li><span class="path">เว็บไซต์ (Website) › การตั้งค่า (Configuration) › การสรรหา (Recruitment) › การตั้งค่า (Configuration) › ตำแหน่งงานที่เผยแพร่ (Published Jobs)</span> — เฉพาะตำแหน่งที่ยังเปิดรับ (กลุ่มผู้ดูแลระบบ)</li>
   </ul>
   <h4>หน้าสาธารณะ</h4>
   <table>
@@ -140,10 +158,10 @@ sub=เว็บไซต์องค์กรสาธารณะ · เมน
   </p>
   <h4>ขั้นตอนการลงประกาศและติดตามใบสมัคร</h4>
   <ol class="steps">
-    <li><span class="stitle">สร้างตำแหน่งงาน</span> — ที่ <span class="path">Website › Configuration › Recruitment › Job Openings</span> กด <strong>New</strong> กรอกชื่อตำแหน่ง กลุ่มงาน ประเภทการจ้าง ระดับประสบการณ์ สถานที่ และช่วงเงินเดือน</li>
+    <li><span class="stitle">สร้างตำแหน่งงาน</span> — ที่ <span class="path">เว็บไซต์ (Website) › การตั้งค่า (Configuration) › การสรรหา (Recruitment) › ตำแหน่งงาน (Job Openings)</span> กด <strong>New</strong> กรอกชื่อตำแหน่ง กลุ่มงาน ประเภทการจ้าง ระดับประสบการณ์ สถานที่ และช่วงเงินเดือน</li>
     <li><span class="stitle">กรอกเนื้อหา</span> — ในแท็บย่อย กรอกรายละเอียดงาน, หน้าที่ความรับผิดชอบ, คุณสมบัติ และสวัสดิการ</li>
-    <li><span class="stitle">เผยแพร่</span> — เปิด <span class="pill">Published on Website</span> และเว้นวันปิดรับ (ช่อง <span class="pill">Closing Date</span>) ให้ว่างหากไม่จำกัดเวลา ตำแหน่งจะปรากฏบน <span class="path">/careers</span> ทันที</li>
-    <li><span class="stitle">รับใบสมัคร</span> — ที่ <span class="path">Recruitment › Applications</span> ใบสมัครใหม่จะอยู่ในสถานะ <span class="badge b-gray">New</span></li>
+    <li><span class="stitle">เผยแพร่</span> — เปิด <span class="pill">เผยแพร่บนเว็บไซต์ (Published on Website)</span> และเว้นวันปิดรับ (ช่อง <span class="pill">วันปิดรับสมัคร (Closing Date)</span>) ให้ว่างหากไม่จำกัดเวลา ตำแหน่งจะปรากฏบน <span class="path">/careers</span> ทันที</li>
+    <li><span class="stitle">รับใบสมัคร</span> — ที่ <span class="path">การสรรหา (Recruitment) › ใบสมัคร (Applications)</span> ใบสมัครใหม่จะอยู่ในสถานะ <span class="badge b-gray">ใหม่ (New)</span></li>
     <li><span class="stitle">เดินสถานะ</span> — กดปุ่ม Shortlist → Schedule Interview → Send Offer → Mark as Hired (หรือ Not Selected) จนครบกระบวนการสรรหา</li>
   </ol>
   <div class="callout tip">
@@ -154,6 +172,16 @@ sub=เว็บไซต์องค์กรสาธารณะ · เมน
     SCADA / HMI Software Engineer, Building Automation Engineer (GMP/CSV), Terminal Automation Service Engineer และตำแหน่งอื่น ๆ
     เพื่อให้หน้า Careers มีเนื้อหาเริ่มต้น
   </p>
+
+  <div class="handoff out">
+    <p class="hd-head">➡️ ส่งต่อ: ผู้สมัคร → พนักงานใหม่ <span class="hd-tag">handoff · out</span></p>
+    <div class="hd-flow">
+      <a href="#web-3">Careers (ที่นี่)</a><span class="hd-arrow">→</span>
+      <a href="#flow-3">เส้นทาง A · รับพนักงาน</a><span class="hd-arrow">→</span>
+      <a href="#hr">ส่วนที่ 8 · บุคคลฯ</a>
+    </div>
+    <p class="hd-note">ผู้สมัครที่ถูกจ้าง (Mark as Hired) จากหน้า Careers จะเข้าสู่กระบวนการรับพนักงาน (Onboarding) ในโมดูล HR ต่อทันที</p>
+  </div>
 
   <h3 class="mod" id="web-4"><span class="mtag">od19_website</span> พอร์ทัลพนักงาน (/employee-portal)</h3>
   <p>
@@ -200,10 +228,10 @@ sub=เว็บไซต์องค์กรสาธารณะ · เมน
   <table>
     <thead><tr><th>แท็บ</th><th>กลุ่มย่อย</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td rowspan="4">รอฉันอนุมัติ (Approver)</td><td><span class="badge b-red">Pending</span> คงค้าง</td><td>รายการที่รอฉันอนุมัติ</td></tr>
-      <tr><td><span class="badge b-blue">Incoming</span> กำลังมาถึง</td><td>รายการที่จะมาถึงคิวอนุมัติ</td></tr>
-      <tr><td><span class="badge b-green">Done</span> สำเร็จ</td><td>รายการที่อนุมัติแล้ว</td></tr>
-      <tr><td><span class="badge b-gray">Rejected</span> ปฏิเสธ</td><td>รายการที่ถูกปฏิเสธ</td></tr>
+      <tr><td rowspan="4">รอฉันอนุมัติ (Approver)</td><td><span class="badge b-red">คงค้าง (Pending)</span> คงค้าง</td><td>รายการที่รอฉันอนุมัติ</td></tr>
+      <tr><td><span class="badge b-blue">กำลังมาถึง (Incoming)</span> กำลังมาถึง</td><td>รายการที่จะมาถึงคิวอนุมัติ</td></tr>
+      <tr><td><span class="badge b-green">สำเร็จ (Done)</span> สำเร็จ</td><td>รายการที่อนุมัติแล้ว</td></tr>
+      <tr><td><span class="badge b-gray">ปฏิเสธ (Rejected)</span> ปฏิเสธ</td><td>รายการที่ถูกปฏิเสธ</td></tr>
       <tr><td rowspan="4">คำขอของฉัน (Requester)</td><td>Pending</td><td>คำขอของฉันที่รออนุมัติ</td></tr>
       <tr><td>In progress</td><td>คำขอของฉันที่กำลังดำเนินการ</td></tr>
       <tr><td>Done</td><td>คำขอของฉันที่อนุมัติครบแล้ว</td></tr>
@@ -243,7 +271,7 @@ sub=เว็บไซต์องค์กรสาธารณะ · เมน
   <h3 class="mod" id="web-7"><span class="mtag">od19_website</span> การตั้งค่าเว็บไซต์และข้อมูลแบรนด์</h3>
   <p>
     ข้อมูลแบรนด์ของเว็บไซต์เก็บอยู่ที่ <strong>ข้อมูลบริษัท</strong> จึงแก้จากหลังบ้านได้โดยไม่ต้องแตะโค้ด
-    ไปที่ <span class="path">การตั้งค่า › บริษัท › เลือกบริษัท › แท็บ “Website”</span>
+    ไปที่ <span class="path">การตั้งค่า (Settings) › บริษัท (Companies) › เลือกบริษัท (Select Company) › แท็บ “Website” (Website tab)</span>
   </p>
   <table>
     <thead><tr><th>กลุ่ม</th><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>

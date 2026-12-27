@@ -10,48 +10,48 @@ class Od19DocumentPullWizardLine(models.TransientModel):
 
     wizard_id = fields.Many2one(
         comodel_name="od19.document.pull.wizard",
-        string="Wizard / วิซาร์ด",
+        string="Wizard",
         required=True,
         ondelete="cascade",
     )
     selected = fields.Boolean(
-        string="Select / เลือก",
+        string="Select",
         default=True,
     )
     res_model = fields.Char(
-        string="Source Model / โมเดลต้นทาง",
+        string="Source Model",
         readonly=True,
     )
     res_id = fields.Integer(
-        string="Source Line ID / รหัสบรรทัดต้นทาง",
+        string="Source Line ID",
         readonly=True,
     )
     source_name = fields.Char(
-        string="Source / เอกสารต้นทาง",
+        string="Source",
         readonly=True,
     )
     product_id = fields.Many2one(
         comodel_name="product.product",
-        string="Product / สินค้า",
+        string="Product",
         readonly=True,
     )
     name = fields.Char(
-        string="Description / รายละเอียด",
+        string="Description",
         readonly=True,
     )
     qty_to_pull = fields.Float(
-        string="Billable Qty / จำนวนที่วางบิลได้",
+        string="Billable Qty",
         digits="Product Unit of Measure",
         readonly=True,
     )
     price_unit = fields.Float(
-        string="Unit Price / ราคาต่อหน่วย",
+        string="Unit Price",
         digits="Product Price",
         readonly=True,
     )
     product_uom_id = fields.Many2one(
         comodel_name="uom.uom",
-        string="UoM / หน่วย",
+        string="UoM",
         readonly=True,
     )
 

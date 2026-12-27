@@ -38,7 +38,7 @@
 
     <menuitem
         id="menu_asset_card_barcode_report"
-        name="(J-Report OD15) ทะเบียนทรัพย์สิน (บาร์โค้ด)"
+        name="(J-Report OD15) Asset Register (Barcode)"
         parent="account.menu_finance_reports"
         action="action_asset_card_barcode_report"
         groups="account.group_account_user,account.group_account_manager"

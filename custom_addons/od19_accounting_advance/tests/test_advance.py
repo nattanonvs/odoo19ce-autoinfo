@@ -1,4 +1,4 @@
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests.common import TransactionCase
 
 
@@ -156,7 +156,7 @@ class TestAdvance(TransactionCase):
         self.assertTrue(advance.move_id)
 
     def test_advance_requires_positive_amount(self):
-        with self.assertRaises(ValidationError):
+        with self.assertRaises(ValidationError) as error:
             self.env["account.advance"].create(
                 {
                     "advance_type": "customer",
@@ -166,6 +166,9 @@ class TestAdvance(TransactionCase):
                     "advance_account_id": self.customer_advance_account.id,
                 }
             )
+        message = str(error.exception)
+        self.assertIn("Cannot save this advance", message)
+        self.assertIn("Go to", message)
 
     def test_cancel_advance(self):
         advance = self.env["account.advance"].create(
@@ -192,8 +195,35 @@ class TestAdvance(TransactionCase):
                 "advance_account_id": self.customer_advance_account.id,
             }
         )
-        with self.assertRaises(ValidationError):
+        with self.assertRaises(UserError) as error:
             advance.action_cancel()
+        message = str(error.exception)
+        self.assertIn("Cannot cancel this advance", message)
+        self.assertIn("Go to", message)
+
+    def test_cannot_reconcile_draft(self):
+        advance = self.env["account.advance"].create(
+            {
+                "advance_type": "customer",
+                "partner_id": self.customer.id,
+                "amount": 50000.0,
+                "date": "2024-01-15",
+                "advance_account_id": self.customer_advance_account.id,
+            }
+        )
+        with self.assertRaises(UserError) as error:
+            advance.action_reconcile()
+        message = str(error.exception)
+        self.assertIn("Cannot reconcile this advance", message)
+        self.assertIn("Go to", message)
+
+    def test_cannot_reset_draft_when_not_cancelled(self):
+        advance = self._create_posted_customer_advance()
+        with self.assertRaises(UserError) as error:
+            advance.action_draft()
+        message = str(error.exception)
+        self.assertIn("Cannot reset this advance to draft", message)
+        self.assertIn("Go to", message)
 
     def _create_posted_customer_advance(self):
         advance = self.env["account.advance"].create(
@@ -360,3 +390,30 @@ class TestAdvance(TransactionCase):
             "prepayment", od19_wht_tax_id=self.wht_tax.id
         )
         self.assertEqual(advance.od19_wht_amount, 0.0)
+
+    def test_post_without_journal_is_blocked_with_actionable_message(self):
+        """The Post gate lives on the server and answers What / Where / To do.
+
+        This also covers the bypass case (T12): the method is called directly,
+        with no front-end involved, and must still block.
+        """
+        advance = self.env["account.advance"].create(
+            {
+                "advance_type": "customer",
+                "partner_id": self.customer.id,
+                "amount": 50000.0,
+                "date": "2024-01-15",
+                "advance_account_id": self.customer_advance_account.id,
+            }
+        )
+        with self.assertRaises(UserError) as ctx:
+            advance.action_post()
+
+        message = str(ctx.exception)
+        self.assertIn(
+            "Cannot post this advance because Journal is missing", message
+        )
+        self.assertIn("Go to Accounting", message)
+        self.assertIn("try again", message)
+        self.assertEqual(advance.state, "draft")
+        self.assertFalse(advance.move_id)

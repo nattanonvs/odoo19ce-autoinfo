@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==============================================================
+         §N/§AE/§AF Equipment form — service smart buttons + history
+         ต่อยอดจาก maintenance.hr_equipment_view_form (core) เท่านั้น
+         Service History อ้างอิง Maintenance Request เดิม (ไม่คัดลอกข้อมูลซ้ำ)
+         ============================================================== -->
+    <record id="od19_svc_equipment_view_form" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.od19.service.buttons</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- §AE Equipment smart buttons -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_service_helpdesk" type="object" class="oe_stat_button"
+                        icon="fa-ticket" invisible="svc_helpdesk_count == 0">
+                    <field string="Helpdesk" name="svc_helpdesk_count" widget="statinfo"/>
+                </button>
+                <button name="action_view_service_history" type="object" class="oe_stat_button"
+                        icon="fa-history" invisible="svc_history_count == 0">
+                    <field string="Service History" name="svc_history_count" widget="statinfo"/>
+                </button>
+                <button name="action_view_service_open_maintenance" type="object" class="oe_stat_button"
+                        icon="fa-wrench" invisible="maintenance_open_count == 0">
+                    <field string="Open" name="maintenance_open_count" widget="statinfo"/>
+                </button>
+                <button name="action_view_service_parts" type="object" class="oe_stat_button"
+                        icon="fa-cube" invisible="svc_part_count == 0">
+                    <field string="Parts Used" name="svc_part_count" widget="statinfo"/>
+                </button>
+            </xpath>
+
+            <!-- §N หน้า Service History — แสดง MR เดิมของอุปกรณ์นี้ (ไม่ได้คัดลอก) -->
+            <xpath expr="//page[@name='maintenance']" position="after">
+                <page string="Service History" name="od19_service_history">
+                    <field name="maintenance_ids" readonly="1">
+                        <list default_order="create_date desc">
+                            <field name="name"/>
+                            <field name="service_type"/>
+                            <field name="service_state"/>
+                            <field name="root_cause_id"/>
+                            <field name="user_id"/>
+                            <field name="completion_date"/>
+                            <field name="customer_id" optional="show"/>
+                            <field name="site_id" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

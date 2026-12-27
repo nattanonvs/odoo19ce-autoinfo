@@ -1,6 +1,6 @@
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
-import { stepUtils } from "@od19_user_guide_tours/tours/tour_utils";
+import { stepUtils, navSection, navItem, waitForAction } from "@od19_user_guide_tours/tours/tour_utils";
 import { markup } from "@odoo/owl";
 
 /**
@@ -10,7 +10,8 @@ import { markup } from "@odoo/owl";
  *  1. Cash advance lifecycle (Not Received → Received → Used → Returned)
  *  2. Returning unspent cash through a wizard
  *  3. Delegating the approval to another approver
- *  4. Exporting expenses to XLSX from the list view
+ *  4. Claiming a mileage reimbursement with the odometer auto-fill
+ *  5. Exporting expenses to XLSX from the list view
  */
 registry.category("web_tour.tours").add("od19_hr_expense_enhanced_tour", {
     url: "/odoo",
@@ -21,15 +22,26 @@ registry.category("web_tour.tours").add("od19_hr_expense_enhanced_tour", {
         ),
 
         // --- Create an expense ---
+        // The per-expense "My Expenses" menu of the core app is hidden (the
+        // expense claim is the only entry point). The hr.expense record itself
+        // — which hosts the cash-advance lifecycle and the XLSX export — is
+        // reachable from Reporting > Expenses Analysis.
         {
-            trigger: ".o_menu_sections .dropdown-toggle:text('My Expenses')",
-            content: markup(_t("Open the <b>My Expenses</b> menu.")),
+            trigger: navSection("Reporting"),
+            content: markup(_t("Open the <b>Reporting</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".dropdown-menu .dropdown-item:text('My Expenses')",
-            content: markup(_t("Open <b>My Expenses</b>.")),
+            trigger: navItem("Expenses Analysis"),
+            content: markup(_t("Open <b>Expenses Analysis</b> to work with expense records.")),
+            tooltipPosition: "bottom",
+            run: "click",
+        },
+        waitForAction("Expenses Analysis"),
+        {
+            trigger: ".o_switch_view.o_list",
+            content: _t("Switch to the list view."),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -171,6 +183,74 @@ registry.category("web_tour.tours").add("od19_hr_expense_enhanced_tour", {
             trigger: "footer button[special='cancel']",
             content: _t("Cancel here to keep the demo data unchanged."),
             run: "click",
+        },
+        ...stepUtils.discardForm(),
+
+        // --- Mileage reimbursement with odometer auto-fill ---
+        {
+            trigger: ".o_list_button_add",
+            content: markup(_t(
+                "Now let's claim a <b>mileage reimbursement</b> for a trip made with your own car."
+            )),
+            tooltipPosition: "bottom",
+            run: "click",
+        },
+        {
+            trigger: ".o_field_widget[name='name'] input",
+            content: _t("Name the trip."),
+            run: "edit Mileage - Client Visit",
+        },
+        {
+            trigger: ".o_field_widget[name='od19_is_mileage'] input",
+            content: markup(_t(
+                "Tick <b>Mileage</b>. The mileage fields appear and your " +
+                "vehicle is looked up automatically."
+            )),
+            tooltipPosition: "bottom",
+            run: "click",
+        },
+        {
+            trigger: ".o_field_widget[name='od19_mileage_vehicle_id'] input",
+            content: markup(_t(
+                "Your <b>vehicle</b> is pre-selected from your vehicle book; you can change it."
+            )),
+            tooltipPosition: "bottom",
+        },
+        {
+            trigger: ".o_field_widget[name='od19_mileage_odometer_start'] input",
+            content: markup(_t(
+                "The <b>start odometer</b> is pre-filled with the vehicle's last recorded reading, " +
+                "so you do not have to note the number before leaving."
+            )),
+            tooltipPosition: "bottom",
+        },
+        {
+            trigger: ".o_field_widget[name='od19_mileage_odometer_end'] input",
+            content: markup(_t(
+                "Enter the <b>end odometer</b> reading when the trip is over."
+            )),
+            run: "edit 12500",
+        },
+        {
+            trigger: ".o_field_widget[name='od19_mileage_distance_km'] input",
+            content: markup(_t(
+                "The <b>distance (km)</b> is computed automatically as end − start."
+            )),
+            tooltipPosition: "bottom",
+        },
+        {
+            trigger: ".o_field_widget[name='od19_mileage_rate']",
+            content: markup(_t(
+                "The reimbursement amount is the distance × the company <b>rate per km</b>."
+            )),
+            tooltipPosition: "bottom",
+        },
+        {
+            trigger: ".o_field_widget[name='od19_mileage_odometer_image']",
+            content: markup(_t(
+                "Attach a <b>photo of the odometer</b> here as evidence of the reading."
+            )),
+            tooltipPosition: "left",
         },
         ...stepUtils.discardForm(),
 

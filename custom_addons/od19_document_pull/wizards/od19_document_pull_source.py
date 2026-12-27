@@ -18,27 +18,27 @@ class Od19DocumentPullSource(models.TransientModel):
 
     wizard_id = fields.Many2one(
         comodel_name="od19.document.pull.wizard",
-        string="Wizard / วิซาร์ด",
+        string="Wizard",
         required=True,
         ondelete="cascade",
     )
     sequence = fields.Integer(default=10)
-    selected = fields.Boolean(string="Select / เลือก")
+    selected = fields.Boolean(string="Select")
     source_model = fields.Char(
-        string="Source Model / โมเดลต้นทาง", readonly=True
+        string="Source Model", readonly=True
     )
     source_id = fields.Integer(
-        string="Source Document ID / รหัสเอกสารต้นทาง", readonly=True
+        string="Source Document ID", readonly=True
     )
     source_type = fields.Char(
-        string="Document Type / ประเภทเอกสาร", readonly=True
+        string="Document Type", readonly=True
     )
-    name = fields.Char(string="Source Document / เอกสารต้นทาง", readonly=True)
+    name = fields.Char(string="Source Document", readonly=True)
     partner_id = fields.Many2one(
-        comodel_name="res.partner", string="Partner / คู่ค้า", readonly=True
+        comodel_name="res.partner", string="Partner", readonly=True
     )
     remaining = fields.Integer(
-        string="Remaining Lines / รายการที่ดึงได้", readonly=True
+        string="Remaining Lines", readonly=True
     )
 
     def _od19_get_source(self):

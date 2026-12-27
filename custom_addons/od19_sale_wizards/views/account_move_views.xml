@@ -11,7 +11,7 @@
         <field name="inherit_id" ref="account.view_move_form"/>
         <field name="arch" type="xml">
             <xpath expr="//group[@id='other_tab_group']" position="inside">
-                <group string="Downpayment Info / ข้อมูลเงินมัดจำ"
+                <group string="Downpayment Info"
                        name="od19_downpayment_info_group"
                        invisible="not od19_downpayment_origin and not od19_source_po_name">
                     <field name="od19_downpayment_origin"/>

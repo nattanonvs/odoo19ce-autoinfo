@@ -26,12 +26,12 @@ class Od19DocumentPullMixin(models.AbstractModel):
         so the list can not be narrowed per record here).
         """
         return [
-            ("all", _("All Types / ทุกประเภท")),
-            ("purchase.order", _("Purchase Order / ใบสั่งซื้อ")),
-            ("account.move", _("Previous Vendor Bill / ใบวางบิลเดิม")),
-            ("sale.order", _("Sale Order / ใบสั่งขาย")),
-            ("stock.picking", _("Receipt/Delivery / ใบรับ-ใบส่งของ")),
-            ("purchase.request", _("Purchase Request / ใบขอซื้อ")),
+            ("all", _("All Types")),
+            ("purchase.order", _("Purchase Order")),
+            ("account.move", _("Previous Vendor Bill")),
+            ("sale.order", _("Sale Order")),
+            ("stock.picking", _("Receipt/Delivery")),
+            ("purchase.request", _("Purchase Request")),
         ]
 
     # ------------------------------------------------------------------
@@ -142,7 +142,7 @@ class Od19DocumentPullMixin(models.AbstractModel):
         self.ensure_one()
         self._od19_pull_check_editable()
         return {
-            "name": _("Pull Lines from Source / ดึงรายการจากเอกสารต้นทาง"),
+            "name": _("Pull Lines from Source"),
             "type": "ir.actions.act_window",
             "res_model": "od19.document.pull.wizard",
             "view_mode": "form",
@@ -161,7 +161,7 @@ class Od19DocumentPullMixin(models.AbstractModel):
         self.ensure_one()
         self._od19_pull_check_editable()
         return {
-            "name": _("Manage/Remove Source / จัดการ/ลบเอกสารต้นทาง"),
+            "name": _("Manage/Remove Source"),
             "type": "ir.actions.act_window",
             "res_model": "od19.document.pull.remove.wizard",
             "view_mode": "form",

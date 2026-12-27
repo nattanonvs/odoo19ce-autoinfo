@@ -16,5 +16,5 @@ class Od19BillingEvidenceType(models.Model):
     _inherit = "od19.billing.evidence.type"
 
     requires_original = fields.Boolean(
-        string="Requires Original / ต้องมีต้นฉบับจริง"
+        string="Requires Original"
     )

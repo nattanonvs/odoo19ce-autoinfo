@@ -11,39 +11,39 @@ class Od19DocumentPullWizard(models.TransientModel):
     _description = "OD19 Document Pull Wizard"
 
     res_model = fields.Char(
-        string="Destination Model / โมเดลปลายทาง", required=True
+        string="Destination Model", required=True
     )
     res_id = fields.Integer(
-        string="Destination ID / รหัสเอกสารปลายทาง", required=True
+        string="Destination ID", required=True
     )
     partner_id = fields.Many2one(
         comodel_name="res.partner",
-        string="Partner / คู่ค้า",
+        string="Partner",
         compute="_compute_partner_id",
     )
     source_ids = fields.One2many(
         comodel_name="od19.document.pull.source",
         inverse_name="wizard_id",
-        string="Source Documents / เอกสารต้นทาง",
+        string="Source Documents",
     )
     source_type_filter = fields.Selection(
         selection="_od19_source_type_selection",
-        string="Pull Type / ประเภทการดึง",
+        string="Pull Type",
         default="all",
     )
     mode = fields.Selection(
         selection=[
-            ("all_order", "All lines (document order) / ทั้งหมดตามลำดับเอกสาร"),
-            ("select", "Select lines / เลือกรายบรรทัด"),
+            ("all_order", "All lines (document order)"),
+            ("select", "Select lines"),
         ],
-        string="Pull Mode / โหมดการดึง",
+        string="Pull Mode",
         default="all_order",
         required=True,
     )
     line_ids = fields.One2many(
         comodel_name="od19.document.pull.wizard.line",
         inverse_name="wizard_id",
-        string="Lines / รายการ",
+        string="Lines",
     )
 
     # ------------------------------------------------------------------

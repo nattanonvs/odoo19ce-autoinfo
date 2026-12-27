@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_service_site_user,service.site.user,model_service_site,base.group_user,1,0,0,0
+access_service_site_support,service.site.support,model_service_site,group_service_support,1,1,1,0
+access_service_site_technician,service.site.technician,model_service_site,group_service_technician,1,0,0,0
+access_service_site_manager,service.site.manager,model_service_site,group_service_manager,1,1,1,1
+access_service_root_cause_user,service.root.cause.user,model_service_root_cause,base.group_user,1,0,0,0
+access_service_root_cause_technician,service.root.cause.technician,model_service_root_cause,group_service_technician,1,1,1,0
+access_service_root_cause_manager,service.root.cause.manager,model_service_root_cause,group_service_manager,1,1,1,1

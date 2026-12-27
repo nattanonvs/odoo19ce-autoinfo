@@ -5,7 +5,7 @@ from odoo.exceptions import UserError, ValidationError
 class ProductReturn(models.Model):
     _name = "od19.product.return"
     _description = "Product Return / RMA"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "id desc"
 
     name = fields.Char(
@@ -133,21 +133,76 @@ class ProductReturn(models.Model):
     def _check_quantity(self):
         for rec in self:
             if rec.quantity <= 0:
-                raise ValidationError("Quantity must be greater than zero.")
+                raise ValidationError(_("Quantity must be greater than zero."))
+
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        fields_required = [
+            "partner_id",
+            "product_id",
+            "quantity",
+            "reason",
+            "return_date",
+        ]
+        section_map = {
+            "partner_id": _("Return Details"),
+            "return_date": _("Return Details"),
+            "product_id": _("Product Details"),
+            "quantity": _("Product Details"),
+            "reason": _("Product Details"),
+        }
+        fix_map = {
+            "partner_id": _("select the customer"),
+            "product_id": _("select the product being returned"),
+            "quantity": _("enter a quantity greater than zero"),
+            "reason": _("select a return reason"),
+            "return_date": _("set the return date"),
+        }
+        if self.product_id.tracking in ("lot", "serial"):
+            # A tracked product must identify the exact unit being returned so
+            # the return picking can be receipted against the right serial/lot.
+            fields_required.append("lot_id")
+            section_map["lot_id"] = _("Product Details")
+            fix_map["lot_id"] = _("select the Serial/Lot being returned")
+        return {
+            "confirm": (fields_required, section_map, fix_map),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
 
     def action_confirm(self):
         for rec in self:
             if rec.state != "draft":
                 raise UserError(
-                    _("Only draft returns can be confirmed.")
+                    _(
+                        "Cannot confirm this product return because it is in "
+                        "'%(state)s' status. Only draft returns can be confirmed."
+                    )
+                    % {"state": rec.state}
                 )
+            rec._od19_gate("confirm", _("confirm this product return"))
             rec.write({"state": "confirmed"})
 
     def action_approve(self):
         for rec in self:
             if rec.state != "confirmed":
                 raise UserError(
-                    _("Only confirmed returns can be approved.")
+                    _(
+                        "Cannot approve this product return because it is in "
+                        "'%(state)s' status. Only confirmed returns can be "
+                        "approved."
+                    )
+                    % {"state": rec.state}
                 )
             rec.write({"state": "approved"})
 
@@ -155,7 +210,12 @@ class ProductReturn(models.Model):
         self.ensure_one()
         if self.state in ("returned", "refunded", "rejected"):
             raise UserError(
-                _("A %s return cannot be rejected.") % self.state
+                _(
+                    "Cannot reject this product return because it is in "
+                    "'%(state)s' status. Only draft, confirmed, or approved "
+                    "returns can be rejected."
+                )
+                % {"state": self.state}
             )
         return {
             "type": "ir.actions.act_window",
@@ -171,7 +231,11 @@ class ProductReturn(models.Model):
         self.ensure_one()
         if self.state != "approved":
             raise UserError(
-                _("Only approved returns can be received.")
+                _(
+                    "Cannot receive this product return because it is in "
+                    "'%(state)s' status. Only approved returns can be received."
+                )
+                % {"state": self.state}
             )
         picking_type = self.env["stock.picking.type"].search(
             [("code", "=", "incoming"), ("company_id", "=", self.company_id.id)],
@@ -257,7 +321,12 @@ class ProductReturn(models.Model):
             return self._open_refund_action(self.refund_move_id)
         if self.state not in ("returned", "approved"):
             raise UserError(
-                _("Only returned or approved returns can be refunded.")
+                _(
+                    "Cannot refund this product return because it is in "
+                    "'%(state)s' status. Only returned or approved returns can "
+                    "be refunded."
+                )
+                % {"state": self.state}
             )
         refund_vals = {
             "move_type": "out_refund",

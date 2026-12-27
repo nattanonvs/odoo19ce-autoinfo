@@ -6,12 +6,12 @@ import { markup } from "@odoo/owl";
 /**
  * OD19 Document Hub Tour
  *
- * Walks the user through the central document centre ("ศูนย์เอกสาร"), an
+ * Walks the user through the central document centre ("Document Hub"), an
  * application whose root menu owns three leaf menus:
  *
- *  1. คลังเอกสารกลาง        - every stored document (ir.attachment + OD19 fields)
- *  2. หมวดหมู่เอกสาร        - the category tree used to classify documents
- *  3. นโยบายการเก็บรักษา    - how long each document type is kept
+ *  1. Document Library     - every stored document (ir.attachment + OD19 fields)
+ *  2. Document Categories  - the category tree used to classify documents
+ *  3. Retention Policies   - how long each document type is kept
  *
  * Because the app root has no sub-sections, the three entries render directly
  * in the navbar (`.o_menu_sections`); `navSection()` targets them.
@@ -27,11 +27,11 @@ registry.category("web_tour.tours").add("od19_document_hub_tour", {
             ))
         ),
 
-        // --- คลังเอกสารกลาง (central library) ---
+        // --- Document Library (central library) ---
         {
-            trigger: navSection("คลังเอกสารกลาง"),
+            trigger: navSection("Central Document Hub"),
             content: markup(_t(
-                "Open <b>คลังเอกสารกลาง</b>, the central library that lists every stored document."
+                "Open <b>Document Library</b>, the central library that lists every stored document."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -42,27 +42,27 @@ registry.category("web_tour.tours").add("od19_document_hub_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "Each row is a document with its <b>หมวดเอกสาร</b>, <b>ที่มา</b> " +
-                "(รับจากภายนอก / สร้างจากระบบ), <b>วันที่เอกสาร</b> and " +
-                "<b>ชั้นความลับ</b>."
+                "Each row is a document with its <b>Document Category</b>, <b>Source</b> " +
+                "(External / System-generated), <b>Document Date</b> and " +
+                "<b>Confidentiality Level</b>."
             )),
             run: "click",
         },
         {
             trigger: ".o_searchview_dropdown_toggler",
             content: markup(_t(
-                "Use the search filters <b>รับจากภายนอก</b> / <b>สร้างจากระบบ</b> / " +
-                "<b>รอสกัดข้อความ</b>, or group by <b>หมวดเอกสาร</b>, <b>ที่มา</b> or " +
-                "<b>แผนก</b> to find a document quickly."
+                "Use the search filters <b>External</b> / <b>System-generated</b> / " +
+                "<b>Pending Text Extraction</b>, or group by <b>Document Category</b>, <b>Source</b> or " +
+                "<b>Department</b> to find a document quickly."
             )),
             run: "click",
         },
 
-        // --- หมวดหมู่เอกสาร (categories) ---
+        // --- Document Categories ---
         {
-            trigger: navSection("หมวดหมู่เอกสาร"),
+            trigger: navSection("Document Category"),
             content: markup(_t(
-                "Open <b>หมวดหมู่เอกสาร</b> to organise documents into a category tree."
+                "Open <b>Document Categories</b> to organise documents into a category tree."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -77,7 +77,7 @@ registry.category("web_tour.tours").add("od19_document_hub_tour", {
         {
             trigger: ".o_field_widget[name='name'] input",
             content: markup(_t("Give the category a <b>name</b>.")),
-            run: "edit เอกสารทั่วไป",
+            run: "edit " + _t("General Document"),
         },
         {
             trigger: ".o_field_widget[name='code'] input",
@@ -89,11 +89,11 @@ registry.category("web_tour.tours").add("od19_document_hub_tour", {
         ...stepUtils.saveForm(),
         ...stepUtils.discardForm(),
 
-        // --- นโยบายการเก็บรักษา (retention policies) ---
+        // --- Retention Policies ---
         {
-            trigger: navSection("นโยบายการเก็บรักษา"),
+            trigger: navSection("Retention Policy"),
             content: markup(_t(
-                "Open <b>นโยบายการเก็บรักษา</b> to define how long each document type is kept."
+                "Open <b>Retention Policies</b> to define how long each document type is kept."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -102,8 +102,8 @@ registry.category("web_tour.tours").add("od19_document_hub_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "A policy sets the <b>ระยะเวลา (เดือน)</b>, the <b>การดำเนินการ</b> once it " +
-                "expires (archive / destroy) and the <b>จุดเริ่มนับ</b>. Document Hub keeps " +
+                "A policy sets the <b>Duration (months)</b>, the <b>Action</b> once it " +
+                "expires (archive / destroy) and the <b>Start Counting</b>. Document Hub keeps " +
                 "the whole document lifecycle traceable."
             )),
             run: "click",

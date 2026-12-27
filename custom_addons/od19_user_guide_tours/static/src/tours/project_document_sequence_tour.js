@@ -30,41 +30,42 @@ registry.category("web_tour.tours").add("od19_project_document_sequence_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "project.menu_main_pm",
-            markup(_t("มาดูระบบ <b>ออกเลขงาน (Job No.) อัตโนมัติ</b> ตามแผนกและผู้ขาย/เซลส์ ในแอป <b>Project</b> กัน"))
+            markup(_t("Let's explore the automatic <b>Job No.</b> numbering by department and salesperson in the <b>Project</b> app."))
         ),
         {
             trigger: navSection("Projects"),
-            content: markup(_t("เปิดเมนู <b>Projects</b> เพื่อดูรายการโครงการทั้งหมด")),
+            content: markup(_t("Open the <b>Projects</b> menu to see all projects.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_switch_view.o_list",
-            content: markup(_t("สลับไปมุมมอง <b>List</b> เพื่อเปิดดูรายละเอียดโครงการได้ง่ายขึ้น")),
+            content: markup(_t("Switch to the <b>List</b> view to see project details more easily.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "นี่คือรายการโครงการ — คอลัมน์ <b>Job No.</b> (เลขงาน) ถูกออกให้อัตโนมัติ " +
-                "ตามประเภทโครงการ แผนก และอักษรย่อผู้ขาย/เซลส์ เปิดโครงการใดก็ได้เพื่อดูฟิลด์ที่ใช้กำหนด"
+                "This is the project list — the <b>Job No.</b> column is generated automatically " +
+                "from the project type, department and salesperson initials. Open any project to see " +
+                "the fields that control it."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_list_renderer .o_data_row:first td.o_data_cell[name='name']",
-            content: markup(_t("เปิดโครงการแรกเพื่อดูรายละเอียด")),
+            content: markup(_t("Open the first project for details.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_field_widget[name='od19_project_type']",
             content: markup(_t(
-                "<b>Project Type</b> — เลือกประเภทโครงการ: <b>Job</b> (JB/JT/JI/JD), " +
+                "<b>Project Type</b> — selects the project type: <b>Job</b> (JB/JT/JI/JD), " +
                 "<b>Preventive Maintenance</b> (PMB/PMT/PMI/PMD), <b>Service</b> (SB/ST/SI/SD) " +
-                "หรือ <b>Sales</b> (S) — เป็นตัวกำหนดคำนำหน้า (prefix) ของเลขงาน"
+                "or <b>Sales</b> (S) — it determines the prefix of the job number."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -72,8 +73,9 @@ registry.category("web_tour.tours").add("od19_project_document_sequence_tour", {
         {
             trigger: ".o_field_widget[name='od19_sale_person_id']",
             content: markup(_t(
-                "<b>Salesperson</b> — อักษรย่อ (Initials) ของผู้ขาย/เซลส์จะถูกแทรกก่อนปี 2 หลัก " +
-                "ในเลขงาน เช่น อักษรย่อ <b>NV</b> รวมกับรหัสแผนก JB และปี 26 ได้เป็น <b>JBNV26-0001</b>"
+                "<b>Salesperson</b> — the salesperson's initials are inserted before the 2-digit year " +
+                "of the job number, for example the initials <b>NV</b> combined with the department " +
+                "code JB and the year 26 give <b>JBNV26-0001</b>."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -82,9 +84,9 @@ registry.category("web_tour.tours").add("od19_project_document_sequence_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "จบการแนะนำ <b>เลขงานอัตโนมัติ</b> แล้ว! รูปแบบคือ " +
-                "<b>คำนำหน้าประเภท+แผนก</b> + <b>อักษรย่อผู้ขาย</b> + <b>ปี (2 หลัก)</b> + <b>เลขรัน</b> " +
-                "เช่น JBNV26-0001 (Job), PMBNV26-0001 (PM), SBNV26-0001 (Service), SNV26-0001 (Sales)"
+                "Automatic job numbering tour complete! The format is " +
+                "<b>Type prefix + Department</b> + <b>Salesperson initials</b> + <b>Year (2 digits)</b> + <b>Running number</b>, " +
+                "e.g. JBNV26-0001 (Job), PMBNV26-0001 (PM), SBNV26-0001 (Service), SNV26-0001 (Sales)."
             )),
             run: "click",
         },

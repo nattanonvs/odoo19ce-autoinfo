@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="od19_app_taskbar.Taskbar">
+        <div class="o_od19_taskbar_root" t-att-data-tick="state.tick" t-att-style="rootStyle">
+
+            <!-- ปุ่มลอยตอนซ่อนแถบ -->
+            <button t-if="state.hidden"
+                type="button"
+                class="o_od19_tb_show d-print-none"
+                title="แสดงแถบแอป"
+                t-on-click="toggleHidden">
+                <i class="fa fa-th-large" aria-hidden="true"/>
+            </button>
+
+            <!-- ตัวแถบ -->
+            <div t-else="" class="o_od19_tb d-print-none">
+                <button type="button"
+                    class="o_od19_tb_btn o_od19_tb_btn--start"
+                    title="แอปทั้งหมด"
+                    t-on-click="toggleAllApps">
+                    <i class="fa fa-th-large" aria-hidden="true"/>
+                </button>
+
+                <span class="o_od19_tb_sep" aria-hidden="true"/>
+
+                <div class="o_od19_tb_apps">
+                    <button t-foreach="pinnedApps" t-as="app" t-key="app.id"
+                        type="button"
+                        t-att-class="{
+                            'o_od19_tb_app': true,
+                            'o_od19_tb_app--active': isCurrent(app),
+                        }"
+                        t-att-title="app.name"
+                        t-on-click="() => this.openApp(app)"
+                        t-on-contextmenu.prevent="() => this.unpin(app)">
+                        <img t-if="app.webIconData"
+                            class="o_od19_tb_icon"
+                            t-attf-src="{{ app.webIconData }}"
+                            t-att-alt="app.name"/>
+                        <i t-else="" class="fa fa-cube o_od19_tb_icon o_od19_tb_icon--fallback" aria-hidden="true"/>
+                        <span class="o_od19_tb_tip" t-esc="app.name"/>
+                    </button>
+
+                    <span t-if="!pinnedApps.length" class="o_od19_tb_hint">
+                        คลิกปุ่มซ้ายเพื่อเลือกแอปที่จะปักหมุดไว้บนแถบ
+                    </span>
+                </div>
+
+                <span class="o_od19_tb_spacer" aria-hidden="true"/>
+
+                <button type="button"
+                    class="o_od19_tb_btn o_od19_tb_btn--end"
+                    title="ซ่อนแถบแอป"
+                    t-on-click="toggleHidden">
+                    <i class="fa fa-chevron-down" aria-hidden="true"/>
+                </button>
+
+                <span class="o_od19_tb_sep" aria-hidden="true"/>
+
+                <!-- ช่องค้นหาข้อมูล (ชิดขวาสุด) — แบบฝังบนแถบ -->
+                <div t-if="state.dataMode === 'inline'" class="o_od19_tb_field">
+                    <i class="fa fa-search o_od19_tb_field_ico" aria-hidden="true"/>
+                    <input type="text"
+                        class="o_od19_tb_field_input"
+                        placeholder="ค้นหาข้อมูลในเมนูนี้…"
+                        autocomplete="off"
+                        t-att-value="state.dataQuery"
+                        t-on-input="onDataInput"
+                        t-on-focus="onDataFocus"
+                        t-on-keydown="onDataKeydown"/>
+                    <button t-if="state.dataQuery" type="button"
+                        class="o_od19_tb_field_clear"
+                        title="ล้างคำค้น"
+                        t-on-mousedown.prevent=""
+                        t-on-click="clearDataQuery">
+                        <i class="fa fa-times" aria-hidden="true"/>
+                    </button>
+                </div>
+
+                <!-- ปุ่มแว่นขยาย — แบบขยาย -->
+                <button t-if="state.dataMode === 'expand' and !state.expandOpen"
+                    type="button"
+                    class="o_od19_tb_searchbtn"
+                    title="ค้นหาข้อมูลในเมนูนี้"
+                    t-on-click="openExpandSearch">
+                    <i class="fa fa-search" aria-hidden="true"/>
+                </button>
+                <div t-if="state.dataMode === 'expand' and state.expandOpen" class="o_od19_tb_field">
+                    <i class="fa fa-search o_od19_tb_field_ico" aria-hidden="true"/>
+                    <input t-ref="expandInput"
+                        type="text"
+                        class="o_od19_tb_field_input"
+                        placeholder="ค้นหาข้อมูลในเมนูนี้…"
+                        autocomplete="off"
+                        t-att-value="state.dataQuery"
+                        t-on-input="onDataInput"
+                        t-on-focus="onDataFocus"
+                        t-on-keydown="onDataKeydown"/>
+                    <button t-if="state.dataQuery" type="button"
+                        class="o_od19_tb_field_clear"
+                        title="ล้างคำค้น"
+                        t-on-mousedown.prevent=""
+                        t-on-click="clearDataQuery">
+                        <i class="fa fa-times" aria-hidden="true"/>
+                    </button>
+                </div>
+            </div>
+
+            <!-- พาเนลผลการค้นหา (ลอยเหนือแถบ) -->
+            <div t-if="state.dataOpen" class="o_od19_tb_results d-print-none" t-on-mousedown.prevent="">
+                <div class="o_res_head">
+                    <span class="o_res_scope">
+                        <i class="fa fa-list-ul" aria-hidden="true"/>
+                        ค้นใน <span t-esc="scopeLabel"/>
+                    </span>
+                    <span class="o_res_scopepick" t-on-click.stop="toggleScopeMenu">
+                        เปลี่ยนขอบเขต
+                        <i class="fa fa-chevron-down" aria-hidden="true"/>
+                    </span>
+                    <div t-if="state.scopeMenuOpen" class="o_res_scopemenu" t-on-click.stop="">
+                        <button t-foreach="state.scopes" t-as="scope" t-key="scope.id"
+                            type="button"
+                            t-att-class="{ on: scope.id === state.scopeId }"
+                            t-on-click="() => this.setScope(scope.id)">
+                            <span t-attf-class="o_res_dot {{ scope.id === state.scopeId ? 'o_res_dot--on' : '' }}"/>
+                            <span t-esc="scope.name"/>
+                            <span class="tick">✓</span>
+                        </button>
+                        <div t-if="!state.scopes.length" class="o_res_scopemenu_empty">
+                            ยังไม่ได้ตั้งค่าขอบเขตการค้นหา
+                        </div>
+                    </div>
+                    <span class="o_res_spacer" aria-hidden="true"/>
+                    <span class="o_res_hint">Esc เพื่อปิด</span>
+                </div>
+
+                <div class="o_res_body">
+                    <div t-if="state.searching" class="o_res_idle">กำลังค้นหา…</div>
+
+                    <div t-elif="state.dataQuery.trim().length &lt; 2" class="o_res_idle">
+                        พิมพ์อย่างน้อย 2 ตัวอักษร เพื่อค้นหาใน
+                        <b t-esc="scopeLabel"/><br/>
+                        จะค้นเฉพาะข้อมูลที่อยู่ในเมนูนี้เท่านั้น
+                    </div>
+
+                    <div t-elif="!flatResults.length" class="o_res_idle">
+                        ไม่พบข้อมูลที่ตรงกับ “<b t-esc="state.dataQuery"/>” ใน
+                        <b t-esc="scopeLabel"/>
+                    </div>
+
+                    <t t-else="">
+                        <t t-foreach="state.groups" t-as="group" t-key="group.key">
+                            <div class="o_res_group">
+                                <t t-esc="group.label"/> · <t t-esc="group.items.length"/>
+                            </div>
+                            <button t-foreach="group.items" t-as="item" t-key="item.model + '-' + item.id"
+                                type="button"
+                                t-att-class="{ 'o_res_item': true, on: isActive(item) }"
+                                t-on-click="() => this.openResult(item)">
+                                <span class="o_res_ico" t-attf-style="background: {{ group.color }}">
+                                    <i class="fa fa-file-text-o" aria-hidden="true"/>
+                                </span>
+                                <span class="o_res_txt">
+                                    <span class="o_res_name" t-esc="item.name"/>
+                                    <span t-if="item.meta" class="o_res_meta" t-esc="item.meta"/>
+                                </span>
+                                <span class="o_res_type" t-esc="group.label"/>
+                            </button>
+                        </t>
+                    </t>
+                </div>
+
+                <div class="o_res_foot">
+                    <span class="o_res_keys"><kbd>↑</kbd><kbd>↓</kbd> เลือก</span>
+                    <span class="o_res_keys"><kbd>Enter</kbd> เปิด</span>
+                    <span class="o_res_keys"><kbd>Esc</kbd> ปิด</span>
+                    <span class="o_res_scope_note">ไม่ค้นข้ามเมนู</span>
+                </div>
+            </div>
+
+            <!-- พาเนลเลือก/ปักหมุดแอป -->
+            <div t-if="state.allAppsOpen"
+                class="o_od19_tb_backdrop d-print-none"
+                t-on-click="toggleAllApps"/>
+
+            <div t-if="state.allAppsOpen"
+                class="o_od19_tb_picker d-print-none"
+                t-on-click.stop="">
+                <div class="o_od19_tb_picker_head">
+                    <span class="o_od19_tb_picker_title">แอปทั้งหมด</span>
+                    <div class="o_od19_tb_picker_tools">
+                        <button type="button"
+                            class="o_od19_tb_modesw"
+                            t-att-title="state.dataMode === 'inline' ? 'ช่องค้นหา: ฝังบนแถบ (คลิกเพื่อสลับ)' : 'ช่องค้นหา: ปุ่มขยาย (คลิกเพื่อสลับ)'"
+                            t-on-click="toggleSearchMode">
+                            <i class="fa fa-search" aria-hidden="true"/>
+                            <span t-esc="state.dataMode === 'inline' ? 'ฝังบนแถบ' : 'ปุ่มขยาย'"/>
+                        </button>
+                        <label class="o_od19_tb_opacity" title="ปรับความโปร่งแสงของแถบ">
+                            <i class="fa fa-adjust" aria-hidden="true"/>
+                            <input type="range" min="30" max="100" step="5"
+                                t-att-value="state.opacity"
+                                t-on-input="setOpacity"/>
+                        </label>
+                        <input type="text"
+                            class="o_od19_tb_search"
+                            placeholder="ค้นหาแอป..."
+                            t-att-value="state.search"
+                            t-on-input="setSearch"/>
+                    </div>
+                </div>
+                <div class="o_od19_tb_grid">
+                    <div t-foreach="filteredApps" t-as="app" t-key="app.id"
+                        t-att-class="{
+                            'o_od19_tb_tile': true,
+                            'o_od19_tb_tile--pinned': isPinned(app),
+                        }">
+                        <button type="button"
+                            class="o_od19_tb_tile_open"
+                            t-att-title="app.name"
+                            t-on-click="() => this.openApp(app)">
+                            <img t-if="app.webIconData"
+                                class="o_od19_tb_tile_icon"
+                                t-attf-src="{{ app.webIconData }}"
+                                t-att-alt="app.name"/>
+                            <i t-else="" class="fa fa-cube o_od19_tb_tile_icon o_od19_tb_tile_icon--fallback" aria-hidden="true"/>
+                            <span class="o_od19_tb_tile_label" t-esc="app.name"/>
+                        </button>
+                        <button type="button"
+                            class="o_od19_tb_pin"
+                            t-att-title="isPinned(app) ? 'ถอดหมุด' : 'ปักหมุดขึ้นแถบ'"
+                            t-on-click.stop="() => this.togglePin(app)">
+                            <i t-att-class="isPinned(app) ? 'fa fa-thumb-tack o_od19_pinned' : 'fa fa-thumb-tack o_od19_unpinned'" aria-hidden="true"/>
+                        </button>
+                    </div>
+
+                    <div t-if="!filteredApps.length" class="o_od19_tb_noresult">
+                        ไม่พบแอปที่ตรงกับคำค้น
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </t>
+
+</templates>

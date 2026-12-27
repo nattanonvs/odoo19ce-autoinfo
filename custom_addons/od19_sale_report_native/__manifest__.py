@@ -1,7 +1,7 @@
 {
     "name": "OD19 Sales - Native Sale Order Report (QWeb)",
     "author": "OD19",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Sales",
     "summary": "ใบสั่งขายรูปแบบ Odoo 19 Native (QWeb PDF) - รูปแบบดั้งเดิม และ รูปแบบปรับปรุง",
     "description": """
@@ -29,6 +29,7 @@ its "(J-Report OD15)" label; this module only adds the native equivalents.
         "sales_team",
         "od19_partner_thai_fields",
         "od19_thai_font_support",
+        "od19_sale_customer_ref",
     ],
     "data": [
         "report/sale_order_report.xml",

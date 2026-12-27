@@ -15,6 +15,14 @@
             <!-- Organization + WebSite schema.org markup on every page. -->
             <script type="application/ld+json"
                     t-out="website.od19_organization_jsonld()"/>
+            <!-- Page-specific structured data.  Matched on the trailing path
+                 segment so language-prefixed URLs (/th/products) resolve too. -->
+            <script t-if="request.httprequest.path.rstrip('/').endswith('/products')"
+                    type="application/ld+json"
+                    t-out="website.od19_products_jsonld()"/>
+            <script t-if="request.httprequest.path.rstrip('/').endswith('/knowledge')"
+                    type="application/ld+json"
+                    t-out="website.od19_knowledge_jsonld()"/>
             <!-- Social sharing locale (core emits og:* but not og:locale). -->
             <meta property="og:locale" t-att-content="lang.replace('-', '_')"/>
             <!-- Branded description for pages that have none of their own. -->

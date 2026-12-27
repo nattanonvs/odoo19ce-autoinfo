@@ -11,7 +11,7 @@ import { markup } from "@odoo/owl";
  *
  *  1. MIS Reports            - saved report instances (temporary = False):
  *                              configure a new one, then open the seeded
- *                              "งบแสดงฐานะทางการเงิน (Balance Sheet)" instance
+ *                              "Balance Sheet" instance
  *                              and read its KPI table.
  *  2. Last Reports Generated - ad-hoc instances produced by one-off runs.
  *
@@ -84,7 +84,7 @@ registry.category("web_tour.tours").add("od19_mis_reports_tour", {
         // --- Open the seeded Balance Sheet instance ---
         {
             trigger: ".o_list_renderer .o_data_row:contains('Balance Sheet') .o_data_cell:contains('Balance Sheet')",
-            content: markup(_t("Open the seeded <b>งบแสดงฐานะทางการเงิน (Balance Sheet)</b> instance.")),
+            content: markup(_t("Open the seeded <b>Balance Sheet</b> instance.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -95,7 +95,7 @@ registry.category("web_tour.tours").add("od19_mis_reports_tour", {
         },
         {
             trigger: ".o_field_widget[name='comparison_mode']",
-            content: markup(_t("With <b>comparison mode</b> enabled the instance shows several periods side by side: เดือนปัจจุบัน / เดือนก่อน / เดือนเดียวกันปีก่อน.")),
+            content: markup(_t("With <b>comparison mode</b> enabled the instance shows several periods side by side: Current Month / Previous Month / Same Month Last Year.")),
             tooltipPosition: "bottom",
         },
         {
@@ -115,18 +115,18 @@ registry.category("web_tour.tours").add("od19_mis_reports_tour", {
             timeout: 30000,
         },
         {
-            trigger: "table.mis_builder tbody td:contains('รวมสินทรัพย์')",
-            content: markup(_t("<b>รวมสินทรัพย์ (Total assets)</b> is the sum of the six asset lines above it: cash, receivables, other current assets, prepayments, non-current and fixed assets.")),
+            trigger: `table.mis_builder tbody td:contains('${_t("Total Assets")}')`,
+            content: markup(_t("<b>Total Assets</b> is the sum of the six asset lines above it: cash, receivables, other current assets, prepayments, non-current and fixed assets.")),
             tooltipPosition: "bottom",
         },
         {
-            trigger: "table.mis_builder tbody td:contains('รวมหนี้สินและส่วนของผู้ถือหุ้น')",
-            content: markup(_t("<b>รวมหนี้สินและส่วนของผู้ถือหุ้น</b> = total liabilities + total equity. It must equal <b>รวมสินทรัพย์</b> — that is the accounting equation.")),
+            trigger: `table.mis_builder tbody td:contains('${_t("Total Liabilities and Equity")}')`,
+            content: markup(_t("<b>Total Liabilities and Equity</b> = total liabilities + total equity. It must equal <b>Total Assets</b> — that is the accounting equation.")),
             tooltipPosition: "bottom",
         },
         {
-            trigger: "table.mis_builder tbody td:contains('ผลต่าง')",
-            content: markup(_t("The <b>bs_check</b> line shows <b>สินทรัพย์ − หนี้สินและส่วนของผู้ถือหุ้น</b>. It must be <b>0</b>; the row turns red (<i>BS - Bad</i>) when the books do not balance.")),
+            trigger: `table.mis_builder tbody td:contains('${_t("Difference")}')`,
+            content: markup(_t("The <b>bs_check</b> line shows <b>Assets − Liabilities and Equity</b>. It must be <b>0</b>; the row turns red (<i>BS - Bad</i>) when the books do not balance.")),
             tooltipPosition: "bottom",
         },
         {

@@ -1,6 +1,6 @@
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
-import { stepUtils, navSection, navItem, waitForAction } from "@od19_user_guide_tours/tours/tour_utils";
+import { stepUtils, navSection, navItem, waitForAction, readinessStep } from "@od19_user_guide_tours/tours/tour_utils";
 import { markup } from "@odoo/owl";
 
 /**
@@ -90,6 +90,8 @@ registry.category("web_tour.tours").add("od19_cheque_tour", {
             run: "edit 2026-02-15",
         },
         ...stepUtils.saveForm(),
+        // --- Readiness indicator (§8.3): required fields + server-side gate ---
+        readinessStep(),
         {
             trigger: "button[name='action_confirm']",
             content: markup(_t("<b>Confirm</b> the cheque.")),

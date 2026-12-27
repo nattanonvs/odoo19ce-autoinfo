@@ -24,7 +24,7 @@ class StockCardStockMovingReport(models.TransientModel):
         "stock.location",
         string="Location",
         required=True,
-        help="คลัง/ตำแหน่งที่ใช้แยกทิศทางรับ-จ่ายในบัตรสินค้า",
+        help="Warehouse/location used to separate the inbound-outbound direction in the stock card",
     )
     p_Date_As_Off = fields.Date(
         string="As of Date", required=True, default=fields.Date.today

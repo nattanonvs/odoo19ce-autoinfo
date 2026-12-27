@@ -4,6 +4,7 @@
 from datetime import timedelta
 
 from odoo import fields
+from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase
 
 
@@ -104,7 +105,61 @@ class TestCalibrationCron(TransactionCase):
                 "date": fields.Date.today(),
                 "calibration_type": "external",
                 "status": "draft",
+                "accuracy_result": "within_tolerance",
+                "certificate_no": "CERT-0001",
             }
         )
         record.action_pass()
         self.assertFalse(eq.reminder_sent)
+
+
+class TestCalibrationGate(TransactionCase):
+    """Server-side gates on the calibration pass transition (P4 Tier-2)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.Equipment = cls.env["od19.iso.calibration.equipment"]
+        cls.CalRecord = cls.env["od19.iso.calibration.record"]
+        cls.equipment = cls.Equipment.create(
+            {
+                "name": "Gate Gauge",
+                "code": "EQ-GATE-1",
+                "category": "dimensional",
+            }
+        )
+
+    def _create_record(self, **overrides):
+        vals = {
+            "equipment_id": self.equipment.id,
+            "date": fields.Date.today(),
+            "calibration_type": "external",
+            "status": "draft",
+        }
+        vals.update(overrides)
+        return self.CalRecord.create(vals)
+
+    def test_pass_blocked_without_result_and_certificate(self):
+        record = self._create_record()
+        with self.assertRaises(UserError) as ctx:
+            record.action_pass()
+        self.assertEqual(record.status, "draft")
+        self.assertFalse(record.passed)
+        message = str(ctx.exception)
+        self.assertIn("Accuracy Result", message)
+        self.assertIn("Certificate Number", message)
+
+    def test_pass_allowed_with_result_and_certificate(self):
+        record = self._create_record(
+            accuracy_result="within_tolerance", certificate_no="CERT-0002"
+        )
+        record.action_pass()
+        self.assertEqual(record.status, "passed")
+        self.assertTrue(record.passed)
+        self.assertEqual(self.equipment.last_calibration_date, record.date)
+
+    def test_pass_gate_is_server_side(self):
+        record = self._create_record()
+        with self.assertRaises(UserError):
+            record.sudo().action_pass()
+        self.assertEqual(record.status, "draft")

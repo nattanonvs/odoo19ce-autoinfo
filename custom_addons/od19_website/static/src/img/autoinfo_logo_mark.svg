@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The Auto-Info Co., Ltd. - logo mark (uppercase serif A + silver orbit + crimson sphere) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"
+     role="img" aria-labelledby="aiMarkTitle aiMarkDesc">
+    <title id="aiMarkTitle">The Auto-Info Co., Ltd.</title>
+    <desc id="aiMarkDesc">Capital letter A in maroon serif with a silver orbit ring and a crimson sphere</desc>
+
+    <defs>
+        <linearGradient id="aiA" gradientUnits="userSpaceOnUse" x1="60" y1="40" x2="340" y2="360">
+            <stop offset="0" stop-color="#C43A34"/>
+            <stop offset="0.4" stop-color="#9E2424"/>
+            <stop offset="0.75" stop-color="#8A1E1E"/>
+            <stop offset="1" stop-color="#6B1515"/>
+        </linearGradient>
+        <linearGradient id="aiALight" gradientUnits="userSpaceOnUse" x1="90" y1="0" x2="210" y2="0">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.32"/>
+            <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="aiAShade" gradientUnits="userSpaceOnUse" x1="230" y1="0" x2="330" y2="0">
+            <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+            <stop offset="1" stop-color="#000000" stop-opacity="0.30"/>
+        </linearGradient>
+        <linearGradient id="aiRingFront" gradientUnits="userSpaceOnUse" x1="120" y1="120" x2="330" y2="300">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset="0.35" stop-color="#D8DEE6"/>
+            <stop offset="0.7" stop-color="#9AA4B1"/>
+            <stop offset="1" stop-color="#5F6773"/>
+        </linearGradient>
+        <linearGradient id="aiRingBack" gradientUnits="userSpaceOnUse" x1="120" y1="120" x2="330" y2="300">
+            <stop offset="0" stop-color="#C2C9D2"/>
+            <stop offset="1" stop-color="#6E7783"/>
+        </linearGradient>
+        <radialGradient id="aiBall" cx="0.35" cy="0.3" r="0.85">
+            <stop offset="0" stop-color="#FF9E9E"/>
+            <stop offset="0.4" stop-color="#C0281F"/>
+            <stop offset="1" stop-color="#6B1212"/>
+        </radialGradient>
+        <clipPath id="aiRingBackClip"><rect x="-220" y="-140" width="440" height="140"/></clipPath>
+        <clipPath id="aiRingFrontClip"><rect x="-220" y="0" width="440" height="140"/></clipPath>
+    </defs>
+
+    <!-- orbit ring: back half (passes behind the A) -->
+    <g transform="translate(200 200) rotate(-24)">
+        <ellipse rx="172" ry="62" fill="none" stroke="url(#aiRingBack)" stroke-width="9"
+                 clip-path="url(#aiRingBackClip)"/>
+    </g>
+
+    <!-- letter A -->
+    <g fill="url(#aiA)">
+        <path d="M200,46 L74,340 L152,340 L200,96 Z"/>
+        <path d="M200,46 L326,340 L248,340 L200,96 Z"/>
+        <rect x="126" y="252" width="148" height="40"/>
+        <rect x="40" y="340" width="128" height="28"/>
+        <rect x="232" y="340" width="128" height="28"/>
+    </g>
+
+    <!-- bevel: highlight left / shade right -->
+    <path d="M200,46 L74,340 L152,340 L200,96 Z" fill="url(#aiALight)"/>
+    <g fill="url(#aiAShade)">
+        <path d="M200,46 L326,340 L248,340 L200,96 Z"/>
+        <rect x="232" y="340" width="128" height="28"/>
+    </g>
+
+    <!-- orbit ring: front half (passes in front of the A) -->
+    <g transform="translate(200 200) rotate(-24)">
+        <ellipse rx="172" ry="62" fill="none" stroke="url(#aiRingFront)" stroke-width="9"
+                 clip-path="url(#aiRingFrontClip)"/>
+    </g>
+
+    <!-- crimson sphere riding the ring -->
+    <g transform="translate(300 110)">
+        <circle r="26" fill="url(#aiBall)"/>
+        <ellipse cx="-9" cy="-11" rx="8" ry="5.5" fill="#FFFFFF" opacity="0.6"
+                 transform="rotate(-35 -9 -11)"/>
+    </g>
+</svg>

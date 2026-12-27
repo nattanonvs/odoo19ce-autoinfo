@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 OD19
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0) -->
+<odoo>
+
+    <menuitem id="menu_od19_purchase_demand_board"
+              name="รวมความต้องการซื้อ"
+              parent="purchase.menu_procurement_management"
+              action="od19_purchase_demand_board_action"
+              sequence="15"
+              groups="purchase.group_purchase_user"/>
+
+</odoo>

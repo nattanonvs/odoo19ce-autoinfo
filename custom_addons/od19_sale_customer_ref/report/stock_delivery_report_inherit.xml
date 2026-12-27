@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Show the customer reference date right below the customer reference on
+        the standard delivery slip (stock.report_delivery_document enriched by
+        sale_stock). The date is rendered only when it is filled in.
+    -->
+    <template id="report_delivery_document_od19_customer_ref_date"
+              inherit_id="stock.report_delivery_document">
+        <xpath expr="//div[@t-field='o.sudo().sale_id.client_order_ref']" position="after">
+            <div t-if="o.sudo().sale_id.od19_client_order_ref_date" class="m-0">
+                <strong>Customer Reference Date</strong>
+                <div t-field="o.sudo().sale_id.od19_client_order_ref_date"
+                     t-options='{"widget": "date"}' class="m-0">2023-12-31</div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

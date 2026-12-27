@@ -17,6 +17,21 @@ PROJECT_TYPE_SEQUENCE_MAP = {
 # so the prefix configured on the salesperson sequence is ignored.
 SALE_TYPE_PREFIX = "S"
 
+# Prefix and label used when a department sequence has to be created on the fly
+# (a department that was added after go-live and still has no sequence for the
+# project type). The prefix follows the documented <type_prefix><dept_code>
+# convention, e.g. "JBA%(y)s-" for department BA.
+PROJECT_TYPE_SEQUENCE_PREFIX = {
+    "job": "J",
+    "pm": "PM",
+    "service": "S",
+}
+PROJECT_TYPE_SEQUENCE_LABEL = {
+    "job": "JOB",
+    "pm": "Preventive Maintenance",
+    "service": "Service",
+}
+
 
 def _insert_initials_before_year(generated, initials):
     """Insert sales initials right before the 2-digit year in a sequence value.
@@ -85,17 +100,51 @@ class ProjectProject(models.Model):
         """Return the ir.sequence for this project's type.
 
         Sales-type projects use the salesperson's own sequence; the other
-        types use the department sequence for that project type.
+        types use the department sequence for that project type, creating it
+        on the fly if the department has none yet.
         """
         self.ensure_one()
         if self.od19_project_type == "sale":
             return self.od19_sale_person_id.project_sale_sequence_id or False
         if not self.od19_department_id:
             return False
-        seq_field = PROJECT_TYPE_SEQUENCE_MAP.get(self.od19_project_type, (None, None))[1]
-        if not seq_field:
+        return self._get_or_create_department_sequence(
+            self.od19_department_id, self.od19_project_type
+        )
+
+    def _get_or_create_department_sequence(self, department, project_type):
+        """Return the department sequence for a project type, creating it if needed.
+
+        A department added after go-live usually has no sequence configured for
+        the project type. Instead of leaving the Job Number blank, one is
+        created and attached to the department, so job/pm/service projects
+        always get a number. The prefix follows the documented
+        <type_prefix><dept_code>%(y)s- convention (e.g. "JBA%(y)s-" for BA).
+        """
+        seq_field = PROJECT_TYPE_SEQUENCE_MAP.get(project_type, (None, None))[1]
+        if not seq_field or not department:
             return False
-        return getattr(self.od19_department_id, seq_field)
+        sequence = getattr(department, seq_field)
+        if sequence:
+            return sequence
+        type_prefix = PROJECT_TYPE_SEQUENCE_PREFIX.get(project_type, "")
+        dept_code = department.code or ""
+        sequence = self.env["ir.sequence"].sudo().create({
+            "name": "%s (%s%s), Dept : %s" % (
+                PROJECT_TYPE_SEQUENCE_LABEL.get(project_type, project_type),
+                type_prefix,
+                dept_code,
+                department.name,
+            ),
+            "code": "project.%s.%s" % (project_type, department.id),
+            "prefix": "%s%s%%(y)s-" % (type_prefix, dept_code),
+            "padding": 4,
+            "number_next": 1,
+            "number_increment": 1,
+            "company_id": department.company_id.id or False,
+        })
+        department.sudo().write({seq_field: sequence.id})
+        return sequence
 
     def _generate_job_no(self, sequence=None, sale_person=None):
         """Generate the job number of this project from its type sequence."""
@@ -156,8 +205,9 @@ class ProjectProject(models.Model):
             department_id = vals.get("od19_department_id")
             if department_id and project_type in PROJECT_TYPE_SEQUENCE_MAP:
                 department = self.env["hr.department"].browse(department_id)
-                seq_field = PROJECT_TYPE_SEQUENCE_MAP[project_type][1]
-                sequence = getattr(department, seq_field) if seq_field else False
+                sequence = self._get_or_create_department_sequence(
+                    department, project_type
+                )
                 if sequence:
                     sale_person_id = vals.get("od19_sale_person_id")
                     sale_person = (
@@ -165,7 +215,7 @@ class ProjectProject(models.Model):
                         if sale_person_id
                         else False
                     )
-                    initials = sale_person.od19_initials if sale_person else ""
+                    initials = (sale_person.od19_initials or "") if sale_person else ""
                     generated = sequence.next_by_id(
                         sequence_date=self._od19_sequence_date(vals)
                     )

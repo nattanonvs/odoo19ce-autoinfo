@@ -7,6 +7,9 @@
         <field name="model">purchase.request</field>
         <field name="inherit_id" ref="purchase_request.view_purchase_request_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_done']" position="attributes">
+                <attribute name="groups">purchase_request.group_purchase_request_user</attribute>
+            </xpath>
             <xpath expr="//group[1]" position="inside">
                 <group string="Thai Info (OD19)">
                     <field name="od19_priority"/>
@@ -19,10 +22,24 @@
                 <field name="od19_request_reason"
                        placeholder="ระบุเหตุผลในการขอซื้อ (จำเป็นสำหรับ Urgent / Emergency)"/>
                 <field name="od19_justification_required" invisible="1"/>
+                <field name="od19_has_shortfall" invisible="1"/>
+                <field name="od19_shortfall_value" widget="monetary"
+                       invisible="not od19_has_shortfall"/>
+                <field name="od19_shortfall_pct" invisible="not od19_has_shortfall"/>
+                <field name="od19_shortfall_reason"
+                       placeholder="ระบุเหตุผลที่สั่งซื้อไม่ครบ (จำเป็นเมื่อปิดโดยมีส่วนขาด)"
+                       invisible="not od19_has_shortfall"
+                       readonly="state not in ('approved','in_progress')"/>
+                <field name="od19_closed_shortfall" invisible="1"/>
             </xpath>
             <xpath expr="//field[@name='line_ids']//list" position="inside">
                 <field name="od19_justification" optional="hide"/>
                 <field name="od19_asset_id" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='purchased_qty']" position="after">
+                <field name="qty_done" optional="hide"/>
+                <field name="od19_qty_shortfall" optional="show"
+                       decoration-danger="od19_qty_shortfall &gt; 0"/>
             </xpath>
         </field>
     </record>
@@ -39,6 +56,10 @@
                        decoration-warning="od19_priority == 'urgent'"/>
                 <field name="department_id" optional="hide"/>
             </xpath>
+            <xpath expr="//field[@name='estimated_cost']" position="after">
+                <field name="od19_has_shortfall" widget="boolean_toggle" optional="hide"/>
+                <field name="od19_shortfall_value" widget="monetary" optional="hide"/>
+            </xpath>
         </field>
     </record>
 
@@ -53,11 +74,11 @@
                 <field name="department_id"/>
                 <field name="od19_budget_year"/>
                 <separator/>
-                <filter string="ด่วนพิเศษ / Emergency" name="filter_emergency"
+                <filter string="Emergency" name="filter_emergency"
                         domain="[('od19_priority','=','emergency')]"/>
-                <filter string="ด่วน / Urgent" name="filter_urgent"
+                <filter string="Urgent" name="filter_urgent"
                         domain="[('od19_priority','=','urgent')]"/>
-                <filter string="ปกติ / Normal" name="filter_normal"
+                <filter string="Normal" name="filter_normal"
                         domain="[('od19_priority','=','normal')]"/>
             </xpath>
             <xpath expr="//group[last()]" position="inside">

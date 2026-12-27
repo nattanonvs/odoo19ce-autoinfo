@@ -6,7 +6,7 @@ import { markup } from "@odoo/owl";
 /**
  * OD19 Service Card Tour
  *
- * Walks the user through the service cards (บัตรบริการ) of od19_service_card:
+ * Walks the user through the service cards of od19_service_card:
  *  1. Inventory > Products > Service Cards
  *  2. Review the list: SLA flags and the next service date
  *  3. Open a card, review the SLA & time tracking, run Confirm -> Done

@@ -15,66 +15,58 @@ class ResConfigSettings(models.TransientModel):
             ("groq", "Groq (คลาวด์ฟรี)"),
             ("custom", "กำหนดเอง (OpenAI-compatible)"),
         ],
-        string="ผู้ให้บริการ AI",
+        string="AI Provider",
         config_parameter="od19_ai.provider",
         default="ollama",
-        help="เลือกผู้ให้บริการเพื่อเติมที่อยู่ (Base URL) และโมเดลเริ่มต้นให้ "
-        "อัตโนมัติ แล้วแก้ไขได้ตามต้องการ "
-        "Ollama ทำงานฟรี/ในเครื่อง ส่วน Groq มีโควตาฟรีบนคลาวด์",
+        help="Select a provider to auto-fill the address (Base URL) and default model, then edit as needed. Ollama runs free/on-premises; Groq offers a free cloud quota",
     )
     od19_ai_base_url = fields.Char(
-        string="ที่อยู่ AI (Base URL)",
+        string="AI Base URL",
         config_parameter="od19_ai.base_url",
         default="http://localhost:11434/v1",
-        help="ปลายทางที่รองรับ OpenAI API เช่น http://localhost:11434/v1 "
-        "(Ollama), https://api.groq.com/openai/v1 (Groq).",
+        help="Endpoint supporting the OpenAI API, e.g. http://localhost:11434/v1 (Ollama), https://api.groq.com/openai/v1 (Groq).",
     )
     od19_ai_model = fields.Char(
-        string="โมเดล AI",
+        string="AI Model",
         config_parameter="od19_ai.model",
         default="qwen2.5:7b",
-        help="ชื่อโมเดลที่ปลายทางให้บริการ เช่น qwen2.5:7b, typhoon, "
-        "llama3.1, gemini-2.0-flash.",
+        help="Model name served by the endpoint, e.g. qwen2.5:7b, typhoon, llama3.1, gemini-2.0-flash.",
     )
     od19_ai_api_key = fields.Char(
-        string="คีย์ API",
+        string="API Key",
         config_parameter="od19_ai.api_key",
         groups="base.group_system",
-        help="เว้นว่างได้หากใช้ Ollama ที่ทำงานภายในเครื่อง",
+        help="Can be left blank if using Ollama running on-premises",
     )
     od19_ai_timeout = fields.Integer(
-        string="หมดเวลา (วินาที)",
+        string="Timeout (seconds)",
         config_parameter="od19_ai.timeout",
         default=60,
     )
     od19_ai_temperature = fields.Float(
-        string="อุณหภูมิการตอบ (Temperature)",
+        string="Response Temperature",
         config_parameter="od19_ai.temperature",
         default=0.2,
         digits=(3, 2),
-        help="ค่าความสร้างสรรค์ของคำตอบ ยิ่งต่ำยิ่งยึดตามข้อมูลจริงและให้ผล"
-        "สม่ำเสมอ แนะนำ 0.1–0.3 สำหรับงานข้อมูลบัญชี/ERP (0 = แน่นอนที่สุด)",
+        help="Creativity of the response; the lower it is, the more it adheres to real data and gives consistent results. Recommended 0.1-0.3 for accounting/ERP data tasks (0 = most deterministic)",
     )
     od19_ai_system_prompt = fields.Char(
-        string="คำสั่งระบบ (System Prompt)",
+        string="System Prompt",
         config_parameter="od19_ai.system_prompt",
         default="คุณคือผู้ช่วยอัจฉริยะของระบบ ERP บัญชีไทย (Odoo 19) "
         "ช่วยผู้ใช้เรื่องการใช้งานระบบ การบัญชี และการวิเคราะห์ข้อมูลธุรกิจ "
         "ด้วยความเป็นมืออาชีพ ถูกต้อง และเป็นมิตร",
-        help="กำหนดบทบาท/บุคลิกหลักของผู้ช่วย AI "
-        "(แนวทางการตอบด้านการวิเคราะห์และความถูกต้องจะถูกเพิ่มให้อัตโนมัติเสมอ)",
+        help="Define the primary role/persona of the AI Assistant (analytical and accuracy guidance is always added automatically)",
     )
     od19_ai_capability_mode = fields.Selection(
         selection=[
             ("read_only", "อ่านเท่านั้น (A)"),
             ("read_draft", "อ่าน + ร่างเอกสาร (B)"),
         ],
-        string="โหมดผู้ช่วย AI (ดีฟอลต์ระบบ)",
+        string="AI Assistant Mode (System Default)",
         config_parameter="od19_ai.capability_mode",
         default="read_only",
-        help="โหมดเริ่มต้นของผู้ช่วย AI สำหรับผู้ใช้ใหม่ "
-        "read_only = อ่านข้อมูลเท่านั้น; read_draft = อ่าน + เสนอร่างเอกสาร "
-        "(ต้องยืนยันก่อนสร้างจริงเสมอ)",
+        help="Default AI Assistant mode for new users: read_only = read data only; read_draft = read + propose document drafts (must always confirm before actually creating)",
     )
 
     @api.onchange("od19_ai_provider")

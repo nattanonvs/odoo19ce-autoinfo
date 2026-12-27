@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <!-- ============ maintenance.equipment (core) — ชั้นความเป็นเจ้าของ ============ -->
+
+    <!-- ฟอร์ม: เพิ่ม Asset Class ถัดจาก Category -->
+    <record id="od19_asset_registry_equipment_view_form_inherit" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.inherit.od19.asset.registry</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="od19_asset_class" />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ลิสต์: เพิ่มคอลัมน์ Asset Class -->
+    <record id="od19_asset_registry_equipment_view_list_inherit" model="ir.ui.view">
+        <field name="name">maintenance.equipment.list.inherit.od19.asset.registry</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_tree" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="od19_asset_class" optional="show" />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ค้นหา: เพิ่มฟิลด์/ตัวกรอง/จัดกลุ่ม ตาม Asset Class -->
+    <record id="od19_asset_registry_equipment_view_search_inherit" model="ir.ui.view">
+        <field name="name">maintenance.equipment.search.inherit.od19.asset.registry</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_search" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='owner_user_id']" position="after">
+                <field name="od19_asset_class" />
+            </xpath>
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter
+                    name="od19_asset_class_company"
+                    string="Company Assets"
+                    domain="[('od19_asset_class', '=', 'company')]"
+                />
+                <filter
+                    name="od19_asset_class_service"
+                    string="Service / Customer"
+                    domain="[('od19_asset_class', '!=', 'company')]"
+                />
+                <separator />
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter
+                    name="group_od19_asset_class"
+                    string="Asset Class"
+                    context="{'group_by': 'od19_asset_class'}"
+                />
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

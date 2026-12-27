@@ -7,7 +7,7 @@
         <field name="name">od19.stock.bf.revaluation.form</field>
         <field name="model">od19.stock.bf.revaluation</field>
         <field name="arch" type="xml">
-            <form string="BF Stock Revaluation / ปรับมูลค่าสินค้ายกมา">
+            <form string="BF Stock Revaluation">
                 <sheet>
                     <group>
                         <group>
@@ -37,9 +37,9 @@
                 <footer>
                     <button name="action_apply_revaluation"
                             type="object"
-                            string="Apply Revaluation / ยืนยันการปรับมูลค่า"
+                            string="Apply Revaluation"
                             class="btn-primary"/>
-                    <button string="Cancel / ยกเลิก" class="btn-secondary" special="cancel"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>

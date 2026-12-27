@@ -8,7 +8,7 @@
         <field name="inherit_id" ref="stock_request.stock_request_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[hasclass('oe_title')]" position="after">
-                <group string="ข้อมูลการเบิก / Goods Issue Info">
+                <group string="Goods Issue Info">
                     <group>
                         <field name="od19_issue_type_id"/>
                         <field name="department_id"/>
@@ -46,7 +46,7 @@
             <xpath expr="//search" position="inside">
                 <field name="department_id"/>
                 <field name="od19_issue_type_id"/>
-                <filter string="ใบเบิกสินค้า / Goods Issue" name="od19_goods_issue"
+                <filter string="Goods Issue" name="od19_goods_issue"
                         domain="[('od19_issue_type_id','!=',False)]"/>
                 <group>
                     <filter string="Department" name="group_od19_department"

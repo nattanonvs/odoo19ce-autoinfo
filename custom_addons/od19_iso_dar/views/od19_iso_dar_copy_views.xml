@@ -5,7 +5,7 @@
         <field name="name">od19.iso.dar.copy.record.list</field>
         <field name="model">od19.iso.dar.copy.record</field>
         <field name="arch" type="xml">
-            <list string="ทะเบียนสำเนา">
+            <list string="Copy Register">
                 <field name="issued_date"/>
                 <field name="dar_id"/>
                 <field name="copy_type"/>
@@ -19,7 +19,7 @@
         <field name="name">od19.iso.dar.copy.record.form</field>
         <field name="model">od19.iso.dar.copy.record</field>
         <field name="arch" type="xml">
-            <form string="ทะเบียนสำเนา">
+            <form string="Copy Register">
                 <group>
                     <field name="dar_id"/>
                     <field name="copy_type"/>
@@ -39,7 +39,7 @@
     </record>
 
     <menuitem id="menu_od19_iso_dar_copy"
-              name="ทะเบียนสำเนา"
+              name="Copy Register"
               parent="od19_iso_document_control.menu_iso_document_control"
               action="action_od19_iso_dar_copy"
               sequence="30"/>

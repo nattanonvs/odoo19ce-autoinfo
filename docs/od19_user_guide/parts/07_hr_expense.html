@@ -2,13 +2,13 @@
 id=hr
 title=บุคคลและค่าใช้จ่ายพนักงาน
 icon=👥
-sub=ใบเบิกค่าใช้จ่าย · เงินทดรองพนักงาน · ลงเวลาด้วย ZKTeco · จองห้องประชุม · ยกย่องเพื่อนร่วมงาน
+sub=ใบเบิกค่าใช้จ่าย · เงินทดรองพนักงาน · ลงเวลาด้วย ZKTeco · จองห้องประชุม · ยกย่องเพื่อนร่วมงาน · ใบเบิกค่าใช้จ่ายรวมหลายรายการ
 -->
 
 <section class="part" id="hr">
 
   <div class="part-head">
-    <h2 class="part-title"><span class="part-icon">👥</span> ส่วนที่ 7 · บุคคลและค่าใช้จ่ายพนักงาน</h2>
+    <h2 class="part-title"><span class="part-icon">👥</span> ส่วนที่ 8 · บุคคลและค่าใช้จ่ายพนักงาน</h2>
     <p class="part-sub">
       รวมงานที่พนักงานและฝ่ายบุคคล (HR) ใช้ทุกวัน — เบิกค่าใช้จ่ายที่ตัวเองออกเงินไปก่อน,
       ขอเงินทดรองจ่ายก่อนเดินทาง, ลงเวลาผ่านเครื่องสแกน ZKTeco, จองห้องประชุม และมอบคำชื่นชมให้เพื่อนร่วมงาน
@@ -26,8 +26,30 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
       <li><a href="#hr-5">ลงเวลาด้วยเครื่อง ZKTeco</a></li>
       <li><a href="#hr-6">จองห้องประชุม (Meeting Room Booking)</a></li>
       <li><a href="#hr-7">ยกย่องเพื่อนร่วมงาน (Recognition / Kudos)</a></li>
+      <li><a href="#hr-8">ใบเบิกค่าใช้จ่ายรวมหลายรายการ (Expense Claim)</a></li>
     </ol>
   </nav>
+
+  <div class="handoff in">
+    <p class="hd-head">⬅️ ส่วนนี้รับต่อมาจาก <span class="hd-tag">handoff · in</span></p>
+    <div class="hd-flow">
+      <a href="#web-3">ส่วนที่ 15 · ระบบรับสมัครงาน (Careers)</a><span class="hd-arrow">→</span>
+      <a href="#hr-1">ค่าใช้จ่ายพนักงาน</a><span class="hd-arrow">→</span>
+      <strong>ส่วนนี้ (ส่วนที่ 8)</strong>
+    </div>
+    <p class="hd-note">รับผู้สมัครจากหน้าเว็บ Careers เข้ามาเป็นพนักงาน และดูแลค่าใช้จ่าย/ลงเวลาของพนักงาน</p>
+  </div>
+
+  <div class="handoff out">
+    <p class="hd-head">➡️ ส่วนนี้ส่งต่อไปยัง <span class="hd-tag">handoff · out</span></p>
+    <div class="hd-flow">
+      <strong>ส่วนนี้ (ส่วนที่ 8)</strong><span class="hd-arrow">→</span>
+      <a href="#sec-2">ส่วนที่ 17 · บทบาทธุรกิจ</a><span class="hd-arrow">→</span>
+      <a href="#sales">ส่วนที่ 5 · พนักงานขาย</a><span class="hd-arrow">→</span>
+      <a href="#proj-3">ส่วนที่ 10 · Timesheet</a>
+    </div>
+    <p class="hd-note">ตั้งบทบาท/สิทธิ์ให้พนักงานใหม่ แล้วส่งเข้าทำงานขายหรือลงเวลาในโครงการ (เส้นทาง A/C)</p>
+  </div>
 
   <!-- ============================================================ -->
   <h3 class="mod" id="hr-1"><span class="mtag">od19_hr_expense_thai</span> ค่าใช้จ่ายพนักงาน (ไทย) — อนุมัติ 3 ชั้น + จ่ายคืนพนักงาน</h3>
@@ -46,7 +68,7 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
   </ul>
 
   <h4>เมนู</h4>
-  <p>โมดูลนี้ไม่เพิ่มเมนูใหม่ — ทำงานผ่านฟอร์มของ <span class="path">ค่าใช้จ่าย › ใบเบิกของฉัน / ค่าใช้จ่ายทั้งหมด</span> โดยเพิ่มฟิลด์และปุ่มเข้าไปในฟอร์มเดิม</p>
+  <p>โมดูลนี้ไม่เพิ่มเมนูใหม่ — ทำงานผ่านฟอร์มของ <span class="path">ค่าใช้จ่าย (Expenses) › ใบเบิกของฉัน (My Expenses) / ค่าใช้จ่ายทั้งหมด (All Expenses)</span> โดยเพิ่มฟิลด์และปุ่มเข้าไปในฟอร์มเดิม</p>
 
   <h4>สายอนุมัติ 3 ชั้น (เรียงตามลำดับ)</h4>
   <div class="flow">
@@ -63,9 +85,9 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
   <table>
     <thead><tr><th>ชั้น</th><th>กลุ่มผู้อนุมัติ</th><th>ค่า sequence</th></tr></thead>
     <tbody>
-      <tr><td>ชั้น 1 · หัวหน้าแผนก</td><td><span class="pill">HR Expense Manager</span></td><td>30</td></tr>
-      <tr><td>ชั้น 2 · ฝ่ายบัญชี</td><td><span class="pill">Account Manager</span></td><td>20</td></tr>
-      <tr><td>ชั้น 3 · CEO</td><td><span class="pill">Expense CEO Approver</span></td><td>10</td></tr>
+      <tr><td>ชั้น 1 · หัวหน้าแผนก</td><td><span class="pill">ผู้จัดการค่าใช้จ่ายพนักงาน (HR Expense Manager)</span></td><td>30</td></tr>
+      <tr><td>ชั้น 2 · ฝ่ายบัญชี</td><td><span class="pill">ผู้จัดการบัญชี (Account Manager)</span></td><td>20</td></tr>
+      <tr><td>ชั้น 3 · CEO</td><td><span class="pill">ผู้อนุมัติค่าใช้จ่ายระดับ CEO (Expense CEO Approver)</span></td><td>10</td></tr>
     </tbody>
   </table>
   <div class="callout note">
@@ -76,22 +98,22 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
 
   <h4>ขั้นตอนเบิกและรับเงินคืน</h4>
   <ol class="steps">
-    <li><span class="stitle">สร้างใบเบิก</span> เลือกหมวดค่าใช้จ่าย ระบุจำนวนเงิน และตั้ง <span class="pill">วิธีรับเงินคืน</span> (เงินสด/โอน/เช็ค) พร้อม <span class="pill">ประเภทค่าใช้จ่าย</span></li>
-    <li><span class="stitle">ยื่นขออนุมัติ</span> กด <span class="badge b-blue">ส่งขออนุมัติ</span> — เอกสารจะไล่ตามสายอนุมัติทั้ง 3 ชั้น</li>
+    <li><span class="stitle">สร้างใบเบิก</span> เลือกหมวดค่าใช้จ่าย ระบุจำนวนเงิน และตั้ง <span class="pill">วิธีรับเงินคืน (Reimbursement Method)</span> (เงินสด/โอน/เช็ค) พร้อม <span class="pill">ประเภทค่าใช้จ่าย (Expense Type)</span></li>
+    <li><span class="stitle">ยื่นขออนุมัติ</span> กด <span class="badge b-blue">ส่งขออนุมัติ (Submit)</span> — เอกสารจะไล่ตามสายอนุมัติทั้ง 3 ชั้น</li>
     <li><span class="stitle">ลงบัญชี</span> เมื่ออนุมัติครบ ให้แสดงรายการบัญชีของใบเบิก (Post) เพื่อบันทึกเจ้าหนี้พนักงาน</li>
-    <li><span class="stitle">จ่ายคืนพนักงาน</span> กด <span class="badge b-green">Reimburse Employee</span> ระบบจะสร้างรายการจ่ายออก (outbound) และกระทบยอดกับเจ้าหนี้พนักงานให้อัตโนมัติ</li>
+    <li><span class="stitle">จ่ายคืนพนักงาน</span> กด <span class="badge b-green">จ่ายคืนพนักงาน (Reimburse Employee)</span> ระบบจะสร้างรายการจ่ายออก (outbound) และกระทบยอดกับเจ้าหนี้พนักงานให้อัตโนมัติ</li>
   </ol>
 
   <h4>ฟิลด์/ปุ่มสำคัญ</h4>
   <table>
     <thead><tr><th>ฟิลด์ / ปุ่ม</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">วิธีรับเงินคืน</span></td><td>เงินสด · โอนธนาคาร · เช็ค (ค่าเริ่มต้น = เงินสด)</td></tr>
-      <tr><td><span class="pill">ประเภทค่าใช้จ่าย</span></td><td>เดินทาง / อาหาร / ยานพาหนะ / ที่พัก / การสื่อสาร / เครื่องเขียน / การแพทย์ / อบรม / อื่น ๆ</td></tr>
-      <tr><td><span class="pill">วันที่จ่ายคืน</span></td><td>วันที่พนักงานได้รับเงินคืนจริง</td></tr>
-      <tr><td><span class="pill">ต้องอนุมัติชั้นที่สอง</span></td><td>คำนวณอัตโนมัติเมื่อยอดเกินวงเงินที่ตั้งไว้ในพารามิเตอร์ <code>od19_hr_expense_thai.second_approval_threshold</code> (ค่าเริ่มต้น 5,000 บาท)</td></tr>
-      <tr><td><span class="badge b-green">Reimburse Employee</span></td><td>จ่ายคืนพนักงาน (แสดงเฉพาะใบเบิกที่พนักงานออกเงินเองและลงบัญชีแล้ว)</td></tr>
-      <tr><td><span class="pill">รายการจ่ายคืนพนักงาน</span></td><td>รายการจ่ายที่ถูกสร้างขึ้นและกระทบยอดแล้ว</td></tr>
+      <tr><td><span class="pill">วิธีรับเงินคืน (Reimbursement Method)</span></td><td>เงินสด · โอนธนาคาร · เช็ค (ค่าเริ่มต้น = เงินสด)</td></tr>
+      <tr><td><span class="pill">ประเภทค่าใช้จ่าย (Expense Type)</span></td><td>เดินทาง / อาหาร / ยานพาหนะ / ที่พัก / การสื่อสาร / เครื่องเขียน / การแพทย์ / อบรม / อื่น ๆ</td></tr>
+      <tr><td><span class="pill">วันที่จ่ายคืน (Reimbursement Date)</span></td><td>วันที่พนักงานได้รับเงินคืนจริง</td></tr>
+      <tr><td><span class="pill">ต้องอนุมัติชั้นที่สอง (Require Second Approval)</span></td><td>คำนวณอัตโนมัติเมื่อยอดเกินวงเงินที่ตั้งไว้ในพารามิเตอร์ <code>od19_hr_expense_thai.second_approval_threshold</code> (ค่าเริ่มต้น 5,000 บาท)</td></tr>
+      <tr><td><span class="badge b-green">จ่ายคืนพนักงาน (Reimburse Employee)</span></td><td>จ่ายคืนพนักงาน (แสดงเฉพาะใบเบิกที่พนักงานออกเงินเองและลงบัญชีแล้ว)</td></tr>
+      <tr><td><span class="pill">รายการจ่ายคืนพนักงาน (Reimbursement Payment)</span></td><td>รายการจ่ายที่ถูกสร้างขึ้นและกระทบยอดแล้ว</td></tr>
     </tbody>
   </table>
 
@@ -99,7 +121,7 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
   <ul>
     <li>พนักงานทั่วไป: สร้างและยื่นใบเบิกของตัวเอง</li>
     <li>หัวหน้าแผนก / บัญชี / CEO: อนุมัติตามชั้นที่ตัวเองมีสิทธิ์</li>
-    <li>กลุ่ม <span class="pill">Expense CEO Approver</span> ใช้สำหรับชั้นอนุมัติที่ 3</li>
+    <li>กลุ่ม <span class="pill">ผู้อนุมัติค่าใช้จ่ายระดับ CEO (Expense CEO Approver)</span> ใช้สำหรับชั้นอนุมัติที่ 3</li>
   </ul>
 
   <div class="callout warn">
@@ -131,31 +153,73 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
   </div>
 
   <h4>เมนู</h4>
-  <p><span class="path">ค่าใช้จ่าย › รถของฉัน</span> (สมุดรถของพนักงาน สำหรับใช้ผูกกับค่าเดินทาง) และฟิลด์/ปุ่มต่าง ๆ ถูกเพิ่มในฟอร์มใบเบิกเดิม</p>
+  <p><span class="path">ค่าใช้จ่าย (Expenses) › รถของฉัน (My Vehicles)</span> (สมุดรถของพนักงาน สำหรับใช้ผูกกับค่าเดินทาง) และฟิลด์/ปุ่มต่าง ๆ ถูกเพิ่มในฟอร์มใบเบิกเดิม</p>
 
   <h4>ค่าเดินทางตามระยะทาง (ไมล์)</h4>
-  <ol class="steps">
-    <li>ติ๊ก <span class="pill">ค่าเดินทางตามระยะทาง</span> ในฟอร์มใบเบิก</li>
-    <li>ระบุ <span class="pill">ระยะทาง (กม.)</span> และเลือกรถจาก <span class="pill">รถของฉัน</span> (หรือสร้างรถใหม่ที่เมนู <span class="path">ค่าใช้จ่าย › รถของฉัน</span>)</li>
-    <li>ระบบคูณด้วย <strong>อัตราต่อ กม.</strong> ที่ตั้งในบริษัท แล้วคำนวณยอดเงินให้อัตโนมัติ (ค่าเดินทางไม่มีภาษีมูลค่าเพิ่ม)</li>
-    <li>ระบุต้นทาง–ปลายทาง และวันที่เดินทางเพื่อประกอบการพิจารณา</li>
-  </ol>
+  <p>
+    เบิกค่าเดินทางตาม <strong>ระยะทางจริงเป็นกิโลเมตร</strong> โดยไม่ต้องคำนวณเอง —
+    เลือกรถในทะเบียนรถ แล้วระบบดึง <em>เลขไมล์ล่าสุด</em> ของรถคันนั้นมาเริ่มต้นให้
+    คำนวณระยะทางอัตโนมัติจากเลขไมล์เริ่มต้น–สิ้นสุด และคูณด้วยอัตราต่อ กม. ของบริษัท
+  </p>
+
+  <h4>ทะเบียนรถของพนักงาน (รถของฉัน)</h4>
+  <p>
+    เก็บรถแต่ละคันที่พนักงานใช้เบิกค่าเดินทาง ที่เมนู <span class="path">ค่าใช้จ่าย (Expenses) › รถของฉัน (My Vehicles)</span>
+    โดยแต่ละคันบันทึก <span class="pill">ประเภทยานพาหนะ (Vehicle Type)</span> · <span class="pill">ป้ายทะเบียน (Plate Number)</span> และ
+    <strong>เลขไมล์ล่าสุด</strong> (<code>od19_last_odometer</code>) พร้อมวันที่ใช้งานล่าสุด
+  </p>
   <div class="callout note">
-    มีสินค้าหมวด <span class="pill">ค่าเดินทางตามระยะทาง / Mileage</span> (รหัส <code>MIL-KM</code>) หน่วยนับเป็นกิโลเมตร
+    เลขไมล์ล่าสุดจะถูก <strong>อัปเดตอัตโนมัติ</strong> ทุกครั้งที่บันทึกใบเบิกค่าเดินทาง
+    จึงเป็นจุดตั้งต้นของเที่ยวถัดไปโดยไม่ต้องกรอกซ้ำ
+  </div>
+
+  <h4>ขั้นตอนเบิกค่าเดินทางตามระยะทาง</h4>
+  <ol class="steps">
+    <li><span class="stitle">เปิดโหมดไมล์</span> ติ๊ก <span class="pill">ค่าเดินทางตามระยะทาง (Mileage)</span> ในฟอร์มใบเบิก — กลุ่มฟิลด์ <em>ค่าเดินทาง / Mileage</em> จะปรากฏขึ้น</li>
+    <li><span class="stitle">เลือกรถ</span> เลือก <span class="pill">รถของฉัน (Vehicle)</span> (หรือสร้างรถใหม่ที่เมนู <span class="path">ค่าใช้จ่าย (Expenses) › รถของฉัน (My Vehicles)</span>) — ระบบดึง <span class="pill">ประเภทยานพาหนะ (Vehicle Type)</span> และ <span class="pill">ป้ายทะเบียน (Plate Number)</span> มาแสดงแบบอ่านอย่างเดียว และ <strong>เติมเลขไมล์เริ่มต้น</strong> ให้จากเลขไมล์ล่าสุดของรถ (แก้ไขได้)</li>
+    <li><span class="stitle">ระบุเลขไมล์</span> กรอก <span class="pill">เลขไมล์ต้นทาง (Start Odometer (km))</span> และ <span class="pill">เลขไมล์ปลายทาง (End Odometer (km))</span> — ระบบคำนวณ <span class="pill">ระยะทาง (กม.) (Distance (km))</span> = ปลายทาง − ต้นทาง ให้อัตโนมัติ</li>
+    <li><span class="stitle">แนบหลักฐาน</span> อัปโหลด <span class="pill">รูปหน้าปัดไมล์ (Odometer Photo)</span> ประกอบการพิจารณา (รูปถ่ายหน้าปัดที่แสดงเลขไมล์ปลายทาง)</li>
+    <li><span class="stitle">ระบุเส้นทาง</span> กรอก <span class="pill">ต้นทาง (Origin)</span>–<span class="pill">ปลายทาง (Destination)</span> และ <span class="pill">วันที่เดินทาง (Travel Date)</span></li>
+    <li><span class="stitle">ยอดเงินอัตโนมัติ</span> ระบบคูณ ระยะทาง × <strong>อัตราต่อ กม.</strong> ที่ตั้งในบริษัท แล้วเติมยอดเบิกให้ — ค่าเดินทาง <strong>ไม่มีภาษีมูลค่าเพิ่ม</strong></li>
+    <li><span class="stitle">บันทึก</span> กดบันทึก — ระบบอัปเดต <strong>เลขไมล์ล่าสุด</strong> และวันที่ใช้งานล่าสุดของรถคันนั้นกลับเข้าทะเบียนรถโดยอัตโนมัติ</li>
+  </ol>
+
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th><th>ระบบทำให้อัตโนมัติ</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">รถของฉัน (Vehicle)</span></td><td>รถที่ใช้เดินทาง</td><td>ดึงประเภท/ป้ายทะเบียนมาแสดง (อ่านอย่างเดียว)</td></tr>
+      <tr><td><span class="pill">เลขไมล์เริ่มต้น (Start Odometer (km))</span></td><td>เลขไมล์ก่อนออกเดินทาง</td><td>เติมจากเลขไมล์ล่าสุดของรถ (แก้ไขได้)</td></tr>
+      <tr><td><span class="pill">เลขไมล์สิ้นสุด (End Odometer (km))</span></td><td>เลขไมล์เมื่อถึงปลายทาง</td><td>ใช้คำนวณระยะทางและอัปเดตกลับทะเบียนรถ</td></tr>
+      <tr><td><span class="pill">ระยะทาง (กม.) (Distance (km))</span></td><td>ระยะทางที่ใช้เบิก</td><td>คำนวณ = เลขไมล์สิ้นสุด − เริ่มต้น</td></tr>
+      <tr><td><span class="pill">รูปหน้าปัดไมล์ (Odometer Photo)</span></td><td>หลักฐานเลขไมล์ปลายทาง</td><td>แนบเป็นไฟล์ภาพในใบเบิก</td></tr>
+      <tr><td><span class="pill">อัตราต่อ กม. (Rate / km)</span></td><td>เรตเบิกต่อกิโลเมตร</td><td>ยอดเบิก = ระยะทาง × อัตราต่อ กม.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="flow">
+    <span class="stp">เลือกรถ</span><span class="arrow">→</span>
+    <span class="stp">เติมเลขไมล์เริ่มต้นให้</span><span class="arrow">→</span>
+    <span class="stp">กรอกเลขไมล์สิ้นสุด</span><span class="arrow">→</span>
+    <span class="stp">คำนวณระยะทาง × อัตรา</span><span class="arrow">→</span>
+    <span class="stp">บันทึก + อัปเดตทะเบียนรถ</span>
+  </div>
+
+  <div class="callout note">
+    มีสินค้าหมวด <span class="pill">ค่าเดินทางตามระยะทาง (Mileage)</span> (รหัส <code>MIL-KM</code>) หน่วยนับเป็นกิโลเมตร
     และราคาทุนเป็น 0 เพื่อให้ระบบคำนวณราคาต่อหน่วยจากยอดรวมได้
   </div>
 
   <h4>เบี้ยเลี้ยง ม.42(3)</h4>
   <ul>
-    <li>ติ๊ก <span class="pill">เบี้ยเลี้ยง</span> แล้วเลือก <span class="pill">พื้นที่</span> (ในประเทศ/ต่างประเทศ) และจำนวนวัน</li>
-    <li>ระบบเทียบกับ <strong>วงเงินมาตรฐานต่อวัน</strong> ของบริษัท แล้วคำนวณ <span class="pill">วงเงินเบี้ยเลี้ยง</span> และตัวชี้ <span class="pill">เกินวงเงิน</span></li>
-    <li>ถ้าเกินวงเงิน ต้องกรอก <span class="pill">เหตุผลที่เกินวงเงิน</span> มิฉะนั้นระบบจะไม่ให้บันทึก</li>
+    <li>ติ๊ก <span class="pill">เบี้ยเลี้ยง (Per Diem Allowance)</span> แล้วเลือก <span class="pill">พื้นที่ (Region)</span> (ในประเทศ/ต่างประเทศ) และจำนวนวัน</li>
+    <li>ระบบเทียบกับ <strong>วงเงินมาตรฐานต่อวัน</strong> ของบริษัท แล้วคำนวณ <span class="pill">วงเงินเบี้ยเลี้ยง (Allowance Limit)</span> และตัวชี้ <span class="pill">เกินวงเงิน (Over Limit)</span></li>
+    <li>ถ้าเกินวงเงิน ต้องกรอก <span class="pill">เหตุผลที่เกินวงเงิน (Over-limit Reason)</span> มิฉะนั้นระบบจะไม่ให้บันทึก</li>
   </ul>
 
   <h4>ใบรับรองแทนใบเสร็จรับเงิน</h4>
   <ul>
-    <li>เลือก <span class="pill">ประเภทเอกสาร</span> เป็น <em>ใบรับรองแทนใบเสร็จรับเงิน</em> — ระบบจะไม่คิดภาษีซื้อ (หักไม่ได้)</li>
-    <li>กดปุ่ม <span class="badge b-gray">พิมพ์ใบรับรองแทนใบเสร็จ</span> เพื่อพิมพ์เอกสาร (รวมผู้จ่าย/ผู้รับ/พยาน และจำนวนเงินเป็นตัวอักษร)</li>
+    <li>เลือก <span class="pill">ประเภทเอกสาร (Document Type)</span> เป็น <em>ใบรับรองแทนใบเสร็จรับเงิน</em> — ระบบจะไม่คิดภาษีซื้อ (หักไม่ได้)</li>
+    <li>กดปุ่ม <span class="badge b-gray">พิมพ์ใบรับรองแทนใบเสร็จ (Print Payment Certificate)</span> เพื่อพิมพ์เอกสาร (รวมผู้จ่าย/ผู้รับ/พยาน และจำนวนเงินเป็นตัวอักษร)</li>
   </ul>
 
   <h4>วงจรเงินสด + ปุ่มในฟอร์ม</h4>
@@ -174,16 +238,16 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
       <tr><td><span class="badge b-green">รับเงิน (Receive Cash)</span></td><td>เปลี่ยนสถานะเงินสดเป็น “ได้รับเงินแล้ว”</td></tr>
       <tr><td><span class="badge b-amber">ใช้เงิน (Use Cash)</span></td><td>เปลี่ยนสถานะเป็น “ใช้เงินแล้ว”</td></tr>
       <tr><td><span class="badge b-blue">คืนเงิน (Return Cash)</span></td><td>เปิดหน้าต่างคืนเงินที่เหลือ (เลือกสมุดบัญชีและสร้างผังรายการได้)</td></tr>
-      <tr><td><span class="badge b-gray">รีเซ็ตสถานะเงินสด</span></td><td>เฉพาะผู้ดูแลระบบ</td></tr>
-      <tr><td><span class="badge b-gray">มอบหมายอนุมัติ</span></td><td>เลือกผู้รับมอบหมายให้อนุมัติ/ไม่อนุมัติแทน</td></tr>
-      <tr><td><span class="badge b-blue">อนุมัติ (ผู้รับมอบหมาย)</span> / <span class="badge b-red">ไม่อนุมัติ (ผู้รับมอบหมาย)</span></td><td>ใช้ได้เฉพาะผู้ที่ถูกมอบหมาย</td></tr>
+      <tr><td><span class="badge b-gray">รีเซ็ตสถานะเงินสด (Reset Cash State)</span></td><td>เฉพาะผู้ดูแลระบบ</td></tr>
+      <tr><td><span class="badge b-gray">มอบหมายอนุมัติ (Delegate Approval)</span></td><td>เลือกผู้รับมอบหมายให้อนุมัติ/ไม่อนุมัติแทน</td></tr>
+      <tr><td><span class="badge b-blue">อนุมัติ (ผู้รับมอบหมาย) (Approve (Delegate))</span> / <span class="badge b-red">ไม่อนุมัติ (ผู้รับมอบหมาย) (Refuse (Delegate))</span></td><td>ใช้ได้เฉพาะผู้ที่ถูกมอบหมาย</td></tr>
     </tbody>
   </table>
 
   <h4>ภาษีหัก ณ ที่จ่าย (บนรายการจ่าย)</h4>
   <ul>
-    <li>เมื่อเป็นรายการจ่ายค่าใช้จ่าย เลือก <span class="pill">ประเภทภาษีหัก</span> (1% / 2% / 3% / 5%) และ <span class="pill">มูลค่าคิดภาษี</span></li>
-    <li>ระบบคำนวณ <span class="pill">จำนวนภาษีหัก</span> และสร้างผังรายการภาษี (เดบิตค่าใช้จ่าย / เครดิตภาษีต้องชำระ) ให้เมื่อลงรายการจ่าย</li>
+    <li>เมื่อเป็นรายการจ่ายค่าใช้จ่าย เลือก <span class="pill">ประเภทภาษีหัก (WHT Type)</span> (1% / 2% / 3% / 5%) และ <span class="pill">มูลค่าคิดภาษี (WHT Base Amount)</span></li>
+    <li>ระบบคำนวณ <span class="pill">จำนวนภาษีหัก (WHT Amount)</span> และสร้างผังรายการภาษี (เดบิตค่าใช้จ่าย / เครดิตภาษีต้องชำระ) ให้เมื่อลงรายการจ่าย</li>
   </ul>
 
   <h4>สิทธิ์</h4>
@@ -197,7 +261,7 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
     ค่าเดินทางตามระยะทางและใบรับรองแทนใบเสร็จรับเงิน <strong>ห้ามมีภาษี</strong> — ถ้าเผลอใส่ภาษี ระบบจะไม่ให้บันทึก
   </div>
   <div class="callout tip">
-    ใช้ปุ่ม <span class="badge b-gray">Export XLSX</span> ในมุมมองรายการเพื่อส่งออกรายการค่าใช้จ่ายเป็นไฟล์ Excel ได้ทันที
+    ใช้ปุ่ม <span class="badge b-gray">ส่งออก XLSX (Export XLSX)</span> ในมุมมองรายการเพื่อส่งออกรายการค่าใช้จ่ายเป็นไฟล์ Excel ได้ทันที
   </div>
 
   <hr>
@@ -211,8 +275,8 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">ค่าใช้จ่าย › ยื่นใบเบิกค่าใช้จ่าย</span> — หน้าต่างยื่นใบเบิกแบบเร็ว</li>
-    <li><span class="path">ค่าใช้จ่าย › ใบเบิกของฉัน</span> — มุมมองแบบบัตร (kanban) แสดงใบเบิกของตัวเองพร้อมช่อง “รออนุมัติจาก”</li>
+    <li><span class="path">ค่าใช้จ่าย (Expenses) › ยื่นใบเบิกค่าใช้จ่าย (Submit Expense Claim)</span> — หน้าต่างยื่นใบเบิกแบบเร็ว</li>
+    <li><span class="path">ค่าใช้จ่าย (Expenses) › ใบเบิกของฉัน (My Expenses)</span> — มุมมองแบบบัตร (kanban) แสดงใบเบิกของตัวเองพร้อมช่อง “รออนุมัติจาก”</li>
     <li>พอร์ทัล: <span class="path">/my/expenses</span> (ดูรายการ), <span class="path">/my/expenses/new</span> (ยื่นใหม่), <span class="path">/my/expenses/help</span> (คู่มือ)</li>
   </ul>
 
@@ -221,18 +285,18 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
     <li><span class="stitle">ข้อมูลเบื้องต้น</span> เลือกหมวดค่าใช้จ่าย พนักงาน วันที่ และรายละเอียด</li>
     <li><span class="stitle">จำนวนเงิน</span> กรอกจำนวนเงิน หรือถ้าเป็นค่าเดินทางตามระยะทางให้กรอกระยะทาง/เลือกรถ ระบบคำนวณยอดให้</li>
     <li><span class="stitle">รายละเอียดการเดินทาง</span> (เฉพาะค่าเดินทาง) ระบุต้นทาง–ปลายทาง</li>
-    <li><span class="stitle">การส่ง</span> ติ๊ก “ส่งอนุมัติทันที” ถ้าต้องการยื่นเข้าสายอนุมัติเลย แล้วกด <span class="badge b-blue">ยื่นใบเบิก</span></li>
+    <li><span class="stitle">การส่ง</span> ติ๊ก “ส่งอนุมัติทันที” ถ้าต้องการยื่นเข้าสายอนุมัติเลย แล้วกด <span class="badge b-blue">ยื่นใบเบิก (Submit Claim)</span></li>
   </ol>
 
   <h4>ฟิลด์สำคัญ</h4>
   <table>
     <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">หมวดค่าใช้จ่าย</span></td><td>สินค้าที่เปิดให้เบิกได้ (can be expensed)</td></tr>
-      <tr><td><span class="pill">จำนวนเงิน</span> / <span class="pill">ระยะทาง (กม.)</span></td><td>กรอกอย่างใดอย่างหนึ่งตามประเภทค่าใช้จ่าย</td></tr>
-      <tr><td><span class="pill">รถของฉัน</span></td><td>เลือกรถเมื่อเป็นค่าเดินทางตามระยะทาง</td></tr>
-      <tr><td><span class="pill">ส่งอนุมัติทันที</span></td><td>ยื่นเข้าสายอนุมัติทันทีหลังสร้าง</td></tr>
-      <tr><td><span class="pill">รออนุมัติจาก</span></td><td>แสดงว่าขณะนี้รออนุมัติที่ชั้นใด (ในมุมมองบัตร)</td></tr>
+      <tr><td><span class="pill">หมวดค่าใช้จ่าย (Category)</span></td><td>สินค้าที่เปิดให้เบิกได้ (can be expensed)</td></tr>
+      <tr><td><span class="pill">จำนวนเงิน (Amount)</span> / <span class="pill">ระยะทาง (กม.) (Distance (km))</span></td><td>กรอกอย่างใดอย่างหนึ่งตามประเภทค่าใช้จ่าย</td></tr>
+      <tr><td><span class="pill">รถของฉัน (Vehicle)</span></td><td>เลือกรถเมื่อเป็นค่าเดินทางตามระยะทาง</td></tr>
+      <tr><td><span class="pill">ส่งอนุมัติทันที (Submit Now)</span></td><td>ยื่นเข้าสายอนุมัติทันทีหลังสร้าง</td></tr>
+      <tr><td><span class="pill">รออนุมัติจาก (Waiting On)</span></td><td>แสดงว่าขณะนี้รออนุมัติที่ชั้นใด (ในมุมมองบัตร)</td></tr>
     </tbody>
   </table>
 
@@ -258,14 +322,14 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
   </p>
 
   <h4>เมนู</h4>
-  <p><span class="path">ค่าใช้จ่าย › Employee Advances (เงินทดรองพนักงาน)</span></p>
+  <p><span class="path">ค่าใช้จ่าย (Expenses) › เงินทดรองพนักงาน (Employee Advances)</span></p>
 
   <h4>ขั้นตอนใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">สร้างใบเบิกเงินทดรอง</span> เลือกพนักงาน ระบุจำนวนเงิน วัตถุประสงค์ และ <span class="pill">บัญชีลูกหนี้พนักงาน</span> (บัญชีที่ใช้ติดตามยอดค้าง)</li>
-    <li><span class="stitle">ยื่นขออนุมัติ</span> กด <span class="badge b-blue">Submit for Approval</span> — เอกสารเข้าสายอนุมัติ 2 ชั้น</li>
-    <li><span class="stitle">จ่ายเงิน</span> เมื่ออนุมัติแล้ว กด <span class="badge b-green">Pay Advance</span> ระบบสร้างรายการจ่ายจริง (เดบิตลูกหนี้พนักงาน / เครดิตเงินสด-ธนาคาร)</li>
-    <li><span class="stitle">เคลียร์เงินทดรอง</span> กด <span class="badge b-blue">Clear</span> เลือกค่าใช้จ่ายที่นำมาเคลียร์ + ระบุจำนวนเงินที่คืน (ถ้ามี) แล้วระบบสร้างผังรายการหักกลบและกระทบยอดให้</li>
+    <li><span class="stitle">สร้างใบเบิกเงินทดรอง</span> เลือกพนักงาน ระบุจำนวนเงิน วัตถุประสงค์ และ <span class="pill">บัญชีลูกหนี้พนักงาน (Employee Advance Account)</span> (บัญชีที่ใช้ติดตามยอดค้าง)</li>
+    <li><span class="stitle">ยื่นขออนุมัติ</span> กด <span class="badge b-blue">ส่งขออนุมัติ (Submit for Approval)</span> — เอกสารเข้าสายอนุมัติ 2 ชั้น</li>
+    <li><span class="stitle">จ่ายเงิน</span> เมื่ออนุมัติแล้ว กด <span class="badge b-green">จ่ายเงินทดรอง (Pay Advance)</span> ระบบสร้างรายการจ่ายจริง (เดบิตลูกหนี้พนักงาน / เครดิตเงินสด-ธนาคาร)</li>
+    <li><span class="stitle">เคลียร์เงินทดรอง</span> กด <span class="badge b-blue">เคลียร์ (Clear)</span> เลือกค่าใช้จ่ายที่นำมาเคลียร์ + ระบุจำนวนเงินที่คืน (ถ้ามี) แล้วระบบสร้างผังรายการหักกลบและกระทบยอดให้</li>
   </ol>
 
   <h4>สถานะ (statusbar)</h4>
@@ -280,14 +344,14 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
     <span class="arrow">→</span>
     <span class="stp">เคลียร์แล้ว</span>
   </div>
-  <p>สถานะ <span class="badge b-red">ยกเลิก</span> ใช้ได้เฉพาะใบที่ยังไม่จ่าย/ยังไม่เคลียร์ และกด <span class="badge b-gray">Reset to Draft</span> กลับเป็นร่างได้</p>
+  <p>สถานะ <span class="badge b-red">ยกเลิก (Cancel)</span> ใช้ได้เฉพาะใบที่ยังไม่จ่าย/ยังไม่เคลียร์ และกด <span class="badge b-gray">รีเซ็ตเป็นร่าง (Reset to Draft)</span> กลับเป็นร่างได้</p>
 
   <h4>สายอนุมัติ 2 ชั้น (ตามลำดับ)</h4>
   <table>
     <thead><tr><th>ชั้น</th><th>กลุ่มผู้อนุมัติ</th><th>ค่า sequence</th></tr></thead>
     <tbody>
-      <tr><td>ชั้น 1 · หัวหน้างาน</td><td><span class="pill">HR Expense Manager</span></td><td>20</td></tr>
-      <tr><td>ชั้น 2 · ฝ่ายบัญชี</td><td><span class="pill">Account Manager</span></td><td>10</td></tr>
+      <tr><td>ชั้น 1 · หัวหน้างาน</td><td><span class="pill">ผู้จัดการค่าใช้จ่ายพนักงาน (HR Expense Manager)</span></td><td>20</td></tr>
+      <tr><td>ชั้น 2 · ฝ่ายบัญชี</td><td><span class="pill">ผู้จัดการบัญชี (Account Manager)</span></td><td>10</td></tr>
     </tbody>
   </table>
 
@@ -295,11 +359,11 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
   <table>
     <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
     <tbody>
-      <tr><td><span class="pill">เลขที่</span></td><td>ออกรูปแบบ <code>HRADV/ปี/เลขรัน 5 หลัก</code></td></tr>
-      <tr><td><span class="pill">บัญชีลูกหนี้พนักงาน</span></td><td>บัญชีที่ติดตามยอดเงินทดรองค้างจนกว่าจะเคลียร์ครบ</td></tr>
-      <tr><td><span class="pill">ยอดเคลียร์แล้ว / ยอดคงเหลือ</span></td><td>คำนวณจากยอดคงเหลือในบัญชีลูกหนี้พนักงาน</td></tr>
-      <tr><td><span class="pill">ค่าใช้จ่ายที่เคลียร์</span></td><td>รายการใบเบิกค่าใช้จ่ายที่นำมาเคลียร์กับเงินทดรองนี้</td></tr>
-      <tr><td><span class="pill">จำนวนเงินที่คืน</span></td><td>ยอดที่พนักงานคืนให้บริษัท (ถ้ามี)</td></tr>
+      <tr><td><span class="pill">เลขที่ (Number)</span></td><td>ออกรูปแบบ <code>HRADV/ปี/เลขรัน 5 หลัก</code></td></tr>
+      <tr><td><span class="pill">บัญชีลูกหนี้พนักงาน (Employee Advance Account)</span></td><td>บัญชีที่ติดตามยอดเงินทดรองค้างจนกว่าจะเคลียร์ครบ</td></tr>
+      <tr><td><span class="pill">ยอดเคลียร์แล้ว / ยอดคงเหลือ (Cleared Amount / Remaining Amount)</span></td><td>คำนวณจากยอดคงเหลือในบัญชีลูกหนี้พนักงาน</td></tr>
+      <tr><td><span class="pill">ค่าใช้จ่ายที่เคลียร์ (Cleared Expenses)</span></td><td>รายการใบเบิกค่าใช้จ่ายที่นำมาเคลียร์กับเงินทดรองนี้</td></tr>
+      <tr><td><span class="pill">จำนวนเงินที่คืน (Returned Amount)</span></td><td>ยอดที่พนักงานคืนให้บริษัท (ถ้ามี)</td></tr>
     </tbody>
   </table>
 
@@ -322,15 +386,15 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">ลงเวลา › การตั้งค่า › ZKTeco Devices › Devices</span> — ทะเบียนเครื่อง</li>
-    <li><span class="path">ลงเวลา › การตั้งค่า › ZKTeco Devices › Punch Logs</span> — บันทึกการสแกนดิบ</li>
-    <li><span class="path">ลงเวลา › HR Attendance Board</span> — แดชบอร์ดภาพรวมการลงเวลา</li>
+    <li><span class="path">ลงเวลา (Attendance) › การตั้งค่า (Configuration) › เครื่อง ZKTeco (ZKTeco Devices) › เครื่อง (Devices)</span> — ทะเบียนเครื่อง</li>
+    <li><span class="path">ลงเวลา (Attendance) › การตั้งค่า (Configuration) › เครื่อง ZKTeco (ZKTeco Devices) › บันทึกการสแกน (Punch Logs)</span> — บันทึกการสแกนดิบ</li>
+    <li><span class="path">ลงเวลา (Attendance) › แดชบอร์ดการลงเวลา HR (HR Attendance Board)</span> — แดชบอร์ดภาพรวมการลงเวลา</li>
   </ul>
   <p class="footnote">เมนู Devices / Punch Logs เห็นได้เฉพาะผู้จัดการฝ่ายลงเวลา (Attendance Manager)</p>
 
   <h4>ขั้นตอนติดตั้งและใช้งาน</h4>
   <ol class="steps">
-    <li><span class="stitle">ตั้งค่าที่ระบบ</span> ไปที่ <span class="path">ลงเวลา › การตั้งค่า</span> แล้วเปิด “Enable ZKTeco Devices” ตั้งค่า Communication Key และเลือกฟิลด์จับคู่พนักงาน (Badge ID หรือ PIN)</li>
+    <li><span class="stitle">ตั้งค่าที่ระบบ</span> ไปที่ <span class="path">ลงเวลา (Attendance) › การตั้งค่า (Configuration)</span> แล้วเปิด “Enable ZKTeco Devices” ตั้งค่า Communication Key และเลือกฟิลด์จับคู่พนักงาน (Badge ID หรือ PIN)</li>
     <li><span class="stitle">ลงทะเบียนเครื่อง</span> เพิ่มเครื่องที่เมนู Devices โดยระบุ Serial Number (และ Communication Key ของเครื่อง ถ้ามี)</li>
     <li><span class="stitle">ตั้งค่าเครื่องสแกน</span> ที่เครื่อง ให้ตั้ง Server เป็นที่อยู่/พอร์ตของ Odoo และเปิดโหมด ADMS/ชื่อโดเมน โดยเครื่องจะเรียก <code>/iclock/cdata</code>, <code>/iclock/getrequest</code>, <code>/iclock/ping</code> เอง</li>
     <li><span class="stitle">รับข้อมูลอัตโนมัติ</span> เมื่อพนักงานสแกน ระบบจะเก็บ Log และจับคู่เข้าเกณฑ์เวลาทันที (หรือรอตัวประมวลผลตามกำหนด)</li>
@@ -341,20 +405,20 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
     <thead><tr><th>สถานะ</th><th>ความหมาย</th></tr></thead>
     <tbody>
       <tr><td><span class="badge b-gray">รอประมวลผล (To Process)</span></td><td>ยังไม่ถูกจับคู่</td></tr>
-      <tr><td><span class="badge b-green">ประมวลผลแล้ว</span></td><td>จับคู่เป็นเช็คอิน/เช็คเอาท์สำเร็จ</td></tr>
+      <tr><td><span class="badge b-green">ประมวลผลแล้ว (Processed)</span></td><td>จับคู่เป็นเช็คอิน/เช็คเอาท์สำเร็จ</td></tr>
       <tr><td><span class="badge b-gray">ซ้ำ (Duplicate)</span></td><td>อยู่ภายในช่วงเวลาผ่อนผัน จึงถูกมองข้าม</td></tr>
-      <tr><td><span class="badge b-amber">ไม่พบพนักงาน</span></td><td>รหัสที่สแกนไม่ตรงกับพนักงานคนใด</td></tr>
+      <tr><td><span class="badge b-amber">ไม่พบพนักงาน (Employee Not Found)</span></td><td>รหัสที่สแกนไม่ตรงกับพนักงานคนใด</td></tr>
       <tr><td><span class="badge b-red">ผิดพลาด (Error)</span></td><td>จับคู่ไม่ได้ตามกติกาเวลา</td></tr>
     </tbody>
   </table>
 
   <h4>การตั้งค่าที่สำคัญ (บริษัท)</h4>
   <ul>
-    <li><span class="pill">Communication Key</span> — รหัสที่เครื่องต้องส่งมาตรงกัน มิฉะนั้นคำขอถูกปฏิเสธ (ถ้าไม่ตั้งจะไม่รับเครื่องใดเลย)</li>
-    <li><span class="pill">จับคู่พนักงานด้วย</span> — Badge ID (บาร์โค้ด) หรือ PIN</li>
-    <li><span class="pill">ประมวลผลอัตโนมัติ</span> — จับคู่ทันทีเมื่อข้อมูลมาถึง (ถ้าปิด จะประมวลผลด้วยตัวทำงานตามกำหนด)</li>
-    <li><span class="pill">ลงทะเบียนเครื่องอัตโนมัติ</span> — เปิดเพื่อให้เครื่องใหม่ที่ส่งรหัสถูกต้องถูกสร้างให้เอง (แนะเปิดเฉพาะเมื่อเชื่อถือเครือข่าย)</li>
-    <li><span class="pill">ช่วงผ่อนผันเช็คเอาท์ (นาที)</span> — หากสแกนซ้ำเร็วเกินไปในเวลานี้ จะถือเป็นข้อมูลซ้ำ</li>
+    <li><span class="pill">รหัสสื่อสาร (Communication Key)</span> — รหัสที่เครื่องต้องส่งมาตรงกัน มิฉะนั้นคำขอถูกปฏิเสธ (ถ้าไม่ตั้งจะไม่รับเครื่องใดเลย)</li>
+    <li><span class="pill">จับคู่พนักงานด้วย (Employee Match Field)</span> — Badge ID (บาร์โค้ด) หรือ PIN</li>
+    <li><span class="pill">ประมวลผลอัตโนมัติ (Process Punches Automatically)</span> — จับคู่ทันทีเมื่อข้อมูลมาถึง (ถ้าปิด จะประมวลผลด้วยตัวทำงานตามกำหนด)</li>
+    <li><span class="pill">ลงทะเบียนเครื่องอัตโนมัติ (Auto-register New Devices)</span> — เปิดเพื่อให้เครื่องใหม่ที่ส่งรหัสถูกต้องถูกสร้างให้เอง (แนะเปิดเฉพาะเมื่อเชื่อถือเครือข่าย)</li>
+    <li><span class="pill">ช่วงผ่อนผันเช็คเอาท์ (นาที) (Check-out Grace (minutes))</span> — หากสแกนซ้ำเร็วเกินไปในเวลานี้ จะถือเป็นข้อมูลซ้ำ</li>
   </ul>
 
   <div class="callout note">
@@ -362,6 +426,15 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
   </div>
   <div class="callout warn">
     เครื่องจะถูกปฏิเสธถ้าไม่ส่ง Communication Key ที่ตรงกัน หรือถ้าเป็นเครื่องที่ไม่ลงทะเบียนและไม่ได้เปิดโหมดลงทะเบียนอัตโนมัติ — ตรวจสอบให้ตั้งรหัสเหมือนกันทั้งสองฝ่าย
+  </div>
+
+  <div class="handoff out">
+    <p class="hd-head">➡️ ส่งต่อ: ชั่วโมงทำงาน → ต้นทุนโครงการ</p>
+    <div class="hd-flow">
+      <a href="#hr-5">ลงเวลา (ที่นี่)</a><span class="hd-arrow">→</span>
+      <a href="#proj-3">Timesheet → Invoice</a>
+    </div>
+    <p class="hd-note">ใช้ข้อมูลลงเวลาจากเครื่องสแกนเป็นฐานคำนวณชั่วโมงทำงานเพื่อคิดต้นทุน/เรียกเก็บเงินในโครงการ</p>
   </div>
 
   <hr>
@@ -375,8 +448,8 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">ปฏิทิน › Meeting Rooms › Bookings</span> — หน้าจองห้อง (มุมมองปฏิทินเป็นค่าเริ่มต้น)</li>
-    <li><span class="path">ปฏิทิน › Meeting Rooms › Room Catalog</span> — ทะเบียนห้องประชุม (เฉพาะผู้จัดการ)</li>
+    <li><span class="path">ปฏิทิน (Calendar) › ห้องประชุม (Meeting Rooms) › การจอง (Bookings)</span> — หน้าจองห้อง (มุมมองปฏิทินเป็นค่าเริ่มต้น)</li>
+    <li><span class="path">ปฏิทิน (Calendar) › ห้องประชุม (Meeting Rooms) › ทะเบียนห้อง (Room Catalog)</span> — ทะเบียนห้องประชุม (เฉพาะผู้จัดการ)</li>
   </ul>
 
   <h4>ขั้นตอนจองห้อง</h4>
@@ -398,17 +471,17 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
   <table>
     <thead><tr><th>ปุ่ม</th><th>ทำอะไร</th></tr></thead>
     <tbody>
-      <tr><td><span class="badge b-blue">Start Meeting</span></td><td>เปลี่ยนเป็น “กำลังใช้งาน”</td></tr>
-      <tr><td><span class="badge b-green">Finish</span></td><td>เปลี่ยนเป็น “เสร็จสิ้น”</td></tr>
-      <tr><td><span class="badge b-red">Cancel Booking</span></td><td>ยกเลิกการจอง (คืนห้องให้ว่าง)</td></tr>
-      <tr><td><span class="badge b-gray">Reopen</span></td><td>เปิดการจองที่เสร็จ/ยกเลิกแล้วให้กลับมา “จองแล้ว”</td></tr>
+      <tr><td><span class="badge b-blue">เริ่มการประชุม (Start Meeting)</span></td><td>เปลี่ยนเป็น “กำลังใช้งาน”</td></tr>
+      <tr><td><span class="badge b-green">เสร็จสิ้น (Finish)</span></td><td>เปลี่ยนเป็น “เสร็จสิ้น”</td></tr>
+      <tr><td><span class="badge b-red">ยกเลิกการจอง (Cancel Booking)</span></td><td>ยกเลิกการจอง (คืนห้องให้ว่าง)</td></tr>
+      <tr><td><span class="badge b-gray">เปิดใหม่ (Reopen)</span></td><td>เปิดการจองที่เสร็จ/ยกเลิกแล้วให้กลับมา “จองแล้ว”</td></tr>
     </tbody>
   </table>
 
   <h4>ทะเบียนห้องประชุม (Room Catalog)</h4>
   <ul>
     <li>ข้อมูลห้อง: ชื่อ รหัส อาคาร ชั้น ความจุ และอุปกรณ์ (โปรเจกเตอร์ / วิดีโอคอนเฟอเรนซ์ / ไวท์บอร์ด / จอใหญ่)</li>
-    <li>สถานะห้อง: <span class="badge b-green">ว่าง</span> · <span class="badge b-amber">ถูกจอง</span> · <span class="badge b-red">กำลังใช้งาน</span></li>
+    <li>สถานะห้อง: <span class="badge b-green">ว่าง (Available)</span> · <span class="badge b-amber">ถูกจอง (Reserved)</span> · <span class="badge b-red">กำลังใช้งาน (In Use)</span></li>
     <li>ปุ่ม “Bookings” ในฟอร์มห้อง เพื่อดูการจองทั้งหมดของห้องนั้น</li>
     <li>มีข้อมูลห้องตัวอย่างตั้งต้นให้ 4 ห้อง (ห้องใหญ่/เล็ก/พิเศษ ชั้น 2 และห้องประชุมชั้น 4)</li>
   </ul>
@@ -432,16 +505,16 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
 
   <h4>เมนู</h4>
   <ul>
-    <li><span class="path">พนักงาน › Recognition › Kudos</span> — ดู/กลั่นกรองคำชื่นชมทั้งหมด (เฉพาะผู้จัดการ)</li>
-    <li><span class="path">พนักงาน › Recognition › Badges</span> — จัดการป้าย (เฉพาะผู้จัดการ)</li>
+    <li><span class="path">พนักงาน (Employees) › การยกย่อง (Recognition) › คำชื่นชม (Kudos)</span> — ดู/กลั่นกรองคำชื่นชมทั้งหมด (เฉพาะผู้จัดการ)</li>
+    <li><span class="path">พนักงาน (Employees) › การยกย่อง (Recognition) › ป้าย (Badges)</span> — จัดการป้าย (เฉพาะผู้จัดการ)</li>
     <li>พอร์ทัลพนักงาน: <span class="path">/my/recognition</span> — กำแพงคำชื่นชม + มอบ Kudos</li>
   </ul>
 
   <h4>ขั้นตอนมอบ Kudos (บนพอร์ทัล)</h4>
   <ol class="steps">
     <li><span class="stitle">เปิดกำแพงคำชื่นชม</span> จากพอร์ทัลพนักงาน จะเห็น Team Wall และปุ่ม “ให้ Kudos / ดูทั้งหมด”</li>
-    <li><span class="stitle">เลือกผู้รับ</span> เลือกเพื่อนร่วมงานจากรายการ และเลือก <span class="pill">ป้าย</span> (จะไม่ระบุก็ได้)</li>
-    <li><span class="stitle">เขียนข้อความขอบคุณ</span> พิมพ์ข้อความ (ไม่เกิน 500 ตัวอักษร) แล้วกด <span class="badge b-blue">ส่ง Kudos</span></li>
+    <li><span class="stitle">เลือกผู้รับ</span> เลือกเพื่อนร่วมงานจากรายการ และเลือก <span class="pill">ป้าย (Badge)</span> (จะไม่ระบุก็ได้)</li>
+    <li><span class="stitle">เขียนข้อความขอบคุณ</span> พิมพ์ข้อความ (ไม่เกิน 500 ตัวอักษร) แล้วกด <span class="badge b-blue">ส่ง Kudos (Send Kudos)</span></li>
     <li><span class="stitle">ปรากฏบนกำแพง</span> คำชื่นชมจะแสดงบนฟีดล่าสุดทันที</li>
   </ol>
 
@@ -472,6 +545,86 @@ sub=ใบเบิกค่าใช้จ่าย · เงินทดรอ
   </div>
   <div class="callout tip">
     วันเกิดจะแสดงบนกำแพงเฉพาะกรณีที่พนักงานตั้งค่าเปิดเผยวันเกิด (ไม่ตั้งเป็น “ซ่อน”) เพื่อรักษาความเป็นส่วนตัว
+  </div>
+
+  <hr>
+
+  <!-- ============================================================ -->
+  <h3 class="mod" id="hr-8"><span class="mtag">od19_hr_expense_claim</span> ใบเบิกค่าใช้จ่ายรวมหลายรายการ (Expense Claim)</h3>
+  <p>
+    โมดูลนี้ต่อยอด <strong>ใบเบิกค่าใช้จ่าย (hr.expense)</strong> ให้รองรับ <strong>การยื่นเบิกหลายรายการในเอกสารเดียว</strong> —
+    รวมค่าใช้จ่ายทั่วไป, เบี้ยเลี้ยง (Per Diem), ค่าเดินทางตามระยะ (Mileage) และค่าทางด่วน (Toll)
+    ไว้ในใบเบิกใบเดียว พร้อม <strong>อนุมัติ 3 ชั้น (Tier Validation)</strong> และรองรับทั้ง
+    <strong>การเบิกคืน (Reimbursement)</strong>, <strong>เงินทดรอง (Advance)</strong> และ <strong>เงินสดย่อย (Petty Cash)</strong>
+  </p>
+
+  <h4>เมนู</h4>
+  <ul>
+    <li><span class="path">ค่าใช้จ่าย (Expenses) › ใบเบิกของฉัน (My Claims)</span> — ยื่นและติดตามใบเบิกของตัวเอง</li>
+    <li><span class="path">ค่าใช้จ่าย (Expenses) › ใบเบิกทั้งหมด (All Claims)</span> — ดูทุกใบ (ผู้จัดการค่าใช้จ่าย/ผู้จัดการบัญชี)</li>
+    <li><span class="path">ค่าใช้จ่าย (Expenses) › ใบขอเงินทดรอง (Advance Requests)</span> — ใบขอเบิกเงินทดรองล่วงหน้า</li>
+    <li><span class="path">ค่าใช้จ่าย (Expenses) › เงินสดย่อย / ฝ่ายบัญชี (Petty Cash / Accounting)</span> — งานเงินสดย่อยของฝ่ายบัญชี</li>
+    <li><span class="path">ค่าใช้จ่าย (Expenses) › ศูนย์งานฝ่ายบัญชี (Employee Expenses)</span> — คิวงานที่ฝ่ายบัญชีต้องดำเนินการ</li>
+  </ul>
+
+  <h4>ประเภทการเบิก (Claim Type)</h4>
+  <table>
+    <thead><tr><th>ประเภท</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-blue">เบิกคืน (Reimbursement)</span></td><td>เบิกคืนเงินที่พนักงานออกไปก่อน</td></tr>
+      <tr><td><span class="badge b-amber">เงินทดรอง (Advance)</span></td><td>ขอเบิกเงินทดรองล่วงหน้า (ใช้แล้วมาเคลียร์ทีหลัง)</td></tr>
+      <tr><td><span class="badge b-gray">เงินสดย่อย (Petty Cash)</span></td><td>เบิกจากเงินสดย่อย (ยกเว้นขั้นอนุมัติ CEO)</td></tr>
+    </tbody>
+  </table>
+
+  <h4>4 แท็บบรรทัดค่าใช้จ่าย</h4>
+  <div class="grid two">
+    <div class="tile"><div class="t">ค่าใช้จ่ายทั่วไป</div><p>ค่าอาหาร/ที่พัก/วัสดุ ฯลฯ พร้อมแนบใบเสร็จ</p></div>
+    <div class="tile"><div class="t">เบี้ยเลี้ยง (Per Diem)</div><p>เบี้ยเลี้ยงรายวันตามนโยบาย</p></div>
+    <div class="tile"><div class="t">ค่าเดินทางตามระยะ</div><p>คำนวณจากระยะทาง × อัตรา/กม.</p></div>
+    <div class="tile"><div class="t">ค่าทางด่วน (Toll)</div><p>ค่าผ่านทางที่เกิดขึ้นจริง</p></div>
+  </div>
+
+  <h4>ขั้นตอนการใช้งาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">สร้างใบเบิก</span> ที่เมนู “ใบเบิกของฉัน” กดสร้าง ระบุ <span class="pill">ประเภทการเบิก (Claim Type)</span> และ <span class="pill">ที่มา (Self Service / On Behalf) (Claim Source)</span></li>
+    <li><span class="stitle">เพิ่มรายการ</span> เพิ่มบรรทัดในแท็บที่ต้องการ (ทั่วไป/เบี้ยเลี้ยง/ระยะทาง/ทางด่วน) และแนบหลักฐาน</li>
+    <li><span class="stitle">ส่งขออนุมัติ</span> กด <span class="badge b-blue">ส่ง (Submit)</span> — เข้าสู่การอนุมัติ 3 ชั้น</li>
+    <li><span class="stitle">ประกบใบสำคัญบัญชี</span> เมื่ออนุมัติแล้ว ฝ่ายบัญชีใช้ปุ่ม <span class="badge b-green">ส่งไปบัญชี / ลงบัญชี / จ่ายเงิน (Send to Accounting / Post / Pay)</span> เพื่อออกใบสำคัญและจ่ายคืน</li>
+    <li><span class="stitle">เคลียร์เงินทดรอง</span> กรณีเป็นเงินทดรอง เมื่อใช้จ่ายแล้วกดปุ่มเคลียร์เพื่อปิดยอดคงเหลือ (<span class="pill">remaining_amount</span>)</li>
+  </ol>
+
+  <h4>การอนุมัติ 3 ชั้น (Tier Validation)</h4>
+  <table>
+    <thead><tr><th>ลำดับ</th><th>ผู้อนุมัติ</th><th>หมายเหตุ</th></tr></thead>
+    <tbody>
+      <tr><td>ชั้นที่ 1</td><td>หัวหน้าแผนก</td><td>ตรวจความถูกต้องของค่าใช้จ่าย</td></tr>
+      <tr><td>ชั้นที่ 2</td><td>ฝ่ายบัญชี</td><td>ตรวจหลักฐานและความสมเหตุสมผล</td></tr>
+      <tr><td>ชั้นที่ 3</td><td>CEO</td><td>อนุมัติขั้นสุดท้าย (ยกเว้นเงินสดย่อย)</td></tr>
+    </tbody>
+  </table>
+
+  <h4>สถานะเอกสาร</h4>
+  <p>
+    <span class="badge b-gray">ร่าง (Draft)</span> → <span class="badge b-blue">ส่งแล้ว (Submitted)</span> → <span class="badge b-green">อนุมัติแล้ว (Approved)</span> →
+    <span class="badge b-blue">ส่งไปบัญชี (Sent to Accounting)</span> → <span class="badge b-green">ลงบัญชีแล้ว (Posted)</span> → <span class="badge b-green">จ่ายแล้ว (Paid)</span> → <span class="badge b-gray">เคลียร์แล้ว (Cleared)</span>
+    · ปฏิเสธได้ (<span class="badge b-red">ถูกปฏิเสธ (Refused)</span>)
+    · สถานะเงินสดย่อย: <span class="badge b-gray">ยังไม่จ่าย (Not Issued)</span> → <span class="badge b-blue">จ่ายแล้ว (Issued)</span> → <span class="badge b-amber">ใช้บางส่วน (Partially Used)</span> → <span class="badge b-green">เคลียร์ครบ (Settled)</span>
+  </p>
+
+  <h4>ฟิลด์สำคัญ</h4>
+  <ul>
+    <li><span class="pill">เลขที่ใบเบิก (Claim Number)</span> — รูปแบบ <code>EXP/ปี/เลข 5 หลัก</code></li>
+    <li><span class="pill">ที่มา (Claim Source)</span> — Self Service (ยื่นเอง) / On Behalf (ยื่นแทน)</li>
+    <li><span class="pill">วิธีจ่าย (Payment Mode)</span> — โอน/เงินสด ตามนโยบาย</li>
+    <li><span class="pill">ยอดสุทธิ (Net Total)</span> — ยอดรวมหลังหักภาษี/เงินทดรองที่เกี่ยวข้อง</li>
+  </ul>
+
+  <div class="callout note">
+    <strong>เชื่อมโยง:</strong> ใบเบิกแต่ละใบเชื่อมกับใบขอเงินทดรอง (<code>od19_hr_advance_id</code>) และมีเอกสารพิมพ์ “ใบเบิกค่าใช้จ่าย” ที่มีช่องลงนาม 3 ช่อง
+  </div>
+  <div class="callout tip">
+    <strong>เงินทดรอง:</strong> ระบบมีวิซาร์ด <b>เคลียร์เงินทดรอง</b> ให้ปิดยอดการใช้จ่ายได้สะดวก โดยระบบจะคำนวณยอดใช้ไปและยอดคงเหลือให้อัตโนมัติ
   </div>
 
 </section>

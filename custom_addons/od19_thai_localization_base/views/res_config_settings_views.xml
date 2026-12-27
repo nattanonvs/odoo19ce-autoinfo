@@ -9,7 +9,7 @@
                 <block title="Thai Localization" id="l10n_th_base_settings">
                     <setting
                         id="thai_buddhist_year_setting"
-                        string="Use Buddhist Year (พ.ศ.)"
+                        string="Use Buddhist Year (B.E.)"
                         help="If enabled, dates in Thai reports will use the Buddhist Era year (e.g., 2568 instead of 2025)."
                     >
                         <field name="l10n_th_buddhist_year"/>

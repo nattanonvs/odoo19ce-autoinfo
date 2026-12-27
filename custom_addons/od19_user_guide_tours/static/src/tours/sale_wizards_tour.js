@@ -1,6 +1,6 @@
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
-import { stepUtils } from "@od19_user_guide_tours/tours/tour_utils";
+import { stepUtils, navSection, navItem } from "@od19_user_guide_tours/tours/tour_utils";
 import { markup } from "@odoo/owl";
 
 /**
@@ -21,13 +21,13 @@ registry.category("web_tour.tours").add("od19_sale_wizards_tour", {
 
         // --- Change delivery date ---
         {
-            trigger: ".o_menu_sections :contains('Orders'), .dropdown-item:contains('Orders')",
+            trigger: navSection("Orders"),
             content: markup(_t("Open the <b>Orders</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".o_menu_sections :contains('Quotations'), .dropdown-item:contains('Quotations')",
+            trigger: navItem("Quotations"),
             content: markup(_t("Open <b>Quotations</b>.")),
             tooltipPosition: "bottom",
             run: "click",
@@ -87,13 +87,13 @@ registry.category("web_tour.tours").add("od19_sale_wizards_tour", {
             markup(_t("Now switch to <b>Invoicing</b> to see the invoice wizards."))
         ),
         {
-            trigger: ".o_menu_sections :contains('Customers'), .dropdown-item:contains('Customers')",
+            trigger: navSection("Customers"),
             content: markup(_t("Open the <b>Customers</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
-            trigger: ".o_menu_sections :contains('Invoices'), .dropdown-item:contains('Invoices')",
+            trigger: navItem("Invoices"),
             content: markup(_t("Open <b>Invoices</b>.")),
             tooltipPosition: "bottom",
             run: "click",

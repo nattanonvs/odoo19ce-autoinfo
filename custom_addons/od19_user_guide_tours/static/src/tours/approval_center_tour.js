@@ -19,8 +19,8 @@ registry.category("web_tour.tours").add("od19_approval_center_tour", {
             markup(_t("Let's configure an <b>approval ladder</b> in the Approval Center."))
         ),
         {
-            trigger: navSection("Approval Center"),
-            content: markup(_t("Open the <b>Approval Center</b> menu.")),
+            trigger: navSection("OD19 Tools"),
+            content: markup(_t("Open the <b>OD19 Tools</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },

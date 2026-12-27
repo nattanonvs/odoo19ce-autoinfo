@@ -3,7 +3,7 @@ from odoo.exceptions import UserError
 
 
 class SaleOrder(models.Model):
-    _inherit = "sale.order"
+    _inherit = ["sale.order", "od19.validation.mixin"]
 
     od19_unbilled_timesheet_count = fields.Integer(
         string="Unbilled Timesheets",
@@ -43,7 +43,7 @@ class SaleOrder(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Unbilled Timesheets / Timesheet รอเรียกเก็บ"),
+            "name": _("Unbilled Timesheets"),
             "res_model": "account.analytic.line",
             "view_mode": "list,form",
             "domain": self._od19_unbilled_timesheet_domain(),
@@ -54,7 +54,7 @@ class SaleOrder(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Invoice Timesheets / เรียกเก็บจาก Timesheet"),
+            "name": _("Invoice Timesheets"),
             "res_model": "od19.timesheet.invoice.wizard",
             "view_mode": "form",
             "target": "new",
@@ -70,21 +70,69 @@ class SaleOrder(models.Model):
         """
         self.ensure_one()
         if self.state != "sale":
-            raise UserError(_("ต้องยืนยันใบสั่งขายก่อนจึงจะเรียกเก็บเงินได้"))
+            raise UserError(
+                _(
+                    "Cannot invoice the timesheets because this sales order is in "
+                    "'%(state)s' status, not confirmed. Go to the sales order form, "
+                    "then click 'Confirm' and try again."
+                )
+                % {"state": self.state}
+            )
+        self._od19_gate("bill", _("invoice the timesheets of this sales order"))
         timesheets = self.env["account.analytic.line"].search(
             self._od19_unbilled_timesheet_domain()
         )
         if not timesheets:
             raise UserError(
-                _("ไม่พบ Timesheet ที่ยังไม่เรียกเก็บสำหรับ %s") % self.display_name
+                _(
+                    "Cannot invoice the timesheets because there are no billable, "
+                    "not-yet-invoiced timesheets on this sales order. Go to the "
+                    "sales order › 'Timesheets' tab, then record time on a line "
+                    "that is billed on timesheets and try again."
+                )
             )
         invoices = self._create_invoices()
         if not invoices:
-            raise UserError(_("ไม่สามารถสร้างใบแจ้งหนี้ได้ (ไม่พบรายการที่เรียกเก็บได้)"))
+            raise UserError(
+                _(
+                    "Cannot invoice the timesheets because none of the order lines "
+                    "are billed on timesheets. Go to the sales order › 'Order Lines' "
+                    "tab, then use a product with 'Service Type' = 'Timesheets' and "
+                    "'Invoicing Policy' = 'Delivered quantities' and try again."
+                )
+            )
         return {
             "type": "ir.actions.act_window",
-            "name": _("Invoices / ใบแจ้งหนี้"),
+            "name": _("Invoices"),
             "res_model": "account.move",
             "view_mode": "list,form",
             "domain": [("id", "in", invoices.ids)],
         }
+
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        return {
+            "bill": (
+                ["order_line", "partner_invoice_id"],
+                {
+                    "order_line": _("Sales Order"),
+                    "partner_invoice_id": _("Sales Order"),
+                },
+                {
+                    "order_line": _("add at least one order line"),
+                    "partner_invoice_id": _("select the invoicing address"),
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )

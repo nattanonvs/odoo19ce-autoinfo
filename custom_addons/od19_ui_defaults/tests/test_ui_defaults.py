@@ -1,5 +1,9 @@
 from odoo.tests.common import TransactionCase
 
+from odoo.addons.od19_ui_defaults.models.res_lang import (
+    OD19_DATE_FORMAT,
+    SHARED_LANGUAGE_CODE,
+)
 from odoo.addons.od19_ui_defaults.models.ir_ui_menu import (
     APP_MENU_CLUSTERS,
     APP_MENU_CLUSTER_GAP,
@@ -208,3 +212,13 @@ class TestUiDefaults(TransactionCase):
             self.skipTest("%s is not installed" % menu_xmlid)
         menu.name = "ZZZ"
         self.assertEqual(menu.with_context(lang="en_US").name, label_en)
+
+    def test_shared_language_date_format_is_day_first(self):
+        """The shared language must show dates as dd/mm/yyyy (OD15 parity)."""
+        lang = self.env["res.lang"].search(
+            [("code", "=", SHARED_LANGUAGE_CODE)], limit=1
+        )
+        self.assertTrue(
+            lang, "Expected %s to be installed" % SHARED_LANGUAGE_CODE
+        )
+        self.assertEqual(lang.date_format, OD19_DATE_FORMAT)

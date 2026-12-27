@@ -7,7 +7,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
 
 <section class="part" id="settings">
   <div class="part-head">
-    <h2 class="part-title"><span class="part-icon">⚙️</span> ส่วนที่ 17 · การตั้งค่าและยูทิลิตี้</h2>
+    <h2 class="part-title"><span class="part-icon">⚙️</span> ส่วนที่ 18 · การตั้งค่าและยูทิลิตี้</h2>
     <p class="part-sub">
       ส่วนนี้รวบรวมโมดูลที่ทำให้ระบบ “เป็นไทย” และพร้อมใช้งานจริง ตั้งแต่ฐานข้อมูลไทยและการใช้ปีพุทธศักราช (พ.ศ.),
       ฟอนต์ไทย (Sarabun) ทั้งหน้าจอและรายงาน PDF, ฟิลด์เฉพาะไทยของคู่ค้า, ระบบเลขที่รหัสคู่ค้า,
@@ -27,13 +27,35 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
       <li><a href="#set-6">บทบาทคู่ค้า (Partner Roles)</a></li>
       <li><a href="#set-7">ปุ่มย้อนกลับ / ไปข้างหน้า</a></li>
       <li><a href="#set-8">ร่างอัตโนมัติ (Offline Draft)</a></li>
-      <li><a href="#set-9">คำใบ้ในช่องกรอก (Field Hints)</a></li>
+      <li><a href="#set-9">คำใบ้ในช่องกรอก และการเน้นช่องที่ต้องกรอก</a></li>
       <li><a href="#set-10">ค่าเริ่มต้น UI และความอ่านง่าย</a></li>
       <li><a href="#set-11">ตัวกรองแอป (OD19 Modules)</a></li>
       <li><a href="#set-12">ฟีเจอร์เบ็ดเตล็ด (Misc Features)</a></li>
       <li><a href="#set-13">เครื่องหมายฟิลด์ [od19] (โหมด Dev)</a></li>
+      <li><a href="#set-14">แถบแอปแบบทาสก์บาร์ (App Taskbar)</a></li>
+      <li><a href="#set-15">เฝ้าระวังสุขภาพระบบ (System Health Monitor)</a></li>
+      <li><a href="#set-16">ตัวช่วยตรวจสอบข้อมูลฝั่งเซิร์ฟเวอร์ (Validation Helper)</a></li>
     </ol>
   </nav>
+
+  <div class="handoff in">
+    <p class="hd-head">⬅️ โครงสร้างพื้นฐาน: ต้องตั้งค่าก่อนเริ่มใช้งานทุกส่วน <span class="hd-tag">handoff · in</span></p>
+    <div class="hd-flow">
+      <a href="#set-1">ฐานข้อมูลไทย/พ.ศ. (ที่นี่)</a><span class="hd-arrow">→</span>
+      <a href="#set-10">ค่าเริ่มต้น UI</a>
+    </div>
+    <p class="hd-note">ส่วนนี้เป็นโครงสร้างพื้นฐานที่ต้องตั้งค่าก่อนเริ่มใช้งานส่วนอื่น ๆ ทั้งหมด (ฐานข้อมูลไทย/พ.ศ., ฟอนต์, คำแปล, ฟิลด์ไทย ฯลฯ)</p>
+  </div>
+
+  <div class="handoff out">
+    <p class="hd-head">➡️ ส่วนนี้ส่งต่อไปยัง <span class="hd-tag">handoff · out</span></p>
+    <div class="hd-flow">
+      <strong>ส่วนนี้ (ส่วนที่ 18)</strong><span class="hd-arrow">→</span>
+      <a href="#flow-3">ส่วนที่ 2 · เส้นทาง A · เริ่มใช้งาน</a><span class="hd-arrow">→</span>
+      <a href="#ov-4">บทบาทและสิทธิ์</a>
+    </div>
+    <p class="hd-note">เมื่อตั้งค่าเสร็จ ผู้ใช้สามารถเริ่มเส้นทางธุรกิจ A ได้ทันที</p>
+  </div>
 
   <h3 class="mod" id="set-1"><span class="mtag">od19_thai_localization_base</span> ฐานข้อมูลไทยและปีพุทธศักราช</h3>
   <p>
@@ -44,11 +66,11 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   </p>
   <h4>จุดตั้งค่า</h4>
   <p>
-    เปิดฟอร์มตั้งค่า: <span class="path">แอป “การตั้งค่า” › ทั่วไป › Thai Localization</span>
+    เปิดฟอร์มตั้งค่า: <span class="path">แอป “การตั้งค่า” (Settings) › ทั่วไป (General Settings) › การแปลท้องถิ่นไทย (Thai Localization)</span>
     จะเห็นหัวข้อ “Use Buddhist Year (พ.ศ.)”
   </p>
   <ol class="steps">
-    <li><span class="stitle">เปิดฟอร์มตั้งค่าบริษัท</span> ไปที่ <span class="path">การตั้งค่า › ทั่วไป</span> แล้วเลื่อนลงหาแถบ “Thai Localization”</li>
+    <li><span class="stitle">เปิดฟอร์มตั้งค่าบริษัท</span> ไปที่ <span class="path">การตั้งค่า (Settings) › ทั่วไป (General Settings)</span> แล้วเลื่อนลงหาแถบ “Thai Localization”</li>
     <li><span class="stitle">ติ๊ก/ถอด “Use Buddhist Year (พ.ศ.)”</span> ตามต้องการ (ค่าเริ่มต้นเปิดอยู่) แล้วกดบันทึก</li>
     <li><span class="stitle">ตรวจผลในรายงาน</span> เปิดรายงานไทยฉบับใดก็ได้ — ปีในวันที่จะแสดงเป็น พ.ศ. (เช่น 2568 แทน 2025)</li>
   </ol>
@@ -139,7 +161,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   </table>
   <h4>ขั้นตอนการกรอก</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดหน้าคู่ค้า</span> <span class="path">แอป “ผู้ติดต่อ” › เลือกคู่ค้า (หรือสร้างใหม่)</span></li>
+    <li><span class="stitle">เปิดหน้าคู่ค้า</span> <span class="path">แอป “ผู้ติดต่อ” (Contacts) › เลือกคู่ค้า (หรือสร้างใหม่)</span></li>
     <li><span class="stitle">กรอกเลขผู้เสียภาษี (VAT)</span> แล้วกรอก “Tax Invoice Name” และ “Branch Code” ต่อจากช่อง VAT</li>
     <li><span class="stitle">กรอกที่อยู่ไทย</span> กรอกตำบล/แขวง และอำเภอ/เขตที่อยู่ถัดจากช่อง City</li>
     <li><span class="stitle">กรอกข้อมูลภาษาอังกฤษ</span> เพิ่ม English Name, Fax และ English Address</li>
@@ -249,7 +271,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   <ol class="steps">
     <li><span class="stitle">เปิดฟอร์มที่เคยกรอกค้างไว้</span> ระบบจะตรวจพบว่ามีร่างเดิมบันทึกไว้</li>
     <li><span class="stitle">เลือกจากแบนเนอร์ด้านบน</span> จะเห็นข้อความ “พบร่างที่บันทึกไว้ — กู้คืนหรือทิ้ง?”</li>
-    <li><span class="stitle">กด “กู้คืน”</span> เพื่อนำค่ากลับเข้าฟอร์ม หรือ <span class="badge b-gray">ทิ้ง</span> เพื่อลบร่างนั้น</li>
+    <li><span class="stitle">กด “กู้คืน”</span> เพื่อนำค่ากลับเข้าฟอร์ม หรือ <span class="badge b-gray">ทิ้ง (Discarded)</span> เพื่อลบร่างนั้น</li>
     <li><span class="stitle">บันทึกฟอร์มตามปกติ</span> เมื่อบันทึกสำเร็จ ระบบจะล้างร่างให้อัตโนมัติ</li>
   </ol>
   <h4>ฟิลด์/ค่าที่เกี่ยวข้อง</h4>
@@ -259,12 +281,12 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
       <tr><td>โมเดลที่เปิดใช้เป็นค่าเริ่มต้น</td><td><code>sale.order</code>, <code>purchase.order</code>, <code>purchase.request</code>, <code>account.analytic.line</code></td></tr>
       <tr><td>ระยะหน่วงก่อนบันทึกร่าง</td><td>2 วินาที (debounce)</td></tr>
       <tr><td>อายุร่าง</td><td>7 วัน (จากนั้นระบบจะลบให้อัตโนมัติผ่าน cron รายวัน)</td></tr>
-      <tr><td>สถานะร่าง</td><td><span class="badge b-blue">ใช้งาน</span> · <span class="badge b-green">บันทึกจริงแล้ว</span> · <span class="badge b-gray">ทิ้ง</span> · <span class="badge b-gray">หมดอายุ</span></td></tr>
+      <tr><td>สถานะร่าง</td><td><span class="badge b-blue">ใช้งาน (Active)</span> · <span class="badge b-green">บันทึกจริงแล้ว (Applied)</span> · <span class="badge b-gray">ทิ้ง (Discarded)</span> · <span class="badge b-gray">หมดอายุ (Expired)</span></td></tr>
     </tbody>
   </table>
   <h4>จุดตั้งค่า</h4>
   <p>
-    ผู้ดูแลระบบดูรายการร่างทั้งหมดได้ที่ <span class="path">การตั้งค่า › Offline Drafts</span>
+    ผู้ดูแลระบบดูรายการร่างทั้งหมดได้ที่ <span class="path">การตั้งค่า (Settings) › ร่างอัตโนมัติ (Offline Drafts)</span>
     (เฉพาะกลุ่มผู้ดูแลระบบ)
   </p>
   <div class="callout danger">
@@ -276,32 +298,60 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
     และไฟล์แนบขนาดใหญ่จะถูกจำกัดไม่เกิน 5 MB
   </div>
 
-  <h3 class="mod" id="set-9"><span class="mtag">od19_field_hints</span> คำใบ้ในช่องกรอก (Field Hints)</h3>
+  <h3 class="mod" id="set-9"><span class="mtag">od19_field_hints</span> คำใบ้ในช่องกรอก และการเน้นช่องที่ต้องกรอก (Field Hints)</h3>
   <p>
-    แสดงข้อความตัวอย่าง/คำแนะนำ/คำเตือน <b>สีเทา</b> ในช่องกรอกที่ยังว่างอยู่ (placeholder)
-    เพื่อช่วยให้ผู้ใช้รู้ว่าควรกรอกอะไร โดยข้อความนี้ <b>ไม่ถูกบันทึก</b> เป็นข้อมูลจริง
+    โมดูลนี้ช่วยให้กรอกฟอร์มได้ครบและเร็วขึ้น ด้วยสองกลไกที่เปิด–ปิดได้จากหน้าตั้งค่า
   </p>
-  <h4>ลักษณะข้อความ</h4>
+  <div class="grid two">
+    <div class="tile"><div class="t">💬 ข้อความคำใบ้ (Hint)</div><p>ข้อความตัวอย่าง/คำแนะนำ/คำเตือน <b>สีเทา</b> ในช่องที่ยังว่าง เป็นเพียงข้อความแสดงผล <b>ไม่ถูกบันทึก</b> เป็นข้อมูลจริง</p></div>
+    <div class="tile"><div class="t">🔴 เน้นช่องที่ต้องกรอก (Required UX)</div><p>สัญญาณภาพเฉพาะช่องที่ <b>บังคับ</b> และ <b>ยังว่าง</b> เพื่อไม่ให้ลืมกรอกก่อนกดบันทึก</p></div>
+  </div>
+
+  <h4>ข้อความคำใบ้ (Hint)</h4>
+  <p>คำใบ้จะแสดงเฉพาะช่องที่แก้ไขได้และยังว่างอยู่ โดยมีคำนำหน้าตามชนิดของข้อความ</p>
   <table>
     <thead><tr><th>ชนิด</th><th>คำนำหน้า</th><th>ใช้เมื่อ</th></tr></thead>
     <tbody>
-      <tr><td>ตัวอย่าง (example)</td><td>“ตัวอย่าง:”</td><td>ช่องวันที่/ตัวเลข/อีเมล ฯลฯ</td></tr>
-      <tr><td>แนะนำ (hint)</td><td>“แนะนำ:”</td><td>ช่องข้อความ/ตัวเลือกทั่วไป</td></tr>
+      <tr><td>ตัวอย่าง (example)</td><td>“ตัวอย่าง:”</td><td>ช่องวันที่/ตัวเลข/อีเมล/โทรศัพท์ ฯลฯ</td></tr>
+      <tr><td>แนะนำ (hint)</td><td>“แนะนำ:”</td><td>ช่องข้อความ/ตัวเลือก/ความสัมพันธ์ทั่วไป</td></tr>
       <tr><td>สำคัญ (warning)</td><td>“สำคัญ:”</td><td>ช่องที่จำเป็นต้องกรอก (Required)</td></tr>
     </tbody>
   </table>
+  <div class="callout note">
+    คำใบ้แสดงเฉพาะช่องที่ระบบกำหนดข้อความไว้ให้แล้ว (เช่น ชื่อคู่ค้า เลขผู้เสียภาษี อีเมล โทรศัพท์ ของคู่ค้า) —
+    ไม่ได้สร้างข้อความอัตโนมัติให้ทุกช่อง เพื่อลดความรกของหน้าจอ · ถ้าช่องมีข้อมูลอยู่แล้วจะไม่ทับข้อความเดิม
+  </div>
+
+  <h4>การเน้นช่องที่ต้องกรอก (Required UX)</h4>
+  <p>
+    หลักการคือ “<b>เงียบ = ไม่บังคับ</b>” — เฉพาะช่องที่เป็น <b>บังคับ (Required)</b> และ <b>ยังว่าง</b> เท่านั้นที่ได้สัญญาณภาพ
+    ช่องที่ไม่บังคับจะไม่มีป้ายหรือสีใด ๆ เพิ่ม
+  </p>
+  <table>
+    <thead><tr><th>สัญญาณ</th><th>ตำแหน่ง</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td>ป้าย “บังคับ”</td><td>ใต้ชื่อช่อง</td><td>ต้องกรอกช่องนี้ — <b>แดง</b> เมื่อยังว่าง, <b>จางลง</b> เมื่อกรอกแล้ว</td></tr>
+      <tr><td>เส้นใต้สีแบรนด์</td><td>ในช่องกรอก</td><td>ช่องบังคับที่ยังว่าง (หายไปเมื่อมีข้อมูล)</td></tr>
+      <tr><td>ตัวเลขบนแท็บ</td><td>แท็บ (Notebook)</td><td>จำนวนช่องบังคับที่ยังว่างอยู่บนแท็บนั้น</td></tr>
+      <tr><td>กล่องเตือนตอนบันทึก</td><td>กลางจอ เมื่อกด “บันทึก”</td><td>สรุปช่องที่ยังว่าง จัดกลุ่มตามหัวข้อ — คลิกชื่อช่องเพื่อกระโดดไปยังช่องนั้น (พร้อมกะพริบ) หรือกด “ไปที่ช่องแรกที่ว่าง”</td></tr>
+    </tbody>
+  </table>
+  <div class="callout tip">
+    การเน้นนี้ทำงานเฉพาะใน <b>ฟอร์ม (Form/Wizard)</b> และไม่ทำงานในหน้าการตั้งค่า (Settings) ·
+    รองรับช่องบังคับทุกชนิด ยกเว้นช่องแบบติ๊กถูก (Boolean)
+  </div>
+
   <h4>จุดตั้งค่า</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดการตั้งค่า</span> ไปที่ <span class="path">การตั้งค่า › ทั่วไป › ข้อความแนะนำในช่องกรอก</span></li>
-    <li><span class="stitle">เปิด/ปิดสวิตช์</span> ติ๊ก “ข้อความแนะนำในช่องกรอก” เพื่อเปิดใช้งาน (ค่าเริ่มต้นเปิด)</li>
-    <li><span class="stitle">เลือกขอบเขต</span> ติ๊ก “ใช้กับโมดูลมาตรฐาน (Core/OCA) ด้วย” หากต้องการให้แสดงกับทุกโมดูล (ค่าเริ่มต้นปิด = แสดงเฉพาะโมดูล <code>od19_*</code>)</li>
-    <li><span class="stitle">รีเฟรชหน้าเว็บ</span> เพื่อให้ค่าที่เปลี่ยนมีผล</li>
+    <li><span class="stitle">เปิดการตั้งค่า</span> ไปที่ <span class="path">การตั้งค่า (Settings) › ทั่วไป (General Settings) › ข้อความแนะนำในช่องกรอก (Field Hints)</span></li>
+    <li><span class="stitle">ข้อความแนะนำในช่องกรอก</span> สวิตช์หลัก — เปิดข้อความคำใบ้สีเทา (ค่าเริ่มต้น <b>เปิด</b>)</li>
+    <li><span class="stitle">เน้นช่องที่ต้องกรอก (Required)</span> เปิดป้าย “บังคับ” เส้นใต้ ตัวเลขบนแท็บ และกล่องเตือนตอนบันทึก (ค่าเริ่มต้น <b>เปิด</b>) — ต้องเปิดสวิตช์หลักก่อน</li>
+    <li><span class="stitle">แสดงตัวอย่างข้อมูลใต้ช่อง</span> แสดงข้อความตัวอย่างใต้ช่องกรอก เฉพาะช่องที่กำหนดคำใบ้ไว้ (ค่าเริ่มต้น <b>ปิด</b>)</li>
+    <li><span class="stitle">ใช้กับโมดูลมาตรฐาน (Core/OCA) ด้วย</span> เปิดหากต้องการให้ทำงานกับทุกโมดูล (ค่าเริ่มต้น <b>ปิด</b> = เฉพาะโมดูล <code>od19_*</code>)</li>
+    <li><span class="stitle">รีเฟรชหน้าเว็บ</span> กด F5 เพื่อให้ค่าที่เปลี่ยนมีผล</li>
   </ol>
-  <div class="callout note">
-    โดยค่าเริ่มต้น คำใบ้จะแสดง<b>เฉพาะฟิลด์ที่โมดูลของเราเพิ่ม</b> — ต้องติ๊ก “ใช้กับ Core/OCA” จึงจะเห็นในโมดูลมาตรฐาน
-  </div>
-  <div class="callout tip">
-    คำใบ้จะแสดงเฉพาะช่องที่แก้ไขได้และยังว่าง — ถ้าช่องมีข้อมูลอยู่แล้วจะไม่ทับข้อความเดิม
+  <div class="callout warn">
+    ทุกสวิตช์ในกลุ่มนี้ต้อง <b>รีเฟรชหน้าเว็บ (F5)</b> หลังเปลี่ยนค่า จึงจะมีผล
   </div>
 
   <h3 class="mod" id="set-10"><span class="mtag">od19_ui_defaults</span> ค่าเริ่มต้น UI และความอ่านง่าย</h3>
@@ -325,10 +375,19 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
     <li>ช่อง “ส่วนลด (Discount)” เปิดใช้งานไว้เป็นค่าเริ่มต้นในใบเสนอราคา/ใบสั่งขาย</li>
   </ul>
   <div class="callout note">
-    โมดูลนี้จะจัดเรียงเมนูใหม่ให้อัตโนมัติทุกครั้งที่<span class="path">อัปเดตโมดูล</span> ดังนั้นการเรียงที่ปรับไว้จะไม่ถูกทับกลับเป็นค่าเดิม
+    โมดูลนี้จะจัดเรียงเมนูใหม่ให้อัตโนมัติทุกครั้งที่<span class="path">อัปเดตโมดูล (Update Modules)</span> ดังนั้นการเรียงที่ปรับไว้จะไม่ถูกทับกลับเป็นค่าเดิม
   </div>
   <div class="callout warn">
     การเปลี่ยนชื่อ/ย้ายเมนูเป็นการตั้งค่าระดับระบบ (Global) — มีผลกับ<b>ผู้ใช้ทุกคน</b> ไม่ใช่รายบุคคล
+  </div>
+
+  <div class="handoff out">
+    <p class="hd-head">➡️ ส่งต่อ: พร้อมใช้ทุกเส้นทาง <span class="hd-tag">handoff · out</span></p>
+    <div class="hd-flow">
+      <a href="#set-10">ค่าเริ่มต้น UI (ที่นี่)</a><span class="hd-arrow">→</span>
+      <a href="#flow-2">แผนที่ 12 ขั้น (ส่วนที่ 2)</a>
+    </div>
+    <p class="hd-note">เมื่อค่าเริ่มต้น UI ถูกตั้งครบแล้ว ระบบพร้อมใช้งานทุกเส้นทางธุรกิจ เริ่มได้จากแผนที่ 12 ขั้น</p>
   </div>
 
   <h3 class="mod" id="set-11"><span class="mtag">od19_apps_filter</span> ตัวกรองแอป (OD19 Modules)</h3>
@@ -338,7 +397,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   </p>
   <h4>จุดตั้งค่า / เมนู</h4>
   <p>
-    ใช้ได้ 2 ทาง: ตัวกรองในหน้า Apps ตามปกติ หรือเมนูลัด <span class="path">การตั้งค่า › OD19 Modules</span>
+    ใช้ได้ 2 ทาง: ตัวกรองในหน้า Apps ตามปกติ หรือเมนูลัด <span class="path">การตั้งค่า (Settings) › ตัวกรองแอป (OD19 Modules)</span>
   </p>
   <h4>ตัวกรองที่เพิ่ม</h4>
   <table>
@@ -351,7 +410,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   </table>
   <h4>ขั้นตอน</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดหน้ารวมแอป</span> แล้วกด “Apps” หรือไปที่เมนูลัด <span class="path">การตั้งค่า › OD19 Modules</span></li>
+    <li><span class="stitle">เปิดหน้ารวมแอป</span> แล้วกด “Apps” หรือไปที่เมนูลัด <span class="path">การตั้งค่า (Settings) › ตัวกรองแอป (OD19 Modules)</span></li>
     <li><span class="stitle">เลือกตัวกรอง</span> เลือก “OD19 Modules” หรือ “New OD19 Apps”</li>
     <li><span class="stitle">ติดตั้ง/อัปเดตตามต้องการ</span> กดปุ่ม “Install/Upgrade” ของโมดูลที่เลือก</li>
   </ol>
@@ -370,14 +429,14 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   </p>
   <h4>คำสั่งตรวจสอบระบบ (Runtime Guard)</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดเมนู</span> ไปที่ <span class="path">การตั้งค่า › Misc Features › Runtime Guard</span></li>
+    <li><span class="stitle">เปิดเมนู</span> ไปที่ <span class="path">การตั้งค่า (Settings) › ฟีเจอร์เบ็ดเตล็ด (Misc Features) › คำสั่งตรวจสอบระบบ (Runtime Guard)</span></li>
     <li><span class="stitle">รันการตรวจสอบ</span> เลือก “Run Runtime Check” แล้วกด “Run Check” ในหน้าต่างที่เปิดขึ้น</li>
     <li><span class="stitle">ดูผล Snapshot</span> ระบบจะบันทึกและเปิดผลลัพธ์ให้ดูทันที (เวอร์ชัน Python, เวอร์ชัน Odoo, จำนวนโมดูลที่ติดตั้ง, ขนาดฐานข้อมูล)</li>
   </ol>
   <h4>โลโก้ ISO ของบริษัท</h4>
   <p>
-    อัปโหลดโลโก้รับรอง ISO ได้ที่ <span class="path">การตั้งค่า › บริษัท</span> (ช่อง “ISO Logo”) หรือที่
-    <span class="path">การตั้งค่า › ทั่วไป</span> เพื่อใช้แสดงบนรายงานและเอกสาร
+    อัปโหลดโลโก้รับรอง ISO ได้ที่ <span class="path">การตั้งค่า (Settings) › บริษัท (Company)</span> (ช่อง “ISO Logo”) หรือที่
+    <span class="path">การตั้งค่า (Settings) › ทั่วไป (General Settings)</span> เพื่อใช้แสดงบนรายงานและเอกสาร
   </p>
   <h4>รายงานลูกค้าซื้อซ้ำ (Repeat Customer Enhanced)</h4>
   <table>
@@ -390,7 +449,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
       <tr><td>Total Amount</td><td>ยอดรวมสุทธิ</td></tr>
     </tbody>
   </table>
-  <p>เรียกดูได้ที่ <span class="path">การขาย › รายงาน › Repeat Customer Enhanced</span> พร้อมตัวกรอง “Last 30 Days” / “Last 90 Days”</p>
+  <p>เรียกดูได้ที่ <span class="path">การขาย (Sales) › รายงาน (Reporting) › รายงานลูกค้าซื้อซ้ำ (Repeat Customer Enhanced)</span> พร้อมตัวกรอง “Last 30 Days” / “Last 90 Days”</p>
   <h4>การรองรับงานย้อนหลัง</h4>
   <div class="callout warn">
     โมดูลนี้ปิดการตรวจสอบ “วันที่ต้องสอดคล้องกับเลขที่เอกสาร” ของ Odoo จึงสามารถลงบันทึกเอกสารย้อนหลังได้
@@ -408,7 +467,7 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   </p>
   <h4>ขั้นตอน</h4>
   <ol class="steps">
-    <li><span class="stitle">เปิดโหมดนักพัฒนา</span> ไปที่ <span class="path">การตั้งค่า › เปิดใช้โหมดนักพัฒนา</span></li>
+    <li><span class="stitle">เปิดโหมดนักพัฒนา</span> ไปที่ <span class="path">การตั้งค่า (Settings) › เปิดใช้โหมดนักพัฒนา (Activate the developer mode)</span></li>
     <li><span class="stitle">เปิดหน้าจอที่มีฟิลด์ของเรา</span> เช่น หน้าคู่ค้า — ป้ายชื่อฟิลด์ที่เราสร้างจะขึ้นต้นด้วย <code>[od19]</code></li>
     <li><span class="stitle">ปิดโหมดนักพัฒนาเมื่อเสร็จ</span> ป้ายชื่อจะกลับสู่ปกติ</li>
   </ol>
@@ -418,6 +477,92 @@ sub=ฟอนต์และปีพุทธศักราช · ฟิลด
   <div class="callout tip">
     ใช้เครื่องหมายนี้ช่วยตรวจสอบว่าฟิลด์ที่เห็นเป็นของเรา (ปรับแต่งได้) หรือของมาตรฐาน Odoo
     ก่อนแก้ไขหรือออกแบบฟอร์มเพิ่มเติม
+  </div>
+
+  <h3 class="mod" id="set-14"><span class="mtag">od19_app_taskbar</span> แถบแอปแบบทาสก์บาร์ (App Taskbar)</h3>
+  <p>
+    เพิ่ม <strong>แถบไอคอนแอปแบบทาสก์บาร์</strong> ตรึงไว้ด้านล่างของหน้าจอหลังบ้าน ผู้ใช้ปักหมุดแอปที่ใช้บ่อย
+    แล้วสลับไปมาระหว่างแอปได้ทันทีโดยไม่ต้องเปิดตัวสลับแอป (App Switcher) ทุกครั้ง —
+    เหมาะกับงานที่ต้องสลับไปมาหลายโมดูล เช่น งานขาย ↔ คลังสินค้า ↔ บัญชี
+  </p>
+  <h4>คุณสมบัติ</h4>
+  <ul>
+    <li>แสดงไอคอนเฉพาะแอปที่ผู้ใช้ <strong>ปักหมุด (Pin)</strong> ไว้ — เป็นแถบเดียวที่มองเห็นได้ทุกหน้าจอหลังบ้าน</li>
+    <li>ปักหมุด/ถอดหมุด (Unpin) แอปได้เอง โดยเก็บค่าเป็นรายบุคคล</li>
+    <li>รองรับการใช้งานบนหน้าจอขนาดเล็ก/อุปกรณ์พกพา</li>
+  </ul>
+  <h4>วิธีใช้งาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">เปิดแอปที่ต้องการ</span> เข้าแอปจากตัวสลับแอป (App Switcher) ตามปกติ</li>
+    <li><span class="stitle">ปักหมุดแอปขึ้นแถบ</span> เลือกคำสั่งปักหมุดของแอปนั้น — ไอคอนจะไปปรากฏบนแถบทาสก์บาร์ด้านล่าง</li>
+    <li><span class="stitle">สลับแอปจากแถบล่าง</span> คลิกไอคอนบนแถบทาสก์บาร์เพื่อสลับไปแอปนั้นทันที</li>
+    <li><span class="stitle">ถอดหมุดเมื่อไม่ใช้</span> เลือกถอดหมุดเพื่อนำไอคอนออกจากแถบ</li>
+  </ol>
+  <div class="callout note">
+    ค่าที่ปักหมุดเก็บไว้ที่ผู้ใช้แต่ละคน (ฟิลด์ <code>od19_taskbar_apps</code> บน
+    <span class="pill">ผู้ใช้ (res.users)</span> โดยเก็บเป็นรายการรหัสแอป) — จึงไม่กระทบการตั้งค่าของผู้ใช้คนอื่น
+  </div>
+
+  <h3 class="mod" id="set-15"><span class="mtag">od19_system_monitor</span> เฝ้าระวังสุขภาพระบบ (System Health Monitor)</h3>
+  <p>
+    โมดูลสำหรับผู้ดูแลระบบ ใช้ <strong>เฝ้าระวังและแจ้งเตือนสุขภาพของระบบ</strong> แบบอัตโนมัติ —
+    ตรวจตาม “รายการตรวจ (Check)” ที่กำหนดไว้เป็นรอบ ๆ เมื่อพบค่าผิดปกติจะเปิด “เหตุ (Incident)”
+    พร้อมจัดระดับความรุนแรง และมีมุมมองสำหรับวิเคราะห์สาเหตุ (AI Triage) และคาดการณ์ความจุ (Capacity Forecast)
+  </p>
+  <h4>เมนูหลัก</h4>
+  <p>รวมอยู่ใต้เมนูหลัก <span class="path">สุขภาพระบบ (System Health)</span> ประกอบด้วย:</p>
+  <table>
+    <thead><tr><th>เมนู</th><th>หน้าที่</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">แดชบอร์ด (Dashboard)</span></td><td>ภาพรวมสุขภาพระบบและเหตุที่ยังเปิดอยู่</td></tr>
+      <tr><td><span class="pill">เหตุ (Incidents)</span></td><td>รายการเหตุที่ตรวจพบ พร้อมสถานะและระดับความรุนแรง</td></tr>
+      <tr><td><span class="pill">รายการตรวจ (Checks)</span></td><td>นิยามสิ่งที่จะตรวจ (เช่น คิวงานค้าง, พื้นที่ดิสก์, งานเบื้องหลังล้มเหลว)</td></tr>
+      <tr><td><span class="pill">ผลการตรวจ (Results)</span></td><td>ผลลัพธ์การตรวจแต่ละครั้งตามช่วงเวลา</td></tr>
+      <tr><td><span class="pill">เฝ้าระวัง (Watchdogs)</span></td><td>ตัวเฝ้าตามเงื่อนไขที่คอยปลุกเตือนเมื่อเงื่อนไขเป็นจริง</td></tr>
+      <tr><td><span class="pill">วิเคราะห์ด้วย AI (AI Triage)</span></td><td>ให้ผู้ช่วย AI ช่วยวิเคราะห์และเสนอแนวทางแก้เหตุ</td></tr>
+      <tr><td><span class="pill">คาดการณ์ความจุ (Capacity Forecast)</span></td><td>ประเมินแนวโน้มการเติบโตของปริมาณงาน/ทรัพยากร</td></tr>
+      <tr><td><span class="pill">การตั้งค่า (Configuration)</span></td><td>ตั้งกฎ ความถี่ และช่องทางแจ้งเตือน</td></tr>
+    </tbody>
+  </table>
+  <h4>ระดับความรุนแรง (Severity)</h4>
+  <p>เหตุแต่ละรายการถูกจัดระดับ: <span class="badge b-gray">ข้อมูล (Info)</span> ·
+    <span class="badge b-amber">เตือน (Warning)</span> ·
+    <span class="badge b-red">วิกฤต (Critical)</span> ·
+    <span class="badge b-red">ฉุกเฉิน (Emergency)</span> — โดยระบบใช้ “ลายนิ้วมือเหตุ (Fingerprint)”
+    เพื่อรวมเหตุซ้ำให้เป็นรายการเดียว</p>
+  <h4>หลักการทำงาน</h4>
+  <ul>
+    <li><strong>เหตุ (Incident)</strong> มีสถานะติดตามได้ (เปิด/รับทราบ/แก้ไข/ปิด) และผูกกับเงื่อนไขตรวจที่ทำให้เกิด</li>
+    <li><strong>การซ่อมบำรุง (Maintenance)</strong> — ระงับการแจ้งเตือนชั่วคราวได้ระหว่างที่ระบบอยู่ระหว่างบำรุงรักษา</li>
+    <li><strong>กฎ (Rule)</strong> — กำหนดเงื่อนไข/เกณฑ์ของแต่ละรายการตรวจและความรุนแรงที่ควรแจ้ง</li>
+  </ul>
+  <div class="callout note">
+    เหตุซ้ำจากลายนิ้วมือเดียวกันจะถูกรวมเป็นเหตุเดียว ลดการแจ้งซ้ำซาก และทำให้ติดตามจนปิดได้ง่าย
+  </div>
+  <div class="callout tip">
+    ตั้งเงื่อนไขเตือนเฉพาะเรื่องที่กระทบผู้ใช้จริง (เช่น งานเบื้องหลังล้มเหลวต่อเนื่อง, คิวอีเมลค้าง)
+    เพื่อไม่ให้เกิดสัญญาณรบกวน (noise) มากเกินไป
+  </div>
+
+  <h3 class="mod" id="set-16"><span class="mtag">od19_validation</span> ตัวช่วยตรวจสอบข้อมูลฝั่งเซิร์ฟเวอร์ (Validation Helper)</h3>
+  <p>
+    เป็น <strong>ยูทิลิตี้ระดับ mixin</strong> ที่โมดูลอื่นเรียกใช้เพื่อ “ตรวจข้อมูลก่อนบันทึก”
+    แล้วแสดงข้อความเตือน/ข้อผิดพลาดต่อผู้ใช้อย่างเป็นระบบ (ไม่มีเมนูของตัวเอง)
+    โดยเฉพาะการทำงานร่วมกับ <a href="#set-9">คำใบ้ในช่องกรอกและการเน้นช่องที่ต้องกรอก</a>
+  </p>
+  <h4>ความสามารถหลัก</h4>
+  <table>
+    <thead><tr><th>API</th><th>หน้าที่</th></tr></thead>
+    <tbody>
+      <tr><td><code>_od19_require(...)</code></td><td>บังคับว่าฟิลด์ที่จำเป็นต้องกรอกครบ ก่อนอนุญาตให้บันทึก/ดำเนินการ — ระบุได้ทีละฟิลด์หรือเป็นชุด พร้อมข้อความและทางแก้</td></tr>
+      <tr><td><code>_od19_warn(...)</code></td><td>แสดงคำเตือนแบบไม่บล็อก (ผู้ใช้รับทราบแล้วทำต่อได้) — ตั้งค่าให้ค้างบนจอได้ (sticky)</td></tr>
+      <tr><td><code>od19_build_single_error(...)</code></td><td>สร้างข้อความผิดพลาดเดี่ยวให้รูปแบบสม่ำเสมอทั้งระบบ</td></tr>
+      <tr><td><code>od19_build_error_summary(...)</code></td><td>รวมข้อผิดพลาดหลายรายการเป็นสรุปเดียวให้อ่านง่าย</td></tr>
+    </tbody>
+  </table>
+  <div class="callout note">
+    โมดูลนี้ทำงานเบื้องหลัง — ผู้ใช้ทั่วไปจะเห็นเพียงผลลัพธ์คือ “ข้อความเตือนที่ชัดเจนและชี้จุดที่ต้องแก้”
+    โดยไม่ต้องเข้าเมนูใด ๆ
   </div>
 
 </section>

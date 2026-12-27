@@ -9,9 +9,9 @@ import { markup } from "@odoo/owl";
  * Covers the remaining Jasper `(J-Report OD15)` reports under
  * Accounting > Reporting:
  *
- *  - Asset cards (ทะเบียนทรัพย์สิน / ฟอร์ม / บาร์โค้ด / QR)
- *  - Depreciation (ค่าเสื่อมราคา / รายบรรทัด) and book value (มูลค่าตามบัญชี)
- *  - Financial statements by level (งบการเงิน ระดับ 3 / ระดับ 4)
+ *  - Asset cards (register / form / barcode / QR)
+ *  - Depreciation (by line) and book value
+ *  - Financial statements by level (level 3 / level 4)
  *  - Petty cash (request / payment)
  *  - Advance (request form / clear / condition / at date)
  *
@@ -59,40 +59,40 @@ registry.category("web_tour.tours").add("od19_accounting_jasper_asset_tour", {
             ))
         ),
         ...openJasperReport(
-            "(J-Report OD15) ทะเบียนทรัพย์สิน",
-            markup(_t("Open the <b>Fixed Asset Register</b> (ทะเบียนทรัพย์สิน)."))
+            "(J-Report OD15) Fixed Asset Register",
+            markup(_t("Open the <b>Fixed Asset Register</b>."))
         ),
         ...openJasperReport(
-            "(J-Report OD15) ทะเบียนทรัพย์สิน (ฟอร์ม)",
-            markup(_t("Open the <b>Asset Register (Form)</b> (ทะเบียนทรัพย์สิน ฟอร์ม)."))
+            "(J-Report OD15) Fixed Asset Register (Form)",
+            markup(_t("Open the <b>Asset Register (Form)</b>."))
         ),
         ...openJasperReport(
-            "(J-Report OD15) ทะเบียนทรัพย์สิน (บาร์โค้ด)",
-            markup(_t("Open the <b>Asset Register (Barcode)</b> (ทะเบียนทรัพย์สิน บาร์โค้ด)."))
+            "(J-Report OD15) Fixed Asset Register (Barcode)",
+            markup(_t("Open the <b>Asset Register (Barcode)</b>."))
         ),
         ...openJasperReport(
-            "(J-Report OD15) ทะเบียนทรัพย์สิน (QR)",
-            markup(_t("Open the <b>Asset Register (QR)</b> (ทะเบียนทรัพย์สิน QR)."))
+            "(J-Report OD15) Fixed Asset Register (QR)",
+            markup(_t("Open the <b>Asset Register (QR)</b>."))
         ),
         ...openJasperReport(
-            "(J-Report OD15) ค่าเสื่อมราคา",
-            markup(_t("Open the <b>Depreciation</b> report (ค่าเสื่อมราคา)."))
+            "(J-Report OD15) Depreciation",
+            markup(_t("Open the <b>Depreciation</b> report."))
         ),
         ...openJasperReport(
-            "(J-Report OD15) ค่าเสื่อมราคา (รายบรรทัด)",
-            markup(_t("Open the <b>Depreciation by line</b> report (ค่าเสื่อมราคา รายบรรทัด)."))
+            "(J-Report OD15) Depreciation (by line)",
+            markup(_t("Open the <b>Depreciation by line</b> report."))
         ),
         ...openJasperReport(
-            "(J-Report OD15) มูลค่าตามบัญชี",
-            markup(_t("Open the <b>Book Value</b> report (มูลค่าตามบัญชี)."))
+            "(J-Report OD15) Book Value",
+            markup(_t("Open the <b>Book Value</b> report."))
         ),
         ...openJasperReport(
-            "(J-Report OD15) งบการเงิน (ระดับ 3)",
-            markup(_t("Open the <b>Financial Statements (level 3)</b> (งบการเงิน ระดับ 3)."))
+            "(J-Report OD15) Financial Statements (Level 3)",
+            markup(_t("Open the <b>Financial Statements (level 3)</b>."))
         ),
         ...openJasperReport(
-            "(J-Report OD15) งบการเงิน (ระดับ 4)",
-            markup(_t("Open the <b>Financial Statements (level 4)</b> (งบการเงิน ระดับ 4)."))
+            "(J-Report OD15) Financial Statements (Level 4)",
+            markup(_t("Open the <b>Financial Statements (level 4)</b>."))
         ),
         ...openJasperReport(
             "(J-Report OD15) Petty Cash Request Report",

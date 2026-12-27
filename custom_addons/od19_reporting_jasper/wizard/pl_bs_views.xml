@@ -177,7 +177,7 @@
 
     <menuitem
         id="menu_pl_bs_header"
-        name="(J-Report OD15) งบการเงิน (หัวข้อบัญชี)"
+        name="(J-Report OD15) Financial Statement (Account Heading)"
         parent="account.menu_finance_reports"
         action="action_pl_bs_header"
         groups="account.group_account_user,account.group_account_manager"
@@ -186,7 +186,7 @@
 
     <menuitem
         id="menu_pl_bs_lvl3"
-        name="(J-Report OD15) งบการเงิน (ระดับ 3)"
+        name="(J-Report OD15) Financial Statement (Level 3)"
         parent="account.menu_finance_reports"
         action="action_pl_bs_lvl3"
         groups="account.group_account_user,account.group_account_manager"
@@ -194,7 +194,7 @@
     />
     <menuitem
         id="menu_pl_bs_lvl4"
-        name="(J-Report OD15) งบการเงิน (ระดับ 4)"
+        name="(J-Report OD15) Financial Statement (Level 4)"
         parent="account.menu_finance_reports"
         action="action_pl_bs_lvl4"
         groups="account.group_account_user,account.group_account_manager"

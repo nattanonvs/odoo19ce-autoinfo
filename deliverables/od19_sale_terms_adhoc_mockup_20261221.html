@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — เงื่อนไขการขาย (Sale Terms) · พิมพ์เองรายช่อง + Jasper แสดงหัวข้อ</title>
+<style>
+  :root{
+    --maroon:#9E2424; --maroon-dark:#7a1c1c; --maroon-soft:rgba(158,36,36,.08);
+    --ink:#2b2b33; --muted:#6b6b78; --line:#e3e0e6;
+    --ok:#1f7a45; --ok-soft:rgba(31,122,69,.10);
+    --tpl-bg:#eef1fb; --tpl-fg:#3a4a8f;
+    --ad-bg:#fdeee6; --ad-fg:#9a4a1d;
+    --glass:rgba(255,255,255,.66); --glass-brd:rgba(255,255,255,.85);
+    --shadow:0 8px 30px rgba(43,43,51,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:Tahoma,"Noto Sans Thai","Sarabun",system-ui,sans-serif; color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 12% -10%, #fbe9ea 0%, transparent 55%),
+      radial-gradient(1000px 500px at 100% 0%, #eef1fb 0%, transparent 50%), #f6f5f8;
+    line-height:1.55; padding:28px 20px 80px;
+  }
+  header.page{max-width:1180px;margin:0 auto 22px}
+  header.page h1{font-size:22px;margin:0 0 4px}
+  header.page .sub{color:var(--muted);font-size:13px}
+  header.page .pill{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;background:var(--maroon-soft);color:var(--maroon-dark);font-size:12px;font-weight:bold}
+  main{max-width:1180px;margin:0 auto;display:grid;gap:26px}
+  .card{background:var(--glass);border:1px solid var(--glass-brd);border-radius:16px;box-shadow:var(--shadow);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);overflow:hidden}
+  .card > .bar{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.55))}
+  .dot{width:10px;height:10px;border-radius:50%;background:#d9d5dd}
+  .dot.r{background:#e56c6c}.dot.y{background:#e6c46c}.dot.g{background:#7fc79b}
+  .bar .t{margin-left:6px;font-weight:bold;font-size:14px}
+  .bar .tag{margin-left:auto;font-size:11px;color:var(--muted);border:1px solid var(--line);padding:2px 10px;border-radius:999px;background:#fff}
+  .card .body{padding:20px}
+  .switch{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .switch .hint{font-size:12px;color:var(--muted)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff}
+  .seg button{border:0;background:transparent;padding:9px 16px;font-family:inherit;font-size:13px;cursor:pointer;color:var(--muted);transition:background .15s,color .15s}
+  .seg button + button{border-left:1px solid var(--line)}
+  .seg button.on{background:var(--maroon);color:#fff;font-weight:bold}
+  .grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}
+  @media (max-width:960px){.grid2{grid-template-columns:1fr}}
+
+  /* Odoo form mock */
+  .odoo{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+  .odoo .topbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fbfafc}
+  .odoo .crumb{font-size:13px;color:var(--ink);font-weight:bold}
+  .odoo .crumb span{color:var(--muted);font-weight:normal}
+  .odoo .status{margin-left:auto;font-size:12px;color:#fff;background:#8f8f9c;padding:3px 12px;border-radius:999px}
+  .odoo .tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line);background:#fff}
+  .odoo .tabs span{font-size:13px;padding:9px 14px;color:var(--muted)}
+  .odoo .tabs span.on{color:var(--maroon-dark);font-weight:bold;border-bottom:2px solid var(--maroon)}
+  .odoo .sheet{padding:16px}
+  .grp{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px;background:rgba(255,255,255,.6)}
+  .grp > h4{margin:0 0 4px;font-size:13px;display:flex;align-items:center;gap:8px}
+  .grp > .ghint{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+  .lock{font-size:10.5px;color:var(--muted);border:1px solid var(--line);background:#fff;border-radius:999px;padding:1px 9px;font-weight:normal}
+  .frow{display:grid;grid-template-columns:190px 1fr;gap:12px;align-items:start;margin-bottom:10px}
+  .frow > label{font-size:12.5px;color:var(--muted);padding-top:9px}
+  .inp,select.inp,textarea.inp{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.9);font-family:inherit;font-size:13.5px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+  .inp:focus,select.inp:focus,textarea.inp:focus{border-color:var(--maroon);box-shadow:0 0 0 3px var(--maroon-soft)}
+  textarea.inp{min-height:70px;resize:vertical;line-height:1.5}
+  .adhoc-grp{border-color:#e7c9b8;background:linear-gradient(180deg,#fff9f5,rgba(255,255,255,.6))}
+  .adhoc-grp > h4{color:var(--ad-fg)}
+  .mini-toggle{font-size:11.5px;color:var(--maroon);cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:5px}
+  .mini-toggle:hover{text-decoration:underline}
+  .per-input{margin-top:7px;display:none}
+  .per-input.show{display:block}
+  .swatch{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:middle;margin-right:4px}
+
+  .preview{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px}
+  .preview .ttl{font-size:12px;color:var(--muted);margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .pblock{white-space:pre-line;font-size:13px;border-left:3px solid var(--line);padding:2px 0 2px 12px;margin-bottom:10px}
+  .pblock.tpl{border-left-color:var(--tpl-fg)}
+  .pblock.adhoc{border-left-color:var(--ad-fg);background:linear-gradient(90deg,var(--maroon-soft),transparent)}
+  .pblock .src{font-size:10.5px;font-weight:bold;letter-spacing:.2px}
+  .pblock.tpl .src{color:var(--tpl-fg)}
+  .pblock.adhoc .src{color:var(--ad-fg)}
+  .badge{font-size:10.5px;border-radius:999px;padding:1px 9px;font-weight:bold}
+  .badge.tpl{background:var(--tpl-bg);color:var(--tpl-fg)}
+  .badge.ad{background:var(--ad-bg);color:var(--ad-fg)}
+  .empty{color:var(--muted);font-size:12.5px;font-style:italic}
+
+  /* Jasper paper */
+  .jpaper{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px 28px;box-shadow:0 2px 12px rgba(43,43,51,.06);font-family:"TH Sarabun New","Sarabun",Tahoma,sans-serif}
+  .jpaper .hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+  .jpaper .hdr .co{font-weight:bold;font-size:14px}
+  .jpaper .hdr .no{font-size:12px;color:var(--muted);text-align:right}
+  .jpaper .items{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:12px}
+  .jpaper .items th,.jpaper .items td{border:1px solid #cfd3dc;padding:5px 7px}
+  .jpaper .items th{background:#ededed;font-weight:bold}
+  .terms-title{font-size:13.5px;font-weight:bold;color:var(--maroon-dark);border-bottom:1.5px solid var(--maroon);display:inline-block;padding-bottom:2px;margin:8px 0 12px}
+  .clause{margin-bottom:9px}
+  .clause .ch{font-size:12.5px;font-weight:bold;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .clause .ch .no{color:var(--maroon)}
+  .clause .ct{font-size:12.5px;padding-left:16px;white-space:pre-line;text-align:justify}
+  .clause.adhoc .ct{background:#fdf6f1}
+
+  table.legend2{width:100%;border-collapse:collapse;font-size:13px}
+  table.legend2 th,table.legend2 td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.legend2 th{font-size:11.5px;color:var(--muted);font-weight:normal;text-transform:uppercase;letter-spacing:.3px}
+  .legend h3{margin:0 0 10px;font-size:15px}
+  .legend table.legend2 td:first-child{width:52px;color:var(--maroon);font-weight:bold}
+  code.k{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-family:Consolas,monospace;font-size:12px}
+  .decision{font-size:12.5px;margin:10px 0 0}
+  .decision li{margin-bottom:6px}
+  .rec{display:inline-block;font-size:10.5px;font-weight:bold;color:#fff;background:var(--ok);border-radius:999px;padding:1px 9px;margin-left:6px}
+  .locknote{font-size:11px;color:var(--muted);margin-top:14px;display:block}
+</style>
+</head>
+<body>
+
+<header class="page">
+  <h1>Mockup — เงื่อนไขการขาย (Sale Terms): พิมพ์เองรายช่อง + Jasper แสดงหัวข้อ</h1>
+  <div class="sub">ตรวจดีไซน์ก่อนลงมือเขียนโค้ด · หน้านี้ทำงานได้จริง (สลับแบบ/พิมพ์เอง/เปลี่ยนรูปแบบหัวข้อ แล้วเห็นผลทันที) · วันที่ 21/12/2026</div>
+  <div class="pill">เลือกใช้ “แบบ B” · ข้อความที่พิมพ์เองไม่ถูกบันทึกเป็นแม่แบบ · Jasper แสดง “หัวข้อ” ก่อนข้อความทั้ง 7 ข้อ</div>
+</header>
+
+<main>
+
+  <!-- ==================== APPROACH SWITCHER ==================== -->
+  <section class="card">
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="t">แนวทางที่เลือก</span>
+      <span class="tag">od19_sale_terms (ต่อยอดโมดูลเดิม)</span>
+    </div>
+    <div class="body">
+      <div class="switch">
+        <div class="seg" id="appr">
+          <button data-a="A">แบบ A — ช่องพิมพ์เองแบบรวม</button>
+          <button data-a="B" class="on">แบบ B — พิมพ์เองรายช่อง (7 ช่อง) <span class="rec">เลือกใช้</span></button>
+        </div>
+        <span class="hint" id="appr-hint"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 1: SALE ORDER · TERMS ==================== -->
+  <section class="card">
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="t">หน้าจอ 1 — ใบเสนอราคา/ใบสั่งขาย · แท็บ “เงื่อนไข (Terms)”</span>
+      <span class="tag">sale.order</span>
+    </div>
+    <div class="body">
+      <div class="grid2">
+
+        <!-- ฟอร์ม -->
+        <div>
+          <div class="odoo">
+            <div class="topbar">
+              <div class="crumb">ใบเสนอราคา <span>/ S00042</span></div>
+              <div class="status">ใบเสนอราคา</div>
+            </div>
+            <div class="tabs">
+              <span>Order Lines</span><span>Other Info</span><span class="on">เงื่อนไข (Terms)</span>
+            </div>
+            <div class="sheet">
+
+              <div class="grp">
+                <h4>เงื่อนไขมาตรฐาน (เลือกจากแม่แบบ) <span class="lock">🔒 สร้าง/แก้ไขโดยผู้ดูแลระบบเท่านั้น</span></h4>
+                <div class="ghint">รายการทั้งหมดจัดการที่ Sales ▸ Configuration ▸ Sale Term Templates — ผู้ใช้ทั่วไปเลือกได้อย่างเดียว</div>
+                <div id="std-rows"></div>
+              </div>
+
+              <div class="grp adhoc-grp" id="grp-B">
+                <h4>พิมพ์เองรายช่อง (แทนแม่แบบเฉพาะเอกสารนี้) <span class="lock">ไม่บันทึกเป็นแม่แบบ</span></h4>
+                <div class="ghint">กด “พิมพ์เอง” ใต้ช่องใด แล้วพิมพ์ข้อความ · ถ้ากรอก ระบบจะใช้ข้อความนี้แทนแม่แบบที่เลือกไว้ (เฉพาะเอกสารนี้ ไม่ถูกบันทึกเป็นแม่แบบ)</div>
+                <div id="per-rows"></div>
+              </div>
+
+              <div class="grp adhoc-grp" id="grp-A" style="display:none">
+                <h4>เงื่อนไขเพิ่มเติม (พิมพ์เอง) <span class="lock">ไม่บันทึกเป็นแม่แบบ</span></h4>
+                <div class="ghint">พิมพ์ข้อความอิสระสำหรับเอกสารนี้เท่านั้น · ระบบจะไม่นำไปเพิ่มในรายการให้เลือกของผู้อื่น</div>
+                <textarea class="inp" id="adhoc-global" rows="3"></textarea>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- preview -->
+        <div>
+          <div class="preview">
+            <div class="ttl">
+              ตัวอย่างข้อความรวมที่จะแสดง/พิมพ์
+              <span class="badge tpl"><span class="swatch" style="background:var(--tpl-fg)"></span>จากแม่แบบ</span>
+              <span class="badge ad"><span class="swatch" style="background:var(--ad-fg)"></span>พิมพ์เอง</span>
+            </div>
+            <div id="combined"></div>
+          </div>
+          <div class="preview" style="margin-top:14px">
+            <div class="ttl">ผลกระทบที่เก็บจริงในฐานข้อมูล</div>
+            <div class="hint" id="db-note"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: JASPER REPORT ==================== -->
+  <section class="card">
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="t">หน้าจอ 2 — Jasper Report (ใบเสนอราคา / ใบสั่งขาย) · ส่วน Terms แสดงหัวข้อก่อนข้อความ</span>
+      <span class="tag">od19_sale_jasper · sale_quotation_form.jrxml</span>
+    </div>
+    <div class="body">
+      <div class="switch" style="margin-bottom:16px">
+        <span class="hint">รูปแบบหัวข้อใน Jasper:</span>
+        <div class="seg" id="hdstyle">
+          <button data-h="per" class="on">หัวข้อรายข้อ (1–7)</button>
+          <button data-h="one">หัวข้อเดียว (Terms &amp; Conditions)</button>
+        </div>
+        <span class="hint" id="hd-hint"></span>
+      </div>
+
+      <div class="jpaper">
+        <div class="hdr">
+          <div class="co">บริษัท ออโต้-อินโฟ จำกัด<br><span style="font-weight:normal;color:var(--muted);font-size:11.5px">Auto-Info Co., Ltd.</span></div>
+          <div class="no">ใบเสนอราคา / Quotation<br>S00042 · 21/12/2026</div>
+        </div>
+
+        <table class="items">
+          <thead><tr><th style="width:34px">#</th><th>รายการ</th><th style="width:60px">จำนวน</th><th style="width:90px">ราคา/หน่วย</th><th style="width:110px">จำนวนเงิน</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>เครื่องจักรอุตสาหกรรม รุ่น AI-200</td><td>2</td><td>85,000.00</td><td>170,000.00</td></tr>
+            <tr><td>2</td><td>งานติดตั้งและทดสอบระบบ</td><td>1</td><td>30,000.00</td><td>30,000.00</td></tr>
+          </tbody>
+        </table>
+        <div style="text-align:right;font-size:12px;color:var(--muted);margin-bottom:6px">รวมเป็นเงิน (ยังไม่รวม VAT) 200,000.00</div>
+
+        <div id="jasper-block"></div>
+      </div>
+      <span class="locknote">หมายเหตุ (เฉพาะ mockup): กรอบ/สีที่ไฮไลต์สือที่มา — น้ำเงิน = จากแม่แบบ, ส้ม = พิมพ์เอง (จะไม่ปรากฏบนเอกสารจริง) · หัวข้อเป็นข้อความคงที่ตาม <code class="k">term_type</code> (ไทย/อังกฤษตามภาษาที่เลือกพิมพ์)</span>
+    </div>
+  </section>
+
+  <!-- ==================== LEGEND ==================== -->
+  <section class="card legend">
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="t">สรุปการตอบโจทย์ (Requirement → Solution)</span></div>
+    <div class="body">
+      <table class="legend2">
+        <tr><td>R1</td><td>Terms เลือกจากรายการได้ (ตามเดิม)</td><td>คงฟิลด์ Many2one 7 ช่อง → <code class="k">od19.sale.term.template</code></td></tr>
+        <tr><td>R2</td><td>รายการให้เลือกสร้างได้แค่ผู้ดูแลระบบ</td><td>เมนูจัดการอยู่ใต้ Sales ▸ Configuration (ผู้ใช้ทั่วไปเข้าไม่ถึง)</td></tr>
+        <tr><td>R3</td><td>ผู้ใช้อยากกรอกเงื่อนไขเองได้</td><td><b>แบบ B:</b> เพิ่มช่องข้อความอิสระ 7 ช่อง (ต่อ term_type)</td></tr>
+        <tr><td>R4</td><td>ข้อความที่กรอกเองไม่ถูกบันทึกเข้าระบบ</td><td>ไม่สร้างเรคคอร์ด <code class="k">od19.sale.term.template</code> ใหม่ — ผูกกับเอกสารนี้เท่านั้น</td></tr>
+        <tr><td>R5</td><td>พิมพ์ออกเอกสารได้ + แสดงที่ฟอร์ม</td><td>รวมเข้า <code class="k">od19_terms_text</code> (ฟอร์ม/รายงานอัตโนมัติ)</td></tr>
+        <tr><td>R6</td><td><b>Jasper:</b> ส่วน Terms แสดง “หัวข้อ” ก่อนข้อความทั้ง 7 ข้อ</td><td>เพิ่มคอลัมน์ใน SQL ของ jrxml (ดึง content ของแต่ละ term_type) แล้วเรนเดอร์ “หัวข้อ + ข้อความ” ครบ 7 ข้อ</td></tr>
+      </table>
+
+      <h3 style="margin-top:20px">ประเด็นที่ต้องพิจารณา (Design Decisions)</h3>
+      <ul class="decision">
+        <li><b>D1 — เก็บไว้ที่ไหน:</b> เก็บในฟิลด์บน <code class="k">sale.order</code> (ข้อความผูกกับเอกสาร) → เปิดใหม่ยังอยู่ + Jasper พิมพ์ได้ (Jasper ดึงจาก DB จึง<b>ต้อง</b>เก็บจริง)</li>
+        <li><b>D2 — ขอบเขต:</b> <b>แบบ B</b> = พิมพ์เองรายช่อง 7 ช่อง (แทนแม่แบบเฉพาะช่องนั้น)</li>
+        <li><b>D3 — รูปแบบหัวข้อ Jasper:</b> หัวข้อรายข้อ (1–7) [แนะนำ] หรือ หัวข้อเดียวรวม — เลือกดูได้ด้านบน</li>
+        <li><b>D4 — สิทธิ์:</b> ถ้าต้องล็อกจริงระดับ API ให้ตัด <code class="k">perm_create</code> ของ <code class="k">base.group_user</code> เหลือเฉพาะ <code class="k">group_sale_manager</code></li>
+        <li><b>D5 — ขอบเขตหัวข้อ:</b> แสดงเฉพาะข้อที่ “มีข้อความ” (แม่แบบหรือพิมพ์เอง) · ข้อที่ว่างจะไม่แสดงหัวข้อ</li>
+      </ul>
+
+      <span class="locknote">การอนุมาน: หน้านี้เป็น mockup เพื่อตรวจดีไซน์เท่านั้น ยังไม่มีการแก้โค้ดจริง · แนวทาง: ต่อยอดใน <b>od19_sale_terms</b> (แบบ B) + ปรับ <b>od19_sale_jasper</b> (sale_quotation_form / sale_order_form) ให้แสดงหัวข้อทั้ง 7 ข้อ</span>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ============================ data ============================ */
+const TPL = {
+  price:               {label:'ราคาการขาย / Price Terms',        content:'ราคาข้างต้นเป็นราคาต่อหน่วย ยังไม่รวมภาษีมูลค่าเพิ่ม 7%'},
+  delivery:            {label:'เงื่อนไขการจัดส่ง / Delivery Terms', content:'กำหนดจัดส่งภายใน 15 วัน นับจากวันที่ได้รับใบสั่งซื้อ (PO)'},
+  payment_product:     {label:'เงื่อนไขชำระเงินสินค้า / Payment Terms (Product)', content:'ชำระ 30% เมื่อสั่งซื้อ และส่วนที่เหลือ 70% เมื่อส่งมอบสินค้า'},
+  payment_engineering: {label:'เงื่อนไขชำระเงินวิศวกรรม / Payment Terms (Engineering)', content:'ชำระตามงวดงานที่ส่งมอบและตรวจรับเรียบร้อยแล้ว'},
+  validity:            {label:'ระยะเวลาความถูกต้อง / Validity Terms', content:'ข้อเสนอนี้มีอายุ 30 วัน นับจากวันที่เสนอราคา'},
+  warranty:            {label:'การรับประกัน / Warranty Terms',    content:'รับประกันสินค้า 12 เดือน นับจากวันที่ส่งมอบ'},
+  credit:              {label:'เครดิต / Credit Terms',            content:'เงื่อนไขเครดิต 30 วัน'},
+};
+const ORDER = ['price','delivery','payment_product','payment_engineering','validity','warranty','credit'];
+
+const state = {
+  approach:'B',        // เลือกใช้แบบ B
+  hd:'per',            // รูปแบบหัวข้อ Jasper: per | one
+  selected:{price:'t', delivery:'t', payment_product:'t', payment_engineering:'t', validity:'', warranty:'', credit:''},
+  adhocGlobal:'ส่วนลดพิเศษ 5% เฉพาะโครงการนี้ มีผลถึง 31/01/2027',
+  adhocPer:{price:'', delivery:'ส่วนลดพิเศษ 5% เฉพาะโครงการนี้ มีผลถึง 31/01/2027', payment_product:'', payment_engineering:'', validity:'', warranty:'', credit:''},
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ============================ form ============================ */
+function renderStdRows(){
+  const box=$('std-rows'); box.innerHTML='';
+  ORDER.forEach(k=>{
+    const row=document.createElement('div'); row.className='frow';
+    row.innerHTML='<label>'+esc(TPL[k].label)+'</label>'+
+      '<select class="inp" data-k="'+k+'"><option value="">— ไม่ระบุ —</option>'+
+      '<option value="t"'+(state.selected[k]?' selected':'')+'>'+esc(TPL[k].content.slice(0,46))+'…</option></select>';
+    box.appendChild(row);
+    row.querySelector('select').addEventListener('change',e=>{
+      state.selected[k]=e.target.value;
+      if(state.approach==='B' && state.adhocPer[k]){ state.adhocPer[k]=''; renderPerRows(); }
+      renderAll();
+    });
+  });
+}
+
+function renderPerRows(){
+  const box=$('per-rows'); box.innerHTML='';
+  ORDER.forEach(k=>{
+    const on=!!state.adhocPer[k];
+    const wrap=document.createElement('div'); wrap.style.marginBottom='12px';
+    wrap.innerHTML='<div style="font-size:12.5px;color:var(--muted);margin-bottom:4px">'+esc(TPL[k].label)+'</div>'+
+      '<span class="mini-toggle" data-t="'+k+'">'+(on?'✕ ยกเลิกพิมพ์เอง':'✎ พิมพ์เอง')+'</span>'+
+      '<div class="per-input'+(on?' show':'')+'"><textarea class="inp" data-k="'+k+'" rows="2" placeholder="พิมพ์ข้อความเองสำหรับช่องนี้ (เฉพาะเอกสารนี้)…">'+esc(state.adhocPer[k])+'</textarea></div>';
+    box.appendChild(wrap);
+    wrap.querySelector('.mini-toggle').addEventListener('click',()=>{
+      if(state.adhocPer[k]) state.adhocPer[k]=''; else state.adhocPer[k]=' ';
+      renderPerRows(); renderAll();
+    });
+    const ta=wrap.querySelector('textarea');
+    if(ta) ta.addEventListener('input',e=>{ state.adhocPer[k]=e.target.value; renderAll(); });
+  });
+}
+
+/* ============================ build entries ============================ */
+function slotEntries(){
+  const out=[];
+  ORDER.forEach(k=>{
+    let text='', type='tpl';
+    if(state.approach==='B'){
+      if(state.adhocPer[k] && state.adhocPer[k].trim()){ text=state.adhocPer[k].trim(); type='adhoc'; }
+      else if(state.selected[k]){ text=TPL[k].content; type='tpl'; }
+    }else{
+      if(state.selected[k]){ text=TPL[k].content; type='tpl'; }
+    }
+    if(text) out.push({key:k, label:TPL[k].label, text, type});
+  });
+  if(state.approach==='A' && state.adhocGlobal.trim())
+    out.push({key:'__global', label:'เงื่อนไขเพิ่มเติม (พิมพ์เอง)', text:state.adhocGlobal.trim(), type:'adhoc'});
+  return out;
+}
+
+/* ============================ render all ============================ */
+function renderAll(){
+  const entries = slotEntries();
+
+  // combined preview
+  $('combined').innerHTML = entries.length
+    ? entries.map(e=>'<div class="pblock '+e.type+'"><div class="src">'+(e.type==='tpl'?'● จากแม่แบบ':'● พิมพ์เอง')+'</div>'+esc(e.text)+'</div>').join('')
+    : '<div class="empty">ยังไม่มีข้อความเงื่อนไข — เลือกแม่แบบหรือพิมพ์เอง</div>';
+
+  // jasper
+  const title = '<div class="terms-title">เงื่อนไขการขาย / Terms &amp; Conditions</div>';
+  if(!entries.length){
+    $('jasper-block').innerHTML = title + '<div class="empty">— ไม่มีข้อความเงื่อนไข —</div>';
+  }else if(state.hd==='one'){
+    $('jasper-block').innerHTML = title + entries.map(e=>'<div class="clause '+e.type+'"><div class="ct">'+esc(e.text)+'</div></div>').join('');
+  }else{
+    $('jasper-block').innerHTML = title + entries.map((e,i)=>
+      '<div class="clause '+e.type+'">'+
+        '<div class="ch"><span class="no">'+(i+1)+'.</span> '+esc(e.label)+
+        ' <span class="badge '+(e.type==='adhoc'?'ad':'tpl')+'">'+(e.type==='adhoc'?'พิมพ์เอง':'จากแม่แบบ')+'</span></div>'+
+        '<div class="ct">'+esc(e.text)+'</div>'+
+      '</div>').join('');
+  }
+
+  // db note
+  const perFilled = ORDER.filter(k=>state.adhocPer[k] && state.adhocPer[k].trim()).length;
+  $('db-note').innerHTML = (state.approach==='A')
+    ? 'เพิ่ม <code class="k">od19_custom_terms_text</code> (Text) บน <code class="k">sale.order</code> · ฟิลด์เดียว · ไม่สร้างเรคคอร์ดแม่แบบ'
+    : 'เพิ่มฟิลด์ข้อความ 7 ตัวบน <code class="k">sale.order</code> (ต่อช่อง) · ปัจจุบันพิมพ์เอง '+perFilled+' ช่อง · ไม่สร้างเรคคอร์ดแม่แบบ';
+
+  // toggles visibility
+  $('grp-A').style.display = state.approach==='A' ? '' : 'none';
+  $('grp-B').style.display = state.approach==='B' ? '' : 'none';
+  $('appr-hint').textContent = state.approach==='A'
+    ? 'แบบ A: ช่องพิมพ์เองช่องเดียว ต่อท้ายเงื่อนไขจากแม่แบบ'
+    : 'แบบ B: แต่ละช่องเลือกมีปุ่ม “พิมพ์เอง” แยก — แทนแม่แบบเฉพาะช่องนั้น';
+  $('hd-hint').textContent = state.hd==='per'
+    ? 'แสดงหัวข้อของแต่ละข้อ (1–7) ก่อนข้อความ (เฉพาะข้อที่มีข้อความ)'
+    : 'แสดงหัวข้อรวม “เงื่อนไขการขาย / Terms & Conditions” ครั้งเดียว แล้วตามด้วยข้อความ';
+}
+
+/* ============================ events ============================ */
+document.querySelectorAll('#appr button').forEach(b=>b.addEventListener('click',()=>{
+  state.approach=b.dataset.a;
+  document.querySelectorAll('#appr button').forEach(x=>x.classList.toggle('on',x===b));
+  renderAll();
+}));
+document.querySelectorAll('#hdstyle button').forEach(b=>b.addEventListener('click',()=>{
+  state.hd=b.dataset.h;
+  document.querySelectorAll('#hdstyle button').forEach(x=>x.classList.toggle('on',x===b));
+  renderAll();
+}));
+$('adhoc-global').value = state.adhocGlobal;
+$('adhoc-global').addEventListener('input',e=>{ state.adhocGlobal=e.target.value; renderAll(); });
+
+/* ============================ init ============================ */
+renderStdRows();
+renderPerRows();
+renderAll();
+</script>
+</body>
+</html>

@@ -63,7 +63,12 @@ foreach ($pf in $partFiles) {
 }
 
 $masterToc = '<ol class="lvl1">' + $tocItems + '</ol>'
-$buildDate = (Get-Date).ToString('yyyy-MM-dd')
+$now       = Get-Date
+$buildDate = $now.ToString('yyyy-MM-dd')
+# Thai (Buddhist-era) date, e.g. "7 ธ.ค. 2569" - month name taken from th-TH culture (script stays ASCII-only)
+$thCulture    = [System.Globalization.CultureInfo]::GetCultureInfo('th-TH')
+$buildDateTh  = ('{0} {1} {2}' -f $now.Day, $now.ToString('MMM', $thCulture), ($now.Year + 543))
+$guideVersion = 'v1.2'
 
 $out = $head
 $out = $out.Replace('{{MASTER_TOC}}', $masterToc)
@@ -71,6 +76,8 @@ $out = $out.Replace('{{PART_COUNT}}', [string]$partCount)
 $out = $out.Replace('{{MOD_COUNT}}',  [string]$modCount)
 $out = $out + $partsHtml + "`n" + $foot
 $out = $out.Replace('{{BUILD_DATE}}', $buildDate)
+$out = $out.Replace('{{BUILD_DATE_TH}}', $buildDateTh)
+$out = $out.Replace('{{GUIDE_VERSION}}', $guideVersion)
 
 # write UTF-8 (with BOM so browsers/Windows editors detect Thai correctly)
 $utf8Bom = New-Object System.Text.UTF8Encoding($true)
@@ -80,8 +87,8 @@ Write-Host ("Built: {0}" -f $outFile)
 
 # also refresh the copy served inside the Odoo module (od19_user_guide_manual)
 $repoRoot   = Split-Path -Parent (Split-Path -Parent $here)
-$moduleSrc  = Join-Path $repoRoot 'custom_addons\od19_user_guide_manual'
-$moduleCopy = Join-Path $moduleSrc 'static\src\guide\index.html'
+$moduleSrc  = Join-Path $repoRoot (Join-Path 'custom_addons' 'od19_user_guide_manual')
+$moduleCopy = Join-Path $moduleSrc (Join-Path 'static' (Join-Path 'src' (Join-Path 'guide' 'index.html')))
 if (Test-Path (Split-Path -Parent $moduleCopy)) {
     [System.IO.File]::WriteAllText($moduleCopy, $out, $utf8Bom)
     Write-Host ("Copied: {0}" -f $moduleCopy)
@@ -90,7 +97,14 @@ if (Test-Path (Split-Path -Parent $moduleCopy)) {
 }
 
 # deploy the module to the release worktree used by the live instance (AGENTS.md section 12)
-$releaseAddons = 'C:\odoo-dev\od19_release\custom_addons'
+# ตรวจ OS เอง: Windows ใช้ C:\odoo-dev\od19_release · Ubuntu/Linux ใช้ /opt/od19_release (override ผ่าน OD19_RELEASE_ADDONS)
+$releaseAddons = if ($env:OD19_RELEASE_ADDONS) {
+    $env:OD19_RELEASE_ADDONS
+} elseif ($IsWindows -or ($env:OS -eq 'Windows_NT') -or (-not $IsLinux -and -not $IsMacOS -and [System.Environment]::OSVersion.Platform -eq [System.PlatformID]::Win32NT)) {
+    'C:\odoo-dev\od19_release\custom_addons'
+} else {
+    '/opt/od19_release/custom_addons'
+}
 if ((Test-Path $releaseAddons) -and (Test-Path $moduleSrc)) {
     Copy-Item -Path $moduleSrc -Destination $releaseAddons -Recurse -Force
     Write-Host ("Deployed: {0}" -f (Join-Path $releaseAddons 'od19_user_guide_manual'))

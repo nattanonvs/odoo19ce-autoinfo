@@ -18,19 +18,19 @@ registry.category("web_tour.tours").add("od19_analytic_require_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "account.menu_finance",
-            markup(_t("มาเรียนรู้การ <b>บังคับกรอกบัญชีวิเคราะห์ (Analytic Account)</b> กัน"))
+            markup(_t("Let's learn about <b>requiring an Analytic Account</b>."))
         ),
 
         // --- Journal Entries ---
         {
             trigger: navSection("Accounting Entries"),
-            content: markup(_t("เปิดเมนู <b>Accounting Entries / รายการบัญชี</b>")),
+            content: markup(_t("Open the <b>Accounting Entries</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: navItem("Journal Entries"),
-            content: markup(_t("เปิด <b>Journal Entries / รายการบัญชี</b>")),
+            content: markup(_t("Open <b>Journal Entries</b>.")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -38,24 +38,25 @@ registry.category("web_tour.tours").add("od19_analytic_require_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "รายการบัญชีทั้งหมดอยู่ที่นี่ — เมื่อกดยืนยัน (<b>Post</b>) ระบบจะตรวจว่าบัญชี " +
-                "ที่กำหนดไว้ในข้อกำหนดบริษัทมี <b>บัญชีวิเคราะห์</b> ครบหรือไม่ ถ้าขาดจะไม่ให้ผ่าน"
+                "All journal entries are listed here — when you click <b>Post</b>, the " +
+                "system checks that every configured account has its <b>Analytic Account</b>; " +
+                "if any is missing, posting is blocked."
             )),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_list_button_add",
-            content: markup(_t("กด <b>New</b> เพื่อดูคำเตือนบนเอกสาร")),
+            content: markup(_t("Click <b>New</b> to see the warning on the document.")),
             tooltipPosition: "bottom",
             run: "click",
         },
         {
             trigger: ".o_form_view",
             content: markup(_t(
-                "เมื่อสมุดรายวันไม่ถูกตั้งให้บังคับบัญชีวิเคราะห์ ระบบจะแสดงแถบเตือน " +
-                "“Note: Analytic account may be required for some accounts in this entry.” " +
-                "เพื่อย้ำให้ผู้ทำบัญชีตรวจสอบก่อนกด Post"
+                "When the journal is not configured to require an analytic account, a warning " +
+                "banner shows “Note: Analytic account may be required for some accounts in this " +
+                "entry.” to remind the accountant to check before clicking Post."
             )),
             tooltipPosition: "bottom",
             run: "click",
@@ -64,18 +65,20 @@ registry.category("web_tour.tours").add("od19_analytic_require_tour", {
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "ตั้งค่าได้ที่ <b>Settings ▸ Users &amp; Companies ▸ Companies</b> แท็บ " +
-                "<b>Accounting</b> กลุ่ม <b>Analytic Requirement</b> โดยเลือก " +
-                "<b>บัญชีที่ต้องใช้บัญชีวิเคราะห์</b> (od19_analytic_required_account_ids) " +
-                "และ <b>สมุดรายวันที่บังคับ</b> (od19_analytic_require_journal_ids)"
+                "Configure it under <b>Settings ▸ Users &amp; Companies ▸ Companies</b>, " +
+                "on the <b>Accounting</b> tab, in the <b>Analytic Requirement</b> group — " +
+                "select the <b>accounts that require an analytic account</b> " +
+                "(od19_analytic_required_account_ids) and the <b>journals that enforce it</b> " +
+                "(od19_analytic_require_journal_ids)."
             )),
             run: "click",
         },
         {
             trigger: ".o_list_renderer",
             content: markup(_t(
-                "Analytic Requirement tour complete! กำหนดบัญชี/สมุดรายวันที่ต้องมีบัญชีวิเคราะห์ " +
-                "แล้วระบบจะบล็อกการ Post ที่ตกหล่นให้เอง"
+                "Analytic Requirement tour complete! Configure the accounts and journals " +
+                "that require an analytic account, and the system blocks any missed posting " +
+                "automatically."
             )),
             run: "click",
         },

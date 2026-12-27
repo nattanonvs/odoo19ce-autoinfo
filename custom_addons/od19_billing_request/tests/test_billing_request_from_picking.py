@@ -99,11 +99,11 @@ class TestBillingRequestFromPicking(TransactionCase):
         self.assertEqual(request.line_ids.stock_move_id, picking.move_ids)
         self.assertAlmostEqual(request.line_ids.quantity, 2.0)
         # The request number mirrors the transfer reference
-        # (WH/BPT/OUT/00007 -> BRI/AR/WBO/00007): the direction, the first
-        # letter of every picking segment, then the picking's own number.
+        # (WH/BPT/OUT/00007 -> BRI/BPT/AR/00007): the department code, the
+        # direction, then the transfer's own number.
         self.assertEqual(
             request.name,
-            "BRI/AR/WBO/%s" % picking.name.rsplit("/", 1)[-1],
+            "BRI/BPT/AR/%s" % picking.name.rsplit("/", 1)[-1],
         )
 
     def test_incoming_picking_creates_ap_request(self):
@@ -115,10 +115,10 @@ class TestBillingRequestFromPicking(TransactionCase):
         self.assertEqual(request.partner_id, self.partner)
         self.assertEqual(len(request.line_ids), 1)
         self.assertAlmostEqual(request.line_ids.quantity, 5.0)
-        # Incoming receipt WH/BPT/IN/00008 -> BRI/AP/WBI/00008.
+        # Incoming receipt WH/BPT/IN/00008 -> BRI/BPT/AP/00008.
         self.assertEqual(
             request.name,
-            "BRI/AP/WBI/%s" % picking.name.rsplit("/", 1)[-1],
+            "BRI/BPT/AP/%s" % picking.name.rsplit("/", 1)[-1],
         )
 
     def test_non_transfer_picking_is_rejected(self):
@@ -150,7 +150,7 @@ class TestBillingRequestFromPicking(TransactionCase):
 
         # Both requests mirror the same transfer, so the base number matches;
         # the second one must still be distinguishable.
-        self.assertTrue(first.name.startswith("BRI/AR/WBO/"))
+        self.assertTrue(first.name.startswith("BRI/BPT/AR/"))
         self.assertEqual(second.name, "%s-2" % first.name)
 
     def test_picking_form_button_view_exists(self):

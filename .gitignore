@@ -155,3 +155,9 @@ upgrade_error.txt
 # Local scratch analysis dumps (regenerable - COA code listings)
 # ============================================================
 _od*.txt
+
+# Generated hist report export (Thai accounting backlog) - local QA output only
+/odoo19_hist_รายการค้างบัญชี/
+
+# Local one-off helper script (machine specific)
+/ollama-setup.ps1

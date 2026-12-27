@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sale order header (แนวทาง B "หัวมินิมอล"):
+         - the two header groups carry titles: Customer / Quotation
+         - the invoice & delivery addresses move out of the group into one
+           compact line that expands on click (native <details>/<summary>,
+           no JS needed)
+         - the full legal customer name is shown under the document number -->
+    <record id="view_order_form_od19_header" model="ir.ui.view">
+        <field name="name">sale.order.form.od19.header</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='partner_details']" position="attributes">
+                <attribute name="string">Customer</attribute>
+            </xpath>
+            <xpath expr="//group[@name='order_details']" position="attributes">
+                <attribute name="string">Quotation</attribute>
+            </xpath>
+
+            <!-- Take the two address fields out of the Customer group; they are
+                 re-added below as a single collapsible line so the header keeps
+                 only the everyday fields. -->
+            <xpath expr="//group[@name='partner_details']/field[@name='partner_invoice_id']" position="replace"/>
+            <xpath expr="//group[@name='partner_details']/field[@name='partner_shipping_id']" position="replace"/>
+
+            <xpath expr="//group[@name='sale_header']" position="after">
+                <details class="o_od19_addr_collapse">
+                    <summary>
+                        <i class="fa fa-home me-1"/>
+                        <field name="od19_address_collapse_label" readonly="1" nolabel="1"/>
+                    </summary>
+                    <group name="od19_address_details">
+                        <field name="partner_invoice_id"
+                               groups="account.group_delivery_invoice_address"
+                               options="{'no_quick_create': True}"
+                               context="{'default_type': 'invoice', 'show_address': False, 'show_vat': False, 'default_parent_id': partner_id}"
+                               readonly="state == 'cancel' or locked"/>
+                        <field name="partner_shipping_id"
+                               groups="account.group_delivery_invoice_address"
+                               options="{'no_quick_create': True}"
+                               context="{'default_type': 'delivery', 'show_address': False, 'show_vat': False, 'default_parent_id': partner_id}"
+                               readonly="state == 'cancel' or locked"/>
+                    </group>
+                </details>
+            </xpath>
+
+            <xpath expr="//div[@class='oe_title']/h1" position="after">
+                <field name="od19_customer_legal_name"
+                       readonly="1"
+                       class="o_od19_customer_legal_name"
+                       invisible="not od19_customer_legal_name"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

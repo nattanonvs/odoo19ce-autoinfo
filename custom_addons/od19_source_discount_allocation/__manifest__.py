@@ -1,0 +1,25 @@
+{
+    "name": "OD19 Source Discount Allocation",
+    "version": "19.0.1.0.0",
+    "author": "OD19",
+    "category": "Accounting",
+    "summary": "กองกลางส่วนลดเอกสารต้นทาง — ปันส่วนส่วนลดเหมาเมื่อเปิดบิลไม่ครบ/หลายบิล",
+    "license": "LGPL-3",
+    "depends": [
+        "account",
+        "purchase",
+        "stock",
+        "sale_management",
+        "od19_document_pull",
+    ],
+    "data": [
+        "security/ir.model.access.csv",
+        "wizards/od19_source_discount_wizard_views.xml",
+        "views/purchase_order_views.xml",
+        "views/sale_order_views.xml",
+        "views/stock_picking_views.xml",
+        "views/account_move_views.xml",
+    ],
+    "installable": True,
+    "application": False,
+}

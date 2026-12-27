@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_od19_source_discount_allocation_invoice,od19.source.discount.allocation invoice,model_od19_source_discount_allocation,account.group_account_invoice,1,1,1,1
+access_od19_source_discount_allocation_manager,od19.source.discount.allocation manager,model_od19_source_discount_allocation,account.group_account_manager,1,1,1,1
+access_od19_source_discount_wizard_invoice,od19.source.discount.wizard invoice,model_od19_source_discount_wizard,account.group_account_invoice,1,1,1,1
+access_od19_source_discount_wizard_line_invoice,od19.source.discount.wizard.line invoice,model_od19_source_discount_wizard_line,account.group_account_invoice,1,1,1,1

@@ -9,10 +9,10 @@ class Od19IsoDarChangeLine(models.Model):
     _description = "ISO DAR Change Line"
 
     dar_id = fields.Many2one(
-        "od19.iso.dar", string="ใบคำขอ DAR", required=True, ondelete="cascade"
+        "od19.iso.dar", string="DAR Request", required=True, ondelete="cascade"
     )
-    field_changed = fields.Char(string="หัวข้อ/ประเด็นที่เปลี่ยน")
-    before_value = fields.Char(string="ค่าเดิม")
-    after_value = fields.Char(string="ค่าใหม่")
-    impact = fields.Text(string="ผลกระทบ")
-    note = fields.Char(string="หมายเหตุ")
+    field_changed = fields.Char(string="Subject/Topic Changed")
+    before_value = fields.Char(string="Old Value")
+    after_value = fields.Char(string="New Value")
+    impact = fields.Text(string="Impact")
+    note = fields.Char(string="Note")
