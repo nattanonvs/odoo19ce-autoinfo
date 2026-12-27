@@ -16,107 +16,120 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_stock_fifo
+#. odoo-python
 #: code:addons/od19_stock_fifo/models/stock_fifo.py:0
 msgid "Monthly FIFO Stock Valuation Report"
 msgstr "รายงานมูลค่าสินค้า FIFO ประจำเดือน"
 
 #. module: od19_stock_fifo
+#. odoo-python
 #: code:addons/od19_stock_fifo/models/stock_fifo.py:0
 msgid "As of: %s"
 msgstr "ณ วันที่: %s"
 
 #. module: od19_stock_fifo
+#. odoo-python
 #: code:addons/od19_stock_fifo/models/stock_fifo.py:0
 msgid "Product Code"
 msgstr "รหัสสินค้า"
 
 #. module: od19_stock_fifo
+#. odoo-python
 #: code:addons/od19_stock_fifo/models/stock_fifo.py:0
 msgid "Product Name"
 msgstr "ชื่อสินค้า"
 
 #. module: od19_stock_fifo
+#. odoo-python
 #: code:addons/od19_stock_fifo/models/stock_fifo.py:0
 msgid "Quantity"
 msgstr "จำนวน"
 
 #. module: od19_stock_fifo
+#. odoo-python
 #: code:addons/od19_stock_fifo/models/stock_fifo.py:0
 msgid "Unit Cost"
 msgstr "ต้นทุนต่อหน่วย"
 
 #. module: od19_stock_fifo
+#. odoo-python
 #: code:addons/od19_stock_fifo/models/stock_fifo.py:0
 msgid "Total Value"
 msgstr "มูลค่ารวม"
 
 #. module: od19_stock_fifo
+#. odoo-python
 #: code:addons/od19_stock_fifo/models/stock_fifo.py:0
 msgid "Company"
 msgstr "บริษัท"
 
 #. module: od19_stock_fifo
+#. odoo-python
 #: code:addons/od19_stock_fifo/models/stock_fifo.py:0
 msgid "Total"
 msgstr "รวมทั้งหมด"
 
 #. module: od19_stock_fifo
-#: code:addons/od19_stock_fifo/wizards/stock_bf_revaluation_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_stock_fifo.view_od19_stock_bf_revaluation_form
 msgid "Apply Revaluation"
 msgstr "ยืนยันการปรับมูลค่า"
 
 #. module: od19_stock_fifo
-#: code:addons/od19_stock_fifo/views/stock_fifo_views.xml:0
+#: model:ir.ui.menu,name:od19_stock_fifo.menu_od19_stock_bf_revaluation
 msgid "BF Revaluation"
 msgstr "ปรับมูลค่ายกมา"
 
 #. module: od19_stock_fifo
-#: code:addons/od19_stock_fifo/wizards/stock_bf_revaluation_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_stock_fifo.view_od19_stock_bf_revaluation_form
 msgid "BF Stock Revaluation"
 msgstr "ปรับมูลค่าสินค้ายกมา"
 
 #. module: od19_stock_fifo
-#: code:addons/od19_stock_fifo/wizards/stock_bf_revaluation_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_stock_fifo.view_od19_stock_bf_revaluation_form
+#: model_terms:ir.ui.view,arch_db:od19_stock_fifo.view_od19_stock_fifo_asof_form
 msgid "Cancel"
 msgstr "ยกเลิก"
 
 #. module: od19_stock_fifo
-#: code:addons/od19_stock_fifo/wizards/stock_fifo_asof_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_stock_fifo.view_od19_stock_fifo_asof_form
 msgid "Compute FIFO Valuation"
 msgstr "คำนวณมูลค่า FIFO"
 
 #. module: od19_stock_fifo
-#: code:addons/od19_stock_fifo/views/stock_fifo_views.xml:0
+#: model:ir.ui.menu,name:od19_stock_fifo.menu_od19_stock_fifo_asof
 msgid "FIFO As-Of"
 msgstr "ประเมิน FIFO ณ วันที่"
 
 #. module: od19_stock_fifo
-#: code:addons/od19_stock_fifo/views/stock_fifo_views.xml:0
+#: model:ir.model,name:od19_stock_fifo.model_od19_stock_fifo
+#: model_terms:ir.ui.view,arch_db:od19_stock_fifo.view_od19_stock_fifo_form
+#: model_terms:ir.ui.view,arch_db:od19_stock_fifo.view_od19_stock_fifo_search
+#: model_terms:ir.ui.view,arch_db:od19_stock_fifo.view_od19_stock_fifo_tree
 msgid "FIFO Stock Valuation"
 msgstr "มูลค่าสินค้า FIFO"
 
 #. module: od19_stock_fifo
-#: code:addons/od19_stock_fifo/views/stock_fifo_views.xml:0
+#: model:ir.ui.menu,name:od19_stock_fifo.menu_od19_stock_fifo_root
 msgid "FIFO Valuation"
 msgstr "มูลค่า FIFO"
 
 #. module: od19_stock_fifo
-#: code:addons/od19_stock_fifo/wizards/stock_fifo_asof_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_stock_fifo.view_od19_stock_fifo_asof_form
 msgid "FIFO Valuation As-Of"
 msgstr "ประเมินมูลค่า FIFO ณ วันที่"
 
 #. module: od19_stock_fifo
-#: code:addons/od19_stock_fifo/views/stock_fifo_views.xml:0
+#: model:ir.ui.menu,name:od19_stock_fifo.menu_od19_stock_fifo_records
 msgid "FIFO Valuation Records"
 msgstr "บันทึกมูลค่า FIFO"
 
 #. module: od19_stock_fifo
-#: code:addons/od19_stock_fifo/views/stock_fifo_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_stock_fifo.view_od19_stock_fifo_asof_line_form
 msgid "FIFO Valuation Result"
 msgstr "ผลการประเมินมูลค่า FIFO"
 
 #. module: od19_stock_fifo
-#: code:addons/od19_stock_fifo/views/stock_fifo_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_stock_fifo.view_od19_stock_fifo_asof_line_tree
 msgid "FIFO Valuation Results"
 msgstr "ผลการประเมินมูลค่า FIFO"
 

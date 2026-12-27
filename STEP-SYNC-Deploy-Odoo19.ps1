@@ -19,6 +19,11 @@
 
     ใช้ -DryRun เพื่อดูความต่างโดยไม่คัดลอกจริง
 
+    ข้ามแพลตฟอร์ม: สคริปต์ตรวจ OS เองแล้วเลือกคำสั่งที่เข้ากันได้
+    (Windows: robocopy /MIR · Ubuntu/Linux: rsync -a --delete)
+
+    ค่าเริ่มต้น C = โฟลเดอร์พี่น้องของ repo (od19_release/custom_addons) — override ได้ด้วย -TargetRoot
+
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\STEP-SYNC-Deploy-Odoo19.ps1
 
@@ -30,15 +35,23 @@
 #>
 param(
     [string[]]$Modules = @('od19_sc_core'),
-    [string]$TargetRoot = 'C:\odoo-dev\od19_release\custom_addons',
+    [string]$TargetRoot = '',
     [switch]$DryRun,
     [switch]$NoPause
 )
 
 $ErrorActionPreference = 'Stop'
 
-$Root       = $PSScriptRoot
+$Root = $PSScriptRoot
+
+# โหลดคลังฟังก์ชันข้ามแพลตฟอร์ม (Windows + Ubuntu/Linux)
+. (Join-Path $Root "od19-platform.ps1")
+
 $SourceRoot = Join-Path $Root 'custom_addons'          # B : canonical
+# C (production deploy tree): ค่าเริ่มต้น = โฟลเดอร์พี่น้อง 'od19_release/custom_addons' ของ repo
+if (-not $TargetRoot) {
+    $TargetRoot = Join-Path (Join-Path (Split-Path $Root -Parent) 'od19_release') 'custom_addons'
+}
 $LogDir     = Join-Path $Root 'logs'
 $LogPath    = Join-Path $LogDir 'deploy_sync_odoo19.log'
 
@@ -74,11 +87,11 @@ function Get-TreeList([string]$Path) {
     if (-not (Test-Path -LiteralPath $Path)) { return $map }
     $files = Get-ChildItem -LiteralPath $Path -Recurse -File -Force |
         Where-Object {
-            $_.FullName -notmatch '\\__pycache__\\' -and
+            $_.FullName -notmatch '[\\/]__pycache__[\\/]' -and
             $_.Extension -notin @('.pyc', '.pyo')
         } | Sort-Object { $_.FullName }
     foreach ($f in $files) {
-        $rel = $f.FullName.Substring($Path.Length).TrimStart('\')
+        $rel = $f.FullName.Substring($Path.Length).TrimStart('\', '/')
         $map[$rel] = Get-NormalizedHash $f.FullName
     }
     return $map
@@ -146,13 +159,12 @@ foreach ($m in $Modules) {
 
     if ($DryRun) { continue }
 
-    # ---- mirror copy B -> C ----
-    robocopy $src $dst /MIR /XD __pycache__ .git /XF *.pyc *.pyo /NP /R:1 /W:1 /NFL /NDL /NJH /NJS | Out-Null
-    $rc = $LASTEXITCODE
-    if ($rc -ge 8) {
-        Write-Log "  [ผิดพลาด] robocopy exit=$rc" 'Red'; $fail++; continue
+    # ---- mirror copy B -> C (Windows: robocopy · Linux: rsync) ----
+    $rc = Sync-Od19Directory -Source $src -Destination $dst
+    if ($rc -ne 0) {
+        Write-Log "  [ผิดพลาด] mirror sync exit=$rc" 'Red'; $fail++; continue
     }
-    Write-Log "  robocopy สำเร็จ (exit=$rc)"
+    Write-Log "  mirror sync สำเร็จ"
 
     # ---- ตรวจ fingerprint หลังซิงก์ ----
     $dstMap  = Get-TreeList $dst

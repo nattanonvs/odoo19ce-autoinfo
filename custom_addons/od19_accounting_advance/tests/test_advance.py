@@ -156,7 +156,7 @@ class TestAdvance(TransactionCase):
         self.assertTrue(advance.move_id)
 
     def test_advance_requires_positive_amount(self):
-        with self.assertRaises(ValidationError):
+        with self.assertRaises(ValidationError) as error:
             self.env["account.advance"].create(
                 {
                     "advance_type": "customer",
@@ -166,6 +166,9 @@ class TestAdvance(TransactionCase):
                     "advance_account_id": self.customer_advance_account.id,
                 }
             )
+        message = str(error.exception)
+        self.assertIn("Cannot save this advance", message)
+        self.assertIn("Go to", message)
 
     def test_cancel_advance(self):
         advance = self.env["account.advance"].create(
@@ -192,8 +195,35 @@ class TestAdvance(TransactionCase):
                 "advance_account_id": self.customer_advance_account.id,
             }
         )
-        with self.assertRaises(ValidationError):
+        with self.assertRaises(UserError) as error:
             advance.action_cancel()
+        message = str(error.exception)
+        self.assertIn("Cannot cancel this advance", message)
+        self.assertIn("Go to", message)
+
+    def test_cannot_reconcile_draft(self):
+        advance = self.env["account.advance"].create(
+            {
+                "advance_type": "customer",
+                "partner_id": self.customer.id,
+                "amount": 50000.0,
+                "date": "2024-01-15",
+                "advance_account_id": self.customer_advance_account.id,
+            }
+        )
+        with self.assertRaises(UserError) as error:
+            advance.action_reconcile()
+        message = str(error.exception)
+        self.assertIn("Cannot reconcile this advance", message)
+        self.assertIn("Go to", message)
+
+    def test_cannot_reset_draft_when_not_cancelled(self):
+        advance = self._create_posted_customer_advance()
+        with self.assertRaises(UserError) as error:
+            advance.action_draft()
+        message = str(error.exception)
+        self.assertIn("Cannot reset this advance to draft", message)
+        self.assertIn("Go to", message)
 
     def _create_posted_customer_advance(self):
         advance = self.env["account.advance"].create(

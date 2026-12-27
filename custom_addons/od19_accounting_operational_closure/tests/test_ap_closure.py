@@ -174,13 +174,19 @@ class TestAccountingAPClosure(TransactionCase):
 
     def test_service_acceptance_requires_committed_po(self):
         order = self._create_po(self.service, confirm=False)
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as error:
             order.order_line.action_od19_accept_service()
+        message = str(error.exception)
+        self.assertIn("Cannot accept the service", message)
+        self.assertIn("confirm", message)
 
     def test_direct_write_of_service_accepted_is_rejected(self):
         order = self._create_po(self.service)
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as error:
             order.order_line.write({"od19_service_accepted": True})
+        message = str(error.exception)
+        self.assertIn("Accept Service", message)
+        self.assertIn("Go to", message)
 
     def test_material_change_requires_fresh_service_acceptance(self):
         order = self._create_po(self.service)

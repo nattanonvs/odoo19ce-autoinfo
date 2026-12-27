@@ -228,6 +228,17 @@ DEFAULT_HINT = ("hint", "ระบุข้อมูล")
 | **Notification / Dialog** | สุภาพ, ไม่ bilingual | `Sent for accounting review.` | `ส่งแล้ว / Sent` |
 | **Report terminology** | ตาม Dictionary §4.2 | `Payment Voucher` | `Payment / ใบสำคัญ` |
 
+**การผูก Validation message เข้ากับมาตรฐานกลาง** (ดู [`od19_validation_feedback_standard_20261202.md`](./od19_validation_feedback_standard_20261202.md) §8):
+
+ข้อความ Validation / Warning / Error (L3–L5) ต้อง
+
+1. เป็น **EN msgid** ผ่าน `_()` เสมอ แล้วแปลใน `i18n/th.po` (ห้าม hardcode · ห้าม bilingual inline)
+2. ตอบครบ **What is wrong? · Where? · What should I do?** (Actionable Message Rule §8.2) และลงท้ายด้วย "แล้วลองอีกครั้ง"
+3. ห้ามใช้ข้อความ generic: `"ข้อมูลไม่ครบ"` · `"Invalid Data"` · `"Validation Error"` · `"Please select a journal."`
+4. ใช้ Helper กลาง `od19.validation.mixin` (`_od19_require()` / `_od19_warn()`) เพื่อให้ข้อความและ section map สม่ำเสมอทั้งระบบ
+
+> เทมเพลต EN (msgid): `Cannot {action} because {problem}. Go to {Section} › {Field}, then {fix} and try again.`
+
 ---
 
 ## 8. Translation Dictionary Structure

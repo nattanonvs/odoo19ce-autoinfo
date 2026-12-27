@@ -16,46 +16,56 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_delivery_label
+#. odoo-python
 #: code:addons/od19_delivery_label/models/stock_picking.py:0
 msgid "Claimed Goods"
 msgstr "สินค้าเคลม"
 #. module: od19_delivery_label
+#. odoo-python
 #: code:addons/od19_delivery_label/models/stock_picking.py:0
 msgid "Contact"
 msgstr "ผู้ติดต่อ"
 #. module: od19_delivery_label
+#. odoo-python
 #: code:addons/od19_delivery_label/models/stock_picking.py:0
 msgid "Contact Number"
 msgstr "เบอร์ติดต่อ"
 #. module: od19_delivery_label
+#. odoo-python
 #: code:addons/od19_delivery_label/models/stock_picking.py:0
 msgid "Damaged Goods"
 msgstr "สินค้าชำรุด"
 #. module: od19_delivery_label
+#. odoo-python
 #: code:addons/od19_delivery_label/models/stock_picking.py:0
 msgid "Deliver Goods"
 msgstr "ส่งมอบสินค้า"
 #. module: od19_delivery_label
-#: code:addons/od19_delivery_label/views/stock_picking_views.xml:0
+#: model:ir.model.fields,field_description:od19_delivery_label.field_stock_picking__od19_contact_name
+#: model_terms:ir.ui.view,arch_db:od19_delivery_label.view_picking_form_od19_delivery_label
 msgid "Delivery Contact"
 msgstr "ผู้ติดต่อสำหรับจัดส่ง"
 #. module: od19_delivery_label
+#. odoo-python
 #: code:addons/od19_delivery_label/models/stock_picking.py:0
 msgid "Goods Under Warranty"
 msgstr "สินค้าอยู่ในประกัน"
 #. module: od19_delivery_label
+#. odoo-python
 #: code:addons/od19_delivery_label/models/stock_picking.py:0
 msgid "Key Document"
 msgstr "เอกสารสำคัญ"
 #. module: od19_delivery_label
-#: code:addons/od19_delivery_label/views/stock_picking_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_delivery_label.view_picking_form_od19_delivery_label
 msgid "Product Label"
 msgstr "ใบปะหน้าสินค้า"
 #. module: od19_delivery_label
+#. odoo-python
 #: code:addons/od19_delivery_label/models/stock_picking.py:0
 msgid "Returned Goods"
 msgstr "สินค้าส่งคืน"
 #. module: od19_delivery_label
+#. odoo-python
 #: code:addons/od19_delivery_label/models/stock_picking.py:0
 msgid "Submission Reason"
 msgstr "เหตุผลการส่ง"

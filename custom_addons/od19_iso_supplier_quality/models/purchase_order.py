@@ -31,10 +31,10 @@ class PurchaseOrder(models.Model):
             ].selection
             label = dict(selection).get(status, status)
             return _(
-                "Cannot create/edit purchase order for vendor '%(name)s' "
-                "because the vendor status is '%(status)s'. "
-                "To continue, please ask a manager to confirm the override "
-                "and provide a reason."
+                "Cannot create or edit this purchase order because vendor "
+                "'%(name)s' has supplier status '%(status)s'. Go to Purchase "
+                "Order \u203a Override Reason, then confirm the override and "
+                "provide a reason to continue."
             ) % {"name": partner.display_name, "status": label}
         return False
 
@@ -72,11 +72,14 @@ class PurchaseOrder(models.Model):
         message = msg
         if not can_override:
             message += _(
-                "\n(The current user is not allowed to override; "
-                "must be Purchase Manager or System Administrator)"
+                " Only a Purchase Manager or System Administrator can override "
+                "this block, then try again."
             )
         elif not override or not reason:
-            message += _("\n(Please confirm the override and provide a reason)")
+            message += _(
+                " Tick 'Confirm override for purchasing from a blocked vendor' "
+                "and fill in the Override Reason, then try again."
+            )
         raise UserError(message)
 
     @api.model_create_multi

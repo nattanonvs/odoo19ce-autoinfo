@@ -79,9 +79,16 @@ $sep = '=' * 64
 $script:Version = '1.1.0'
 $script:AgentId = 'trae-od19_monitor'
 
+# โหลดคลังฟังก์ชันข้ามแพลตฟอร์ม (Windows + Ubuntu/Linux) — ตรวจ OS เองแล้วเลือกคำสั่งที่เข้ากันได้
+. (Join-Path $PSScriptRoot 'od19-platform.ps1')
+$Platform = Get-Od19Platform
+$PgService = if ($Platform -eq 'Windows') { 'postgresql-x64-16' } else { 'postgresql' }
+# ชื่อเครื่อง: Windows ใช้ $env:COMPUTERNAME · Ubuntu/Linux ใช้ hostname
+$ComputerHost = if ($env:COMPUTERNAME) { $env:COMPUTERNAME } else { (& hostname 2>$null) }
+
 $now      = Get-Date
 $stamp    = $now.ToString('yyyy-MM-dd HH:mm:ss')
-$stateDir = Join-Path $Root 'logs\health'
+$stateDir = Join-Path (Join-Path $Root 'logs') 'health'
 if (-not (Test-Path -LiteralPath $stateDir)) {
     New-Item -ItemType Directory -Path $stateDir -Force | Out-Null
 }
@@ -223,11 +230,11 @@ foreach ($p in @(
 
 if (-not $Quiet) { Write-Host "`n[2] Services" -ForegroundColor Yellow }
 
-$pgSvc = Get-Service -Name 'postgresql-x64-16' -ErrorAction SilentlyContinue
-if ($pgSvc) {
-    Add-Finding -Id 'svc:postgresql' -Level $(if ($pgSvc.Status -eq 'Running') { 'OK' } else { 'CRIT' }) -Detail ("postgresql-x64-16 = {0}" -f $pgSvc.Status)
+$pgStatus = Get-Od19PostgresStatus -Service $PgService
+if ($pgStatus -eq 'Unknown') {
+    Add-Finding -Id 'svc:postgresql' -Level 'WARN' -Detail ("service {0} not found" -f $PgService)
 } else {
-    Add-Finding -Id 'svc:postgresql' -Level 'WARN' -Detail 'service postgresql-x64-16 not found'
+    Add-Finding -Id 'svc:postgresql' -Level $(if ($pgStatus -eq 'Running') { 'OK' } else { 'CRIT' }) -Detail ("{0} = {1}" -f $PgService, $pgStatus)
 }
 
 $nginxProc = @(Get-Process -Name 'nginx' -ErrorAction SilentlyContinue)
@@ -241,27 +248,32 @@ if ($nginxProc.Count -gt 0) {
 
 if (-not $Quiet) { Write-Host "`n[3] Scheduled Tasks" -ForegroundColor Yellow }
 
-$taskSpecs = @(
-    @{ Name = 'Odoo19 Auto Start';        MaxAgeMinutes = ($ServiceStaleDays * 24 * 60) },
-    @{ Name = 'Odoo19 Monthly Backup';    MaxAgeMinutes = (35 * 24 * 60) },
-    @{ Name = 'Cloudflare DDNS - Odoo19'; MaxAgeMinutes = 60 }
-)
-foreach ($spec in $taskSpecs) {
-    $t = Get-ScheduledTask -TaskName $spec.Name -ErrorAction SilentlyContinue
-    if (-not $t) {
-        Add-Finding -Id ('task:{0}' -f $spec.Name) -Level 'WARN' -Detail 'task not found'
-        continue
-    }
-    $info = Get-ScheduledTaskInfo -TaskName $spec.Name -ErrorAction SilentlyContinue
-    $ageMin = if ($info.LastRunTime) { [int]((New-TimeSpan -Start $info.LastRunTime -End $now).TotalMinutes) } else { $null }
-    $badResult = ($info.LastTaskResult -ne 0 -and $info.LastTaskResult -ne $null)
+if ($Platform -ne 'Windows') {
+    # Windows Scheduled Tasks ไม่มีบน Ubuntu/Linux — ใช้ cron/systemd timer แทน (ตรวจด้วยเครื่องมือของ OS)
+    Add-Finding -Id 'task:scheduler' -Level 'OK' -Detail 'Windows Scheduled Tasks N/A on Linux (use cron/systemd timer)'
+} else {
+    $taskSpecs = @(
+        @{ Name = 'Odoo19 Auto Start';        MaxAgeMinutes = ($ServiceStaleDays * 24 * 60) },
+        @{ Name = 'Odoo19 Monthly Backup';    MaxAgeMinutes = (35 * 24 * 60) },
+        @{ Name = 'Cloudflare DDNS - Odoo19'; MaxAgeMinutes = 60 }
+    )
+    foreach ($spec in $taskSpecs) {
+        $t = Get-ScheduledTask -TaskName $spec.Name -ErrorAction SilentlyContinue
+        if (-not $t) {
+            Add-Finding -Id ('task:{0}' -f $spec.Name) -Level 'WARN' -Detail 'task not found'
+            continue
+        }
+        $info = Get-ScheduledTaskInfo -TaskName $spec.Name -ErrorAction SilentlyContinue
+        $ageMin = if ($info.LastRunTime) { [int]((New-TimeSpan -Start $info.LastRunTime -End $now).TotalMinutes) } else { $null }
+        $badResult = ($info.LastTaskResult -ne 0 -and $info.LastTaskResult -ne $null)
 
-    if ($badResult) {
-        Add-Finding -Id ('task:{0}' -f $spec.Name) -Level 'WARN' -Detail ("LastTaskResult={0} (age {1} min)" -f $info.LastTaskResult, $ageMin)
-    } elseif ($null -eq $ageMin -or $ageMin -gt $spec.MaxAgeMinutes) {
-        Add-Finding -Id ('task:{0}' -f $spec.Name) -Level 'WARN' -Detail ("stale: last run {0} ({1} min ago > {2})" -f $info.LastRunTime, $ageMin, $spec.MaxAgeMinutes)
-    } else {
-        Add-Finding -Id ('task:{0}' -f $spec.Name) -Level 'OK' -Detail ("last {0}, result=0" -f $info.LastRunTime)
+        if ($badResult) {
+            Add-Finding -Id ('task:{0}' -f $spec.Name) -Level 'WARN' -Detail ("LastTaskResult={0} (age {1} min)" -f $info.LastTaskResult, $ageMin)
+        } elseif ($null -eq $ageMin -or $ageMin -gt $spec.MaxAgeMinutes) {
+            Add-Finding -Id ('task:{0}' -f $spec.Name) -Level 'WARN' -Detail ("stale: last run {0} ({1} min ago > {2})" -f $info.LastRunTime, $ageMin, $spec.MaxAgeMinutes)
+        } else {
+            Add-Finding -Id ('task:{0}' -f $spec.Name) -Level 'OK' -Detail ("last {0}, result=0" -f $info.LastRunTime)
+        }
     }
 }
 
@@ -316,8 +328,17 @@ if (Test-Path -LiteralPath $logPath) {
 
 if (-not $Quiet) { Write-Host "`n[5] Disk" -ForegroundColor Yellow }
 
-$driveLetter = (Split-Path -Qualifier $Root).TrimEnd(':')
-$disk = Get-PSDrive -Name $driveLetter -ErrorAction SilentlyContinue
+if ($Platform -eq 'Windows') {
+    $driveLetter = (Split-Path -Qualifier $Root).TrimEnd(':')
+    $disk = Get-PSDrive -Name $driveLetter -ErrorAction SilentlyContinue
+    $diskLabel = "{0}:" -f $driveLetter
+} else {
+    # Ubuntu/Linux: หา mount point ที่ครอบ $Root (เช่น / หรือ /home)
+    $disk = Get-PSDrive -PSProvider FileSystem -ErrorAction SilentlyContinue |
+        Where-Object { $_.Root -and $Root.StartsWith($_.Root) } |
+        Sort-Object { $_.Root.Length } -Descending | Select-Object -First 1
+    $diskLabel = if ($disk) { $disk.Root } else { $Root }
+}
 if ($disk -and $disk.Free -ne $null) {
     $freeGB = [math]::Round($disk.Free / 1GB, 1)
     if ($freeGB -lt $DiskCritGB) {
@@ -325,10 +346,10 @@ if ($disk -and $disk.Free -ne $null) {
     } elseif ($freeGB -lt $DiskWarnGB) {
         Add-Finding -Id 'disk:free' -Level 'WARN' -Detail ("free {0} GB < {1} GB" -f $freeGB, $DiskWarnGB)
     } else {
-        Add-Finding -Id 'disk:free' -Level 'OK' -Detail ("free {0} GB on {1}:" -f $freeGB, $driveLetter)
+        Add-Finding -Id 'disk:free' -Level 'OK' -Detail ("free {0} GB on {1}" -f $freeGB, $diskLabel)
     }
 } else {
-    Add-Finding -Id 'disk:free' -Level 'WARN' -Detail ("cannot read free space on {0}:" -f $driveLetter)
+    Add-Finding -Id 'disk:free' -Level 'WARN' -Detail ("cannot read free space on {0}" -f $diskLabel)
 }
 
 # ---------------------------------------------------------------- 6. Backup freshness
@@ -452,7 +473,7 @@ $overall = Get-OverallLevel
 $heartbeat = [pscustomobject]@{
     agent_id   = $script:AgentId
     version    = $script:Version
-    host       = $env:COMPUTERNAME
+    host       = $ComputerHost
     timestamp  = $now.ToString('o')
     overall    = $overall
     exit_code  = $(switch ($overall) { 'OK' { 0 } 'WARN' { 1 } 'CRIT' { 2 } })
@@ -487,7 +508,7 @@ foreach ($a in $alerts) {
             level     = $a.Level
             check     = $a.Id
             detail    = $a.Detail
-            host      = $env:COMPUTERNAME
+            host      = $ComputerHost
             heartbeat = $heartbeatFile
         }
         $newAlerts.Add($record)

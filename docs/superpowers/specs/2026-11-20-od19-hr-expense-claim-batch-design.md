@@ -269,7 +269,7 @@
 
 ## 11. การย้ายข้อมูล (Migration)
 
-- **เฟส 1:** ยังไม่มีข้อมูลจริงบน `odoo19_pdev`/`odoo19_puat` → ตรวจก่อน ถ้าไม่มี ก็ไม่ต้องเขียน migration
+- **เฟส 1:** ยังไม่มีข้อมูลจริงบน `odoo19_pdev`/`odoo19_hist` → ตรวจก่อน ถ้าไม่มี ก็ไม่ต้องเขียน migration
 - **ถ้ามีข้อมูลจริง:** เขียน migration `post-migrate` เพื่อ
   1. ลบ `tier.review` ที่ค้างของ `hr.expense` (ถ้ามี)
   2. (ทางเลือก) ห่อ `hr.expense` ที่ยัง active ให้เป็นใบเบิกบรรทัดเดียว
@@ -318,7 +318,7 @@
 | K2 ✅ | **อนุมัติทีละใบ หรือ batch ข้ามใบ** | เฟส 1–3 **ทีละใบ** (หัวใบ = 1 การอนุมัติ) · เฟส 4 ค่อยเพิ่ม batch ข้ามใบ (extend `validate_tier` multi-record ในโมดูลเรา) |
 | K3 ✅ | **บังคับหัวใบทุกครั้งไหม** | **บังคับทุกการเบิกผ่านหัวใบ** (ใบละ ≥1 บรรทัด) — เส้นทางเดียว ตรงเจตนา "รวมให้จบง่าย" · เบิกรายการเดี่ยว = หัวใบบรรทัดเดียวอัตโนมัติ |
 | K4 ✅ | **โพสต์บัญชีที่หัวใบหรือบรรทัด** | **โพสต์ที่บรรทัด** (กลไก core เดิม) สั่งจากหัวใบ — รักษาความถูกต้องของ GL ต่อบรรทัด |
-| K7 ✅ | **ข้อมูลอนุมัติเดิม** ใน `odoo19_pdev`/`odoo19_puat` | **ตรวจแล้ว 2026-11-21 (อ่านอย่างเดียว)** — `puat`: `hr.expense` 0 แถว + `tier.review` ของ `hr.expense` 0 แถว → **ไม่ต้อง migration ข้อมูล** (migration ที่มีมีแค่ลบ `tier.definition` เดิม ซึ่งปลอดภัยเพราะไม่มี review อ้างถึง); `pdev`: `hr.expense` 33 แถว (ข้อมูล dev, ไม่มี `tier.review` ค้าง) |
+| K7 ✅ | **ข้อมูลอนุมัติเดิม** ใน `odoo19_pdev`/`odoo19_hist` | **ตรวจแล้ว 2026-11-21 (อ่านอย่างเดียว)** — `hist`: `hr.expense` 0 แถว + `tier.review` ของ `hr.expense` 0 แถว → **ไม่ต้อง migration ข้อมูล** (migration ที่มีมีแค่ลบ `tier.definition` เดิม ซึ่งปลอดภัยเพราะไม่มี review อ้างถึง); `pdev`: `hr.expense` 33 แถว (ข้อมูล dev, ไม่มี `tier.review` ค้าง) |
 | K8 ✅ | **Approval Center** อ่าน `tier.review` ที่ model ไหน | **เปลี่ยน source เป็น `od19.expense.claim` แล้ว (Phase 2)** — source เดิม (`hr.expense`) ถูกแทนที่ด้วยหัวใบ · migration `19.0.1.2.0` repoint source บน DB เดิม · seed source ผ่าน XML data (`noupdate="1"`) ในโมดูลเจ้าของ `od19_hr_expense_claim/data/approval_source_data.xml` (แบบเดียวกับ `od19_iso_dar`) **แทน** `post_init_hook` เพราะ hook รันเฉพาะตอนติดตั้ง ไม่รันตอน `-u` และ `od19_approval_center` โหลดก่อนโมเดลหัวใบ · ตรวจแล้ว `odoo19_pdev` มี source 1976 (`od19.expense.claim`, tier_validation, sla 3, 0 step) |
 
 **ยังเปิดอยู่ (ตัดสินตอนทำแต่ละเฟส):**

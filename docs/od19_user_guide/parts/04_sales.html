@@ -35,6 +35,9 @@ sub=ใบเสนอราคา · ใบสั่งขาย · สัญ�
       <li><a href="#sale-13">วิซาร์ดเปลี่ยนวันส่งและข้อมูลเงินมัดจำ</a></li>
       <li><a href="#sale-14">แบบพิมพ์ Jasper งานขาย</a></li>
       <li><a href="#sale-15">เลขที่ใบเสนอราคาตามแผนก และการแก้ไข (Revision)</a></li>
+      <li><a href="#sale-16">คำสั่งส่งของ (Delivery Instruction)</a></li>
+      <li><a href="#sale-17">ผู้ติดต่อประจำเอกสาร (Document Contact Person)</a></li>
+      <li><a href="#sale-18">รายงานยอดขายตามวันประทับตรา (Stamp Date Analysis)</a></li>
     </ol>
   </nav>
 
@@ -819,8 +822,9 @@ sub=ใบเสนอราคา · ใบสั่งขาย · สัญ�
   <h3 class="mod" id="sale-15"><span class="mtag">od19_quotation_document_sequence</span> เลขที่ใบเสนอราคาตามแผนก และการแก้ไข (Revision)</h3>
   <p>
     โมดูลนี้กำหนด <strong>เลขที่ใบเสนอราคาตามแผนก</strong> (เช่น QB/QT/QI/QD) และรองรับ
-    <strong>การแก้ไขใบเสนอราคา (Revision)</strong> ด้วยการต่อท้ายชื่อเอกสารด้วย <code>/R01</code>, <code>/R02</code>
-    โดยเชื่อมกับโมดูล revision มาตรฐาน OCA
+    <strong>การแก้ไขใบเสนอราคา (Revision)</strong> โดยเชื่อมกับโมดูล revision มาตรฐาน OCA
+    (<code>sale_order_revision</code>) — ฉบับแก้ไขจะต่อท้ายชื่อด้วย <code>-01</code>, <code>-02</code>
+    (เช่น <code>QT25110001-01</code>)
   </p>
 
   <h4>เมนู / จุดเข้าถึง</h4>
@@ -833,9 +837,9 @@ sub=ใบเสนอราคา · ใบสั่งขาย · สัญ�
   <ol class="steps">
     <li><span class="stitle">กำหนดเลขที่ให้แผนก</span> — ที่ฟอร์มแผนก เลือกลำดับเลขที่ (Quotation Sequence) ของแผนกนั้น</li>
     <li><span class="stitle">สร้างใบเสนอราคา</span> — ระบบเติมแผนกให้อัตโนมัติจากพนักงาน และออกเลขที่ตามแผนก (เช่น QB, QT, QI, QD)</li>
-    <li><span class="stitle">กด “Create Revision”</span> — สร้างฉบับแก้ไข ระบบต่อท้ายชื่อด้วย /R01, /R02 …</li>
-    <li><span class="stitle">เลือกยกเลิกฉบับเดิมได้</span> — ในวิซาร์ดสามารถเลือกยกเลิกใบเสนอราคาเดิมพร้อมสร้างฉบับใหม่ได้</li>
-    <li><span class="stitle">ดูประวัติการแก้ไข</span> — กดปุ่ม “Revisions” เพื่อดูฉบับก่อนหน้า</li>
+    <li><span class="stitle">กด “Create Revision”</span> — สร้างฉบับแก้ไข ระบบต่อท้ายชื่อด้วย -01, -02 … (เช่น QT25110001-01) และเปิดฉบับใหม่ให้ทันที</li>
+    <li><span class="stitle">ฉบับเดิมถูกยกเลิกอัตโนมัติ</span> — ระบบตั้งฉบับเดิมเป็น “ยกเลิก (Cancel)” และเก็บเข้าคลัง พร้อมชี้ “ฉบับแก้ไขปัจจุบัน” ไปที่ฉบับใหม่</li>
+    <li><span class="stitle">ดูประวัติการแก้ไข</span> — กดปุ่ม “ฉบับแก้ไขก่อนหน้า (Prev. revisions)” เพื่อดูฉบับก่อนหน้า · จากฉบับเก่ากด “ฉบับแก้ไขปัจจุบัน (Current Revision)” เพื่อข้ามไปฉบับล่าสุดได้</li>
   </ol>
 
   <h4>รูปแบบเลขที่ / สถานะแก้ไข</h4>
@@ -848,7 +852,7 @@ sub=ใบเสนอราคา · ใบสั่งขาย · สัญ�
     <span class="arrow">/</span>
     <span class="stp">QD (F/DES)</span>
   </div>
-  <p>เลขที่ใช้รูปแบบ <code>PREFIX + ปี(2) + เดือน + เลขรัน 4 หลัก</code> (เช่น <code>QT25110001</code>) และฉบับแก้ไขต่อท้ายด้วย <code>/R01</code></p>
+  <p>เลขที่ใช้รูปแบบ <code>PREFIX + ปี(2) + เดือน + เลขรัน 4 หลัก</code> (เช่น <code>QT25110001</code>) และฉบับแก้ไขต่อท้ายด้วย <code>-01</code>, <code>-02</code> ตามกลไกของ OCA (เช่น <code>QT25110001-01</code>)</p>
 
   <h4>ฟิลด์ / ปุ่มสำคัญ</h4>
   <table>
@@ -856,10 +860,11 @@ sub=ใบเสนอราคา · ใบสั่งขาย · สัญ�
     <tbody>
       <tr><td><span class="pill">แผนก (Department)</span></td><td>แผนกของใบเสนอราคา — เติมอัตโนมัติจากพนักงาน</td></tr>
       <tr><td><span class="pill">ลำดับเลขที่ใบเสนอราคา (Quotation Sequence)</span></td><td>ลำดับเลขที่ใบเสนอราคาของแผนก (ตั้งที่ฟอร์มแผนก)</td></tr>
-      <tr><td><span class="pill">จำนวนฉบับแก้ไข / จำนวนฉบับที่แตกออกมา (Revision Count / Child Count)</span></td><td>จำนวนฉบับแก้ไขก่อนหน้า และจำนวนฉบับที่แตกออกมา</td></tr>
-      <tr><td><span class="badge b-gray">สร้างฉบับแก้ไข (Create Revision)</span></td><td>สร้างฉบับแก้ไขใหม่ (เฉพาะสถานะร่าง/ส่งแล้ว)</td></tr>
-      <tr><td><span class="badge b-gray">ฉบับแก้ไข (Revisions)</span></td><td>เปิดดูประวัติฉบับก่อนหน้า (แสดงเมื่อมีฉบับแก้ไข)</td></tr>
-      <tr><td><span class="pill">ยกเลิกฉบับเดิม (Cancel Original)</span></td><td>ตัวเลือกในวิซาร์ด: ยกเลิกฉบับเดิมหลังสร้างฉบับใหม่</td></tr>
+      <tr><td><span class="pill">แก้ไขครั้งที่ (Revision Number)</span></td><td>ลำดับฉบับแก้ไข — 0 = ต้นฉบับ, 1 = ฉบับแก้ไขครั้งที่ 1 …</td></tr>
+      <tr><td><span class="pill">อ้างอิงเดิม (Original Reference)</span></td><td>เลขที่ตั้งต้นของเอกสาร ก่อนต่อท้ายด้วย -01, -02</td></tr>
+      <tr><td><span class="badge b-gray">สร้างฉบับแก้ไข (Create Revision)</span></td><td>สร้างฉบับแก้ไขใหม่ (แสดงเฉพาะสถานะร่าง/ส่งแล้ว)</td></tr>
+      <tr><td><span class="badge b-gray">ฉบับแก้ไขก่อนหน้า (Prev. revisions)</span></td><td>เปิดดูฉบับก่อนหน้าทั้งหมดในสายการแก้ไข (แสดงเมื่อมีฉบับแก้ไข)</td></tr>
+      <tr><td><span class="badge b-gray">ฉบับแก้ไขปัจจุบัน (Current Revision)</span></td><td>บนฉบับเก่า — เปิดฉบับแก้ไขล่าสุดโดยตรง</td></tr>
     </tbody>
   </table>
 
@@ -870,8 +875,164 @@ sub=ใบเสนอราคา · ใบสั่งขาย · สัญ�
   </ul>
 
   <div class="callout tip">
-    เมื่อติดตั้งโมดูล revision มาตรฐาน OCA ระบบจะใช้กลไก revision ของ OCA เป็นหลัก (มี <code>current_revision_id</code>
-    เป็นแหล่งข้อมูลเดียว) ส่วนปุ่ม “Create Revision” จะส่งต่อไปยัง OCA ให้โดยอัตโนมัติ
+    ระบบใช้กลไก revision ของโมดูลมาตรฐาน OCA (<code>sale_order_revision</code>) เป็นหลัก —
+    มี <code>current_revision_id</code> เป็นแหล่งข้อมูลเดียวในสายการแก้ไข ปุ่ม “Create Revision”
+    จะส่งต่อไปยัง OCA ให้โดยอัตโนมัติ และเมื่อสร้างฉบับใหม่ ฉบับเดิมจะถูกยกเลิกและเก็บเข้าคลังทันที
+  </div>
+
+  <h3 class="mod" id="sale-16"><span class="mtag">od19_delivery_instruction</span> คำสั่งส่งของ (Delivery Instruction)</h3>
+  <p>
+    โมดูลนี้ให้ฝ่ายขายออก <strong>คำสั่งส่งของ (Delivery Instruction)</strong> เพื่อบอกฝ่ายคลังว่า
+    จะส่ง <strong>สินค้าอะไร จำนวนเท่าไร และเมื่อไร</strong> โดยอ้างอิงจาก <strong>ใบสั่งขายที่ยืนยันแล้ว</strong>
+    (สถานะ “ใบสั่งขาย” หรือ “เสร็จสิ้น”) แล้วเชื่อมต่อไปยัง <strong>ใบส่งของ (Transfers)</strong> และ
+    <strong>คำขอเปิดบิล (Billing Request)</strong> เพื่อให้การส่งของและการวางบิลสอดคล้องกัน
+  </p>
+
+  <h4>เมนู / จุดเข้าถึง</h4>
+  <ul>
+    <li><span class="path">คำสั่งส่งของ (Delivery Instructions) › รอดำเนินการ (To Fulfill)</span> — คิวคำสั่งที่ยังต้องส่ง (ส่งคำสั่งแล้ว/รับทราบแล้ว/กำลังดำเนินการ)</li>
+    <li><span class="path">คำสั่งส่งของ (Delivery Instructions) › คำสั่งทั้งหมด (All Instructions)</span> — คำสั่งทุกสถานะ</li>
+    <li><span class="path">คำสั่งส่งของ (Delivery Instructions) › พักไว้ (On Hold)</span> — เฉพาะคำสั่งที่ถูกพัก</li>
+    <li><span class="path">การขาย (Sales) › สั่งขาย (Orders) › คำสั่งส่งของ (Delivery Instructions)</span> — ทางลัดจากแอปการขาย</li>
+    <li>ฟอร์มใบสั่งขาย แท็บ <span class="pill">การส่ง &amp; การเปิดบิล (Delivery &amp; Billing)</span> — ปุ่ม <span class="badge b-gray">สร้างคำสั่งส่งของ (Create Delivery Instruction)</span> และปุ่มสถิติสรุปสถานะการส่ง</li>
+    <li>ฟอร์มใบส่งของ (Transfers) — ฟิลด์ <span class="pill">คำสั่งส่งของ (Instruction)</span> เพื่อสาวกลับหาคำสั่งต้นทาง</li>
+  </ul>
+
+  <h4>ขั้นตอนใช้งาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">เปิดใบสั่งขายที่ยืนยันแล้ว</span> — ที่แอปการขาย เปิดใบสั่งขาย (สถานะ “ใบสั่งขาย”) แล้วไปแท็บ “การส่ง &amp; การเปิดบิล”</li>
+    <li><span class="stitle">กด “สร้างคำสั่งส่งของ”</span> — ระบบสร้างคำสั่งส่งของใหม่ (ฉบับร่าง) พร้อมออกเลขที่ให้อัตโนมัติ</li>
+    <li><span class="stitle">ระบุรายการและจำนวนที่จะส่ง</span> — เลือกบรรทัดใบสั่งขาย แล้วกรอก “จำนวนที่สั่งส่ง” (ระบบแสดงยอดสั่งส่งไปแล้วก่อนหน้า และคงเหลือให้อัตโนมัติ)</li>
+    <li><span class="stitle">กำหนดวันต้องการส่ง และผู้ดูแล</span> — กรอก “วันที่ต้องการส่ง” (จำเป็นก่อนส่ง) และมอบหมาย “ผู้ดูแลที่มอบหมาย” ให้ฝ่ายคลัง</li>
+    <li><span class="stitle">กด “ส่งคำสั่ง” (Submit)</span> — ระบบตรวจความครบถ้วน (วันส่ง/ผู้ดูแล/จำนวน) และแจ้งเตือนผู้ดูแลผ่านกิจกรรม (Activity)</li>
+    <li><span class="stitle">ฝ่ายคลัง “รับทราบ” (Receive)</span> — บันทึกว่าใครรับคำสั่งเมื่อไร</li>
+    <li><span class="stitle">“เริ่มดำเนินการ” (Start Delivery)</span> — ผูกคำสั่งเข้ากับใบส่งของ และตั้งจำนวนที่ต้องส่งให้ใบส่งของนั้น</li>
+    <li><span class="stitle">“ปรับใช้กับใบส่งของ” (Apply to Transfers)</span> — ปรับจำนวนที่สั่งส่งลงใบส่งของอีกครั้งเมื่อมีการแก้ไข</li>
+    <li><span class="stitle">“ทำเครื่องหมายเสร็จสิ้น” (Mark Completed)</span> — ปิดคำสั่งเมื่อส่งครบ</li>
+    <li><span class="stitle">“สร้างคำขอเปิดบิล” (Create Billing Request)</span> — เมื่อส่งเสร็จ/เสร็จบางส่วน เปิดคำขอเปิดบิลโดยเติมลูกค้าและหมายเหตุให้อัตโนมัติ</li>
+  </ol>
+
+  <h4>สถานะ (Workflow)</h4>
+  <div class="flow">
+    <span class="stp">ฉบับร่าง (Draft)</span>
+    <span class="arrow">→</span>
+    <span class="stp">ส่งคำสั่งแล้ว (Submitted)</span>
+    <span class="arrow">→</span>
+    <span class="stp">รับทราบแล้ว (Received)</span>
+    <span class="arrow">→</span>
+    <span class="stp">กำลังดำเนินการ (In Progress)</span>
+    <span class="arrow">→</span>
+    <span class="stp">ส่งเสร็จบางส่วน (Partially Completed) / เสร็จสิ้น (Completed)</span>
+  </div>
+  <p>
+    มีสถานะข้างเคียง <span class="badge b-gray">พักไว้ (On Hold)</span> และ <span class="badge b-gray">ยกเลิก (Cancelled)</span>
+    ซึ่งต้องระบุเหตุผลทุกครั้ง และสามารถ <strong>กลับเป็นฉบับร่าง (Reset to Draft)</strong> หรือ
+    <strong>แก้ไขใหม่ (Revise)</strong> เพื่อสร้างฉบับใหม่ที่เชื่อมโยงกับฉบับเดิมได้
+  </p>
+
+  <h4>ฟิลด์ / ปุ่มสำคัญ</h4>
+  <table>
+    <thead><tr><th>ฟิลด์ / ปุ่ม</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">เลขที่ (Number)</span></td><td>รหัสเอกสาร <code>DI/&lt;รหัสแผนก&gt;/&lt;ปี 2 หลัก&gt;/&lt;เลขรัน 5 หลัก&gt;</code> (ไม่มีแผนกใช้ <code>DI/GEN/…</code>)</td></tr>
+      <tr><td><span class="pill">ใบสั่งขาย (Sales Order)</span></td><td>ใบสั่งขายต้นทางที่ยืนยันแล้ว — แก้ไขได้เฉพาะฉบับร่าง</td></tr>
+      <tr><td><span class="pill">วันที่ต้องการส่ง (Requested Delivery Date)</span></td><td>วันที่ฝ่ายขายต้องการให้ส่ง (จำเป็นก่อนส่งคำสั่ง)</td></tr>
+      <tr><td><span class="pill">ผู้ดูแลที่มอบหมาย (Assigned Admin)</span></td><td>ผู้รับผิดชอบฝ่ายคลัง (บังคับระบุได้ผ่านการตั้งค่าบริษัท)</td></tr>
+      <tr><td><span class="pill">จำนวนที่สั่งส่ง (Instructed Qty)</span></td><td>จำนวนที่ต้องการส่งในบรรทัดนั้น (แก้ไขได้เฉพาะฉบับร่าง)</td></tr>
+      <tr><td><span class="pill">เจตนาการเปิดบิล (Billing Intent)</span></td><td>เปิดบิลเมื่อส่ง / เปิดบิลเมื่อส่งครบ / เปิดบิลทันที / พักการเปิดบิล</td></tr>
+      <tr><td><span class="badge b-gray">ส่งคำสั่ง (Submit)</span></td><td>ยื่นคำสั่งให้ฝ่ายคลัง (พร้อมแจ้งเตือนผู้ดูแลที่มอบหมาย)</td></tr>
+      <tr><td><span class="badge b-gray">รับทราบ (Receive)</span> · <span class="badge b-gray">เริ่มดำเนินการ (Start Delivery)</span></td><td>รับคำสั่ง และเริ่มผูกจำนวนที่สั่งส่งลงใบส่งของ</td></tr>
+      <tr><td><span class="badge b-gray">ปรับใช้กับใบส่งของ (Apply to Transfers)</span></td><td>ปรับจำนวนที่สั่งส่งลงใบส่งของที่เชื่อมอยู่</td></tr>
+      <tr><td><span class="badge b-gray">ทำเครื่องหมายเสร็จสิ้น (Mark Completed)</span></td><td>ปิดคำสั่งเมื่อส่งครบ</td></tr>
+      <tr><td><span class="badge b-gray">พักไว้ (Hold)</span> · <span class="badge b-gray">ดำเนินการต่อ (Resume)</span> · <span class="badge b-gray">ยกเลิก (Cancel)</span></td><td>พัก / ดำเนินการต่อ / ยกเลิกคำสั่ง (ต้องระบุเหตุผลทุกครั้ง)</td></tr>
+      <tr><td><span class="badge b-gray">แก้ไขใหม่ (Revise)</span> · <span class="badge b-gray">กลับเป็นฉบับร่าง (Reset to Draft)</span></td><td>สร้างฉบับใหม่ที่เชื่อมโยงกับฉบับเดิม และย้อนคำสั่งกลับเป็นฉบับร่าง</td></tr>
+      <tr><td><span class="badge b-gray">สร้างคำขอเปิดบิล (Create Billing Request)</span></td><td>เปิดฟอร์มคำขอเปิดบิล (AR) โดยเติมลูกค้าและหมายเหตุการเปิดบิลให้อัตโนมัติ</td></tr>
+    </tbody>
+  </table>
+
+  <h4>ปุ่มสถิติ (Stat buttons)</h4>
+  <ul>
+    <li><span class="pill">ใบส่งของ (Transfers)</span> — จำนวนและรายการใบส่งของที่ผูกกับคำสั่งนี้</li>
+    <li><span class="pill">คำขอเปิดบิล (Billing Requests)</span> — จำนวนและรายการคำขอเปิดบิลที่อ้างถึงคำสั่งนี้</li>
+    <li><span class="badge b-gray">คำขอเปิดบิลใหม่ (New Billing Request)</span> — เปิดฟอร์มคำขอเปิดบิลใหม่จากฟอร์มคำสั่งส่งของ</li>
+  </ul>
+
+  <h4>การตั้งค่าบริษัท</h4>
+  <ul>
+    <li><span class="pill">คำสั่งส่งของ: ห้ามสั่งเกินสต็อก (Block Over-Stock)</span> — ถ้าเปิด ระบบจะบล็อกการส่งคำสั่งที่สั่งเกินสต็อกที่มี + กำลังเข้า (ค่าเริ่มต้น: เตือนเท่านั้น ไม่บล็อก)</li>
+    <li><span class="pill">คำสั่งส่งของ: บังคับระบุผู้ดูแล (Require Assigned Admin)</span> — ต้องมี “ผู้ดูแลที่มอบหมาย” ก่อนส่งคำสั่ง</li>
+    <li>ฟอร์มแผนก (Departments) กลุ่ม <span class="pill">การส่ง (Delivery)</span> — ฟิลด์ <span class="pill">ลำดับคำสั่งส่งของ (Delivery Instruction Sequence)</span> ต่อแผนก</li>
+  </ul>
+
+  <h4>สิทธิ์</h4>
+  <ul>
+    <li><strong>ผู้ใช้คำสั่งส่งของ (Delivery Instruction User)</strong> — ฝ่ายขาย: สร้าง/แก้ไขฉบับร่าง ส่งคำสั่ง และมองเห็นเฉพาะคำสั่งที่ตนเป็นพนักงานขาย</li>
+    <li><strong>ผู้ดูแลคำสั่งส่งของ (Delivery Instruction Admin)</strong> — ฝ่ายคลัง: รับทราบ เริ่มดำเนินการ ปรับใช้กับใบส่งของ และมองเห็นคำสั่งทั้งหมด</li>
+  </ul>
+
+  <div class="callout tip">
+    ความพร้อมของสินค้า (คงเหลือในคลัง/กำลังเข้า) เป็นเพียง <strong>ข้อมูลประกอบ</strong> ไม่ใช่การอนุมัติ —
+    ระบบจะไม่บล็อกการส่งคำสั่งเพราะสต็อกไม่พอ เว้นแต่เปิดตั้งค่า “ห้ามสั่งเกินสต็อก” ที่ฟอร์มบริษัท
+  </div>
+
+  <h3 class="mod" id="sale-17"><span class="mtag">od19_contact_person</span> ผู้ติดต่อประจำเอกสาร (Document Contact Person)</h3>
+  <p>
+    เพิ่มชุดฟิลด์ “ผู้ติดต่อ” ให้เอกสารธุรกิจ เพื่อระบุว่า <strong>ใครคือผู้ติดต่อหน้างานจริง</strong>
+    ในดีลนั้น (แยกจากคู่ค้าที่ออกบิล) พร้อมเติมให้อัตโนมัติจากผู้ติดต่อเริ่มต้นของคู่ค้า
+  </p>
+  <h4>ใช้กับเอกสาร</h4>
+  <ul>
+    <li>ใบสั่งขาย (sale.order)</li>
+    <li>ใบสั่งซื้อ (purchase.order)</li>
+    <li>ใบรับ-จ่ายสินค้า (stock.picking)</li>
+    <li>ใบแจ้งหนี้/ใบกำกับ (account.move)</li>
+  </ul>
+  <h4>ฟิลด์ที่เพิ่ม</h4>
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">ผู้ติดต่อ (Contact Person)</span></td><td>เลือกผู้ติดต่อ (res.partner) ที่ต้องการอ้างอิงในเอกสารนี้</td></tr>
+      <tr><td><span class="pill">โทรศัพท์ผู้ติดต่อ (Contact Phone)</span></td><td>เบอร์โทรของผู้ติดต่อ</td></tr>
+      <tr><td><span class="pill">อีเมลผู้ติดต่อ (Contact Email)</span></td><td>อีเมลของผู้ติดต่อ</td></tr>
+    </tbody>
+  </table>
+  <div class="callout note">
+    เมื่อเลือกคู่ค้า ระบบจะเติม <span class="pill">ผู้ติดต่อ</span> ให้อัตโนมัติจาก “ผู้ติดต่อเริ่มต้น” ของคู่ค้ารายนั้น
+    (<code>od19_default_contact_id</code>) หากมี — และยังแก้ไขเป็นรายเอกสารได้
+  </div>
+  <div class="callout tip">
+    งานภาคสนาม/บริการหลังการขายควรระบุผู้ติดต่อและเบอร์ให้ชัด เพื่อให้ช่าง/ฝ่ายคลังติดต่อประสานงานได้ถูกคน
+  </div>
+
+  <h3 class="mod" id="sale-18"><span class="mtag">od19_sales_stamp_report</span> รายงานยอดขายตามวันประทับตรา (Stamp Date Analysis)</h3>
+  <p>
+    รายงานวิเคราะห์ยอดขายที่อ้างอิง <strong>วันประทับตรา CONFIRMED</strong> (Stamp Date) แทนวันที่ยืนยันคำสั่งขายทั่วไป
+    — ทำให้ยอดในรายงานตรงกับวันที่ฝ่ายขายได้รับการรับรองจริง และแยกมุมมองตามแผนก โครงการ โหมดขาย และผู้ยืนยัน
+  </p>
+  <h4>การเข้าถึง</h4>
+  <p><span class="path">การขาย (Sales) › รายงาน (Reporting) › Stamp Date Analysis</span></p>
+  <h4>มิติการวิเคราะห์</h4>
+  <table>
+    <thead><tr><th>มิติ</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">วันประทับตรา (Stamp Date)</span></td><td>วันที่ประทับตรา CONFIRMED (เป็นฐานเวลาของรายงาน)</td></tr>
+      <tr><td><span class="pill">แผนก (Department)</span></td><td>แผนกเจ้าของยอดขาย</td></tr>
+      <tr><td><span class="pill">โหมดขาย (Sale Mode)</span></td><td>ขายครั้งเดียว (one_time) / สัญญา (contract)</td></tr>
+      <tr><td><span class="pill">โครงการ (Project)</span></td><td>โครงการที่ผูกกับใบสั่งขาย</td></tr>
+      <tr><td><span class="pill">ลูกค้า / พนักงานขาย / ทีมขาย</span></td><td>คู่ค้า ผู้ขาย และทีมขาย</td></tr>
+      <tr><td><span class="pill">ผู้ยืนยัน (Confirmed By)</span></td><td>ผู้ที่กดยืนยันใบสั่งขาย</td></tr>
+    </tbody>
+  </table>
+  <h4>ค่าที่วัด</h4>
+  <p>จำนวนใบสั่งขาย (Order Count) · ยอดก่อนภาษี (Amount Untaxed) · ยอดรวม (Amount Total)</p>
+  <h4>การส่งออก</h4>
+  <ul>
+    <li>พิมพ์รายงานเป็น PDF ผ่านวิซาร์ด</li>
+    <li>ส่งออกเป็นไฟล์ <strong>XLSX</strong> พร้อมค่าปริยายเทียบ <strong>ปีต่อปี (YoY)</strong>, <strong>เดือนต่อเดือน (MoM)</strong> และ <strong>ส่วนแบ่ง %</strong></li>
+  </ul>
+  <div class="callout note">
+    รายงานนี้ใช้โมดูล “ตราประทับ CONFIRMED” (<code>od19_sales_confirm_stamp</code>) เป็นแหล่งวันประทับตรา
+    จึงต้องมีโมดูลดังกล่าวติดตั้งอยู่ด้วย
   </div>
 
 </section>

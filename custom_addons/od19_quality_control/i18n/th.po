@@ -1,0 +1,138 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* od19_quality_control
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-18 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_quality_control
+#: model:ir.model.fields,field_description:od19_quality_control.field_od19_qc_inspection__inspector_id
+msgid "Inspector"
+msgstr "ผู้ตรวจ"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+msgid "Inspection"
+msgstr "การตรวจสอบ"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+msgid "select the product being inspected"
+msgstr "เลือกสินค้าที่ต้องการตรวจสอบ"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+msgid "enter the quantity tested (must be greater than zero)"
+msgstr "ระบุจำนวนที่ตรวจสอบ (ต้องมากกว่าศูนย์)"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+msgid "set the inspection date"
+msgstr "ระบุวันที่ตรวจสอบ"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+msgid "select the inspector"
+msgstr "เลือกผู้ตรวจสอบ"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+msgid "mark this inspection as passed"
+msgstr "ทำเครื่องหมายว่าการตรวจสอบนี้ผ่าน"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+msgid "mark this inspection as failed"
+msgstr "ทำเครื่องหมายว่าการตรวจสอบนี้ไม่ผ่าน"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+#, python-format
+msgid "Cannot start this inspection because it is in '%(state)s' status. Only draft inspections can be started."
+msgstr "ไม่สามารถเริ่มการตรวจสอบนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะการตรวจสอบสถานะร่างเท่านั้นที่เริ่มได้"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+#, python-format
+msgid "Cannot mark this inspection as passed because it is in '%(state)s' status. Only draft or in-progress inspections can be passed."
+msgstr "ไม่สามารถทำเครื่องหมายว่าการตรวจสอบนี้ผ่านได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะการตรวจสอบสถานะร่างหรือกำลังดำเนินการเท่านั้นที่ทำผ่านได้"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+msgid "Cannot mark this inspection as passed because its result is 'Fail'. Record the accepted and rejected quantities so the result becomes 'Pass', then try again."
+msgstr "ไม่สามารถทำเครื่องหมายว่าการตรวจสอบนี้ผ่านได้ เนื่องจากผลลัพธ์เป็น 'ไม่ผ่าน' กรุณาบันทึกจำนวนที่ยอมรับและจำนวนที่ไม่ผ่าน เพื่อให้ผลลัพธ์เป็น 'ผ่าน' แล้วลองอีกครั้ง"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+#, python-format
+msgid "Cannot mark this inspection as failed because it is in '%(state)s' status. Only draft or in-progress inspections can be failed."
+msgstr "ไม่สามารถทำเครื่องหมายว่าการตรวจสอบนี้ไม่ผ่านได้ เนื่องจากอยู่ในสถานะ '%(state)s' เฉพาะการตรวจสอบสถานะร่างหรือกำลังดำเนินการเท่านั้นที่ทำไม่ผ่านได้"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+#, python-format
+msgid "Cannot cancel this inspection because it is in '%(state)s' status. Completed inspections (Passed or Failed) cannot be cancelled."
+msgstr "ไม่สามารถยกเลิกการตรวจสอบนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' การตรวจสอบที่เสร็จสิ้นแล้ว (ผ่านหรือไม่ผ่าน) ไม่สามารถยกเลิกได้"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+msgid "Cannot raise a nonconformity for this inspection because it is not failed. Mark the inspection as Failed (result 'Fail') first, then raise the nonconformity."
+msgstr "ไม่สามารถเปิดข้อบกพร่อง (Nonconformity) สำหรับการตรวจสอบนี้ได้ เนื่องจากยังไม่ผ่านสถานะไม่ผ่าน กรุณาทำเครื่องหมายการตรวจสอบเป็นไม่ผ่าน (ผลลัพธ์ 'ไม่ผ่าน') ก่อน แล้วจึงเปิดข้อบกพร่อง"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+#, python-format
+msgid "Cannot save this inspection because Quantity Tested is negative (%(qty)s). Go to Inspection › Quantity Tested and enter a value of zero or greater."
+msgstr "ไม่สามารถบันทึกการตรวจสอบนี้ได้ เนื่องจากจำนวนที่ตรวจสอบติดลบ (%(qty)s) ไปที่ การตรวจสอบ › จำนวนที่ตรวจสอบ แล้วระบุค่าตั้งแต่ศูนย์ขึ้นไป"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+#, python-format
+msgid "Cannot save this inspection because Quantity Accepted is negative (%(qty)s). Go to Inspection › Quantity Accepted and enter a value of zero or greater."
+msgstr "ไม่สามารถบันทึกการตรวจสอบนี้ได้ เนื่องจากจำนวนที่ยอมรับติดลบ (%(qty)s) ไปที่ การตรวจสอบ › จำนวนที่ยอมรับ แล้วระบุค่าตั้งแต่ศูนย์ขึ้นไป"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+#, python-format
+msgid "Cannot save this inspection because Quantity Accepted (%(accepted)s) is greater than Quantity Tested (%(tested)s). Go to Inspection › Quantity Accepted and reduce it to the quantity tested or less."
+msgstr "ไม่สามารถบันทึกการตรวจสอบนี้ได้ เนื่องจากจำนวนที่ยอมรับ (%(accepted)s) มากกว่าจำนวนที่ตรวจสอบ (%(tested)s) ไปที่ การตรวจสอบ › จำนวนที่ยอมรับ แล้วลดลงให้ไม่เกินจำนวนที่ตรวจสอบ"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+#, python-format
+msgid "QC Inspection %s failed"
+msgstr "การตรวจสอบ QC %s ไม่ผ่าน"
+
+#. module: od19_quality_control
+#. odoo-python
+#: code:addons/od19_quality_control/models/qc_inspection.py:0
+#, python-format
+msgid "Product %(product)s: rejected %(rejected)s of %(tested)s tested."
+msgstr "สินค้า %(product)s: ไม่ผ่าน %(rejected)s จากที่ตรวจสอบ %(tested)s"

@@ -310,7 +310,10 @@ class IsoDocument(models.Model):
             if duplicates:
                 raise ValidationError(
                     _(
-                        "Document code '%(code)s' already exists.",
+                        "Cannot save this document because Document Code "
+                        "'%(code)s' is already used by another document. Go to "
+                        "Controlled Document \u203a Document Code, then enter a "
+                        "unique code and try again.",
                         code=doc.code,
                     )
                 )
@@ -320,7 +323,13 @@ class IsoDocument(models.Model):
         for doc in self:
             if doc.revision and not doc.revision.isdigit():
                 raise ValidationError(
-                    _("Revision must be numeric only, e.g. 00, 01, 02")
+                    _(
+                        "Cannot save this document because Revision "
+                        "'%(revision)s' is not numeric. Go to Controlled "
+                        "Document \u203a Revision, then use digits only "
+                        "(e.g. 00, 01, 02) and try again.",
+                        revision=doc.revision,
+                    )
                 )
 
     # ------------------------------------------------------------------
@@ -378,21 +387,38 @@ class IsoDocument(models.Model):
         expected_user = self[expected_user_field]
         if not expected_user:
             raise UserError(
-                _("The %s has not been set. Please configure it before proceeding.") % field_label
+                _(
+                    "Cannot process this document because %(field)s is not "
+                    "set. Go to Approval \u203a %(field)s, then select a user "
+                    "and try again.",
+                    field=field_label,
+                )
             )
         if self.env.user != expected_user and not self.env.user.has_group(
             "base.group_system"
         ):
             raise UserError(
-                _("Only %s can perform this step.")
-                % expected_user.name
+                _(
+                    "Cannot process this document because it is assigned to "
+                    "%(name)s. Go to Approval \u203a %(field)s, then ask "
+                    "%(name)s to perform this step or assign it to yourself "
+                    "and try again.",
+                    name=expected_user.name,
+                    field=field_label,
+                )
             )
 
     def action_submit_for_review(self):
         """Drafter submits the document for review (step 1 -> 2)."""
         for doc in self:
             if doc.status != DRAFT:
-                raise UserError(_("Only documents in 'Draft' status can be submitted for review."))
+                raise UserError(
+                    _(
+                        "Cannot submit this document for review because it is "
+                        "not in 'Draft' status. Go to Controlled Document "
+                        "\u203a Status, then reset it to Draft and try again."
+                    )
+                )
             doc._od19_gate("review", _("submit this document for review"))
             doc.status = REVIEW
             doc.message_post(
@@ -403,7 +429,14 @@ class IsoDocument(models.Model):
         """Reviewer approves and sends to approver (step 2 -> 3)."""
         for doc in self:
             if doc.status != REVIEW:
-                raise UserError(_("This document is not in the pending review status."))
+                raise UserError(
+                    _(
+                        "Cannot approve this review because the document is "
+                        "not in 'Waiting for Review' status. Go to Controlled "
+                        "Document \u203a Status, then submit it for review and "
+                        "try again."
+                    )
+                )
             doc._check_approval_role("reviewer_id")
             doc._od19_gate("approval", _("send this document to approval"))
             doc.status = APPROVAL
@@ -415,7 +448,14 @@ class IsoDocument(models.Model):
         """Reviewer rejects the document back to draft."""
         for doc in self:
             if doc.status != REVIEW:
-                raise UserError(_("This document is not in the pending review status."))
+                raise UserError(
+                    _(
+                        "Cannot reject this review because the document is not "
+                        "in 'Waiting for Review' status. Go to Controlled "
+                        "Document \u203a Status, then submit it for review and "
+                        "try again."
+                    )
+                )
             doc._check_approval_role("reviewer_id")
             doc.status = DRAFT
             doc.message_post(
@@ -427,7 +467,14 @@ class IsoDocument(models.Model):
         """Approver approves and sends to final approval (step 3 -> 4)."""
         for doc in self:
             if doc.status != APPROVAL:
-                raise UserError(_("This document is not in the pending approval status."))
+                raise UserError(
+                    _(
+                        "Cannot approve this document because it is not in "
+                        "'Waiting for Approval' status. Go to Controlled "
+                        "Document \u203a Status, then finish the review step "
+                        "and try again."
+                    )
+                )
             doc._check_approval_role("approver_id")
             doc._od19_gate("final_approval", _("send this document to final approval"))
             doc.status = FINAL_APPROVAL
@@ -439,7 +486,14 @@ class IsoDocument(models.Model):
         """Approver rejects the document back to review."""
         for doc in self:
             if doc.status != APPROVAL:
-                raise UserError(_("This document is not in the pending approval status."))
+                raise UserError(
+                    _(
+                        "Cannot reject this approval because the document is "
+                        "not in 'Waiting for Approval' status. Go to "
+                        "Controlled Document \u203a Status, then finish the "
+                        "review step and try again."
+                    )
+                )
             doc._check_approval_role("approver_id")
             doc.status = REVIEW
             doc.message_post(
@@ -451,7 +505,14 @@ class IsoDocument(models.Model):
         """Final approver approves -> document is effective (step 4 -> approved)."""
         for doc in self:
             if doc.status != FINAL_APPROVAL:
-                raise UserError(_("This document is not in the pending final approval status."))
+                raise UserError(
+                    _(
+                        "Cannot give final approval because the document is not "
+                        "in 'Waiting for Final Approval' status. Go to "
+                        "Controlled Document \u203a Status, then finish the "
+                        "approval step and try again."
+                    )
+                )
             doc._check_approval_role("final_approver_id")
             # Create a revision history record.
             self.env["od19.iso.document.revision"].create(
@@ -474,7 +535,14 @@ class IsoDocument(models.Model):
         """Final approver rejects back to approval."""
         for doc in self:
             if doc.status != FINAL_APPROVAL:
-                raise UserError(_("This document is not in the pending final approval status."))
+                raise UserError(
+                    _(
+                        "Cannot reject the final approval because the document "
+                        "is not in 'Waiting for Final Approval' status. Go to "
+                        "Controlled Document \u203a Status, then finish the "
+                        "approval step and try again."
+                    )
+                )
             doc._check_approval_role("final_approver_id")
             doc.status = APPROVAL
             doc.message_post(
@@ -490,7 +558,12 @@ class IsoDocument(models.Model):
         for doc in self:
             if doc.status not in (APPROVED, OBSOLETE):
                 raise UserError(
-                    _("A new revision can only be created for approved or obsolete documents.")
+                    _(
+                        "Cannot create a new revision because the document is "
+                        "not approved or obsolete. Go to Controlled Document "
+                        "\u203a Status, then approve or retire the document and "
+                        "try again."
+                    )
                 )
             # Archive current revision history.
             self.env["od19.iso.document.revision"].create(
@@ -513,7 +586,11 @@ class IsoDocument(models.Model):
         for doc in self:
             if doc.status != APPROVED:
                 raise UserError(
-                    _("Only approved documents can be marked obsolete.")
+                    _(
+                        "Cannot mark this document obsolete because it is not "
+                        "approved. Go to Controlled Document \u203a Status, "
+                        "then complete the approval workflow and try again."
+                    )
                 )
             doc.status = OBSOLETE
             doc.active = False
@@ -526,14 +603,24 @@ class IsoDocument(models.Model):
         for doc in self:
             if doc.status in (APPROVED, OBSOLETE):
                 raise UserError(
-                    _("Approved documents cannot be reset to draft.")
+                    _(
+                        "Cannot reset this document to draft because it is "
+                        "already approved or obsolete. Go to Controlled "
+                        "Document \u203a Status, then create a new revision "
+                        "instead and try again."
+                    )
                 )
             if self.env.user not in (
                 doc.drafter_id,
                 doc.owner_id,
             ) and not self.env.user.has_group("base.group_system"):
                 raise UserError(
-                    _("Only the drafter or the owner can reset the document to draft.")
+                    _(
+                        "Cannot reset this document to draft because only the "
+                        "Prepared by or Responsible user can do it. Go to "
+                        "Controlled Document \u203a Prepared by, then ask that "
+                        "user to reset it or assign yourself and try again."
+                    )
                 )
             doc.status = DRAFT
             doc.message_post(

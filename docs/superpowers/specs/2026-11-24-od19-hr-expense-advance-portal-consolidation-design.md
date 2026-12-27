@@ -428,7 +428,7 @@ draft ─submit─▶ submitted ─(อนุมัติเบา/auto)─▶ a
 
 ## 13. การย้ายข้อมูลและช่วงเปลี่ยนผ่าน (Migration)
 
-- **ข้อมูลจริงปัจจุบัน:** `puat` ไม่มี `hr.expense`/`tier.review` ค้าง (ตาม claim design K7); `pdev` มี `hr.expense` (ข้อมูล dev)
+- **ข้อมูลจริงปัจจุบัน:** `hist` ไม่มี `hr.expense`/`tier.review` ค้าง (ตาม claim design K7); `pdev` มี `hr.expense` (ข้อมูล dev)
 - **แผน migrate:**
   1. วันที่ claim module ติดตั้ง → สร้างฟิลด์ทั้งหมด + ย้าย `tier.definition`
   2. `od19.hr.advance` ที่มีอยู่ → สร้าง `od19.expense.claim` ให้ (`claim_type=advance`) แล้ว map `od19_hr_advance_id` บนบรรทัด → `advance_id`

@@ -5,6 +5,7 @@
     "depends": [
         "sale_management",
         "mail",
+        "od19_validation",
         "od19_sales_project_context",
         # Owns ``project.project.od19_project_type`` (NOT NULL). Without this
         # dependency we load (and run our tests) before that module, so the

@@ -11,6 +11,9 @@
         "od19_thai_font_support",
         "od19_accounting_document_sequence",
         "od19_accounting_features",
+        # Payment-term side (receivable / payable) + editable due formula; the
+        # register-payment wizard and the voucher form both rely on them.
+        "od19_accounting_payment_term",
         # The form layout (totals strip + 7-tab notebook) is composed here and
         # references the fee / cheque detail models owned by these modules.
         "od19_accounting_payment_fee",

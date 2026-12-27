@@ -1,6 +1,6 @@
 {
     "name": "OD19 Purchase Procurement Core",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.2.1",
     "author": "TRAE",
     "depends": [
         "purchase",
@@ -14,6 +14,8 @@
         "purchase_order_type",
         "od19_contacts_partner_roles",
         "od19_sales_project_context",
+        # Provides ``od19.validation.mixin`` (actionable, server-side gates).
+        "od19_validation",
         # Owns ``project.project.od19_project_type`` (NOT NULL). Without this
         # dependency our tests run during our own load step (before that module
         # loads), so the field is unregistered and creating a project violates

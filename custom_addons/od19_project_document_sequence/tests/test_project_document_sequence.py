@@ -160,6 +160,31 @@ class TestProjectDocumentSequence(TransactionCase):
         })
         self.assertFalse(project.job_no)
 
+    def test_job_type_empty_initials_does_not_raise(self):
+        # Regression: a job-type project whose salesperson has no manual initials
+        # must not crash on create (the Char field yields False, not "").
+        department = self.env["hr.department"].create({"name": "Empty Initials Dept"})
+        sequence = self.env["ir.sequence"].create({
+            "name": "OD19 Job No Test",
+            "code": "od19.job.test",
+            "prefix": "J%(y)s-",
+            "padding": 4,
+            "company_id": self.env.company.id,
+        })
+        department.project_job_sequence_id = sequence.id
+        user = self.env["res.users"].create({
+            "name": "No Initials",
+            "login": "od19_no_initials_user",
+            "od19_initials": False,
+        })
+        project = self.env["project.project"].create({
+            "name": "Job No Initials Project",
+            "od19_project_type": "job",
+            "od19_department_id": department.id,
+            "od19_sale_person_id": user.id,
+        })
+        self.assertRegex(project.job_no, r"^J\d{2}-\d{4}$")
+
     def test_job_no_is_not_regenerated_on_write(self):
         user = self._sale_user("od19_sale_rep_write", "WR", self._sale_sequence())
         project = self._create_sale_project(user)

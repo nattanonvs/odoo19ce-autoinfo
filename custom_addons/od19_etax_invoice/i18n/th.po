@@ -16,66 +16,104 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_etax_invoice
+#. odoo-python
 #: code:addons/od19_etax_invoice/models/etax_document.py:0
 msgid "Cannot generate the e-Tax XML because it does not conform to the ETDA schema (ขมธอ.3-2560): %s. Complete the missing elements and try again."
 msgstr "ไม่สามารถสร้างไฟล์ XML ของ e-Tax ได้ เนื่องจากไม่เป็นไปตาม Schema ของ ETDA (ขมธอ.3-2560): %s กรุณากรอกข้อมูลที่ขาดและลองใหม่อีกครั้ง"
 
 #. module: od19_etax_invoice
+#. odoo-python
 #: code:addons/od19_etax_invoice/models/etax_import.py:0
 msgid "Please attach the e-Tax Invoice XML file first"
 msgstr "กรุณาแนบไฟล์ XML e-Tax Invoice ก่อน"
 
 #. module: od19_etax_invoice
+#. odoo-python
 #: code:addons/od19_etax_invoice/models/etax_import.py:0
 msgid "The XML file is invalid\n%s"
 msgstr "ไฟล์ XML ไม่ถูกต้อง\n%s"
 
 #. module: od19_etax_invoice
+#. odoo-python
 #: code:addons/od19_etax_invoice/models/etax_import.py:0
 msgid "The XML file failed ETDA schema validation (ขมธอ.3-2560)\n%s"
 msgstr "ไฟล์ XML ไม่ผ่านการตรวจสอบตาม Schema ของ ETDA (ขมธอ.3-2560)\n%s"
 
 #. module: od19_etax_invoice
+#. odoo-python
 #: code:addons/od19_etax_invoice/models/etax_import.py:0
 msgid "Please review the XML file before creating the purchase tax invoice"
 msgstr "กรุณาตรวจสอบไฟล์ XML ก่อนสร้างใบกำกับภาษีซื้อ"
 
 #. module: od19_etax_invoice
+#. odoo-python
 #: code:addons/od19_etax_invoice/models/etax_import.py:0
 msgid "This document has already been imported"
 msgstr "เอกสารนี้ถูกนำเข้าไปแล้ว"
 
 #. module: od19_etax_invoice
+#. odoo-python
 #: code:addons/od19_etax_invoice/models/etax_import.py:0
 msgid "No product/service lines found in the XML file"
 msgstr "ไม่พบรายการสินค้า/บริการในไฟล์ XML"
 
 #. module: od19_etax_invoice
+#. odoo-python
 #: code:addons/od19_etax_invoice/models/etax_import.py:0
 msgid "Vendor not found. Please select a vendor"
 msgstr "ไม่พบผู้ขาย (Vendor) กรุณาเลือกผู้ขาย"
 
 #. module: od19_etax_invoice
+#. odoo-python
 #: code:addons/od19_etax_invoice/models/etax_submission.py:0
 msgid "Please select the e-Tax documents to submit first"
 msgstr "กรุณาเลือกเอกสาร e-Tax ที่ต้องการนำส่งก่อน"
 
 #. module: od19_etax_invoice
+#. odoo-python
 #: code:addons/od19_etax_invoice/models/etax_submission.py:0
 msgid "Submitted %(count)s document(s) via %(channel)s — result: %(state)s"
 msgstr "นำส่งเอกสาร %(count)s รายการผ่านช่องทาง %(channel)s — ผลลัพธ์: %(state)s"
 
 #. module: od19_etax_invoice
+#. odoo-python
 #: code:addons/od19_etax_invoice/models/etax_submission.py:0
 msgid "Please select the e-Tax documents to export first"
 msgstr "กรุณาเลือกเอกสาร e-Tax ที่ต้องการส่งออกก่อน"
 
 #. module: od19_etax_invoice
+#. odoo-python
 #: code:addons/od19_etax_invoice/models/etax_submission.py:0
 msgid "Cannot create the submission bundle: %s"
 msgstr "ไม่สามารถสร้างชุดไฟล์นำส่งได้: %s"
 
 #. module: od19_etax_invoice
+#. odoo-python
 #: code:addons/od19_etax_invoice/models/etax_submission.py:0
 msgid "A fallback submission bundle (batch export) has been created for the backup channel"
 msgstr "สร้างชุดไฟล์สำรอง (batch export) สำหรับนำส่งด้วยช่องทางสำรองแล้ว"
+
+#. module: od19_etax_invoice
+#. odoo-python
+#: code:addons/od19_etax_invoice/models/:0
+msgid "Cannot generate the e-Tax XML because the journal entry is incomplete (%s). Complete the customer invoice and try again."
+msgstr "ไม่สามารถสร้างไฟล์ XML ของ e-Tax ได้ เนื่องจากรายการสมุดรายวันไม่ครบถ้วน (%s) กรุณากรอกใบแจ้งหนี้ลูกค้าให้ครบถ้วน แล้วลองอีกครั้ง"
+
+#. module: od19_etax_invoice
+#. odoo-python
+#: code:addons/od19_etax_invoice/models/:0
+msgid "Cannot save this e-Tax document because journal entry %s is not a customer invoice, credit note or receipt. Go to Journal Entry, then select a customer invoice / credit note / receipt and try again."
+msgstr "ไม่สามารถบันทึกเอกสาร e-Tax นี้ได้ เนื่องจากรายการสมุดรายวัน %s ไม่ใช่ใบแจ้งหนี้ลูกค้า ใบลดหนี้ หรือใบเสร็จรับเงิน กรุณาไปที่ รายการสมุดรายวัน แล้วเลือกใบแจ้งหนี้ลูกค้า / ใบลดหนี้ / ใบเสร็จรับเงิน และลองอีกครั้ง"
+
+#. module: od19_etax_invoice
+#. odoo-python
+#: code:addons/od19_etax_invoice/models/:0
+msgid "Cannot sign the e-Tax document because journal entry %s is not posted. Post the journal entry first, then try again."
+msgstr "ไม่สามารถลงนามเอกสาร e-Tax ได้ เนื่องจากรายการสมุดรายวัน %s ยังไม่ผ่านรายการ กรุณาผ่านรายการสมุดรายวันก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_etax_invoice
+#. odoo-python
+#: code:addons/od19_etax_invoice/models/:0
+msgid "Cannot submit the e-Tax document to the RD because it is %(state)s. Sign the document first, then try again."
+msgstr "ไม่สามารถนำส่งเอกสาร e-Tax ไปยังกรมสรรพากรได้ เนื่องจากอยู่ในสถานะ %(state)s กรุณาลงนามเอกสารก่อน แล้วลองอีกครั้ง"
+

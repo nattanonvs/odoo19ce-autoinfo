@@ -1,7 +1,7 @@
 {
     "name": "OD19 Accounting - Petty Cash",
     "author": "OD19",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "category": "Accounting/Payments",
     "summary": "Petty cash fund management with expense and replenishment "
     "tracking, plus payment certificate in lieu of receipt "
@@ -10,6 +10,7 @@
         "account",
         "purchase_stock",
         "od19_accounting_features",
+        "od19_validation",
     ],
     "data": [
         "security/ir.model.access.csv",

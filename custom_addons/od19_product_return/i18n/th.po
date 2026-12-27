@@ -16,11 +16,13 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "Quantity must be greater than zero."
 msgstr "จำนวนต้องมากกว่าศูนย์"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid ""
 "Cannot confirm this product return because it is in '%(state)s' status. Only "
@@ -30,6 +32,7 @@ msgstr ""
 "เฉพาะรายการคืนสถานะร่างเท่านั้นที่ยืนยันได้"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid ""
 "Cannot approve this product return because it is in '%(state)s' status. Only "
@@ -39,6 +42,7 @@ msgstr ""
 "เฉพาะรายการคืนสถานะยืนยันแล้วเท่านั้นที่อนุมัติได้"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid ""
 "Cannot reject this product return because it is in '%(state)s' status. Only "
@@ -48,6 +52,7 @@ msgstr ""
 "เฉพาะรายการคืนสถานะร่าง ยืนยันแล้ว หรืออนุมัติแล้วเท่านั้นที่ปฏิเสธได้"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid ""
 "Cannot receive this product return because it is in '%(state)s' status. Only "
@@ -57,6 +62,7 @@ msgstr ""
 "เฉพาะรายการคืนสถานะอนุมัติแล้วเท่านั้นที่รับคืนได้"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid ""
 "Cannot refund this product return because it is in '%(state)s' status. Only "
@@ -66,76 +72,91 @@ msgstr ""
 "เฉพาะรายการคืนสถานะรับคืนแล้วหรืออนุมัติแล้วเท่านั้นที่คืนเงินได้"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "confirm this product return"
 msgstr "ยืนยันการคืนสินค้านี้"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "Return Details"
 msgstr "รายละเอียดการคืน"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "Product Details"
 msgstr "รายละเอียดสินค้า"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "Customer"
 msgstr "ลูกค้า"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "Product"
 msgstr "สินค้า"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "Quantity"
 msgstr "จำนวน"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "Reason"
 msgstr "เหตุผล"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "Return Date"
 msgstr "วันที่คืนสินค้า"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "Serial/Lot"
 msgstr "ซีเรียล/ล็อต"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "select the Serial/Lot being returned"
 msgstr "เลือกซีเรียล/ล็อตที่ต้องการคืน"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "select the customer"
 msgstr "เลือกลูกค้า"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "select the product being returned"
 msgstr "เลือกสินค้าที่ต้องการคืน"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "enter a quantity greater than zero"
 msgstr "กรอกจำนวนที่มากกว่าศูนย์"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "select a return reason"
 msgstr "เลือกเหตุผลการคืน"
 
 #. module: od19_product_return
+#. odoo-python
 #: code:addons/od19_product_return/models/product_return.py:0
 msgid "set the return date"
 msgstr "กำหนดวันที่คืนสินค้า"

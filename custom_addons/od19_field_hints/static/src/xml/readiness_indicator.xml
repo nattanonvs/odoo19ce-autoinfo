@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <!-- Form-level readiness badge — มุม header (control panel) ตาม §8.3 -->
+    <t t-inherit="web.FormStatusIndicator" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_form_status_indicator')]" position="inside">
+            <span t-if="od19Readiness"
+                  t-att-class="'o_od19_rd o_od19_rd_badge o_od19_rd_' + od19Readiness.key"
+                  t-att-title="od19Readiness.title"
+                  t-att-aria-label="od19Readiness.title"
+                  role="status">
+                <span class="o_od19_rd_ic" aria-hidden="true" t-esc="od19Readiness.icon"/>
+                <span class="o_od19_rd_lbl" t-esc="od19Readiness.label"/>
+                <span t-if="od19Readiness.detail" class="o_od19_rd_detail" t-esc="': ' + od19Readiness.detail"/>
+            </span>
+        </xpath>
+    </t>
+
+    <!-- Line-level readiness ต่อแถว o2m — วางก่อน cell แรก (ตาม §8.3) -->
+    <t t-inherit="web.ListRenderer.RecordRow" t-inherit-mode="extension">
+        <xpath expr="//tr[hasclass('o_data_row')]/td[hasclass('o_data_cell')][1]" position="before">
+            <td t-if="od19ShowReadiness" class="o_data_cell o_od19_rd_cell" name="od19_readiness">
+                <t t-set="rd" t-value="od19Readiness(record)"/>
+                <span t-if="rd"
+                      t-att-class="'o_od19_rd o_od19_rd_line o_od19_rd_' + rd.key"
+                      t-att-title="rd.title"
+                      t-att-aria-label="rd.title"
+                      role="status">
+                    <span class="o_od19_rd_ic" aria-hidden="true" t-esc="rd.icon"/>
+                    <span class="o_od19_rd_lbl" t-esc="rd.label"/>
+                    <span t-if="rd.detail" class="o_od19_rd_detail" t-esc="': ' + rd.detail"/>
+                </span>
+            </td>
+        </xpath>
+    </t>
+
+</templates>

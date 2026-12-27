@@ -9,7 +9,7 @@
             <xpath expr="//page[@name='order_lines']" position="after">
                 <page string="Terms" name="od19_terms">
                     <group>
-                        <group string="Terms">
+                        <group string="Template">
                             <field name="od19_price_term_id"/>
                             <field name="od19_delivery_term_id"/>
                             <field name="od19_payment_product_term_id"/>
@@ -18,9 +18,18 @@
                             <field name="od19_warranty_term_id"/>
                             <field name="od19_credit_term_id"/>
                         </group>
-                        <group string="Combined Terms Preview">
-                            <field name="od19_terms_text" nolabel="1" readonly="1"/>
+                        <group string="Custom Text (this document only)">
+                            <field name="od19_price_term_text" placeholder="Type custom text for this document (replaces the selected template)"/>
+                            <field name="od19_delivery_term_text" placeholder="Type custom text for this document (replaces the selected template)"/>
+                            <field name="od19_payment_product_term_text" placeholder="Type custom text for this document (replaces the selected template)"/>
+                            <field name="od19_payment_engineering_term_text" placeholder="Type custom text for this document (replaces the selected template)"/>
+                            <field name="od19_validity_term_text" placeholder="Type custom text for this document (replaces the selected template)"/>
+                            <field name="od19_warranty_term_text" placeholder="Type custom text for this document (replaces the selected template)"/>
+                            <field name="od19_credit_term_text" placeholder="Type custom text for this document (replaces the selected template)"/>
                         </group>
+                    </group>
+                    <group string="Combined Terms Preview">
+                        <field name="od19_terms_text" nolabel="1" readonly="1"/>
                     </group>
                 </page>
             </xpath>

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
 
 # ชื่อของ tier definition ทั้งสองรายการใช้เป็นกุญแจอ้างอิงในการ sync
 OD19_SALE_TIER_MANAGER = "Sale Order Approval (Sales Manager)"
@@ -23,6 +24,39 @@ class ResCompany(models.Model):
         help="Sale orders at or above this amount require approval from a Sales "
         "Director.",
     )
+
+    @api.constrains(
+        "od19_so_manager_approval_threshold",
+        "od19_so_director_approval_threshold",
+    )
+    def _check_od19_sale_approval_thresholds(self):
+        """Keep the two approval bands coherent (manager must not exceed director).
+
+        When the manager threshold is set above the director threshold the
+        manager approval band becomes empty, so the Sales Manager tier would
+        silently never apply. Block the configuration instead of accepting a
+        matrix that quietly disables an approval step.
+        """
+        for company in self:
+            manager = company.od19_so_manager_approval_threshold
+            director = company.od19_so_director_approval_threshold
+            if manager > director:
+                raise ValidationError(
+                    _(
+                        "Cannot set the Sale Order Manager Approval Threshold "
+                        "(%(manager)s) above the Sales Director Approval "
+                        "Threshold (%(director)s) because the Sales Manager "
+                        "approval band would never apply. Go to Settings \u203a "
+                        "Companies \u203a %(company)s \u203a Sale Order "
+                        "Approvals, then set the manager threshold at or below "
+                        "the director threshold and try again."
+                    )
+                    % {
+                        "manager": manager,
+                        "director": director,
+                        "company": company.display_name,
+                    }
+                )
 
     def _od19_sale_tier_domains(self):
         """คืนค่า domain ของ tier เป็น string literal ตามวงเงินของบริษัท

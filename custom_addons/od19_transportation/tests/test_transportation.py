@@ -147,3 +147,38 @@ class TestTransportation(TransactionCase):
         self.assertEqual(order.validation_status, 'validated')
         order.action_confirm()
         self.assertEqual(order.state, 'confirmed')
+
+    def test_confirm_gate_is_server_side(self):
+        """The confirm gate must block a direct model/RPC call, not just the UI."""
+        order = self._create_transport_order(transport_cost=5000.0)
+        order.write({'vehicle_id': False})
+        with self.assertRaises(UserError) as cm:
+            order.action_confirm()
+        self.assertIn('Vehicle', str(cm.exception))
+
+    def test_confirm_gate_lists_all_missing_fields(self):
+        """Multiple missing gate fields must be reported in one aggregated message."""
+        order = self._create_transport_order(transport_cost=5000.0)
+        order.write({'vehicle_id': False, 'driver_id': False})
+        with self.assertRaises(UserError) as cm:
+            order.action_confirm()
+        message = str(cm.exception)
+        self.assertIn('Vehicle', message)
+        self.assertIn('Driver', message)
+
+    def test_start_transit_message_is_actionable(self):
+        """Starting transit from draft must name the offending status."""
+        order = self._create_transport_order()
+        with self.assertRaises(UserError) as cm:
+            order.action_start_transit()
+        self.assertIn('draft', str(cm.exception))
+
+    def test_cancel_delivered_message_is_actionable(self):
+        """Cancelling a delivered order must name the offending status."""
+        order = self._create_transport_order()
+        order.action_confirm()
+        order.action_start_transit()
+        order.action_deliver()
+        with self.assertRaises(UserError) as cm:
+            order.action_cancel()
+        self.assertIn('delivered', str(cm.exception))

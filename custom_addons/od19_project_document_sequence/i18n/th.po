@@ -18,11 +18,6 @@ msgstr ""
 "X-Generator: Auto-Info translation pipeline\n"
 
 #. module: od19_project_document_sequence
-#: model:ir.model,name:od19_project_document_sequence.model_hr_department
-msgid "Department"
-msgstr "แผนก"
-
-#. module: od19_project_document_sequence
 #: model:ir.model.fields,help:od19_project_document_sequence.field_project_project__od19_project_type
 msgid ""
 "Determines the prefix used in the Job Number. od19_department_id is declared"
@@ -30,18 +25,6 @@ msgid ""
 msgstr ""
 "กำหนดคำนำหน้าที่ใช้ในเลขที่งาน โดย od19_department_id ถูกประกาศไว้ใน "
 "od19_project_analytic"
-
-#. module: od19_project_document_sequence
-#: model:ir.model.fields,field_description:od19_project_document_sequence.field_hr_department__display_name
-#: model:ir.model.fields,field_description:od19_project_document_sequence.field_res_users__display_name
-msgid "Display Name"
-msgstr "ชื่อที่แสดง"
-
-#. module: od19_project_document_sequence
-#: model:ir.model.fields,field_description:od19_project_document_sequence.field_hr_department__id
-#: model:ir.model.fields,field_description:od19_project_document_sequence.field_res_users__id
-msgid "ID"
-msgstr "ID"
 
 #. module: od19_project_document_sequence
 #: model:ir.model.fields,field_description:od19_project_document_sequence.field_res_users__od19_initials
@@ -164,8 +147,3 @@ msgstr ""
 #: model:ir.model.fields,field_description:od19_project_document_sequence.field_project_task__od19_task_code
 msgid "Task Code"
 msgstr "รหัสงาน"
-
-#. module: od19_project_document_sequence
-#: model:ir.model,name:od19_project_document_sequence.model_res_users
-msgid "User"
-msgstr "ผู้ใช้"

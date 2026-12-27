@@ -10,7 +10,10 @@
     ใช้หลังแก้ไขโค้ด Python / ไฟล์ config (Odoo ต้องรีสตาร์ทให้การเปลี่ยนแปลงมีผล)
     ถ้าขั้นตอนใดล้มเหลวจะหยุดทันที (ไม่ไปต่อ) และรายงาน exit code
 
-    ข้อกำหนดของโปรเจกต์: ให้บริการฐานข้อมูล odoo19_pdev, odoo19_puat และ odoo19_hist
+    ข้อกำหนดของโปรเจกต์: ให้บริการฐานข้อมูล odoo19_pdev และ odoo19_hist
+
+    ข้ามแพลตฟอร์ม: สคริปต์ตรวจ OS เองแล้วเลือกคำสั่ง PowerShell ที่เข้ากันได้
+    (Windows: powershell · Ubuntu/Linux: pwsh)
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\STEP-RESTART-Odoo19.ps1
@@ -30,14 +33,19 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$Root  = $PSScriptRoot
+$Root = $PSScriptRoot
+
+# โหลดคลังฟังก์ชันข้ามแพลตฟอร์ม (Windows + Ubuntu/Linux)
+. (Join-Path $Root "od19-platform.ps1")
+
+$Pwsh  = Get-Od19PwshCommand
 $Stop  = Join-Path $Root "STEP-STOP-Odoo19.ps1"
 $Start = Join-Path $Root "STEP-3-Start-Odoo19.ps1"
 
 function Invoke-StepScript([string]$Path, [string[]]$Arguments) {
     if (-not (Test-Path -LiteralPath $Path)) { throw "ไม่พบสคริปต์: $Path" }
     Write-Host "`n=== เรียก $(Split-Path -Leaf $Path) ===" -ForegroundColor Cyan
-    & powershell -NoProfile -ExecutionPolicy Bypass -File $Path @Arguments
+    & $Pwsh -NoProfile -ExecutionPolicy Bypass -File $Path @Arguments
     if ($LASTEXITCODE -ne 0) { throw "$(Split-Path -Leaf $Path) ล้มเหลว (exit $LASTEXITCODE)" }
 }
 

@@ -9,7 +9,7 @@ from .internal_issue_common import QUEUE_REQUEST_STATE
 class HelpdeskQueueRequest(models.Model):
     _name = "helpdesk.queue.request"
     _description = "Internal Issue Queue Jump Request"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "create_date desc"
 
     name = fields.Char(string="Request Number", readonly=True, default="ใหม่")
@@ -75,6 +75,46 @@ class HelpdeskQueueRequest(models.Model):
             rec.approver_reporter_head_id = reporter_head or team_head
 
     # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Document checks enforced before a queue-jump request is submitted.
+
+        A request whose approvers cannot be resolved would sit forever in a
+        "waiting" state, so both approval layers are required up front. The
+        messages answer What / Where / What-to-do.
+        """
+        section = _("Queue Jump Request")
+        fields_required = [
+            "ticket_id",
+            "requested_by",
+            "reason",
+            "approver_reporter_head_id",
+            "approver_team_head_id",
+        ]
+        section_map = {field_name: section for field_name in fields_required}
+        fix_map = {
+            "ticket_id": _("select the issue to jump"),
+            "requested_by": _("select the requester"),
+            "reason": _("describe why the issue must jump the queue"),
+            "approver_reporter_head_id": _(
+                "select the reporter's department-head approver"
+            ),
+            "approver_team_head_id": _("select the queue owner team-lead approver"),
+        }
+        return {"submit": (fields_required, section_map, fix_map)}
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
+    # ------------------------------------------------------------------
     # Workflow
     # ------------------------------------------------------------------
     def _check_approval_right(self, *approvers):
@@ -99,7 +139,14 @@ class HelpdeskQueueRequest(models.Model):
     def action_submit(self):
         for rec in self:
             if rec.state != "draft":
-                raise UserError(_("Only draft requests can be submitted"))
+                raise UserError(
+                    _(
+                        "Cannot submit this queue-jump request because it is in "
+                        "'%(state)s' status. Only draft requests can be submitted."
+                    )
+                    % {"state": rec.state}
+                )
+            rec._od19_gate("submit", _("submit this queue-jump request"))
             if not rec.deadline:
                 hours = float(
                     self.env["ir.config_parameter"]
@@ -114,7 +161,15 @@ class HelpdeskQueueRequest(models.Model):
     def action_approve_reporter_head(self):
         for rec in self:
             if rec.state != "waiting_reporter_head":
-                raise UserError(_("This request is not yet ready for department-head approval"))
+                raise UserError(
+                    _(
+                        "Cannot approve this queue-jump request at the "
+                        "department-head step because it is in '%(state)s' status. "
+                        "Only requests waiting for department-head approval can be "
+                        "approved here."
+                    )
+                    % {"state": rec.state}
+                )
             rec._check_approval_right(rec.approver_reporter_head_id)
             rec.reporter_head_approved = True
             rec.state = "waiting_team_head"
@@ -123,7 +178,14 @@ class HelpdeskQueueRequest(models.Model):
     def action_approve_team_head(self):
         for rec in self:
             if rec.state != "waiting_team_head":
-                raise UserError(_("This request is not yet ready for team-lead approval"))
+                raise UserError(
+                    _(
+                        "Cannot approve this queue-jump request at the team-lead "
+                        "step because it is in '%(state)s' status. Only requests "
+                        "waiting for team-lead approval can be approved here."
+                    )
+                    % {"state": rec.state}
+                )
             rec._check_approval_right(rec.approver_team_head_id)
             rec.team_head_approved = True
             rec.state = "approved"
@@ -137,7 +199,14 @@ class HelpdeskQueueRequest(models.Model):
                 "waiting_reporter_head",
                 "waiting_team_head",
             ):
-                raise UserError(_("Rejecting a request in this state is not allowed"))
+                raise UserError(
+                    _(
+                        "Cannot reject this queue-jump request because it is in "
+                        "'%(state)s' status. Only draft requests or requests still "
+                        "awaiting approval can be rejected."
+                    )
+                    % {"state": rec.state}
+                )
             if not self.env.su and self.env.user != rec.requested_by:
                 rec._check_approval_right(
                     rec.approver_reporter_head_id,

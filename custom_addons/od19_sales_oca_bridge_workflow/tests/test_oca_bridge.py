@@ -141,9 +141,22 @@ class TestOcaBridge(TransactionCase):
         self.assertEqual(order.state, "waiting_approval")
         self.assertTrue(order.review_ids)
         self.assertIn(order.validation_status, ("pending", "waiting"))
-        # Cannot confirm before validation
-        with self.assertRaises(ValidationError):
+        # Cannot confirm before validation -> actionable message (What / Where /
+        # What-to-do).
+        with self.assertRaises(ValidationError) as cm:
             order.action_confirm()
+        message = str(cm.exception)
+        self.assertIn("Go to", message)
+        self.assertIn("Reviews", message)
+
+    def test_manager_threshold_above_director_is_blocked(self):
+        company = self.env.company
+        company.od19_so_director_approval_threshold = 3000000.0
+        with self.assertRaises(ValidationError) as cm:
+            company.od19_so_manager_approval_threshold = 5000000.0
+        message = str(cm.exception)
+        self.assertIn("Go to", message)
+        self.assertIn("Director", message)
 
     def test_director_threshold_order_waits_for_approval(self):
         order = self._create_order(12000000)

@@ -1,6 +1,6 @@
 {
     "name": "Service Maintenance (Helpdesk to Maintenance)",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "summary": "Integrated Helpdesk -> Maintenance service workflow "
     "(site/equipment context, diagnosis, root cause, testing, parts, service history)",
     "category": "After-Sales",
@@ -15,6 +15,7 @@
         "stock",
         "purchase",
         "mail",
+        "od19_validation",
     ],
     "data": [
         "security/od19_service_maintenance_security.xml",

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Purchase Document Sequence (OD19)",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.2.0",
     "summary": "ISO document numbering per department for Purchase Request and Purchase Order",
     "description": """
 Adds department-based document sequences for purchase documents.
@@ -21,6 +21,7 @@ Each department can have its own Purchase Request and Purchase Order sequence
         "data/ir_sequence_data.xml",
         "views/hr_department_views.xml",
         "views/purchase_order_views.xml",
+        "views/purchase_request_line_make_purchase_order_views.xml",
     ],
     "installable": True,
     "application": False,

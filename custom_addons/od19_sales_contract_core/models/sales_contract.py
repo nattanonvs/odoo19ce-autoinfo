@@ -5,7 +5,7 @@ from odoo.exceptions import UserError, ValidationError
 class Od19SalesContract(models.Model):
     _name = "od19.sales.contract"
     _description = "Sales Master Contract"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
 
     name = fields.Char(required=True, tracking=True)
     partner_id = fields.Many2one("res.partner", required=True, tracking=True)
@@ -168,6 +168,7 @@ class Od19SalesContract(models.Model):
     def action_recognize_revenue(self):
         """Recognize the revenue of every obligation that still has a balance."""
         self.ensure_one()
+        self._od19_gate("recognize", _("recognize revenue for this contract"))
         pending = self.revenue_line_ids.filtered(
             lambda line: line._od19_target_recognized_amount()
             - line.recognized_amount
@@ -206,11 +207,65 @@ class Od19SalesContract(models.Model):
                     _("Contract end date cannot be earlier than start date.")
                 )
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        return {
+            "activate": (
+                ["limit_amount", "start_date", "end_date"],
+                {
+                    "limit_amount": _("Contract"),
+                    "start_date": _("Contract"),
+                    "end_date": _("Contract"),
+                },
+                {
+                    "limit_amount": _("enter the contract limit amount"),
+                    "start_date": _("set the start date"),
+                    "end_date": _("set the end date"),
+                },
+            ),
+            "recognize": (
+                [
+                    "revenue_journal_id",
+                    "deferred_revenue_account_id",
+                    "revenue_account_id",
+                ],
+                {
+                    "revenue_journal_id": _("Revenue (TFRS 15)"),
+                    "deferred_revenue_account_id": _("Revenue (TFRS 15)"),
+                    "revenue_account_id": _("Revenue (TFRS 15)"),
+                },
+                {
+                    "revenue_journal_id": _("select the revenue journal"),
+                    "deferred_revenue_account_id": _(
+                        "select the deferred revenue account"
+                    ),
+                    "revenue_account_id": _("select the revenue account"),
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_approve(self):
         for contract in self:
             if contract.state != "draft":
                 raise UserError(
-                    _("Only draft contracts can be approved.")
+                    _(
+                        "Cannot approve this contract because it is in "
+                        "'%(state)s' status. Only a contract in 'Draft' can be "
+                        "approved."
+                    )
+                    % {"state": contract.state}
                 )
             contract.state = "approved"
         return True
@@ -219,8 +274,14 @@ class Od19SalesContract(models.Model):
         for contract in self:
             if contract.state not in ("approved", "active"):
                 raise UserError(
-                    _("Only approved contracts can be activated.")
+                    _(
+                        "Cannot activate this contract because it is in "
+                        "'%(state)s' status. Only an approved contract can be "
+                        "activated."
+                    )
+                    % {"state": contract.state}
                 )
+            contract._od19_gate("activate", _("activate this contract"))
             contract.state = "active"
         return True
 
@@ -228,7 +289,12 @@ class Od19SalesContract(models.Model):
         for contract in self:
             if contract.state not in ("approved", "active"):
                 raise UserError(
-                    _("Only approved or active contracts can be closed.")
+                    _(
+                        "Cannot close this contract because it is in "
+                        "'%(state)s' status. Only a contract that is 'Approved' "
+                        "or 'Active' can be closed."
+                    )
+                    % {"state": contract.state}
                 )
             contract.state = "closed"
         return True
@@ -237,7 +303,12 @@ class Od19SalesContract(models.Model):
         for contract in self:
             if contract.state != "closed":
                 raise UserError(
-                    _("Only closed contracts can be reset to draft.")
+                    _(
+                        "Cannot reset this contract to draft because it is in "
+                        "'%(state)s' status. Only a 'Closed' contract can be "
+                        "reset to draft."
+                    )
+                    % {"state": contract.state}
                 )
             contract.state = "draft"
         return True

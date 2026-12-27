@@ -185,3 +185,85 @@ class TestBringForward(TransactionCase):
 
         with self.assertRaises(ValidationError):
             bf._validate_post()
+
+    # ------------------------------------------------------------------
+    # P5 -- actionable guards & server-side state control
+    # ------------------------------------------------------------------
+    def _create_computed_balanced(self):
+        """Manual bring forward, computed, with a balanced non-empty target."""
+        bf = self._create_bring_forward(mode="manual")
+        move = self._create_posted_move(debit=500.0, credit=500.0)
+        move.od19_customer_bf_id = bf.id
+        bf.action_compute()
+        self._line_for(bf, self.debit_account).target_total_debit = 600.0
+        self._line_for(bf, self.credit_account).target_total_credit = 600.0
+        return bf
+
+    def test_post_twice_is_blocked(self):
+        bf = self._create_computed_balanced()
+        bf.action_post()
+        self.assertEqual(bf.state, "posted")
+        # A second post attempt (e.g. through RPC) must be refused server side.
+        with self.assertRaises(UserError) as cm:
+            bf.action_post()
+        self.assertIn("Posted", str(cm.exception))
+
+    def test_compute_after_post_is_actionable(self):
+        bf = self._create_computed_balanced()
+        bf.action_post()
+        with self.assertRaises(UserError) as cm:
+            bf.action_compute()
+        self.assertIn("Posted", str(cm.exception))
+
+    def test_gather_manual_mode_is_actionable(self):
+        bf = self._create_bring_forward(mode="manual")
+        with self.assertRaises(UserError) as cm:
+            bf.action_gather()
+        message = str(cm.exception)
+        self.assertIn("Manual", message)
+        self.assertIn("Automatic", message)
+
+    def test_gather_period_from_after_to_is_actionable(self):
+        bf = self._create_bring_forward(
+            mode="auto", date_from="2026-02-01", date_to="2026-01-01"
+        )
+        with self.assertRaises(UserError) as cm:
+            bf.action_gather()
+        self.assertIn("Period From", str(cm.exception))
+
+    def test_compute_with_draft_invoice_is_actionable(self):
+        bf = self._create_bring_forward(mode="manual")
+        partner = self.env["res.partner"].create({"name": "BF Draft Customer"})
+        sale_journal = self.env["account.journal"].search(
+            [("type", "=", "sale"), ("company_id", "=", self.company.id)], limit=1
+        )
+        invoice = self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": partner.id,
+                "journal_id": sale_journal.id,
+                "invoice_date": self.company_bring_forward_date(),
+                "date": self.company_bring_forward_date(),
+                "invoice_line_ids": [
+                    Command.create(
+                        {
+                            "name": "BF Test Line",
+                            "quantity": 1,
+                            "price_unit": 250.0,
+                            "account_id": self.credit_account.id,
+                        }
+                    )
+                ],
+            }
+        )
+        # A still-draft invoice linked to the bring forward blocks compute.
+        invoice.od19_customer_bf_id = bf.id
+        with self.assertRaises(ValidationError) as cm:
+            bf.action_compute()
+        self.assertIn("Customer Invoices", str(cm.exception))
+
+    def test_post_without_data_is_actionable(self):
+        bf = self._create_bring_forward(mode="manual")
+        with self.assertRaises(ValidationError) as cm:
+            bf.action_post()
+        self.assertIn("no data", str(cm.exception))

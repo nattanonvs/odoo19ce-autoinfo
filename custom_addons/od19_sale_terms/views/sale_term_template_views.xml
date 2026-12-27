@@ -65,6 +65,7 @@
         name="Sale Term Templates"
         parent="sale.menu_sale_config"
         action="action_od19_sale_term_template"
+        groups="sales_team.group_sale_manager"
         sequence="90"
     />
 

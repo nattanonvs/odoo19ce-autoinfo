@@ -107,9 +107,11 @@ class Od19IsoDistributionList(models.Model):
             if rec.state == ACTIVE:
                 continue
             if not rec.line_ids:
-                raise UserError(
-                    _("At least one recipient is required before activating the distribution list")
-                )
+                raise UserError(_(
+                    "Cannot activate this distribution list because it has no "
+                    "recipient. Go to Distribution Register \u203a Recipient, "
+                    "then add at least one recipient and try again."
+                ))
             # ทะเบียน active อื่นของเอกสารเดียวกัน → superseded
             siblings = self.search([
                 ("document_id", "=", rec.document_id.id),
@@ -131,7 +133,11 @@ class Od19IsoDistributionList(models.Model):
     def action_reset_draft(self):
         for rec in self:
             if rec.state == SUPERSEDED:
-                raise UserError(_("Cannot reset the state from superseded"))
+                raise UserError(_(
+                    "Cannot reset this distribution list to draft because it "
+                    "is superseded. Go to Distribution Register \u203a Status, "
+                    "then create a new revision instead and try again."
+                ))
             rec.state = DRAFT
 
 

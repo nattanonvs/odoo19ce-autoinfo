@@ -32,14 +32,31 @@ class AccountMoveCancelReason(models.TransientModel):
     def action_confirm(self):
         self.ensure_one()
         if not self.move_ids:
-            raise UserError(self.env._("No journal entries selected."))
+            raise UserError(
+                self.env._(
+                    "Cannot cancel because no journal entries are selected. "
+                    "Go to the Journal Entries list, tick the entries to "
+                    "cancel, then open the Cancel wizard again."
+                )
+            )
         if not self.reason or not self.reason.strip():
-            raise UserError(self.env._("Please provide a cancel reason."))
+            raise UserError(
+                self.env._(
+                    "Cannot cancel because the cancel reason is empty. Go to "
+                    "the Cancel Reason field, type why the entries are being "
+                    "cancelled, then click Confirm again."
+                )
+            )
 
         moves = self.move_ids.filtered(lambda m: m.state in ("draft", "posted"))
         if not moves:
             raise UserError(
-                self.env._("None of the selected entries can be cancelled.")
+                self.env._(
+                    "Cannot cancel because none of the selected entries are "
+                    "in the 'Draft' or 'Posted' state. Go to the Journal "
+                    "Entries list, select draft or posted entries, then try "
+                    "again."
+                )
             )
 
         # Store the reason on every move before cancelling.

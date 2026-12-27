@@ -44,6 +44,31 @@ class PurchaseRequest(models.Model):
         string="Reason is required",
         compute="_compute_od19_justification_required",
     )
+    od19_has_shortfall = fields.Boolean(
+        string="Has Shortfall",
+        compute="_compute_od19_shortfall",
+        help="Set when at least one line was ordered for less than requested.",
+    )
+    od19_shortfall_value = fields.Monetary(
+        string="Shortfall Value",
+        currency_field="currency_id",
+        compute="_compute_od19_shortfall",
+    )
+    od19_shortfall_pct = fields.Float(
+        string="Shortfall (%)",
+        compute="_compute_od19_shortfall",
+    )
+    od19_shortfall_reason = fields.Text(
+        string="Shortfall Reason",
+        tracking=True,
+        help="Why the request is closed although some quantity was not ordered. "
+        "Required when closing a request that has a shortfall.",
+    )
+    od19_closed_shortfall = fields.Boolean(
+        string="Closed with Shortfall",
+        tracking=True,
+        copy=False,
+    )
 
     @api.model
     def default_get(self, fields_list):
@@ -71,6 +96,45 @@ class PurchaseRequest(models.Model):
                 rec.department_id = rec.requested_by.employee_id.department_id
             else:
                 rec.department_id = False
+
+    @api.depends(
+        "line_ids.od19_qty_shortfall",
+        "line_ids.od19_shortfall_value",
+        "estimated_cost",
+    )
+    def _compute_od19_shortfall(self):
+        for rec in self:
+            value = sum(rec.line_ids.mapped("od19_shortfall_value"))
+            qty = sum(rec.line_ids.mapped("od19_qty_shortfall"))
+            rec.od19_has_shortfall = qty > 0.0
+            rec.od19_shortfall_value = value
+            rec.od19_shortfall_pct = (
+                value / rec.estimated_cost * 100.0 if rec.estimated_cost else 0.0
+            )
+
+    def _od19_shortfall_authorized(self):
+        """Whether the current user may close a shortfall request on their own.
+
+        A close is allowed without the manager group when the shortfall stays
+        within the company tolerance, measured either in percentage of the
+        request value or as an absolute amount. The two limits act as an OR:
+        meeting either one is enough.
+        """
+        self.ensure_one()
+        if self.env.user.has_group(
+            "purchase_request.group_purchase_request_manager"
+        ):
+            return True
+        company = self.company_id
+        if (
+            company.od19_pr_shortfall_tol_pct
+            and self.od19_shortfall_pct <= company.od19_pr_shortfall_tol_pct
+        ):
+            return True
+        return bool(
+            company.od19_pr_shortfall_tol_amount
+            and self.od19_shortfall_value <= company.od19_pr_shortfall_tol_amount
+        )
 
     # ------------------------------------------------------------------
     # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
@@ -127,6 +191,42 @@ class PurchaseRequest(models.Model):
     def button_rejected(self):
         result = super().button_rejected()
         self._od19_notify_requester("rejected")
+        return result
+
+    def button_done(self):
+        """Close the request, keeping the "shortfall authority" explicit.
+
+        A request may be closed while some quantity was never ordered, but the
+        decision stays with a human: a reason is always required, and a
+        shortfall beyond the company tolerance needs a Purchase Request
+        Manager. Closing stays a deliberate action (never triggered by the
+        ordered quantity alone).
+        """
+        for rec in self:
+            if not rec.od19_has_shortfall:
+                continue
+            if not rec.od19_shortfall_reason:
+                raise UserError(
+                    _(
+                        "Please set the Shortfall Reason before closing %(name)s: "
+                        "it still has %(qty)s unit(s) not ordered.",
+                        name=rec.name,
+                        qty=sum(rec.line_ids.mapped("od19_qty_shortfall")),
+                    )
+                )
+            if not rec._od19_shortfall_authorized():
+                raise UserError(
+                    _(
+                        "The shortfall on %(name)s (%(pct).2f%% / %(value).2f) is "
+                        "above the allowed tolerance. A Purchase Request Manager "
+                        "must close it.",
+                        name=rec.name,
+                        pct=rec.od19_shortfall_pct,
+                        value=rec.od19_shortfall_value,
+                    )
+                )
+        result = super().button_done()
+        self.filtered("od19_has_shortfall").write({"od19_closed_shortfall": True})
         return result
 
     def _od19_notify_approver(self):

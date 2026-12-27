@@ -1,0 +1,95 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* od19_accounting_cheque
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-21 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_accounting_cheque
+#. odoo-python
+#: code:addons/od19_accounting_cheque/models/:0
+msgid "Cannot confirm this cheque book because it has no cheque leaves. Go to the cheque book, click \"List Cheques\" to generate the leaves, then click \"Confirm\" and try again."
+msgstr "ไม่สามารถยืนยันสมุดเช็คนี้ได้ เนื่องจากยังไม่มีใบเช็ค กรุณาไปที่สมุดเช็ค คลิก \"สร้างรายการเช็ค (List Cheques)\" เพื่อสร้างใบเช็ค แล้วคลิก \"ยืนยัน\" และลองอีกครั้ง"
+
+#. module: od19_accounting_cheque
+#. odoo-python
+#: code:addons/od19_accounting_cheque/models/:0
+msgid "Cannot deposit this cheque because no bank journal with a default account is set. Go to Cheque Details › Bank Account, then select a bank journal that has a default account and try again."
+msgstr "ไม่สามารถฝากเช็คนี้ได้ เนื่องจากยังไม่ได้กำหนดสมุดรายวันธนาคารที่มีบัญชีค่าเริ่มต้น กรุณาไปที่ รายละเอียดเช็ค › บัญชีธนาคาร แล้วเลือกสมุดรายวันธนาคารที่มีบัญชีค่าเริ่มต้น และลองอีกครั้ง"
+
+#. module: od19_accounting_cheque
+#. odoo-python
+#: code:addons/od19_accounting_cheque/models/:0
+msgid "Cannot deposit this cheque because the Cheque Received Account is not set. Go to Settings › Cheque Management › Cheque Received Account, then select the account and try again."
+msgstr "ไม่สามารถฝากเช็คนี้ได้ เนื่องจากยังไม่ได้กำหนดบัญชีรับเช็ค กรุณาไปที่ ตั้งค่า › การจัดการเช็ค › บัญชีรับเช็ค แล้วเลือกบัญชี และลองอีกครั้ง"
+
+#. module: od19_accounting_cheque
+#. odoo-python
+#: code:addons/od19_accounting_cheque/models/:0
+msgid "Cannot generate cheque leaves because First Cheque No '%(value)s' has no digit. Go to the cheque book › First Cheque No, then enter a number that contains at least one digit and try again."
+msgstr "ไม่สามารถสร้างใบเช็คได้ เนื่องจากเลขเช็คเริ่มต้น '%(value)s' ไม่มีตัวเลข กรุณาไปที่ สมุดเช็ค › เลขเช็คเริ่มต้น แล้วป้อนตัวเลขที่มีอย่างน้อยหนึ่งหลัก และลองอีกครั้ง"
+
+#. module: od19_accounting_cheque
+#. odoo-python
+#: code:addons/od19_accounting_cheque/models/:0
+msgid "Cannot post this cheque because the Bank Account is not set. Go to Cheque Details › Bank Account, then select a bank journal that has a default account and try again."
+msgstr "ไม่สามารถผ่านรายการเช็คนี้ได้ เนื่องจากยังไม่ได้กำหนดบัญชีธนาคาร กรุณาไปที่ รายละเอียดเช็ค › บัญชีธนาคาร แล้วเลือกสมุดรายวันธนาคารที่มีบัญชีค่าเริ่มต้น และลองอีกครั้ง"
+
+#. module: od19_accounting_cheque
+#. odoo-python
+#: code:addons/od19_accounting_cheque/models/:0
+msgid "Cannot post this cheque because the Cheque Paid Account is not set. Go to Settings › Cheque Management › Cheque Paid Account, then select the account and try again."
+msgstr "ไม่สามารถผ่านรายการเช็คนี้ได้ เนื่องจากยังไม่ได้กำหนดบัญชีจ่ายเช็ค กรุณาไปที่ ตั้งค่า › การจัดการเช็ค › บัญชีจ่ายเช็ค แล้วเลือกบัญชี และลองอีกครั้ง"
+
+#. module: od19_accounting_cheque
+#. odoo-python
+#: code:addons/od19_accounting_cheque/models/:0
+msgid "Cannot post this cheque because the Cheque Received Account is not set. Go to Settings › Cheque Management › Cheque Received Account, then select the account and try again."
+msgstr "ไม่สามารถผ่านรายการเช็คนี้ได้ เนื่องจากยังไม่ได้กำหนดบัญชีรับเช็ค กรุณาไปที่ ตั้งค่า › การจัดการเช็ค › บัญชีรับเช็ค แล้วเลือกบัญชี และลองอีกครั้ง"
+
+#. module: od19_accounting_cheque
+#. odoo-python
+#: code:addons/od19_accounting_cheque/models/:0
+msgid "Cannot register this cheque as a receipt because it is an issued (supplier) cheque. Go to Cheque Details › Type, then set the Type to 'Customer Cheque (Received)' and try again."
+msgstr "ไม่สามารถบันทึกเช็คนี้เป็นการรับเงินได้ เนื่องจากเป็นเช็คที่ออกให้ผู้ขาย (เช็คจ่าย) กรุณาไปที่ รายละเอียดเช็ค › ประเภท แล้วตั้งค่าประเภทเป็น 'เช็คลูกค้า (รับเข้า)' และลองอีกครั้ง"
+
+#. module: od19_accounting_cheque
+#. odoo-python
+#: code:addons/od19_accounting_cheque/models/:0
+msgid "Cannot register this cheque as a receipt because the 'Cheque (Received)' payment method is missing. Go to Accounting › Configuration › Payment Methods, then make sure the 'Cheque (Received)' method exists and try again."
+msgstr "ไม่สามารถบันทึกเช็คนี้เป็นการรับเงินได้ เนื่องจากไม่พบวิธีชำระเงิน 'เช็ค (รับเข้า)' กรุณาไปที่ บัญชี › ตั้งค่า › วิธีชำระเงิน แล้วตรวจสอบว่ามีวิธี 'เช็ค (รับเข้า)' อยู่ และลองอีกครั้ง"
+
+#. module: od19_accounting_cheque
+#. odoo-python
+#: code:addons/od19_accounting_cheque/models/:0
+msgid "Cannot save this cheque because Amount cannot be negative. Go to Cheque Details › Amount, then enter a positive amount and try again."
+msgstr "ไม่สามารถบันทึกเช็คนี้ได้ เนื่องจากจำนวนเงินต้องไม่ติดลบ กรุณาไปที่ รายละเอียดเช็ค › จำนวนเงิน แล้วป้อนจำนวนเงินที่เป็นบวก และลองอีกครั้ง"
+
+#. module: od19_accounting_cheque
+#. odoo-python
+#: code:addons/od19_accounting_cheque/models/:0
+msgid "Cannot save this cheque because Amount must be greater than zero. Go to Cheque Details › Amount, then enter an amount greater than zero and try again."
+msgstr "ไม่สามารถบันทึกเช็คนี้ได้ เนื่องจากจำนวนเงินต้องมากกว่าศูนย์ กรุณาไปที่ รายละเอียดเช็ค › จำนวนเงิน แล้วป้อนจำนวนเงินที่มากกว่าศูนย์ และลองอีกครั้ง"
+
+#. module: od19_accounting_cheque
+#. odoo-python
+#: code:addons/od19_accounting_cheque/models/:0
+msgid "Cannot save this cheque because Cheque Number %(name)s is already used in this book. Go to Cheque Details › Cheque Number, then enter a number that is not used yet and try again."
+msgstr "ไม่สามารถบันทึกเช็คนี้ได้ เนื่องจากเลขที่เช็ค %(name)s ถูกใช้ไปแล้วในสมุดนี้ กรุณาไปที่ รายละเอียดเช็ค › เลขที่เช็ค แล้วป้อนเลขที่เช็คที่ยังไม่ถูกใช้ และลองอีกครั้ง"
+
+#. module: od19_accounting_cheque
+#. odoo-python
+#: code:addons/od19_accounting_cheque/models/:0
+msgid "Cannot save this cheque because Due Date is before the Cheque Date. Go to Cheque Details › Due Date, then set a date on or after the cheque date and try again."
+msgstr "ไม่สามารถบันทึกเช็คนี้ได้ เนื่องจากวันครบกำหนดอยู่ก่อนวันที่เช็ค กรุณาไปที่ รายละเอียดเช็ค › วันครบกำหนด แล้วกำหนดวันที่เป็นวันเดียวกับหรือหลังวันที่เช็ค และลองอีกครั้ง"
+

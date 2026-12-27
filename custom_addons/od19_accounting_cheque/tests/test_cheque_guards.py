@@ -219,3 +219,102 @@ class TestChequeGuards(TransactionCase):
         self.assertIn("Cannot save this cheque", message)
         self.assertIn("is already used in this book", message)
         self.assertIn("try again", message)
+
+    # ------------------------------------------------------------------
+    # Company / journal configuration gates (L4)
+    # ------------------------------------------------------------------
+    def test_confirm_customer_requires_cheque_received_account(self):
+        """A missing Cheque Received Account points at the settings."""
+        self.env.company.cheque_received_account_id = False
+        cheque = self.env["account.cheque"].create(self._base_vals(
+            journal_id=self.bank_journal.id,
+        ))
+        with self.assertRaises(UserError) as ctx:
+            cheque.action_confirm()
+        message = str(ctx.exception)
+        self.assertIn("Cannot post this cheque", message)
+        self.assertIn("Cheque Received Account is not set", message)
+        self.assertIn("Go to Settings", message)
+        self.assertIn("try again", message)
+        self.assertEqual(cheque.state, "draft")
+
+    def test_cheque_paid_account_missing_is_actionable(self):
+        self.env.company.cheque_paid_account_id = False
+        cheque = self.env["account.cheque"].create(self._base_vals())
+        with self.assertRaises(UserError) as ctx:
+            cheque._get_cheque_paid_account_id()
+        message = str(ctx.exception)
+        self.assertIn("Cannot post this cheque", message)
+        self.assertIn("Cheque Paid Account is not set", message)
+        self.assertIn("Go to Settings", message)
+
+    def test_bank_account_not_set_is_actionable(self):
+        """A cheque without a usable bank account names the cheque field."""
+        cheque = self.env["account.cheque"].create(self._base_vals())
+        with self.assertRaises(UserError) as ctx:
+            cheque._get_bank_account_id()
+        message = str(ctx.exception)
+        self.assertIn("Cannot post this cheque", message)
+        self.assertIn("Bank Account is not set", message)
+        self.assertIn("Go to Cheque Details", message)
+        self.assertIn("try again", message)
+
+    # ------------------------------------------------------------------
+    # Register payment / deposit gates (L4)
+    # ------------------------------------------------------------------
+    def test_register_payment_supplier_is_actionable(self):
+        cheque = self.env["account.cheque"].create(self._base_vals(
+            cheque_type="supplier",
+            partner_id=self.supplier.id,
+            pay_to="Guard Supplier",
+            bank_id=self.bank.id,
+            journal_id=self.bank_journal.id,
+        ))
+        with self.assertRaises(UserError) as ctx:
+            cheque.action_register_payment()
+        message = str(ctx.exception)
+        self.assertIn("Cannot register this cheque as a receipt", message)
+        self.assertIn("Go to Cheque Details", message)
+        self.assertIn("try again", message)
+
+    def test_deposit_requires_cheque_received_account(self):
+        cheque = self.env["account.cheque"].create(self._base_vals(
+            journal_id=self.bank_journal.id,
+        ))
+        cheque.action_register_payment()
+        self.assertTrue(cheque.payment_id)
+        self.env.company.cheque_received_account_id = False
+        with self.assertRaises(UserError) as ctx:
+            cheque.action_deposit()
+        message = str(ctx.exception)
+        self.assertIn("Cannot deposit this cheque", message)
+        self.assertIn("Cheque Received Account is not set", message)
+        self.assertIn("Go to Settings", message)
+
+    # ------------------------------------------------------------------
+    # Cheque book gates (L4)
+    # ------------------------------------------------------------------
+    def test_cheque_book_list_requires_digit(self):
+        book = self.env["account.cheque.book"].create({
+            "journal_id": self.bank_journal.id,
+            "first_cheque_no": "ABCD",
+        })
+        with self.assertRaises(ValidationError) as ctx:
+            book.list_cheques()
+        message = str(ctx.exception)
+        self.assertIn("Cannot generate cheque leaves", message)
+        self.assertIn("has no digit", message)
+        self.assertIn("Go to the cheque book", message)
+        self.assertIn("try again", message)
+
+    def test_cheque_book_confirm_requires_leaves(self):
+        book = self.env["account.cheque.book"].create({
+            "journal_id": self.bank_journal.id,
+            "first_cheque_no": "7001",
+        })
+        with self.assertRaises(UserError) as ctx:
+            book.action_confirm()
+        message = str(ctx.exception)
+        self.assertIn("Cannot confirm this cheque book", message)
+        self.assertIn("List Cheques", message)
+        self.assertIn("try again", message)

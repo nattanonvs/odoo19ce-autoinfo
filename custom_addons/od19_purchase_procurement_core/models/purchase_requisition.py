@@ -5,7 +5,7 @@ from odoo.exceptions import AccessError, UserError
 
 
 class PurchaseRequisition(models.Model):
-    _inherit = "purchase.requisition"
+    _inherit = ["purchase.requisition", "od19.validation.mixin"]
 
     _OD19_APPROVAL_STATE_WRITE_CTX = "od19_allow_approval_state_write"
     _OD19_SKIP_INVALIDATION_CTX = "od19_skip_approval_invalidation"
@@ -64,7 +64,12 @@ class PurchaseRequisition(models.Model):
             and not self.env.context.get(self._OD19_APPROVAL_STATE_WRITE_CTX)
         ):
             raise UserError(
-                _("Approval state can only be changed through the approval actions.")
+                _(
+                    "Cannot change the Approval State directly because it is "
+                    "controlled by the approval buttons. Go to Purchase Agreement "
+                    "\u203a Approval State, then use 'Submit for Approval' and "
+                    "'Approve' and try again."
+                )
             )
         needs_invalidation = (
             not self.env.context.get(self._OD19_SKIP_INVALIDATION_CTX)
@@ -76,9 +81,57 @@ class PurchaseRequisition(models.Model):
             reset_candidates._od19_reset_approval_if_needed()
         return result
 
+    # ------------------------------------------------------------------
+    # Server-side workflow gate (OD19 Validation & Feedback Standard)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Required data per approval step with Where / How-to-fix.
+
+        Each entry answers *What is wrong?* (the missing field), *Where?*
+        (the form section) and *What should the user do?* (the fix) so a
+        blocked approval is actionable instead of a generic error. The
+        vendor is only mandatory for a Blanket Order, matching the core
+        requirement on ``vendor_id``.
+        """
+        self.ensure_one()
+        agreement = _("Purchase Agreement")
+        fields_required = ["user_id", "line_ids"]
+        section_map = {"user_id": agreement, "line_ids": _("Products")}
+        fix_map = {
+            "user_id": _(
+                "assign the purchase representative responsible for this agreement"
+            ),
+            "line_ids": _("add at least one product line"),
+        }
+        if self.requisition_type == "blanket_order":
+            fields_required.insert(1, "vendor_id")
+            section_map["vendor_id"] = agreement
+            fix_map["vendor_id"] = _("select the vendor for this agreement")
+        spec = (fields_required, section_map, fix_map)
+        return {"submit": spec, "approve": spec}
+
+    def _od19_gate(self, stage, action_label):
+        """Block the stage change while any required field is missing."""
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required, action_label, section_map=section_map, fix_map=fix_map
+        )
+
     def action_od19_submit_for_approval(self):
-        if any(requisition.od19_approval_state != "draft" for requisition in self):
-            raise UserError(_("Only draft documents can be submitted for approval."))
+        for requisition in self:
+            if requisition.od19_approval_state != "draft":
+                raise UserError(
+                    _(
+                        "Cannot submit this purchase agreement for approval "
+                        "because its Approval State is not 'Draft'. Go to "
+                        "Purchase Agreement \u203a Approval State, then edit the "
+                        "agreement to reset the approval and try again."
+                    )
+                )
+            requisition._od19_gate(
+                "submit", _("submit this purchase agreement for approval")
+            )
         self.with_context(**{self._OD19_APPROVAL_STATE_WRITE_CTX: True}).write(
             {"od19_approval_state": "submitted"}
         )
@@ -86,8 +139,19 @@ class PurchaseRequisition(models.Model):
     def action_od19_approve(self):
         if not self.env.user.has_group("purchase.group_purchase_manager"):
             raise AccessError(_("Only purchase managers can approve procurement documents."))
-        if any(requisition.od19_approval_state != "submitted" for requisition in self):
-            raise UserError(_("Only submitted documents can be approved."))
+        for requisition in self:
+            if requisition.od19_approval_state != "submitted":
+                raise UserError(
+                    _(
+                        "Cannot approve this purchase agreement because its "
+                        "Approval State is not 'Submitted'. Go to Purchase "
+                        "Agreement \u203a Approval State, then click 'Submit for "
+                        "Approval' first and try again."
+                    )
+                )
+            requisition._od19_gate(
+                "approve", _("approve this purchase agreement")
+            )
         self.with_context(**{self._OD19_APPROVAL_STATE_WRITE_CTX: True}).write(
             {"od19_approval_state": "approved"}
         )
@@ -96,7 +160,12 @@ class PurchaseRequisition(models.Model):
         self.ensure_one()
         if self.od19_approval_state != "approved":
             raise UserError(
-                _("Every purchase requisition must be approved before confirmation.")
+                _(
+                    "Cannot confirm this purchase agreement because it has not "
+                    "been approved. Go to Purchase Agreement \u203a Approval "
+                    "State, then click 'Submit for Approval' and have a Purchase "
+                    "Manager click 'Approve' and try again."
+                )
             )
         return super().action_confirm()
 

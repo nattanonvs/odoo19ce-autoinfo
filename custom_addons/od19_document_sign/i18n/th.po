@@ -30,3 +30,16 @@ msgstr "ผู้ใช้ระบบลงนามเอกสาร"
 #: model:res.groups,name:od19_document_sign.group_od19_document_sign_manager
 msgid "Document Signing Manager"
 msgstr "ผู้จัดการระบบลงนามเอกสาร"
+
+#. module: od19_document_sign
+#. odoo-python
+#: code:addons/od19_document_sign/models/:0
+msgid "Cannot send this document for signature because %(count)s signer(s) have no contact. Go to Document Signing › Signers, then select a contact for every signer and try again."
+msgstr "ไม่สามารถส่งเอกสารนี้เพื่อลงนามได้ เนื่องจากผู้ลงนาม %(count)s รายไม่มีผู้ติดต่อ กรุณาไปที่ การลงนามเอกสาร › ผู้ลงนาม แล้วเลือกผู้ติดต่อให้ผู้ลงนามทุกราย แล้วลองอีกครั้ง"
+
+#. module: od19_document_sign
+#. odoo-python
+#: code:addons/od19_document_sign/models/:0
+msgid "Cannot send this document for signature because %(count)s signer(s) have no email address. Go to Document Signing › Signers, then set an email on the signer's contact and try again."
+msgstr "ไม่สามารถส่งเอกสารนี้เพื่อลงนามได้ เนื่องจากผู้ลงนาม %(count)s รายไม่มีอีเมล กรุณาไปที่ การลงนามเอกสาร › ผู้ลงนาม แล้วกำหนดอีเมลให้ผู้ติดต่อของผู้ลงนาม แล้วลองอีกครั้ง"
+

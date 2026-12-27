@@ -2,10 +2,10 @@
     "name": "OD19 Sales Customer Risk and Credit Gate",
     "author": "OD19",
     "summary": "Block blacklisted partners (customer and vendor) from all business documents; accounting-owned credit approval",
-    "version": "19.0.3.0.0",
+    "version": "19.0.3.1.0",
     "category": "Sales/Sales",
     "license": "LGPL-3",
-    "depends": ["sale_management", "purchase", "account", "mail"],
+    "depends": ["sale_management", "purchase", "account", "mail", "od19_validation"],
     "data": [
         "security/od19_credit_gate_security.xml",
         "security/ir.model.access.csv",

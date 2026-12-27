@@ -1,7 +1,7 @@
 {
     "name": "OD19 Accounting - Advance Payment",
     "author": "OD19",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "category": "Accounting/Payments",
     "summary": "Customer and supplier advance payment tracking "
     "(deposit VAT, security deposit, prepayment WHT)",

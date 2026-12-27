@@ -272,3 +272,116 @@ class TestIsoPrintControl(TransactionCase):
         self.assertEqual(copies.state, "issued")
         self.assertEqual(copies.holder_id, self.users[0])
         self.assertTrue(copies.return_due_date)
+
+
+@tagged("post_install", "-at_install")
+class TestIsoPrintControlActionableFeedback(TransactionCase):
+    """Every print-control blocking error must answer What / Where / What-to-do."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
+        cls.category = cls.env["od19.iso.document.category"].search([], limit=1)
+        cls.users = cls.env["res.users"].create([
+            {"name": "PC User A", "login": "pc_user_a"},
+        ])
+
+    def _doc(self, revision="00", status="approved"):
+        return self.env["od19.iso.document"].create({
+            "document_title": "ทดสอบข้อความ",
+            "category_id": self.category.id,
+            "revision": revision,
+            "status": status,
+        })
+
+    def _request(self, doc, copies=2, **kw):
+        vals = {
+            "document_id": doc.id,
+            "copies_count": copies,
+            "request_type": "new_print",
+            "requester_id": self.users[0].id,
+        }
+        vals.update(kw)
+        return self.env["od19.iso.print.request"].create(vals)
+
+    def _approved_copies(self, doc, copies=2):
+        request = self._request(doc, copies=copies)
+        request.action_submit()
+        request.action_approve()
+        return request, request.copy_ids
+
+    def test_request_submit_not_draft_message_is_actionable(self):
+        request = self._request(self._doc(), state="review")
+        with self.assertRaises(UserError) as ctx:
+            request.action_submit()
+        message = str(ctx.exception)
+        self.assertIn("Cannot submit this print request", message)
+        self.assertIn("Status", message)
+        self.assertIn("try again", message)
+
+    def test_request_submit_zero_copies_message_is_actionable(self):
+        request = self._request(self._doc(), copies=0)
+        with self.assertRaises(UserError) as ctx:
+            request.action_submit()
+        message = str(ctx.exception)
+        self.assertIn("Cannot submit this print request", message)
+        self.assertIn("Number of Copies", message)
+        self.assertIn("try again", message)
+
+    def test_request_approve_wrong_state_message_is_actionable(self):
+        request = self._request(self._doc())
+        with self.assertRaises(UserError) as ctx:
+            request.action_approve()
+        message = str(ctx.exception)
+        self.assertIn("Cannot approve this print request", message)
+        self.assertIn("Status", message)
+        self.assertIn("try again", message)
+
+    def test_copy_issue_wrong_state_message_is_actionable(self):
+        _request, copies = self._approved_copies(self._doc(), copies=1)
+        copies.action_issue()
+        with self.assertRaises(UserError) as ctx:
+            copies.action_issue()
+        message = str(ctx.exception)
+        self.assertIn("Cannot issue this copy", message)
+        self.assertIn("Status", message)
+        self.assertIn("try again", message)
+
+    def test_distribution_activate_no_lines_message_is_actionable(self):
+        dist = self.env["od19.iso.distribution.list"].create({
+            "document_id": self._doc().id,
+        })
+        with self.assertRaises(UserError) as ctx:
+            dist.action_activate()
+        message = str(ctx.exception)
+        self.assertIn("Cannot activate this distribution list", message)
+        self.assertIn("Recipient", message)
+        self.assertIn("try again", message)
+
+    def test_wizard_no_copy_message_is_actionable(self):
+        wizard = self.env["od19.iso.print.issue.wizard"].create({
+            "action_type": "issue",
+            "copy_ids": [(6, 0, [])],
+        })
+        with self.assertRaises(UserError) as ctx:
+            wizard.action_apply()
+        message = str(ctx.exception)
+        self.assertIn("no copy is selected", message)
+        self.assertIn("Copy", message)
+        self.assertIn("try again", message)
+
+    def test_wizard_replace_no_issued_message_is_actionable(self):
+        _request, copies = self._approved_copies(self._doc(), copies=1)
+        wizard = self.env["od19.iso.print.issue.wizard"].with_context(
+            active_ids=copies.ids
+        ).create({
+            "action_type": "change",
+            "copy_ids": [(6, 0, copies.ids)],
+        })
+        with self.assertRaises(UserError) as ctx:
+            wizard.action_apply()
+        message = str(ctx.exception)
+        self.assertIn("Cannot replace these copies", message)
+        self.assertIn("Status", message)
+        self.assertIn("try again", message)

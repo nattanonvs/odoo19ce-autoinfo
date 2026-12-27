@@ -1,10 +1,10 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 
 class AccountPayment(models.Model):
-    _inherit = "account.payment"
+    _inherit = ["account.payment", "od19.validation.mixin"]
 
     # ------------------------------------------------------------------
     # Legacy single fee (kept as a fallback for existing records)
@@ -52,7 +52,12 @@ class AccountPayment(models.Model):
     def _check_fee_amount(self):
         for pay in self:
             if pay.fee_amount < 0:
-                raise ValidationError(_("Payment fee cannot be negative."))
+                raise ValidationError(_(
+                    "Cannot save this payment because the Payment Fee cannot "
+                    "be negative. Go to the Fees tab, set the fee to zero or a "
+                    "positive amount \u2014 or enter it as a Fees line with the "
+                    "Profit flag for a fee you earn \u2014 then try again."
+                ))
 
     @api.depends(
         "amount",
@@ -152,12 +157,43 @@ class AccountPayment(models.Model):
         res.extend(fee_lines)
         return res
 
+    # ------------------------------------------------------------------
+    # Validation (P5)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Required data enforced before a payment with a fee can be posted.
+
+        Only the legacy single fee (``fee_amount``) needs a fee account here:
+        a payment with no fee, or one that uses the Fees detail lines (which
+        carry their own account), has nothing to check.
+        """
+        if not self.fee_amount:
+            return {}
+        section = _("the Fees tab")
+        return {
+            "post": (
+                ["fee_account_id"],
+                {"fee_account_id": section},
+                {"fee_account_id": _(
+                    "add this fee as a Fees line together with its Fee "
+                    "Account, or clear the legacy Payment Fee"
+                )},
+            )
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        specs = self._od19_gate_specs()
+        if stage not in specs:
+            return
+        fields_required, section_map, fix_map = specs[stage]
+        self._od19_require(
+            fields_required, action_label,
+            section_map=section_map, fix_map=fix_map,
+        )
+
     def action_post(self):
         """Validate fee configuration before posting."""
         for pay in self:
-            if pay.fee_amount and not pay.fee_account_id:
-                raise ValidationError(_(
-                    "Payment fee is set but no fee account is selected. "
-                    "Please choose a fee account before posting."
-                ))
+            pay._od19_gate("post", _("post this payment"))
         return super().action_post()

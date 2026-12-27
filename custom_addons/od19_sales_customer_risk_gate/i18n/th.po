@@ -99,11 +99,6 @@ msgid "Company"
 msgstr "บริษัท"
 
 #. module: od19_sales_customer_risk_gate
-#: model:ir.model,name:od19_sales_customer_risk_gate.model_res_partner
-msgid "Contact"
-msgstr "ผู้ติดต่อ"
-
-#. module: od19_sales_customer_risk_gate
 #: model:ir.model.fields,field_description:od19_sales_customer_risk_gate.field_od19_credit_gate_event__create_uid
 msgid "Created by"
 msgstr "สร้างโดย"
@@ -271,9 +266,6 @@ msgstr "วันที่การอนุมัติวงเงินสิ
 #. module: od19_sales_customer_risk_gate
 #: model:ir.model.fields,field_description:od19_sales_customer_risk_gate.field_account_payment_term__display_name
 #: model:ir.model.fields,field_description:od19_sales_customer_risk_gate.field_od19_credit_gate_event__display_name
-#: model:ir.model.fields,field_description:od19_sales_customer_risk_gate.field_purchase_order__display_name
-#: model:ir.model.fields,field_description:od19_sales_customer_risk_gate.field_res_partner__display_name
-#: model:ir.model.fields,field_description:od19_sales_customer_risk_gate.field_sale_order__display_name
 msgid "Display Name"
 msgstr "ชื่อที่แสดง"
 
@@ -291,9 +283,6 @@ msgstr "เหตุผลที่ถูกระงับ"
 #. module: od19_sales_customer_risk_gate
 #: model:ir.model.fields,field_description:od19_sales_customer_risk_gate.field_account_payment_term__id
 #: model:ir.model.fields,field_description:od19_sales_customer_risk_gate.field_od19_credit_gate_event__id
-#: model:ir.model.fields,field_description:od19_sales_customer_risk_gate.field_purchase_order__id
-#: model:ir.model.fields,field_description:od19_sales_customer_risk_gate.field_res_partner__id
-#: model:ir.model.fields,field_description:od19_sales_customer_risk_gate.field_sale_order__id
 msgid "ID"
 msgstr "ID"
 
@@ -391,11 +380,6 @@ msgstr "กรุณากรอกบันทึกการตรวจสอ
 #: model:ir.model.fields.selection,name:od19_sales_customer_risk_gate.selection__od19_credit_gate_event__stage__purchase_confirm
 msgid "Purchase Confirm"
 msgstr "ยืนยันใบสั่งซื้อ"
-
-#. module: od19_sales_customer_risk_gate
-#: model:ir.model,name:od19_sales_customer_risk_gate.model_purchase_order
-msgid "Purchase Order"
-msgstr "ใบสั่งซื้อ"
 
 #. module: od19_sales_customer_risk_gate
 #: model:ir.model.fields.selection,name:od19_sales_customer_risk_gate.selection__od19_credit_gate_event__stage__quotation_create
@@ -498,11 +482,6 @@ msgid "Risk gate: review required"
 msgstr "การควบคุมความเสี่ยง: ต้องตรวจสอบ"
 
 #. module: od19_sales_customer_risk_gate
-#: model:ir.model,name:od19_sales_customer_risk_gate.model_sale_order
-msgid "Sales Order"
-msgstr "ใบสั่งขาย"
-
-#. module: od19_sales_customer_risk_gate
 #: model:ir.model.fields,field_description:od19_sales_customer_risk_gate.field_od19_credit_gate_event__stage
 #: model_terms:ir.ui.view,arch_db:od19_sales_customer_risk_gate.view_od19_credit_gate_event_search
 msgid "Stage"
@@ -541,3 +520,40 @@ msgid ""
 "approval or use a cash payment term."
 msgstr ""
 "สินเชื่อ: คู่ค้า %s ไม่ได้รับอนุมัติให้ขายแบบเชื่อ กรุณาขออนุมัติวงเงินสินเชื่อ หรือใช้เงื่อนไขการชำระแบบเงินสด"
+
+#. module: od19_sales_customer_risk_gate
+#. odoo-python
+#: code:addons/od19_sales_customer_risk_gate/models/:0
+msgid "Cannot %(action)s because customer %(partner)s has insufficient available credit (available %(available).2f, order %(total).2f). Go to %(where)s, then increase the credit limit or reduce the order amount, and try again."
+msgstr "ไม่สามารถ%(action)sได้ เนื่องจากลูกค้า %(partner)s มีวงเงินเชื่อคงเหลือไม่เพียงพอ (คงเหลือ %(available).2f, ยอดคำสั่งซื้อ %(total).2f) กรุณาไปที่ %(where)s เพิ่มวงเงินเชื่อหรือลดยอดคำสั่งซื้อ แล้วลองอีกครั้ง"
+
+#. module: od19_sales_customer_risk_gate
+#. odoo-python
+#: code:addons/od19_sales_customer_risk_gate/models/:0
+msgid "Cannot %(action)s because customer %(partner)s is blacklisted. Go to %(where)s, then ask a Credit Reviewer to clear the Blacklist Status, or select another customer, and try again."
+msgstr "ไม่สามารถ%(action)sได้ เนื่องจากลูกค้า %(partner)s อยู่ในบัญชีดำ กรุณาไปที่ %(where)s ขอให้ผู้ตรวจสอบเครดิตล้างสถานะบัญชีดำ หรือเลือกลูกค้ารายอื่น แล้วลองอีกครั้ง"
+
+#. module: od19_sales_customer_risk_gate
+#. odoo-python
+#: code:addons/od19_sales_customer_risk_gate/models/:0
+msgid "Cannot %(action)s because customer %(partner)s is not approved for credit sales. Go to %(where)s, then request credit approval or switch the payment term to a cash term, and try again."
+msgstr "ไม่สามารถ%(action)sได้ เนื่องจากลูกค้า %(partner)s ยังไม่ได้รับอนุมัติให้ขายเชื่อ กรุณาไปที่ %(where)s ขออนุมัติเครดิตหรือเปลี่ยนเงื่อนไขการชำระเป็นเงินสด แล้วลองอีกครั้ง"
+
+#. module: od19_sales_customer_risk_gate
+#. odoo-python
+#: code:addons/od19_sales_customer_risk_gate/models/:0
+msgid "Cannot %(action)s because customer %(partner)s is on credit hold (%(reason)s). Go to %(where)s, then settle the overdue invoices or ask a Credit Reviewer to clear the hold, and try again."
+msgstr "ไม่สามารถ%(action)sได้ เนื่องจากลูกค้า %(partner)s ถูกระงับเครดิต (%(reason)s) กรุณาไปที่ %(where)s ชำระใบแจ้งหนี้ที่ค้างเกินกำหนดหรือขอให้ผู้ตรวจสอบเครดิตปลดการระงับ แล้วลองอีกครั้ง"
+
+#. module: od19_sales_customer_risk_gate
+#. odoo-python
+#: code:addons/od19_sales_customer_risk_gate/models/:0
+msgid "Cannot %(action)s because vendor %(partner)s is blacklisted. Go to %(where)s, then ask a Credit Reviewer to clear the Blacklist Status, or select another vendor, and try again."
+msgstr "ไม่สามารถ%(action)sได้ เนื่องจากผู้ขาย %(partner)s อยู่ในบัญชีดำ กรุณาไปที่ %(where)s ขอให้ผู้ตรวจสอบเครดิตล้างสถานะบัญชีดำ หรือเลือกผู้ขายรายอื่น แล้วลองอีกครั้ง"
+
+#. module: od19_sales_customer_risk_gate
+#. odoo-python
+#: code:addons/od19_sales_customer_risk_gate/models/:0
+msgid "Cannot decide the credit request because customer %(partner)s is in '%(state)s' status, not 'Pending Review'. Go to Contacts › %(partner)s › Credit & Risk, then ask the salesperson to submit a credit request first and try again."
+msgstr "ไม่สามารถพิจารณาคำขอเครดิตได้ เนื่องจากลูกค้า %(partner)s อยู่ในสถานะ '%(state)s' ไม่ใช่ 'รอตรวจสอบ' กรุณาไปที่ ผู้ติดต่อ › %(partner)s › เครดิตและความเสี่ยง แล้วขอให้พนักงานขายส่งคำขอเครดิตก่อน และลองอีกครั้ง"
+

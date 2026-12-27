@@ -35,6 +35,14 @@ class ResConfigSettings(models.TransientModel):
         help="Show example text under input fields, only for fields that define their own "
         "hint (override) (refresh the web page after changing the value)",
     )
+    od19_field_hints_readiness = fields.Boolean(
+        string="Show readiness indicator",
+        config_parameter="od19_field_hints.readiness",
+        default=True,
+        help="Show a form-level readiness badge in the header and a per-line status on "
+        "multi-line (one2many) lists — Ready, Warning, Error, Waiting for Review, "
+        "Missing Info (refresh the web page after changing the value)",
+    )
 
     def set_values(self):
         super().set_values()
@@ -53,4 +61,8 @@ class ResConfigSettings(models.TransientModel):
         params.set_param(
             "od19_field_hints.example_hints",
             "True" if self.od19_field_hints_example_hints else "False",
+        )
+        params.set_param(
+            "od19_field_hints.readiness",
+            "True" if self.od19_field_hints_readiness else "False",
         )

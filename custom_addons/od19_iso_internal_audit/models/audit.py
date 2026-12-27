@@ -80,7 +80,12 @@ class IsoAuditProgram(models.Model):
     def _check_year(self):
         for rec in self:
             if rec.year < 2000 or rec.year > 2100:
-                raise ValidationError(_("Year must be between 2000 and 2100"))
+                raise ValidationError(_(
+                    "Cannot save this audit programme because Year %(year)s is "
+                    "out of range. Go to Audit Programme \u203a Year, then enter "
+                    "a year between 2000 and 2100 and try again.",
+                    year=rec.year,
+                ))
 
 
 class IsoAudit(models.Model):
@@ -200,7 +205,13 @@ class IsoAudit(models.Model):
     def _check_dates(self):
         for rec in self:
             if rec.date_start and rec.date_end and rec.date_start > rec.date_end:
-                raise ValidationError(_("Start date must not be after the end date"))
+                raise ValidationError(_(
+                    "Cannot save this audit because Start Date %(start)s is "
+                    "after End Date %(end)s. Go to Internal Audit \u203a Start "
+                    "Date, then set it on or before the End Date and try again.",
+                    start=rec.date_start,
+                    end=rec.date_end,
+                ))
 
     # ------------------------------------------------------------------
     # Cron: planned audit reminders

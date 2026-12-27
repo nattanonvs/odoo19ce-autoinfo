@@ -19,7 +19,7 @@
       <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
     </div>
     <h1>ภาค 14 · อนุมัติ &amp; สิทธิ์<br>Approval &amp; Security — ทีละหน้าจอ</h1>
-    <h2>บทบาทความปลอดภัย → แคตตาล็อกบทบาท → มอบบทบาท/ขอบเขตแผนก → ด่านตรวจ Validation → ตั้งค่าแหล่งอนุมัติ → ขั้นอนุมัติ → งานรออนุมัติ → SLA → แจ้งเตือนหลายช่องทาง</h2>
+    <h2>บทบาทความปลอดภัย → แคตตาล็อกบทบาท → มอบบทบาท/ขอบเขตแผนก → ด่านตรวจ Validation → ตั้งค่าแหล่งอนุมัติ → ขั้นอนุมัติ → งานรออนุมัติ → SLA → แจ้งเตือนหลายช่องทาง → Help Text (L2) + Readiness</h2>
     <p class="lede">
       ภาคนี้จำลองหน้าจอการควบคุม “ใครเห็นอะไร และใครอนุมัติอะไร” ของทั้งระบบ พร้อมหมายเลขชี้จุดที่ต้องกด
       อ้างอิงฟอร์ม เมนู ปุ่ม และฟิลด์ของโมดูล <code>od19_security_roles</code> · <code>od19_role_catalog</code> ·
@@ -29,7 +29,7 @@
     <div class="meta">
       <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
       <div><span>ขอบเขต</span><strong>ภาค 14 · อนุมัติ &amp; สิทธิ์</strong></div>
-      <div><span>จำนวนขั้น</span><strong>10 หน้าจอ</strong></div>
+      <div><span>จำนวนขั้น</span><strong>11 หน้าจอ</strong></div>
       <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
     </div>
   </header>
@@ -60,7 +60,8 @@
       <span class="s">7 งานรออนุมัติ</span><span class="a">›</span>
       <span class="s">8 SLA งานค้าง</span><span class="a">›</span>
       <span class="s">9 ช่องทางแจ้งเตือน</span><span class="a">›</span>
-      <span class="s">10 คิว+ความชอบ</span>
+      <span class="s">10 คิว+ความชอบ</span><span class="a">›</span>
+      <span class="s">11 Help Text (L2) + Readiness</span>
     </div>
 
     <!-- ============ STEP 1 ============ -->
@@ -568,6 +569,60 @@
           </ol>
           <div class="edge"><b>กรณีปลีกย่อย</b> ถ้าผู้ใช้ไม่ได้ตั้งค่าสำหรับเหตุการณ์นั้น ระบบถอยไปใช้ “Default” ของผู้ใช้เอง และถ้ายังไม่มีจึงใช้ Odoo Inbox เป็นค่าตั้งต้น</div>
           <div class="mod">โมดูล: <code>od19_notification_multi_channel</code> (โมเดล <code>notification.preference</code> · <code>od19.notification.queue</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 11 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">11</div>
+        <div>
+          <h3>Help Text (L2) และตัวชี้วัดความพร้อม (Readiness Indicator)</h3>
+          <div class="path">เส้นทาง: เปิดฟอร์มเอกสารใดก็ได้ › อ่าน <b>คำใบ้ใต้ช่อง</b> (Help Text) › ดู <b>ตัวชี้วัดความพร้อม</b> มุมขวาบนของฟอร์ม</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🧾</span> ค่าใช้จ่าย</div>
+              <div class="mi active">ใบเบิก</div><div class="mi">รายงาน</div><div class="sp"></div><div class="systray">🔔 👤</div>
+            </div>
+            <div class="bc"><span>ค่าใช้จ่าย</span><span>›</span><span>ใบเบิก</span><span>›</span><span class="cur">EX/2026/0158</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t"><span class="nm">EX/2026/0158</span></div>
+                <div class="btns"><span class="badge warn">⚠ คำเตือน (Warning) <span class="mk">1</span></span><span class="btn pri">บันทึก (Save)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลค่าใช้จ่าย</div>
+                <div class="row">
+                  <div class="fld"><div class="lb">ศูนย์ต้นทุน (Cost Center) <span class="req">*</span> <span class="mk">2</span></div><div class="vv sel">BA</div>
+                    <div class="help">เลือก Cost Center ของโครงการนี้ <span class="mk">3</span></div></div>
+                  <div class="fld"><div class="lb">ไฟล์แนบ (Attachment)</div><div class="vv empty">(ยังไม่มี)</div>
+                    <div class="help">แนะนำให้แนบใบเสร็จเพื่อประกอบการอนุมัติ — ข้ามได้ <span class="mk">4</span></div></div>
+                  <div class="fld"><div class="lb">จำนวนเงิน (Total) <span class="req">*</span></div><div class="vv">3,500.00</div>
+                    <div class="help">ต้องมากกว่า 0</div></div>
+                  <div class="fld"><div class="lb">ผู้เบิก (Employee) <span class="req">*</span></div><div class="vv sel">คุณสมชาย</div>
+                    <div class="help">พนักงานเจ้าของค่าใช้จ่าย</div></div>
+                </div>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span><b>เอกสารนี้ยังไม่มีไฟล์แนบ</b> — ดำเนินการต่อได้ (คำเตือนระดับ L3) <span class="mk">5</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ดู <b>ตัวชี้วัดความพร้อม</b> มุมขวาบนของฟอร์ม — บอกว่าเอกสารนี้พร้อมดำเนินการต่อหรือยัง</li>
+            <li>มองหาช่องที่มีเครื่องหมาย <span class="req">*</span> สีเหลือง/แดง = <b>ช่องบังคับ</b> (Required Indicator · L1)</li>
+            <li>อ่าน <b>คำใบ้ใต้ช่อง</b> (Help Text) เพื่อรู้ว่าช่องนั้นต้องกรอกอะไร (Inline Guidance · L2)</li>
+            <li>ถ้ามีข้อความสีเหลืองใต้ช่อง = <b>คำเตือน</b> ที่ข้ามได้ ไม่บล็อกการบันทึก (Warning · L3)</li>
+            <li>ถ้าเป็นกล่องสีแดง = <b>ข้อผิดพลาด</b> ต้องแก้ก่อนบันทึก (Error · L4/L5)</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: Help Text เป็นเพียงคำแนะนำบนหน้าจอ แต่การตรวจข้อมูลบังคับจริงทำที่ <b>ฝั่งเซิร์ฟเวอร์</b> เสมอ — ข้ามไม่ได้แม้ปิดการแสดงผล</div>
+          <div class="tip">ตัวชี้วัดความพร้อมมี 5 สถานะ: <b>พร้อม (Ready)</b> · <b>คำเตือน (Warning)</b> · <b>ผิดพลาด (Error)</b> · <b>รอตรวจสอบ (Waiting for Review)</b> · <b>ข้อมูลขาด (Missing Info)</b> — ระบบประเมินตามลําดับ ผิดพลาด → รอตรวจสอบ → ข้อมูลขาด → พร้อม และชี้ที่ตัวชี้วัดจะเห็นคำอธิบายว่าติดช่องใด</div>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ถ้าเปิด/ปิดตัวชี้วัดความพร้อมไม่ตรงกับที่เห็นในระบบ ให้ตรวจที่ <b>การกำหนดค่า › การตั้งค่า › OD19 Field Hints</b> (การปิดมีผลเฉพาะการแสดงผลบนหน้าจอ)</div>
+          <div class="mod">โมดูล: <code>od19_field_hints</code> · <code>od19_validation</code></div>
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 {
     "name": "OD19 Accounting Money In Report",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Accounting/Reporting",
     "summary": "Snapshot-based money in analysis for invoice-based and cash-invoice-based reporting",
     "author": "TRAE",

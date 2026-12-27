@@ -63,6 +63,8 @@ class TestContractBudget(TransactionCase):
         contract = self._make_contract()
         contract.action_approve()
         self.assertEqual(contract.state, "approved")
+        contract.start_date = "2024-01-01"
+        contract.end_date = "2024-12-31"
         contract.action_activate()
         self.assertEqual(contract.state, "active")
         contract.action_close()
@@ -129,3 +131,103 @@ class TestContractBudget(TransactionCase):
         self.assertIn(
             "od19_contract_activity_id", self.env["sale.order.line"]._fields
         )
+
+
+class TestContractValidationGates(TransactionCase):
+    """Server-side gates and actionable state guards (OD19 standard)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.contractor = cls.env["res.partner"].create({"name": "Contractor B"})
+        cls.owner = cls.env["res.partner"].create(
+            {
+                "name": "Owner B",
+                "is_company": True,
+                "od19_is_project_owner": True,
+            }
+        )
+        cls.project = cls.env["project.project"].create(
+            {"name": "Bridge Line", "project_owner_id": cls.owner.id}
+        )
+
+    def _make_contract(self, limit=1000.0):
+        return self.env["od19.sales.contract"].create(
+            {
+                "name": "MC-GATE",
+                "partner_id": self.contractor.id,
+                "od19_project_id": self.project.id,
+                "limit_amount": limit,
+            }
+        )
+
+    def test_activate_requires_contract_period(self):
+        contract = self._make_contract()
+        contract.action_approve()
+        with self.assertRaises(UserError) as caught:
+            contract.action_activate()
+        message = str(caught.exception)
+        self.assertIn("Cannot activate this contract", message)
+        self.assertIn("Start Date is missing", message)
+        self.assertIn("End Date is missing", message)
+        # The contract must not have moved past approval.
+        self.assertEqual(contract.state, "approved")
+
+    def test_activate_is_allowed_once_period_is_set(self):
+        contract = self._make_contract()
+        contract.action_approve()
+        contract.start_date = "2024-01-01"
+        contract.end_date = "2024-12-31"
+        contract.action_activate()
+        self.assertEqual(contract.state, "active")
+
+    def test_activate_gate_is_enforced_server_side(self):
+        """The gate lives on the model, so RPC/import cannot skip it."""
+        contract = self._make_contract()
+        contract.action_approve()
+        remote = self.env["od19.sales.contract"].browse(contract.id)
+        with self.assertRaises(UserError) as caught:
+            remote.action_activate()
+        self.assertIn("Cannot activate this contract", str(caught.exception))
+
+    def test_activate_when_not_approved_reports_current_state(self):
+        contract = self._make_contract()
+        with self.assertRaises(UserError) as caught:
+            contract.action_activate()
+        self.assertIn("in 'draft' status", str(caught.exception))
+
+    def test_approve_when_not_draft_reports_current_state(self):
+        contract = self._make_contract()
+        contract.action_approve()
+        with self.assertRaises(UserError) as caught:
+            contract.action_approve()
+        self.assertIn("in 'approved' status", str(caught.exception))
+
+    def test_close_when_draft_reports_current_state(self):
+        contract = self._make_contract()
+        with self.assertRaises(UserError) as caught:
+            contract.action_close()
+        self.assertIn("in 'draft' status", str(caught.exception))
+
+    def test_reset_to_draft_when_draft_reports_current_state(self):
+        contract = self._make_contract()
+        with self.assertRaises(UserError) as caught:
+            contract.action_draft()
+        self.assertIn("in 'draft' status", str(caught.exception))
+
+    def test_recognize_revenue_requires_revenue_configuration(self):
+        contract = self._make_contract()
+        self.env["od19.contract.revenue.line"].create(
+            {
+                "name": "PO-001",
+                "contract_id": contract.id,
+                "percent": 100.0,
+            }
+        )
+        with self.assertRaises(UserError) as caught:
+            contract.action_recognize_revenue()
+        message = str(caught.exception)
+        self.assertIn("Cannot recognize revenue for this contract", message)
+        self.assertIn("Revenue Journal is missing", message)
+        self.assertIn("Deferred Revenue Account is missing", message)
+        self.assertIn("Revenue Account is missing", message)

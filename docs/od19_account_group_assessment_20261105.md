@@ -2,11 +2,11 @@
 
 | หัวข้อ | รายละเอียด |
 |---|---|
-| เอกสาร | OD19-PUAT-ACCT-GROUP-ASSESSMENT |
+| เอกสาร | OD19-ACCT-GROUP-ASSESSMENT |
 | เวอร์ชัน | R00 |
 | วันที่ | 2026-11-05 |
-| ฐานข้อมูลที่ตรวจ | `odoo19_puat` (PostgreSQL localhost:5432) |
-| ที่มาข้อมูล | `docs/od19_puat_account_mapping_20261105.xlsx` (อนุมัติแล้ว) + สแกนจริงผ่าน ORM |
+| ฐานข้อมูลที่ตรวจ | `odoo19_hist` (PostgreSQL localhost:5432) |
+| ที่มาข้อมูล | `docs/od19_account_mapping_20261105.xlsx` (อนุมัติแล้ว) + สแกนจริงผ่าน ORM |
 | สถานะ | **ข้อเสนอเพื่อพิจารณา — ยังไม่ดำเนินการ** |
 | ลำดับงานที่ตกลง | **รัน remap_accounts.py ให้เสร็จก่อน แล้วจึงพิจารณางานนี้** |
 
@@ -16,7 +16,7 @@
 
 ใน Odoo 19 ไม่มีแนวคิด "Is Account Control" เหมือน Odoo 15 การจัดชั้นบัญชีทำผ่านโมเดล **`account.group`** ซึ่งเป็นโมเดลแยกต่างหาก ผูกกับบัญชีด้วย **ช่วง prefix ของ `code`** (ไม่ใช่ Foreign Key)
 
-ผลการตรวจ `odoo19_puat`:
+ผลการตรวจ `odoo19_hist`:
 
 | รายการ | ค่า |
 |---|---|
@@ -68,7 +68,7 @@
 
 ---
 
-## 3. หลักฐานจากฐานข้อมูล (`odoo19_puat`)
+## 3. หลักฐานจากฐานข้อมูล (`odoo19_hist`)
 
 ### 3.1 ผลการสแกนการอ้างอิง (สแกน 120 ฟิลด์ Many2one + jsonb + ir.default)
 
@@ -223,7 +223,7 @@
 ### 7.1 ลำดับที่ตกลง (ต้องทำตามลำดับนี้)
 
 ```
-[1] สำรอง DB (pg_dump odoo19_puat)
+[1] สำรอง DB (pg_dump odoo19_hist)
         ↓
 [2] รัน remap_accounts.py  (DRY-RUN → ตรวจ → WRITE)
         ↓
@@ -269,18 +269,18 @@
 ```powershell
 # แยกหัวข้อ (.00) + สแกนการใช้งาน
 Get-Content -Raw C:\Users\Asus\AppData\Local\Temp\od19_header_use.py |
-    venv19\Scripts\python.exe odoo-bin shell -c odoo.conf -d odoo19_puat --no-http
+    venv19\Scripts\python.exe odoo-bin shell -c odoo.conf -d odoo19_hist --no-http
 
 # ตรวจ jsonb / ir.model.data / ir.attachment
 Get-Content -Raw C:\Users\Asus\AppData\Local\Temp\od19_header_deep.py |
-    venv19\Scripts\python.exe odoo-bin shell -c odoo.conf -d odoo19_puat --no-http
+    venv19\Scripts\python.exe odoo-bin shell -c odoo.conf -d odoo19_hist --no-http
 ```
 
 ### 9.2 เอกสารอ้างอิง
 
 | เอกสาร | ที่อยู่ |
 |---|---|
-| แผนที่บัญชี (อนุมัติแล้ว) | `docs/od19_puat_account_mapping_20261105.xlsx` |
+| แผนที่บัญชี (อนุมัติแล้ว) | `docs/od19_account_mapping_20261105.xlsx` |
 | สคริปต์ remap | `migration/cleanup/remap_accounts.py` |
 | นิยามโมเดล | `odoo/addons/account/models/account_account.py` |
 | วิวบัญชี | `odoo/addons/account/views/account_account_views.xml` |
@@ -289,4 +289,4 @@ Get-Content -Raw C:\Users\Asus\AppData\Local\Temp\od19_header_deep.py |
 
 | เวอร์ชัน | วันที่ | รายละเอียด |
 |---|---|---|
-| R00 | 2026-11-05 | ฉบับแรก — ประเมินจากการสแกน `odoo19_puat` จริง |
+| R00 | 2026-11-05 | ฉบับแรก — ประเมินจากการสแกน `odoo19_hist` จริง |

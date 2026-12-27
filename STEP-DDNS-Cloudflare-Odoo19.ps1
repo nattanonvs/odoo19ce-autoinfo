@@ -5,8 +5,9 @@
 # Usage: .\STEP-DDNS-Cloudflare-Odoo19.ps1
 
 # Token อ่านจาก environment variable เท่านั้น (ห้าม hardcode ลงใน repo)
-# ตั้งค่าแบบถาวรระดับ user:
+# ตั้งค่าแบบถาวรระดับ user (Windows):
 #   [Environment]::SetEnvironmentVariable('CLOUDFLARE_API_TOKEN','<your-token>','User')
+# บน Ubuntu/Linux ให้ export CLOUDFLARE_API_TOKEN ใน shell / systemd unit
 $CloudflareToken = $env:CLOUDFLARE_API_TOKEN
 if ([string]::IsNullOrWhiteSpace($CloudflareToken)) {
     Write-Error "CLOUDFLARE_API_TOKEN is not set. ตั้งค่า environment variable ก่อนรันสคริปต์ (ห้าม hardcode token ใน repo)."
@@ -14,7 +15,8 @@ if ([string]::IsNullOrWhiteSpace($CloudflareToken)) {
 }
 $ZoneId = "f39fe4f71f19460344be4088c3223398"
 $RecordName = "pdev-erp.auto-info.com"
-$LogFile = "C:\odoo-dev\odoo19\ddns_update.log"
+# log วางข้างสคริปต์ — ใช้ได้ทั้ง Windows และ Ubuntu/Linux
+$LogFile = Join-Path $PSScriptRoot "ddns_update.log"
 
 function Write-Log($msg) {
     $timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"

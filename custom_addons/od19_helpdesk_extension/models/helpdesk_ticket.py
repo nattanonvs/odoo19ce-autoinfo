@@ -1,9 +1,9 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 
 class HelpdeskTicket(models.Model):
     _name = "helpdesk.ticket"
-    _inherit = "helpdesk.ticket"
+    _inherit = ["helpdesk.ticket", "od19.validation.mixin"]
 
     team_type = fields.Selection(
         related="team_id.team_type",
@@ -70,13 +70,42 @@ class HelpdeskTicket(models.Model):
         for rec in self:
             rec.is_customer_service = rec.team_type == "customer_service"
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Required data enforced before invoicing a sales service ticket.
+
+        An invoice cannot be issued without a customer to bill and a service
+        cost greater than zero, otherwise the resulting document would carry no
+        counterparty or no amount. The messages answer What / Where /
+        What-to-do.
+        """
+        section = _("Service Information")
+        fields_required = ["partner_id", "total_cost"]
+        section_map = {field_name: section for field_name in fields_required}
+        fix_map = {
+            "partner_id": _("set the Contact the service is billed to"),
+            "total_cost": _("enter a Service Cost greater than zero"),
+        }
+        return {"create_invoice": (fields_required, section_map, fix_map)}
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_create_invoice(self):
         """Create a customer invoice from a sales service ticket."""
         self.ensure_one()
-        if not self.partner_id:
-            return
         if self.invoice_id:
             return self._open_invoice_action(self.invoice_id)
+        self._od19_gate("create_invoice", _("create an invoice for this ticket"))
         invoice_vals = {
             "move_type": "out_invoice",
             "partner_id": self.partner_id.id,

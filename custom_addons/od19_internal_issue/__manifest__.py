@@ -25,6 +25,7 @@ Internal Issue Management
         "mail",
         "od19_notification_multi_channel",
         "od19_security_roles",
+        "od19_validation",
     ],
     "data": [
         "security/internal_issue_security.xml",

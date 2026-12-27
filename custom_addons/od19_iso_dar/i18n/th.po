@@ -26,447 +26,650 @@ msgid "Printing & Distribution"
 msgstr "การพิมพ์ / แจกจ่าย"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Request type '%s' requires a referenced document before saving"
 msgstr "ประเภทคำขอ '%s' ต้องเลือกเอกสารอ้างอิงก่อนบันทึก"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Request type '%s' requires a number of printed copies greater than 0"
 msgstr "ประเภทคำขอ '%s' ต้องระบุจำนวนสำเนาที่ขอพิมพ์มากกว่า 0"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "%s is not set. Please configure it before proceeding"
 msgstr "ยังไม่ได้กำหนด %s กรุณาตั้งค่าก่อนดำเนินการ"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Only %s can perform this step"
 msgstr "เฉพาะ %s เท่านั้นที่สามารถดำเนินการขั้นตอนนี้ได้"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Only requests in 'Draft' status can be submitted for review"
 msgstr "เฉพาะใบสถานะ 'ร่าง' เท่านั้นที่ส่งตรวจทานได้"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Please set a reviewer before submitting for review"
 msgstr "กรุณากำหนดผู้ตรวจทานก่อนส่งตรวจทาน"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Request submitted for review by %s"
 msgstr "ส่งใบคำขอเพื่อตรวจทานโดย %s"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "This request is not in the pending review status"
 msgstr "ใบนี้ไม่อยู่ในสถานะรอตรวจทาน"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Please set an approver before proceeding"
 msgstr "กรุณากำหนดผู้อนุมัติก่อนดำเนินการ"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Review approved by %s"
 msgstr "ตรวจทานผ่านโดย %s"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Review rejected by %s, returned to draft"
 msgstr "ตรวจทานไม่ผ่าน โดย %s ส่งกลับเป็นร่าง"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "This request is not in the pending approval status"
 msgstr "ใบนี้ไม่อยู่ในสถานะรออนุมัติ"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Please set a final approver before proceeding"
 msgstr "กรุณากำหนดผู้อนุมัติสุดท้ายก่อนดำเนินการ"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Approved by %s"
 msgstr "อนุมัติโดย %s"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Rejected by %s, returned to draft"
 msgstr "ไม่อนุมัติ โดย %s ส่งกลับเป็นร่าง"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "This request is not in the pending final approval status"
 msgstr "ใบนี้ไม่อยู่ในสถานะรออนุมัติสุดท้าย"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Officially approved by %s"
 msgstr "อนุมัติเป็นทางการโดย %s"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Final rejection by %s, returned to draft"
 msgstr "ไม่อนุมัติขั้นสุดท้าย โดย %s ส่งกลับเป็นร่าง"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Cannot cancel a request that is approved, cancelled or closed"
 msgstr "ไม่สามารถยกเลิกใบที่อนุมัติแล้ว/ยกเลิกแล้ว/ปิดแล้ว"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Request cancelled by %s"
 msgstr "ยกเลิกใบคำขอโดย %s"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Only approved requests can be closed"
 msgstr "ปิดใบได้เฉพาะใบที่อนุมัติแล้วเท่านั้น"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Request closed by %s"
 msgstr "ปิดใบคำขอโดย %s"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Cannot reset an approved request to draft"
 msgstr "ไม่สามารถดึงใบที่อนุมัติแล้วกลับเป็นร่างได้"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Only the requester can reset the request to draft"
 msgstr "เฉพาะผู้ขอเท่านั้นที่ดึงกลับเป็นร่างได้"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Reset to draft by %s"
 msgstr "ดึงกลับเป็นร่างโดย %s"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Automatically created from DAR %s"
 msgstr "สร้างอัตโนมัติจากใบ DAR %s"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Print request %s (%s copies) created from this request"
 msgstr "สร้างใบขอพิมพ์ %s (%s สำเนา) จากคำขอนี้"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Created from DAR %s (change distribution list)"
 msgstr "สร้างจากใบ DAR %s (เปลี่ยนทะเบียนแจกจ่าย)"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Distribution list %s (Rev.%s) created from change request"
 msgstr "สร้างทะเบียนแจกจ่าย %s (Rev.%s) จากคำขอเปลี่ยนทะเบียน"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Broad distribution from DAR %s"
 msgstr "แจกจ่ายวงกว้างจากใบ DAR %s"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "DAR pending for more than %s days"
 msgstr "ใบ DAR ค้างเกิน %s วัน"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Request %s pending approval beyond SLA"
 msgstr "ใบ %s รออนุมัติเกินกำหนด SLA"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_document.py:0
 msgid "A new revision can only be added to an approved document"
 msgstr "สามารถเพิ่ม revision ได้เฉพาะเอกสารที่อนุมัติแล้วเท่านั้น"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_document.py:0
 msgid "New revision added (keeps approved status)"
 msgstr "เพิ่ม revision ใหม่ (คงสถานะอนุมัติ)"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_document.py:0
 msgid "New revision Rev.%s added (keeps approved status)"
 msgstr "เพิ่ม revision ใหม่ Rev.%s (คงสถานะอนุมัติ)"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/wizard/od19_iso_dar_create_document.py:0
 msgid "Only a Document Controller can confirm document creation"
 msgstr "เฉพาะ Document Controller เท่านั้นที่ยืนยันสร้างเอกสารได้"
 
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/wizard/od19_iso_dar_create_document.py:0
 msgid "New document %s created from DAR"
 msgstr "สร้างเอกสารใหม่ %s จากใบ DAR"
 
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_form
 msgid "Approval"
 msgstr "การอนุมัติ"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_form
 msgid "Approve"
 msgstr "อนุมัติ"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_search
 msgid "Approved"
 msgstr "อนุมัติแล้ว"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Approver"
 msgstr "ผู้อนุมัติ"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Attached Document"
 msgstr "เอกสารแนบ"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_create_document_form
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_form
 msgid "Cancel"
 msgstr "ยกเลิก"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Change Line"
 msgstr "รายการเปลี่ยนแปลง"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_form
 msgid "Close Document"
 msgstr "ปิดใบ"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Company"
 msgstr "บริษัท"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar_copy_record.py:0
 msgid "Copy Issue Date"
 msgstr "วันที่จ่ายสำเนา"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar_copy_record.py:0
 msgid "Copy Number"
 msgstr "เลขที่สำเนา"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar_copy_record.py:0
 msgid "Copy Recipient"
 msgstr "ผู้รับสำเนา"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Copy Register"
 msgstr "ทะเบียนสำเนา"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar_copy_record.py:0
 msgid "Copy Type"
 msgstr "ประเภทสำเนา"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/wizard/od19_iso_dar_create_document_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_create_document_form
 msgid "Create Document"
 msgstr "สร้างเอกสาร"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_form
 msgid "Create New Document"
 msgstr "สร้างเอกสารใหม่"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/wizard/od19_iso_dar_create_document_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_create_document_form
 msgid "Create New Document from DAR"
 msgstr "สร้างเอกสารใหม่จาก DAR"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_document_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_iso_document_form_dar_button
 msgid "DAR"
 msgstr "ใบ DAR"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "DAR Number"
 msgstr "เลขที่ DAR"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar_change_line.py:0
 msgid "DAR Request"
 msgstr "ใบคำขอ DAR"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_report_views.xml:0
+#: model:ir.ui.menu,name:od19_iso_dar.menu_od19_iso_dar_summary
 msgid "DAR Summary Report"
 msgstr "รายงานสรุป DAR"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Department"
 msgstr "แผนก"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Destination Recipient for Wide Distribution (BDR)"
 msgstr "ผู้รับปลายทางสำหรับการแจกจ่ายวงกว้าง"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_form
 msgid "Details"
 msgstr "รายละเอียด"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Distribution register selected/referenced for a change or distribution request"
 msgstr "ทะเบียนแจกจ่ายที่เลือก/อ้างอิงสำหรับคำขอเปลี่ยนหรือแจกจ่าย"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/wizard/od19_iso_dar_create_document.py:0
 msgid "Document Name"
 msgstr "ชื่อเอกสาร"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Document Type"
 msgstr "ประเภทเอกสาร"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_search
 msgid "Draft"
 msgstr "ร่าง"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Effective Date"
 msgstr "วันที่มีผล"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_form
 msgid "Final Approval"
 msgstr "อนุมัติสุดท้าย"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Final Approver"
 msgstr "ผู้อนุมัติสุดท้าย"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_form
 msgid "Final Rejection"
 msgstr "ไม่อนุมัติสุดท้าย"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Format DC{2-digit AD year}-{3-digit sequence} e.g. DC26-001"
 msgstr "รูปแบบ DC{ปี ค.ศ. 2 หลัก}-{ลำดับ 3 หลัก} เช่น DC26-001"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "ISO Clause"
 msgstr "ข้อ ISO"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "ISO Standard"
 msgstr "มาตรฐาน ISO"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar_change_line.py:0
 msgid "Impact"
 msgstr "ผลกระทบ"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar_change_line.py:0
 msgid "New Value"
 msgstr "ค่าใหม่"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_form
 msgid "Not Approved"
 msgstr "ไม่อนุมัติ"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar_change_line.py:0
 msgid "Note"
 msgstr "หมายเหตุ"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Number of Copies Requested"
 msgstr "จำนวนสำเนาที่ขอพิมพ์"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_document.py:0
 msgid "Number of DAR Forms"
 msgstr "จำนวนใบ DAR"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Number of copies to print (required when type in print/new_with_print/revise_with_print)"
 msgstr "จำนวนสำเนาที่ต้องพิมพ์ (บังคับเมื่อ type ∈ print/new_with_print/revise_with_print)"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar_change_line.py:0
 msgid "Old Value"
 msgstr "ค่าเดิม"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Prevent duplicate post-approval effects (idempotent guard)"
 msgstr "กันการทำผลหลังอนุมัติซ้ำ"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Print Request Created"
 msgstr "ใบขอพิมพ์ที่สร้าง"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Print Scope"
 msgstr "ขอบเขตการพิมพ์"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Print requests auto-created from this request (print/new_with_print/revise_with_print/broad_distribution)"
 msgstr "ใบขอพิมพ์ที่สร้างอัตโนมัติจากคำขอนี้"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Reference Distribution Register"
 msgstr "ทะเบียนแจกจ่ายอ้างอิง"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Rejection Reason"
 msgstr "เหตุผลที่ถูกตีกลับ"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Request Details"
 msgstr "รายละเอียดคำขอ"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Request Type"
 msgstr "ประเภทคำขอ"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Requester"
 msgstr "ผู้ขอ"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Result Auto-Generated"
 msgstr "ทำผลอัตโนมัติแล้ว"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_form
 msgid "Review Failed"
 msgstr "ตรวจทานไม่ผ่าน"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_form
 msgid "Review Passed"
 msgstr "ตรวจทานผ่าน"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Reviewer"
 msgstr "ผู้ตรวจทาน"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Scope of printed copies (controlled/uncontrolled)"
 msgstr "ขอบเขตสำเนาที่พิมพ์"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_form
 msgid "Send for Review"
 msgstr "ส่งตรวจทาน"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Source Reference"
 msgstr "เอกสารอ้างอิง"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Status"
 msgstr "สถานะ"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar_change_line.py:0
 msgid "Subject/Topic Changed"
 msgstr "หัวข้อ/ประเด็นที่เปลี่ยน"
 #. module: od19_iso_dar
+#. odoo-python
 #: code:addons/od19_iso_dar/models/od19_iso_dar.py:0
 msgid "Target Recipient"
 msgstr "ผู้รับเป้าหมาย"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_search
 msgid "Type"
 msgstr "ประเภท"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_form
 msgid "View Print Request"
 msgstr "ดูใบขอพิมพ์"
 #. module: od19_iso_dar
-#: code:addons/od19_iso_dar/views/od19_iso_dar_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_iso_dar.view_od19_iso_dar_search
 msgid "Waiting for Approval"
 msgstr "รออนุมัติ"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot add a new revision because the document is not approved. Go to Document › Status, then approve the document first and try again."
+msgstr "ไม่สามารถเพิ่มการแก้ไขใหม่ได้ เนื่องจากเอกสารยังไม่ได้รับอนุมัติ กรุณาไปที่ เอกสาร › สถานะ แล้วอนุมัติเอกสารก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot approve the review because Approver is not set. Go to Document Action Request › Approver, then select an approver and try again."
+msgstr "ไม่สามารถอนุมัติการทบทวนได้ เนื่องจากยังไม่ได้กำหนดผู้อนุมัติ กรุณาไปที่ คำร้องดำเนินการเอกสาร › ผู้อนุมัติ แล้วเลือกผู้อนุมัติ แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot approve the review because this request is not in 'Waiting Review' status. Go to Document Action Request › Status, then submit it for review first and try again."
+msgstr "ไม่สามารถอนุมัติการทบทวนได้ เนื่องจากคำร้องนี้ไม่ได้อยู่ในสถานะ 'รอทบทวน' กรุณาไปที่ คำร้องดำเนินการเอกสาร › สถานะ แล้วส่งเพื่อทบทวนก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot approve this request because Final Approver is not set. Go to Document Action Request › Final Approver, then select a final approver and try again."
+msgstr "ไม่สามารถอนุมัติคำร้องนี้ได้ เนื่องจากยังไม่ได้กำหนดผู้อนุมัติขั้นสุดท้าย กรุณาไปที่ คำร้องดำเนินการเอกสาร › ผู้อนุมัติขั้นสุดท้าย แล้วเลือกผู้อนุมัติขั้นสุดท้าย แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot approve this request because it is not in 'Waiting Approval' status. Go to Document Action Request › Status, then make sure the review is approved first and try again."
+msgstr "ไม่สามารถอนุมัติคำร้องนี้ได้ เนื่องจากไม่ได้อยู่ในสถานะ 'รออนุมัติ' กรุณาไปที่ คำร้องดำเนินการเอกสาร › สถานะ แล้วตรวจสอบให้การทบทวนได้รับการอนุมัติก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot cancel this request because its Status is already Approved, Cancelled or Closed. Go to Document Action Request › Status, then only cancel requests that are still in progress and try again."
+msgstr "ไม่สามารถยกเลิกคำร้องนี้ได้ เนื่องจากสถานะเป็น อนุมัติแล้ว ยกเลิกแล้ว หรือปิดแล้ว กรุณาไปที่ คำร้องดำเนินการเอกสาร › สถานะ แล้วยกเลิกเฉพาะคำร้องที่ยังดำเนินการอยู่ แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot close this request because it is not approved. Go to Document Action Request › Status, then complete the approval first and try again."
+msgstr "ไม่สามารถปิดคำร้องนี้ได้ เนื่องจากยังไม่ได้รับอนุมัติ กรุณาไปที่ คำร้องดำเนินการเอกสาร › สถานะ แล้วดำเนินการอนุมัติให้เสร็จก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot confirm document creation because you are not a Document Controller. Go to Document Action Request › Confirm, then ask a Document Controller to confirm it and try again."
+msgstr "ไม่สามารถยืนยันการสร้างเอกสารได้ เนื่องจากคุณไม่ใช่ผู้ควบคุมเอกสาร กรุณาไปที่ คำร้องดำเนินการเอกสาร › ยืนยัน แล้วขอให้ผู้ควบคุมเอกสารยืนยันให้ แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot give final approval because this request is not in 'Waiting Final Approval' status. Go to Document Action Request › Status, then approve it first and try again."
+msgstr "ไม่สามารถอนุมัติขั้นสุดท้ายได้ เนื่องจากคำร้องนี้ไม่ได้อยู่ในสถานะ 'รออนุมัติขั้นสุดท้าย' กรุณาไปที่ คำร้องดำเนินการเอกสาร › สถานะ แล้วอนุมัติก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot process this request because %(field)s is not set. Go to Document Action Request › %(field)s, then select a user and try again."
+msgstr "ไม่สามารถดำเนินการคำร้องนี้ได้ เนื่องจากยังไม่ได้กำหนด %(field)s กรุณาไปที่ คำร้องดำเนินการเอกสาร › %(field)s แล้วเลือกผู้ใช้ แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot process this request because it is assigned to %(name)s. Go to Document Action Request › %(field)s, then ask %(name)s to perform this step or reassign %(field)s and try again."
+msgstr "ไม่สามารถดำเนินการคำร้องนี้ได้ เนื่องจากถูกมอบหมายให้ %(name)s กรุณาไปที่ คำร้องดำเนินการเอกสาร › %(field)s แล้วขอให้ %(name)s ดำเนินการขั้นนี้ หรือมอบหมาย %(field)s ใหม่ แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot reject the review because this request is not in 'Waiting Review' status. Go to Document Action Request › Status, then submit it for review first and try again."
+msgstr "ไม่สามารถปฏิเสธการทบทวนได้ เนื่องจากคำร้องนี้ไม่ได้อยู่ในสถานะ 'รอทบทวน' กรุณาไปที่ คำร้องดำเนินการเอกสาร › สถานะ แล้วส่งเพื่อทบทวนก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot reject this request because it is not in 'Waiting Approval' status. Go to Document Action Request › Status, then make sure the review is approved first and try again."
+msgstr "ไม่สามารถปฏิเสธคำร้องนี้ได้ เนื่องจากไม่ได้อยู่ในสถานะ 'รออนุมัติ' กรุณาไปที่ คำร้องดำเนินการเอกสาร › สถานะ แล้วตรวจสอบให้การทบทวนได้รับการอนุมัติก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot reject this request because it is not in 'Waiting Final Approval' status. Go to Document Action Request › Status, then approve it first and try again."
+msgstr "ไม่สามารถปฏิเสธคำร้องนี้ได้ เนื่องจากไม่ได้อยู่ในสถานะ 'รออนุมัติขั้นสุดท้าย' กรุณาไปที่ คำร้องดำเนินการเอกสาร › สถานะ แล้วอนุมัติก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot reset this request to draft because it was created by %(name)s. Go to Document Action Request › Requester, then ask %(name)s to reset it or sign in as the requester and try again."
+msgstr "ไม่สามารถรีเซ็ตคำร้องนี้กลับเป็นฉบับร่างได้ เนื่องจากถูกสร้างโดย %(name)s กรุณาไปที่ คำร้องดำเนินการเอกสาร › ผู้ร้องขอ แล้วขอให้ %(name)s รีเซ็ต หรือเข้าสู่ระบบในชื่อผู้ร้องขอ แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot reset this request to draft because its Status is already Approved or Closed. Go to Document Action Request › Status, then only reset requests that are still in progress and try again."
+msgstr "ไม่สามารถรีเซ็ตคำร้องนี้กลับเป็นฉบับร่างได้ เนื่องจากสถานะเป็น อนุมัติแล้ว หรือ ปิดแล้ว กรุณาไปที่ คำร้องดำเนินการเอกสาร › สถานะ แล้วรีเซ็ตเฉพาะคำร้องที่ยังดำเนินการอยู่ แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot save this document action request because Number of Copies Requested must be greater than 0 for Request Type '%(type)s'. Go to Document Action Request › Number of Copies Requested, then enter 1 or more and try again."
+msgstr "ไม่สามารถบันทึกคำร้องดำเนินการเอกสารนี้ได้ เนื่องจากจำนวนสำเนาที่ขอ ต้องมากกว่า 0 สำหรับประเภทคำร้อง '%(type)s' กรุณาไปที่ คำร้องดำเนินการเอกสาร › จำนวนสำเนาที่ขอ แล้วกรอก 1 หรือมากกว่า แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot save this document action request because Source Reference is required for Request Type '%(type)s'. Go to Document Action Request › Source Reference, then select the referenced document and try again."
+msgstr "ไม่สามารถบันทึกคำร้องดำเนินการเอกสารนี้ได้ เนื่องจากต้องระบุเอกสารอ้างอิงต้นทาง สำหรับประเภทคำร้อง '%(type)s' กรุณาไปที่ คำร้องดำเนินการเอกสาร › เอกสารอ้างอิงต้นทาง แล้วเลือกเอกสารที่อ้างอิง แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot submit this request for review because Reviewer is not set. Go to Document Action Request › Reviewer, then select a reviewer and try again."
+msgstr "ไม่สามารถส่งคำร้องนี้เพื่อทบทวนได้ เนื่องจากยังไม่ได้กำหนดผู้ทบทวน กรุณาไปที่ คำร้องดำเนินการเอกสาร › ผู้ทบทวน แล้วเลือกผู้ทบทวน แล้วลองอีกครั้ง"
+
+#. module: od19_iso_dar
+#. odoo-python
+#: code:addons/od19_iso_dar/models/:0
+msgid "Cannot submit this request for review because it is not in 'Draft' status. Go to Document Action Request › Status, then reset it to Draft and try again."
+msgstr "ไม่สามารถส่งคำร้องนี้เพื่อทบทวนได้ เนื่องจากไม่ได้อยู่ในสถานะ 'ฉบับร่าง' กรุณาไปที่ คำร้องดำเนินการเอกสาร › สถานะ แล้วรีเซ็ตกลับเป็นฉบับร่าง แล้วลองอีกครั้ง"
+

@@ -2,10 +2,10 @@
 {
     'name': 'Service Card / Preventive Maintenance',
     'author': 'OD19',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'category': 'Services/After-Sales',
     'summary': 'Service cards for equipment maintenance tracking',
-    'depends': ['stock', 'product', 'hr', 'sale'],
+    'depends': ['stock', 'product', 'hr', 'sale', 'od19_validation'],
     'data': [
         'data/sequence.xml',
         'security/ir.model.access.csv',

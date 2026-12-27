@@ -1,7 +1,7 @@
 from datetime import timedelta
 
 from odoo import fields
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests.common import TransactionCase
 
 
@@ -85,7 +85,7 @@ class TestMeetingRoomBooking(TransactionCase):
             )
 
     def test_lifecycle_start_and_complete(self):
-        booking = self._create_booking()
+        booking = self._create_booking(purpose="Weekly review agenda")
         booking.action_start_meeting()
         self.assertEqual(booking.state, "in_use")
         booking.action_complete()
@@ -143,4 +143,85 @@ class TestMeetingRoomBooking(TransactionCase):
             start_datetime=start_dt,
             end_datetime=start_dt + timedelta(hours=1),
         )
+        self.assertEqual(booking.state, "booked")
+
+    # ------------------------------------------------------------------
+    # OD19 validation gates -- actionable feedback
+    # ------------------------------------------------------------------
+    def test_start_requires_a_stated_agenda(self):
+        """T4: the booking saves fine, but the agenda is workflow-required."""
+        booking = self._create_booking()
+        with self.assertRaises(UserError) as ctx:
+            booking.action_start_meeting()
+        message = str(ctx.exception)
+        self.assertIn("Cannot start this meeting", message)
+        self.assertIn("Agenda is missing", message)
+        self.assertEqual(booking.state, "booked")
+
+    def test_start_is_allowed_once_the_agenda_is_set(self):
+        booking = self._create_booking(purpose="Quarterly planning")
+        booking.action_start_meeting()
+        self.assertEqual(booking.state, "in_use")
+
+    def test_start_gate_cannot_be_bypassed_server_side(self):
+        """T12: a caller that skips the front-end (RPC/import) still hits the
+        server-side gate; ``new()`` stands in for such a caller."""
+        rec = self.Booking.new(
+            {
+                "name": "Rogue Booking",
+                "room_id": self.room.id,
+                "organizer_id": self.env.user.id,
+                "state": "booked",
+            }
+        )
+        with self.assertRaises(UserError) as ctx:
+            rec.action_start_meeting()
+        self.assertIn("Agenda is missing", str(ctx.exception))
+
+    # ------------------------------------------------------------------
+    # State guards (T7: wrong state reports the current state)
+    # ------------------------------------------------------------------
+    def test_start_when_not_booked_reports_current_state(self):
+        booking = self._create_booking(purpose="Quarterly planning")
+        booking.action_start_meeting()
+        with self.assertRaises(UserError) as ctx:
+            booking.action_start_meeting()
+        message = str(ctx.exception)
+        self.assertIn("Cannot start this meeting", message)
+        self.assertIn("'in_use'", message)
+        self.assertEqual(booking.state, "in_use")
+
+    def test_complete_when_not_in_use_reports_current_state(self):
+        booking = self._create_booking(purpose="Quarterly planning")
+        with self.assertRaises(UserError) as ctx:
+            booking.action_complete()
+        message = str(ctx.exception)
+        self.assertIn("Cannot finish this meeting", message)
+        self.assertIn("'booked'", message)
+        self.assertEqual(booking.state, "booked")
+
+    def test_cancel_when_done_reports_current_state(self):
+        booking = self._create_booking(purpose="Quarterly planning")
+        booking.action_start_meeting()
+        booking.action_complete()
+        with self.assertRaises(UserError) as ctx:
+            booking.action_cancel()
+        message = str(ctx.exception)
+        self.assertIn("Cannot cancel this booking", message)
+        self.assertIn("'done'", message)
+        self.assertEqual(booking.state, "done")
+
+    def test_reopen_when_still_active_reports_current_state(self):
+        booking = self._create_booking(purpose="Quarterly planning")
+        with self.assertRaises(UserError) as ctx:
+            booking.action_reopen()
+        message = str(ctx.exception)
+        self.assertIn("Cannot reopen this booking", message)
+        self.assertIn("'booked'", message)
+        self.assertEqual(booking.state, "booked")
+
+    def test_reopen_returns_a_cancelled_booking_to_booked(self):
+        booking = self._create_booking(purpose="Quarterly planning")
+        booking.action_cancel()
+        booking.action_reopen()
         self.assertEqual(booking.state, "booked")

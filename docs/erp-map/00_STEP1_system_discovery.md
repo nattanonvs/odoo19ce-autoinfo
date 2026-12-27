@@ -27,7 +27,7 @@ psql -U odoo -h localhost -d odoo19_pdev -w -c "select count(*) from ir_module_m
 | Odoo Version (DB) | `19.0.1.3` | VERIFIED |
 | Edition | Community Edition (CE) — repo `odoo19ce-autoinfo` | VERIFIED (จาก AGENTS.md) |
 | ฐานข้อมูลหลัก | `odoo19_pdev` | VERIFIED |
-| DB อื่นใน dbfilter | `odoo19_puat`, `odoo19_hist`, `odoo19_mig` | VERIFIED ([odoo.conf](file:///c:/odoo-dev/odoo19/odoo.conf#L20)) |
+| DB อื่นใน dbfilter | `odoo19_hist`, `odoo19_mig` | VERIFIED ([odoo.conf](file:///c:/odoo-dev/odoo19/odoo.conf#L20)) |
 | HTTP Port | `8070` (gevent 8072) | VERIFIED |
 
 > หมายเหตุ: `odoo19_uat` ถูกกล่าวถึงในคอมเมนต์ odoo.conf แต่ไม่อยู่ใน dbfilter ปัจจุบัน จึงไม่นับเป็น DB ที่ให้บริการ

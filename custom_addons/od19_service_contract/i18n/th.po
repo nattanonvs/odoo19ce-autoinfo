@@ -33,7 +33,7 @@ msgid "Covered Warranty Lots"
 msgstr "ล็อตที่รับประกัน"
 
 #. module: od19_service_contract
-#: model_terms:ir.ui.view,arch_db:od19_service_contract.action_service_contract
+#: model_terms:ir.actions.act_window,help:od19_service_contract.action_service_contract
 msgid "Create a service contract"
 msgstr "สร้างสัญญาบริการ"
 
@@ -78,7 +78,7 @@ msgid "Lots / serials whose warranty is covered by this contract."
 msgstr "ล็อต/ซีเรียลที่ได้รับการรับประกันภายใต้สัญญานี้"
 
 #. module: od19_service_contract
-#: model:ir.model.fields,help:od19_service_contract.field_od19_service_card__contract_id
+#: model:ir.model.fields,help:od19_service_contract.field_contract_contract__service_card_ids
 msgid "Preventive-maintenance cards delivered under this contract."
 msgstr "บัตรงานบำรุงรักษาเชิงป้องกันที่ให้บริการภายใต้สัญญานี้"
 
@@ -88,7 +88,7 @@ msgid "Raise a reminder this many days before the end date."
 msgstr "แจ้งเตือนล่วงหน้ากี่วันก่อนวันสิ้นสุด"
 
 #. module: od19_service_contract
-#: model_terms:ir.ui.view,arch_db:od19_service_contract.action_service_contract
+#: model_terms:ir.actions.act_window,help:od19_service_contract.action_service_contract
 msgid ""
 "Recurring maintenance / AMC contracts billed automatically each period."
 msgstr "สัญญาบำรุงรักษารายงวด / AMC ที่ออกใบแจ้งหนี้อัตโนมัติทุกรอบ"
@@ -146,7 +146,6 @@ msgid "Service Contracts"
 msgstr "สัญญาบริการ"
 
 #. module: od19_service_contract
-#: model:ir.model.fields,field_description:od19_service_contract.field_contract_contract__service_card_count
 #: model:ir.model.fields,field_description:od19_service_contract.field_contract_contract__service_card_ids
 #: model_terms:ir.ui.view,arch_db:od19_service_contract.contract_contract_form_view_service
 msgid "Service Cards"
@@ -169,6 +168,6 @@ msgid "Service contract this preventive-maintenance card belongs to."
 msgstr "สัญญาบริการที่บัตรงานบำรุงรักษาเชิงป้องกันนี้สังกัดอยู่"
 
 #. module: od19_service_contract
-#: model:ir.cron,name:od19_service_contract.ir_cron_service_contract_renewal
+#: model:ir.actions.server,name:od19_service_contract.ir_cron_service_contract_renewal_ir_actions_server
 msgid "Service Contracts: Renewal & Expiry Reminder (OD19)"
 msgstr "สัญญาบริการ: ต่ออายุและแจ้งเตือนครบกำหนด (OD19)"

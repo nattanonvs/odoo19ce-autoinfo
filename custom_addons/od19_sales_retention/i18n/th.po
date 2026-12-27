@@ -16,14 +16,39 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_sales_retention
-#: code:addons/od19_sales_retention/views/sales_retention_views.xml:0
+#: model:ir.model.fields,field_description:od19_sales_retention.field_od19_contract_billing_line__od19_retention_id
+#: model_terms:ir.ui.view,arch_db:od19_sales_retention.view_od19_sales_contract_form_retention
+#: model_terms:ir.ui.view,arch_db:od19_sales_retention.view_od19_sales_retention_form
 msgid "Retention"
 msgstr "Retention (เงินประกันผลงาน)"
 #. module: od19_sales_retention
-#: code:addons/od19_sales_retention/views/sales_retention_views.xml:0
+#: model:ir.ui.menu,name:od19_sales_retention.menu_od19_sales_retention_outstanding
 msgid "Retention Outstanding"
 msgstr "Retention Outstanding (ค้างคืน)"
 #. module: od19_sales_retention
-#: code:addons/od19_sales_retention/views/sales_retention_views.xml:0
+#: model:ir.model.fields,field_description:od19_sales_retention.field_od19_sales_contract__od19_retention_ids
+#: model:ir.ui.menu,name:od19_sales_retention.menu_od19_sales_retention
+#: model_terms:ir.ui.view,arch_db:od19_sales_retention.view_od19_sales_contract_form_retention
+#: model_terms:ir.ui.view,arch_db:od19_sales_retention.view_od19_sales_retention_list
+#: model_terms:ir.ui.view,arch_db:od19_sales_retention.view_od19_sales_retention_search
 msgid "Retentions"
 msgstr "Retentions (เงินประกันผลงาน)"
+
+#. module: od19_sales_retention
+#. odoo-python
+#: code:addons/od19_sales_retention/models/:0
+msgid "Cannot hold this retention because the retention journal is missing on contract '%(contract)s'. Go to Sales Contract › Retention, then set the 'Retention Journal' and try again."
+msgstr "ไม่สามารถกันเงินประกันผลงานนี้ได้ เนื่องจากยังไม่ได้กำหนดสมุดรายวันเงินประกันผลงานในสัญญา '%(contract)s' กรุณาไปที่ สัญญาการขาย › เงินประกันผลงาน แล้วกำหนด 'สมุดรายวันเงินประกันผลงาน' และลองอีกครั้ง"
+
+#. module: od19_sales_retention
+#. odoo-python
+#: code:addons/od19_sales_retention/models/:0
+msgid "Cannot hold this retention because the retention receivable account is missing on contract '%(contract)s'. Go to Sales Contract › Retention, then set the 'Retention Account' and try again."
+msgstr "ไม่สามารถกันเงินประกันผลงานนี้ได้ เนื่องจากยังไม่ได้กำหนดบัญชีลูกหนี้เงินประกันผลงานในสัญญา '%(contract)s' กรุณาไปที่ สัญญาการขาย › เงินประกันผลงาน แล้วกำหนด 'บัญชีเงินประกันผลงาน' และลองอีกครั้ง"
+
+#. module: od19_sales_retention
+#. odoo-python
+#: code:addons/od19_sales_retention/models/:0
+msgid "Cannot hold this retention because the retention receivable account is the same as the customer receivable account (%(account)s). Go to Sales Contract › Retention, then set a different 'Retention Account' and try again."
+msgstr "ไม่สามารถกันเงินประกันผลงานนี้ได้ เนื่องจากบัญชีลูกหนี้เงินประกันผลงานเป็นบัญชีเดียวกับบัญชีลูกหนี้ลูกค้า (%(account)s) กรุณาไปที่ สัญญาการขาย › เงินประกันผลงาน แล้วกำหนด 'บัญชีเงินประกันผลงาน' ให้เป็นบัญชีอื่น และลองอีกครั้ง"
+

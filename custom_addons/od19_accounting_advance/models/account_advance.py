@@ -185,8 +185,17 @@ class AccountAdvance(models.Model):
         for advance in self:
             if advance.amount <= 0:
                 raise ValidationError(
-                    _("Advance amount must be greater than zero.")
+                    _(
+                        "Cannot save this advance because the Amount is "
+                        "%(amount)s. Go to Advance Details \u203a Amount, set "
+                        "an amount greater than zero, then save again.",
+                        amount=advance.amount,
+                    )
                 )
+
+    def _od19_state_label(self):
+        self.ensure_one()
+        return dict(self._fields["state"].selection).get(self.state, self.state)
 
     def _od19_post_required(self):
         """Fields that must be set before posting, with Where / How-to-fix.
@@ -240,9 +249,23 @@ class AccountAdvance(models.Model):
         """ตัดบัญชีเงินล่วงหน้ากับรายการคู่ที่เกี่ยวข้อง (reconcile)."""
         for advance in self:
             if advance.state != "posted":
-                raise ValidationError(_("Only posted advances can be reconciled."))
+                raise UserError(
+                    _(
+                        "Cannot reconcile this advance because it is in the "
+                        "'%(state)s' state. Go to the advance, it must be in "
+                        "the 'Posted' state, then click \"Reconcile\" again.",
+                        state=advance._od19_state_label(),
+                    )
+                )
             if not advance.move_id:
-                raise ValidationError(_("Please post the advance first."))
+                raise UserError(
+                    _(
+                        "Cannot reconcile this advance because it has no "
+                        "journal entry yet. Go to the advance, click \"Post\" "
+                        "to generate the journal entry, then click "
+                        "\"Reconcile\" again."
+                    )
+                )
             advance.move_id._od19_reconcile_account_lines(
                 advance.advance_account_id.id, advance.partner_id.id
             )
@@ -254,8 +277,14 @@ class AccountAdvance(models.Model):
     def action_cancel(self):
         for advance in self:
             if advance.state not in ("posted", "reconciled"):
-                raise ValidationError(
-                    _("Only posted or reconciled advances can be cancelled.")
+                raise UserError(
+                    _(
+                        "Cannot cancel this advance because it is in the "
+                        "'%(state)s' state. Go to the advance, it must be in "
+                        "the 'Posted' or 'Reconciled' state, then click "
+                        "\"Cancel\" again.",
+                        state=advance._od19_state_label(),
+                    )
                 )
             if advance.move_id:
                 advance.move_id.with_context(od19_skip_reason=True).button_cancel()
@@ -264,8 +293,14 @@ class AccountAdvance(models.Model):
     def action_draft(self):
         for advance in self:
             if advance.state != "cancel":
-                raise ValidationError(
-                    _("Only cancelled advances can be reset to draft.")
+                raise UserError(
+                    _(
+                        "Cannot reset this advance to draft because it is in "
+                        "the '%(state)s' state. Go to the advance, it must be "
+                        "in the 'Cancelled' state, then click \"Reset to "
+                        "Draft\" again.",
+                        state=advance._od19_state_label(),
+                    )
                 )
             if advance.move_id:
                 advance.move_id.button_draft()

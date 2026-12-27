@@ -16,26 +16,30 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_misc_features
+#. odoo-python
 #: code:addons/od19_misc_features/models/repeat_customer_report.py:0
 msgid "Actual Partner"
 msgstr "Actual Partner (Thai: คู่ค้าที่ใช้จริง)"
 #. module: od19_misc_features
+#. odoo-python
 #: code:addons/od19_misc_features/models/res_company.py:0
 msgid "Document E-mail: Accounting"
 msgstr "Document E-mail: Accounting (อีเมลเอกสารฝ่ายบัญชี)"
 #. module: od19_misc_features
+#. odoo-python
 #: code:addons/od19_misc_features/models/res_company.py:0
 msgid "Document E-mail: Sales"
 msgstr "Document E-mail: Sales (อีเมลเอกสารฝ่ายขาย)"
 #. module: od19_misc_features
+#. odoo-python
 #: code:addons/od19_misc_features/models/res_company.py:0
 msgid "ISO Logo"
 msgstr "ISO Logo (โลโก้ ISO)"
 #. module: od19_misc_features
-#: code:addons/od19_misc_features/views/res_company_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_misc_features.view_res_company_form_logo_iso
 msgid "ISO certification logo"
 msgstr "ISO certification logo (โลโก้ ISO)"
 #. module: od19_misc_features
-#: code:addons/od19_misc_features/views/res_config_settings_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_misc_features.view_res_config_settings_form_logo_iso
 msgid "ISO certification logo displayed on reports and documents."
 msgstr "ISO certification logo (โลโก้ ISO) displayed on reports and documents."

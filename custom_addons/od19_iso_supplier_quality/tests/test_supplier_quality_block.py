@@ -1,7 +1,7 @@
 # Copyright 2026 TRAE
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests.common import TransactionCase
 
 
@@ -122,3 +122,50 @@ class TestSupplierEvaluationGate(TransactionCase):
         with self.assertRaises(UserError):
             evaluation.sudo().action_done()
         self.assertEqual(evaluation.status, "in_progress")
+
+
+class TestSupplierQualityActionableFeedback(TransactionCase):
+    """P5: gate/validation messages must be actionable (What / Where / fix)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.PO = cls.env["purchase.order"]
+        cls.Partner = cls.env["res.partner"]
+        cls.suspended_supplier = cls.Partner.create(
+            {"name": "Blocked Feedback Supplier", "company_type": "company"}
+        )
+        cls.suspended_supplier.od19_iso_supplier_status = "suspended"
+        cls.env.company.enable_supplier_quality_block = True
+
+    def _assert_actionable(self, message, *needles):
+        for needle in needles:
+            self.assertIn(needle, message)
+        self.assertIn("try again", message)
+
+    def test_po_block_message_is_actionable(self):
+        with self.assertRaises(UserError) as ctx:
+            self.PO.create({"partner_id": self.suspended_supplier.id})
+        self._assert_actionable(
+            str(ctx.exception), "Purchase Order", "Override Reason"
+        )
+
+    def test_evaluation_score_message_is_actionable(self):
+        partner = self.Partner.create(
+            {"name": "Eval Feedback Supplier", "company_type": "company"}
+        )
+        evaluation = self.env["od19.iso.supplier.evaluation"].create(
+            {"partner_id": partner.id, "eval_type": "initial"}
+        )
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.iso.supplier.eval.criteria"].create({
+                "evaluation_id": evaluation.id,
+                "name": "Quality",
+                "category": "quality",
+                "weight": 100,
+                "max_score": 10,
+                "score": 20,
+            })
+        self._assert_actionable(
+            str(ctx.exception), "Supplier Evaluation", "Achieved Score"
+        )

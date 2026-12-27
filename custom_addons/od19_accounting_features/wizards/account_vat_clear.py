@@ -175,8 +175,10 @@ class Od19AccountVatClearWizard(models.TransientModel):
             if not self.settlement_account_id:
                 raise UserError(
                     self.env._(
-                        "Please select a VAT Payable account before "
-                        "clearing the balance."
+                        "Cannot clear the VAT balance because output VAT "
+                        "exceeds input VAT and no VAT Payable account is set. "
+                        "Go to the Settlement Account field, select the VAT "
+                        "Payable account, then clear the balance again."
                     )
                 )
             line_commands.append(
@@ -191,8 +193,10 @@ class Od19AccountVatClearWizard(models.TransientModel):
             if not self.refund_account_id:
                 raise UserError(
                     self.env._(
-                        "Input VAT exceeds output VAT. Please select a VAT "
-                        "Refundable account before clearing the balance."
+                        "Cannot clear the VAT balance because input VAT "
+                        "exceeds output VAT and no VAT Refundable account is "
+                        "set. Go to the Refund Account field, select the VAT "
+                        "Refundable account, then clear the balance again."
                     )
                 )
             line_commands.append(

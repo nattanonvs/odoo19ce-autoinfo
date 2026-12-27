@@ -203,6 +203,71 @@ class TestSalesRetention(TransactionCase):
             retention.action_hold()
         self.assertEqual(retention.state, "draft")
 
+    def test_hold_gate_blocks_zero_amount(self):
+        """The hold gate blocks a retention with no amount (server-side)."""
+        contract = self._make_contract()
+        retention = self.env["od19.sales.retention"].create(
+            {
+                "contract_id": contract.id,
+                "partner_id": self.customer.id,
+                "retention_rate": 5.0,
+            }
+        )
+        with self.assertRaises(UserError) as cm:
+            retention.action_hold()
+        message = str(cm.exception)
+        # What is wrong? Where? What should the user do?
+        self.assertIn("Retention Amount", message)
+        self.assertIn("Go to Sales Retention", message)
+        self.assertEqual(retention.state, "draft")
+
+    def test_release_requires_held_state(self):
+        """Releasing a draft retention is blocked with an actionable message."""
+        contract = self._make_contract()
+        retention = self.env["od19.sales.retention"].create(
+            {
+                "contract_id": contract.id,
+                "partner_id": self.customer.id,
+                "retention_rate": 5.0,
+                "retention_amount": 53500.0,
+            }
+        )
+        with self.assertRaises(UserError) as cm:
+            retention.action_release()
+        self.assertIn("draft", str(cm.exception))
+
+    def test_close_requires_released_state(self):
+        """Closing a held retention is blocked."""
+        contract = self._make_contract()
+        retention = self.env["od19.sales.retention"].create(
+            {
+                "contract_id": contract.id,
+                "partner_id": self.customer.id,
+                "retention_rate": 5.0,
+                "retention_amount": 53500.0,
+                "state": "held",
+            }
+        )
+        with self.assertRaises(UserError) as cm:
+            retention.action_close()
+        self.assertIn("held", str(cm.exception))
+
+    def test_cancel_requires_draft_state(self):
+        """Cancelling a held retention is blocked."""
+        contract = self._make_contract()
+        retention = self.env["od19.sales.retention"].create(
+            {
+                "contract_id": contract.id,
+                "partner_id": self.customer.id,
+                "retention_rate": 5.0,
+                "retention_amount": 53500.0,
+                "state": "held",
+            }
+        )
+        with self.assertRaises(UserError) as cm:
+            retention.action_cancel()
+        self.assertIn("held", str(cm.exception))
+
     def test_overdue_flag_when_past_release_date(self):
         contract = self._make_contract()
         retention = self.env["od19.sales.retention"].create(

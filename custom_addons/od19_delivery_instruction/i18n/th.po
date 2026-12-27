@@ -458,3 +458,10 @@ msgstr "บรรทัดใบสั่งขายหนึ่งบรรท
 #. module: od19_delivery_instruction
 msgid "Explain why this instruction is held or cancelled..."
 msgstr "อธิบายเหตุผลที่พักหรือยกเลิกคำสั่งนี้..."
+
+#. module: od19_delivery_instruction
+#. odoo-python
+#: code:addons/od19_delivery_instruction/models/:0
+msgid "Cannot submit this delivery instruction because it has no line with an instructed quantity. Add at least one line with a quantity greater than zero and try again."
+msgstr "ไม่สามารถส่งคำสั่งจัดส่งนี้ได้ เนื่องจากไม่มีรายการที่มีปริมาณสั่งจ่าย กรุณาเพิ่มอย่างน้อยหนึ่งรายการที่มีปริมาณมากกว่าศูนย์ แล้วลองอีกครั้ง"
+
