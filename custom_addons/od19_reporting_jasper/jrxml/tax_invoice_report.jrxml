@@ -381,7 +381,7 @@ order by invl.sequence, invl.id]]>
 							<textElement verticalAlignment="Middle" markup="styled">
 								<font fontName="TH Sarabun New" size="12"/>
 							</textElement>
-							<textFieldExpression><![CDATA["<style isBold='true'>" + "รหัสลูกค้า : " + "</style>" + IF($F{partner_code}==null, "",$F{partner_code})]]></textFieldExpression>
+							<textFieldExpression><![CDATA[""]]></textFieldExpression>
 						</textField>
 						<textField>
 							<reportElement x="0" y="50" width="340" height="20" uuid="36ccacad-473f-44c9-8c4d-0e1ee55a3efe"/>

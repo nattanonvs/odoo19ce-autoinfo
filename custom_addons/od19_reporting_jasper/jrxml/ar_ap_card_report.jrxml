@@ -239,8 +239,8 @@ order by p.ref, p.id, card.account_id NULLS FIRST, aam.date, aam.create_date]]>
 						<font fontName="TH Sarabun New" size="12" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA[IF($P{p_Type}.toString().equals("ar"),
-        "รหัสลูกหนี้ : " + $F{partner_ref},
-        "รหัสเจ้าหนี้ : " + $F{partner_ref}
+        "",
+        ""
  )]]></textFieldExpression>
 				</textField>
 				<textField>
