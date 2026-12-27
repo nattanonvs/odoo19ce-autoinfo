@@ -9,6 +9,7 @@
         "purchase_request",
         "purchase_request_tier_validation",
         "hr",
+        "project",
         "account_asset_management",
         "od19_internal_issue",
         "od19_notification_multi_channel",

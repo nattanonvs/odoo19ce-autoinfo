@@ -71,7 +71,7 @@
 				abs(coalesce(tax.amount,0)) as vat_order,
 				tax.type_tax_use,
 				COALESCE(term.name->>'th_TH', term.name->>'en_US', '') as payment_term, 
-				partner.tax_name as customer,
+				COALESCE(partner.tax_name, partner.name) as customer,
 				CONCAT(partner.street,' ',partner.street2) AS  partner_address,
 				partner.ref as customer_code,
 				partner.vat as customer_tax_id,

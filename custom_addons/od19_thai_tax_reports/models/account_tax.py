@@ -4,33 +4,44 @@ from odoo import api, models
 # กลุ่มภาษีของ ภ.พ.36 (ภาษีมูลค่าเพิ่มที่ผู้จ่ายเงินนำส่งแทนผู้รับเงินจากต่างประเทศ)
 OD19_PP36_TAX_GROUP_XMLID = "od19_thai_tax_reports.tax_group_vat_pp36"
 
-# ผังบัญชีมาตรฐาน l10n_th ที่ใช้ลงภาษีขาย / ภาษีซื้อ
-OD19_PP36_OUTPUT_VAT = ("l10n_th_account_213200", "213200")  # ภาษีขาย
-OD19_PP36_INPUT_VAT = ("l10n_th_account_114200", "114200")  # ภาษีซื้อ
+# ผังบัญชีมาตรฐาน Odoo 19 l10n_th (รหัสแบบมีจุด) ที่ใช้ลงภาษีขาย / ภาษีซื้อ
+OD19_PP36_OUTPUT_VAT_CODE = "2211.01"  # ภาษีขาย
+OD19_PP36_INPUT_VAT_CODE = "1151.01"  # ภาษีซื้อ
+
+# ผังบัญชีเดิม (Odoo 15 ยกมา, รหัส 6 หลัก) — fallback สำหรับบริษัทที่ยังไม่ migrate
+OD19_PP36_OUTPUT_VAT_LEGACY = ("l10n_th_account_213200", "213200")  # ภาษีขาย
+OD19_PP36_INPUT_VAT_LEGACY = ("l10n_th_account_114200", "114200")  # ภาษีซื้อ
 
 
 class AccountTax(models.Model):
     _inherit = "account.tax"
 
-    def _od19_pp36_resolve_account(self, template_xmlid, code):
-        """ค้นบัญชี VAT ของบริษัทจาก xmlid ของผังบัญชี l10n_th
+    def _od19_pp36_resolve_account(self, code, legacy):
+        """ค้นบัญชี VAT ของบริษัท
 
-        ถ้าไม่พบ xmlid (เช่นบริษัทลูกใช้ผังบัญชีร่วม) จะค้นจากรหัสบัญชีแทน
+        ลำดับ: (1) ผังใหม่ Odoo 19 l10n_th — ค้นด้วยรหัสแบบมีจุด (2211.01 / 1151.01)
+              (2) ผังเดิม OD15 ยกมา (fallback) — ค้นด้วย xmlid แล้วจึงรหัส 6 หลัก
+        เพื่อรองรับบริษัทที่ยังไม่ migrate ผังบัญชี
         """
         self.ensure_one()
         company = self.company_id or self.env.company
+        account_model = self.env["account.account"].with_company(company)
+        account = account_model.search(
+            [("code", "=", code), ("company_ids", "in", company.id)],
+            limit=1,
+        )
+        if account:
+            return account
+
+        template_xmlid, legacy_code = legacy
         account = self.env.ref(
             "account.%s_%s" % (company.id, template_xmlid),
             raise_if_not_found=False,
         )
         if not account:
-            account = (
-                self.env["account.account"]
-                .with_company(company)
-                .search(
-                    [("code", "=", code), ("company_ids", "in", company.id)],
-                    limit=1,
-                )
+            account = account_model.search(
+                [("code", "=", legacy_code), ("company_ids", "in", company.id)],
+                limit=1,
             )
         return account
 
@@ -43,8 +54,12 @@ class AccountTax(models.Model):
         ภาษีขาย/ภาษีซื้อให้อัตโนมัติโดยไม่กระทบยอดรวมของเอกสาร
         """
         self.ensure_one()
-        output_account = self._od19_pp36_resolve_account(*OD19_PP36_OUTPUT_VAT)
-        input_account = self._od19_pp36_resolve_account(*OD19_PP36_INPUT_VAT)
+        output_account = self._od19_pp36_resolve_account(
+            OD19_PP36_OUTPUT_VAT_CODE, OD19_PP36_OUTPUT_VAT_LEGACY
+        )
+        input_account = self._od19_pp36_resolve_account(
+            OD19_PP36_INPUT_VAT_CODE, OD19_PP36_INPUT_VAT_LEGACY
+        )
         if not output_account or not input_account:
             # ยังไม่ติดตั้งผังบัญชีไทยของบริษัทนี้ ข้ามไปก่อน
             return

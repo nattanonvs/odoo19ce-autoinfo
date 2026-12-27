@@ -56,7 +56,7 @@
 	,COALESCE(c.company_email,'') AS company_email
 	,COALESCE(c.company_website,'') AS company_website
 
-	,pn.name AS vendor_name
+	,COALESCE(pn.tax_name, pn.name) AS vendor_name
 	,COALESCE(NULLIF(cp.name,''), pn.name,'') AS contact_name
 	,COALESCE(NULLIF(cp.phone,''), pn.phone,'') AS contact_phone
 	,CONCAT(pn.street,' ',pn.street2) as vendor_address

@@ -111,8 +111,8 @@ class TestVatReverseCharge(TransactionCase):
         self.assertNotEqual(positive.account_id, negative.account_id)
 
         # ภาษีขาย (output) และภาษีซื้อ (input) ของผังบัญชีไทย
-        self.assertEqual(positive.account_id.code, "213200")
-        self.assertEqual(negative.account_id.code, "114200")
+        self.assertEqual(positive.account_id.code, "2211.01")
+        self.assertEqual(negative.account_id.code, "1151.01")
 
         # refund side must mirror the invoice side
         refund_repartition = self.tax.refund_repartition_line_ids
@@ -162,8 +162,8 @@ class TestVatReverseCharge(TransactionCase):
         )
         self.assertAlmostEqual(abs(output_line.balance), 70.0, 2)
         self.assertAlmostEqual(abs(input_line.balance), 70.0, 2)
-        self.assertEqual(output_line.account_id.code, "213200")
-        self.assertEqual(input_line.account_id.code, "114200")
+        self.assertEqual(output_line.account_id.code, "2211.01")
+        self.assertEqual(input_line.account_id.code, "1151.01")
 
     # ------------------------------------------------------------------
     # PP36 register

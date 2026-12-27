@@ -42,7 +42,7 @@
 	pm.id AS payment_method_id,
 	COALESCE(j.name->>'th_TH', j.name->>'en_US') AS journal,
 	j.id AS journal_id,
-	p.name AS partner_name,
+	COALESCE(p.tax_name, p.name) AS partner_name,
 	p.id AS partner_id,
 	am.date AS payment_date,
 	COALESCE(am.name, '') AS move_name,

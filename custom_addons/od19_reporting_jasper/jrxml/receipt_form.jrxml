@@ -57,7 +57,7 @@
           WHERE a.id=pay.currency_id
     )AS currency_name
     
-    ,COALESCE(partner.tax_name,'') as partner_tax_name
+    ,COALESCE(partner.tax_name, partner.name,'') as partner_tax_name
     ,partner.vat as partner_tax_id
     ,partner.branch_code as partner_branch_code
     ,COALESCE(partner.street,'' )as partner_street

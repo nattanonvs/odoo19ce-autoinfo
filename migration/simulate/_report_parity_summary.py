@@ -378,9 +378,9 @@ def build_detail_sheets(wb, data):
             ws.cell(row=r, column=cc).border = BORDER
         r += 1
     ws.cell(row=r + 1, column=1,
-            value='หมายเหตุ (known difference): replicate เก็บ Payment เป็น entry move 1:1 '
-                  '(GL ตรง) แต่ไม่มี record account.payment ∴ รายงาน R-AC-001 จะอ่านไม่เจอ '
-                  '— รอ Entscheid (สร้าง account.payment ย้อนหลัง vs ปรับรายงานให้อ่าน GL)')
+            value='หมายเหตุ: Phase 5.2 สร้าง account.payment ย้อนหลัง 1:1 กับ move od19 (5,784 ใบ · '
+                  'GL ตรง) ∴ รายงาน R-AC-001 (อ่าน account.payment) ใช้งานได้ · od15 5,893 vs od19 '
+                  '5,803 · ต่าง 90 = ใบ cancel 106 + draft 3 ที่ไม่ replicate หัก test data od19 19 ใบ')
     ws.cell(row=r + 1, column=1).alignment = Alignment(wrap_text=True, vertical='top')
     ws.merge_cells(start_row=r + 1, start_column=1, end_row=r + 1, end_column=5)
 
@@ -496,10 +496,11 @@ def build_checks_data(txts, parsed):
         'sec': '5.2', 'cat': 'Payment — account.payment',
         'od15': '%d ใบ' % pay15_n,
         'od19': '%d ใบ' % pay19_n,
-        'diff': 'ช่องว่าง %d' % (pay15_n - pay19_n),
+        'diff': 'ต่าง %d (by design)' % (pay15_n - pay19_n),
         'status': 'KNOWN',
-        'note': 'replicate เก็บเป็น entry move 1:1 (GL ตรง) แต่ไม่มี account.payment → '
-                'R-AC-001 พัง · รอ Entscheid (%s)' % LOGS['pay_gap']})
+        'note': 'Phase 5.2 สร้าง account.payment ย้อนหลัง 1:1 กับ move (5,784 ใบ · GL ตรง) → '
+                'R-AC-001 ใช้งานได้ · ต่าง = ใบ cancel/draft ที่ไม่ replicate (109) หัก test data od19 (19) '
+                '(%s)' % LOGS['pay_cndn']})
     # 5.3 สต็อก
     checks.append({
         'sec': '5.3', 'cat': 'สินค้าคงคลัง (มูลค่าสะสม วันสิ้นเดือน)',
@@ -570,11 +571,11 @@ def main():
          'detail': 'ผลต่างจาก partial reconcile (ปัดเศษ) ที่ 2026-09-30 · '
                    'AR diff 0.00 · ไม่มีคู่ค้าต่าง ≥ 1.0',
          'decision': 'ยอมรับ (known difference · ผู้ใช้อนุมัติ)'},
-        {'title': 'Payment: ไม่มี account.payment',
-         'detail': 'od15 account_payment 5,893 ใบ vs od19 13 ใบ (test data) · replicate เก็บ'
-                   ' เป็น entry move 1:1 · GL ตรง (entry 9,207 ใบ) · รายงาน R-AC-001 '
-                   'อ่าน account.payment ∴ will break',
-         'decision': 'รอ Entscheid: สร้าง account.payment ย้อนหลัง vs ปรับรายงานอ่าน GL'},
+        {'title': 'Payment: account.payment (สร้างย้อนหลังแล้ว)',
+         'detail': 'od15 account_payment 5,893 ใบ (posted 5,784) vs od19 5,803 ใบ '
+                   '(replicate 1:1 กับ move 5,784 + test data 19) · ต่าง 90 = ใบ cancel 106 + '
+                   'draft 3 ที่ไม่ replicate · GL ตรง (entry 9,215 ใบ)',
+         'decision': 'ปิดแล้ว (Phase 5.2 · สร้าง account.payment ย้อนหลัง 1:1) · R-AC-001 ใช้งานได้'},
         {'title': 'ทะเบียนภาษี (VAT register)',
          'detail': 'od15 dtr_vat มีระเบียนที่ od19 register ไม่มี = sale 1,634 (vat 19.61M) · '
                    'purchase 2,722 (vat 2.20M) · รากเหตุ: od15 ใช้ tax_exigibility on_payment '

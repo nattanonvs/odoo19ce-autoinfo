@@ -107,8 +107,20 @@ class TestPurchaseRequestGate(TransactionCase):
         cls.Request = cls.env["purchase.request"]
         cls.Line = cls.env["purchase.request.line"]
         cls.Product = cls.env["product.product"]
+        cls.project = cls.env["project.project"].create({"name": "PR Gate Project"})
+        cls.supplier = cls.env["res.partner"].create({"name": "PR Gate Vendor"})
         cls.product = cls.Product.create(
             {"name": "PR Gate Product", "type": "consu"}
+        )
+        # A preferred vendor so `supplier_id` computes on the PR line. This
+        # satisfies the vendor + price gate added by od19_purchase_wizards and
+        # lets these tests exercise the project gate in isolation.
+        cls.env["product.supplierinfo"].create(
+            {
+                "partner_id": cls.supplier.id,
+                "product_tmpl_id": cls.product.product_tmpl_id.id,
+                "price": 25.0,
+            }
         )
 
     def _create_requester(self, department):
@@ -125,14 +137,15 @@ class TestPurchaseRequestGate(TransactionCase):
         return user
 
     def _add_line(self, request):
-        return self.Line.create(
-            {
-                "request_id": request.id,
-                "product_id": self.product.id,
-                "product_qty": 1.0,
-                "product_uom_id": self.product.uom_id.id,
-            }
-        )
+        vals = {
+            "request_id": request.id,
+            "product_id": self.product.id,
+            "product_qty": 1.0,
+            "product_uom_id": self.product.uom_id.id,
+        }
+        if "od19_price_unit" in self.Line._fields:
+            vals["od19_price_unit"] = 25.0
+        return self.Line.create(vals)
 
     def test_submit_blocked_without_department(self):
         request = self.Request.create({})
@@ -141,10 +154,22 @@ class TestPurchaseRequestGate(TransactionCase):
         self.assertEqual(request.state, "draft")
         self.assertIn("Requesting Department", str(ctx.exception))
 
-    def test_submit_allowed_with_department(self):
-        department = self.env["hr.department"].create({"name": "PR Gate Dept"})
+    def test_submit_blocked_without_project(self):
+        department = self.env["hr.department"].create({"name": "No Project Dept"})
         user = self._create_requester(department)
         request = self.Request.create({"requested_by": user.id})
+        self._add_line(request)
+        with self.assertRaises(UserError) as ctx:
+            request.button_to_approve()
+        self.assertEqual(request.state, "draft")
+        self.assertIn("Project", str(ctx.exception))
+
+    def test_submit_allowed_when_complete(self):
+        department = self.env["hr.department"].create({"name": "PR Gate Dept"})
+        user = self._create_requester(department)
+        request = self.Request.create(
+            {"requested_by": user.id, "od19_project_id": self.project.id}
+        )
         self._add_line(request)
         request.button_to_approve()
         self.assertEqual(request.state, "to_approve")
@@ -154,6 +179,21 @@ class TestPurchaseRequestGate(TransactionCase):
         with self.assertRaises(UserError):
             request.sudo().button_to_approve()
         self.assertEqual(request.state, "draft")
+
+    # ------------------------------------------------------------------
+    # Project on lines (inherit from the request, override per line)
+    # ------------------------------------------------------------------
+    def test_line_inherits_request_project(self):
+        request = self.Request.create({"od19_project_id": self.project.id})
+        line = self._add_line(request)
+        self.assertEqual(line.od19_project_id, self.project)
+
+    def test_line_project_can_be_overridden(self):
+        other = self.env["project.project"].create({"name": "PR Line Project"})
+        request = self.Request.create({"od19_project_id": self.project.id})
+        line = self._add_line(request)
+        line.od19_project_id = other
+        self.assertEqual(line.od19_project_id, other)
 
 
 class TestPurchaseRequestShortfall(TransactionCase):
@@ -307,3 +347,32 @@ class TestPurchaseRequestShortfall(TransactionCase):
         request.with_user(self.regular).button_done()
         self.assertEqual(request.state, "done")
         self.assertTrue(request.od19_closed_shortfall)
+
+
+class TestPurchaseRequestApproverConfig(TransactionCase):
+    """Sales Approver group and the widened assigned_to domain."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.Request = cls.env["purchase.request"]
+
+    def test_sales_approver_group_exists(self):
+        group = self.env.ref(
+            "od19_purchase_request_extend.group_purchase_request_sales_approver",
+            raise_if_not_found=False,
+        )
+        self.assertTrue(group, "The Sales Approver group must exist")
+
+    def test_approver_group_ids_cover_manager_and_sales(self):
+        group_ids = self.Request._od19_approver_group_ids()
+        self.assertIn(
+            self.env.ref("purchase_request.group_purchase_request_manager").id,
+            group_ids,
+        )
+        self.assertIn(
+            self.env.ref(
+                "od19_purchase_request_extend.group_purchase_request_sales_approver"
+            ).id,
+            group_ids,
+        )

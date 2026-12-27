@@ -85,13 +85,13 @@
 	  ,res_partner.name AS sale
 	 
 FROM (SELECT so.partner_id
-	, res.name
+	, COALESCE(res.tax_name, res.name) AS name
 	, SUM(so.amount_total) AS total
 	, COUNT(*) AS count_customer
 	FROM sale_order so
 	LEFT JOIN res_partner res ON res.id = so.partner_id
 	WHERE date_part('month', date_order) = $P{p_Month}  AND date_part('year', date_order) = $P{p_Year}
-	group by so.partner_id, res.name) AS new_customer
+	group by so.partner_id, res.name, res.tax_name) AS new_customer
 LEFT JOIN sale_order so2 ON so2.partner_id = new_customer.partner_id
 LEFT JOIN company_address_header_report c ON c.id = so2.company_id
 LEFT JOIN res_users on res_users.id = so2.user_id
