@@ -51,6 +51,24 @@ class TestPaymentVoucherNumber(TransactionCase):
         self.assertTrue(payment.od19_voucher_no)
         self.assertTrue(payment.od19_voucher_no.startswith("RV"))
 
+    def test_receipt_doc_type_gets_re_number(self):
+        payment = self._create_payment("inbound", "customer")
+        payment.od19_receipt_doc_type = "receipt"
+        payment._od19_assign_voucher_number()
+        self.assertTrue(payment.od19_voucher_no.startswith("RE"))
+
+    def test_tax_invoice_doc_type_gets_ti_number(self):
+        payment = self._create_payment("inbound", "customer")
+        payment.od19_receipt_doc_type = "tax_invoice"
+        payment._od19_assign_voucher_number()
+        self.assertTrue(payment.od19_voucher_no.startswith("TI"))
+
+    def test_outbound_ignores_receipt_doc_type(self):
+        payment = self._create_payment("outbound", "supplier")
+        payment.od19_receipt_doc_type = "receipt"
+        payment._od19_assign_voucher_number()
+        self.assertTrue(payment.od19_voucher_no.startswith("PV"))
+
     def test_voucher_number_is_not_reassigned(self):
         payment = self._create_payment("outbound", "supplier")
         payment._od19_assign_voucher_number()
@@ -69,8 +87,11 @@ class TestPaymentVoucherNumber(TransactionCase):
 
     def test_approve_requires_prepare(self):
         payment = self._create_payment("outbound", "supplier")
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as error:
             payment.action_od19_approve()
+        message = str(error.exception)
+        self.assertIn("Cannot approve this payment", message)
+        self.assertIn("Go to", message)
 
     def test_approve_records_approver(self):
         payment = self._create_payment("outbound", "supplier")
@@ -83,8 +104,11 @@ class TestPaymentVoucherNumber(TransactionCase):
     def test_prepare_denied_when_not_draft(self):
         payment = self._create_payment("outbound", "supplier")
         payment.state = "in_process"
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as error:
             payment.action_od19_prepare()
+        message = str(error.exception)
+        self.assertIn("Cannot prepare this payment", message)
+        self.assertIn("Go to", message)
 
     def test_prepare_keeps_number_stable(self):
         payment = self._create_payment("outbound", "supplier")

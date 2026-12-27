@@ -1,268 +1,246 @@
+from datetime import timedelta
+
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError
 
-
-TICKET_STATE = [
-    ("draft", "ร่าง"),
-    ("submitted", "ส่งตรวจสอบแล้ว"),
-    ("validated", "ตรวจสอบผ่าน"),
-    ("in_progress", "กำลังดำเนินการ"),
-    ("done", "เสร็จสิ้น"),
-    ("cancelled", "ยกเลิก"),
-]
+from .internal_issue_common import (
+    CONSENT_SELECTION,
+    IMPACT_SELECTION,
+    ISSUE_STREAM_SELECTION,
+    PRIORITY_LABEL,
+    URGENCY_SELECTION,
+    VISIBILITY_SELECTION,
+    score_to_priority,
+)
 
 
 class HelpdeskTicket(models.Model):
-    _name = "helpdesk.ticket"
-    _inherit = ["helpdesk.ticket", "tier.validation"]
+    _inherit = "helpdesk.ticket"
 
-    _state_field = "state"
-    _state_from = ["draft"]
-    _state_to = ["validated"]
+    # --- การจัดประเภท (ผู้แจ้งเลือก) ---
+    issue_stream = fields.Selection(
+        ISSUE_STREAM_SELECTION,
+        string="Issue Type",
+        default="unsure",
+        required=True,
+        tracking=True,
+        index=True,
+        help="Main category selected by the reporter; used to route the issue to the correct team",
+    )
 
+    # --- Fair priority: Impact x Urgency ---
+    impact = fields.Selection(
+        IMPACT_SELECTION,
+        string="Impact",
+        default="I1",
+        required=True,
+        tracking=True,
+    )
+    urgency = fields.Selection(
+        URGENCY_SELECTION,
+        string="Urgency",
+        default="U1",
+        required=True,
+        tracking=True,
+    )
+    priority = fields.Selection(
+        compute="_compute_priority",
+        store=True,
+        readonly=False,
+        # ปิด default ที่สืบทอดมาจาก OCA ("1") เพื่อให้ compute ทำงานตอน create
+        # (default ที่สืบทอดมาจะถูก protect กันไม่ให้ compute เขียนทับ ทำให้ค่าเป็น "1" เสมอ)
+        default=None,
+        tracking=True,
+        help="Auto-calculated from Impact x Urgency (manager can adjust, with audit)",
+    )
+    emergency = fields.Boolean(
+        string="Urgent",
+        default=False,
+        tracking=True,
+        index=True,
+        help="Notify all channels immediately, but inserting into the queue still requires queue jump approval",
+    )
+
+    # --- ความเป็นส่วนตัว ---
     visibility = fields.Selection(
-        selection=[
-            ("public", "Public"),
-            ("department", "Department"),
-            ("private", "Private"),
-        ],
+        VISIBILITY_SELECTION,
         string="Visibility",
         default="public",
         required=True,
         tracking=True,
         index=True,
-        help="Who can see this issue: everyone, same department, or only reporter/assignee.",
     )
-    department_id = fields.Many2one(
+    visibility_department_id = fields.Many2one(
         comodel_name="hr.department",
-        string="Department",
+        string="Visible Departments",
         tracking=True,
         index=True,
     )
     reported_by_id = fields.Many2one(
         comodel_name="res.users",
-        string="Reported By",
+        string="Reporter",
         default=lambda self: self.env.user,
         tracking=True,
         index=True,
     )
-    is_emergency = fields.Boolean(
-        string="Emergency",
-        default=False,
-        tracking=True,
-        index=True,
-    )
-    resolution = fields.Html(
-        string="Resolution",
-        sanitize_style=True,
-        help="Root cause and solution — can be converted to a knowledge article.",
-    )
-    state = fields.Selection(
-        TICKET_STATE,
-        string="สถานะ",
-        default="draft",
-        tracking=True,
+
+    # --- คิว ---
+    queue_sequence = fields.Integer(
+        string="Queue Sequence",
+        default=10,
         copy=False,
         index=True,
+        help="Used as the FIFO tie-breaker within the same priority (lower value = earlier)",
+    )
+    queue_position = fields.Integer(
+        compute="_compute_queue_position",
+        string="Queue Position",
+    )
+    queue_ahead_count = fields.Integer(
+        compute="_compute_queue_position",
+        string="Previous Job",
+    )
+    is_priority_inserted = fields.Boolean(
+        string="Queue Inserted",
+        default=False,
+        copy=False,
+        tracking=True,
+    )
+    insert_before_id = fields.Many2one(
+        comodel_name="helpdesk.ticket",
+        string="Insert Before Issue",
+        copy=False,
     )
 
-    def _get_under_validation_exceptions(self):
-        """Allow the ticket workflow to move its own state under validation.
+    # --- การยินยอม / หน้าต่างขอแซงคิว ---
+    consent_state = fields.Selection(
+        CONSENT_SELECTION,
+        string="Consent Status",
+        default="accepted",
+        tracking=True,
+        help="Default = automatically consent to enter the queue",
+    )
+    jump_window_deadline = fields.Datetime(
+        string="Queue Jump Request Open Until",
+        copy=False,
+        help="After this time, the 'Queue Jump Request' button is disabled",
+    )
 
-        ``action_submit`` sets the intermediate ``submitted`` state right after
-        ``request_validation`` created the open review. Without this exception
-        OCA would block the ``state`` write as "not allowed under validation".
-        """
-        return super()._get_under_validation_exceptions() + ["state"]
+    # --- Handoff -> Knowledge Base (Phase 2) ---
+    kb_converted = fields.Boolean(string="Converted to KB", default=False, copy=False)
+    kb_article_ref = fields.Char(string="KB Article Reference", copy=False)
 
-    def _get_after_validation_exceptions(self):
-        """Allow the ticket state machine to keep moving after validation."""
-        return super()._get_after_validation_exceptions() + ["state"]
-
-    @api.depends("state", "review_ids")
-    def _compute_need_validation(self):
-        """Tickets in draft state that have tier definitions need validation."""
+    # ------------------------------------------------------------------
+    # Compute
+    # ------------------------------------------------------------------
+    @api.depends("impact", "urgency")
+    def _compute_priority(self):
         for rec in self:
-            if rec.state in self._state_from:
-                td = self.env["tier.definition"].search(
-                    [("model", "=", self._name)]
-                )
-                rec.need_validation = any(
-                    rec.evaluate_tier(t) for t in td
-                )
-            else:
-                rec.need_validation = False
+            rec.priority = score_to_priority(rec.impact, rec.urgency)
 
-    @api.onchange("category_id")
-    def _onchange_category_id(self):
-        if self.category_id and self.category_id.default_user_id:
-            self.user_id = self.category_id.default_user_id
-        if self.category_id and self.category_id.default_team_id:
-            self.team_id = self.category_id.default_team_id
+    @api.depends(
+        "team_id",
+        "priority",
+        "queue_sequence",
+        "stage_id",
+        "stage_id.closed",
+    )
+    def _compute_queue_position(self):
+        # คิดคิวต่อทีม: จัดกลุ่ม record ตามทีมแล้ว search ทีมละครั้ง (ลด N+1)
+        by_team = {}
+        for rec in self:
+            rec.queue_position = 0
+            rec.queue_ahead_count = 0
+            if rec.team_id and rec.id:
+                by_team.setdefault(rec.team_id.id, self.browse())
+                by_team[rec.team_id.id] |= rec
+        for team_id, records in by_team.items():
+            tickets = self.search(
+                [
+                    ("team_id", "=", team_id),
+                    ("stage_id.closed", "=", False),
+                ],
+                order="priority desc, queue_sequence asc, id asc",
+            )
+            ids = tickets.ids
+            for rec in records:
+                if rec.id in ids:
+                    position = ids.index(rec.id) + 1
+                    rec.queue_position = position
+                    rec.queue_ahead_count = position - 1
 
-    def write(self, vals):
-        # Block state transition draft -> validated unless validation passed.
-        if "state" in vals:
-            for rec in self:
-                if (
-                    rec.state in self._state_from
-                    and vals["state"] in self._state_to
-                    and not rec.validation_status == "validated"
-                ):
-                    raise UserError(
-                        _("ไม่สามารถเปลี่ยนสถานะเป็น 'ตรวจสอบผ่าน' ได้ "
-                          "จนกว่าจะผ่านการตรวจสอบ (tier validation)")
-                    )
-        res = super().write(vals)
-        if "user_id" in vals and vals["user_id"]:
-            for record in self:
-                record._notify_assigned()
-        if "state" in vals:
-            for record in self:
-                record._notify_state_changed(vals["state"])
-        return res
-
+    # ------------------------------------------------------------------
+    # Create / helper
+    # ------------------------------------------------------------------
     @api.model_create_multi
     def create(self, vals_list):
+        for vals in vals_list:
+            self._apply_routing(vals)
         records = super().create(vals_list)
-        for record in records:
-            if record.user_id:
-                record._notify_assigned()
+        for rec in records:
+            rec._set_jump_window()
+            rec._notify_created()
         return records
 
-    # ------------------------------------------------------------------
-    # Workflow actions
-    # ------------------------------------------------------------------
-    def action_submit(self):
-        """Submit the ticket for tier validation."""
-        for rec in self:
-            if rec.state != "draft":
-                raise UserError(_("เฉพาะปัญหาสถานะ 'ร่าง' เท่านั้นที่สามารถส่งตรวจสอบได้"))
-            rec.request_validation()
-            rec.state = "submitted"
-            rec._notify_updated(
-                _("ปัญหา %(number)s ถูกส่งตรวจสอบแล้ว") % {"number": rec.number}
-            )
+    def _set_jump_window(self):
+        self.ensure_one()
+        if self.jump_window_deadline:
+            return
+        hours = float(
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_param("od19_internal_issue.jump_window_hours", 24)
+        )
+        self.jump_window_deadline = fields.Datetime.now() + timedelta(hours=hours)
 
-    def action_validate(self):
-        """Approve the current tier review."""
-        for rec in self:
-            # ``can_review`` is a non-stored computed field; when the workflow
-            # mutates ``state`` right after ``request_validation`` the cached
-            # value can be stale. Recompute it before trusting it.
-            rec.invalidate_recordset(["can_review", "review_ids"])
-            if not rec.can_review:
-                raise UserError(_("คุณไม่มีสิทธิ์ตรวจสอบปัญหานี้"))
-            rec.validate_tier()
-            if rec.validation_status == "validated":
-                rec.state = "validated"
-                rec._notify_updated(
-                    _("ปัญหา %(number)s ตรวจสอบผ่านแล้ว") % {"number": rec.number}
-                )
+    def action_request_jump(self):
+        """เปิดคำขอแซงคิว (ถูกเรียกจากปุ่มบนฟอร์ม)."""
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "helpdesk.queue.request",
+            "view_mode": "form",
+            "target": "current",
+            "context": {"default_ticket_id": self.id},
+        }
 
-    def action_reject(self):
-        """Reject the current tier review."""
-        for rec in self:
-            if not rec.can_review:
-                raise UserError(_("คุณไม่มีสิทธิ์ปฏิเสธปัญหานี้"))
-            rec.reject_tier()
-            rec.state = "draft"
+    def _apply_routing(self, vals):
+        """เติม team_id/category_id/issue_stream อัตโนมัติจาก issue_stream + routing rules.
 
-    def action_start_work(self):
-        """Move from validated to in_progress."""
-        for rec in self:
-            if rec.state != "validated":
-                raise UserError(
-                    _("เฉพาะปัญหาที่ตรวจสอบผ่านแล้วเท่านั้นที่สามารถเริ่มดำเนินการได้")
-                )
-            rec.state = "in_progress"
+        ลำดับ:
+        1) ผู้ส่งตั้ง team_id เอง -> เคารพ
+        2) issue_stream -> ทีมที่ผูก stream นั้น
+        3) 'unsure' -> ทีม Triage
+        4) helpdesk.routing.rule (keyword) ที่ match -> ทีมของกฎชนะการ assign
+           จาก stream/triage (เพราะเป็นเงื่อนไขเฉพาะเจาะจงกว่า) + เสริม category
+        """
+        if vals.get("team_id"):
+            return vals
 
-    def action_done(self):
-        """Mark the issue as done."""
-        for rec in self:
-            if rec.state != "in_progress":
-                raise UserError(
-                    _("เฉพาะปัญหาที่กำลังดำเนินการเท่านั้นที่สามารถปิดได้")
-                )
-            rec.state = "done"
+        Team = self.env["helpdesk.ticket.team"]
+        stream = vals.get("issue_stream") or "unsure"
 
-    def action_cancel(self):
-        for rec in self:
-            rec.state = "cancelled"
+        team = Team.browse()
+        if stream == "unsure":
+            team = Team.search([("is_triage_team", "=", True)], limit=1)
+        else:
+            team = Team.search([("issue_stream", "=", stream)], limit=1)
 
-    def action_reset_to_draft(self):
-        for rec in self:
-            rec.state = "draft"
+        # keyword rules: กฎที่ match กำหนดทีมปลายทางได้ (ชนะค่า stream/triage)
+        text = "%s %s" % (vals.get("name") or "", vals.get("description") or "")
+        rule = self.env["helpdesk.routing.rule"]._match_text(text, stream)
+        if rule:
+            if rule.team_id:
+                team = rule.team_id
+            if not vals.get("category_id") and rule.category_id:
+                vals["category_id"] = rule.category_id.id
+
+        if team:
+            vals["team_id"] = team.id
+        return vals
 
     # ------------------------------------------------------------------
     # Notifications
     # ------------------------------------------------------------------
-    def _notify_assigned(self):
-        self.ensure_one()
-        assignee = self.user_id
-        if not assignee:
-            return
-        partners = assignee.partner_id
-        message = _(
-            "You have been assigned to issue %(number)s: %(title)s.",
-            number=self.number,
-            title=self.name,
-        )
-        self.env["notification.service"].notify(
-            partners,
-            message,
-            event="issue_assigned",
-            subject=_("New Issue Assigned"),
-        )
-
-    def _notify_state_changed(self, new_state):
-        """Notify followers and create a mail.activity on state change."""
-        self.ensure_one()
-        state_label = dict(TICKET_STATE).get(new_state, new_state)
-        body = _(
-            "สถานะปัญหา %(number)s เปลี่ยนเป็น '%(state)s' โดย %(user)s"
-        ) % {
-            "number": self.number,
-            "state": state_label,
-            "user": self.env.user.name,
-        }
-        self.message_post(body=body)
-        # Create a reminder activity for the assignee on in_progress.
-        if new_state == "in_progress" and self.user_id:
-            self.env["mail.activity"].sudo().create(
-                {
-                    "activity_type_id": self.env.ref(
-                        "mail.mail_activity_data_todo",
-                        raise_if_not_found=False,
-                    ).id
-                    or False,
-                    "summary": _("ดำเนินการปัญหา: %s") % self.name,
-                    "note": _(
-                        "ปัญหา %(number)s ได้รับการอนุมัติแล้ว "
-                        "กรุณาดำเนินการให้เสร็จสิ้น"
-                    ) % {"number": self.number},
-                    "user_id": self.user_id.id,
-                    "res_model_id": self.env["ir.model"]._get_id(
-                        "helpdesk.ticket"
-                    ),
-                    "res_id": self.id,
-                    "date_deadline": fields.Date.today(),
-                }
-            )
-
-    def _notify_updated(self, message_text):
-        """Notify partners and post a chatter message on ticket update."""
-        self.ensure_one()
-        partners = self._get_notification_partners()
-        if partners:
-            self.env["notification.service"].notify(
-                partners,
-                message_text,
-                event="issue_updated",
-                subject=_("Issue Updated: %s") % self.name,
-            )
-        self.message_post(body=message_text)
-
     def _get_notification_partners(self):
         self.ensure_one()
         partners = self.env["res.partner"]
@@ -273,3 +251,89 @@ class HelpdeskTicket(models.Model):
         if self.partner_id:
             partners |= self.partner_id
         return partners
+
+    def _get_escalation_partners(self):
+        """หัวหน้าทีมเจ้าของเรื่อง + หัวหน้าทีม Triage (สำหรับเหตุฉุกเฉิน)."""
+        self.ensure_one()
+        partners = self.env["res.partner"]
+        if self.team_id.user_id:
+            partners |= self.team_id.user_id.partner_id
+        triage = self.env["helpdesk.ticket.team"].search(
+            [("is_triage_team", "=", True)], limit=1
+        )
+        if triage.user_id:
+            partners |= triage.user_id.partner_id
+        return partners
+
+    def _notify_created(self):
+        self.ensure_one()
+        partners = self._get_notification_partners()
+        if self.emergency:
+            partners |= self._get_escalation_partners()
+        if not partners:
+            return
+        subject = (
+            _("Urgent ticket: %s") % self.name
+            if self.emergency
+            else _("New ticket created: %s") % self.name
+        )
+        self.env["notification.service"].notify(
+            partners,
+            _("Ticket %(number)s has been created") % {"number": self.number},
+            event="issue_updated",
+            subject=subject,
+        )
+
+    def _notify_assigned(self):
+        self.ensure_one()
+        partners = self._get_notification_partners()
+        if not partners:
+            return
+        self.env["notification.service"].notify(
+            partners,
+            _("Ticket %(number)s has been assigned: %(title)s")
+            % {"number": self.number, "title": self.name},
+            event="issue_assigned",
+            subject=_("New ticket assigned"),
+        )
+
+    def _notify_stage_changed(self):
+        self.ensure_one()
+        partners = self._get_notification_partners()
+        if not partners:
+            return
+        self.env["notification.service"].notify(
+            partners,
+            _("Ticket %(number)s changed to stage %(stage)s")
+            % {"number": self.number, "stage": self.stage_id.name or ""},
+            event="issue_updated",
+            subject=_("Ticket stage updated"),
+        )
+
+    def write(self, vals):
+        old_assignees = {}
+        if "user_id" in vals:
+            old_assignees = {rec.id: rec.user_id.id for rec in self}
+        res = super().write(vals)
+        # แจ้งผู้รับผิดชอบเฉพาะเมื่อผู้รับผิดชอบเปลี่ยนจริง (กัน notify ซ้ำ)
+        if "user_id" in vals and vals["user_id"]:
+            for record in self:
+                if old_assignees.get(record.id) != record.user_id.id:
+                    record._notify_assigned()
+        if "stage_id" in vals:
+            for record in self:
+                record._notify_stage_changed()
+        # audit: ครอบทั้งการตั้ง priority ตรง ๆ และการ recompute จาก impact/urgency
+        if "priority" in vals or "impact" in vals or "urgency" in vals:
+            for record in self:
+                record.message_post(
+                    body=_("Priority changed to %s") % record._priority_label()
+                )
+        return res
+
+    # ------------------------------------------------------------------
+    # Display helper
+    # ------------------------------------------------------------------
+    def _priority_label(self):
+        self.ensure_one()
+        return PRIORITY_LABEL.get(self.priority, self.priority or "-")

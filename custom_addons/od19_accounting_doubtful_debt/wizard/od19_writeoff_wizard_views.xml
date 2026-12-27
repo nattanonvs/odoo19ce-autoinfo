@@ -4,7 +4,7 @@
         <field name="name">od19.doubtful.debt.writeoff.wizard.form</field>
         <field name="model">od19.doubtful.debt.writeoff.wizard</field>
         <field name="arch" type="xml">
-            <form string="ตัดหนี้สูญ (Bad Debt Write-off)">
+            <form string="Bad Debt Write-off">
                 <group>
                     <group>
                         <field name="partner_id"

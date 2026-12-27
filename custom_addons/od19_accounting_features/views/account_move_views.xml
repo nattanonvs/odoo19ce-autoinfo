@@ -63,10 +63,30 @@
                        col="2"
                        invisible="not od19_is_downpayment">
                     <field name="od19_payer_id"
-                           string="ผู้จ่ายเงิน / Payer"/>
+                           string="Payer"/>
                     <field name="od19_payee_id"
-                           string="ผู้รับเงิน / Payee"/>
+                           string="Payee"/>
                 </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!--
+        Payment number column on the vendor bill / refund list (the
+        Accounting, Vendors, Bills screen). OD15 showed the reconciled
+        payment name in both the form and the list; only the form had it
+        in OD19 until now.
+    -->
+    <record id="view_invoice_tree_od19_payment_number" model="ir.ui.view">
+        <field name="name">account.invoice.list.od19.payment.number</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_date_due']" position="after">
+                <field name="od19_payment_number"
+                       string="Payment Number"
+                       optional="show"
+                       column_invisible="context.get('default_move_type') not in ('in_invoice', 'in_refund', 'in_receipt')"/>
             </xpath>
         </field>
     </record>

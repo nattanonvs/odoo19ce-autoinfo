@@ -20,11 +20,37 @@
     <function model="ir.ui.menu" name="_od19_place_configuration_menus_last"/>
 
     <!--
+        Apply the curated NavBar layout to every managed application: related
+        sections are gathered under one parent section, single sections are
+        moved into an existing one, and duplicate/ambiguous labels are renamed.
+        See NAVBAR_GROUPS / NAVBAR_MOVES / NAVBAR_RENAMES in
+        models/ir_ui_menu.py.
+    -->
+    <function model="ir.ui.menu" name="_od19_apply_navbar_groups"/>
+
+    <!--
         Order the apps in the app switcher by business-flow cluster (front
         office, finance, marketing, procurement, projects, people, website and
         internal tools) and keep the Apps/Settings tiles at the end. See
         APP_MENU_CLUSTERS in models/ir_ui_menu.py.
     -->
     <function model="ir.ui.menu" name="_od19_sequence_app_menus"/>
+
+    <!--
+        Order Accounting > Customers / Vendors by the accounting workflow
+        (documents, money movements, master data) and disambiguate the labels
+        of the payment menus. See ACCOUNTING_PARTNER_MENU_SEQUENCES and
+        ACCOUNTING_PARTNER_RENAMES in models/ir_ui_menu.py.
+    -->
+    <function model="ir.ui.menu" name="_od19_sequence_account_partner_menus"/>
+
+    <!--
+        Show dates as day/month/year (dd/mm/yyyy) across the whole backend.
+        Odoo 19 ships en_US with %m/%d/%Y (month first) and every internal user
+        runs on en_US, so Accounting, and every other module, displays dates
+        as mm/dd/yyyy. Restore the dd/mm/yyyy layout used by the Odoo 15
+        production database. Re-applied on every install/upgrade.
+    -->
+    <function model="res.lang" name="_od19_apply_date_format"/>
 
 </odoo>

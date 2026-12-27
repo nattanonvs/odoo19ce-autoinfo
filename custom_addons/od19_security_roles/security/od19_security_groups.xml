@@ -11,10 +11,11 @@
         group_od19_credit_approver  : อนุมัติวงเงินเครดิต (No Credit Approval, No Credit Sale)
     -->
 
-    <!-- ขอบเขตตามแผนก: ทุกบทบาทธุรกิจต้อง imply กลุ่มนี้ -->
+    <!-- ขอบเขตตามแผนก: ทุกบทบาทธุรกิจต้อง imply กลุ่มนี้
+         (ชื่อแสดง "Department Only" — ผู้ใช้เห็นเฉพาะข้อมูลของแผนกตัวเอง) -->
     <record id="group_od19_department_scope" model="res.groups">
-        <field name="name">OD19 Department Scope</field>
-        <field name="comment">ถูกจำกัดการมองเห็นข้อมูลตามแผนกของตนเอง</field>
+        <field name="name">Department Only</field>
+        <field name="comment">ถูกจำกัดการมองเห็นข้อมูลตามแผนกของตนเอง (Department Only)</field>
         <field name="privilege_id" ref="od19_role_privilege"/>
         <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]"/>
     </record>

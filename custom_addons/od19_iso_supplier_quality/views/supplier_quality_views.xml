@@ -6,7 +6,7 @@
         <field name="name">od19.iso.supplier.evaluation.tree</field>
         <field name="model">od19.iso.supplier.evaluation</field>
         <field name="arch" type="xml">
-            <list string="การประเมินผู้จำหน่าย" decoration-success="grade == 'A'" decoration-warning="grade in ('C','D')" decoration-danger="grade == 'F'">
+            <list string="Supplier Assessment" decoration-success="grade == 'A'" decoration-warning="grade in ('C','D')" decoration-danger="grade == 'F'">
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="eval_type"/>
@@ -24,12 +24,12 @@
         <field name="name">od19.iso.supplier.evaluation.form</field>
         <field name="model">od19.iso.supplier.evaluation</field>
         <field name="arch" type="xml">
-            <form string="การประเมินผู้จำหน่าย">
+            <form string="Supplier Assessment">
                 <header>
-                    <button name="action_start" type="object" string="เริ่มประเมิน" invisible="status != 'draft'"/>
-                    <button name="action_done" type="object" string="เสร็จสิ้น" class="btn-primary" invisible="status not in ('draft','in_progress')"/>
-                    <button name="action_cancel" type="object" string="ยกเลิก" invisible="status in ('done','cancelled')"/>
-                    <button name="action_reset_to_draft" type="object" string="กลับเป็นร่าง" invisible="status not in ('cancelled','in_progress')"/>
+                    <button name="action_start" type="object" string="Start Assessment" invisible="status != 'draft'"/>
+                    <button name="action_done" type="object" string="Completed" class="btn-primary" invisible="status not in ('draft','in_progress')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="status in ('done','cancelled')"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="status not in ('cancelled','in_progress')"/>
                     <field name="status" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -50,7 +50,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="เกณฑ์การประเมิน">
+                        <page string="Assessment Criteria">
                             <field name="criteria_ids">
                                 <list>
                                     <field name="sequence" widget="handle"/>
@@ -63,7 +63,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="สรุปผล">
+                        <page string="Summary">
                             <group>
                                 <field name="comment" colspan="2"/>
                                 <field name="improvement_plan" colspan="2"/>

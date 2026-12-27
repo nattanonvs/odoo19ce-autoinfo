@@ -127,6 +127,43 @@ class TestSaleQuotationForm(SaleReportTestBase, TransactionCase):
         )
 
 
+class TestSaleQuotationStampForm(SaleReportTestBase, TransactionCase):
+    """F-S-003b Quotation Form (with Stamp)."""
+
+    model = "sale.quotation.stamp.form"
+    default_file = "sale_quotation_stamp_form.jasper"
+    view_xmlid = "od19_sale_jasper.view_sale_quotation_stamp_form"
+
+    def test_parameters_follow_legacy_contract(self):
+        report = self._report()
+        parameters = report.get_parameters()
+        self.assertEqual(parameters["p_Where"], "WHERE so.id in (%s)" % self.order.id)
+        self.assertEqual(parameters["p_Company_No"], str(self.order.company_id.id))
+        self.assertEqual(parameters["p_ISO"], "")
+        self.assertTrue(parameters["p_Path"].endswith("/"))
+        self.assertEqual(parameters["p_EName"], "True")
+        self.assertEqual(parameters["p_ESignature"], "True")
+        self.assertEqual(parameters["p_language"], "thai")
+        self.assertEqual(parameters["p_DateFormat"], "dd-MM-yyyy")
+        self.assertEqual(parameters["p_locale"], "en")
+        self.assertEqual(report.name, self.order.display_name)
+
+    def test_signature_toggles_flow_to_parameters(self):
+        report = self._report(p_EName=False, p_ESignature=False)
+        parameters = report.get_parameters()
+        self.assertEqual(parameters["p_EName"], "False")
+        self.assertEqual(parameters["p_ESignature"], "False")
+
+    def test_no_document_selected_raises(self):
+        with self.assertRaises(UserError):
+            self._report(ids=[]).get_parameters()
+
+    def test_partner_ids_for_send_by_email(self):
+        self.assertEqual(
+            self._report().get_partner_ids_for_send_by_email(), self.partner
+        )
+
+
 class TestSaleOrderProformaForm(SaleReportTestBase, TransactionCase):
     """F-S-004 Proforma Invoice Form."""
 

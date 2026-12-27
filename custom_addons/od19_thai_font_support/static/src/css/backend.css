@@ -72,7 +72,8 @@ em, .font-italic, .fst-italic {
  * Icon font restoration
  * The broad font-family override above targets .btn / .form-control
  * which accidentally clobbers icon-only elements (e.g. the "X"
- * remove button on search facets that carries both .btn and .oi).
+ * remove button on search facets that carries both .btn and .oi,
+ * or the graph view buttons that carry both .btn and .fa).
  * These rules must come LAST so they win the cascade over the
  * Sarabun override for any element that also carries an icon class.
  * ============================================================ */
@@ -80,4 +81,16 @@ em, .font-italic, .fst-italic {
 [class*=" oi-"],
 [class^="oi-"] {
     font-family: 'odoo_ui_icons' !important;
+}
+
+/* FontAwesome restore. Excludes any element carrying the odoo_ui_icons
+ * BASE class `oi`, because some widgets mix both fonts, e.g.
+ *   <i class="oi oi-fw oi-panel-right fa-flip-horizontal">  (oi icon + fa flip utility)
+ *   <i class="fa fa-database oi-small me-1">                (fa icon + oi size utility)
+ * The `:not(.oi)` also raises specificity above the `[class*=" oi-"]`
+ * rule below, so a real fa icon still wins over a stray `oi-*` utility. */
+.fa:not(.oi),
+[class*=" fa-"]:not(.oi),
+[class^="fa-"]:not(.oi) {
+    font-family: 'FontAwesome' !important;
 }

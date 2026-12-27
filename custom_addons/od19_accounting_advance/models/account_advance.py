@@ -1,11 +1,11 @@
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 
 class AccountAdvance(models.Model):
     _name = "account.advance"
     _description = "Advance Payment"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "date desc, id desc"
 
     name = fields.Char(
@@ -185,14 +185,39 @@ class AccountAdvance(models.Model):
         for advance in self:
             if advance.amount <= 0:
                 raise ValidationError(
-                    _("Advance amount must be greater than zero.")
+                    _(
+                        "Cannot save this advance because the Amount is "
+                        "%(amount)s. Go to Advance Details \u203a Amount, set "
+                        "an amount greater than zero, then save again.",
+                        amount=advance.amount,
+                    )
                 )
 
-    @api.constrains("partner_id")
-    def _check_partner(self):
-        for advance in self:
-            if not advance.partner_id:
-                raise ValidationError(_("Partner is required."))
+    def _od19_state_label(self):
+        self.ensure_one()
+        return dict(self._fields["state"].selection).get(self.state, self.state)
+
+    def _od19_post_required(self):
+        """Fields that must be set before posting, with Where / How-to-fix.
+
+        Relies on the shared ``od19.validation.mixin`` so the blocked action
+        answers *What is wrong? Where? What should the user do?* (OD19
+        Validation & Feedback Standard, \u00a78).
+        """
+        self.ensure_one()
+        return (
+            ["partner_id", "journal_id"],
+            {
+                "partner_id": _("Advance Details"),
+                "journal_id": _("Accounting"),
+            },
+            {
+                "partner_id": _("select the customer or supplier of this advance"),
+                "journal_id": _(
+                    "select the journal used to pay or receive the advance"
+                ),
+            },
+        )
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -207,8 +232,13 @@ class AccountAdvance(models.Model):
         for advance in self:
             if advance.state != "draft":
                 continue
-            if not advance.journal_id:
-                raise ValidationError(_("Please select a journal."))
+            fields_required, section_map, fix_map = advance._od19_post_required()
+            advance._od19_require(
+                fields_required,
+                _("post this advance"),
+                section_map=section_map,
+                fix_map=fix_map,
+            )
             move_vals = advance._prepare_move_vals()
             move = self.env["account.move"].create(move_vals)
             move.action_post()
@@ -219,9 +249,23 @@ class AccountAdvance(models.Model):
         """ตัดบัญชีเงินล่วงหน้ากับรายการคู่ที่เกี่ยวข้อง (reconcile)."""
         for advance in self:
             if advance.state != "posted":
-                raise ValidationError(_("Only posted advances can be reconciled."))
+                raise UserError(
+                    _(
+                        "Cannot reconcile this advance because it is in the "
+                        "'%(state)s' state. Go to the advance, it must be in "
+                        "the 'Posted' state, then click \"Reconcile\" again.",
+                        state=advance._od19_state_label(),
+                    )
+                )
             if not advance.move_id:
-                raise ValidationError(_("Please post the advance first."))
+                raise UserError(
+                    _(
+                        "Cannot reconcile this advance because it has no "
+                        "journal entry yet. Go to the advance, click \"Post\" "
+                        "to generate the journal entry, then click "
+                        "\"Reconcile\" again."
+                    )
+                )
             advance.move_id._od19_reconcile_account_lines(
                 advance.advance_account_id.id, advance.partner_id.id
             )
@@ -233,8 +277,14 @@ class AccountAdvance(models.Model):
     def action_cancel(self):
         for advance in self:
             if advance.state not in ("posted", "reconciled"):
-                raise ValidationError(
-                    _("Only posted or reconciled advances can be cancelled.")
+                raise UserError(
+                    _(
+                        "Cannot cancel this advance because it is in the "
+                        "'%(state)s' state. Go to the advance, it must be in "
+                        "the 'Posted' or 'Reconciled' state, then click "
+                        "\"Cancel\" again.",
+                        state=advance._od19_state_label(),
+                    )
                 )
             if advance.move_id:
                 advance.move_id.with_context(od19_skip_reason=True).button_cancel()
@@ -243,8 +293,14 @@ class AccountAdvance(models.Model):
     def action_draft(self):
         for advance in self:
             if advance.state != "cancel":
-                raise ValidationError(
-                    _("Only cancelled advances can be reset to draft.")
+                raise UserError(
+                    _(
+                        "Cannot reset this advance to draft because it is in "
+                        "the '%(state)s' state. Go to the advance, it must be "
+                        "in the 'Cancelled' state, then click \"Reset to "
+                        "Draft\" again.",
+                        state=advance._od19_state_label(),
+                    )
                 )
             if advance.move_id:
                 advance.move_id.button_draft()
@@ -298,12 +354,13 @@ class AccountAdvance(models.Model):
         if self.od19_tax_amount:
             vat_account = self._get_vat_account()
             if not vat_account:
-                raise ValidationError(
+                raise UserError(
                     _(
-                        "Please configure a tax account on the VAT '%s' before "
-                        "posting this advance."
+                        "Cannot post this advance because the VAT '%(tax)s' has "
+                        "no tax account. Go to Accounting \u203a Configuration "
+                        "\u203a Taxes, set an account on this VAT, then try again."
                     )
-                    % self.od19_tax_id.display_name
+                    % {"tax": self.od19_tax_id.display_name}
                 )
             line_ids.append(
                 (

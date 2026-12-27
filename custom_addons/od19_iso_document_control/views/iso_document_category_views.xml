@@ -5,9 +5,10 @@
         <field name="name">od19.iso.document.category.tree</field>
         <field name="model">od19.iso.document.category</field>
         <field name="arch" type="xml">
-            <list string="ประเภทเอกสาร">
+            <list string="Document Type">
                 <field name="prefix"/>
                 <field name="name"/>
+                <field name="use_sequence" widget="boolean_toggle"/>
                 <field name="description"/>
                 <field name="active" widget="boolean_toggle"/>
             </list>
@@ -18,11 +19,12 @@
         <field name="name">od19.iso.document.category.form</field>
         <field name="model">od19.iso.document.category</field>
         <field name="arch" type="xml">
-            <form string="ประเภทเอกสาร">
+            <form string="Document Type">
                 <sheet>
                     <group>
                         <field name="prefix"/>
                         <field name="name"/>
+                        <field name="use_sequence"/>
                         <field name="description"/>
                         <field name="active" invisible="1"/>
                     </group>

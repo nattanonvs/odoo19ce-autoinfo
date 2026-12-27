@@ -6,7 +6,7 @@ import { markup } from "@odoo/owl";
 /**
  * OD19 Petty Cash Tour
  *
- * Walks the user through petty cash (เงินทดรองจ่าย) of
+ * Walks the user through petty cash of
  * od19_accounting_petty_cash:
  *  1. Accounting > Petty Cash > Transactions
  *  2. Review the transaction list and open a new transaction
@@ -18,11 +18,13 @@ registry.category("web_tour.tours").add("od19_petty_cash_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "account.menu_finance",
-            markup(_t("Let's record <b>Petty Cash</b> (เงินทดรองจ่าย) expenses and replenishments."))
+            markup(_t("Let's record <b>Petty Cash</b> expenses and replenishments."))
         ),
         {
-            trigger: navSection("Petty Cash"),
-            content: markup(_t("Open the <b>Petty Cash</b> menu.")),
+            // Petty Cash sits under the "Treasury" dropdown (od19_ui_defaults),
+            // not at the top level of the navbar.
+            trigger: navSection("Treasury"),
+            content: markup(_t("Open the <b>Treasury</b> menu (Cheques, Advance Payments, Petty Cash).")),
             tooltipPosition: "bottom",
             run: "click",
         },
@@ -59,8 +61,8 @@ registry.category("web_tour.tours").add("od19_petty_cash_tour", {
         {
             trigger: ".o_field_widget[name='od19_document_type']",
             content: markup(_t(
-                "In <b>เอกสารประกอบ / Document</b> pick the supporting document type. With " +
-                "<b>Payment Certificate</b> you can also print the ใบรับรองแทนใบเสร็จ and mark " +
+                "In <b>Supporting Document</b> pick the supporting document type. With " +
+                "<b>Payment Certificate</b> you can also print the payment certificate and mark " +
                 "the VAT as creditable."
             )),
             run: "click",
@@ -78,8 +80,8 @@ registry.category("web_tour.tours").add("od19_petty_cash_tour", {
 
         // --- Petty cash funds ---
         {
-            trigger: navSection("Petty Cash"),
-            content: markup(_t("Reopen the <b>Petty Cash</b> menu.")),
+            trigger: navSection("Treasury"),
+            content: markup(_t("Reopen the <b>Treasury</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
         },

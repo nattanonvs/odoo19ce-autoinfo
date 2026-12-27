@@ -27,47 +27,47 @@ class StampDutyRate(models.Model):
     _order = "code, id"
 
     name = fields.Char(
-        string="ลักษณะแห่งตราสาร",
+        string="Instrument Type",
         required=True,
-        help="ชื่อประเภทตราสารตามบัญชีอัตราอากรแสตมป์",
+        help="Instrument type name per the stamp duty rate table",
     )
     code = fields.Char(
-        string="ลักษณะที่",
-        help="ลำดับลักษณะแห่งตราสารตามบัญชีอัตราอากรแสตมป์ (1-28)",
+        string="Item No.",
+        help="Instrument Type No. per Stamp Duty Rate Table (1-28)",
     )
     rate_type = fields.Selection(
         [
             ("scale", "อัตราตามมูลค่าตราสาร"),
             ("fixed", "อัตราคงที่ต่อฉบับ"),
         ],
-        string="รูปแบบอัตรา",
+        string="Rate Format",
         required=True,
         default="scale",
     )
     rate_amount = fields.Monetary(
-        string="อัตราอากร (บาท)",
+        string="Duty Rate (THB)",
         required=True,
         default=1.0,
         currency_field="currency_id",
-        help="จำนวนอากรต่อหนึ่งหน่วยฐาน หรืออากรคงที่ต่อฉบับ",
+        help="Stamp duty per base unit, or a fixed duty per instrument",
     )
     base_unit = fields.Monetary(
-        string="หน่วยฐาน (บาท)",
+        string="Base Unit (THB)",
         default=1000.0,
         currency_field="currency_id",
-        help="หน่วยของมูลค่าตราสารที่ใช้อัตรา เช่น 1,000 บาท หรือ 2,000 บาท",
+        help="Unit of the instrument value to which the rate applies, e.g. 1,000 THB or 2,000 THB",
     )
     max_amount = fields.Monetary(
-        string="อากรสูงสุด (บาท)",
+        string="Maximum Duty (THB)",
         currency_field="currency_id",
-        help="เพดานอากรต่อตราสาร 1 ฉบับ (0 = ไม่จำกัด)",
+        help="Duty cap per instrument (0 = unlimited)",
     )
     currency_id = fields.Many2one(
         "res.currency",
         string="Currency",
         default=lambda self: self.env.company.currency_id,
     )
-    notes = fields.Text(string="หมายเหตุ")
+    notes = fields.Text(string="Note")
     active = fields.Boolean(default=True)
 
 
@@ -80,7 +80,7 @@ class StampDuty(models.Model):
     _order = "instrument_date desc, id desc"
 
     name = fields.Char(
-        string="เลขที่รายการ",
+        string="Line Number",
         required=True,
         copy=False,
         default="/",
@@ -99,33 +99,33 @@ class StampDuty(models.Model):
     )
     partner_id = fields.Many2one(
         "res.partner",
-        string="คู่สัญญา",
-        help="คู่สัญญาที่เกี่ยวข้องกับตราสาร",
+        string="Counterparty",
+        help="Counterparty Related to the Instrument",
     )
     rate_id = fields.Many2one(
         "od19.stamp.duty.rate",
-        string="ลักษณะแห่งตราสาร",
+        string="Instrument Type",
         required=True,
         ondelete="restrict",
     )
     rate_code = fields.Char(
-        string="ลักษณะที่",
+        string="Item No.",
         related="rate_id.code",
         store=True,
     )
-    document_reference = fields.Char(string="เลขที่ตราสาร")
+    document_reference = fields.Char(string="Instrument Number")
     instrument_date = fields.Date(
-        string="วันที่ตราสาร",
+        string="Instrument Date",
         required=True,
         default=fields.Date.context_today,
     )
     base_amount = fields.Monetary(
-        string="มูลค่าแห่งตราสาร (บาท)",
+        string="Instrument Value (THB)",
         currency_field="currency_id",
-        help="มูลค่าที่ใช้อ้างอิงในการคำนวณอากร (ค่าเช่า/สินจ้าง/ยอดเงินกู้)",
+        help="Reference value used to compute duty (rent/service fee/loan amount)",
     )
     duty_amount = fields.Monetary(
-        string="อากรที่ต้องชำระ (บาท)",
+        string="Duty Payable (THB)",
         currency_field="currency_id",
         compute="_compute_duty_amount",
         store=True,
@@ -136,12 +136,12 @@ class StampDuty(models.Model):
             ("draft", "ร่าง"),
             ("paid", "ปิดอากรแล้ว"),
         ],
-        string="สถานะ",
+        string="Status",
         default="draft",
         required=True,
         tracking=True,
     )
-    note = fields.Html(string="บันทึกช่วยจำ")
+    note = fields.Html(string="Memo")
 
     @api.depends("rate_id", "rate_id.rate_type", "rate_id.rate_amount",
                  "rate_id.base_unit", "rate_id.max_amount", "base_amount")

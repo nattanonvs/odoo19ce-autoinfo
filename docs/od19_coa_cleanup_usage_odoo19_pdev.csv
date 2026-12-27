@@ -1,0 +1,150 @@
+﻿code,name_en,account_type,active,move_lines,posted_lines,draft_lines,config_refs,ir_default_refs,jsonb_refs,total_cfg,verdict
+111100,Cash on Hand,asset_cash,yes,77,77,0,285,0,0,285,MUST-REMAP
+111201,Bank Suspense Account,asset_current,yes,0,0,0,2,0,0,2,MUST-REMAP
+111202,Liquidity Transfer,asset_current,yes,0,0,0,2,0,0,2,MUST-REMAP
+111203,Bank,asset_cash,yes,0,0,0,1,0,0,1,MUST-REMAP
+111205,Outstanding Payments,asset_current,yes,2,2,0,4,0,0,4,MUST-REMAP
+112100,Trade Receivables,asset_receivable,yes,0,0,0,0,1,0,1,MUST-REMAP
+112101,Trade Receivables (POS),asset_receivable,yes,0,0,0,1,0,0,1,MUST-REMAP
+113100,Goods for resale,asset_current,yes,0,0,0,17,1,0,18,MUST-REMAP
+114200,Input VAT,asset_current,yes,3,3,0,12,0,0,12,MUST-REMAP
+114300,WHT Creditable,asset_current,yes,0,0,0,8,0,0,8,MUST-REMAP
+114400,VAT Receivable,asset_receivable,yes,0,0,0,1,0,0,1,MUST-REMAP
+114401,WHT Receivable,asset_receivable,yes,0,0,0,4,0,0,4,MUST-REMAP
+212100,Trade Payables,liability_payable,yes,4,4,0,6,1,0,7,MUST-REMAP
+212400,Advances from Customers,liability_current,yes,0,0,0,0,1,0,1,MUST-REMAP
+213200,Output VAT,liability_current,yes,0,0,0,8,0,0,8,MUST-REMAP
+213301,Tax Withheld - PND 3,liability_current,yes,0,0,0,8,0,0,8,MUST-REMAP
+213302,Tax Withheld - PND 53,liability_current,yes,0,0,0,8,0,0,8,MUST-REMAP
+213400,VAT Payable,liability_payable,yes,0,0,0,1,0,0,1,MUST-REMAP
+213500,WHT Payable,liability_payable,yes,0,0,0,4,0,0,4,MUST-REMAP
+411100,Sales Revenue,income,yes,15,15,0,15,0,0,15,MUST-REMAP
+411400,Sales Discounts,income,yes,0,0,0,1,0,0,1,MUST-REMAP
+421300,Gain on Exchange Rate,income_other,yes,0,0,0,1,0,0,1,MUST-REMAP
+421500,Purchase Discounts,income_other,yes,0,0,0,1,0,0,1,MUST-REMAP
+421600,Cash Difference Income,income_other,yes,0,0,0,2,0,0,2,MUST-REMAP
+511100,Cost of Goods Sold,expense_direct_cost,yes,4,4,0,48,1,0,49,MUST-REMAP
+511700,Freight & Transportation,expense_direct_cost,yes,0,0,0,0,0,1,1,MUST-REMAP
+611100,Employees compensation,expense,yes,0,0,0,1,0,0,1,MUST-REMAP
+621200,Loss on Exchange Rate,expense,yes,0,0,0,1,0,0,1,MUST-REMAP
+622200,Cash Difference Loss,expense,yes,0,0,0,2,0,0,2,MUST-REMAP
+111002,Bank Suspense Account,asset_current,yes,0,0,0,0,0,0,0,UNUSED
+111101,Standard Cash Journal Demo,asset_cash,yes,0,0,0,0,0,0,0,UNUSED
+111200,Bank Deposits,asset_cash,yes,0,0,0,0,0,0,0,UNUSED
+111204,Outstanding Receipts,asset_current,yes,0,0,0,0,0,0,0,UNUSED
+111300,Cash Equivalents,asset_cash,yes,0,0,0,0,0,0,0,UNUSED
+112190,Allowance for Doubtful Accounts,asset_current,yes,0,0,0,0,0,0,0,UNUSED
+112200,Other Receivables,asset_current,yes,0,0,0,0,0,0,0,UNUSED
+113200,Raw materials,asset_current,yes,0,0,0,0,0,0,0,UNUSED
+113300,Consumables,asset_current,yes,0,0,0,0,0,0,0,UNUSED
+113400,Work in Process,asset_current,yes,0,0,0,0,0,0,0,UNUSED
+113900,Allowance for Inventory Decline,asset_current,yes,0,0,0,0,0,0,0,UNUSED
+114100,Undue Input VAT,asset_current,yes,0,0,0,0,0,0,0,UNUSED
+114500,Prepaid CIT (PND 51),asset_current,yes,0,0,0,0,0,0,0,UNUSED
+115100,Temporary Investments,asset_current,yes,0,0,0,0,0,0,0,UNUSED
+115200,Biological Assets (Current),asset_current,yes,0,0,0,0,0,0,0,UNUSED
+121100,Investments in Associates,asset_non_current,yes,0,0,0,0,0,0,0,UNUSED
+122100,Investment Property,asset_non_current,yes,0,0,0,0,0,0,0,UNUSED
+123100,Land,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123150,Land Improvements,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123151,Accum. Depr. - Land Improvements,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123200,Buildings (Structure),asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123201,Accum. Depr. - Buildings,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123210,Building Installations,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123211,Accum. Depr. - Installations,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123220,Construction in Progress,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123230,Machinery & Tools,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123231,Accum. Depr. - Machinery,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123240,Major Spare Parts (Stand-by),asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123241,Accum. Depr. - Major Spares,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123250,Vehicles,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123251,Accum. Depr. - Vehicles,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123260,Vehicle Accessories,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123261,Accum. Depr. - Vehicle Acc.,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123270,Furniture & Fixtures,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123271,Accum. Depr. - Furniture,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123280,Technology & Computers,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123281,Accum. Depr. - Technology,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123290,Other Fixed Assets,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+123291,Accum. Depr. - Other Assets,asset_fixed,yes,0,0,0,0,0,0,0,UNUSED
+124100,Computer Software,asset_non_current,yes,0,0,0,0,0,0,0,UNUSED
+124101,Accum. Amortization - Software,asset_non_current,yes,0,0,0,0,0,0,0,UNUSED
+124200,Goodwill,asset_non_current,yes,0,0,0,0,0,0,0,UNUSED
+124201,Accum. Amortization - Goodwill,asset_non_current,yes,0,0,0,0,0,0,0,UNUSED
+211100,Bank Overdrafts,liability_current,yes,0,0,0,0,0,0,0,UNUSED
+211200,Short-term Loans,liability_current,yes,0,0,0,0,0,0,0,UNUSED
+212200,Other Payables,liability_current,yes,0,0,0,0,0,0,0,UNUSED
+212300,Accrued Expenses,liability_current,yes,0,0,0,0,0,0,0,UNUSED
+213100,Undue Output VAT,liability_current,yes,0,0,0,0,0,0,0,UNUSED
+213300,Tax Withheld - PND 1,liability_current,yes,0,0,0,0,0,0,0,UNUSED
+213303,Tax Withheld - PND 54,liability_current,yes,0,0,0,0,0,0,0,UNUSED
+213600,Corporate Income Tax Payable,liability_current,yes,0,0,0,0,0,0,0,UNUSED
+216100,Provisions for Employee Benefits,liability_current,yes,0,0,0,0,0,0,0,UNUSED
+221100,Long-Term Loans,liability_non_current,yes,0,0,0,0,0,0,0,UNUSED
+222100,Employee Benefit Obligations,liability_non_current,yes,0,0,0,0,0,0,0,UNUSED
+223100,Deferred Income (Gov Grants),liability_non_current,yes,0,0,0,0,0,0,0,UNUSED
+311100,Share Capital,equity,yes,0,0,0,0,0,0,0,UNUSED
+321100,Legal Reserve,equity,yes,0,0,0,0,0,0,0,UNUSED
+321200,Retained Earnings,equity,yes,0,0,0,0,0,0,0,UNUSED
+411200,Service Revenue,income,yes,0,0,0,0,0,0,0,UNUSED
+411300,Sales Returns and Allowances,income,yes,0,0,0,0,0,0,0,UNUSED
+421100,Interest Income,income_other,yes,0,0,0,0,0,0,0,UNUSED
+421200,Dividend Income,income_other,yes,0,0,0,0,0,0,0,UNUSED
+421400,Government Grant Income,income_other,yes,0,0,0,0,0,0,0,UNUSED
+511200,Cost of Services,expense_direct_cost,yes,0,0,0,0,0,0,0,UNUSED
+511300,Inventory Write-down,expense_direct_cost,yes,0,0,0,0,0,0,0,UNUSED
+511400,Import fees,expense_direct_cost,yes,0,0,0,0,0,0,0,UNUSED
+511500,Raw materials Used,expense_direct_cost,yes,0,0,0,0,0,0,0,UNUSED
+511600,General subcontracting,expense_direct_cost,yes,0,0,0,0,0,0,0,UNUSED
+611200,Commissions & Brokerage Fees,expense,yes,0,0,0,0,0,0,0,UNUSED
+611300,Social Security,expense,yes,0,0,0,0,0,0,0,UNUSED
+611400,Other personnel costs,expense,yes,0,0,0,0,0,0,0,UNUSED
+611500,Training and documentation,expense,yes,0,0,0,0,0,0,0,UNUSED
+611600,Royalties & License Fees,expense,yes,0,0,0,0,0,0,0,UNUSED
+612100,Land Improvements (Depr),expense_depreciation,yes,0,0,0,0,0,0,0,UNUSED
+612200,Buildings (Depr),expense_depreciation,yes,0,0,0,0,0,0,0,UNUSED
+612300,Building Installations (Depr),expense_depreciation,yes,0,0,0,0,0,0,0,UNUSED
+612400,Machinery & Tools (Depr),expense_depreciation,yes,0,0,0,0,0,0,0,UNUSED
+612500,Major Spare Parts (Depr),expense_depreciation,yes,0,0,0,0,0,0,0,UNUSED
+612600,Vehicles (Depr),expense_depreciation,yes,0,0,0,0,0,0,0,UNUSED
+612650,Vehicle Accessories (Depr),expense_depreciation,yes,0,0,0,0,0,0,0,UNUSED
+612700,Furniture & Fixtures (Depr),expense_depreciation,yes,0,0,0,0,0,0,0,UNUSED
+612800,Technology & Computers (Depr),expense_depreciation,yes,0,0,0,0,0,0,0,UNUSED
+612900,Other Fixed Assets (Depr),expense_depreciation,yes,0,0,0,0,0,0,0,UNUSED
+612950,Computer Software (Amt),expense_depreciation,yes,0,0,0,0,0,0,0,UNUSED
+612960,Goodwill (Amt),expense_depreciation,yes,0,0,0,0,0,0,0,UNUSED
+613100,Office Rent,expense,yes,0,0,0,0,0,0,0,UNUSED
+613200,Vehicle rent,expense,yes,0,0,0,0,0,0,0,UNUSED
+613300,Freight & Postage Expenses,expense,yes,0,0,0,0,0,0,0,UNUSED
+614100,Office Maintenance services,expense,yes,0,0,0,0,0,0,0,UNUSED
+614200,Vehicle maintenance,expense,yes,0,0,0,0,0,0,0,UNUSED
+614300,Studies & works,expense,yes,0,0,0,0,0,0,0,UNUSED
+615100,Accounting Fees,expense,yes,0,0,0,0,0,0,0,UNUSED
+615200,Legal expenses,expense,yes,0,0,0,0,0,0,0,UNUSED
+615300,Administration fees,expense,yes,0,0,0,0,0,0,0,UNUSED
+615400,Membership fees,expense,yes,0,0,0,0,0,0,0,UNUSED
+615500,Software Subscription,expense,yes,0,0,0,0,0,0,0,UNUSED
+615801,Fire Insurance,expense,yes,0,0,0,0,0,0,0,UNUSED
+615802,Professional Insurance,expense,yes,0,0,0,0,0,0,0,UNUSED
+615803,Legal protection Insurance,expense,yes,0,0,0,0,0,0,0,UNUSED
+615804,Professional Liability Insurance,expense,yes,0,0,0,0,0,0,0,UNUSED
+617100,Advertising,expense,yes,0,0,0,0,0,0,0,UNUSED
+617200,Business gift,expense,yes,0,0,0,0,0,0,0,UNUSED
+618100,Consumables,expense,yes,0,0,0,0,0,0,0,UNUSED
+618200,Office supplies,expense,yes,0,0,0,0,0,0,0,UNUSED
+618300,Office services,expense,yes,0,0,0,0,0,0,0,UNUSED
+618400,"Water, electricity, gas",expense,yes,0,0,0,0,0,0,0,UNUSED
+618500,Phone & Internet,expense,yes,0,0,0,0,0,0,0,UNUSED
+618600,Fuel,expense,yes,0,0,0,0,0,0,0,UNUSED
+618700,Property tax,expense,yes,0,0,0,0,0,0,0,UNUSED
+619101,Flights,expense,yes,0,0,0,0,0,0,0,UNUSED
+619102,Hotels,expense,yes,0,0,0,0,0,0,0,UNUSED
+619103,Public Transportation,expense,yes,0,0,0,0,0,0,0,UNUSED
+619104,Other travel costs,expense,yes,0,0,0,0,0,0,0,UNUSED
+619200,Bar & Restaurant,expense,yes,0,0,0,0,0,0,0,UNUSED
+619300,Food: Reception & delivery,expense,yes,0,0,0,0,0,0,0,UNUSED
+619900,Donations,expense,yes,0,0,0,0,0,0,0,UNUSED
+621100,Interest Expense,expense,yes,0,0,0,0,0,0,0,UNUSED
+622100,Bank fees,expense,yes,0,0,0,0,0,0,0,UNUSED
+631100,Corporate Income Tax,expense,yes,0,0,0,0,0,0,0,UNUSED
+999999,Current Year Earnings,equity_unaffected,yes,0,0,0,0,0,0,0,UNUSED

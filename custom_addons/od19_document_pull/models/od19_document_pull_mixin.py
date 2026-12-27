@@ -8,13 +8,31 @@ helpers here only deal with guards and with opening the wizards, so the
 mechanism stays in one place (Lean & Maintainable).
 """
 
-from odoo import _, models
+from odoo import _, api, models
 from odoo.exceptions import UserError
 
 
 class Od19DocumentPullMixin(models.AbstractModel):
     _name = "od19.document.pull.mixin"
     _description = "OD19 Document Pull Mixin"
+
+    @api.model
+    def _od19_pull_type_selection(self):
+        """Options for the wizards' "pull type" filter.
+
+        Keyed by the source model name so the wizards can narrow the rows on
+        the server, and holds every type the mechanism can ever offer (the
+        field description is built without a specific destination document,
+        so the list can not be narrowed per record here).
+        """
+        return [
+            ("all", _("All Types")),
+            ("purchase.order", _("Purchase Order")),
+            ("account.move", _("Previous Vendor Bill")),
+            ("sale.order", _("Sale Order")),
+            ("stock.picking", _("Receipt/Delivery")),
+            ("purchase.request", _("Purchase Request")),
+        ]
 
     # ------------------------------------------------------------------
     # Contract — override in the destination model
@@ -124,7 +142,7 @@ class Od19DocumentPullMixin(models.AbstractModel):
         self.ensure_one()
         self._od19_pull_check_editable()
         return {
-            "name": _("Pull Lines from Source / ดึงรายการจากเอกสารต้นทาง"),
+            "name": _("Pull Lines from Source"),
             "type": "ir.actions.act_window",
             "res_model": "od19.document.pull.wizard",
             "view_mode": "form",
@@ -143,7 +161,7 @@ class Od19DocumentPullMixin(models.AbstractModel):
         self.ensure_one()
         self._od19_pull_check_editable()
         return {
-            "name": _("Manage/Remove Source / จัดการ/ลบเอกสารต้นทาง"),
+            "name": _("Manage/Remove Source"),
             "type": "ir.actions.act_window",
             "res_model": "od19.document.pull.remove.wizard",
             "view_mode": "form",

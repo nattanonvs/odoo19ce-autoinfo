@@ -8,20 +8,20 @@ class PurchaseRequestLine(models.Model):
     _inherit = "purchase.request.line"
 
     od19_price_unit = fields.Float(
-        string="Unit Price / ราคาต่อหน่วย",
+        string="Unit Price",
         digits="Product Price",
         default=0.0,
         help="Unit price to be propagated to the purchase order line.",
     )
     od19_discount = fields.Float(
-        string="Discount (%) / ส่วนลด (%)",
+        string="Discount (%)",
         digits="Discount",
         default=0.0,
         help="Discount percentage to be propagated to the purchase order line.",
     )
     od19_taxes_id = fields.Many2many(
         comodel_name="account.tax",
-        string="Taxes / ภาษี",
+        string="Taxes",
         domain=[("type_tax_use", "=", "purchase")],
         help="Taxes to be propagated to the purchase order line.",
     )

@@ -11,17 +11,17 @@ class Od19PurchaseCreateVendorBill(models.TransientModel):
 
     purchase_order_id = fields.Many2one(
         comodel_name="purchase.order",
-        string="Purchase Order / ใบสั่งซื้อ",
+        string="Purchase Order",
         required=True,
         readonly=True,
     )
     bill_date = fields.Date(
-        string="Bill Date / วันที่ใบแจ้งหนี้",
+        string="Bill Date",
         required=True,
         default=fields.Date.context_today,
     )
     bill_reference = fields.Char(
-        string="Bill Reference / เลขที่ใบแจ้งหนี้",
+        string="Bill Reference",
     )
 
     @api.model
@@ -88,7 +88,7 @@ class Od19PurchaseCreateVendorBill(models.TransientModel):
         )
 
         return {
-            "name": _("Vendor Bill / ใบแจ้งหนี้ผู้ขาย"),
+            "name": _("Vendor Bill"),
             "type": "ir.actions.act_window",
             "res_model": "account.move",
             "view_mode": "form",

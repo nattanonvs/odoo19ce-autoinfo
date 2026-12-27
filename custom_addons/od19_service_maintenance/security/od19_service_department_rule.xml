@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        ขอบเขตการมองเห็นตามแผนก (Department scope) — ใช้กลุ่มกลาง
+        od19_security_roles.group_od19_department_scope ("Department Only")
+
+        แพตเทิร์น 2 กฎ (เหมือน od19_internal_issue / od19_annotation):
+          * scope rule : เห็นเฉพาะแผนกตัวเอง + เรื่องที่ยังไม่ระบุแผนก (fail-safe)
+                         ใช้กับ read/write/unlink — ไม่บังคับใช้กับการสร้าง
+                         (perm_create=False = กฎนี้ไม่จำกัด create; การสร้างยังขึ้นกับ ACL)
+          * all rule   : เห็นทุกแผนก — กฎระดับกลุ่มถูก OR กัน จึงชนะ scope rule เสมอ
+                         (ผู้ดูแลระบบ imply กลุ่มนี้อยู่แล้ว)
+        ผู้ใช้ที่ไม่อยู่ในกลุ่มใดเลยจะไม่ถูกจำกัดด้วยกฎนี้ (พฤติกรรมเดิมของ Odoo)
+    -->
+
+    <!-- ===================== maintenance.request ===================== -->
+    <record id="rule_maintenance_request_od19_department" model="ir.rule">
+        <field name="name">Maintenance Request: เฉพาะแผนกของตัวเอง / Own Department</field>
+        <field name="model_id" ref="maintenance.model_maintenance_request"/>
+        <field name="domain_force">['|', ('department_id', '=', user.od19_department_id.id), ('department_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('od19_security_roles.group_od19_department_scope'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_maintenance_request_od19_department_all" model="ir.rule">
+        <field name="name">Maintenance Request: ทุกแผนก / All Departments</field>
+        <field name="model_id" ref="maintenance.model_maintenance_request"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('od19_security_roles.group_od19_department_all'))]"/>
+    </record>
+
+    <!-- ===================== maintenance.equipment ===================== -->
+    <record id="rule_maintenance_equipment_od19_department" model="ir.rule">
+        <field name="name">Maintenance Equipment: เฉพาะแผนกของตัวเอง / Own Department</field>
+        <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="domain_force">['|', ('department_id', '=', user.od19_department_id.id), ('department_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('od19_security_roles.group_od19_department_scope'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_maintenance_equipment_od19_department_all" model="ir.rule">
+        <field name="name">Maintenance Equipment: ทุกแผนก / All Departments</field>
+        <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('od19_security_roles.group_od19_department_all'))]"/>
+    </record>
+</odoo>

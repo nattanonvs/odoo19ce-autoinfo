@@ -1,6 +1,7 @@
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models, _
+from odoo.exceptions import ValidationError
 
 
 class MaintenanceEquipment(models.Model):
@@ -36,6 +37,33 @@ class MaintenanceEquipment(models.Model):
         index=True,
         help="Date when the next calibration is due.",
     )
+
+    @api.constrains("asset_id", "od19_asset_class")
+    def _check_od19_asset_class_company_only(self):
+        """กันข้ามชั้น: ห้ามเชื่อม ``account.asset`` บนรายการที่ไม่ใช่สินทรัพย์บริษัท.
+
+        อุปกรณ์บริการ/ของลูกค้า (``customer``/``third_party``) ต้องไม่ไปปนกับ
+        สินทรัพย์ถาวรของบริษัท (``account.asset``) — เชื่อมได้เฉพาะ ``company``.
+        """
+        labels = dict(
+            self._fields["od19_asset_class"]._description_selection(self.env)
+        )
+        for equipment in self:
+            if equipment.asset_id and equipment.od19_asset_class != "company":
+                raise ValidationError(
+                    _(
+                        "Equipment '%(name)s' is classified as '%(asset_class)s' "
+                        "and cannot be linked to an accounting fixed asset "
+                        "(account.asset) — please set Asset Class to "
+                        "'Company Asset' first"
+                    )
+                    % {
+                        "name": equipment.display_name,
+                        "asset_class": labels.get(
+                            equipment.od19_asset_class, equipment.od19_asset_class
+                        ),
+                    }
+                )
 
     @api.depends("loan_line_ids")
     def _compute_loan_count(self):

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Shared drill-down list for the sale / purchase order smart buttons.
+         Draft and cancelled documents are shown (decorated) for traceability
+         but the "Counted" column makes clear they are excluded from the
+         Collected / Outstanding totals. -->
+    <record id="view_od19_order_bills_list" model="ir.ui.view">
+        <field name="name">od19.order.bills.list</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0"
+                  decoration-muted="state == 'cancel'"
+                  decoration-info="state == 'draft'">
+                <field name="name"/>
+                <field name="invoice_origin"/>
+                <field name="partner_id"/>
+                <field name="invoice_date"/>
+                <field name="invoice_date_due"/>
+                <field name="state"/>
+                <field name="od19_counted_in_order_settlement" string="Counted in Totals"/>
+                <field name="payment_state" optional="show"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="amount_residual" sum="Outstanding"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ลบโหนด Service Designer ที่เคยซ้ำในเทมเพลต (ย้ายไปเป็นเมนูกลางอันเดียวแล้ว)
+             noupdate="1" ไม่ลบ record ที่ถูกถอดออกจาก XML ให้เอง จึงต้องสั่ง delete ชัดเจน -->
+        <delete model="od19.sc.menu.node" id="menu_hr_designer"/>
+
+        <!-- ============================================================ -->
+        <!-- Template 04 (HR) — หัวเทมเพลต                                 -->
+        <!-- ============================================================ -->
+        <record id="template_hr_04" model="od19.sc.template">
+            <field name="name">HR Service Desk &amp; Workforce Analytics</field>
+            <field name="code">HR-04</field>
+            <field name="department">HR</field>
+            <field name="header_title">HR Service Desk &amp; Workforce Analytics</field>
+            <field name="header_subtitle">ศูนย์บริการงานบุคคลและวิเคราะห์กำลังคน (แผนก HR)</field>
+            <field name="sequence">40</field>
+            <field name="note">เทมเพลต 04 ของ AutoInfo Service Center (ASC) สำหรับแผนก HR (Human Resources) — บริการงานบุคคลและวิเคราะห์กำลังคน โดยใช้โมเดลมาตรฐาน hr.employee / hr.department (Odoo HR) ปรับแต่งเพิ่มได้จากหน้าจอ Designer</field>
+            <!-- กั้นเมนูทั้งแผนก: HR รวมศูนย์กับ FINANCE/ACCOUNTING ภายใต้กลุ่ม Financial and Accounting (+ Administrator ที่ imply ไว้) -->
+            <field name="menu_group_ids" eval="[(6, 0, [ref('od19_sc_core.group_od19_sc_fin_acc')])]"/>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ① เมนู — จำนวน / ชื่อ / กลุ่มหลัก–ย่อย                          -->
+        <!-- ============================================================ -->
+
+        <!-- กลุ่มหลัก -->
+        <record id="menu_hr_desk" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="name">HR Service Desk</field>
+            <field name="sequence">10</field>
+            <field name="menu_type">group</field>
+        </record>
+        <record id="menu_hr_analytics" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="name">Workforce Analytics</field>
+            <field name="sequence">20</field>
+            <field name="menu_type">group</field>
+        </record>
+        <!-- กลุ่มย่อยของ HR Service Desk -->
+        <record id="menu_hr_employees" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="parent_id" ref="menu_hr_desk"/>
+            <field name="name">Employees</field>
+            <field name="sequence">10</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">hr.employee</field>
+            <field name="view_mode">list,kanban,form</field>
+        </record>
+        <record id="menu_hr_departments" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="parent_id" ref="menu_hr_desk"/>
+            <field name="name">Departments</field>
+            <field name="sequence">20</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">hr.department</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="menu_hr_jobs" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="parent_id" ref="menu_hr_desk"/>
+            <field name="name">Job Positions</field>
+            <field name="sequence">30</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">hr.job</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- กลุ่มย่อยของ Workforce Analytics -->
+        <record id="menu_hr_all_employees" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="parent_id" ref="menu_hr_analytics"/>
+            <field name="name">All Employees</field>
+            <field name="sequence">10</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">hr.employee</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <record id="menu_hr_analysis_departments" model="od19.sc.menu.node">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="parent_id" ref="menu_hr_analytics"/>
+            <field name="name">Department Analysis</field>
+            <field name="sequence">20</field>
+            <field name="menu_type">window</field>
+            <field name="target_model">hr.department</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ② ฟิลด์ / Label / ประเภทข้อมูล                                 -->
+        <!-- ============================================================ -->
+
+        <!-- พนักงาน (hr.employee) -->
+        <record id="fld_emp_service_score" model="od19.sc.field.def">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="mode">create</field>
+            <field name="target_model">hr.employee</field>
+            <field name="name">x_hr_service_score</field>
+            <field name="field_description">HR Service Score</field>
+            <field name="ttype">float</field>
+            <field name="sequence">10</field>
+            <field name="readonly">True</field>
+            <field name="help">คะแนนบริการงานบุคคล — คำนวณโดยสูตร HR Service Score</field>
+        </record>
+        <record id="fld_emp_onboarding_stage" model="od19.sc.field.def">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="mode">create</field>
+            <field name="target_model">hr.employee</field>
+            <field name="name">x_hr_onboarding_stage</field>
+            <field name="field_description">Onboarding Stage</field>
+            <field name="ttype">selection</field>
+            <field name="sequence">20</field>
+            <field name="selection_values">draft|Draft
+        in_progress|In Progress
+        completed|Completed</field>
+        </record>
+        <record id="fld_emp_badge_eligible" model="od19.sc.field.def">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="mode">create</field>
+            <field name="target_model">hr.employee</field>
+            <field name="name">x_hr_badge_eligible</field>
+            <field name="field_description">Badge Eligible</field>
+            <field name="ttype">boolean</field>
+            <field name="sequence">30</field>
+            <field name="help">ทำเครื่องหมายเมื่อพนักงานมีสิทธิ์รับตรา/รางวัล</field>
+        </record>
+        <record id="fld_emp_next_review" model="od19.sc.field.def">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="mode">create</field>
+            <field name="target_model">hr.employee</field>
+            <field name="name">x_hr_next_review_date</field>
+            <field name="field_description">Next Review Date</field>
+            <field name="ttype">date</field>
+            <field name="sequence">40</field>
+            <field name="help">วันที่กำหนดทบทวนผลการปฏิบัติงานครั้งถัดไป</field>
+        </record>
+        <record id="fld_emp_display_tag" model="od19.sc.field.def">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="mode">create</field>
+            <field name="target_model">hr.employee</field>
+            <field name="name">x_hr_display_tag</field>
+            <field name="field_description">Employee Display Tag</field>
+            <field name="ttype">char</field>
+            <field name="sequence">50</field>
+            <field name="readonly">True</field>
+        </record>
+
+        <!-- แผนก (hr.department) -->
+        <record id="fld_dep_cost_center" model="od19.sc.field.def">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="mode">create</field>
+            <field name="target_model">hr.department</field>
+            <field name="name">x_hr_cost_center</field>
+            <field name="field_description">Cost Center</field>
+            <field name="ttype">char</field>
+            <field name="sequence">10</field>
+            <field name="help">รหัสศูนย์ต้นทุนของแผนก</field>
+        </record>
+        <record id="fld_dep_headcount_target" model="od19.sc.field.def">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="mode">create</field>
+            <field name="target_model">hr.department</field>
+            <field name="name">x_hr_headcount_target</field>
+            <field name="field_description">Headcount Target</field>
+            <field name="ttype">integer</field>
+            <field name="sequence">20</field>
+            <field name="help">เป้าอัตรากำลังของแผนก (จำนวนพนักงาน)</field>
+        </record>
+
+        <!-- เปลี่ยน Label ฟิลด์ฐาน (existing) -->
+        <record id="fld_emp_job_title_label" model="od19.sc.field.def">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="mode">existing</field>
+            <field name="target_model">hr.employee</field>
+            <field name="name">job_title</field>
+            <field name="field_description">Position Title</field>
+            <field name="ttype">char</field>
+            <field name="sequence">60</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ③ ดีไซน์ — Liquid Glass design tokens (โทน emerald)            -->
+        <!-- ============================================================ -->
+        <record id="token_primary" model="od19.sc.design.token">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="key">--sc-primary</field>
+            <field name="value">#10b981</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="token_primary_soft" model="od19.sc.design.token">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="key">--sc-primary-soft</field>
+            <field name="value">rgba(16, 185, 129, 0.14)</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="token_accent" model="od19.sc.design.token">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="key">--sc-accent</field>
+            <field name="value">#f59e0b</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="token_surface" model="od19.sc.design.token">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="key">--sc-surface</field>
+            <field name="value">rgba(255, 255, 255, 0.72)</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="token_surface_strong" model="od19.sc.design.token">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="key">--sc-surface-strong</field>
+            <field name="value">#ffffff</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="token_radius" model="od19.sc.design.token">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="key">--sc-radius</field>
+            <field name="value">14px</field>
+            <field name="sequence">60</field>
+        </record>
+        <record id="token_shadow" model="od19.sc.design.token">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="key">--sc-shadow</field>
+            <field name="value">0 8px 30px rgba(5, 150, 105, 0.12)</field>
+            <field name="sequence">70</field>
+        </record>
+        <record id="token_font" model="od19.sc.design.token">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="key">--sc-font</field>
+            <field name="value">"Inter", "Segoe UI", sans-serif</field>
+            <field name="sequence">80</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ④ การคำนวณ — สูตรคะแนนพนักงาน (scheduled)                      -->
+        <!-- ============================================================ -->
+        <record id="formula_service_score" model="od19.sc.formula">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="name">HR Service Score</field>
+            <field name="target_model">hr.employee</field>
+            <field name="target_field">x_hr_service_score</field>
+            <field name="expression">len(record.name or "") % 10 + (3 if record.job_title else 0)</field>
+            <field name="trigger">cron</field>
+            <field name="cron_interval_number">1</field>
+            <field name="cron_interval_type">days</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="formula_display_tag" model="od19.sc.formula">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="name">HR Display Tag</field>
+            <field name="target_model">hr.employee</field>
+            <field name="target_field">x_hr_display_tag</field>
+            <field name="expression">(record.name or "") + " | " + (record.department_id.name or "")</field>
+            <field name="trigger">cron</field>
+            <field name="cron_interval_number">1</field>
+            <field name="cron_interval_type">days</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- ⑤ การเชื่อมต่อภายนอก                                          -->
+        <!-- ============================================================ -->
+        <record id="ep_push_employees" model="od19.sc.integration.endpoint">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="name">HRIS Legacy API — Employee Snapshot</field>
+            <field name="direction">outbound</field>
+            <field name="url">https://example.invalid/hr/api/employee-snapshot</field>
+            <field name="method">POST</field>
+            <field name="headers">{"X-Source": "ASC-HR-04"}</field>
+            <field name="payload_template">{"source": "ASC", "template": "HR-04", "sample": {"employee": "EMP-001", "department": "HR"}}</field>
+            <field name="auth_token_param">od19_sc_hr.hris_api_token</field>
+            <field name="schedule" eval="False"/>
+            <field name="sequence">10</field>
+        </record>
+        <record id="ep_inbound_webhook" model="od19.sc.integration.endpoint">
+            <field name="template_id" ref="template_hr_04"/>
+            <field name="name">HR Inbound Webhook</field>
+            <field name="direction">inbound</field>
+            <field name="method">POST</field>
+            <field name="schedule" eval="False"/>
+            <field name="sequence">20</field>
+        </record>
+
+    </data>
+</odoo>

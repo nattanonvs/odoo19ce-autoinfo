@@ -16,8 +16,11 @@
 |---|---|---|
 | 1 | ช่องว่างโมดูลตระกูล `custom15_autoinfo` → OD19 | `GAP_ANALYSIS_OD15_to_OD19.md` |
 | 2 | ช่องว่างโมดูลตระกูล `dtr_*` / `odoo15_mods` → OD19 | `GAP_ANALYSIS_DTR_OD15_to_OD19.md` |
+| 3 | รายงานจุดต่าง 4 โดเมน — Accounting · Sale+Purchase · Project+Misc · Stock+HR+Fleet | สังเคราะห์ใหม่จากส่วนที่ 1 + 2 (2026-12-15) |
 
 > 📌 **หมายเหตุ:** เอกสารนี้เกิดจากการรวมเอกสารที่อยู่ในหมวดเดียวกันให้เหลือฉบับเดียว โดยคงเนื้อหาเดิมของแต่ละส่วนไว้ครบถ้วน ไม่ดัดแปลง (ปรับเฉพาะลิงก์ที่อ้างถึงไฟล์ซึ่งถูกย้ายมารวม ให้ชี้กลับมายังเอกสารนี้)
+>
+> **ส่วนที่ 3** เป็นการ **สังเคราะห์ใหม่** (ไม่ใช่ต้นฉบับเดิม) เพื่อรวม "จุดต่าง" ทั้งหมดเข้าด้วยกันในมุมมอง 4 โดเมน ตามคำร้องขอ
 
 ---
 
@@ -575,12 +578,12 @@
 
 **Workcondition:** ใช้ได้กับ vendor bill ที่มีการจ่ายเงินแล้ว
 
-**OD19 Coverage:** ❌ ไม่มี
+**OD19 Coverage:** ✅ มีแล้ว (อัปเดต 2026-12-15)
 
 **Gaps:**
 | ฟีเจอร์ | สถานะ | ข้อเสนอใน OD19 |
 |---------|--------|----------------|
-| payment_number computed field บน vendor bill | ❌ | เพิ่ม compute field `od19_payment_number` บน account.move ที่ดึง name ของ account.payment ที่ผูกกับ invoice ผ่าน reconciliation |
+| payment_number computed field บน vendor bill | ✅ | มีแล้ว: compute field `od19_payment_number` บน `account.move` ดึง name ของ `account.payment` / ใบลดหนี้ที่ผูกกับบิลผ่าน reconciliation (`matched_payment_ids`, `line_ids.full_reconcile_id`) แสดงทั้งบน**ฟอร์ม** และเพิ่มเป็นคอลัมน์ **"Payment Number"** บน**ลิสต์ Bills** ทุกวันนี้ (view `account.invoice.list.od19.payment.number` ใน `od19_accounting_features/views/account_move_views.xml`) |
 
 ---
 
@@ -612,6 +615,35 @@
 **OD19 Coverage:** ❌ ไม่มี (แต่ OD19 อาจไม่มีปัญหาเดียวกันเพราะโครงสร้างต่างกัน)
 
 **Gaps:** ไม่จำเป็นต้องนำไปใช้ใน OD19 ถ้าไม่มีปัญหาเดียวกัน
+
+---
+
+### 3.9 จุดต่างเชิงระบบ — รูปแบบการแสดงวันที่ (Date display format)
+
+**บริบท:** ผู้ใช้รายงานว่าหน้าจอ **บัญชี (Accounting)** ของ OD15 แสดงวันที่เป็น **วัน/เดือน/ปี (dd/mm/yyyy)**
+ครบทุกหน้าจอ (เช่น ลิสต์ Bills/Invoices, ฟิลด์ `invoice_date`, `invoice_date_due`, `date`) แต่ OD19 แสดงเป็น **เดือน/วัน/ปี (mm/dd/yyyy)**
+
+**สาเหตุที่แท้จริง:** ไม่ใช่ความต่างระดับโค้ดหรือ view แต่เป็น **ค่า locale ของภาษา** —
+รูปแบบวันที่ทั้ง backend มาจากฟิลด์ `res.lang.date_format` ของภาษาที่ผู้ใช้รันอยู่ (`en_US`)
+
+| ประเด็น | OD15 (ฐานเดิม) | OD19 (ค่าเริ่มต้น) |
+|---------|----------------|--------------------|
+| ภาษาที่ผู้ใช้ภายในใช้ | `en_US` | `en_US` |
+| `res.lang.date_format` | `%m/%d/%Y` (ถูกแก้ไว้) | `%m/%d/%Y` (ค่า default ของ Odoo) |
+| การแสดงผลจริง | dd/mm/yyyy (จากการตั้งค่า locale) | mm/dd/yyyy |
+
+> ⚠️ ข้อสังเกต: ค่า `%m/%d/%Y` ของ `en_US` เป็นค่า default เท่ากันทั้งสองเวอร์ชัน ดังนั้น "ความต่าง" ที่เห็น
+> เกิดจาก **การตั้งค่า locale ในฐานข้อมูล OD15 ที่ถูกปรับไว้** ไม่ใช่โค้ด — การย้ายระบบจึงต้องพกค่านี้ไปด้วย
+
+**OD19 Coverage:** ✅ แก้แล้ว (2026-12-15)
+
+**การแก้ใน OD19:**
+| งาน | รายละเอียด |
+|-----|-----------|
+| บังคับค่า locale กลาง | โมดูล `od19_ui_defaults` เพิ่ม `models/res_lang.py` method `_od19_apply_date_format()` ที่ตั้ง `res.lang.date_format = '%d/%m/%Y'` ให้ภาษากลาง (`en_US`) |
+| ทำไมต้องใช้ `<function>` | record `res.lang` ถูกสร้างตอนสร้างฐานข้อมูล ไม่มี external id จึง override ด้วย data record ไม่ได้ — ต้องเรียกผ่าน `<function model="res.lang" name="_od19_apply_date_format"/>` ใน `data/ui_defaults.xml` (idempotent, re-apply ทุก install/upgrade) |
+
+**ผลลัพธ์:** ทุกโมดูล (บัญชี, การขาย, การซื้อ, โครงการ ฯลฯ) แสดงวันที่เป็น **วัน/เดือน/ปี** ตรงกับฐานข้อมูล OD15 เดิม
 
 ---
 
@@ -1500,3 +1532,235 @@
 - `migration/od15_export/modules.txt` — ทะเบียนโมดูลจริง 170 รายการจาก `AUTOERP-PRD` (installed=123 / uninstalled=46 / uninstallable=1)
 - `migration/od15_export/dtr_columns.txt` — โครงสร้างคอลัมน์ตาราง `dtr_*` 192 ตาราง (2,390 คอลัมน์) สำหรับ field-level mapping
 - `migration/od15_export/versions.txt` — เวอร์ชันโมดูลหลัก Odoo 15 (`base|15.0.1.3` ฯลฯ)
+
+---
+
+# ส่วนที่ 3 — รายงานจุดต่าง 4 โดเมน (สรุปเปรียบเทียบ OD15 → OD19)
+
+> 📄 **ที่มา:** สังเคราะห์จาก **ส่วนที่ 1** (ตระกูล `custom15_autoinfo`) และ **ส่วนที่ 2** (ตระกูล `dtr_*` / `odoo15_mods`) จัดกลุ่มใหม่เป็น 4 โดเมนตามที่กำหนด
+> 🗓️ **จัดทำ:** 2026-12-15 · **สถานะ:** เอกสารสังเคราะห์ (ไม่มีต้นฉบับเดิม)
+
+**คำอธิบายสัญลักษณ์:** ✅ ครบถ้วน · 🟡 บางส่วน (มีโครงสร้างพื้นฐาน ยังขาดบางส่วน) · ❌ ยังไม่มี/ต้องพัฒนา · ➖ ไม่ต้องย้าย
+
+**เกณฑ์การอ่าน:**
+- คอลัมน์ **สถานะ** อ้างอิงการประเมินเชิงฟีเจอร์ตามรายละเอียดในส่วนที่ 1 (§1–§7) และส่วนที่ 2 (ตารางรายกลุ่ม + §9 Open Items)
+- คอลัมน์ **ข้อเสนอ / หมายเหตุ** ระบุโมดูล OD19 ที่ครอบคลุม (ถ้ามี) และการปิดงานที่ยืนยันภายหลัง
+
+> ⚠️ **หมายเหตุความสอดคล้อง (สำคัญ):** เอกสารนี้มี "ชั้นการตรวจสอบ" 2 ชั้นที่ให้ผลต่างกัน —
+> (ก) ตาราง **"สถานะจริง ณ 2026-10-19"** (ส่วนที่ 1) สรุปว่าปิด gap ได้ **27 รายการ / 0 missing**;
+> (ข) ตารางรายละเอียด **§1–§7** และ **ตารางอัปเดต 2026-10-14** ยังคงแสดงหลายรายการเป็น ❌/🟡
+> **ส่วนที่ 3 นี้ยึดการประเมินเชิงฟีเจอร์ (ข) เป็นหลัก** เพื่อให้เห็น "จุดต่างที่ยังต้องดำเนินการ" ครบถ้วน
+> และจะกำกับด้วยข้อความ *"audit 2026-10-19 ระบุปิดแล้ว — ต้องยืนยัน"* ในรายการที่ชั้น (ก) อ้างว่าปิดแล้ว แต่ยังไม่มีหลักฐานยืนยันในชั้น (ข)
+
+---
+
+## 3.0 สรุปภาพรวม 4 โดเมน
+
+| # | โดเมน | จุดต่างที่พบ | ✅ | 🟡 | ❌ | ➖ |
+|---|-------|--------------|----|----|----|----|
+| 1 | Accounting (การบัญชี) | 27 | 5 | 7 | 14 | 1 |
+| 2 | Sale + Purchase (ขาย + จัดซื้อ) | 33 | 2 | 12 | 19 | 0 |
+| 3 | Project + Misc (โครงการ + อื่นๆ) | 23 | 7 | 6 | 10 | 0 |
+| 4 | Stock + HR + Fleet (สต็อก + บุคคล + ยานพาหนะ) | 29 | 6 | 6 | 17 | 0 |
+| — | **รวม** | **112** | **20** | **31** | **60** | **1** |
+
+> 📌 รายการ ✅ ส่วนใหญ่มาจากการปิดงานที่ยืนยันแล้ว (sequence แยกแผนก, `payment_number`, รูปแบบวันที่, `convert_num_th`, `document_sign` ฯลฯ) และจาก OCA ที่มีบนดิสก์แล้ว (`auditlog`, `report_xlsx`, `l10n_th_amount_to_text`)
+
+---
+
+## 3.1 โดเมนที่ 1 — Accounting (การบัญชี)
+
+ที่มา: ส่วนที่ 1 §3.1–§3.9 + ส่วนที่ 2 §2 (`odoo15_mods_accounting`)
+
+| # | จุดต่าง / รายการ | OD15 (ต้นทาง) | OD19 (ที่ครอบคลุม) | สถานะ | ข้อเสนอ / หมายเหตุ |
+|---|------------------|----------------|--------------------|--------|--------------------|
+| 1 | Cancel Reason Wizard บน invoice | `autoinfo_account` | `od19_accounting_features` | ❌ | สร้าง wizard เก็บ `od19_cancel_reason` บน `account.move` · *audit 2026-10-19 ระบุปิดแล้ว — ต้องยืนยัน view/wizard จริง* |
+| 2 | BOT URL config + link ใบกำกับภาษีออนไลน์ | `autoinfo_account` | `od19_accounting_features` | ❌ | เพิ่ม `od19_bot_url` ใน settings + ปุ่มเปิด BOT พร้อมเลขใบกำกับ · *audit 2026-10-19 ระบุปิดแล้ว* |
+| 3 | WHT PDF 4 แบบ (ภงด.1/3/53/53 ทริส) | `autoinfo_account` | `od19_accounting_features` | ❌ | สร้าง report template 4 แบบ ดึงจาก `od19_accounting_wht` · *audit 2026-10-19 ระบุปิดแล้ว* |
+| 4 | Prepayment actual due date (+30 วัน) | `autoinfo_account` | `od19_accounting_advance` | 🟡 | เพิ่ม compute `od19_actual_due_date = invoice_date + 30` · *audit 2026-10-19 ระบุปิดแล้ว* |
+| 5 | Payer / Payee บน prepayment | `od15_autoinfo_account_prepayment` | `od19_accounting_advance` | ❌ | เพิ่ม `od19_payer_id` / `od19_payee_id` (res.partner, ไม่ใส่ domain) · *audit 2026-10-19 ระบุปิดแล้ว* |
+| 6 | Create Vendor Bill from PO wizard | `od15_autoinfo_account_prepayment` | `od19_purchase_wizards` | ✅ | มีแล้ว (wizard สร้าง vendor bill จาก PO) |
+| 7 | `payment_number` computed บน vendor bill | `autoinfo_account_move_link_payment_number` | `od19_accounting_features` | ✅ | **ปิด 2026-12-15** — compute `od19_payment_number` (จาก `matched_payment_ids`, `line_ids.full_reconcile_id`) แสดงบนฟอร์ม + คอลัมน์บนลิสต์ Bills (`account.invoice.list.od19.payment.number`) |
+| 8 | Payment register fee (ค่าธรรมเนียมธนาคาร) | `autoinfo_account` | `od19_accounting_payment_fee` | ✅ | มีแล้ว (`od19_fee_amount` + journal entry) |
+| 9 | Payment register WHT | `autoinfo_account` / `autoinfo_payment_wht` | `od19_accounting_wht` | 🟡 | มี wht.type + WHT บน payment แต่ `wht_base_amount` เป็น manual |
+| 10 | WHT base computed จาก selected invoices | `autoinfo_payment_wht` | `od19_accounting_wht` | ❌ | compute `wht_base_amount` จาก `reconciled_invoice_ids` (รวม amount_untaxed) |
+| 11 | `invoice_line_ids` (ตาราง invoices ที่เลือก) บน payment | `autoinfo_payment_wht` | `od19_accounting_wht` | ❌ | เพิ่ม One2many `od19_payment_invoice_line_ids` เพื่อคำนวณ WHT |
+| 12 | Asset disposal workflow (cancel draft moves ก่อน) | `autoinfo_asset_sale_fix` | `od19_asset_disposal` | ❌ | state `disposed` + `action_dispose` · *audit 2026-10-19 ระบุปิดผ่าน `od19_asset_disposal`* |
+| 13 | Disposal revert | `autoinfo_asset_sale_fix` | `od19_asset_disposal` | ❌ | `action_revert_disposal` ย้อน journal + คืน state open · *audit 2026-10-19 ระบุปิดแล้ว* |
+| 14 | Linked documents (additional_bills / supporting_moves) | `autoinfo_asset_sale_fix` | `od19_asset_disposal` | ❌ | M2M `od19_additional_bill_ids` / `od19_supporting_move_ids` |
+| 15 | Safe depreciation cron | `autoinfo_asset_sale_fix` | `od19_asset_disposal` | ❌ | cron แบบ isolated transaction · *audit 2026-10-19 ระบุปิดแล้ว* |
+| 16 | Jasper เอกสารบัญชี 7 ชนิด (invoice/receipt/tax receipt/billing/DN/CN/prepayment) | `autoinfo_accounting_form` | `od19_reporting_jasper` + `od19_thai_font_support` | 🟡 | มี foundation + ฟอนต์ Sarabun; ต้องสร้าง template ต่อชนิด |
+| 17 | `convert_num_th` (แปลงตัวเลขเป็นข้อความไทย) | `autoinfo_accounting_form` | OCA `l10n_th_amount_to_text` | ✅ | ใช้ OCA ที่มีบนดิสก์แล้ว |
+| 18 | Runtime guard tool (ตรวจ environment) | `autoinfo_fixes_accounting_runtime_guard` | — | ❌ | สร้าง `od19.runtime.guard` (admin only) |
+| 19 | Tax receipt form × WHT compatibility fix | `autoinfo_accounting_form_wht_fix` | — | ➖ | ไม่ต้องย้าย หาก OD19 ไม่มีปัญหาเดียวกัน |
+| 20 | รูปแบบการแสดงวันที่ (dd/mm/yyyy) | locale `en_US` ของ OD15 | `od19_ui_defaults` | ✅ | **ปิด 2026-12-15** — `<function>` `_od19_apply_date_format()` ตั้ง `res.lang.date_format = '%d/%m/%Y'` (idempotent) |
+| 21 | Account Cash family (cash + with_purchase + with_sales) | `dtr_account_cash*` | — | ❌ | ต้นทางติดตั้งจริงทั้ง 3 โมดูล → ต้อง develop หรือรวมเข้า cash core (ห้าม Retire) |
+| 22 | Account Control Levels | `dtr_account_control_level` | — | ❌ | ไม่มี `account.control.level` ใน core/OCA — develop ใหม่ หรือใช้ account group/hierarchy |
+| 23 | Bring Forward | `dtr_bring_forward` | — | ❌ | `od19_accounting_operational_closure` ไม่มีตรรกะ bring-forward |
+| 24 | Payment Invoices (Register Payment) | `dtr_payment_invoice` | Odoo standard + `od19_accounting_features` | 🟡 | Refactor |
+| 25 | Payment Method | `dtr_payment_method` | Odoo standard | 🟡 | Refactor |
+| 26 | Fixed Assets + report (disposal) | `dtr_fixed_assets` / `_report` | OCA `account_asset_management` | 🟡 | มี base asset แต่ไม่มี disposal workflow |
+| 27 | Bank Statement Import | `dtr_bank_statement_import_base` | OCA `account_statement_import` | 🟡 | OCA v19 พร้อมใช้ แต่ **ยังไม่ติดตั้งใน DB** |
+
+---
+
+## 3.2 โดเมนที่ 2 — Sale + Purchase (การขาย + การจัดซื้อ)
+
+ที่มา: ส่วนที่ 1 §1 (Sales) + §2 (Purchase) + ส่วนที่ 2 §3 (`odoo15_mods_sales`) + §4 (`odoo15_mods_purchase`)
+
+### 3.2.1 การขาย (Sales)
+
+| # | จุดต่าง / รายการ | OD15 (ต้นทาง) | OD19 (ที่ครอบคลุม) | สถานะ | ข้อเสนอ / หมายเหตุ |
+|---|------------------|----------------|--------------------|--------|--------------------|
+| 1 | Sequence ใบเสนอราคาแยกตามแผนก | `autoinfo_sale` | `od19_quotation_document_sequence` | ✅ | มีแล้ว (รองรับแยกแผนก + revision R01/R02) |
+| 2 | คำนวณ `scheduled_date` อัตโนมัติ | `autoinfo_sale` | — | ❌ | เพิ่ม compute จาก `commitment_date` / delivery_lead_time |
+| 3 | Wizard เปลี่ยนวันที่จัดส่งทั้งเอกสาร | `autoinfo_sale` | `od19_sale_wizards` | ❌ | wizard `od19.sale.change.delivery.date` · *audit 2026-10-19 ระบุปิดผ่าน `od19_sale_wizards`* |
+| 4 | `client_order_ref` แก้ไขได้ระหว่าง validation | `autoinfo_sale` | — | ❌ | override `action_confirm` / readonly ตาม state |
+| 5 | กฎสินค้าต้องเป็นของแผนกตนเอง | `autoinfo_sale` | — | ❌ | constrains ตรวจ `product.department_id` |
+| 6 | Analytic account จาก customer project | `autoinfo_sale` | `od19_sales_project_context` | 🟡 | มี `project_id` แล้ว; เพิ่ม onchange ดึง analytic มาใส่ SO line |
+| 7 | 7 master report models (เงื่อนไขการขาย) | `autoinfo_sale_form` | `od19_sale_terms` | ❌ | model `od19.sale.term.template` + auto-fill · *audit 2026-10-19 ระบุปิดผ่าน `od19_sale_terms`* |
+| 8 | Jasper quotation form | `autoinfo_sale_form` | `od19_reporting_jasper` | 🟡 | มี foundation; สร้าง template ใบเสนอราคา |
+| 9 | แยก payment term สินค้า vs วิศวกรรม | `autoinfo_sale_form` | — | ❌ | เพิ่ม `payment_term_product_id` / `payment_term_engineering_id` |
+| 10 | Wizard "Get Sale Order Lines" บน invoice | `account_invoice_get_sale` | `od19_sale_wizards` | ❌ | wizard ดึง SO line → invoice line · *audit 2026-10-19 ระบุปิดแล้ว* |
+| 11 | Downpayment invoice linking (`origin_second`/`po_origin`) | `sale_purchase_downpayment_invoice` | `od19_sale_wizards` / `od19_accounting_features` | ❌ | trace SO/PO ของ downpayment · *audit 2026-10-19 ระบุปิดแล้ว* |
+| 12 | Repeat customer `actual_partner_id` mapping | `autoinfo_repeat_customer_dashboard` | `od19_sales_reporting` | ❌ | แมป partner จริงใน SQL view |
+| 13 | ตัวกรอง 30/90 วัน | `autoinfo_repeat_customer_dashboard` | `od19_sales_reporting` | ❌ | เพิ่ม `last_order_date` + filter |
+| 14 | KPI Dashboard (repeat customer) | `autoinfo_repeat_customer_dashboard` | `od19_sales_reporting` | 🟡 | มี report; เพิ่ม graph/pivot + KPI card |
+| 15 | โมดูล Sales ฐาน (`dtr_sales`) | `dtr_sales` | Odoo `sale` + `od19_sales_contract_core` | 🟡 | Refactor |
+| 16 | Sales Discount | `dtr_sales_discount` | OCA `sale_order_general_discount` / `od19_sale_terms` | 🟡 | Refactor |
+| 17 | Pricelists | `dtr_pricelists` | Odoo standard pricelist | 🟡 | Refactor |
+| 18 | Product Premium | `dtr_product_premium` | — | ❌ | `od19_sale_terms` ไม่มีฟิลด์/ตรรกะ premium — ยังไม่มีเทียบเท่า |
+| 19 | Delivery Status | `dtr_delivery_status` | OCA `sale_stock_delivery_state` / `od19_delivery_label` | 🟡 | Replace |
+
+### 3.2.2 การจัดซื้อ (Purchase)
+
+| # | จุดต่าง / รายการ | OD15 (ต้นทาง) | OD19 (ที่ครอบคลุม) | สถานะ | ข้อเสนอ / หมายเหตุ |
+|---|------------------|----------------|--------------------|--------|--------------------|
+| 20 | PR/PO sequence แยกตามแผนก | `autoinfo_purchase` | `od19_purchase_document_sequence` | ✅ | มีแล้ว |
+| 21 | `vendor_ref` บน PR | `autoinfo_purchase` | `od19_purchase_request_extend` | ❌ | เพิ่ม `od19_vendor_ref` + propagate ไป PO · *audit 2026-10-19 ระบุปิดแล้ว* |
+| 22 | `your_ref` บน PR | `autoinfo_purchase` | `od19_purchase_request_extend` | ❌ | เพิ่ม `od19_your_ref` · *audit 2026-10-19 ระบุปิดแล้ว* |
+| 23 | Trade Discount Wizard | `autoinfo_purchase` | `od19_purchase_wizards` | ❌ | wizard คำนวณส่วนลดรวมหลายระดับ |
+| 24 | PR line มี `price_unit`/`discount`/`taxes` | `autoinfo_purchase` | `od19_purchase_request_extend` | ❌ | เพิ่ม field บน PR line + propagate PO · *audit 2026-10-19 ระบุปิดแล้ว* |
+| 25 | Analytic จาก project บน PR/PO | `autoinfo_purchase` | — | ❌ | เพิ่ม `od19_project_id` + onchange analytic |
+| 26 | 5 master report models (เงื่อนไขการซื้อ) | `autoinfo_purchase_form` | `od19_purchase_terms` | ❌ | model `od19.purchase.term.template` · *audit 2026-10-19 ระบุปิดแล้ว* |
+| 27 | List price auto-fill จาก vendor | `autoinfo_purchase_form` | `od19_purchase_terms` | ❌ | onchange `partner_id` ดึง `product_supplier_info` · *audit 2026-10-19 ระบุปิดแล้ว* |
+| 28 | Jasper PO/PR templates (FM-PU-01..04) | `autoinfo_purchase_form` | `od19_reporting_jasper` | 🟡 | มี foundation; สร้าง template PO/PR |
+| 29 | นับ cash payment เข้า `qty_invoiced` ของ PO | `od15_autoinfo_account_cash_with_purchase` | — | ❌ | override `_compute_qty_invoiced` รวม cash payment |
+| 30 | โมดูล Purchase ฐาน (`dtr_purchase`) | `dtr_purchase` | Odoo `purchase` + `od19_purchase_procurement_core` | 🟡 | Refactor |
+| 31 | Purchase Discount | `dtr_purchase_discount` | OCA `purchase_triple_discount` | 🟡 | Refactor |
+| 32 | Purchase Report | `dtr_purchase_report` | `od19_purchase_terms` (QWeb print block) | 🟡 | Replace |
+| 33 | Multi Currencies for Purchase (specific) | `dtr_purchase_exchange_rate*` | Odoo standard currency | 🟡 | Refactor |
+
+---
+
+## 3.3 โดเมนที่ 3 — Project + Misc (โครงการ + อื่นๆ)
+
+ที่มา: ส่วนที่ 1 §4 (Project) + §7 (Reports/Misc) + ส่วนที่ 2 §5 (`odoo15_mods_sales_services`)
+
+### 3.3.1 โครงการ (Project)
+
+| # | จุดต่าง / รายการ | OD15 (ต้นทาง) | OD19 (ที่ครอบคลุม) | สถานะ | ข้อเสนอ / หมายเหตุ |
+|---|------------------|----------------|--------------------|--------|--------------------|
+| 1 | Job No. auto-sequence by dept/job_type | `autoinfo_project` | `od19_project_document_sequence` | ✅ | มีแล้ว (J/SV/PM/S) |
+| 2 | `project_department_id` เป็น Many2one (required) | `autoinfo_project` | `od19_project_document_sequence` | ✅ | มีแล้ว (dept many2one) |
+| 3 | SO/PO linking จาก project | `autoinfo_project` | — | ❌ | One2many `od19_sale_order_ids` / `od19_purchase_order_ids` |
+| 4 | Task deadline email notification cron | `autoinfo_project` | — | ❌ | cron แจ้งเตือน task ใกล้ deadline |
+| 5 | No backward stage change | `autoinfo_project` | — | ❌ | constrains ห้าม stage sequence ย้อนหลัง |
+| 6 | Job assignment document fields | `autoinfo_project_form` | — | ❌ | เพิ่ม responsible/coordinator/scope/document requirements |
+| 7 | Jasper job assignment report | `autoinfo_project_form` | — | ❌ | สร้าง report template |
+| 8 | Project Risk Report (SQL view + risk score) | `autoinfo_project_risk_report` | `od19_project_enhanced` | ❌ | SQL view + สูตร risk score · *audit 2026-10-19 ระบุปิดผ่าน `od19_project_enhanced`* |
+| 9 | Link invoice to customer project from SO | `autoinfo_data_link_project` | `od19_sales_project_context` / `od19_project_analytic` | 🟡 | เพิ่ม `od19_project_id` ไป account.move ตอนสร้าง invoice |
+| 10 | Hierarchical Project Type | `project_type` | `od19_project_enhanced` | ❌ | model `od19.project.type` (parent/child, project_ok/task_ok) · *audit 2026-10-19 ระบุปิดแล้ว* |
+
+### 3.3.2 อื่นๆ (Misc / Reports / บริการ)
+
+| # | จุดต่าง / รายการ | OD15 (ต้นทาง) | OD19 (ที่ครอบคลุม) | สถานะ | ข้อเสนอ / หมายเหตุ |
+|---|------------------|----------------|--------------------|--------|--------------------|
+| 11 | Money In Report (Phase 1 + 2A, XLSX) | `autoinfo_money_in_report` | `od19_accounting_money_in_report` | ✅ | มีแล้ว (snapshot + locking) |
+| 12 | OCA base XLSX report engine | `report_xlsx` (OCA) | OCA `report_xlsx` | ✅ | ใช้ OCA ที่มีบนดิสก์ |
+| 13 | Document Signing | `sign_oca` + `autoinfo_sign_oca` | `od19_document_sign` | ✅ | มีแล้ว (สร้างเอง 2026-10-19; portal signing) |
+| 14 | Bus notifications (signing) | `autoinfo_sign_oca` | `od19_document_sign` | 🟡 | ใช้ mail template; ต่อ `od19_notification_multi_channel` หากต้องการ real-time |
+| 15 | Abstract service preserve `sale_line_ids`/`purchase_line_id` | `autoinfo_data_link_base` | — | ❌ | abstract model `od19.data.link.mixin` |
+| 16 | `logo_iso` field บน res.company | `autoinfo_logo` | — | ❌ | เพิ่ม `od19_logo_iso` (Binary) |
+| 17 | Skip date/sequence constraint | `autoinfo_skip_check_sequence` | — | ❌ | OCA `l10n_th_base_sequence` มีแค่ปี พ.ศ. ไม่ได้ skip — ต้อง develop |
+| 18 | Track deleted records | `deleted_records_info` | OCA `auditlog` | ✅ | ใช้ OCA ที่มีบนดิสก์ |
+| 19 | Sales Services ฐาน (บริการหลังการขาย) | `dtr_sales_services` | `od19_helpdesk_extension` + `od19_service_card` | ✅ | Replace |
+| 20 | Sales Services Form Documents | `dtr_sales_services_form` | `od19_helpdesk_extension` | 🟡 | Replace |
+| 21 | Sales Services Setting | `dtr_sales_services_setting` | `od19_helpdesk_extension` | 🟡 | Refactor |
+| 22 | Logistics | `dtr_logistics` | `od19_transportation` | 🟡 | Replace |
+| 23 | Logistics Project | `dtr_logistics_project` | `od19_transportation` | 🟡 | Refactor |
+
+---
+
+## 3.4 โดเมนที่ 4 — Stock + HR + Fleet (สต็อก + บุคคล + ยานพาหนะ)
+
+ที่มา: ส่วนที่ 1 §6 (Stock) + §5 (HR/Expense/Fleet) + ส่วนที่ 2 §1 (Base/Core/Stock/Product — เฉพาะส่วนสต็อก)
+
+### 3.4.1 สต็อก/สินค้าคงคลัง (Stock)
+
+| # | จุดต่าง / รายการ | OD15 (ต้นทาง) | OD19 (ที่ครอบคลุม) | สถานะ | ข้อเสนอ / หมายเหตุ |
+|---|------------------|----------------|--------------------|--------|--------------------|
+| 1 | FIFO valuation service | `autoinfo_stock_monthly_report` | — | ❌ | service คำนวณจาก stock.move เรียงตามวันที่ (ตรวจว่า Odoo 19 standard รองรับหรือไม่) |
+| 2 | Monthly stock report cron + email | `autoinfo_stock_monthly_report` | `od19_inventory_reporting` | ❌ | cron สิ้นเดือนส่ง email (`od19_notification_multi_channel`) |
+| 3 | FIFO as-of wizard | `autoinfo_stock_monthly_report` | — | ❌ | wizard ระบุวันที่ → คำนวณมูลค่า ณ วันนั้น |
+| 4 | BF revaluation (ปรับมูลค่าเปิดยกมา) | `autoinfo_stock_monthly_report` | `od19_stock_valuation_adjustment` | 🟡 | อาจครอบคลุมบางส่วน — ต้องตรวจ BF revaluation |
+| 5 | Extended stock reports + department filter | `autoinfo_stock_report` | `od19_inventory_reporting` | 🟡 | เพิ่ม `od19_department_code` + filter แผนก |
+| 6 | `stock.picking.additional.line` model | `autoinfo_stock_picking_additional_print_lines` | — | ❌ | model + One2many บน picking + แสดงใน delivery label |
+| 7 | Delivery reason flags (claim/return/damaged/...) | `autoinfo_stock_picking_sale_person_tier` | `od19_delivery_label` | ✅ | ครบถ้วนแล้ว |
+| 8 | Signature chain auto-resolve (sale user → dept manager) | `autoinfo_stock_picking_sale_person_tier` | — | ❌ | เพิ่ม `od19_sale_user_id` / `od19_dept_manager_id` + onchange |
+| 9 | Contact name/phone defaults from sale | `autoinfo_stock_picking_sale_person_tier` | `od19_delivery_label` | ✅ | ครบถ้วนแล้ว |
+| 10 | Backorder contact inheritance | `autoinfo_stock_picking_sale_person_tier` | `od19_delivery_label` | 🟡 | ตรวจ/เพิ่ม logic ดึงจาก `backorder_id` |
+| 11 | Product Part History | `dtr_product_part_history` | — | ❌ | ต้นทาง installed → ต้อง develop ใหม่ หรือ Retire ถ้าไม่มี use case |
+| 12 | Stock FIFO | `dtr_stock_fifo` | `od19_stock_fifo` | ✅ | Replace |
+| 13 | Stock Backdating | `dtr_stock_backdating` | `od19_inventory_execution_control` | ✅ | ครอบ use case back-dating แล้ว |
+| 14 | Inventory Overview / Department / Project | `dtr_inventory_overview` / `_department` / `_project` | `od19_inventory_execution_control` | 🟡 | Refactor |
+| 15 | Landed Cost | `dtr_landed_cost` | core `stock_landed_costs` | 🟡 | Replace |
+| 16 | Stock Valuation Adjustment | `dtr_stock_valuation_adjustment` | `od19_stock_valuation_adjustment` | ✅ | Replace |
+| 17 | Goods Issue (ใบเบิก/ใบหยิบ) | `dtr_goods_issue` | `od19_goods_issue` (บน OCA `stock_request`) | ✅ | Keep |
+
+### 3.4.2 ทรัพยากรบุคคล/ค่าใช้จ่าย (HR/Expense)
+
+| # | จุดต่าง / รายการ | OD15 (ต้นทาง) | OD19 (ที่ครอบคลุม) | สถานะ | ข้อเสนอ / หมายเหตุ |
+|---|------------------|----------------|--------------------|--------|--------------------|
+| 18 | `dtr_department_short` field บน hr.department | `autoinfo_employees` | hr.department.`code` | ❌ | ใช้ `code` มาตรฐานแทน (หรือเพิ่ม `od19_department_short`) |
+| 19 | WHT in payment register สำหรับ expense | `autoinfo_hr_expense` | `od19_accounting_wht` | ❌ | ขยาย `od19_accounting_wht` ครอบ expense payment |
+| 20 | Expense category model | `autoinfo_hr_expense_cash_tracking` | `od19_hr_expense_thai` | 🟡 | มี `thai_expense_type` (selection); เพิ่ม model `od19.expense.category` ถ้าต้องการ flexibility |
+| 21 | Department head as auto approver | `autoinfo_hr_expense_cash_tracking` | — | ❌ | กำหนด `first_approver_id` = department.manager_id อัตโนมัติ |
+| 22 | Cash tracking state | `autoinfo_hr_expense_cash_tracking` | — | ❌ | `od19_cash_state` (not_received/received/used/returned) + wizard |
+| 23 | Return / reset wizards | `autoinfo_hr_expense_cash_tracking` | — | ❌ | wizard `od19.expense.return.cash` / `od19.expense.reset` |
+| 24 | XLSX expense reports | `autoinfo_hr_expense_cash_tracking` | — | ❌ | สร้าง report XLSX (openpyxl) |
+| 25 | Delegate approvals | `autoinfo_hr_expense_cash_tracking` | — | ❌ | `od19_delegate_approver_id` + action โอนสิทธิ์ |
+
+### 3.4.3 ยานพาหนะ (Fleet)
+
+| # | จุดต่าง / รายการ | OD15 (ต้นทาง) | OD19 (ที่ครอบคลุม) | สถานะ | ข้อเสนอ / หมายเหตุ |
+|---|------------------|----------------|--------------------|--------|--------------------|
+| 26 | Insurance expire date | `autoinfo_fleet` | `od19_fleet_accounting` | ❌ | เพิ่ม `od19_insurance_expire_date` บน fleet.vehicle |
+| 27 | Act (ภาษี) expire date | `autoinfo_fleet` | `od19_fleet_accounting` | ❌ | เพิ่ม `od19_act_expire_date` |
+| 28 | Email notification cron for expiry | `autoinfo_fleet` | — | ❌ | cron แจ้งเตือนประกัน/Act ใกล้หมดอายุ |
+| 29 | Service done notification | `autoinfo_fleet` | `od19_notification_multi_channel` | ❌ | action/override เมื่อ `fleet.vehicle.log.services` เป็น done |
+
+---
+
+## 3.5 ประเด็นข้ามโดเมน (Cross-Domain)
+
+| # | ประเด็น | ขอบเขต | สถานะ | หมายเหตุ |
+|---|---------|--------|--------|----------|
+| 1 | รูปแบบวันที่ dd/mm/yyyy | ทุกโดเมน | ✅ | ปิด 2026-12-15 ผ่าน `od19_ui_defaults` |
+| 2 | Jasper report foundation | Accounting/Sales/Purchase/บัญชี | 🟡 | `od19_reporting_jasper` + ฟอนต์ Sarabun (`od19_thai_font_support`) มีแล้ว; ยังต้องสร้าง template ต่อโดเมน |
+| 3 | `*_tier_validation` (10+ โมดูล) | ทุกโดเมน | ✅ | Retire → OCA `base_tier_validation` + configure rule |
+| 4 | `*_filter` (payment/account/inventory/sales/purchase/crm) | ทุกโดเมน | ✅ | Retire → รวมเข้า Odoo 19 standard search |
+| 5 | `*_access_right_*` | ทุกโดเมน | ✅ | Replace → `od19_security_roles` (RBAC) |
+| 6 | `*_document_sequence_group*` | ทุกโดเมน | ✅ | Replace → `od19_document_sequence` + `od19_*_document_sequence` |
+| 7 | ฟอนต์/Sarabun + แปลงตัวเลขเป็นข้อความ | ทุกโดเมน | ✅ | `od19_thai_font_support` + OCA `l10n_th_amount_to_text` |
+
+---
+
+## 3.6 สรุปเชิงปฏิบัติ (จากส่วนที่ 3)
+
+- **ต้องพัฒนาใหม่ (❌) มากที่สุด 3 อันดับแรก:** Accounting (14 รายการ), Sale+Purchase (19 รายการ), Stock+HR+Fleet (17 รายการ)
+- **กลุ่มงานที่ยังเป็น 🟡 (ต้องเก็บงาน):** Jasper templates ต่อโดเมน, ระบบควบคุมสินค้าคงคลัง (inventory reporting/valuation), Refactor โมดูลมาตรฐาน (sales/purchase/stock/payment)
+- **งานที่ปิดแล้วและยืนยันได้:** sequence แยกแผนก (quotation/PR-PO/job No.), `payment_number`, รูปแบบวันที่, `convert_num_th`, document signing, money-in report, delivery reason flags, และ OCA-based (`auditlog`, `report_xlsx`)
+- **ข้อควรระวัง:** เอกสารนี้มี 2 ชั้นการตรวจสอบ (2026-10-14 vs 2026-10-19) ที่ให้ผลขัดแย้งในหลายรายการ — รายการที่กำกับ *"audit 2026-10-19 ระบุปิดแล้ว"* ควรตรวจ view/wizard/model จริงใน DB `odoo19_pdev` ก่อนปิด gap อย่างเป็นทางการ
+
+> 🔗 รายละเอียดเชิงฟีเจอร์และข้อเสนอโค้ดครบถ้วนอยู่ในส่วนที่ 1 (§1–§7) และส่วนที่ 2 (ตารางรายกลุ่ม + §9 Open Items)

@@ -75,70 +75,70 @@ class IsoRisk(models.Model):
 
     _name = "od19.iso.risk"
     _description = "ISO Risk and Opportunity"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "risk_score desc, id"
 
     name = fields.Char(
-        string="รหัส", required=True, tracking=True,
+        string="Code", required=True, tracking=True,
         default=lambda self: self.env["ir.sequence"].next_by_code("od19.iso.risk") or "/",
     )
-    title = fields.Char(string="หัวข้อ", required=True, tracking=True)
-    risk_type = fields.Selection(RISK_TYPE, string="ประเภท", required=True, tracking=True)
-    category = fields.Selection(RISK_CATEGORY, string="กลุ่ม", required=True, tracking=True)
-    standard_ids = fields.Many2many("od19.iso.standard", string="มาตรฐาน ISO", tracking=True)
-    iso_clause = fields.Char(string="ข้อ ISO", tracking=True)
-    department_id = fields.Many2one("hr.department", string="แผนก", tracking=True)
-    process = fields.Char(string="กระบวนการที่เกี่ยวข้อง", tracking=True)
+    title = fields.Char(string="Subject", required=True, tracking=True)
+    risk_type = fields.Selection(RISK_TYPE, string="Type", required=True, tracking=True)
+    category = fields.Selection(RISK_CATEGORY, string="Group", required=True, tracking=True)
+    standard_ids = fields.Many2many("od19.iso.standard", string="ISO Standard", tracking=True)
+    iso_clause = fields.Char(string="ISO Clause", tracking=True)
+    department_id = fields.Many2one("hr.department", string="Department", tracking=True)
+    process = fields.Char(string="Related Process", tracking=True)
     state = fields.Selection(
-        RISK_STATUS, string="สถานะ", default="draft", required=True, tracking=True, copy=False,
+        RISK_STATUS, string="Status", default="draft", required=True, tracking=True, copy=False,
     )
 
     # Description
-    description = fields.Text(string="รายละเอียด", required=True, tracking=True)
-    cause = fields.Text(string="สาเหตุ", tracking=True)
-    consequence = fields.Text(string="ผลกระทบ", tracking=True)
+    description = fields.Text(string="Details", required=True, tracking=True)
+    cause = fields.Text(string="Cause", tracking=True)
+    consequence = fields.Text(string="Impact", tracking=True)
 
     # Risk analysis (likelihood x severity = score)
-    likelihood = fields.Selection(LIKELIHOOD_LEVEL, string="ความเป็นไปได้", tracking=True)
-    severity = fields.Selection(SEVERITY_LEVEL, string="ความรุนแรง", tracking=True)
+    likelihood = fields.Selection(LIKELIHOOD_LEVEL, string="Feasibility", tracking=True)
+    severity = fields.Selection(SEVERITY_LEVEL, string="Severity", tracking=True)
     risk_score = fields.Integer(
-        string="คะแนนความเสี่ยง", compute="_compute_risk_score", store=True, tracking=True,
+        string="Risk Score", compute="_compute_risk_score", store=True, tracking=True,
     )
     risk_level = fields.Selection(
-        RISK_LEVEL, string="ระดับความเสี่ยง", compute="_compute_risk_level", store=True, tracking=True,
+        RISK_LEVEL, string="Risk Level", compute="_compute_risk_level", store=True, tracking=True,
     )
 
     # Risk evaluation
-    risk_owner_id = fields.Many2one("res.users", string="ผู้รับผิดชอบความเสี่ยง", tracking=True)
+    risk_owner_id = fields.Many2one("res.users", string="Risk Owner", tracking=True)
     risk_appetite = fields.Selection(
         [("accept", "ยอมรับ"), ("treat", "ต้องดำเนินการ")],
-        string="การตัดสินใจ", tracking=True,
+        string="Decision", tracking=True,
     )
 
     # Treatment
-    treatment_type = fields.Selection(TREATMENT_TYPE, string="วิธีการดำเนินการ", tracking=True)
-    treatment_plan = fields.Text(string="แผนการดำเนินการ", tracking=True)
-    treatment_responsible_id = fields.Many2one("res.users", string="ผู้รับผิดชอบดำเนินการ", tracking=True)
-    due_date = fields.Date(string="วันกำหนด", tracking=True)
-    treatment_done_date = fields.Date(string="วันดำเนินการเสร็จ", tracking=True)
+    treatment_type = fields.Selection(TREATMENT_TYPE, string="Procedure", tracking=True)
+    treatment_plan = fields.Text(string="Action Plan", tracking=True)
+    treatment_responsible_id = fields.Many2one("res.users", string="Action Owner", tracking=True)
+    due_date = fields.Date(string="Due Date", tracking=True)
+    treatment_done_date = fields.Date(string="Processing Completion Date", tracking=True)
 
     # Monitoring
-    residual_likelihood = fields.Selection(LIKELIHOOD_LEVEL, string="ความเป็นไปได้หลังดำเนินการ", tracking=True)
-    residual_severity = fields.Selection(SEVERITY_LEVEL, string="ความรุนแรงหลังดำเนินการ", tracking=True)
+    residual_likelihood = fields.Selection(LIKELIHOOD_LEVEL, string="Feasibility After Action", tracking=True)
+    residual_severity = fields.Selection(SEVERITY_LEVEL, string="Severity After Action", tracking=True)
     residual_score = fields.Integer(
-        string="คะแนนหลังดำเนินการ", compute="_compute_residual_score", store=True, tracking=True,
+        string="Score After Action", compute="_compute_residual_score", store=True, tracking=True,
     )
     effectiveness = fields.Selection(
         [("effective", "มีประสิทธิภาพ"), ("partially", "บางส่วน"), ("ineffective", "ไม่มีประสิทธิภาพ")],
-        string="ประสิทธิภาพ", tracking=True,
+        string="Performance", tracking=True,
     )
 
-    review_date = fields.Date(string="วันที่ตรวจทานครั้งถัดไป", tracking=True)
-    close_date = fields.Date(string="วันที่ปิด", tracking=True)
-    note = fields.Text(string="หมายเหตุ")
-    attachment_ids = fields.Many2many("ir.attachment", string="ไฟล์แนบ")
+    review_date = fields.Date(string="Next Review Date", tracking=True)
+    close_date = fields.Date(string="Close Date", tracking=True)
+    note = fields.Text(string="Note")
+    attachment_ids = fields.Many2many("ir.attachment", string="Attachment")
 
-    action_ids = fields.One2many("od19.iso.risk.action", "risk_id", string="รายการดำเนินการ")
+    action_ids = fields.One2many("od19.iso.risk.action", "risk_id", string="Action Items")
 
     @api.depends("likelihood", "severity")
     def _compute_risk_score(self):
@@ -169,22 +169,107 @@ class IsoRisk(models.Model):
             else:
                 rec.residual_score = 0
 
+    def _od19_gate_specs(self):
+        """Required data per workflow stage with Where / How-to-fix.
+
+        Server-side gate spec for the Risk & Opportunity workflow (OD19
+        Validation & Feedback Standard §8, Tier-2). Each entry answers *What
+        is wrong?* (the missing field), *Where?* (the form section) and *What
+        should the user do?* (the fix), so a blocked stage change is
+        actionable instead of a generic error.
+        """
+        return {
+            "analyzed": (
+                ["likelihood", "severity"],
+                {
+                    "likelihood": _("Analysis & Evaluation"),
+                    "severity": _("Analysis & Evaluation"),
+                },
+                {
+                    "likelihood": _("rate how likely the risk is to occur"),
+                    "severity": _("rate the impact severity of the risk"),
+                },
+            ),
+            "evaluated": (
+                ["risk_owner_id", "risk_appetite"],
+                {
+                    "risk_owner_id": _("Evaluation"),
+                    "risk_appetite": _("Evaluation"),
+                },
+                {
+                    "risk_owner_id": _("assign the risk owner"),
+                    "risk_appetite": _("decide whether to accept or treat the risk"),
+                },
+            ),
+            "treated": (
+                ["treatment_type", "treatment_plan", "treatment_responsible_id", "due_date"],
+                {
+                    "treatment_type": _("Treatment"),
+                    "treatment_plan": _("Treatment"),
+                    "treatment_responsible_id": _("Treatment"),
+                    "due_date": _("Treatment"),
+                },
+                {
+                    "treatment_type": _("choose the treatment option"),
+                    "treatment_plan": _("describe the treatment plan"),
+                    "treatment_responsible_id": _("assign who carries out the treatment"),
+                    "due_date": _("set the treatment due date"),
+                },
+            ),
+            "monitored": (
+                ["residual_likelihood", "residual_severity", "effectiveness"],
+                {
+                    "residual_likelihood": _("Monitoring"),
+                    "residual_severity": _("Monitoring"),
+                    "effectiveness": _("Monitoring"),
+                },
+                {
+                    "residual_likelihood": _("rate the residual likelihood"),
+                    "residual_severity": _("rate the residual severity"),
+                    "effectiveness": _("assess the treatment effectiveness"),
+                },
+            ),
+            "closed": (
+                ["effectiveness"],
+                {"effectiveness": _("Monitoring")},
+                {"effectiveness": _("assess the treatment effectiveness before closing")},
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        """Block the stage change while any required field is missing."""
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required, action_label, section_map=section_map, fix_map=fix_map,
+        )
+
     def action_identified(self):
         self.write({"state": "identified"})
 
     def action_analyzed(self):
+        for risk in self:
+            risk._od19_gate("analyzed", _("mark this risk as analyzed"))
         self.write({"state": "analyzed"})
 
     def action_evaluated(self):
+        for risk in self:
+            risk._od19_gate("evaluated", _("mark this risk as evaluated"))
         self.write({"state": "evaluated"})
 
     def action_treated(self):
+        for risk in self:
+            risk._od19_gate("treated", _("start treating this risk"))
         self.write({"state": "treated"})
 
     def action_monitored(self):
+        for risk in self:
+            risk._od19_gate("monitored", _("move this risk to monitoring"))
         self.write({"state": "monitored"})
 
     def action_close(self):
+        for risk in self:
+            risk._od19_gate("closed", _("close this risk"))
         self.write({"state": "closed", "close_date": fields.Date.today()})
 
     def action_cancel(self):
@@ -251,13 +336,13 @@ class IsoRisk(models.Model):
             ]
         )
         for risk in due_risks:
-            summary = _("การจัดการความเสี่ยงใกล้ครบกำหนด: %s") % risk.name
+            summary = _("Risk treatment due soon: %s") % risk.name
             if risk._has_open_activity(summary):
                 continue
             days_left = (risk.due_date - today).days
             note = _(
-                "ความเสี่ยง/โอกาส '%(title)s' (รหัส %(name)s) ต้องดำเนินการ "
-                "ภายใน %(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Risk/opportunity '%(title)s' (code %(name)s) must be treated "
+                "within %(days)s day(s) (due date: %(due)s)"
             ) % {
                 "title": risk.title,
                 "name": risk.name,
@@ -277,13 +362,13 @@ class IsoRisk(models.Model):
             ]
         )
         for risk in overdue_risks:
-            summary = _("การจัดการความเสี่ยงเกินกำหนด: %s") % risk.name
+            summary = _("Risk treatment overdue: %s") % risk.name
             if risk._has_open_activity(summary):
                 continue
             overdue_days = (today - risk.due_date).days
             note = _(
-                "ความเสี่ยง/โอกาส '%(title)s' (รหัส %(name)s) เกินกำหนดมาแล้ว "
-                "%(days)s วัน (วันครบกำหนด: %(due)s)"
+                "Risk/opportunity '%(title)s' (code %(name)s) is overdue by "
+                "%(days)s day(s) (due date: %(due)s)"
             ) % {
                 "title": risk.title,
                 "name": risk.name,
@@ -303,19 +388,19 @@ class IsoRiskAction(models.Model):
     _description = "ISO Risk Action Plan Item"
     _order = "sequence, id"
 
-    sequence = fields.Integer(string="ลำดับ", default=10)
+    sequence = fields.Integer(string="Sequence", default=10)
     risk_id = fields.Many2one(
-        "od19.iso.risk", string="ความเสี่ยง/โอกาส", required=True, ondelete="cascade",
+        "od19.iso.risk", string="Risk & Opportunity", required=True, ondelete="cascade",
     )
-    action = fields.Char(string="การดำเนินการ", required=True)
-    responsible_id = fields.Many2one("res.users", string="ผู้รับผิดชอบ")
-    due_date = fields.Date(string="วันกำหนด")
-    done_date = fields.Date(string="วันเสร็จ")
+    action = fields.Char(string="Action", required=True)
+    responsible_id = fields.Many2one("res.users", string="Responsible")
+    due_date = fields.Date(string="Due Date")
+    done_date = fields.Date(string="Completion Date")
     status = fields.Selection(
         [("pending", "รอ"), ("in_progress", "กำลังทำ"), ("done", "เสร็จ")],
-        string="สถานะ", default="pending",
+        string="Status", default="pending",
     )
-    note = fields.Text(string="หมายเหตุ")
+    note = fields.Text(string="Note")
 
     def action_in_progress(self):
         self.write({"status": "in_progress"})

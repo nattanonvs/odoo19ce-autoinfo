@@ -1,0 +1,347 @@
+module,menu_id,parent_id,name,action,action_type,res_model,view_mode
+od19_accounting_advance,396,954,Advance Payments,"ir.actions.act_window,651",ir.actions.act_window,account.advance,"list,form"
+od19_accounting_bring_forward,1013,150,Bring Forward,"ir.actions.act_window,1481",ir.actions.act_window,od19.bring.forward,"list,form"
+od19_accounting_cheque,408,162,Cheque Books,"ir.actions.act_window,661",ir.actions.act_window,account.cheque.book,"list,form"
+od19_accounting_cheque,407,954,Cheques,"ir.actions.act_window,660",ir.actions.act_window,account.cheque,"list,form"
+od19_accounting_dncn,409,162,DN/CN Reasons,"ir.actions.act_window,663",ir.actions.act_window,account.move.dncn.reason,"list,form"
+od19_accounting_doubtful_debt,912,134,Doubtful Debt,,,,
+od19_accounting_doubtful_debt,915,162,ช่วงอายุหนี้ (Aging Buckets),"ir.actions.act_window,1325",ir.actions.act_window,od19.doubtful.debt.aging.line,"list,form"
+od19_accounting_doubtful_debt,913,912,ตั้งค่าเผื่อหนี้สงสัยจะสูญ,"ir.actions.act_window,1326",ir.actions.act_window,od19.doubtful.debt.provision,"list,form"
+od19_accounting_doubtful_debt,914,912,ตัดหนี้สูญ,"ir.actions.act_window,1327",ir.actions.act_window,od19.doubtful.debt.writeoff,"list,form"
+od19_accounting_features,796,146,Period Clearing,"ir.actions.act_window,1142",ir.actions.act_window,od19.account.period.clear.wizard,form
+od19_accounting_features,832,146,VAT Clearing,"ir.actions.act_window,1215",ir.actions.act_window,od19.account.vat.clear.wizard,form
+od19_accounting_features,833,146,WHT Clearing,"ir.actions.act_window,1216",ir.actions.act_window,od19.account.wht.clear.wizard,form
+od19_accounting_features,834,146,Suspense / Intercompany Clearing,"ir.actions.act_window,1217",ir.actions.act_window,od19.account.suspense.clear.wizard,form
+od19_accounting_money_in_report,326,155,Money In Analysis,,,,
+od19_accounting_money_in_report,327,326,Generate Report,"ir.actions.act_window,571",ir.actions.act_window,od19.money.in.report.wizard,form
+od19_accounting_money_in_report,328,326,Report Runs,"ir.actions.act_window,572",ir.actions.act_window,od19.money.in.report.run,"list,form"
+od19_accounting_money_in_report,329,326,Analysis Lines,"ir.actions.act_window,573",ir.actions.act_window,od19.money.in.report.line,"list,pivot,graph"
+od19_accounting_payment_voucher_reports,933,134,Receipt Vouchers,"ir.actions.act_window,1352",ir.actions.act_window,account.payment,"list,form"
+od19_accounting_payment_voucher_reports,932,140,Payment Vouchers,"ir.actions.act_window,1351",ir.actions.act_window,account.payment,"list,form"
+od19_accounting_petty_cash,401,400,Funds,"ir.actions.act_window,655",ir.actions.act_window,petty.cash.fund,"list,form"
+od19_accounting_petty_cash,402,400,Transactions,"ir.actions.act_window,656",ir.actions.act_window,petty.cash.transaction,"list,form"
+od19_accounting_petty_cash,400,954,Petty Cash,,,,
+od19_accounting_reporting,296,155,Accounting Operational Closure,"ir.actions.act_window,501",ir.actions.act_window,od19.report.accounting.operational.closure,list
+od19_accounting_reporting,737,953,Finance Control Board,"ir.actions.client,1026",ir.actions.client,,
+od19_after_sales_reporting,721,720,Service Tickets,"ir.actions.act_window,1007",ir.actions.act_window,od19.report.after.sales.ticket,"pivot,graph,list"
+od19_after_sales_reporting,722,720,Warranty Claims,"ir.actions.act_window,1008",ir.actions.act_window,od19.report.after.sales.warranty.claim,"pivot,graph,list"
+od19_after_sales_reporting,723,720,Service Cards,"ir.actions.act_window,1009",ir.actions.act_window,od19.report.after.sales.service.card,"pivot,graph,list"
+od19_after_sales_reporting,724,720,Product Returns,"ir.actions.act_window,1010",ir.actions.act_window,od19.report.after.sales.product.return,"pivot,graph,list"
+od19_after_sales_reporting,725,720,Quality Control,"ir.actions.act_window,1011",ir.actions.act_window,od19.report.after.sales.qc.inspection,"pivot,graph,list"
+od19_after_sales_reporting,726,720,Customer Satisfaction,"ir.actions.act_window,1012",ir.actions.act_window,od19.report.after.sales.csat.period,"pivot,graph,list"
+od19_after_sales_reporting,727,720,After-Sales Dashboard,"ir.actions.client,1013",ir.actions.client,,
+od19_after_sales_reporting,720,956,After-Sales Reporting,,,,
+od19_ai_assistant,963,962,ประวัติการสนทนา,"ir.actions.act_window,1403",ir.actions.act_window,od19.ai.chat,"list,form"
+od19_ai_assistant,964,962,แชทผู้ช่วย AI,"ir.actions.client,1406",ir.actions.client,,
+od19_ai_assistant,962,0,ผู้ช่วย AI,,,,
+od19_announcement,607,606,Announcements,"ir.actions.act_window,861",ir.actions.act_window,announcement,"list,form"
+od19_announcement,606,0,Announcements,,,,
+od19_approval_center,865,864,Approval Sources,"ir.actions.act_window,1250",ir.actions.act_window,od19.approval.source,"list,form"
+od19_approval_center,864,958,Approval Center,,,,
+od19_apps_filter,330,958,OD19 Modules,"ir.actions.act_window,574",ir.actions.act_window,ir.module.module,"kanban,list"
+od19_ar_ap_billing_summary,1098,155,AR / AP Billing Summary,,,,
+od19_ar_ap_billing_summary,1103,155,AR / AP Billing Board,"ir.actions.client,1578",ir.actions.client,,
+od19_ar_ap_billing_summary,1099,1098,By Document,"ir.actions.act_window,1574",ir.actions.act_window,od19.ar.ap.billing.summary,"list,pivot,graph"
+od19_ar_ap_billing_summary,1100,1098,By Partner,"ir.actions.act_window,1575",ir.actions.act_window,od19.ar.ap.billing.summary,"pivot,list,graph"
+od19_ar_ap_billing_summary,1101,1098,By Period,"ir.actions.act_window,1576",ir.actions.act_window,od19.ar.ap.billing.summary,"graph,pivot,list"
+od19_ar_ap_billing_summary,1102,1098,Generate Report,"ir.actions.act_window,1577",ir.actions.act_window,od19.ar.ap.billing.summary.wizard,form
+od19_asset_loan,618,528,Asset Loan,,,,
+od19_asset_loan,619,618,Loans,"ir.actions.act_window,882",ir.actions.act_window,asset.loan,"list,form"
+od19_barcode_camera,1020,237,สแกนบาร์โค้ด,"ir.actions.client,1489",ir.actions.client,,
+od19_barcode_camera,1021,237,ประวัติการสแกน,"ir.actions.act_window,1488",ir.actions.act_window,od19.barcode.scan.log,"list,form"
+od19_billing_request,930,929,All Requests,"ir.actions.act_window,1346",ir.actions.act_window,od19.billing.request,"list,kanban,form"
+od19_billing_request,931,929,Billing Queue,"ir.actions.act_window,1347",ir.actions.act_window,od19.billing.request,"list,kanban,form"
+od19_billing_request,929,0,Billing Requests,,,,
+od19_claim_document,996,966,แฟ้มเรื่องเรียกร้อง,"ir.actions.act_window,1448",ir.actions.act_window,od19.claim.request,"list,form"
+od19_claim_document,997,966,ทะเบียนแบบฟอร์ม,"ir.actions.act_window,1447",ir.actions.act_window,od19.claim.form,"list,form"
+od19_dashboard,701,185,Custom Dashboards,,,,
+od19_dashboard,702,701,My Dashboards,"ir.actions.client,975",ir.actions.client,,
+od19_dashboard,703,701,Configuration,,,,
+od19_dashboard,704,703,Dashboards,"ir.actions.act_window,973",ir.actions.act_window,od19.dashboard,"list,form"
+od19_dashboard,705,703,Data Sources,"ir.actions.act_window,974",ir.actions.act_window,od19.dashboard.source,"list,form"
+od19_document_hub,967,966,คลังเอกสารกลาง,"ir.actions.act_window,1411",ir.actions.act_window,ir.attachment,"list,form"
+od19_document_hub,968,966,หมวดหมู่เอกสาร,"ir.actions.act_window,1409",ir.actions.act_window,od19.document.category,"list,form"
+od19_document_hub,969,966,นโยบายการเก็บรักษา,"ir.actions.act_window,1410",ir.actions.act_window,od19.document.retention.policy,"list,form"
+od19_document_hub,966,0,ศูนย์เอกสาร,,,,
+od19_document_intake,1058,966,กล่องรับเข้า,"ir.actions.act_window,1531",ir.actions.act_window,od19.document.inbox,"kanban,list,form"
+od19_document_intake,1059,966,อัปโหลดยกชุด,"ir.actions.act_window,1532",ir.actions.act_window,od19.document.intake.upload.wizard,form
+od19_document_intake,1060,966,ช่องทางรับเอกสาร,"ir.actions.act_window,1529",ir.actions.act_window,od19.document.channel,"list,form"
+od19_document_intake,1061,966,กฎจัดหมวด,"ir.actions.act_window,1530",ir.actions.act_window,od19.document.classify.rule,"list,form"
+od19_document_pull,748,293,GRNI (Received Not Invoiced),"ir.actions.act_window,1043",ir.actions.act_window,purchase.order.line,"list,pivot,form"
+od19_document_scan,1019,482,สแกนเป็นบทความ,"ir.actions.act_window,1487",ir.actions.act_window,od19.scan.article.wizard,form
+od19_document_sign,712,711,Documents,"ir.actions.act_window,989",ir.actions.act_window,od19.document,"list,form"
+od19_document_sign,713,711,Templates,"ir.actions.act_window,988",ir.actions.act_window,od19.document.template,"list,form"
+od19_document_sign,711,0,Signing,,,,
+od19_etax_invoice,744,132,e-Tax Invoice,,,,
+od19_etax_invoice,745,744,e-Tax Documents,"ir.actions.act_window,1040",ir.actions.act_window,od19.etax.document,"list,form"
+od19_etax_invoice,746,744,Signing Certificates,"ir.actions.act_window,1039",ir.actions.act_window,od19.etax.certificate,"list,form"
+od19_etax_invoice,781,744,RD Submissions,"ir.actions.act_window,1126",ir.actions.act_window,od19.etax.submission,"list,form"
+od19_etax_invoice,928,744,Import Purchase e-Tax,"ir.actions.act_window,1345",ir.actions.act_window,od19.etax.import,form
+od19_fleet_accounting,393,337,Fleet Accounting,,,,
+od19_fleet_accounting,394,393,Expense Categories,"ir.actions.act_window,648",ir.actions.act_window,od19.vehicle.expense.category,"list,form"
+od19_goods_issue,734,729,ใบเบิกสินค้า / Goods Issue,"ir.actions.act_window,1022",ir.actions.act_window,stock.request.order,"list,form"
+od19_goods_issue,735,732,ประเภทการเบิก / Issue Types,"ir.actions.act_window,1021",ir.actions.act_window,od19.goods.issue.type,"list,form"
+od19_helpdesk_extension,472,434,Internal Helpdesk,,,,
+od19_helpdesk_extension,473,472,Internal Tickets,"ir.actions.act_window,727",ir.actions.act_window,helpdesk.ticket,"kanban,list,form,pivot"
+od19_helpdesk_extension,474,472,My Internal Tickets,"ir.actions.act_window,728",ir.actions.act_window,helpdesk.ticket,"kanban,list,form"
+od19_helpdesk_extension,476,475,Service Tickets,"ir.actions.act_window,729",ir.actions.act_window,helpdesk.ticket,"kanban,list,form,pivot"
+od19_helpdesk_extension,477,475,My Service Tickets,"ir.actions.act_window,730",ir.actions.act_window,helpdesk.ticket,"kanban,list,form"
+od19_helpdesk_extension,475,956,Sales Services,,,,
+od19_hr_advance,906,370,Employee Advances,"ir.actions.act_window,1305",ir.actions.act_window,od19.hr.advance,"list,form"
+od19_hr_attendance_zkteco,736,665,HR Attendance Board,"ir.actions.client,1025",ir.actions.client,,
+od19_hr_attendance_zkteco,697,672,ZKTeco Devices,,,,
+od19_hr_attendance_zkteco,698,697,Devices,"ir.actions.act_window,968",ir.actions.act_window,hr.attendance.device,"list,form"
+od19_hr_attendance_zkteco,699,697,Punch Logs,"ir.actions.act_window,969",ir.actions.act_window,hr.attendance.device.log,"list,form"
+od19_hr_expense_claim,984,370,ใบเบิกของฉัน,"ir.actions.act_window,1429",ir.actions.act_window,od19.expense.claim,"kanban,list,form"
+od19_hr_expense_claim,985,370,ใบเบิกทั้งหมด,"ir.actions.act_window,1430",ir.actions.act_window,od19.expense.claim,"list,kanban,form"
+od19_hr_expense_claim,1014,370,ใบขอเงินทดรอง,"ir.actions.act_window,1483",ir.actions.act_window,od19.expense.claim,"kanban,list,form"
+od19_hr_expense_claim,1015,370,เงินสดย่อย (ฝ่ายบัญชี),"ir.actions.act_window,1484",ir.actions.act_window,od19.expense.claim,"list,kanban,form"
+od19_hr_expense_claim,1016,370,ศูนย์งานฝ่ายบัญชี (Employee Expenses),"ir.actions.act_window,1485",ir.actions.act_window,od19.expense.claim,"list,kanban,form"
+od19_hr_expense_enhanced,961,370,รถของฉัน,"ir.actions.act_window,1402",ir.actions.act_window,od19.employee.vehicle,"list,form"
+od19_hr_expense_portal,951,370,ยื่นใบเบิกค่าใช้จ่าย,"ir.actions.act_window,1400",ir.actions.act_window,od19.expense.quick.create,form
+od19_hr_expense_portal,952,370,ใบเบิกของฉัน,"ir.actions.act_window,1401",ir.actions.act_window,hr.expense,"kanban,list,form"
+od19_internal_issue,977,434,เรื่องของฉัน,"ir.actions.act_window,1424",ir.actions.act_window,helpdesk.ticket,"list,kanban,form"
+od19_internal_issue,979,434,คำขอแซงคิว,"ir.actions.act_window,1422",ir.actions.act_window,helpdesk.queue.request,"list,form"
+od19_internal_issue,981,434,IT Support,"ir.actions.act_window,1426",ir.actions.act_window,helpdesk.ticket,"list,kanban,form,pivot"
+od19_internal_issue,982,434,ปรับปรุง-ISO,"ir.actions.act_window,1427",ir.actions.act_window,helpdesk.ticket,"list,kanban,form,pivot"
+od19_internal_issue,983,434,Triage,"ir.actions.act_window,1428",ir.actions.act_window,helpdesk.ticket,"list,kanban,form,pivot"
+od19_internal_issue,980,441,กฎการส่งเรื่องอัตโนมัติ,"ir.actions.act_window,1423",ir.actions.act_window,helpdesk.routing.rule,"list,form"
+od19_inventory_audit_count,481,249,Audit Counts,"ir.actions.act_window,737",ir.actions.act_window,od19.stock.count.session,"list,form"
+od19_inventory_execution_control,480,249,Valuation by Lot,"ir.actions.act_window,736",ir.actions.act_window,od19.stock.valuation.by.lot,list
+od19_inventory_reporting,303,250,Movement Backlog,"ir.actions.act_window,514",ir.actions.act_window,od19.report.inventory.movement.backlog,list
+od19_inventory_reporting,304,250,Inventory Accuracy,"ir.actions.act_window,515",ir.actions.act_window,od19.report.inventory.accuracy,list
+od19_inventory_reporting,739,959,Logistics Board,"ir.actions.client,1028",ir.actions.client,,
+od19_iso_annual_plan,1008,608,แผนงาน ISO ประจำปี,,,,
+od19_iso_annual_plan,1011,612,ประเภทกิจกรรมแผนงาน ISO,"ir.actions.act_window,1475",ir.actions.act_window,od19.iso.plan.activity.type,"list,form"
+od19_iso_annual_plan,1009,1008,แผนงานประจำปี,"ir.actions.act_window,1476",ir.actions.act_window,od19.iso.annual.plan,"list,kanban,form"
+od19_iso_annual_plan,1010,1008,ตารางแผนงานทั้งปี,"ir.actions.act_window,1477",ir.actions.act_window,od19.iso.annual.plan.line,"list,form"
+od19_iso_calibration,620,611,การสอบเทียบเครื่องมือ,,,,
+od19_iso_calibration,621,620,เครื่องมือวัดและสอบเทียบ,"ir.actions.act_window,886",ir.actions.act_window,od19.iso.calibration.equipment,"list,form"
+od19_iso_calibration,622,620,บันทึกการสอบเทียบ,"ir.actions.act_window,887",ir.actions.act_window,od19.iso.calibration.record,"list,form"
+od19_iso_customer_satisfaction,623,611,ความพึงพอใจลูกค้า,,,,
+od19_iso_customer_satisfaction,624,623,แบบสอบถามความพึงพอใจ,"ir.actions.act_window,888",ir.actions.act_window,od19.iso.customer.satisfaction,"list,form"
+od19_iso_customer_satisfaction,625,623,รายงานรายงวด,"ir.actions.act_window,889",ir.actions.act_window,od19.iso.csat.period.report,"list,form"
+od19_iso_dar,973,609,ใบคำขอ DAR,"ir.actions.act_window,1416",ir.actions.act_window,od19.iso.dar,"list,kanban,form"
+od19_iso_dar,974,609,ทะเบียนสำเนา,"ir.actions.act_window,1417",ir.actions.act_window,od19.iso.dar.copy.record,"list,form"
+od19_iso_dar,975,609,รายงานสรุป DAR,"ir.actions.act_window,1418",ir.actions.act_window,od19.iso.dar,"pivot,graph,list"
+od19_iso_document_control,609,608,ควบคุมเอกสาร,,,,
+od19_iso_document_control,611,608,การจัดการ ISO,,,,
+od19_iso_document_control,612,608,ตั้งค่า,,,,
+od19_iso_document_control,610,609,เอกสารควบคุม,"ir.actions.act_window,862",ir.actions.act_window,od19.iso.document,"list,form"
+od19_iso_document_control,613,612,มาตรฐาน ISO,"ir.actions.act_window,864",ir.actions.act_window,od19.iso.standard,"list,form"
+od19_iso_document_control,614,612,ประเภทเอกสาร,"ir.actions.act_window,863",ir.actions.act_window,od19.iso.document.category,"list,form"
+od19_iso_document_control,608,0,ISO Management,,,,
+od19_iso_internal_audit,626,608,การตรวจสอบภายใน,,,,
+od19_iso_internal_audit,627,626,แผนการตรวจสอบประจำปี,"ir.actions.act_window,890",ir.actions.act_window,od19.iso.audit.program,"list,form"
+od19_iso_internal_audit,628,626,การตรวจสอบ,"ir.actions.act_window,891",ir.actions.act_window,od19.iso.audit,"list,form"
+od19_iso_internal_audit,629,626,ผลการตรวจสอบ,"ir.actions.act_window,892",ir.actions.act_window,od19.iso.audit.finding,"list,form"
+od19_iso_management_review,658,611,การทบทวนระบบจัดการ,,,,
+od19_iso_management_review,659,658,รายการการทบทวน,"ir.actions.act_window,917",ir.actions.act_window,od19.iso.management.review,"list,form"
+od19_iso_nonconformity,651,611,Nonconformity & CAPA,,,,
+od19_iso_nonconformity,652,651,รายการไม่สอดคล้อง,"ir.actions.act_window,912",ir.actions.act_window,od19.iso.nonconformity,"list,form"
+od19_iso_print_control,986,609,ทะเบียนแจกจ่าย,"ir.actions.act_window,1435",ir.actions.act_window,od19.iso.distribution.list,"list,form"
+od19_iso_print_control,987,609,ใบขอพิมพ์,"ir.actions.act_window,1436",ir.actions.act_window,od19.iso.print.request,"list,kanban,form"
+od19_iso_print_control,988,609,ทะเบียนสำเนาควบคุม,"ir.actions.act_window,1437",ir.actions.act_window,od19.iso.print.copy,"list,kanban,form"
+od19_iso_print_control,989,609,รายงานการพิมพ์,,,,
+od19_iso_print_control,993,612,ตั้งค่า ISO Print,,,,
+od19_iso_print_control,990,989,ทะเบียนพิมพ์,"ir.actions.act_window,1442",ir.actions.act_window,od19.iso.print.copy,"list,form"
+od19_iso_print_control,991,989,ทะเบียนแจกจ่าย,"ir.actions.act_window,1443",ir.actions.act_window,od19.iso.distribution.list,"list,form"
+od19_iso_print_control,992,989,สำเนาค้างคืน,"ir.actions.act_window,1444",ir.actions.act_window,od19.iso.print.copy,"list,form"
+od19_iso_print_control,994,993,Sequences (ISO Print),"ir.actions.act_window,1445",ir.actions.act_window,ir.sequence,"list,form"
+od19_iso_reporting,998,608,รายงาน ISO,,,,
+od19_iso_reporting,1007,608,แดชบอร์ด ISO,"ir.actions.client,1458",ir.actions.client,,
+od19_iso_reporting,999,998,งานค้างรออนุมัติ,"ir.actions.act_window,1450",ir.actions.act_window,od19.iso.dar,"list,kanban,form"
+od19_iso_reporting,1000,998,คำขอที่ใช้งานอยู่,"ir.actions.act_window,1451",ir.actions.act_window,od19.iso.dar,"list,kanban,form"
+od19_iso_reporting,1001,998,เอกสารขึ้นทะเบียน,"ir.actions.act_window,1452",ir.actions.act_window,od19.iso.document,"list,form"
+od19_iso_reporting,1002,998,เอกสาร ISO ทั้งหมด,"ir.actions.act_window,1453",ir.actions.act_window,od19.iso.document,"list,form"
+od19_iso_reporting,1003,998,ทะเบียนเอกสารควบคุม,"ir.actions.act_window,1454",ir.actions.act_window,od19.iso.document,list
+od19_iso_reporting,1004,998,รายงานประวัติการแก้ไข,"ir.actions.act_window,1455",ir.actions.act_window,od19.iso.document.revision,list
+od19_iso_reporting,1005,998,รายงานทะเบียนแจกจ่าย,"ir.actions.act_window,1456",ir.actions.act_window,od19.iso.distribution.line,list
+od19_iso_reporting,1006,998,ทะเบียนการพิมพ์,"ir.actions.act_window,1457",ir.actions.act_window,od19.iso.print.copy,"list,kanban,form"
+od19_iso_risk,630,611,ความเสี่ยงและโอกาส,,,,
+od19_iso_risk,631,630,รายการความเสี่ยง/โอกาส,"ir.actions.act_window,893",ir.actions.act_window,od19.iso.risk,"list,form"
+od19_iso_supplier_quality,632,611,คุณภาพผู้จำหน่าย,,,,
+od19_iso_supplier_quality,633,632,การประเมินผู้จำหน่าย,"ir.actions.act_window,894",ir.actions.act_window,od19.iso.supplier.evaluation,"list,form"
+od19_iso_supplier_quality,634,632,รายชื่อผู้จำหน่ายที่อนุมัติ (ASL),"ir.actions.act_window,895",ir.actions.act_window,res.partner,"list,form"
+od19_iso_training,635,611,การฝึกอบรมและความสามารถ,,,,
+od19_iso_training,636,635,หลักสูตรการฝึกอบรม,"ir.actions.act_window,896",ir.actions.act_window,od19.iso.training.course,"list,form"
+od19_iso_training,637,635,ความสามารถ/ทักษะ,"ir.actions.act_window,897",ir.actions.act_window,od19.iso.competence,"list,form"
+od19_iso_training,638,635,ตารางความสามารถพนักงาน,"ir.actions.act_window,898",ir.actions.act_window,od19.iso.employee.competence,"list,form"
+od19_knowledge_enhanced,640,960,Articles,"ir.actions.act_window,899",ir.actions.act_window,document.page,"list,form"
+od19_meeting_room_booking,717,487,Meeting Rooms,,,,
+od19_meeting_room_booking,718,717,Bookings,"ir.actions.act_window,1001",ir.actions.act_window,od19.meeting.room.booking,"calendar,list,form"
+od19_meeting_room_booking,719,717,Room Catalog,"ir.actions.act_window,1000",ir.actions.act_window,od19.meeting.room,"list,form"
+od19_misc_features,656,206,Repeat Customer Enhanced,"ir.actions.act_window,915",ir.actions.act_window,od19.repeat.customer.enhanced,list
+od19_misc_features,654,653,Runtime Guard,"ir.actions.act_window,913",ir.actions.act_window,od19.runtime.guard,"list,form"
+od19_misc_features,655,654,Run Runtime Check,"ir.actions.act_window,914",ir.actions.act_window,od19.runtime.guard.wizard,form
+od19_misc_features,653,958,Misc Features,,,,
+od19_notification_multi_channel,432,431,Channels,"ir.actions.act_window,685",ir.actions.act_window,notification.channel,"list,form"
+od19_notification_multi_channel,433,431,My Preferences,"ir.actions.act_window,686",ir.actions.act_window,notification.preference,"list,form"
+od19_notification_multi_channel,479,431,Queue,"ir.actions.act_window,735",ir.actions.act_window,od19.notification.queue,"list,form"
+od19_notification_multi_channel,431,958,Notifications,,,,
+od19_offline_draft,965,8,Offline Drafts,"ir.actions.act_window,1408",ir.actions.act_window,od19.draft,"list,form"
+od19_product_return,478,194,Product Returns,"ir.actions.act_window,733",ir.actions.act_window,od19.product.return,"list,form"
+od19_project_enhanced,660,306,Project Types,"ir.actions.act_window,919",ir.actions.act_window,od19.project.type,"list,form"
+od19_project_enhanced,661,957,Risk Report,"ir.actions.act_window,920",ir.actions.act_window,od19.project.risk.report,"list,graph,pivot"
+od19_project_enhanced,714,957,Projects without Job Number,"ir.actions.act_window,995",ir.actions.act_window,project.project,"list,form"
+od19_project_enhanced,715,957,Projects without Analytic Account,"ir.actions.act_window,996",ir.actions.act_window,project.project,"list,form"
+od19_project_enhanced,716,957,P&L Report,"ir.actions.act_window,997",ir.actions.act_window,od19.project.pnl.report,form
+od19_project_timesheet_billing,947,199,Invoice Timesheets,"ir.actions.act_window,1396",ir.actions.act_window,od19.timesheet.invoice.wizard,form
+od19_purchase_jasper,797,293,Purchases Report (J-Report OD15),,,,
+od19_purchase_jasper,798,797,(J-Report OD15) Purchase Order By Period,"ir.actions.act_window,1145",ir.actions.act_window,purchase.order.period.report,form
+od19_purchase_jasper,799,797,(J-Report OD15) Purchase Order Outstanding By Period,"ir.actions.act_window,1146",ir.actions.act_window,purchase.order.outstanding.report,form
+od19_purchase_jasper,800,797,(J-Report OD15) Received Order By Period,"ir.actions.act_window,1147",ir.actions.act_window,received.purchase.order.period.report,form
+od19_purchase_terms,657,281,Purchase Term Templates,"ir.actions.act_window,916",ir.actions.act_window,od19.purchase.term.template,"list,form"
+od19_quality_control,390,249,QC Inspections,"ir.actions.act_window,645",ir.actions.act_window,od19.qc.inspection,"list,form"
+od19_recognition,970,352,Recognition,,,,
+od19_recognition,971,970,Kudos,"ir.actions.act_window,1412",ir.actions.act_window,od19.recognition,"list,form"
+od19_recognition,972,970,Badges,"ir.actions.act_window,1413",ir.actions.act_window,od19.recognition.badge,"list,form"
+od19_reporting_jasper,742,155,(J-Report OD15) AR/AP Aging,"ir.actions.act_window,1032",ir.actions.act_window,ar.ap.aging.report,form
+od19_reporting_jasper,743,155,(J-Report OD15) General Ledger,"ir.actions.act_window,1034",ir.actions.act_window,general.ledger.report,form
+od19_reporting_jasper,747,155,(J-Report OD15) Trial Balance,"ir.actions.act_window,1042",ir.actions.act_window,trial.balance.report,form
+od19_reporting_jasper,749,155,(J-Report OD15) Profit and Loss,"ir.actions.act_window,1044",ir.actions.act_window,profit.loss.report,form
+od19_reporting_jasper,750,155,(J-Report OD15) Balance Sheet,"ir.actions.act_window,1045",ir.actions.act_window,balance.sheet.report,form
+od19_reporting_jasper,835,155,(J-Report OD15) งบการเงิน (ระดับ 3),"ir.actions.act_window,1218",ir.actions.act_window,pl.bs.report,form
+od19_reporting_jasper,836,155,(J-Report OD15) งบการเงิน (ระดับ 4),"ir.actions.act_window,1219",ir.actions.act_window,pl.bs.report,form
+od19_reporting_jasper,837,155,(J-Report OD15) AR/AP Card,"ir.actions.act_window,1220",ir.actions.act_window,ar.ap.card.report,form
+od19_reporting_jasper,838,155,(J-Report OD15) Payment Inbound,"ir.actions.act_window,1221",ir.actions.act_window,payment.inbound.report,form
+od19_reporting_jasper,839,155,(J-Report OD15) Payment Outbound,"ir.actions.act_window,1222",ir.actions.act_window,payment.outbound.report,form
+od19_reporting_jasper,840,155,(J-Report OD15) Credit/Debit Note Report,"ir.actions.act_window,1223",ir.actions.act_window,credit.debit.note.report,form
+od19_reporting_jasper,841,155,(J-Report OD15) Invoice Condition,"ir.actions.act_window,1224",ir.actions.act_window,invoice.condition.report,form
+od19_reporting_jasper,842,155,(J-Report OD15) Invoice Actual Due Date,"ir.actions.act_window,1225",ir.actions.act_window,invoice.actual.due.date.report,form
+od19_reporting_jasper,843,155,(J-Report OD15) Billing Condition,"ir.actions.act_window,1226",ir.actions.act_window,billing.condition.report,form
+od19_reporting_jasper,844,155,(J-Report OD15) Prepayment Condition,"ir.actions.act_window,1227",ir.actions.act_window,prepayment.condition.report,form
+od19_reporting_jasper,845,155,(J-Report OD15) Payment Down Payment,"ir.actions.act_window,1228",ir.actions.act_window,payment.down.payment.report,form
+od19_reporting_jasper,846,155,(J-Report OD15) Receipt Report,"ir.actions.act_window,1231",ir.actions.act_window,receipt.report,form
+od19_reporting_jasper,847,155,(J-Report OD15) ทะเบียนทรัพย์สิน (ฟอร์ม),"ir.actions.act_window,1232",ir.actions.act_window,asset.card.form,form
+od19_reporting_jasper,848,155,(J-Report OD15) ทะเบียนทรัพย์สิน,"ir.actions.act_window,1233",ir.actions.act_window,asset.card.report,form
+od19_reporting_jasper,849,155,(J-Report OD15) ทะเบียนทรัพย์สิน (บาร์โค้ด),"ir.actions.act_window,1234",ir.actions.act_window,asset.card.barcode.report,form
+od19_reporting_jasper,850,155,(J-Report OD15) ทะเบียนทรัพย์สิน (QR),"ir.actions.act_window,1235",ir.actions.act_window,asset.card.qrcode.report,form
+od19_reporting_jasper,851,155,(J-Report OD15) ค่าเสื่อมราคา,"ir.actions.act_window,1236",ir.actions.act_window,asset.depreciation.report,form
+od19_reporting_jasper,852,155,(J-Report OD15) ค่าเสื่อมราคา (รายบรรทัด),"ir.actions.act_window,1237",ir.actions.act_window,asset.depreciation.line.report,form
+od19_reporting_jasper,853,155,(J-Report OD15) มูลค่าตามบัญชี,"ir.actions.act_window,1238",ir.actions.act_window,book.value.report,form
+od19_reporting_jasper,854,155,(J-Report OD15) Cheque Balance Report,"ir.actions.act_window,1239",ir.actions.act_window,cheque.balance.report,form
+od19_reporting_jasper,855,155,(J-Report OD15) Petty Cash Request Report,"ir.actions.act_window,1240",ir.actions.act_window,petty.cash.request.report,form
+od19_reporting_jasper,856,155,(J-Report OD15) Petty Cash Payment Report,"ir.actions.act_window,1241",ir.actions.act_window,petty.cash.payment.report,form
+od19_reporting_jasper,857,155,(J-Report OD15) Sales Tax Report,"ir.actions.act_window,1242",ir.actions.act_window,sales.tax.report,form
+od19_reporting_jasper,858,155,(J-Report OD15) Purchase Tax Report,"ir.actions.act_window,1243",ir.actions.act_window,purchase.tax.report,form
+od19_reporting_jasper,859,155,(J-Report OD15) Tax Invoice Report,"ir.actions.act_window,1244",ir.actions.act_window,tax.invoice.report,form
+od19_reporting_jasper,860,155,(J-Report OD15) Advance Request Form,"ir.actions.act_window,1246",ir.actions.act_window,dtr.adv.request.form,form
+od19_reporting_jasper,861,155,(J-Report OD15) Advance Clear Form,"ir.actions.act_window,1247",ir.actions.act_window,dtr.adv.clear.form,form
+od19_reporting_jasper,862,155,(J-Report OD15) Advance Request Condition,"ir.actions.act_window,1248",ir.actions.act_window,dtr.adv.request.condition.report,form
+od19_reporting_jasper,863,155,(J-Report OD15) Advance Request At Date,"ir.actions.act_window,1249",ir.actions.act_window,dtr.adv.request.at.date.report,form
+od19_reporting_jasper,1012,155,(J-Report OD15) งบการเงิน (หัวข้อบัญชี),"ir.actions.act_window,1479",ir.actions.act_window,pl.bs.report,form
+od19_reporting_jasper,404,162,Reports,,,,
+od19_reporting_jasper,405,404,Report Templates,"ir.actions.act_window,658",ir.actions.act_window,jasper.report.template,"list,form"
+od19_reporting_jasper,406,404,Report Actions,"ir.actions.act_window,659",ir.actions.act_window,jasper.report.action,"list,form"
+od19_reporting_jasper,740,404,Jasper Database Connection,"ir.actions.act_window,1029",ir.actions.act_window,od19.jasper.db,"list,form"
+od19_sale_terms,662,211,Sale Term Templates,"ir.actions.act_window,921",ir.actions.act_window,od19.sale.term.template,"list,form"
+od19_sales_contract_core,236,955,Sales Contracts,"ir.actions.act_window,369",ir.actions.act_window,od19.sales.contract,"list,form"
+od19_sales_contract_core,907,955,Revenue Recognition Schedule,"ir.actions.act_window,1306",ir.actions.act_window,od19.contract.revenue.line,list
+od19_sales_customer_risk_gate,298,206,Credit Gate,,,,
+od19_sales_customer_risk_gate,299,298,Blocked Documents,"ir.actions.act_window,510",ir.actions.act_window,od19.credit.gate.event,tree
+od19_sales_customer_risk_gate,300,298,Credit Pending,"ir.actions.act_window,511",ir.actions.act_window,res.partner,"list,form"
+od19_sales_project_context,235,193,Sale Projects,"ir.actions.act_window,368",ir.actions.act_window,project.project,"list,kanban,form"
+od19_sales_reporting,301,206,Project Revenue,"ir.actions.act_window,512",ir.actions.act_window,od19.sales.project.revenue.report,list
+od19_sales_reporting,302,206,Repeat Business,"ir.actions.act_window,513",ir.actions.act_window,od19.sales.repeat.business.report,list
+od19_sales_retention,911,910,Retention Outstanding (ค้างคืน),"ir.actions.act_window,1321",ir.actions.act_window,od19.sales.retention,"pivot,list,form"
+od19_sales_retention,910,955,Retentions (เงินประกันผลงาน),"ir.actions.act_window,1320",ir.actions.act_window,od19.sales.retention,"list,form"
+od19_sales_stamp_report,1046,206,Stamp Date Analysis,"ir.actions.act_window,1514",ir.actions.act_window,od19.sales.stamp.report,"list,pivot,graph"
+od19_sales_stamp_report,1047,206,Stamp Date Report (PDF / Excel),"ir.actions.act_window,1515",ir.actions.act_window,od19.sales.stamp.report.wizard,form
+od19_sc_core,1033,1032,Designed Templates,"ir.actions.act_window,1501",ir.actions.act_window,od19.sc.template,"list,form"
+od19_sc_core,1034,1032,Formulas,"ir.actions.act_window,1502",ir.actions.act_window,od19.sc.formula,"list,form"
+od19_sc_core,1035,1032,Integrations,"ir.actions.act_window,1503",ir.actions.act_window,od19.sc.integration.endpoint,"list,form"
+od19_sc_core,1036,1032,Revisions,"ir.actions.act_window,1504",ir.actions.act_window,od19.sc.revision,"list,form"
+od19_sc_core,1032,0,Service Center,,,,
+od19_sc_designer,1037,1032,Designer,"ir.actions.client,1505",ir.actions.client,,
+od19_sc_portal,1048,1032,Portal Pages,"ir.actions.act_window,1517",ir.actions.act_window,od19.sc.portal.page,"list,form"
+od19_sc_portal,1049,1032,KPI Cards,"ir.actions.act_window,1518",ir.actions.act_window,od19.sc.portal.kpi,"list,form"
+od19_service_card,391,249,Service Cards,"ir.actions.act_window,646",ir.actions.act_window,od19.service.card,"list,form"
+od19_service_contract,926,134,Service Contracts,"ir.actions.act_window,1340",ir.actions.act_window,contract.contract,"list,form"
+od19_service_warranty,427,417,Warranty Claims,"ir.actions.act_window,681",ir.actions.act_window,od19.warranty.claim,"list,form"
+od19_stock_fifo,641,237,FIFO Valuation / มูลค่า FIFO,,,,
+od19_stock_fifo,642,641,FIFO Valuation Records / บันทึกมูลค่า FIFO,"ir.actions.act_window,901",ir.actions.act_window,od19.stock.fifo,"list,form"
+od19_stock_fifo,643,641,FIFO As-Of / ประเมิน FIFO ณ วันที่,"ir.actions.act_window,902",ir.actions.act_window,od19.stock.fifo.asof,form
+od19_stock_fifo,644,641,BF Revaluation / ปรับมูลค่ายกมา,"ir.actions.act_window,903",ir.actions.act_window,od19.stock.bf.revaluation,form
+od19_stock_jasper,812,250,Stock Reports (J-Report OD15),,,,
+od19_stock_jasper,813,812,(J-Report OD15) Product Barcode,"ir.actions.act_window,1169",ir.actions.act_window,product.barcode.report,form
+od19_stock_jasper,814,812,(J-Report OD15) Product QR Code,"ir.actions.act_window,1170",ir.actions.act_window,product.qrcode.report,form
+od19_stock_jasper,815,812,(J-Report OD15) LOT or S/N Barcode,"ir.actions.act_window,1171",ir.actions.act_window,product.lot.barcode.report,form
+od19_stock_jasper,816,812,(J-Report OD15) LOT or S/N QR Code,"ir.actions.act_window,1172",ir.actions.act_window,product.lot.qrcode.report,form
+od19_stock_jasper,817,812,(J-Report OD15) Location Barcode,"ir.actions.act_window,1173",ir.actions.act_window,location.barcode.report,form
+od19_stock_jasper,818,812,(J-Report OD15) Location QR Code,"ir.actions.act_window,1174",ir.actions.act_window,location.qrcode.report,form
+od19_stock_jasper,819,812,(J-Report OD15) Stock Card,"ir.actions.act_window,1175",ir.actions.act_window,stock.card.report,form
+od19_stock_jasper,820,812,(J-Report OD15) Product Moves,"ir.actions.act_window,1176",ir.actions.act_window,inventory.move.report,form
+od19_stock_jasper,821,812,(J-Report OD15) Inventory Valuation,"ir.actions.act_window,1177",ir.actions.act_window,inventory.valuation.report,form
+od19_stock_jasper,822,812,(J-Report OD15) Product Move (Special),"ir.actions.act_window,1178",ir.actions.act_window,inventory.move.special.report,form
+od19_stock_jasper,823,812,(J-Report OD15) Product Valuation (Special),"ir.actions.act_window,1179",ir.actions.act_window,inventory.valuation.special.report,form
+od19_stock_jasper,824,812,(J-Report OD15) Product Move (Aging),"ir.actions.act_window,1180",ir.actions.act_window,inventory.move.aging.report,form
+od19_stock_jasper,825,812,(J-Report OD15) Product Valuation (Aging),"ir.actions.act_window,1181",ir.actions.act_window,inventory.valuation.aging.report,form
+od19_stock_jasper,826,812,(J-Report OD15) Dead Stock,"ir.actions.act_window,1182",ir.actions.act_window,dead.stock.report,form
+od19_stock_jasper,827,812,(J-Report OD15) Stock Card (Purchase),"ir.actions.act_window,1193",ir.actions.act_window,stock.card.po.report,form
+od19_stock_jasper,828,812,(J-Report OD15) Stock Card (Sale),"ir.actions.act_window,1194",ir.actions.act_window,stock.card.so.report,form
+od19_stock_jasper,829,812,(J-Report OD15) Stock Card (Purchase Return),"ir.actions.act_window,1195",ir.actions.act_window,stock.card.po.return.report,form
+od19_stock_jasper,830,812,(J-Report OD15) Stock Card (Sale Return),"ir.actions.act_window,1196",ir.actions.act_window,stock.card.so.return.report,form
+od19_stock_jasper,831,812,(J-Report OD15) Stock Card (Stock Moving),"ir.actions.act_window,1197",ir.actions.act_window,stock.card.stock.moving.report,form
+od19_stock_valuation_adjustment,392,249,Valuation Adjustments,"ir.actions.act_window,647",ir.actions.act_window,od19.stock.valuation.adjustment,"list,form"
+od19_system_monitor,1063,1062,Dashboard,"ir.actions.act_window,1546",ir.actions.act_window,od19.health.check,"kanban,list,graph"
+od19_system_monitor,1064,1062,Incidents,"ir.actions.act_window,1542",ir.actions.act_window,od19.health.incident,"list,form,graph"
+od19_system_monitor,1065,1062,Checks,"ir.actions.act_window,1537",ir.actions.act_window,od19.health.check,"kanban,list,form,graph"
+od19_system_monitor,1066,1062,Results,"ir.actions.act_window,1538",ir.actions.act_window,od19.health.result,"list,form,graph,pivot"
+od19_system_monitor,1067,1062,Watchdogs,"ir.actions.act_window,1543",ir.actions.act_window,od19.health.watchdog,"kanban,list,form"
+od19_system_monitor,1068,1062,AI Triage,"ir.actions.act_window,1545",ir.actions.act_window,od19.health.ai.triage,"list,form"
+od19_system_monitor,1069,1062,Capacity Forecast,"ir.actions.act_window,1547",ir.actions.act_window,od19.health.capacity.wizard,form
+od19_system_monitor,1070,1062,Configuration,,,,
+od19_system_monitor,1071,1070,Alert Rules,"ir.actions.act_window,1540",ir.actions.act_window,od19.health.rule,"list,form"
+od19_system_monitor,1072,1070,Maintenance Windows,"ir.actions.act_window,1544",ir.actions.act_window,od19.health.maintenance,"list,calendar,form"
+od19_system_monitor,1073,1070,Settings,"ir.actions.act_window,1548",ir.actions.act_window,res.config.settings,form
+od19_system_monitor,1062,0,System Health,,,,
+od19_ta_asset,1025,1024,Plants & Tanks,"ir.actions.act_window,1496",ir.actions.act_window,od19.ta.plant,"list,form"
+od19_ta_asset,1027,1024,ATG Equipment,"ir.actions.act_window,1494",ir.actions.act_window,maintenance.equipment,"kanban,list,form"
+od19_ta_asset,1028,1024,TA Companies,"ir.actions.act_window,1498",ir.actions.act_window,res.partner,"list,kanban,form"
+od19_ta_asset,1026,1025,Tanks,"ir.actions.act_window,1497",ir.actions.act_window,od19.ta.tank,"list,form"
+od19_ta_asset,1024,0,TA Asset Register,,,,
+od19_ta_service,1029,1024,Service,,,,
+od19_ta_service,1030,1029,Service Tickets,"ir.actions.act_window,1499",ir.actions.act_window,helpdesk.ticket,"kanban,list,form,pivot"
+od19_ta_service,1031,1029,My Service Tickets,"ir.actions.act_window,1500",ir.actions.act_window,helpdesk.ticket,"kanban,list,form"
+od19_thai_tax_reports,410,155,Thai Tax Reports,,,,
+od19_thai_tax_reports,411,410,VAT Sales Register (สมุดรายการภาษีขาย),"ir.actions.act_window,664",ir.actions.act_window,thai.tax.report.wizard,form
+od19_thai_tax_reports,412,410,VAT Purchase Register (สมุดรายการภาษีซื้อ),"ir.actions.act_window,664",ir.actions.act_window,thai.tax.report.wizard,form
+od19_thai_tax_reports,413,410,WHT Register (สมุดภาษีหัก ณ ที่จ่าย),"ir.actions.act_window,664",ir.actions.act_window,thai.tax.report.wizard,form
+od19_thai_tax_reports,780,410,PP36 Register (รายงานภาษีนำส่ง ภ.พ.36),"ir.actions.act_window,664",ir.actions.act_window,thai.tax.report.wizard,form
+od19_thai_tax_reports,782,410,PND54 Register (แบบแสดงรายการ ภ.ง.ด.54),"ir.actions.act_window,664",ir.actions.act_window,thai.tax.report.wizard,form
+od19_thai_tax_reports,783,410,e-Withholding Tax (นำส่ง ภ.ง.ด. อิเล็กทรอนิกส์),"ir.actions.act_window,1128",ir.actions.act_window,od19.ewht.submission,"list,form"
+od19_thai_tax_reports,784,410,PND50 Register (แบบแสดงรายการ ภ.ง.ด.50),"ir.actions.act_window,664",ir.actions.act_window,thai.tax.report.wizard,form
+od19_thai_tax_reports,785,410,PND51 Register (แบบแสดงรายการ ภ.ง.ด.51),"ir.actions.act_window,664",ir.actions.act_window,thai.tax.report.wizard,form
+od19_thai_tax_reports,786,410,Deferred Tax (TAS 12 — ภาษีเงินได้รอตัดบัญชี),"ir.actions.act_window,1131",ir.actions.act_window,od19.deferred.tax.worksheet,"list,form"
+od19_thai_tax_reports,787,410,NPAE Financial Statement (งบการเงินตามแบบ NPAE),"ir.actions.act_window,664",ir.actions.act_window,thai.tax.report.wizard,form
+od19_thai_tax_reports,788,410,SBC3 DBD Filing (งบการเงินนำส่ง DBD ส.บช.3),"ir.actions.act_window,664",ir.actions.act_window,thai.tax.report.wizard,form
+od19_thai_tax_reports,789,410,PP40 SBT Register (รายงานภาษีธุรกิจเฉพาะ ภ.ธ.40),"ir.actions.act_window,664",ir.actions.act_window,thai.tax.report.wizard,form
+od19_thai_tax_reports,790,410,Stamp Duty (อากรแสตมป์),,,,
+od19_thai_tax_reports,794,410,PND3 Register (แบบแสดงรายการ ภ.ง.ด.3),"ir.actions.act_window,664",ir.actions.act_window,thai.tax.report.wizard,form
+od19_thai_tax_reports,795,410,PND53 Register (แบบแสดงรายการ ภ.ง.ด.53),"ir.actions.act_window,664",ir.actions.act_window,thai.tax.report.wizard,form
+od19_thai_tax_reports,927,410,PP30 Register (แบบแสดงรายการภาษีมูลค่าเพิ่ม ภ.พ.30),"ir.actions.act_window,664",ir.actions.act_window,thai.tax.report.wizard,form
+od19_thai_tax_reports,791,790,Stamp Duty Register (ทะเบียนอากรแสตมป์),"ir.actions.act_window,1137",ir.actions.act_window,od19.stamp.duty,"list,form"
+od19_thai_tax_reports,792,790,Stamp Duty Rates (บัญชีอัตราอากรแสตมป์),"ir.actions.act_window,1136",ir.actions.act_window,od19.stamp.duty.rate,"list,form"
+od19_thai_tax_reports,793,790,Stamp Duty Report (รายงานทะเบียนอากรแสตมป์),"ir.actions.act_window,664",ir.actions.act_window,thai.tax.report.wizard,form
+od19_transportation,414,249,Transportation,,,,
+od19_transportation,415,414,Transport Orders,"ir.actions.act_window,668",ir.actions.act_window,od19.transport.order,"list,form"
+od19_transportation,416,414,Transport Routes,"ir.actions.act_window,669",ir.actions.act_window,od19.transport.route,"list,form"
+od19_ui_defaults,958,1,OD19 Tools,,,,
+od19_ui_defaults,953,132,Dashboards,,,,
+od19_ui_defaults,954,132,Treasury,,,,
+od19_ui_defaults,955,193,Contracts,,,,
+od19_ui_defaults,956,193,After-Sales,,,,
+od19_ui_defaults,959,237,Dashboards,,,,
+od19_ui_defaults,957,306,Project Reports,,,,
+od19_ui_defaults,960,482,Content,,,,
+od19_user_guide_manual,976,663,คู่มือการใช้งาน (ฉบับเต็ม),"ir.actions.act_url,1420",ir.actions.act_url,,
+od19_user_guide_tours,664,663,Interactive Tours,"ir.actions.act_window,86",ir.actions.act_window,web_tour.tour,"list,form"
+od19_user_guide_tours,663,0,User Guide,,,,
+od19_website,706,555,Recruitment,,,,
+od19_website,1109,555,Customer Portal,,,,
+od19_website,707,706,Job Openings,"ir.actions.act_window,983",ir.actions.act_window,od19.job.opening,"list,form"
+od19_website,708,706,Applications,"ir.actions.act_window,982",ir.actions.act_window,od19.job.application,"list,form"
+od19_website,709,706,Configuration,,,,
+od19_website,710,709,Published Jobs,"ir.actions.act_window,984",ir.actions.act_window,od19.job.opening,"list,form"
+od19_website,1110,1109,Customer Notices,"ir.actions.act_window,1582",ir.actions.act_window,od19.customer.notice,"list,form"

@@ -1,5 +1,6 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 from . import test_thai_tax_reports
+from . import test_thai_tax_reports_actionable_feedback
 from . import test_vat_non_deductible
 from . import test_vat_reverse_charge
 from . import test_vat_tax_invoice_86_4

@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Breadcrumb entry for the /my/assets pages -->
+    <template id="portal_my_assets_breadcrumb" name="Portal: My Assets breadcrumb" inherit_id="portal.portal_breadcrumbs" priority="43">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li name="od19_ta_asset_breadcrumb" t-if="page_name == 'ta_asset'" t-attf-class="breadcrumb-item #{'active ' if not plant else ''}">
+                <a t-if="plant" href="/my/assets">สินทรัพย์ ATG</a>
+                <t t-else="">สินทรัพย์ ATG</t>
+            </li>
+            <li t-if="plant" class="breadcrumb-item active">
+                <t t-out="plant.name"/>
+            </li>
+        </xpath>
+    </template>
+
+    <!-- Portal home shortcut for the customer's ATG assets -->
+    <template id="portal_my_home_od19_ta" name="Portal: TA Assets entry" inherit_id="portal.portal_my_home" priority="32">
+        <xpath expr="//div[@id='portal_common_category']" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="config_card" t-value="True"/>
+                <t t-set="title">สินทรัพย์ ATG</t>
+                <t t-set="text">ดูไซต์ ถัง และอุปกรณ์ ATG ของบริษัทท่าน</t>
+                <t t-set="url" t-value="'/my/assets'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- List of the customer's plants (read-only) -->
+    <template id="portal_my_assets" name="My Assets">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">สินทรัพย์ ATG ของฉัน</t>
+            </t>
+
+            <div class="mb-3">
+                <a class="btn btn-outline-secondary" href="/my/assets/coverage">
+                    <i class="fa fa-bar-chart me-1"/> รายงาน ATG Coverage
+                </a>
+                <a class="btn btn-outline-secondary" href="/my/assets/export?what=equipment">
+                    <i class="fa fa-download me-1"/> Export ทะเบียนอุปกรณ์ (CSV)
+                </a>
+                <a class="btn btn-outline-secondary" href="/my/assets/export?what=history">
+                    <i class="fa fa-download me-1"/> Export ประวัติงาน (CSV)
+                </a>
+            </div>
+
+            <t t-if="not plants">
+                <p class="alert alert-warning">ยังไม่มีไซต์ที่ผูกกับบริษัทของท่าน</p>
+            </t>
+            <t t-if="plants" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th name="ta_plant_code">รหัสไซต์</th>
+                        <th name="ta_plant_name">ชื่อไซต์</th>
+                        <th name="ta_plant_province">จังหวัด</th>
+                        <th name="ta_plant_tanks" class="text-end">ถัง</th>
+                        <th name="ta_plant_equipment" class="text-end">อุปกรณ์</th>
+                        <th name="ta_plant_coverage" class="text-end">Coverage</th>
+                        <th name="ta_plant_actions" class="text-end">&#160;</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="plants" t-as="plant">
+                        <tr>
+                            <td><t t-out="plant.code"/></td>
+                            <td>
+                                <a t-attf-href="/my/assets/#{plant.id}"><t t-out="plant.name"/></a>
+                            </td>
+                            <td><t t-out="plant.province or ''"/></td>
+                            <td class="text-end"><t t-out="plant.tank_count"/></td>
+                            <td class="text-end"><t t-out="plant.equipment_count"/></td>
+                            <td class="text-end">
+                                <span t-attf-class="badge rounded-pill #{'text-bg-success' if plant.od19_ta_coverage_pct >= 90 else ('text-bg-warning' if plant.od19_ta_coverage_pct >= 50 else 'text-bg-danger')}">
+                                    <t t-out="plant.od19_ta_coverage_pct"/>%
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <a t-attf-href="/my/assets/#{plant.id}/request" class="btn btn-sm btn-primary">
+                                    <i class="fa fa-plus"/> ขอ service
+                                </a>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <!-- ATG coverage report -->
+    <template id="portal_my_assets_coverage" name="ATG Coverage">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">รายงาน ATG Coverage</t>
+            </t>
+
+            <div class="row gy-3 mb-3">
+                <div class="col-sm-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="text-muted small">ถังทั้งหมด</div>
+                            <div class="h4 mb-0"><t t-out="total_tanks"/></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="text-muted small">ถังที่มี ATG</div>
+                            <div class="h4 mb-0"><t t-out="total_atg"/></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="text-muted small">Coverage รวม</div>
+                            <div class="h4 mb-0"><t t-out="total_coverage_pct"/>%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <a class="btn btn-outline-secondary" href="/my/assets">
+                    <i class="fa fa-arrow-left me-1"/> กลับไปรายการไซต์
+                </a>
+            </div>
+
+            <t t-if="not plants">
+                <p class="alert alert-warning">ยังไม่มีไซต์ที่ผูกกับบริษัทของท่าน</p>
+            </t>
+            <t t-if="plants" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th name="cov_code">รหัสไซต์</th>
+                        <th name="cov_name">ชื่อไซต์</th>
+                        <th name="cov_tanks" class="text-end">ถัง</th>
+                        <th name="cov_atg" class="text-end">ถังมี ATG</th>
+                        <th name="cov_pct">Coverage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="plants" t-as="plant">
+                        <tr>
+                            <td><t t-out="plant.code"/></td>
+                            <td><a t-attf-href="/my/assets/#{plant.id}"><t t-out="plant.name"/></a></td>
+                            <td class="text-end"><t t-out="plant.tank_count"/></td>
+                            <td class="text-end"><t t-out="plant.atg_tank_count"/></td>
+                            <td style="min-width: 10rem;">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="progress flex-grow-1" style="height: 1rem;">
+                                        <div class="progress-bar" t-attf-style="width: #{plant.od19_ta_coverage_pct}%"/>
+                                    </div>
+                                    <span class="text-nowrap"><t t-out="plant.od19_ta_coverage_pct"/>%</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <!-- Plant detail: tanks, equipment, service history -->
+    <template id="portal_my_asset_detail" name="My Asset Detail">
+        <t t-call="portal.portal_layout">
+            <t t-set="area_labels" t-value="{'movement': 'Movement', 'offsite': 'Offsite', 'lorry': 'LORRY', 'c_cot': 'C-COT', 'utility': 'UTILITY', 'other': 'Other'}"/>
+            <t t-set="job_labels" t-value="{'pm': 'Preventive (PM)', 'cm': 'Corrective (CM)', 'installation': 'Installation', 'calibration': 'Calibration', 'inspection': 'Inspection', 'event': 'Event / Other'}"/>
+            <t t-set="state_labels" t-value="{'in_service': 'In Service', 'spare': 'Spare', 'repair': 'Under Repair', 'scrapped': 'Scrapped'}"/>
+
+            <h3 class="mb-1"><t t-out="plant.name"/></h3>
+            <p class="text-muted">
+                <t t-out="plant.code"/>
+                <t t-if="plant.province"> · <t t-out="plant.province"/></t>
+            </p>
+
+            <div class="mb-3">
+                <a class="btn btn-primary" t-attf-href="/my/assets/#{plant.id}/request">
+                    <i class="fa fa-plus me-1"/> ขอ service
+                </a>
+                <a class="btn btn-outline-secondary" href="/my/assets">
+                    <i class="fa fa-arrow-left me-1"/> กลับไปรายการไซต์
+                </a>
+            </div>
+
+            <div class="row gy-3 mb-4">
+                <div class="col-sm-3">
+                    <div class="card"><div class="card-body">
+                        <div class="text-muted small">ถัง</div>
+                        <div class="h4 mb-0"><t t-out="plant.tank_count"/></div>
+                    </div></div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="card"><div class="card-body">
+                        <div class="text-muted small">อุปกรณ์</div>
+                        <div class="h4 mb-0"><t t-out="plant.equipment_count"/></div>
+                    </div></div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="card"><div class="card-body">
+                        <div class="text-muted small">ATG Coverage</div>
+                        <div class="h4 mb-0"><t t-out="plant.od19_ta_coverage_pct"/>%</div>
+                    </div></div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="card"><div class="card-body">
+                        <div class="text-muted small">งานบริการล่าสุด</div>
+                        <div class="h4 mb-0"><t t-out="len(tickets)"/></div>
+                    </div></div>
+                </div>
+            </div>
+
+            <h5 class="mb-2">ถัง (Tanks)</h5>
+            <t t-if="not tanks">
+                <p class="text-muted">ยังไม่มีถัง</p>
+            </t>
+            <table t-if="tanks" class="table table-sm align-middle">
+                <thead>
+                    <tr class="active">
+                        <th>Tag</th>
+                        <th>Area</th>
+                        <th>Type</th>
+                        <th>Product</th>
+                        <th class="text-end">อุปกรณ์</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="tanks" t-as="tank">
+                        <tr>
+                            <td><t t-out="tank.tag"/></td>
+                            <td><t t-out="area_labels.get(tank.area, '')"/></td>
+                            <td><t t-out="tank.tank_type or ''"/></td>
+                            <td><t t-out="tank.product or ''"/></td>
+                            <td class="text-end"><t t-out="tank.equipment_count"/></td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+
+            <h5 class="mb-2 mt-4">อุปกรณ์ (Equipment)</h5>
+            <t t-if="not equipment">
+                <p class="text-muted">ยังไม่มีอุปกรณ์</p>
+            </t>
+            <table t-if="equipment" class="table table-sm align-middle">
+                <thead>
+                    <tr class="active">
+                        <th>ชื่อ</th>
+                        <th>ถัง</th>
+                        <th>Model</th>
+                        <th>สถานะ</th>
+                        <th>ติดตั้งเมื่อ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="equipment" t-as="item">
+                        <tr>
+                            <td><t t-out="item.name"/></td>
+                            <td><t t-out="item.od19_ta_tank_id.tag or ''"/></td>
+                            <td><t t-out="item.od19_ta_model_code or ''"/></td>
+                            <td><t t-out="state_labels.get(item.od19_ta_state, '')"/></td>
+                            <td><span t-field="item.od19_ta_install_date"/></td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+
+            <h5 class="mb-2 mt-4">ประวัติงานบริการ (Service History)</h5>
+            <t t-if="not tickets">
+                <p class="text-muted">ยังไม่มีประวัติงาน</p>
+            </t>
+            <table t-if="tickets" class="table table-sm align-middle">
+                <thead>
+                    <tr class="active">
+                        <th>เลขที่</th>
+                        <th>เรื่อง</th>
+                        <th>ประเภทงาน</th>
+                        <th>วันที่ทำงาน</th>
+                        <th>สถานะ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="tickets" t-as="ticket">
+                        <tr>
+                            <td><t t-out="ticket.number"/></td>
+                            <td>
+                                <a t-attf-href="/my/ticket/#{ticket.id}"><t t-out="ticket.name"/></a>
+                            </td>
+                            <td><t t-out="job_labels.get(ticket.od19_ta_job_type, '')"/></td>
+                            <td><span t-field="ticket.od19_ta_work_date"/></td>
+                            <td><t t-out="ticket.stage_id.name or ''"/></td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </t>
+    </template>
+
+    <!-- Service request form -->
+    <template id="portal_my_asset_request" name="New Service Request">
+        <t t-call="portal.portal_layout">
+            <h3 class="mb-3">ขอ service — <t t-out="plant.name"/></h3>
+
+            <t t-if="error">
+                <div class="alert alert-danger" t-out="error"/>
+            </t>
+
+            <form method="post" t-attf-action="/my/assets/#{plant.id}/request" class="col-lg-8">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                <div class="mb-3">
+                    <label class="form-label" for="name">หัวข้อ</label>
+                    <input type="text" name="name" id="name" class="form-control" required="required"
+                           t-att-value="form.get('name') or ''"/>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="od19_ta_job_type">ประเภทงาน</label>
+                    <select name="od19_ta_job_type" id="od19_ta_job_type" class="form-select">
+                        <option value="">-- ไม่ระบุ --</option>
+                        <t t-foreach="job_types" t-as="jt">
+                            <option t-att-value="jt[0]" t-att-selected="form.get('od19_ta_job_type') == jt[0]">
+                                <t t-out="jt[1]"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="od19_ta_tank_id">ถัง (ถ้ามี)</label>
+                    <select name="od19_ta_tank_id" id="od19_ta_tank_id" class="form-select">
+                        <option value="">-- ไม่ระบุ --</option>
+                        <t t-foreach="tanks" t-as="tank">
+                            <option t-att-value="tank.id" t-att-selected="str(form.get('od19_ta_tank_id')) == str(tank.id)">
+                                <t t-out="tank.tag"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="od19_ta_equipment_id">อุปกรณ์ (ถ้ามี)</label>
+                    <select name="od19_ta_equipment_id" id="od19_ta_equipment_id" class="form-select">
+                        <option value="">-- ไม่ระบุ --</option>
+                        <t t-foreach="equipment" t-as="item">
+                            <option t-att-value="item.id" t-att-selected="str(form.get('od19_ta_equipment_id')) == str(item.id)">
+                                <t t-out="item.name"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="description">รายละเอียด</label>
+                    <textarea name="description" id="description" class="form-control" rows="4"><t t-out="form.get('description') or ''"/></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">ส่งคำขอ service</button>
+                <a t-attf-href="/my/assets/#{plant.id}" class="btn btn-secondary">ยกเลิก</a>
+            </form>
+        </t>
+    </template>
+
+</odoo>

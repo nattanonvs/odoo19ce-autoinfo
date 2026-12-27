@@ -22,7 +22,13 @@ registry.category("web_tour.tours").add("od19_sales_contract_billing_tour", {
         ),
         // --- Sales Contract ---
         {
-            trigger: navSection('Sales Contracts'),
+            trigger: navSection('Contracts'),
+            content: markup(_t("Open the <b>Contracts</b> menu.")),
+            tooltipPosition: "bottom",
+            run: "click",
+        },
+        {
+            trigger: navItem('Sales Contracts'),
             content: markup(_t("Open the <b>Sales Contracts</b> menu to create a master contract.")),
             tooltipPosition: "bottom",
             run: "click",

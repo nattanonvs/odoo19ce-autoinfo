@@ -1,11 +1,11 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 
 class Od19DoubtfulDebtWriteoff(models.Model):
     _name = "od19.doubtful.debt.writeoff"
     _description = "Bad Debt Write-off"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "date desc, id desc"
 
     name = fields.Char(default="New", copy=False, required=True)
@@ -34,10 +34,10 @@ class Od19DoubtfulDebtWriteoff(models.Model):
     partner_id = fields.Many2one("res.partner", required=True, tracking=True)
     reason = fields.Text(
         required=True,
-        help="เหตุผลการตัดหนี้สูญ (เช่น ลูกหนี้เลิกกิจการ, ค้นหาตัวไม่พบ)",
+        help="Bad Debt Write-off Reason (e.g. debtor out of business, cannot locate)",
     )
     reference = fields.Char(
-        help="เอกสารอ้างอิง/หลักฐานประกอบ (เช่น ฎ.186 (2534), ม.65 ทวิ (9))",
+        help="Reference document/supporting evidence (e.g. Supreme Court Decision 186 (2534), Section 65 bis (9))",
     )
     state = fields.Selection(
         [
@@ -104,10 +104,45 @@ class Od19DoubtfulDebtWriteoff(models.Model):
                 lambda line: line.move_line_id.partner_id != writeoff.partner_id
             )
             if wrong:
-                raise ValidationError(
-                    "รายการตัดหนี้สูญต้องเป็นลูกหนี้ของ %s เท่านั้น"
-                    % writeoff.partner_id.display_name
-                )
+                raise ValidationError(_(
+                    "Cannot save this write-off because some Written-off "
+                    "Receivables belong to a partner other than "
+                    "'%(partner)s'. Go to Written-off Receivables \u203a "
+                    "Receivable Line, then remove the lines that belong to "
+                    "another partner and try again.",
+                    partner=writeoff.partner_id.display_name,
+                ))
+
+    # ------------------------------------------------------------------
+    # Validation gate (P5)
+    # ------------------------------------------------------------------
+    def _od19_state_label(self):
+        """Human label of the current state, for actionable error messages."""
+        self.ensure_one()
+        return dict(self._fields["state"].selection).get(self.state, self.state)
+
+    def _od19_gate_specs(self):
+        """Required data enforced before a write-off can be posted."""
+        section = _("Written-off Receivables")
+        fields_required = ["line_ids"]
+        section_map = {field_name: section for field_name in fields_required}
+        fix_map = {
+            "line_ids": _(
+                "open the Bad Debt Write-off wizard for the debtor to load and "
+                "select the receivables to write off"
+            )
+        }
+        return {"post": (fields_required, section_map, fix_map)}
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
 
     # ------------------------------------------------------------------
     # Actions
@@ -115,9 +150,21 @@ class Od19DoubtfulDebtWriteoff(models.Model):
     def action_approve(self):
         self.ensure_one()
         if self.state != "draft":
-            raise UserError("อนุมัติได้เฉพาะเอกสารสถานะร่างเท่านั้น")
+            raise UserError(
+                _(
+                    "Cannot approve this write-off because it is in the "
+                    "'%(state)s' state. Only draft write-offs can be approved.",
+                    state=self._od19_state_label(),
+                )
+            )
         if not self.env.user.has_group("account.group_account_manager"):
-            raise UserError("เฉพาะผู้จัดการบัญชี (Account Manager) เท่านั้นที่อนุมัติได้")
+            raise UserError(
+                _(
+                    "Cannot approve this write-off because you do not have the "
+                    "'Accounting Manager' role. Ask an Accounting Manager to "
+                    "approve it, then try again."
+                )
+            )
         self.write(
             {
                 "state": "approved",
@@ -130,14 +177,33 @@ class Od19DoubtfulDebtWriteoff(models.Model):
     def action_post(self):
         for writeoff in self:
             if writeoff.state != "approved":
-                raise UserError("ต้องได้รับการอนุมัติก่อนจึงจะตัดหนี้สูญได้")
-            if not writeoff.line_ids:
-                raise UserError("ไม่มีรายการลูกหนี้ที่จะตัดหนี้สูญ")
+                raise UserError(
+                    _(
+                        "Cannot post this write-off because it is in the "
+                        "'%(state)s' state. Only approved write-offs can be "
+                        "posted, so click Approve first and try again.",
+                        state=writeoff._od19_state_label(),
+                    )
+                )
+            writeoff._od19_gate("post", _("post this write-off"))
             if writeoff.evidence_count <= 0:
-                raise UserError("ต้องแนบหลักฐานประกอบการตัดหนี้สูญก่อนลงบัญชี")
+                raise UserError(
+                    _(
+                        "Cannot post this write-off because no supporting "
+                        "evidence is attached. Attach at least one document "
+                        "(e.g. the court decision or debtor notice) to the "
+                        "write-off, then try again."
+                    )
+                )
             total = writeoff.total_amount
             if writeoff.currency_id.is_zero(total):
-                raise UserError("ยอดตัดหนี้สูญเป็นศูนย์ ไม่สามารถลงบัญชีได้")
+                raise UserError(
+                    _(
+                        "Cannot post this write-off because the total amount is "
+                        "zero. Check the selected receivable lines, then try "
+                        "again."
+                    )
+                )
             move = writeoff._od19_create_move(total)
             ar_lines = writeoff.line_ids.move_line_id
             writeoff._od19_reconcile(move, ar_lines)
@@ -193,14 +259,28 @@ class Od19DoubtfulDebtWriteoff(models.Model):
     def action_cancel(self):
         for writeoff in self:
             if writeoff.state not in ("draft", "approved"):
-                raise UserError("ยกเลิกได้เฉพาะเอกสารที่ยังไม่ลงบัญชีเท่านั้น")
+                raise UserError(
+                    _(
+                        "Cannot cancel this write-off because it is in the "
+                        "'%(state)s' state. Only draft or approved write-offs "
+                        "that are not yet posted can be cancelled.",
+                        state=writeoff._od19_state_label(),
+                    )
+                )
             writeoff.state = "cancelled"
         return True
 
     def action_draft(self):
         for writeoff in self:
             if writeoff.state != "cancelled":
-                raise UserError("ตั้งกลับเป็นร่างได้เฉพาะเอกสารที่ยกเลิกแล้วเท่านั้น")
+                raise UserError(
+                    _(
+                        "Cannot reset this write-off to draft because it is in "
+                        "the '%(state)s' state. Only cancelled write-offs can be "
+                        "reset to draft.",
+                        state=writeoff._od19_state_label(),
+                    )
+                )
             writeoff.write(
                 {
                     "state": "draft",

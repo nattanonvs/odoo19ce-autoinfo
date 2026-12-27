@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoInfo · Git Branch Relationship Map · 2026-12-27</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d2129; --line:#2a2f3a;
+    --txt:#e8eaf0; --muted:#9aa3b2; --faint:#6b7280;
+    --accent:#B02A2A; --accent2:#7A1B1B;
+    --merged:#2fa86a; --pending:#e0952f; --backup:#5b6373; --trunk:#6ea8fe;
+    --font: "Tahoma", "Sarabun", "Noto Sans Thai", sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--font);font-size:14px;line-height:1.5}
+  header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#1a1e26,#14171d);
+         border-bottom:1px solid var(--line);padding:14px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(145deg,var(--accent),var(--accent2));
+        display:grid;place-items:center;font-weight:700;color:#fff;font-size:16px;box-shadow:0 2px 10px rgba(176,42,42,.35)}
+  h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.2px}
+  .sub{color:var(--muted);font-size:12px}
+  .spacer{flex:1}
+  .chip{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--muted)}
+  .chip b{color:var(--txt)}
+  main{padding:20px 22px 60px;max-width:1680px;margin:0 auto}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi .v{font-size:26px;font-weight:700;line-height:1.1}
+  .kpi .l{color:var(--muted);font-size:12px;margin-top:4px}
+  .kpi.warn{border-color:#5a3a12;background:linear-gradient(180deg,#241a0c,#1b150b)}
+  .kpi.warn .v{color:var(--pending)}
+  .kpi.ok .v{color:var(--merged)}
+
+  .bar{display:flex;height:12px;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin:2px 0 22px}
+  .bar i{display:block;height:100%}
+
+  .legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:14px;color:var(--muted);font-size:12.5px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .dot.m{background:var(--merged)} .dot.p{background:var(--pending)} .dot.b{background:var(--backup)} .dot.t{background:var(--trunk)}
+
+  .mapwrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 4px;overflow:auto;max-height:78vh}
+  svg{display:block}
+
+  .band{fill:#1b1f27}
+  .band.alt{fill:#191d24}
+  .band-lbl{fill:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.4px}
+  .band-cnt{fill:var(--faint);font-size:10.5px}
+  .spine{stroke:var(--trunk);stroke-width:3}
+  .trunk-lbl{fill:var(--trunk);font-size:12px;font-weight:700}
+  .rib{stroke-width:1.4;fill:none;opacity:.85}
+  .rib.m{stroke:var(--merged)} .rib.p{stroke:var(--pending)} .rib.b{stroke:var(--backup)}
+  .node circle{stroke:#0f1115;stroke-width:1}
+  .node.m circle{fill:var(--merged)} .node.p circle{fill:var(--pending)} .node.b circle{fill:var(--backup)}
+  .node text{fill:var(--txt);font-size:12px}
+  .node text.mod{fill:var(--muted);font-size:10.5px}
+  .wt{fill:var(--faint);font-size:10px}
+  .hub circle{fill:#0f1115;stroke:var(--trunk);stroke-width:2}
+
+  table{width:100%;border-collapse:collapse;margin-top:22px;font-size:12.5px}
+  caption{text-align:left;color:var(--muted);padding:6px 0 12px;font-size:13px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;position:sticky;top:66px;background:var(--panel2)}
+  td.st{white-space:nowrap}
+  .tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:11px;font-weight:600}
+  .tag.m{background:rgba(47,168,106,.16);color:var(--merged)}
+  .tag.p{background:rgba(224,149,47,.16);color:var(--pending)}
+  .tag.b{background:rgba(91,99,115,.22);color:#aeb6c4}
+  code{background:#22262f;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:11.5px;color:#cfd6e2}
+  .foot{color:var(--faint);font-size:11.5px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">A</div>
+  <div>
+    <h1>AutoInfo · Git Branch Relationship Map</h1>
+    <div class="sub">odoo19ce-autoinfo · branch → worktree → 19.0 trunk · สร้าง 2026-12-27</div>
+  </div>
+  <div class="spacer"></div>
+  <span class="chip">HEAD: <b>feature/od19_service_center_phase1-4</b></span>
+  <span class="chip">trunk: <b>a590cae19db</b> (PR #144)</span>
+  <span class="chip">tags: <b>v19.0.0 → v19.0.8</b></span>
+</header>
+<main>
+  <div class="kpis" id="kpis"></div>
+  <div class="bar" id="bar"></div>
+
+  <div class="legend">
+    <span><i class="dot t"></i> trunk 19.0</span>
+    <span><i class="dot m"></i> merged เข้า 19.0</span>
+    <span><i class="dot p"></i> pending (ยังไม่ merge)</span>
+    <span><i class="dot b"></i> backup / archive</span>
+    <span style="color:var(--faint)">· เส้น = ความสัมพันธ์ branch → trunk · ป้ายเทา = worktree path</span>
+  </div>
+
+  <div class="mapwrap"><svg id="map"></svg></div>
+
+  <table id="tbl">
+    <caption>ตารางความสัมพันธ์แบบละเอียด (เรียงตามโดเมน) — ahead/behind เทียบ <code>origin/19.0</code></caption>
+    <thead>
+      <tr><th>โดเมน</th><th>Branch</th><th>โมดูล</th><th>สถานะ</th><th>ahead/behind</th><th>Worktree</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="foot">
+    หมายเหตุ: “pending” = ยังไม่รวมเข้า origin/19.0 (ahead &gt; 0) · “backup” = กิ่งสำรองสำหรับกู้คืน ไม่ควร merge
+    · <code>C:/odoo-dev/od19_release</code> ทำหน้าที่เป็น deploy mirror (กิ่ง <code>feature/od19_reporting_jasper-report-fixes</code>)
+  </div>
+</main>
+
+<script>
+/* ---------- DATA ---------- */
+// status: m = merged, p = pending, b = backup
+const ITEMS = [
+  // ===== Infrastructure / DevOps =====
+  {d:"Infra / DevOps", b:"feature/od19_service_center_phase1-4", mod:"migration / service-center", s:"p", ab:"+8 / -99", wt:"C:/odoo-dev/odoo19", head:true},
+  {d:"Infra / DevOps", b:"fix/od19_stepsync-release-guard", mod:"scripts / step-sync", s:"m", ab:"+1 / 0", wt:"od19_stepsync_guard"},
+  {d:"Infra / DevOps", b:"feature/od19_migration-history-replication", mod:"migration / BF parity", s:"m", ab:"+469 / 0", wt:""},
+  {d:"Infra / DevOps", b:"feature/od19_system_monitor", mod:"od19_system_monitor", s:"p", ab:"+756 / -1", wt:"od19-monitor"},
+  {d:"Infra / DevOps", b:"feature/od19_validation", mod:"od19_validation", s:"m", ab:"+318 / 0", wt:""},
+  {d:"Infra / DevOps", b:"feature/od19_validation_p6p7", mod:"od19_validation", s:"m", ab:"+28 / 0", wt:"od19_validation"},
+  {d:"Infra / DevOps", b:"feature/od19_langstd-i18n", mod:"language std", s:"m", ab:"+243 / 0", wt:"od19_langstd"},
+  {d:"Infra / DevOps", b:"feature/od19_p6_i18n", mod:"i18n guard", s:"m", ab:"+9 / 0", wt:"od19_p6_i18n"},
+  {d:"Infra / DevOps", b:"feature/run-tests-data-dir", mod:"run-tests.ps1", s:"m", ab:"+779 / 0", wt:""},
+  {d:"Infra / DevOps", b:"feature/od19-agents-r6", mod:"docs/agents", s:"m", ab:"+627 / 0", wt:""},
+  {d:"Infra / DevOps", b:"feature/od19_pdev_batch-20261125", mod:"batch pdev", s:"m", ab:"+428 / 0", wt:""},
+  {d:"Infra / DevOps", b:"feature/od19_pdev_batch-20261126", mod:"batch pdev", s:"m", ab:"+424 / 0", wt:""},
+  {d:"Infra / DevOps", b:"feature/od19_pdev_batch-20261127", mod:"batch pdev", s:"m", ab:"+422 / 0", wt:""},
+  {d:"Infra / DevOps", b:"chore/oca-server-env-submodule", mod:"third_party/oca", s:"m", ab:"+552 / 0", wt:""},
+  {d:"Infra / DevOps", b:"feature/od19_v1908-pin", mod:"release pin", s:"m", ab:"+640 / 0", wt:"od19_v1908"},
+
+  // ===== Accounting & Finance =====
+  {d:"Accounting / Finance", b:"feature/od19_ar_ap_billing_summary", mod:"od19_ar_ap_billing_summary", s:"m", ab:"+464 / 0", wt:"od19_arbil"},
+  {d:"Accounting / Finance", b:"feature/od19_payment_pull-add-bill-picker", mod:"od19_payment_pull", s:"m", ab:"+4 / 0", wt:"od19_paypull"},
+  {d:"Accounting / Finance", b:"feature/od19_accounting_payment_term", mod:"od19_accounting_payment_term", s:"m", ab:"+86 / 0", wt:"od19_payterm"},
+  {d:"Accounting / Finance", b:"feature/od19_accounting_date_formula", mod:"od19_due_formula", s:"p", ab:"+76 / -4", wt:"od19_dateformula"},
+  {d:"Accounting / Finance", b:"feature/od19_accounting_features-payment-receipt", mod:"payment receipt", s:"m", ab:"+539 / 0", wt:"od19_payrcpt"},
+  {d:"Accounting / Finance", b:"feature/od19_accounting_cheque-clear-help", mod:"od19_accounting_cheque", s:"m", ab:"+284 / 0", wt:"od19_chq_help"},
+  {d:"Accounting / Finance", b:"feature/od19_accounting_cheque-payment", mod:"od19_accounting_cheque", s:"m", ab:"+615 / 0", wt:""},
+  {d:"Accounting / Finance", b:"feature/od19_accounting_dncn-credit-note-fix", mod:"DN/CN credit note", s:"m", ab:"+556 / 0", wt:"od19_dncn_cn"},
+  {d:"Accounting / Finance", b:"feature/od19_asset_disposal", mod:"asset disposal", s:"m", ab:"+717 / 0", wt:"od19_asset_disposal"},
+  {d:"Accounting / Finance", b:"feature/od19_source_discount_allocation", mod:"source discount", s:"m", ab:"+283 / 0", wt:"od19_src_disc"},
+  {d:"Accounting / Finance", b:"feature/od19_mis_balance_sheet", mod:"od19_mis_balance_sheet", s:"m", ab:"+639 / 0", wt:""},
+  {d:"Accounting / Finance", b:"feature/od19_thai_tax_reports-credit-note", mod:"od19_thai_tax_reports", s:"m", ab:"+715 / 0", wt:"od19_ttr_cn"},
+  {d:"Accounting / Finance", b:"feature/od19_stock_landed_cost", mod:"od19_stock_landed_cost", s:"p", ab:"+114 / -1", wt:"od19_slc"},
+
+  // ===== Sales & Project =====
+  {d:"Sales / Project", b:"feature/od19_sales_project_context-linked-project", mod:"od19_sales_project_context", s:"m", ab:"+446 / 0", wt:""},
+  {d:"Sales / Project", b:"feature/od19_sales_project_context-quickcreate", mod:"quick-create wizard", s:"m", ab:"+446 / 0", wt:"od19_spc_qc"},
+  {d:"Sales / Project", b:"feature/od19_sales_project_context-owner-layout", mod:"owner layout", s:"m", ab:"+253 / 0", wt:"od19_spc_ol"},
+  {d:"Sales / Project", b:"feature/od19_sales_project_context-linked-project-otherinfo", mod:"linked project mirror", s:"m", ab:"+445 / 0", wt:"od19_spc_lp"},
+  {d:"Sales / Project", b:"feature/od19_sales_project_context-job-no-owner", mod:"end-user / job-no", s:"p", ab:"+27 / -2", wt:"od19_spc_jno"},
+  {d:"Sales / Project", b:"feature/od19_sales_project_context-sale-form-ux", mod:"sale form UX", s:"p", ab:"+27 / -4", wt:"od19_spc_ux"},
+  {d:"Sales / Project", b:"feature/od19_sale_customer_ref", mod:"customer reference", s:"m", ab:"+123 / 0", wt:"od19_scr"},
+  {d:"Sales / Project", b:"feature/od19_sale_jasper-stamp", mod:"od19_sale_jasper", s:"m", ab:"+145 / 0", wt:"od19_sj"},
+  {d:"Sales / Project", b:"feature/od19_sales_stamp_report", mod:"stamp report", s:"m", ab:"+469 / 0", wt:"od19_ssr"},
+  {d:"Sales / Project", b:"fix/od19_project_document_sequence-empty-initials", mod:"document sequence", s:"m", ab:"+26 / 0", wt:"od19_jobno_fix"},
+  {d:"Sales / Project", b:"docs/od19_ai_assistant-embedded-surfaces-plan", mod:"plan doc", s:"m", ab:"+155 / 0", wt:"od19_plan_doc"},
+
+  // ===== Purchase =====
+  {d:"Purchase", b:"feature/od19_purchase_request_extend-pr-po-flow", mod:"od19_purchase_request_extend", s:"m", ab:"+7 / 0", wt:"od19_prpo"},
+  {d:"Purchase", b:"feature/od19_purchase_request_extend-shortfall", mod:"shortfall gate", s:"m", ab:"+87 / 0", wt:"od19_pr"},
+  {d:"Purchase", b:"feature/od19_purchase_demand_consolidation", mod:"od19_purchase_demand_consolidation", s:"p", ab:"+88 / -1", wt:"od19_pdc"},
+  {d:"Purchase", b:"feature/od19_delivery_instruction", mod:"od19_delivery_instruction", s:"m", ab:"+245 / 0", wt:"od19_di"},
+
+  // ===== HR & Expense =====
+  {d:"HR / Expense", b:"feature/od19_hr_expense_claim", mod:"od19_hr_expense_claim", s:"m", ab:"+536 / 0", wt:""},
+  {d:"HR / Expense", b:"feature/od19_hr_expense_claim-consolidation", mod:"consolidation", s:"m", ab:"+189 / 0", wt:"od19_exp_claim"},
+  {d:"HR / Expense", b:"feature/od19_hr_expense_claim-expenses-label-i18n", mod:"expense label i18n", s:"m", ab:"+190 / 0", wt:"od19_exp_label"},
+  {d:"HR / Expense", b:"feature/od19_hr_expense_enhanced-mileage", mod:"enhanced mileage", s:"m", ab:"+554 / 0", wt:"od19_hre_mileage"},
+  {d:"HR / Expense", b:"feature/od19-hr-expense-ux", mod:"expense UX", s:"m", ab:"+881 / 0", wt:"od19-ux"},
+  {d:"HR / Expense", b:"feature/od19_arap-real-docs", mod:"real docs guide", s:"m", ab:"+631 / 0", wt:""},
+
+  // ===== Documents =====
+  {d:"Documents", b:"feature/od19_document_hub-workbench", mod:"od19_document_hub", s:"m", ab:"+745 / 0", wt:"od19_doc_hub"},
+  {d:"Documents", b:"feature/od19_document_hub-search", mod:"hub search", s:"m", ab:"+713 / 0", wt:"od19_doc_search"},
+  {d:"Documents", b:"feature/od19_document_hub-wizard-init-guard", mod:"wizard guard", s:"m", ab:"+120 / 0", wt:"od19_dh_wiz"},
+  {d:"Documents", b:"feature/od19_document_intake", mod:"od19_document_intake", s:"m", ab:"+722 / 0", wt:"od19_doc_intake"},
+  {d:"Documents", b:"feature/od19_document_pull", mod:"od19_document_pull", s:"m", ab:"+96 / 0", wt:""},
+  {d:"Documents", b:"feature/od19_document_pull-lineage-p34", mod:"lineage audit", s:"m", ab:"+93 / 0", wt:"od19_document_pull"},
+  {d:"Documents", b:"feature/od19_document_scan", mod:"od19_document_scan", s:"m", ab:"+467 / 0", wt:"od19_scan"},
+  {d:"Documents", b:"feature/od19_barcode_camera", mod:"od19_barcode", s:"m", ab:"+468 / 0", wt:"od19_barcode"},
+
+  // ===== Website & Portal =====
+  {d:"Website / Portal", b:"feature/od19_website-employee-experience", mod:"employee portal", s:"m", ab:"+690 / 0", wt:"od19-emp-exp"},
+  {d:"Website / Portal", b:"feature/od19_website-portal-home", mod:"portal home", s:"m", ab:"+92 / 0", wt:"od19_portal_home"},
+  {d:"Website / Portal", b:"feature/od19_website-thai-i18n", mod:"website i18n", s:"m", ab:"+232 / 0", wt:"od19_web_th"},
+  {d:"Website / Portal", b:"feature/od19_website-content-seo", mod:"content / SEO", s:"m", ab:"+286 / 0", wt:"od19_web"},
+  {d:"Website / Portal", b:"feature/od19_website-a11y", mod:"a11y", s:"m", ab:"+647 / 0", wt:"od19_website_a11y"},
+  {d:"Website / Portal", b:"feature/od19_website-v19.0.6-release", mod:"release build", s:"p", ab:"+683 / -6", wt:"od19_uid"},
+  {d:"Website / Portal", b:"feature/od19_website-refresh", mod:"website refresh", s:"m", ab:"+715 / 0", wt:""},
+  {d:"Website / Portal", b:"feature/od19_website-refresh-sp1", mod:"refresh sp1", s:"m", ab:"+721 / 0", wt:""},
+  {d:"Website / Portal", b:"feature/od19_website-shortcut-hover", mod:"shortcut hover", s:"m", ab:"+628 / 0", wt:""},
+
+  // ===== UI / UX / i18n =====
+  {d:"UI / UX / i18n", b:"feature/od19_ui_defaults-chatter-collapse", mod:"od19_ui_defaults", s:"m", ab:"+648 / 0", wt:"od19_ui_defaults"},
+  {d:"UI / UX / i18n", b:"feature/od19_ui_defaults-glass-empty-field", mod:"glass empty field", s:"m", ab:"+155 / 0", wt:"od19_uid_glass"},
+  {d:"UI / UX / i18n", b:"feature/od19_ui_defaults-form-readability", mod:"form readability", s:"m", ab:"+858 / 0", wt:""},
+  {d:"UI / UX / i18n", b:"feature/od19_ui_defaults-error-dialog-clipboard", mod:"error dialog", s:"m", ab:"+652 / 0", wt:""},
+  {d:"UI / UX / i18n", b:"feature/od19_field_hints", mod:"od19_field_hints", s:"m", ab:"+747 / 0", wt:"od19_field_hints"},
+  {d:"UI / UX / i18n", b:"feature/od19_field_hints-required-ux", mod:"required-field UX", s:"m", ab:"+279 / 0", wt:"od19_fh"},
+  {d:"UI / UX / i18n", b:"feature/od19_app_taskbar-mobile", mod:"od19_app_taskbar", s:"m", ab:"+253 / 0", wt:"od19_atb"},
+  {d:"UI / UX / i18n", b:"feature/od19_app_taskbar-data-search", mod:"taskbar data search", s:"m", ab:"+152 / 0", wt:"od19_atb_search"},
+  {d:"UI / UX / i18n", b:"feature/od19_contact_person-remove-nested-group", mod:"od19_contact_person", s:"m", ab:"+253 / 0", wt:"od19_contact_person"},
+  {d:"UI / UX / i18n", b:"feature/od19_contact_person-roles-l1", mod:"roles / Jasper L1", s:"m", ab:"+272 / 0", wt:""},
+  {d:"UI / UX / i18n", b:"feature/od19_contact_person-freetext", mod:"free-text contact", s:"p", ab:"+88 / -1", wt:"od19_cp_freetext"},
+  {d:"UI / UX / i18n", b:"feature/od19_partner_thai_fields", mod:"od19_partner_thai_fields", s:"m", ab:"+638 / 0", wt:"od19_ptf"},
+  {d:"UI / UX / i18n", b:"feature/od19_thai_font_support-fa-icon-restore", mod:"thai_font_support", s:"m", ab:"+760 / 0", wt:"od19_fontfix"},
+  {d:"UI / UX / i18n", b:"feature/od19_thai_font_support-fontawesome-fix", mod:"fontawesome fix", s:"m", ab:"+761 / 0", wt:""},
+
+  // ===== AI Assistant =====
+  {d:"AI Assistant", b:"feature/od19-ai-workbench", mod:"od19_ai_assistant", s:"p", ab:"+894 / -9", wt:"od19-ai"},
+  {d:"AI Assistant", b:"feature/od19_ai_assistant-embedded-surfaces", mod:"embedded surfaces", s:"p", ab:"+761 / -13", wt:"od19-ai-embed"},
+  {d:"AI Assistant", b:"feature/od19_ai_assistant-coverage", mod:"coverage", s:"m", ab:"+765 / 0", wt:"od19-ai-cov"},
+
+  // ===== Service Center / TA / ISO =====
+  {d:"Service Center / TA / ISO", b:"feature/od19_sc_ta-merge-ta-app", mod:"od19_sc_ta", s:"m", ab:"+285 / 0", wt:"od19_sc_ta"},
+  {d:"Service Center / TA / ISO", b:"feature/od19_ta_portal", mod:"od19_ta_portal", s:"p", ab:"+416 / -1", wt:""},
+  {d:"Service Center / TA / ISO", b:"feature/od19_iso_dar", mod:"od19_iso_dar", s:"m", ab:"+711 / 0", wt:"od19_iso_dar"},
+
+  // ===== Reporting / Jasper =====
+  {d:"Reporting / Jasper", b:"feature/od19_reporting_jasper-report-fixes", mod:"od19_reporting_jasper", s:"p", ab:"+559 / -3", wt:"od19_release (deploy mirror)"},
+  {d:"Reporting / Jasper", b:"feature/od19_jasper_linecounter", mod:"line counter", s:"m", ab:"+77 / 0", wt:"od19_lcnt"},
+
+  // ===== User Guide =====
+  {d:"User Guide / Tours", b:"feature/od19_user_guide_manual", mod:"od19_user_guide", s:"m", ab:"+629 / 0", wt:""},
+  {d:"User Guide / Tours", b:"feature/od19_user_guide_manual-delivery-instruction", mod:"DI guide tour", s:"m", ab:"+175 / 0", wt:"od19_ugdi"},
+  {d:"User Guide / Tours", b:"feature/od19_user_guide_manual-system-refresh", mod:"system refresh", s:"m", ab:"+167 / 0", wt:"od19_ugr"},
+  {d:"User Guide / Tours", b:"feature/od19_user_guide_tours", mod:"od19_user_guide_tours", s:"m", ab:"+759 / 0", wt:""},
+  {d:"User Guide / Tours", b:"feature/od19_user_guide_tours-i18n", mod:"tours i18n", s:"m", ab:"+282 / 0", wt:"od19_ugt"},
+  {d:"User Guide / Tours", b:"feature/od19_user_guide_tours-reporting", mod:"tours reporting", s:"p", ab:"+640 / -2", wt:""},
+  {d:"User Guide / Tours", b:"feature/od19_user_guide-deepening", mod:"guide deepening", s:"m", ab:"+551 / 0", wt:""},
+
+  // ===== Backup / Archive =====
+  {d:"Backup / Archive", b:"backup/od19-ai-workbench-prerebase", mod:"—", s:"b", ab:"+894 / -9", wt:""},
+  {d:"Backup / Archive", b:"backup/od19_ai_assistant-embedded-surfaces-prerebase", mod:"—", s:"b", ab:"+761 / -13", wt:""},
+  {d:"Backup / Archive", b:"backup/od19_ui_defaults-glass-empty-field-prerebase", mod:"—", s:"b", ab:"+712 / -1", wt:""},
+  {d:"Backup / Archive", b:"backup/pre-msgfix-8230a6377cb", mod:"—", s:"b", ab:"+761 / -10", wt:""},
+  {d:"Backup / Archive", b:"backup/wave3-pre-rewrite", mod:"—", s:"b", ab:"+1723 / -32", wt:""},
+  {d:"Backup / Archive", b:"_w7_merge_19.0", mod:"—", s:"b", ab:"+421 / 0", wt:""}
+];
+
+/* ---------- KPI ---------- */
+const total = ITEMS.length;
+const cnt = {m:0,p:0,b:0};
+ITEMS.forEach(i=>cnt[i.s]++);
+const kpis = [
+  {v:102, l:"local branches"},
+  {v:116, l:"remote branches"},
+  {v:71,  l:"worktrees"},
+  {v:cnt.m, l:"merged → 19.0", c:"ok"},
+  {v:cnt.p, l:"pending (ยังไม่ merge)", c:"warn"},
+  {v:cnt.b, l:"backup / archive"},
+  {v:"8 / 99", l:"HEAD ahead / behind"},
+  {v:9, l:"release tags (v19.0.0–8)"}
+];
+document.getElementById("kpis").innerHTML = kpis.map(k=>
+  `<div class="kpi ${k.c||''}"><div class="v">${k.v}</div><div class="l">${k.l}</div></div>`).join("");
+document.getElementById("bar").innerHTML =
+  `<i style="width:${cnt.m/total*100}%;background:var(--merged)"></i>`+
+  `<i style="width:${cnt.p/total*100}%;background:var(--pending)"></i>`+
+  `<i style="width:${cnt.b/total*100}%;background:var(--backup)"></i>`;
+
+/* ---------- GROUP ---------- */
+const domains = [];
+const dmap = new Map();
+ITEMS.forEach(it=>{
+  if(!dmap.has(it.d)){dmap.set(it.d,[]);domains.push(it.d);}
+  dmap.get(it.d).push(it);
+});
+
+/* ---------- SVG MAP ---------- */
+const ROW = 30, PADTOP = 46, GAP = 16;
+const SPINE_X = 96, NODE_X = 300, LABEL_X = NODE_X + 14, WT_X = 760;
+let y = PADTOP;
+const rows = [];
+domains.forEach((dname, di)=>{
+  const arr = dmap.get(dname);
+  const bandTop = y - 4;
+  y += GAP;
+  const headerY = y + 12; y += 26;
+  arr.forEach(it=>{
+    const cy = y + 10;
+    rows.push({it, cy, band:di%2});
+    y += ROW;
+  });
+  const bandBot = y - 4;
+  dmap.get(dname)._band = {top:bandTop, bot:bandBot, headerY};
+});
+const H = y + 20;
+const W = 1020;
+
+let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+// domain bands
+domains.forEach((dname, di)=>{
+  const b = dmap.get(dname)._band;
+  svg += `<rect class="band ${di%2?'alt':''}" x="0" y="${b.top}" width="${W}" height="${b.bot-b.top}" rx="8"/>`;
+  svg += `<text class="band-lbl" x="20" y="${b.headerY}">${dname}</text>`;
+  svg += `<text class="band-cnt" x="20" y="${b.headerY+13}">${dmap.get(dname).length} กิ่ง</text>`;
+});
+// spine
+const spineTop = PADTOP, spineBot = H-24;
+svg += `<line class="spine" x1="${SPINE_X}" y1="${spineTop}" x2="${SPINE_X}" y2="${spineBot}"/>`;
+svg += `<circle class="hub" cx="${SPINE_X}" cy="${spineTop}" r="6"/>`;
+svg += `<text class="trunk-lbl" x="${SPINE_X-40}" y="${spineTop-14}">19.0</text>`;
+svg += `<text class="band-cnt" x="${SPINE_X-40}" y="${spineTop-2}">origin/19.0</text>`;
+// ribs + nodes
+rows.forEach(r=>{
+  const it = r.it;
+  svg += `<path class="rib ${it.s}" d="M ${SPINE_X} ${r.cy} C ${SPINE_X+70} ${r.cy}, ${NODE_X-70} ${r.cy}, ${NODE_X-11} ${r.cy}"/>`;
+  svg += `<circle cx="${SPINE_X}" cy="${r.cy}" r="3.5" fill="var(--trunk)"/>`;
+  svg += `<g class="node ${it.s}"><circle cx="${NODE_X}" cy="${r.cy}" r="6.5"/>`;
+  svg += `<text x="${LABEL_X}" y="${r.cy-2}">${it.b}${it.head?'  ★ HEAD':''}</text>`;
+  svg += `<text class="mod" x="${LABEL_X}" y="${r.cy+11}">${it.mod}</text>`;
+  if(it.wt) svg += `<text class="wt" x="${WT_X}" y="${r.cy+3}">⎇ ${it.wt}</text>`;
+  svg += `</g>`;
+});
+svg += `</svg>`;
+document.getElementById("map").innerHTML = svg;
+
+/* ---------- TABLE ---------- */
+const badge = s => s==="m"?'<span class="tag m">merged</span>':s==="p"?'<span class="tag p">pending</span>':'<span class="tag b">backup</span>';
+document.querySelector("#tbl tbody").innerHTML =
+  domains.map(dname=>dmap.get(dname).map((it,i)=>
+    `<tr>`+
+    (i===0?`<td rowspan="${dmap.get(dname).length}"><b>${dname}</b></td>`:``)+
+    `<td>${it.head?'★ ':''}${it.b}</td>`+
+    `<td>${it.mod}</td>`+
+    `<td class="st">${badge(it.s)}</td>`+
+    `<td>${it.ab}</td>`+
+    `<td>${it.wt?`<code>${it.wt}</code>`:'—'}</td>`+
+    `</tr>`).join("")).join("");
+</script>
+</body>
+</html>

@@ -89,8 +89,9 @@ class AssetLoanLine(models.Model):
             if active:
                 raise UserError(
                     _(
-                        "อุปกรณ์ '%(equipment)s' กำลังถูกยืมอยู่แล้ว "
-                        "(ใบยืม: %(loan)s) ไม่สามารถยืมซ้ำได้"
+                        "Cannot borrow '%(equipment)s' because it is already on "
+                        "loan (loan: %(loan)s). Return it first or choose "
+                        "another equipment."
                     )
                     % {
                         "equipment": record.equipment_id.display_name,

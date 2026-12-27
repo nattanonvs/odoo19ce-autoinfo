@@ -63,7 +63,7 @@ registry.category("web_tour.tours").add("od19_sale_terms_tour", {
         {
             trigger: ".o_field_widget[name='content'] textarea",
             content: _t("Type the standard wording shown on quotations."),
-            run: "edit รับประกันสินค้า 1 ปี นับจากวันที่ส่งมอบ",
+            run: "edit " + _t("Product warranty 1 year from the delivery date"),
         },
         ...stepUtils.saveForm(),
         ...stepUtils.discardForm(),

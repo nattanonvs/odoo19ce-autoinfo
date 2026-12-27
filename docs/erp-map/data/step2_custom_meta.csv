@@ -1,0 +1,143 @@
+module,summary,category,author
+od19_accounting_advance,"Customer and supplier advance payment tracking (deposit VAT, security deposit, prepayment WHT)",Payments,OD19
+od19_accounting_analytic_require,Force analytic account on journal items for specified accounts,Accounting,OD19
+od19_accounting_bring_forward,"ยกยอดคงเหลือเอกสารปิดงวด (AR/AP, CN/DN, Payment, สินทรัพย์ถาวร, ปรับปรุงสต็อก) ไปงวดใหม่ พร้อมโหมดอัตโนมัติรวมเอกสารและคำนวณ",Invoicing,OD19
+od19_accounting_cheque,Customer and supplier cheque management with cheque book and printing,Payments,Custom
+od19_accounting_dncn,"Thai DN/CN: Debit Note, Credit Note, Remaster Invoice with parent link",Localization,Custom
+od19_accounting_document_sequence,"Voucher, billing, WHT, VAT, bank, petty cash, asset and more sequences",Account Charts,OD19 Custom
+od19_accounting_doubtful_debt,"ตั้งค่าเผื่อหนี้สงสัยจะสูญตามช่วง aging, ตัดหนี้สูญ พร้อมหลักฐาน/สายอนุมัติ และรายงานลูกหนี้คงค้าง/ตัดจำหน่าย",Invoicing,OD19
+od19_accounting_features,"Cancel reason wizard, payer/payee, BOT URL, prepayment due date, payment number, WHT base computed, AP bill-first gate (require Vendor Bill before payment), unique supplier reference on vendor bills, period clearing wizard, VAT/WHT/Suspense-Intercompany clearing wizards with settlement entries, central reconciliation helpers, and OCA journal sequence + lock date controls (the OCA reconcile UI is wired in by the bridge module od19_accounting_reconcile_ui)",Localization,OD19
+od19_accounting_money_in_report,Snapshot-based money in analysis for invoice-based and cash-invoice-based reporting,Reporting,TRAE
+od19_accounting_operational_closure,,Uncategorized,TRAE
+od19_accounting_payment_fee,Handle payment fees (bank charges) on payments,Accounting,OD19
+od19_accounting_payment_voucher_reports,"Thai payment voucher (ใบสำคัญจ่าย) and payment receipt (ใบสำคัญรับเงิน) QWeb reports with Thai document numbers, plus the Prepare/Approve step on account.payment",Payments,Custom
+od19_accounting_petty_cash,"Petty cash fund management with expense and replenishment tracking, plus payment certificate in lieu of receipt (ใบรับรองแทนใบเสร็จรับเงิน).",Payments,OD19
+od19_accounting_prepayment,"OD15 ""Prepare Payments"" (dtr.account.prepayment) rebased on the OCA account_billing vendor flow: menu, smart buttons and a dedicated access group.",Payments,OD19
+od19_accounting_reconcile_ui,"Bridge linking the OD19 accounting core with the OCA manual reconciliation UI (account_reconcile_oca). Auto-installs when both sides are present, so the OD19 core no longer hard-depends on OCA.",Localization,OD19
+od19_accounting_reporting,,Uncategorized,TRAE
+od19_after_sales_reporting,"Read-only after-sales KPI views: tickets, warranty, service cards, returns, QC and CSAT",After-Sales,OD19
+od19_ai_assistant,Free / self-hosted AI assistant for Odoo 19 CE (Ollama or any OpenAI-compatible endpoint).,Productivity,OD19
+od19_announcement,Company announcements with read receipts and multi-channel push,Internal,OD19
+od19_app_taskbar,แถบไอคอนแอปด้านล่างจอ สไตล์ Taskbar ของ Windows — ผู้ใช้เลือกได้เองว่าจะปักหมุดแอปใดไว้บนแถบ,Productivity,OD19
+od19_approval_center,"Config-driven, view-only approval visibility across modules",Productivity,"The Auto-Info Co., Ltd."
+od19_apps_filter,Filter Apps list to show only od19_ custom modules,Tools,OD19
+od19_ar_ap_billing_summary,Compare billable sale and purchase amounts in one place,Uncategorized,TRAE
+od19_asset_disposal,Asset disposal workflow on top of account_asset_management,Accounting & Finance,OD19
+od19_asset_loan,Tool/equipment loan management on top of maintenance + assets,Internal Operations,OD19
+od19_asset_registry,ชั้นความเป็นเจ้าของบน maintenance.equipment — กันอุปกรณ์บริการ/ของลูกค้า ไปปนกับสินทรัพย์ถาวรของบริษัท (account.asset),Maintenance,OD19
+od19_barcode_camera,สแกนบาร์โค้ดด้วยกล้องมือถือสำหรับงานคลังสินค้า (รับ/ส่ง/นับสต็อก) พร้อมประวัติการสแกน,Inventory,OD19
+od19_billing_request,Unified AR/AP billing request from IN/OUT/SO/PO,Accounting,TRAE
+od19_claim_document,ที่เก็บเอกสารสำหรับทำเรื่องเรียกร้อง/คำขอของบริษัท (หมวด + ทะเบียนแบบฟอร์ม + แฟ้มเรื่องเรียกร้อง),Document Management,TRAE
+od19_contacts_partner_roles,,Uncategorized,TRAE
+od19_currency_rate_bot,Bank of Thailand (BOT) official exchange rate provider with document mini bar and smart date fallback,Configuration,"Auto-Info, Ecosoft, Odoo Community Association (OCA)"
+od19_dashboard,Role-based dashboards with an in-browser drag & drop builder,Productivity,OD19
+od19_delivery_label,Print ใบปะหน้าสินค้ารอส่ง (FM-PU-12) for delivery orders,Delivery,TRAE
+od19_dev_field_marker,Prefix custom (od19_) field labels with [od19] while Developer Mode is on,Tools,Custom
+od19_document_hub,ศูนย์กลาง metadata หมวด และการค้นหาเอกสารแนบ (ir.attachment),Document Management,TRAE
+od19_document_intake,กล่องรับเข้า ช่องทางรับเอกสาร การสกัดข้อความ และการจัดหมวดด้วยกฎ/AI,Document Management,TRAE
+od19_document_pull,"Central mechanism to pull source document lines into a destination form, with lineage-based removal and confirmation.",Accounting,OD19
+od19_document_scan,สแกนเอกสาร/ภาพถ่ายด้วยกล้องมือถือ แปลงเป็นบทความ Knowledge (OCR) และแนบภาพถ่ายจากกล้องใน chatter ทุกที่ในระบบ,Document,OD19
+od19_document_sequence,Thai document sequence: BE year (OCA) + Thai month name legends,Localization,Custom
+od19_document_sign,"Electronic document signing with templates, roles and customer portal",Sign,Custom
+od19_etax_invoice,Thai e-Tax Invoice & e-Receipt (ขมธอ.3-2560) XML with XAdES digital signature,Localization,OD19
+od19_field_hints,ข้อความตัวอย่าง/คำแนะนำ/คำเตือนสีเทาในช่องกรอกของ Odoo 19,Productivity,OD19
+od19_fleet_accounting,"Fleet vehicle accounting, expense tracking, and cost allocation",Accounting,OD19
+od19_fleet_notification,Insurance/Act expiry and service done notifications for fleet vehicles,Fleet,OD19
+od19_goods_issue,Thai goods issue (ใบเบิกสินค้า) document layer on OCA Stock Request,Warehouse,TRAE
+od19_helpdesk_extension,Separate Internal IT Helpdesk vs Customer Sales Services on OCA helpdesk_mgmt,After-Sales,Custom
+od19_hr_advance,"ใบเบิกเงินทดรองจ่ายพนักงาน: อนุมัติ 2 ชั้น, จ่ายเงินจริง, เคลียร์และคืนเงินส่วนที่เหลือ",Expenses,OD19
+od19_hr_attendance_zkteco,Receive attendance punches from ZKTeco face/fingerprint terminals (ADMS / iClock push protocol),Attendances,OD19
+od19_hr_expense_claim,หัวใบเบิกค่าใช้จ่ายรวมหลายรายการ + อนุมัติ 3 ชั้นที่หัวใบ,Expenses,OD19
+od19_hr_expense_enhanced,"Enhanced expense management: department head auto-approver, cash tracking, XLSX reports, WHT, delegate approvals, payment certificate in lieu of receipt (ใบรับรองแทนใบเสร็จรับเงิน), and per-diem allowance policy (เบี้ยเลี้ยง ม.42(3)).",Expenses,OD19
+od19_hr_expense_portal,"Employee-facing expense experience: a quick submission wizard, a ""My Expenses"" kanban and an employee portal (/my/expenses) for HR Expense.",Expenses,OD19
+od19_hr_expense_thai,"Thai HR expense extensions: cash reimbursement, multi-tier approval",Expenses,OD19
+od19_internal_issue,ระบบรับแจ้งเรื่อง/ปัญหาภายใน พร้อมคิวที่เป็นธรรมและการแซงคิวแบบอนุมัติ 2 ชั้น,Internal Operations,OD19
+od19_inventory_audit_count,,Uncategorized,TRAE
+od19_inventory_execution_control,,Uncategorized,TRAE
+od19_inventory_reporting,,Uncategorized,OD19
+od19_iso_annual_plan,ISO annual plan matrix (12 months) with due-date reminders,Quality,TRAE
+od19_iso_calibration,ISO 9001 / ISO 14001 Calibration and Monitoring Equipment Control,ISO,TRAE
+od19_iso_customer_satisfaction,ISO 9001 Customer Satisfaction Measurement and Surveys,ISO,TRAE
+od19_iso_dar,ระบบออกใบ DAR (Document Action Request) สำหรับเอกสารควบคุม ISO,Quality,TRAE
+od19_iso_document_control,ISO 9001 / ISO 14001 Document Control with 4-level approval,Quality,TRAE
+od19_iso_internal_audit,ISO 9001 / ISO 14001 Internal Audit Management,ISO,TRAE
+od19_iso_management_review,ISO 9001 / ISO 14001 Management Review Meeting,ISO,TRAE
+od19_iso_nonconformity,ISO 9001 / ISO 14001 Nonconformity and Corrective Action (CAPA),ISO,TRAE
+od19_iso_print_control,ทะเบียนพิมพ์ · ทะเบียนแจกจ่าย · คุมสำเนาควบคุม และติดตามคืน/เปลี่ยนเมื่อ revision ใหม่ (ISO),Quality,TRAE
+od19_iso_reporting,ISO report menu and ISO control dashboard (WP4).,Quality,OD19
+od19_iso_risk,ISO 9001 / ISO 14001 Risk and Opportunity Management,ISO,TRAE
+od19_iso_supplier_quality,ISO 9001 / ISO 14001 Supplier Evaluation and Approved Supplier List,ISO,TRAE
+od19_iso_training,"ISO 9001 / ISO 14001 Training, Awareness and Competence",ISO,TRAE
+od19_knowledge_enhanced,Smart knowledge base with full-text search and templates,Knowledge,OD19
+od19_meeting_room_booking,Internal meeting room catalog and booking workflow,Productivity,"The Auto-Info Co., Ltd."
+od19_mis_balance_sheet,รายงานงบดุล (Balance Sheet) บน OCA MIS Builder สำหรับ Odoo 19 CE,Invoicing,TRAE
+od19_mis_financial_statements,งบแสดงฐานะทางการเงิน งบกำไรขาดทุน งบกระแสเงินสด และงบประมาณเทียบผลจริง ระดับหัวข้อบัญชี (แบบ ค) บน OCA MIS Builder,Invoicing,TRAE
+od19_misc_features,"Consolidation of small missing features (logo ISO, document e-mails, sequence constraint skip, data link mixin, runtime guard, repeat customer report)",Tools,OD19
+od19_notification_multi_channel,Unified notification gateway: Email + Odoo Inbox + LINE Messaging API,Tools,AutoInfo
+od19_oca_th_translations,Thai translation overlay for third-party OCA modules,Localization,Custom
+od19_offline_draft,Autosave + restore drafts across backend and portal (T1 Draft Hub),Productivity,TRAE
+od19_partner_document_sequence,Customer (C) and Vendor (V) reference numbering,CRM,OD19 Custom
+od19_partner_thai_fields,"Thai-specific partner fields: tax name, branch code, English name/address, fax, amphoe, subdistrict",Localization,Custom
+od19_payment_pull,"Pull open vendor bills and customer invoices into payment vouchers through a wizard, one draft voucher per partner.",Payments,OD19
+od19_product_return,"Manage customer product returns, RMA, and refunds",Sales,Custom
+od19_project_analytic,"Extend standard project.project with Job Number, owning department, Project Owner, Contractors, and auto analytic account",Project,OD19
+od19_project_document_sequence,Sale/Service/PM/Job numbering with dept + sales initials + year + sequence,Project,OD19 Custom
+od19_project_enhanced,"Extend project management with risk report, hierarchical project type, deadline notification, no backward stage change, job assignment fields, and department Many2one",Project,OD19
+od19_project_timesheet_billing,"เรียกเก็บค่าบริการจาก Timesheet (Timesheet → Invoice) สำหรับงานบริการ/โครงการ: เปิดใช้ sale_timesheet, ติดตาม Timesheet ที่ยังไม่เรียกเก็บ, และสร้างใบแจ้งหนี้ตามช่วงวันที่",Project,OD19
+od19_purchase_document_sequence,ISO document numbering per department for Purchase Request and Purchase Order,Purchases,OD19 Custom
+od19_purchase_jasper,"Jasper print forms for the Purchase domain (Purchase Order Form, RFQ, purchase-request-linked order and the purchase reporting set)",Purchase,OD19
+od19_purchase_procurement_core,,Uncategorized,TRAE
+od19_purchase_request_extend,Thai-specific extension for OCA Purchase Request,Purchase Management,OD19
+od19_purchase_revision,"ISO-style revision control for Purchase Orders (create /R00, /R01, ... revisions)",Purchases,OD19 Custom
+od19_purchase_terms,Reusable term templates for purchase orders and vendor list price auto-fill.,Purchases,OD19
+od19_purchase_wizards,"Trade discount wizard, PR line pricing, vendor/your ref on PR, and create vendor bill from PO wizard.",Purchase Management,OD19
+od19_quality_control,QC inspections for incoming and outgoing products,Quality,OD19
+od19_quotation_document_sequence,Department-based quotation sequences (QB/QT/QI/QD) and quotation revision,Sales,OD19 Custom
+od19_recognition,"Kudos wall, birthdays and work anniversaries for the employee portal",Human Resources,"The Auto-Info Co., Ltd."
+od19_reporting_jasper,Foundation for Jasper and QWeb report templates,Reporting,OD19
+od19_role_catalog,Business role definitions (~44 res.users.role) grouped under the OD19 Roles privilege,Administration,OD19
+od19_sale_jasper,"Jasper print forms for the Sales domain (Sale Order Form, and later quotation/proforma)",Sales,OD19
+od19_sale_report_native,ใบสั่งขายรูปแบบ Odoo 19 Native (QWeb PDF) - รูปแบบดั้งเดิม และ รูปแบบปรับปรุง,Sales,OD19
+od19_sale_terms,Reusable term/condition templates for sales quotations.,Sales,OD19
+od19_sale_wizards,Change delivery date wizard and downpayment invoice linking; invoice-line pulling is delegated to od19_document_pull,Sales,OD19
+od19_sales_billing_evidence,,Uncategorized,OD19
+od19_sales_confirm_stamp,"Red CONFIRMED stamp box on printed quotations, driven by stamp_date",Sales,OD19 Custom
+od19_sales_contract_core,,Uncategorized,OD19
+od19_sales_currency_amount,Sale order list: amounts in document currency and in company currency (untaxed + total),Sales,OD19
+od19_sales_customer_risk_gate,Block blacklisted partners (customer and vendor) from all business documents; accounting-owned credit approval,Sales,OD19
+od19_sales_oca_bridge_workflow,,Uncategorized,OD19
+od19_sales_project_context,,Uncategorized,OD19
+od19_sales_reporting,,Uncategorized,OD19
+od19_sales_retention,เงินประกันผลงาน (Retention) - ออกใบกำกับเต็มจำนวน แยกยอด retention ไปบัญชีลูกหนี้เงินประกัน และติดตามกำหนดคืน,Sales,OD19
+od19_sales_services_jasper,"Jasper print forms for the Sales Services domain (service card, warranty claim, product return, transport order) ported from Odoo 15",Sales,OD19
+od19_sales_stamp_report,Sales analysis by Stamp Date (year / quarter / month / department and more),Reporting,OD19 Custom
+od19_sc_core,เอนจินกลางของ AutoInfo Service Center (ASC) — ปรับแต่ง 5 มิติ (เมนู · ฟิลด์/Label · ดีไซน์ · การคำนวณ · การเชื่อมต่อ) เป็นข้อมูล ไม่ใช่โค้ด,Service Center,OD19
+od19_sc_designer,หน้าจอออกแบบ Service Center (front-end) — ปรับ 5 มิติผ่านเว็บ (เมนู · ฟิลด์ · ธีม · สูตร · การเชื่อมต่อ) + Preview/Apply/Rollback,Service Center,OD19
+od19_sc_finance,เทมเพลต 05 (แผนกการเงิน/บัญชี): Finance Service Desk & Accounting Analytics — เมนู · ฟิลด์ · ธีม · สูตรติดตามเอกสาร · การเชื่อมต่อ สำหรับ Service Center,Service Center,OD19
+od19_sc_hr,เทมเพลต 04 (แผนก HR): HR Service Desk & Workforce Analytics — เมนู · ฟิลด์ · ธีม · สูตรคะแนนพนักงาน · การเชื่อมต่อ สำหรับ Service Center,Service Center,OD19
+od19_sc_iso,เทมเพลต 03 (แผนก ISO): ISO Document Control & Compliance Monitoring — เมนู · ฟิลด์ · ธีม · สูตรคะแนนการตรวจทาน · การเชื่อมต่อ สำหรับ Service Center,Service Center,OD19
+od19_sc_portal,พอร์ทัลลูกค้า/พนักงานของ Service Center — หน้า self-service และหน้ารายงาน KPI ที่ผูกกับ Designed Template,Service Center,OD19
+od19_sc_sd,เทมเพลต 02 (แผนก SD): SD Service Desk & Ticket Resolution Monitoring — เมนู · ฟิลด์ · ธีม · สูตรคุณภาพการแก้ไข · การเชื่อมต่อ สำหรับ Service Center,Service Center,OD19
+od19_sc_ta,เทมเพลต 01 (แผนก TA): TA Service & Equipment Workload Monitoring — เมนู · ฟิลด์ · ธีม · สูตรภาระงาน · การเชื่อมต่อ สำหรับ Service Center,Service Center,OD19
+od19_security_roles,"Central access-control layer: role privilege, department scope groups and employee-to-user department mirror",Administration,OD19
+od19_service_card,Service cards for equipment maintenance tracking,After-Sales,OD19
+od19_service_contract,สัญญาบริการเรียกเก็บรายงวด (PM/AMC) บน OCA contract พร้อมผูกแผน PM การรับประกัน และการต่ออายุ/แจ้งเตือน,After-Sales,OD19
+od19_service_warranty,Warranty management and RMA/claims on top of repair,After-Sales,OD19
+od19_stock_fifo,"FIFO stock valuation service, monthly stock report email, FIFO as-of wizard, and BF (ยกมา) revaluation.",Inventory,OD19
+od19_stock_jasper,"Jasper print forms for the Stock domain (Delivery, Receipt, Return, Internal Transfer, Goods Issue documents and the Product / Lot / Location barcode & QR label set)",Inventory,OD19
+od19_stock_picking_features,Additional print lines and signature chain auto-resolve on stock.picking,Operations,OD19
+od19_stock_valuation_adjustment,Adjust inventory valuation with audit trail,Stock Valuation,OD19
+od19_system_monitor,ระบบรู้ทันสุขภาพ Odoo 19 (ชั้นใน): ตรวจผล เปิดเหตุการณ์ ยกระดับการแจ้งเตือน และเฝ้าตัวเฝ้าชั้นนอก,Productivity,TRAE
+od19_ta_asset,โมดูลเสริมทะเบียนอุปกรณ์ ATG บนฐานมาตรฐาน (maintenance.equipment + res.partner) ของ Odoo — ไม่เขียนทะเบียนซ้ำ,After-Sales,OD19
+od19_ta_portal,พอร์ทัลลูกค้าสำหรับทะเบียน ATG — ลูกค้าเห็นไซต์/ถัง/อุปกรณ์ของตน รายงาน ATG coverage สร้างคำขอ service และดูประวัติ/export,After-Sales,OD19
+od19_ta_service,โมดูลเสริมประวัติงานบริการ/PM/Event บนฐาน OCA helpdesk_mgmt — ผูกตั๋วงานเข้ากับทะเบียน ATG (Plant / Tank / อุปกรณ์),After-Sales,OD19
+od19_thai_font_support,Thai font support (Sarabun) for Web UI and QWeb reports,Localization,TRAE
+od19_thai_localization_base,"Thai localization base: Sarabun font default, Buddhist year, company config",Localization,Custom
+od19_thai_tax_reports,"Thai tax reports: VAT Sales/Purchase Register, PP30 Register (แบบแสดงรายการภาษีมูลค่าเพิ่ม ภ.พ.30), WHT Register, WHT Certificate (หนังสือรับรองการหักภาษี ณ ที่จ่าย), PND3 Register (ภ.ง.ด.3 บุคคลธรรมดา), PND53 Register (ภ.ง.ด.53 นิติบุคคล), PND54 Register, PP40 SBT Register (ภาษีธุรกิจเฉพาะ ภ.ธ.40), PND50/PND51 Register (ภาษีเงินได้นิติบุคคล), Deferred Tax Worksheet (TAS 12 ภาษีเงินได้รอตัดบัญชี), NPAE Financial Statement (งบการเงินตามแบบ NPAE), SBC3 DBD Filing (งบการเงินนำส่ง DBD ส.บช.3), Stamp Duty Register (ทะเบียนอากรแสตมป์), e-Withholding Tax submission",Localization,Custom
+od19_transportation,"Transportation management: vehicle, driver, routes, delivery tracking",Delivery,OD19
+od19_ui_defaults,"Project-wide UI defaults: Configuration menu is always the last menu of its app, related NavBar sections are grouped, moved or renamed together, the Accounting Customers/Vendors sections follow the accounting workflow, form fields are more readable, the chatter can be collapsed per user, Developer Tools and About stay at the bottom of the Settings page, and the standard Sales 'Discounts' setting is enabled",Tools,OD19
+od19_user_guide_manual,Full Odoo 19 handbook served inside the system (single HTML + search),User Guide,OD19
+od19_user_guide_tours,Interactive guided tours for all OD19 business modules,User Guide,OD19
+od19_validation,"Central server-side validation helper with actionable, aggregated error messages",Technical,OD19
+od19_web_navigation,ปุ่มย้อนกลับ / ไปข้างหน้า ถัดจาก Home Menu ใน NavBar ของ Odoo 19 Backend (สไตล์ Liquid Glass) พร้อมคีย์ลัด Alt+← / Alt+→,Productivity,"The Auto-Info Co., Ltd."
+od19_website,"Public website and employee portal for The Auto-Info Co., Ltd. on Odoo 19",Website,"The Auto-Info Co., Ltd."

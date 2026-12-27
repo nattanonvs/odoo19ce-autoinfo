@@ -8,7 +8,7 @@ class Od19SaleTermTemplate(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
 
     name = fields.Char(
-        string="Template Name / ชื่อแม่แบบ",
+        string="Template Name",
         required=True,
         tracking=True,
     )
@@ -28,23 +28,23 @@ class Od19SaleTermTemplate(models.Model):
             ("warranty", "การรับประกัน / Warranty Terms"),
             ("credit", "เครดิต / Credit Terms"),
         ],
-        string="Term Type / ประเภทเงื่อนไข",
+        string="Term Type",
         required=True,
         tracking=True,
         index=True,
     )
     content = fields.Text(
-        string="Content / เนื้อหาเงื่อนไข",
+        string="Content",
         tracking=True,
         help="The actual terms text that will be inserted into the quotation.",
     )
     active = fields.Boolean(
-        string="Active / ใช้งาน",
+        string="Active",
         default=True,
         tracking=True,
     )
     note = fields.Text(
-        string="Internal Note / หมายเหตุภายใน",
+        string="Internal Note",
         tracking=True,
     )
 

@@ -2,6 +2,7 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
 from odoo import fields
+from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase
 
 
@@ -17,6 +18,44 @@ class TestIsoRisk(TransactionCase):
         }
         vals.update(overrides)
         return self.env["od19.iso.risk"].create(vals)
+
+    # ------------------------------------------------------------------
+    # gate helpers — fill the required data for each workflow stage
+    # ------------------------------------------------------------------
+    def _fill_analysis(self, risk):
+        risk.write({"likelihood": "3", "severity": "4"})
+
+    def _fill_evaluation(self, risk):
+        risk.write({"risk_owner_id": self.env.user.id, "risk_appetite": "treat"})
+
+    def _fill_treatment(self, risk):
+        risk.write({
+            "treatment_type": "reduce",
+            "treatment_plan": "Reduce the risk",
+            "treatment_responsible_id": self.env.user.id,
+            "due_date": fields.Date.today(),
+        })
+
+    def _fill_monitoring(self, risk):
+        risk.write({
+            "residual_likelihood": "2",
+            "residual_severity": "2",
+            "effectiveness": "effective",
+        })
+
+    def _walk_to_closed(self, risk):
+        """Drive a risk through the whole gated workflow."""
+        risk.action_identified()
+        self._fill_analysis(risk)
+        risk.action_analyzed()
+        self._fill_evaluation(risk)
+        risk.action_evaluated()
+        self._fill_treatment(risk)
+        risk.action_treated()
+        self._fill_monitoring(risk)
+        risk.action_monitored()
+        risk.action_close()
+        return risk
 
     def test_create_risk_with_minimal_fields(self):
         risk = self._create_risk()
@@ -63,21 +102,76 @@ class TestIsoRisk(TransactionCase):
         risk.action_identified()
         self.assertEqual(risk.state, "identified")
 
+        self._fill_analysis(risk)
         risk.action_analyzed()
         self.assertEqual(risk.state, "analyzed")
 
+        self._fill_evaluation(risk)
         risk.action_evaluated()
         self.assertEqual(risk.state, "evaluated")
 
+        self._fill_treatment(risk)
         risk.action_treated()
         self.assertEqual(risk.state, "treated")
 
+        self._fill_monitoring(risk)
         risk.action_monitored()
         self.assertEqual(risk.state, "monitored")
 
         risk.action_close()
         self.assertEqual(risk.state, "closed")
         self.assertTrue(risk.close_date)
+
+    # ------------------------------------------------------------------
+    # server-side gates (what is wrong / where / what to do)
+    # ------------------------------------------------------------------
+    def test_analyzed_blocked_without_score(self):
+        risk = self._create_risk()
+        risk.action_identified()
+        with self.assertRaises(UserError):
+            risk.action_analyzed()
+        self.assertEqual(risk.state, "identified")
+
+    def test_evaluated_blocked_without_owner(self):
+        risk = self._create_risk()
+        risk.action_identified()
+        self._fill_analysis(risk)
+        risk.action_analyzed()
+        with self.assertRaises(UserError):
+            risk.action_evaluated()
+        self.assertEqual(risk.state, "analyzed")
+
+    def test_treated_blocked_without_plan(self):
+        risk = self._create_risk()
+        risk.action_identified()
+        self._fill_analysis(risk)
+        risk.action_analyzed()
+        self._fill_evaluation(risk)
+        risk.action_evaluated()
+        with self.assertRaises(UserError):
+            risk.action_treated()
+        self.assertEqual(risk.state, "evaluated")
+
+    def test_monitored_blocked_without_residual(self):
+        risk = self._create_risk()
+        risk.action_identified()
+        self._fill_analysis(risk)
+        risk.action_analyzed()
+        self._fill_evaluation(risk)
+        risk.action_evaluated()
+        self._fill_treatment(risk)
+        risk.action_treated()
+        with self.assertRaises(UserError):
+            risk.action_monitored()
+        self.assertEqual(risk.state, "treated")
+
+    def test_close_bypass_via_orm_is_blocked(self):
+        """T12 — a gate cannot be bypassed by writing state directly."""
+        risk = self._create_risk()
+        risk.action_identified()
+        with self.assertRaises(UserError):
+            risk.action_close()
+        self.assertEqual(risk.state, "identified")
 
     def test_cancel_and_reset(self):
         risk = self._create_risk()
@@ -135,7 +229,7 @@ class TestIsoRisk(TransactionCase):
 
     def test_cron_ignores_closed_risk(self):
         risk = self._create_risk()
-        risk.action_close()
+        self._walk_to_closed(risk)
         risk.due_date = fields.Date.add(fields.Date.today(), days=3)
         self.env["od19.iso.risk"]._cron_risk_due_reminder()
         self.assertFalse(self._risk_activities(risk))

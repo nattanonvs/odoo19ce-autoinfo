@@ -1,0 +1,12 @@
+/* Layout for the smart "Delivery" stat button on the Sales Order form.
+ * The field widget is rendered inside a native <button class="oe_stat_button">.
+ * Core only turns `.o_stat_info`, direct `> span` and `.o_field_statinfo` into a
+ * flex container, so the `.o_field_widget` wrapper (added by the Field component)
+ * must be made a horizontal flex row for the icon to sit left of the text block. */
+.o-form-buttonbox .oe_stat_button .o_field_widget.o_field_od19_delivery_button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    overflow: hidden;
+    max-width: 100%;
+}

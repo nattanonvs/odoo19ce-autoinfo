@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Smart button on the purchase order form: Paid / Unpaid amounts read
+         from the AR/AP billing summary view (posted bills only, proportional
+         split) with a drill-down to the linked vendor bills. -->
+    <record id="view_purchase_order_form_od19_ar_ap_billing_summary" model="ir.ui.view">
+        <field name="name">purchase.order.form.od19.ar.ap.billing.summary</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_od19_open_billing_documents"
+                        type="object" class="oe_stat_button" icon="fa-money"
+                        invisible="state not in ('purchase', 'done')"
+                        groups="account.group_account_user,account.group_account_manager">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="od19_billing_paid" widget="monetary"/>
+                        </span>
+                        <span class="o_stat_text">Paid</span>
+                    </div>
+                    <div class="o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="od19_billing_unpaid" widget="monetary"/>
+                        </span>
+                        <span class="o_stat_text">Unpaid</span>
+                    </div>
+                </button>
+            </div>
+        </field>
+    </record>
+
+</odoo>

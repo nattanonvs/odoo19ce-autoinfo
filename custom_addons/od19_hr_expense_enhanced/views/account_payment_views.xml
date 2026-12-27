@@ -9,7 +9,7 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='amount']" position="after">
                 <field name="od19_is_expense_payment" invisible="1"/>
-                <group string="Withholding Tax / ภาษีหัก ณ ที่จ่าย"
+                <group string="Withholding Tax"
                        invisible="not od19_is_expense_payment">
                     <group>
                         <field name="od19_wht_type"/>

@@ -50,8 +50,7 @@ class AssetCardForm(models.TransientModel):
     )
     p_asset_codes = fields.Char(
         string="Asset Reference",
-        help="รหัสทรัพย์สิน (คั่นหลายรายการด้วยเครื่องหมายจุลภาค) "
-        "ใช้เมื่อเปิดรายงานจากเมนูโดยไม่มีทรัพย์สินที่เลือกไว้",
+        help="Asset codes (comma-separated) used when the report is opened from the menu without a selected asset",
     )
 
     def get_locale(self):

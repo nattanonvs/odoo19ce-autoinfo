@@ -1,6 +1,7 @@
 # Copyright 2026 OD19
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0)
 
+from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
@@ -15,8 +16,18 @@ class TestDocumentPullGuards(AccountTestInvoicingCommon):
 
     def test_check_editable_raises_when_posted(self):
         bill = self.init_invoice(
-            "in_invoice", partner=self.partner_a, post=True, amounts=[100.0]
+            "in_invoice", partner=self.partner_a, amounts=[100.0]
         )
+        # The Thai tax module (l10n_th_account_tax) blocks posting a purchase
+        # bill with VAT until its tax invoice number and date are filled in.
+        if bill.tax_invoice_ids:
+            bill.tax_invoice_ids.write(
+                {
+                    "tax_invoice_number": "TEST-TINV-001",
+                    "tax_invoice_date": fields.Date.today(),
+                }
+            )
+        bill.action_post()
         with self.assertRaises(UserError):
             bill._od19_pull_check_editable()
 

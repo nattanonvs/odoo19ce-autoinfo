@@ -9,6 +9,7 @@
         "stock",
         "sale",
         "account",
+        "od19_validation",
         "od19_service_warranty",
         "od19_delivery_label",
     ],

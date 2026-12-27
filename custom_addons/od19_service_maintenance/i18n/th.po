@@ -1,0 +1,47 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* od19_service_maintenance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-21 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_service_maintenance
+#. odoo-python
+#: code:addons/od19_service_maintenance/models/:0
+msgid "Cannot assign this request because neither a Maintenance Team nor a Technician is set. Go to Maintenance Request › Assigned To, then select a maintenance team or a technician and try again."
+msgstr "ไม่สามารถมอบหมายคำขอนี้ได้ เนื่องจากยังไม่ได้กำหนดทั้งทีมซ่อมบำรุงและช่างเทคนิค กรุณาไปที่ คำขอซ่อมบำรุง › มอบหมายให้ แล้วเลือกทีมซ่อมบำรุงหรือช่างเทคนิค แล้วลองอีกครั้ง"
+
+#. module: od19_service_maintenance
+#. odoo-python
+#: code:addons/od19_service_maintenance/models/:0
+msgid "Cannot cancel this request because no Cancel Reason is recorded. Go to Maintenance Request › Cancel Reason, then enter why the request is being cancelled and try again."
+msgstr "ไม่สามารถยกเลิกคำขอนี้ได้ เนื่องจากยังไม่ได้บันทึกเหตุผลการยกเลิก กรุณาไปที่ คำขอซ่อมบำรุง › เหตุผลการยกเลิก แล้วกรอกเหตุผลที่ยกเลิกคำขอ แล้วลองอีกครั้ง"
+
+#. module: od19_service_maintenance
+#. odoo-python
+#: code:addons/od19_service_maintenance/models/:0
+msgid "Cannot complete the service because some issued parts are not yet accounted for. Go to Maintenance Request › Parts, then mark the issued quantity as used or returned on every part line and try again."
+msgstr "ไม่สามารถปิดงานบริการได้ เนื่องจากอะไหล่ที่จ่ายออกไปบางรายการยังไม่ถูกบันทึก กรุณาไปที่ คำขอซ่อมบำรุง › อะไหล่ แล้วทำเครื่องหมายปริมาณที่จ่ายออกไปว่าใช้ไปแล้วหรือคืนแล้วในทุกบรรทัดอะไหล่ แล้วลองอีกครั้ง"
+
+#. module: od19_service_maintenance
+#. odoo-python
+#: code:addons/od19_service_maintenance/models/:0
+msgid "Cannot mark the parts as ready because not all requested parts have been issued yet. Go to Maintenance Request › Parts, then issue every part line up to the requested quantity and try again."
+msgstr "ไม่สามารถทำเครื่องหมายว่าอะไหล่พร้อมได้ เนื่องจากยังไม่ได้จ่ายอะไหล่ที่ขอมาครบทุกรายการ กรุณาไปที่ คำขอซ่อมบำรุง › อะไหล่ แล้วจ่ายอะไหล่ทุกบรรทัดให้ครบตามปริมาณที่ขอ แล้วลองอีกครั้ง"
+
+#. module: od19_service_maintenance
+#. odoo-python
+#: code:addons/od19_service_maintenance/models/:0
+msgid "Cannot reopen this request because no Reopen Reason is recorded. Go to Maintenance Request › Reopen Reason, then enter why the request is being reopened and try again."
+msgstr "ไม่สามารถเปิดคำขอนี้อีกครั้งได้ เนื่องจากยังไม่ได้บันทึกเหตุผลการเปิดใหม่ กรุณาไปที่ คำขอซ่อมบำรุง › เหตุผลการเปิดใหม่ แล้วกรอกเหตุผลที่เปิดคำขอใหม่ แล้วลองอีกครั้ง"
+

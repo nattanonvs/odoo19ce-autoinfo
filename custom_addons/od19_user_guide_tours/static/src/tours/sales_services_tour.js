@@ -19,12 +19,12 @@ registry.category("web_tour.tours").add("od19_sales_services_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "sale.sale_menu_root",
-            markup(_t("Let's follow the <b>Sales Services</b> tickets (บริการลูกค้า)."))
+            markup(_t("Let's follow the <b>Sales Services</b> tickets."))
         ),
 
         // --- My Service Tickets ---
         {
-            trigger: navSection("Sales Services"),
+            trigger: navSection("After-Sales"),
             content: markup(_t("Open the <b>Sales Services</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",
@@ -50,7 +50,7 @@ registry.category("web_tour.tours").add("od19_sales_services_tour", {
 
         // --- All Service Tickets ---
         {
-            trigger: navSection("Sales Services"),
+            trigger: navSection("After-Sales"),
             content: markup(_t("Reopen the <b>Sales Services</b> menu.")),
             tooltipPosition: "bottom",
             run: "click",

@@ -1,0 +1,41 @@
+name: OD19 Validation Guard
+
+# Static regression guard for the Validation/Feedback and Language standards
+# (`docs/od19_validation_feedback_standard_20261202.md` P7,
+#  `docs/od19_language_standard_20261202.md`).
+#
+# It only inspects the lines *added* by a change, so pre-existing technical
+# debt never blocks a pull request — only new regressions do.
+
+on:
+  pull_request:
+    branches:
+      - "19.0"
+  push:
+    branches:
+      - "19.0"
+
+jobs:
+  i18n-guard:
+    name: Validation & i18n guard
+    runs-on: ubuntu-latest
+    env:
+      BASE_REF: ${{ github.base_ref || '19.0' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch base branch
+        run: git fetch --no-tags origin "$BASE_REF"
+
+      - name: Run validation/i18n guard
+        run: |
+          python .github/scripts/check_od19_validation_i18n.py \
+            --base "origin/$BASE_REF"

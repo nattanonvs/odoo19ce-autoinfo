@@ -7,7 +7,7 @@ class Od19PurchaseTermTemplate(models.Model):
     _order = "term_type, name"
 
     name = fields.Char(
-        string="Template Name / ชื่อแม่แบบ",
+        string="Template Name",
         required=True,
     )
     term_type = fields.Selection(
@@ -18,16 +18,16 @@ class Od19PurchaseTermTemplate(models.Model):
             ("shipment", "เงื่อนไขการขนส่ง / Shipment"),
             ("weight", "น้ำหนัก / Weight"),
         ],
-        string="Term Type / ประเภทเงื่อนไข",
+        string="Term Type",
         required=True,
         index=True,
     )
     content = fields.Text(
-        string="Content / เนื้อหาเงื่อนไข",
+        string="Content",
         help="The actual terms text that will be inserted into the purchase order.",
     )
     active = fields.Boolean(
-        string="Active / ใช้งาน",
+        string="Active",
         default=True,
     )
 

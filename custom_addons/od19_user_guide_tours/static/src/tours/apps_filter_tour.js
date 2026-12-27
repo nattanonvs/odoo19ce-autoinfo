@@ -1,6 +1,6 @@
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
-import { stepUtils, navSection, waitForAction } from "@od19_user_guide_tours/tours/tour_utils";
+import { stepUtils, navSection, navItem, waitForAction } from "@od19_user_guide_tours/tours/tour_utils";
 import { markup } from "@odoo/owl";
 
 /**
@@ -20,7 +20,13 @@ registry.category("web_tour.tours").add("od19_apps_filter_tour", {
             markup(_t("Let's open the pre-filtered <b>OD19 Modules</b> Apps view."))
         ),
         {
-            trigger: navSection("OD19 Modules"),
+            trigger: navSection("OD19 Tools"),
+            content: markup(_t("Open the <b>OD19 Tools</b> menu.")),
+            tooltipPosition: "bottom",
+            run: "click",
+        },
+        {
+            trigger: navItem("OD19 Modules"),
             content: markup(_t("Open <b>OD19 Modules</b>.")),
             tooltipPosition: "bottom",
             run: "click",

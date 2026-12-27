@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Default view: calendar, so a user just picks a slot and saves. -->
+    <!-- Default view: calendar, so a user just picks a slot and saves.
+         Opens on the month scale; the scale selector in the top bar lets the
+         user switch to day, week or year on the fly. -->
     <record id="view_meeting_room_booking_calendar" model="ir.ui.view">
         <field name="name">od19.meeting.room.booking.calendar</field>
         <field name="model">od19.meeting.room.booking</field>
@@ -9,7 +11,67 @@
                       date_start="start_datetime"
                       date_stop="end_datetime"
                       color="room_id"
+                      mode="month"
+                      quick_create="false">
+                <field name="name"/>
+                <field name="room_id"/>
+                <field name="organizer_id"/>
+                <field name="participant_count"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Shortcut calendars: same model, same fields, only the opening scale
+         differs. Each view keeps its own remembered scale, so a shortcut always
+         starts on the scale it advertises. -->
+    <record id="view_meeting_room_booking_calendar_day" model="ir.ui.view">
+        <field name="name">od19.meeting.room.booking.calendar.day</field>
+        <field name="model">od19.meeting.room.booking</field>
+        <field name="arch" type="xml">
+            <calendar string="Meeting Room Bookings"
+                      date_start="start_datetime"
+                      date_stop="end_datetime"
+                      color="room_id"
+                      mode="day"
+                      quick_create="false">
+                <field name="name"/>
+                <field name="room_id"/>
+                <field name="organizer_id"/>
+                <field name="participant_count"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_meeting_room_booking_calendar_week" model="ir.ui.view">
+        <field name="name">od19.meeting.room.booking.calendar.week</field>
+        <field name="model">od19.meeting.room.booking</field>
+        <field name="arch" type="xml">
+            <calendar string="Meeting Room Bookings"
+                      date_start="start_datetime"
+                      date_stop="end_datetime"
+                      color="room_id"
                       mode="week"
+                      quick_create="false">
+                <field name="name"/>
+                <field name="room_id"/>
+                <field name="organizer_id"/>
+                <field name="participant_count"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_meeting_room_booking_calendar_month" model="ir.ui.view">
+        <field name="name">od19.meeting.room.booking.calendar.month</field>
+        <field name="model">od19.meeting.room.booking</field>
+        <field name="arch" type="xml">
+            <calendar string="Meeting Room Bookings"
+                      date_start="start_datetime"
+                      date_stop="end_datetime"
+                      color="room_id"
+                      mode="month"
                       quick_create="false">
                 <field name="name"/>
                 <field name="room_id"/>
@@ -124,6 +186,38 @@
         <field name="name">Meeting Room Bookings</field>
         <field name="res_model">od19.meeting.room.booking</field>
         <field name="view_mode">calendar,list,form</field>
+        <field name="search_view_id" ref="view_meeting_room_booking_search"/>
+        <field name="context">{'search_default_upcoming': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Pick a room and a time slot, then save — your booking is confirmed right away.</p></field>
+    </record>
+
+    <!-- Shortcut actions: each pins one of the scale-specific calendars so the
+         menu jumps straight to the requested daily / weekly / monthly view. -->
+    <record id="action_meeting_room_booking_day" model="ir.actions.act_window">
+        <field name="name">Daily View</field>
+        <field name="res_model">od19.meeting.room.booking</field>
+        <field name="view_mode">calendar</field>
+        <field name="views">[(ref('view_meeting_room_booking_calendar_day'), 'calendar')]</field>
+        <field name="search_view_id" ref="view_meeting_room_booking_search"/>
+        <field name="context">{'search_default_upcoming': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Pick a room and a time slot, then save — your booking is confirmed right away.</p></field>
+    </record>
+
+    <record id="action_meeting_room_booking_week" model="ir.actions.act_window">
+        <field name="name">Weekly View</field>
+        <field name="res_model">od19.meeting.room.booking</field>
+        <field name="view_mode">calendar</field>
+        <field name="views">[(ref('view_meeting_room_booking_calendar_week'), 'calendar')]</field>
+        <field name="search_view_id" ref="view_meeting_room_booking_search"/>
+        <field name="context">{'search_default_upcoming': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Pick a room and a time slot, then save — your booking is confirmed right away.</p></field>
+    </record>
+
+    <record id="action_meeting_room_booking_month" model="ir.actions.act_window">
+        <field name="name">Monthly View</field>
+        <field name="res_model">od19.meeting.room.booking</field>
+        <field name="view_mode">calendar</field>
+        <field name="views">[(ref('view_meeting_room_booking_calendar_month'), 'calendar')]</field>
         <field name="search_view_id" ref="view_meeting_room_booking_search"/>
         <field name="context">{'search_default_upcoming': 1}</field>
         <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Pick a room and a time slot, then save — your booking is confirmed right away.</p></field>

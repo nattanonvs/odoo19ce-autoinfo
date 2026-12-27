@@ -12,8 +12,10 @@ Odoo 19 adaptations applied to ``jrxml/ar_ap_card_report.jrxml``:
   ``aa.user_type_id -> account_account_type.type`` join is replaced by the
   ``account_account.account_type`` selection (``asset_receivable`` /
   ``liability_payable``).
-* ``res_partner.customer`` / ``res_partner.supplier`` are replaced by
-  ``customer_rank`` / ``supplier_rank``.
+* ``res_partner.customer`` / ``res_partner.supplier`` boolean flags drive the
+  AR/AP scope filter (``rp.customer`` / ``rp.supplier``), matching the legacy
+  jrxml; the ``customer_rank`` / ``supplier_rank`` columns are not used because
+  Odoo inflates them and they cannot be reset.
 * ``account_move.payment_id`` was removed; the payment is now reached through
   the reverse join ``account_payment.move_id = account_move.id``.
 * ``account_move.voucher_running_no`` -> ``account_payment.od19_voucher_no`` and
@@ -52,7 +54,7 @@ class ArApCardReport(models.TransientModel):
         string="Date Type",
         default="AD",
         required=True,
-        help="AD = คริสตศักราช\nBE = พุทธศักราช",
+        help="AD = Christian Era\nBE = Buddhist Era",
     )
     date_format = fields.Selection(
         [(value, value) for value in DATE_FORMATS],
@@ -75,13 +77,13 @@ class ArApCardReport(models.TransientModel):
         "res.partner",
         relation="od19_ar_ap_card_report_customer_rel",
         string="Customer",
-        domain=[("customer_rank", ">", 0)],
+        domain=[("customer", "=", True)],
     )
     vendor_ids = fields.Many2many(
         "res.partner",
         relation="od19_ar_ap_card_report_vendor_rel",
         string="Vendor",
-        domain=[("supplier_rank", ">", 0)],
+        domain=[("supplier", "=", True)],
     )
 
     def _legacy_date_text(self, value):
@@ -94,7 +96,12 @@ class ArApCardReport(models.TransientModel):
     def get_parameters(self):
         """Values handed to jasperstarter as ``-P key=value``."""
         partner_ids = self.customer_ids if self.p_Type == "ar" else self.vendor_ids
+        # ar_ap_card_report.jrxml declares neither p_language nor p_locale, and
+        # jasperstarter fails on parameters the report does not declare, so keep
+        # only p_DateFormat from the shared defaults.
         parameters = self.get_common_parameters()
+        parameters.pop("p_language", None)
+        parameters.pop("p_locale", None)
         parameters.update(
             {
                 "p_AccountCodeText": ", ".join(self.account_ids.mapped("code"))

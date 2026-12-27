@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_od19_di_user,access.od19.delivery.instruction.user,model_od19_delivery_instruction,group_od19_delivery_instruction_user,1,1,1,0
+access_od19_di_admin,access.od19.delivery.instruction.admin,model_od19_delivery_instruction,group_od19_delivery_instruction_admin,1,1,1,1
+access_od19_di_line_user,access.od19.delivery.instruction.line.user,model_od19_delivery_instruction_line,group_od19_delivery_instruction_user,1,1,1,1
+access_od19_di_line_admin,access.od19.delivery.instruction.line.admin,model_od19_delivery_instruction_line,group_od19_delivery_instruction_admin,1,1,1,1
+access_od19_di_reason_user,access.od19.delivery.instruction.reason.user,model_od19_delivery_instruction_reason,group_od19_delivery_instruction_user,1,1,1,1
+access_od19_di_reason_admin,access.od19.delivery.instruction.reason.admin,model_od19_delivery_instruction_reason,group_od19_delivery_instruction_admin,1,1,1,1
+access_sale_order_di_user,access.sale.order.di.user,sale.model_sale_order,group_od19_delivery_instruction_user,1,0,0,0
+access_sale_order_line_di_user,access.sale.order.line.di.user,sale.model_sale_order_line,group_od19_delivery_instruction_user,1,0,0,0
+access_stock_picking_di_user,access.stock.picking.di.user,stock.model_stock_picking,group_od19_delivery_instruction_user,1,0,0,0
+access_stock_move_di_user,access.stock.move.di.user,stock.model_stock_move,group_od19_delivery_instruction_user,1,0,0,0

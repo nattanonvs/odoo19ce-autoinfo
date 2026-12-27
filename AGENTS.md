@@ -1,88 +1,58 @@
 # AGENTS.md — กฎการทำงานของ AI Agent (Odoo 19 CE · AutoInfo)
 
-- **ผลบังคับใช้**: AI agent ทุกตัวที่ทำงานใน repository นี้ (Codex, Claude Code, Trae, Gemini ฯลฯ)
-- **สถานะ**: LOCKED — ห้าม agent แก้ไขไฟล์นี้เอง ต้องได้รับอนุมัติจากผู้ใช้เป็นรายครั้ง
-- Repository: `nattanonvs/odoo19ce-autoinfo` · branch หลัก: `19.0` · ฐานข้อมูลที่ใช้: `odoo19_pdev`
+> **EN**: Index only. Detailed rules live in `docs/agents/*.md`. · **TH**: ไฟล์นี้เป็น **ดัชนีเท่านั้น** กฎฉบับละเอียดอยู่ใน `docs/agents/*.md`
+
+- **ผลบังคับใช้ (Scope)**: AI agent ทุกตัวที่ทำงานใน repository นี้ (Codex, Claude Code, Trae, Gemini ฯลฯ)
+- **สถานะ (Status)**: **LOCKED** — agent **ห้ามแก้** ไฟล์นี้และไฟล์ใน `docs/agents/` เอง ต้องได้อนุมัติจากผู้ใช้เป็นรายครั้ง
+- **Revision**: r10 (2026-12-18) — **ทุกลายการเปลี่ยนแปลง (install/update) ต้องมีผลกับ `odoo19_pdev` และ `odoo19_hist` พร้อมกันใน S1** · **ลบฐานข้อมูล `odoo19_puat` ออกจากระบบทั้งหมด** · **อนุญาตให้รีสตาร์ท Odoo / DB / PostgreSQL / service อื่นได้เอง ไม่จำกัดจำนวนครั้ง** (ย้ายออกจาก HARD LOCK) · **ยกเลิกตัวนับการติดตั้ง/อัปเดต 10 ครั้ง**
+- **Revision history**: r9 (2026-11-26) S2 ติดตั้งลง `odoo19_hist` เพิ่มจาก `odoo19_puat` · r8 (2026-11-22) S1 ต้อง deploy โค้ดขึ้น release + restart `8070` ทันทีหลัง `-u` pdev (อัตโนมัติ) และถ้า start ไม่ขึ้นต้องกู้ server กลับมาให้ได้ · r7 (2026-11-21) S1 เดินอัตโนมัติทันทีหลังเทสต์ผ่าน (การถือ lease = ขั้นตอนปฏิบัติ; restart `8070` ยังเป็น Destructive) · r6 (2026-11-20) ยกเครื่องโครงสร้าง + Capability-based + Delivery Pipeline time-box · r5 (2026-11-19) pdev-first delivery · r4 (2026-11-19) worktree hygiene · r3 (2026-11-12) self install/update + counter · r2 (2026-11-10) Resource-Scoped Lease (แทน Single-writer)
+- **Repository**: `nattanonvs/odoo19ce-autoinfo` · branch หลัก `19.0` · ฐานข้อมูลหลัก `odoo19_pdev` + `odoo19_hist` (**อัปเดตพร้อมกันทุกครั้งที่เปลี่ยนโค้ด**)
 
 ---
 
-## 1. ระดับความเสี่ยง และสิทธิ์การอนุมัติ
+## สารบัญ (Index)
 
-### 1.1 ปลอดภัย — ทำได้เลย ไม่ต้องรออนุมัติ
-
-งานต่อไปนี้ agent ดำเนินการได้เองทันที โดยยังต้องปฏิบัติตามกฎข้ออื่น ๆ ครบถ้วน:
-
-| ประเภท | ตัวอย่าง |
-|---|---|
-| อ่าน / ค้นหา / ตรวจสอบ (read-only) | อ่านไฟล์, grep, glob, `git status` / `log` / `diff` / `show` / `fsck` / `branch -a` |
-| แก้ไข / สร้างไฟล์ในขอบเขตที่อนุญาต | ไฟล์ภายใต้ `custom_addons/`, `docs/` และ config ของโปรเจกต์ |
-| ตรวจสอบแบบ static (ไม่แตะ DB) | `py_compile`, ตรวจ XML well-formed, linter |
-| จัดการ staging / branch ท้องถิ่น | `git add <path>`, `git restore --staged`, สร้าง branch `feature/*`, `codex/*` |
-| เก็บงานชั่วคราวแบบไม่ลบ | `git stash push` |
-| **`git commit` (local)** | commit บนเครื่อง หลังผ่าน Pre-flight (ข้อ 2) และทำตามข้อ 3 |
-
-> **`git commit` (local) ปลดการรออนุมัติ** เพราะย้อนกลับได้ง่ายด้วย `git reset` / `git revert` และมี Pre-flight (ข้อ 2) คอยกันการชนกันของหลาย agent
-> ⚠️ ต้อง **ผ่าน Pre-flight ทุกครั้ง** ก่อน commit เสมอ
-
-### 1.2 HARD LOCK — ต้องอนุมัติจากผู้ใช้เป็นรายครั้งเสมอ
-
-| # | การกระทำที่ห้าม | เหตุผล |
+| ไฟล์ | เนื้อหา | เดิมคือ |
 |---|---|---|
-| 1 | `git push` ทุกกรณี (รวม `--tags`) | ป้องกันประวัติบน remote เสียหาย |
-| 2 | `git push --force` / `--force-with-lease` | เขียนประวัติทับของจริง |
-| 3 | push เข้า `19.0` / `main` / `master` โดยตรง | branch หลักต้องผ่านการรีวิว |
-| 4 | `git commit --amend` / `rebase` / `squash` / `reset --hard` / history rewrite | เขียนประวัติใหม่ = SHA เปลี่ยนทั้งหมด |
-| 5 | `git config` แก้ค่าใด ๆ (รวม `core.hooksPath`) | เปลี่ยนสภาพแวดล้อมของเครื่อง |
-| 6 | `git stash drop` / `git clean -fdx` | ลบงานที่ยังไม่ได้ commit |
-| 7 | ติดตั้ง / แก้ไข / ลบ ไฟล์ใน `.git/hooks/` | กระทบทุก agent บนเครื่องนี้ |
+| [01-capabilities.md](docs/agents/01-capabilities.md) | 4 capability + ตารางคำสั่ง + การขออนุมัติ | §1 |
+| [02-isolation.md](docs/agents/02-isolation.md) | AGENT_ID · worktree · port/DB · Pre-flight · ทดสอบขนาน | §0 §3 §6 §9 §12 |
+| [03-lease.md](docs/agents/03-lease.md) | Resource Lease Protocol | §2 |
+| [04-delivery.md](docs/agents/04-delivery.md) | Delivery Pipeline (time-box) · commit · push · deploy | §4 §5 §11 |
+| [05-security.md](docs/agents/05-security.md) | Secrets · ห้ามแก้ core · ไฟล์ต้องห้าม commit | §7 §8 |
+| [06-quality.md](docs/agents/06-quality.md) | Test gate · verify-before-claim · การรายงานผล | §10 |
 
-ข้อยกเว้นของข้อ 1–3: ผู้ใช้สั่งอนุมัติเป็นรายครั้ง แล้วตั้งค่า `OD19_PUSH_APPROVED=1` ก่อนสั่ง push
+---
 
-## 2. Single-writer — ทำงานได้ทีละ agent เท่านั้น
+## Capability (4 ระดับ)
 
-ก่อนเริ่มงานทุกครั้ง ต้องผ่าน Pre-flight ทั้ง 4 ข้อ:
+| Capability | ตัวอย่าง | Gate |
+|---|---|---|
+| **Read** | อ่าน/grep/glob, `git status·log·diff·show·fsck·branch -a` | ไม่ต้องอนุมัติ · ขนานไม่จำกัด |
+| **Write-Scope** | แก้ `custom_addons/`·`docs/`·config ใน worktree ตัวเอง; commit/push branch ตัวเอง | ทำได้เองหลังผ่าน Pre-flight |
+| **Shared-Resource** | เขียน/`-u` บน DB แชร์ (`odoo19_pdev`, `odoo19_hist`), port `8070`, **รีสตาร์ท Odoo/PostgreSQL/service อื่น**, `git worktree/gc`, ไฟล์ hot (`AGENTS.md`, `odoo.conf`, `run-tests.ps1`) | **ต้องถือ lease** |
+| **Destructive** | `push --force` · push เข้า `19.0/main` · amend/rebase/`reset --hard` · `git config` · `stash drop`/`clean -fdx` · `.git/hooks/` | **HARD LOCK** อนุมัติรายครั้ง |
 
-1. `git log -1 --oneline` → จดค่า HEAD ไว้
-2. `git status -sb` → ต้องไม่มีไฟล์ที่ agent อื่นกำลังแก้ค้างอยู่
-3. ต้องไม่มีไฟล์ `.git/index.lock`
-4. HEAD ต้องไม่เปลี่ยนภายใน 2 นาที
+> **รีสตาร์ทไม่ใช่ Destructive อีกต่อไป (r10)**: การรีสตาร์ท Odoo instance (`8070`), PostgreSQL service, database และ service อื่น ๆ เพื่อให้การเปลี่ยนแปลงมีผล **ทำได้เอง ไม่จำกัดจำนวนครั้ง ไม่ต้องขออนุมัติ** (ย้ายจาก Destructive → Shared-Resource) โดยต้อง verify ว่า instance กลับมา online และถ้าไม่ขึ้นต้องกู้กลับมาให้ได้เสมอ ดู [01-capabilities.md §4](docs/agents/01-capabilities.md)
 
-ถ้าข้อใดไม่ผ่าน → **หยุดทันที** และรายงานผู้ใช้ ห้ามฝืนทำงานต่อ
+---
 
-## 3. กฎการ commit (ทำได้เองหลังผ่าน Pre-flight — ไม่ต้องรออนุมัติ)
+## พอร์ต / DB
 
-- รูปแบบ Conventional Commits: `<type>(<scope>): <description>`
-  - type: `feat` `fix` `docs` `style` `refactor` `perf` `test` `build` `ci` `chore` `revert`
-- 1 commit = 1 โดเมนงาน ห้ามรวมหลายโดเมนใน commit เดียว
-- บรรทัดแรกใช้ present tense / imperative mood และยาวไม่เกิน 72 ตัวอักษร
-- ระบุไฟล์เป็นรายชื่อชัดเจน (`git add <path>` หรือ `git commit -- <path>`) **ห้าม** `git add -A` หรือ `git add .`
-- ห้าม commit ไฟล์ที่ `.gitignore` ครอบไว้ — ตรวจก่อนด้วย `git check-ignore -v --no-index <path>`
+| การใช้งาน | ค่า | หมายเหตุ |
+|---|---|---|
+| Odoo dev/prod (แชร์) | `8070` | restart ได้เอง (verify online / กู้คืนให้ได้เสมอ) |
+| Test ต่อ agent | `8081`–`8099` | ผูกกับ AGENT_ID ห้ามซ้ำ |
+| DB หลัก (แชร์) | `odoo19_pdev`, `odoo19_hist` | ต้องถือ lease ถ้าเขียน · **S1 อัปเดตทั้งคู่ทันทีพร้อมกัน** |
+| DB ทดสอบส่วนตัว | `odoo19_t_<AGENT_ID>` | สร้างจาก template ของตัวเอง |
+| Release addons path | `C:\odoo-dev\od19_release\custom_addons` | instance หลักโหลดจากที่นี่ |
 
-## 4. กฎการ push (ทำได้เมื่อได้รับอนุมัติแล้วเท่านั้น)
+---
 
-- push ได้เฉพาะ branch งานของตัวเอง (`feature/*`, `codex/*`)
-- ห้าม push ตรงเข้า `19.0` / `main` / `master`
-- หลัง push ต้องรายงาน URL ของ commit/PR ให้ผู้ใช้ทราบ
-- ถ้า push ถูก reject เพราะ remote ใหม่กว่า → หยุดและรายงาน ห้ามใช้ force
+## Delivery Pipeline อย่างย่อ (time-box)
 
-## 5. ความปลอดภัยของข้อมูลลับ (Security)
+1. **S1**: แก้/สร้างโมดูล + **Test ผ่าน** → ติดตั้ง/อัปเดต `odoo19_pdev` **และ `odoo19_hist`** → **deploy โค้ดขึ้น `C:\odoo-dev\od19_release\custom_addons` (ยืนยันไบต์ตรงกัน) → restart `8070` → verify online (ถ้า start ไม่ขึ้น ต้องกู้กลับมาให้ได้)** → commit (แยกโดเมน) **ทันทีโดยไม่ต้องขออนุมัติ** (ถือ lease `db:odoo19_pdev` + `db:odoo19_hist` + `instance:8070` เป็นขั้นตอนปฏิบัติ ไม่ใช่การขออนุมัติ)
+2. **S2**: **+24 ชม.** ไม่มีคำสั่ง/ผลตรวจ → ถือว่าผ่าน → **push**
+3. **S3**: **+24 ชม.** ไม่มีคำสั่ง → ถือว่าผ่าน → **เปิด PR** (feature/* → `19.0`) แล้ว **รออนุมัติ merge**
+4. **S4**: merge เข้า `19.0` แล้ว **+7 วัน** → ตรวจไฟล์ตรงกันทุกไบต์ → **auto-cleanup** ลบ source branch/worktree + ไฟล์ TEST + DB TEST
 
-ห้าม commit ไฟล์เหล่านี้เด็ดขาด:
-
-- `odoo.conf` (มี `db_password`) — ถูก ignore ที่ `.gitignore:28` แล้ว
-- `.env`, `*.key`, `*.pem`, `*.p12`, `id_rsa*`, `credentials*.json`
-- `backups/` (ข้อมูลจริง) — ignore ที่ `.gitignore:69`
-- `data/`, `venv19/`, `pylibs/`, `wkhtmltopdf/bin/`
-
-ก่อน commit ทุกครั้ง ให้ตรวจ `git diff --cached --name-only` ว่าไม่มีไฟล์ตามรายการข้างต้น
-
-## 6. กฎทั่วไปของโปรเจกต์
-
-- ห้ามแก้ไฟล์ core ของ Odoo (`odoo/`, `addons/`) — แก้ได้เฉพาะ `custom_addons/` และ config ของโปรเจกต์
-- ห้ามฝัง credential ลงในคำสั่ง/สคริปต์ ให้อ่านค่าจาก `odoo.conf` ตอนรัน
-- ห้ามรัน Unit Test แทนผู้ใช้ ให้ผู้ใช้รันบน Terminal ของเครื่องเอง
-- ใช้ฐานข้อมูล `odoo19_pdev` เท่านั้น
-
-## 7. ก่อนรายงานผลทุกครั้ง
-
-ระบุให้ครบ: commit SHA (ถ้ามี), ไฟล์ที่แตะ, คำสั่งที่รันจริง, ผลลัพธ์จริง — ห้ามอ้างผลที่ยังไม่ได้รัน
+> รายละเอียด pipeline, ledger และ override อยู่ที่ [04-delivery.md](docs/agents/04-delivery.md)

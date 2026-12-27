@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sales Form UX — แนวทาง B (หัวมินิมอล + แท็บ) · Sale Order + เอกสารที่เกี่ยวข้อง</title>
+<style>
+  :root{
+    --bg:#eef0f4;
+    --sheet:#fff;
+    --line:#e2e5ea;
+    --line-strong:#d3d7de;
+    --ink:#1f2430;
+    --muted:#6b7280;
+    --label:#838a97;
+    --accent:#6c5ce7;
+    --accent-2:#017e84;
+    --accent-soft:#efedfd;
+    --req:#9E2424;
+    --glass:rgba(255,255,255,.72);
+    --glass-line:rgba(255,255,255,.9);
+    --shadow:0 10px 30px rgba(31,36,48,.07);
+    --font:"Sarabun","Noto Sans Thai",Tahoma,"Arial Unicode MS",-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:var(--font);color:var(--ink);
+    background:
+      radial-gradient(1100px 480px at 10% -8%, #e7e3fb 0%, transparent 60%),
+      radial-gradient(900px 480px at 112% -4%, #dbf0ef 0%, transparent 55%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+    padding:26px 18px 90px;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 6px}
+  .lead{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+  .pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:#4b3fd0;font-weight:700;margin-inline-start:6px;vertical-align:middle}
+
+  .nav{position:sticky;top:0;z-index:20;margin:18px 0 22px;padding:8px;display:flex;gap:6px;flex-wrap:wrap;
+    background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--glass-line);border-radius:14px;box-shadow:var(--shadow)}
+  .nav a{text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;padding:8px 14px;border-radius:10px}
+  .nav a:hover{background:#fff}
+  .nav a .n{color:var(--accent);font-weight:800;margin-inline-end:4px}
+
+  section{margin:0 0 36px;scroll-margin-top:76px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-head h2{font-size:16.5px;margin:0}
+  .badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+  .badge.ok{background:#e8f5ee;color:#1f7a4d}
+  .badge.rec{background:#efe9ff;color:#5b46e0}
+  .badge.info{background:#e6f3f4;color:#0b6069}
+  .sec-desc{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 14px;max-width:920px}
+
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0 18px}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-inline-end:5px;vertical-align:middle}
+
+  /* sheet */
+  .sheet{background:var(--sheet);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  .chatbar{height:40px;background:#71639e;display:flex;align-items:center;padding:0 16px;gap:10px}
+  .chatbar .dot{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.25)}
+  .chatbar .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.28);width:120px}
+  .chatbar .spacer{flex:1}
+  .toolbar{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .toolbar .tname{font-weight:800;font-size:15px}
+  .toolbar .tstat{font-size:11px;color:#fff;background:#9aa0ad;padding:2px 9px;border-radius:999px}
+  .toolbar .spacer{flex:1}
+  .btn{font-size:12px;font-weight:600;padding:7px 13px;border-radius:9px;border:1px solid var(--line-strong);background:#fff;color:var(--ink)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+  .btn.menu{padding:7px 10px}
+  .sheet-body{padding:20px 22px 26px}
+
+  /* stat rail */
+  .statbox{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .stat{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:8px 12px;font-size:12px;color:var(--muted);background:#fbfbfd}
+  .stat b{color:var(--ink);font-size:15px;font-weight:800}
+  .stat .ic{width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:#5b46e0;display:grid;place-items:center;font-size:11px}
+
+  .doc-title{font-size:20px;font-weight:800;margin:2px 0 3px}
+  .doc-sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+
+  .row{display:grid;gap:16px}
+  .row.c2{grid-template-columns:1fr 1fr}
+  .row.c3{grid-template-columns:1fr 1fr 1fr}
+  @media(max-width:900px){.row.c2,.row.c3{grid-template-columns:1fr}}
+
+  .grp-title{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:#5b46e0;margin:0 0 12px}
+  .grp-title::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--accent)}
+  .grp-title .hint{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:500;font-size:11px}
+  .divider{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:20px 0 18px}
+
+  .fields{display:grid;gap:10px}
+  .fields.two{grid-template-columns:1fr 1fr}
+  .fields.three{grid-template-columns:1fr 1fr 1fr}
+  @media(max-width:760px){.fields.two,.fields.three{grid-template-columns:1fr}}
+  .fld{border:1px solid var(--line-strong);border-radius:9px;background:#fff;padding:6px 11px 7px;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+  .fld .lbl{font-size:11px;color:var(--label);line-height:1.2;margin-bottom:2px}
+  .fld .lbl .own{color:#c4c8d0;font-size:9.5px}
+  .fld .val{font-size:13.5px;color:var(--ink);line-height:1.35}
+  .fld .val.ph{color:#b6bbc5}
+  .fld.req-empty{box-shadow:inset 0 -2px 0 var(--req);border-color:#e6c9c9}
+  .fld.readonly{background:#f7f8fa}
+  .fld.wide{grid-column:1 / -1}
+
+  /* compact collapsible line */
+  .collapse{border:1px solid var(--line-strong);border-radius:9px;background:#f7f8fa;padding:9px 12px;margin-top:14px;display:flex;align-items:center;gap:10px;font-size:12.5px}
+  .collapse b{font-weight:700}
+  .collapse .toggle{margin-inline-start:auto;color:var(--accent);font-weight:700;font-size:11.5px}
+
+  /* tabs */
+  .tabs{display:flex;gap:4px;margin:22px 0 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .tabs span{font-size:12.5px;padding:8px 12px;color:var(--muted);border-bottom:2px solid transparent}
+  .tabs span.on{color:#5b46e0;font-weight:700;border-bottom-color:var(--accent)}
+  .tab-body{padding:18px 2px 2px}
+  .subtle{font-size:11.5px;color:var(--muted)}
+
+  /* annotation */
+  .note{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#4b5563;background:#f6f7fb;border:1px dashed var(--line-strong);border-radius:10px;padding:10px 12px;margin-top:16px;line-height:1.6}
+  .note .k{font-weight:800;color:var(--accent);white-space:nowrap}
+
+  /* change chips */
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 0}
+  .chip{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted);background:#fff}
+  .chip.new{background:#efe9ff;border-color:#d9d0ff;color:#5b46e0}
+  .chip.move{background:#e6f3f4;border-color:#c3e6e8;color:#0b6069}
+
+  /* tables */
+  table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:12.5px}
+  table.t th,table.t td{padding:10px 13px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+  table.t th{background:#f7f8fb;font-size:11.5px;color:#4b5563;font-weight:700}
+  table.t tr:last-child td{border-bottom:none}
+  code{background:#f1f2f6;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:11px}
+  .foot{margin-top:26px;font-size:12.5px;color:var(--muted);line-height:1.75;border-top:1px solid var(--line);padding-top:16px}
+  .toc-inline{color:#5b46e0;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>หน้าฟอร์มขาย — แนวทาง B “หัวมินิมอล + แท็บ”<span class="pill">Sale Order + เอกสารที่เกี่ยวข้อง</span></h1>
+  <p class="lead">ปรับจากโจทย์ทีมเซลล์: ครีน โล่ง สะอาดตา และจัดฟิลด์ที่เกี่ยวข้องให้อยู่ร่วมกลุ่มกัน ·
+     ที่เลือกไว้คือแนวทาง <b>B</b> — หัวฟอร์มเหลือเฉพาะฟิลด์ที่ใช้บ่อย ที่เหลือย้ายเข้าแท็บที่มีหัวข้อชัดเจน ·
+     เอกสารนี้เป็น <b>mockup ให้รีวิว</b> ยังไม่แก้โค้ดจริง</p>
+
+  <nav class="nav">
+    <a href="#principles"><span class="n">1</span>หลักการออกแบบ</a>
+    <a href="#so"><span class="n">2</span>Sale Order (ฟอร์มหลัก)</a>
+    <a href="#map"><span class="n">3</span>แผนย้ายฟิลด์</a>
+    <a href="#di"><span class="n">4</span>Delivery Instruction</a>
+    <a href="#br"><span class="n">5</span>Billing Request</a>
+  </nav>
+
+  <div class="legend">
+    <span><i style="background:#e2e5ea"></i>ฟิลด์ปกติ</span>
+    <span><i style="background:#f7f8fa"></i>อ่านอย่างเดียว / ระบบคำนวณ</span>
+    <span><i style="background:#9E2424"></i>จำเป็น-ยังว่าง (ขีดเส้นใต้แดงเท่านั้น)</span>
+    <span><i style="background:#6c5ce7"></i>หัวข้อกลุ่ม</span>
+    <span><i style="background:#e6f3f4"></i>ย้ายตำแหน่ง</span>
+  </div>
+
+  <!-- ================= 1 PRINCIPLES ================= -->
+  <section id="principles">
+    <div class="sec-head"><h2>1 · หลักการออกแบบร่วม (ใช้ทั้งชุดเอกสาร)</h2><span class="badge rec">Design language</span></div>
+    <div class="sheet" style="padding:18px 20px">
+      <div class="row c2">
+        <div>
+          <div class="grp-title">หัวฟอร์ม (Header)</div>
+          <ul style="margin:0;padding-inline-start:18px;font-size:13px;line-height:1.9;color:#374151">
+            <li>เหลือ <b>ไม่เกิน 2 กลุ่ม × 4 ฟิลด์</b> เฉพาะที่เซลล์ใช้ทุกวัน</li>
+            <li>กลุ่มซ้าย = คู่ค้า/ผู้ติดต่อ · กลุ่มขวา = เงื่อนไขเอกสาร</li>
+            <li>ที่อยู่ (Invoice/Delivery) ย่อเป็นบรรทัดเดียว กดขยายได้</li>
+            <li>ปุ่มที่ใช้นาน ๆ ครั้ง ย้ายเข้าเมนู <code>⋯</code></li>
+          </ul>
+        </div>
+        <div>
+          <div class="grp-title">แท็บ (Tabs)</div>
+          <ul style="margin:0;padding-inline-start:18px;font-size:13px;line-height:1.9;color:#374151">
+            <li>แต่ละแท็บ = 1 โดเมนงาน มีหัวข้อย่อยภายในชัดเจน</li>
+            <li>เรียงตามลำดับที่เซลล์ใช้: Lines → Project &amp; Billing → Delivery &amp; Billing → Other Info → Terms</li>
+            <li>แท็บที่ไม่เกี่ยวในบริบท (เช่น Stamp) ซ่อนอัตโนมัติ</li>
+            <li>ปุ่มสถิติ (stat) เปิดแท็บที่ตรงกันได้ทันที</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note"><span class="k">ยึดตามมาตรฐานที่ทีมตั้งไว้ →</span>
+        ฟิลด์จำเป็นว่าง = ขีดเส้นใต้แดงอย่างเดียว · ไม่มีป้าย “Optional” · ป้ายไม่ผสมสองภาษา · ช่องว่างด้วย Glass · ปุ่มทุกสถานะพื้นหลังโปร่งใส</div>
+    </div>
+  </section>
+
+  <!-- ================= 2 SALE ORDER ================= -->
+  <section id="so">
+    <div class="sec-head"><h2>2 · Sale Order (Quotation / Order / Proforma)</h2><span class="badge rec">ฟอร์มหลัก</span></div>
+    <p class="sec-desc">จากเดิม 13+ ฟิลด์เรียงราบในหัวฟอร์ม → เหลือ <b>8 ฟิลด์ใน 2 กลุ่ม</b> + ที่อยู่แบบย่อ ส่วนที่เหลือย้ายเข้าแท็บ “Project &amp; Billing” และ “Other Info”</p>
+
+    <div class="sheet">
+      <div class="chatbar"><span class="dot"></span><span class="bar"></span><span class="spacer"></span><span class="bar" style="width:40px"></span></div>
+      <div class="toolbar">
+        <span class="tname">S00042</span><span class="tstat">Quotation</span>
+        <span class="spacer"></span>
+        <span class="btn ghost">ส่งอีเมล</span>
+        <span class="btn">Change Delivery Date</span>
+        <span class="btn primary">ยืนยัน</span>
+        <span class="btn menu" title="เมนูรวมปุ่มที่ใช้น้อย">⋯</span>
+      </div>
+      <div class="sheet-body">
+
+        <div class="statbox">
+          <span class="stat"><span class="ic">฿</span><b>2</b> Invoices</span>
+          <span class="stat"><span class="ic">▤</span><b>1</b> Deliveries</span>
+          <span class="stat"><span class="ic">◷</span><b>8</b> Unbilled TS</span>
+          <span class="stat"><span class="ic">✓</span> Delivery</span>
+          <span class="stat"><span class="ic">◱</span> Billing Request</span>
+          <span class="stat"><span class="ic">∿</span> Cost &amp; Profit</span>
+        </div>
+
+        <div class="doc-title">S00042</div>
+        <div class="doc-sub">ABC Construction Co., Ltd.</div>
+
+        <!-- minimal header: 2 groups x 4 -->
+        <div class="row c2">
+          <div>
+            <div class="grp-title">Customer <span class="hint">— คู่ค้า &amp; ผู้ติดต่อ</span></div>
+            <div class="fields two">
+              <div class="fld req-empty"><span class="lbl">Customer</span><span class="val ph">เลือกคู่ค้า…</span></div>
+              <div class="fld"><span class="lbl">Contact Person</span><span class="val">คุณสมชาย (ผู้จัดการโครงการ)</span></div>
+              <div class="fld"><span class="lbl">Contact Phone</span><span class="val">081-234-5678</span></div>
+              <div class="fld"><span class="lbl">Contact Email</span><span class="val">somchai@abc.co.th</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="grp-title">Quotation <span class="hint">— เงื่อนไขเอกสาร</span></div>
+            <div class="fields two">
+              <div class="fld"><span class="lbl">Quotation Date</span><span class="val">22/12/2026</span></div>
+              <div class="fld"><span class="lbl">Expiration</span><span class="val">31/12/2026</span></div>
+              <div class="fld"><span class="lbl">Pricelist</span><span class="val">ราคาขาย 2026</span></div>
+              <div class="fld"><span class="lbl">Payment Terms</span><span class="val">30 วัน</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="collapse">
+          <span>🏠 <b>Invoice to:</b> สำนักงานใหญ่ &nbsp;·&nbsp; <b>Deliver to:</b> ไซต์งาน จ.เชียงใหม่</span>
+          <span class="toggle">▾ แก้ไขที่อยู่</span>
+        </div>
+
+        <div class="tabs">
+          <span class="on">Order Lines</span>
+          <span>Project &amp; Billing</span>
+          <span>Delivery &amp; Billing</span>
+          <span>Other Info</span>
+          <span>Terms</span>
+        </div>
+
+        <div class="tab-body">
+          <div class="grp-title">แท็บ “Project &amp; Billing” <span class="hint">— ฟิลด์โครงการทั้งหมดรวมที่เดียว (เดิมกระจัดกระจายในหัวฟอร์ม)</span></div>
+          <div class="row c3">
+            <div class="fields">
+              <div class="fld"><span class="lbl">Sale Mode</span><span class="val">Project</span></div>
+              <div class="fld"><span class="lbl">Customer Project</span><span class="val">สนามบินเชียงใหม่ เฟส 2</span></div>
+              <div class="fld readonly"><span class="lbl">Job Number</span><span class="val">J-26002</span></div>
+            </div>
+            <div class="fields">
+              <div class="fld"><span class="lbl">Project Owner</span><span class="val">คุณวิภา</span></div>
+              <div class="fld"><span class="lbl">Contract</span><span class="val">CT-2026-014</span></div>
+              <div class="fld readonly"><span class="lbl">Analytic Account</span><span class="val">PRJ-26002</span></div>
+            </div>
+            <div class="fields">
+              <div class="fld readonly"><span class="lbl">Billing Readiness</span><span class="val">พร้อมออกบิล</span></div>
+              <div class="fld"><span class="lbl">Credit Sale</span><span class="val">ใช่</span></div>
+              <div class="fld readonly"><span class="lbl">Risk / Credit Status</span><span class="val">ปกติ · วงเงินคงเหลือ 2.4M</span></div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="grp-title">แท็บ “Other Info” <span class="hint">— ฝ่ายขาย &amp; การออกใบแจ้งหนี้</span></div>
+          <div class="row c3">
+            <div class="fields">
+              <div class="fld"><span class="lbl">Salesperson</span><span class="val">คุณนัท</span></div>
+              <div class="fld"><span class="lbl">Sales Team</span><span class="val">ขายโครงการ</span></div>
+              <div class="fld"><span class="lbl">Department</span><span class="val">ขายโครงการ</span></div>
+            </div>
+            <div class="fields">
+              <div class="fld"><span class="lbl">Fiscal Position</span><span class="val">ภายในประเทศ</span></div>
+              <div class="fld"><span class="lbl">Invoice Status</span><span class="val">รอออกใบแจ้งหนี้</span></div>
+              <div class="fld readonly"><span class="lbl">Invoice Closure</span><span class="val">ยังไม่ปิด</span></div>
+            </div>
+            <div class="fields">
+              <div class="fld"><span class="lbl">Delivery Date</span><span class="val">15/01/2027</span></div>
+              <div class="fld readonly"><span class="lbl">Customer Invoices</span><span class="val">2</span></div>
+              <div class="fld"><span class="lbl">Company</span><span class="val">AUTO-INFO</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note"><span class="k">เทียบกับเดิม →</span>
+          ฟิลด์ Project/Job No/Analytic/Owner/Contract/Billing Readiness/Credit เดิมแทรกอยู่ในหัวฟอร์มหลัง Customer → ย้ายมารวมในแท็บเดียว · เดิมต้องเลื่อนดูยาว จึงเห็นภาพไม่ชัด</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3 MAPPING ================= -->
+  <section id="map">
+    <div class="sec-head"><h2>3 · แผนย้ายฟิลด์ Sale Order (เพื่อการ implement)</h2><span class="badge info">อ้างอิงโมดูลเจ้าของ</span></div>
+    <table class="t">
+      <tr><th>ฟิลด์</th><th>ที่อยู่เดิม</th><th>ที่อยู่ใหม่ (แนวทาง B)</th><th>โมดูลเจ้าของ</th></tr>
+      <tr><td>partner_id</td><td>หัวฟอร์ม – partner_details</td><td>หัวฟอร์ม → กลุ่ม Customer</td><td><code>sale</code></td></tr>
+      <tr><td>od19_contact_person / phone / email</td><td>หัวฟอร์ม (หลัง partner_id)</td><td>หัวฟอร์ม → กลุ่ม Customer</td><td><code>od19_contact_person</code></td></tr>
+      <tr><td>date_order / validity_date / pricelist_id / payment_term_id</td><td>หัวฟอร์ม – order_details</td><td>หัวฟอร์ม → กลุ่ม Quotation</td><td><code>sale</code></td></tr>
+      <tr><td>od19_sale_mode / od19_project_id / od19_job_no / od19_analytic_account_id / od19_project_owner_id</td><td>หัวฟอร์ม (หลัง partner_id)</td><td>แท็บ <b>Project &amp; Billing</b></td><td><code>od19_sales_project_context</code></td></tr>
+      <tr><td>od19_contract_id</td><td>หัวฟอร์ม</td><td>แท็บ Project &amp; Billing</td><td><code>od19_sales_contract_core</code></td></tr>
+      <tr><td>od19_billing_readiness_state</td><td>หัวฟอร์ม</td><td>แท็บ Project &amp; Billing</td><td><code>od19_sales_billing_evidence</code></td></tr>
+      <tr><td>od19_is_credit_sale / risk_status_snapshot / credit_state_snapshot</td><td>แท็บ Other Info</td><td>แท็บ Project &amp; Billing (การ์ด Credit &amp; Risk)</td><td><code>od19_sales_customer_risk_gate</code></td></tr>
+      <tr><td>department_id</td><td>หัวฟอร์ม</td><td>แท็บ Other Info → Sales</td><td><code>od19_quotation_document_sequence</code></td></tr>
+      <tr><td>od19_invoice_closure_state / od19_customer_invoice_count</td><td>แท็บ Other Info → Invoicing</td><td>แท็บ Other Info → Invoicing (คงเดิม)</td><td><code>od19_accounting_operational_closure</code></td></tr>
+    </table>
+    <div class="note"><span class="k">ผลกระทบเชิงเทคนิค →</span>
+      <span class="chips">
+        <span class="chip move">แก้ xpath ~7 โมดูล</span>
+        <span class="chip new">เพิ่มแท็บ Project &amp; Billing</span>
+        <span class="chip">ไม่กระทบข้อมูล/โมเดล</span>
+        <span class="chip">ไม่กระทบรายงาน Jasper</span>
+      </span>
+    </div>
+  </section>
+
+  <!-- ================= 4 DELIVERY INSTRUCTION ================= -->
+  <section id="di">
+    <div class="sec-head"><h2>4 · Delivery Instruction</h2><span class="badge info">เอกสารที่เกี่ยวข้อง</span></div>
+    <p class="sec-desc">ฟอร์มนี้ค่อนข้างสะอาดอยู่แล้ว — เพิ่ม <b>หัวข้อกลุ่ม</b> “Order &amp; Party” / “Schedule” ให้สอดคล้องกับ Sale Order และย่อที่อยู่ ที่เหลือคงโครงแท็บเดิม</p>
+
+    <div class="sheet">
+      <div class="chatbar"><span class="dot"></span><span class="bar"></span><span class="spacer"></span></div>
+      <div class="toolbar">
+        <span class="tname">DI-2601-004</span><span class="tstat">In Progress</span>
+        <span class="spacer"></span>
+        <span class="btn">Hold</span><span class="btn primary">Mark Completed</span>
+      </div>
+      <div class="sheet-body">
+        <div class="statbox">
+          <span class="stat"><span class="ic">▤</span><b>2</b> Transfers</span>
+          <span class="stat"><span class="ic">฿</span><b>1</b> Billing</span>
+          <span class="stat"><span class="ic">＋</span> New Billing Request</span>
+        </div>
+        <div class="doc-title">DI-2601-004</div>
+        <div class="doc-sub">อ้างอิง: S00042 · ABC Construction Co., Ltd.</div>
+
+        <div class="row c2">
+          <div>
+            <div class="grp-title">Order &amp; Party <span class="hint">— ต้นทาง &amp; ผู้รับ</span></div>
+            <div class="fields two">
+              <div class="fld readonly"><span class="lbl">Sale Order</span><span class="val">S00042</span></div>
+              <div class="fld"><span class="lbl">Customer</span><span class="val">ABC Construction Co., Ltd.</span></div>
+              <div class="fld"><span class="lbl">Delivery Address</span><span class="val">ไซต์งาน จ.เชียงใหม่</span></div>
+              <div class="fld"><span class="lbl">Project</span><span class="val">สนามบินเชียงใหม่ เฟส 2</span></div>
+              <div class="fld wide"><span class="lbl">Department</span><span class="val">ขายโครงการ</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="grp-title">Schedule <span class="hint">— กำหนดการ &amp; ผู้รับผิดชอบ</span></div>
+            <div class="fields two">
+              <div class="fld"><span class="lbl">Instruction Date</span><span class="val">22/12/2026</span></div>
+              <div class="fld req-empty"><span class="lbl">Requested Delivery</span><span class="val ph">เลือกวันที่…</span></div>
+              <div class="fld"><span class="lbl">Priority</span><span class="val">★★☆</span></div>
+              <div class="fld"><span class="lbl">Salesperson</span><span class="val">คุณนัท</span></div>
+              <div class="fld wide"><span class="lbl">Assigned Admin</span><span class="val">คุณปิยะ</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <span class="on">Lines</span><span>Instructions</span><span>Transfers</span><span>Billing</span><span>Revision</span>
+        </div>
+        <div class="note"><span class="k">หมายเหตุ →</span> คงตัวเลือกข้อตกลงเดิม (Lines / Instructions / Transfers / Billing / Revision / Hold) แต่ยกหัวข้อกลุ่มมาไว้บนสุดของแต่ละโดเมน เพื่อความสม่ำเสมอ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5 BILLING REQUEST ================= -->
+  <section id="br">
+    <div class="sec-head"><h2>5 · Billing Request</h2><span class="badge info">เอกสารที่เกี่ยวข้อง</span></div>
+    <p class="sec-desc">เพิ่มหัวข้อกลุ่ม “Request Details” / “Source &amp; Partner” ให้อ่านง่ายขึ้น และแยกฝั่ง AR/AP ชัดเจน</p>
+
+    <div class="sheet">
+      <div class="chatbar"><span class="dot"></span><span class="bar"></span><span class="spacer"></span></div>
+      <div class="toolbar">
+        <span class="tname">BIL-2601-018</span><span class="tstat">Submitted</span>
+        <span class="spacer"></span>
+        <span class="btn">Reject</span><span class="btn primary">Create Invoice/Bill</span>
+      </div>
+      <div class="sheet-body">
+        <div class="doc-title">BIL-2601-018</div>
+        <div class="doc-sub">ทิศทาง: AR (ออกใบแจ้งหนี้ลูกค้า)</div>
+
+        <div class="row c2">
+          <div>
+            <div class="grp-title">Request Details <span class="hint">— ผู้ขอ &amp; ฝ่าย</span></div>
+            <div class="fields two">
+              <div class="fld"><span class="lbl">Direction</span><span class="val">AR</span></div>
+              <div class="fld"><span class="lbl">Request Date</span><span class="val">22/12/2026</span></div>
+              <div class="fld readonly"><span class="lbl">Requested By</span><span class="val">คุณปิยะ</span></div>
+              <div class="fld"><span class="lbl">Department</span><span class="val">บัญชี</span></div>
+              <div class="fld wide"><span class="lbl">Company</span><span class="val">AUTO-INFO</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="grp-title">Source &amp; Partner <span class="hint">— ต้นทาง &amp; คู่ค้า</span></div>
+            <div class="fields two">
+              <div class="fld"><span class="lbl">Origin Ref</span><span class="val">S00042</span></div>
+              <div class="fld"><span class="lbl">Partner</span><span class="val">ABC Construction Co., Ltd.</span></div>
+              <div class="fld"><span class="lbl">AR Billing Mode</span><span class="val">ตามกำหนดส่งมอบ</span></div>
+              <div class="fld readonly"><span class="lbl">Target Invoice</span><span class="val">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <span class="on">Lines</span><span>Evidence</span><span>AP Original</span><span>Other Info</span>
+        </div>
+        <div class="note"><span class="k">หมายเหตุ →</span> แท็บ Evidence (แนบหลักฐาน + ตรวจสอบ) คงเดิม · การแยกกลุ่มช่วยให้เห็น “ใครขอ/ใครจ่าย” เร็วขึ้น</div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <b>สรุป:</b> แนวทาง B นี้ทำให้ทั้งชุดเอกสารขายใช้ภาษาการออกแบบเดียวกัน — หัวฟอร์มมินิมอล, ฟิลด์ที่เกี่ยวข้องรวมกลุ่ม, แท็บแบ่งตามโดเมนงาน ·
+      ขั้นถัดไปคือ <b>ยืนยัน mockup นี้</b> แล้วจึงเริ่มแก้ XML ตาม pipeline S1 (test → update pdev+hist → deploy → commit) ครับ
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

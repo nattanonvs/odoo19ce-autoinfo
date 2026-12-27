@@ -44,7 +44,7 @@
 
     <menuitem
         id="menu_asset_depreciation_report"
-        name="(J-Report OD15) ค่าเสื่อมราคา"
+        name="(J-Report OD15) Depreciation"
         parent="account.menu_finance_reports"
         action="action_asset_depreciation_report"
         groups="account.group_account_user,account.group_account_manager"

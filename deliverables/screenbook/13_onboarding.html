@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenbook ภาค 13 · รับพนักงานใหม่ → พร้อมเป็นพนักงานขาย — AutoInfo Process Screenbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="screenbook.css">
+</head>
+<body>
+<div class="doc">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="brandline">
+      <div class="brandmark">A</div>
+      <small>AutoInfo · Odoo 19 Community Edition · Process Screenbook</small>
+    </div>
+    <h1>ภาค 13 · รับพนักงานใหม่ → พร้อมเป็นพนักงานขาย<br>Onboarding → Ready Salesperson — ทีละหน้าจอ</h1>
+    <h2>ประกาศตำแหน่งว่าง → รับใบสมัคร/คัดเลือก → สร้างข้อมูลพนักงาน → ตั้งค่าแผนก/ตำแหน่ง → ผูกผู้ใช้ระบบ → มอบบทบาทขาย → ตั้งพนักงานขายประจำตัว → ฝึกอบรม → ออกใบเสนอราคาใบแรก</h2>
+    <p class="lede">
+      ภาคนี้อธิบาย “เส้นทาง A” ของแผนที่กระบวนการรวม: พนักงานใหม่คนหนึ่งจะกลายเป็นพนักงานขายที่ออกใบเสนอราคาได้ต้องทำอะไรบ้าง
+      พร้อมหมายเลขชี้จุดที่ต้องกด อ้างอิงเมนู ฟอร์ม ปุ่ม ของโมดูล <code>hr</code> · <code>od19_security_roles</code> ·
+      <code>od19_role_catalog</code> · <code>od19_user_guide_tours</code> ที่ติดตั้งในระบบจริง
+      หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้
+    </p>
+    <div class="meta">
+      <div><span>ระบบ</span><strong>Odoo 19 CE · AutoInfo</strong></div>
+      <div><span>ขอบเขต</span><strong>ภาค 13 · รับพนักงานใหม่</strong></div>
+      <div><span>จำนวนขั้น</span><strong>10 หน้าจอ</strong></div>
+      <div><span>วันที่จัดทำ</span><strong>2026-12-11</strong></div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ============ HOW TO READ ============ -->
+    <h2 class="sec"><span class="num">?</span>วิธีอ่านภาคนี้</h2>
+    <p>
+      หน้าจออยู่ทางซ้าย คำอธิบายอยู่ทางขวา หมายเลขวงกลมสีแดงตรงกับลำดับคำอธิบายเสมอ
+      ปิดท้ายด้วยกล่องกรณีปลีกย่อย/ข้อยกเว้น และโมดูลอ้างอิง
+    </p>
+    <div class="legend">
+      <div class="lg"><span class="mk">1</span> จุดที่ต้องกดหรือกรอก</div>
+      <div class="lg"><span class="badge gray">มาตรฐาน</span> Odoo มาตรฐาน</div>
+      <div class="lg"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> จากโมดูล custom</div>
+      <div class="lg"><span class="badge bad">ด่านบังคับ</span> ระบบบล็อกหากไม่ผ่าน</div>
+    </div>
+
+    <h3 style="font-size:16px;color:var(--maroon-dark);margin-top:22px">เส้นทางรวม: รับพนักงานใหม่ → พร้อมเป็นพนักงานขาย</h3>
+    <div class="strip">
+      <span class="s">1 ประกาศตำแหน่งว่าง</span><span class="a">›</span>
+      <span class="s">2 รับใบสมัคร/คัดเลือก</span><span class="a">›</span>
+      <span class="s">3 สร้างข้อมูลพนักงาน</span><span class="a">›</span>
+      <span class="s">4 ตั้งแผนก/ตำแหน่ง</span><span class="a">›</span>
+      <span class="s">5 ผูกผู้ใช้ระบบ</span><span class="a">›</span>
+      <span class="s">6 มอบบทบาทขาย</span><span class="a">›</span>
+      <span class="s">7 พนักงานขายประจำตัว</span><span class="a">›</span>
+      <span class="s">8 ตั้งค่าเริ่มต้น UI</span><span class="a">›</span>
+      <span class="s">9 ฝึกอบรมทัวร์</span><span class="a">›</span>
+      <span class="s">10 ออกใบเสนอราคาใบแรก</span>
+    </div>
+
+    <!-- ============ STEP 1 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">1</div>
+        <div>
+          <h3>ประกาศตำแหน่งว่างบนหน้าเว็บ Careers</h3>
+          <div class="path">เส้นทาง: เว็บไซต์ (Website) › <b>ร่วมงานกับเรา (Careers)</b> › <b>ตำแหน่งงาน (Job Openings)</b> › สร้างตำแหน่ง</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🌐</span> เว็บไซต์</div>
+              <div class="mi active">ร่วมงานกับเรา</div><div class="mi">ตำแหน่งงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤 HR</div>
+            </div>
+            <div class="bc"><span>เว็บไซต์</span><span>›</span><span>ร่วมงานกับเรา</span><span>›</span><span class="cur">ตำแหน่งงาน</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ตำแหน่งงาน (Job Openings)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;เผยแพร่ตำแหน่ง</span></div></div>
+              <div class="grp"><div class="gt">รายละเอียดตำแหน่ง</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อตำแหน่ง (Job Position) <span class="mk">1</span></div><div class="vv">พนักงานขาย (Sales Executive)</div></div>
+                  <div class="fld"><div class="lb">แผนก (Department) <span class="mk">2</span></div><div class="vv sel">ฝ่ายขาย (Sales)</div></div>
+                  <div class="fld"><div class="lb">สถานที่ทำงาน</div><div class="vv">สำนักงานใหญ่</div></div>
+                  <div class="fld"><div class="lb">จำนวนที่รับ</div><div class="vv">2 อัตรา</div></div>
+                  <div class="fld"><div class="lb">รายละเอียดงาน (Description) <span class="mk">3</span></div><div class="vv">ขายงานระบบวิศวกรรม ติดตามลูกค้าโครงการ…</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ตำแหน่งที่เผยแพร่จะปรากฏบนหน้าเว็บ Careers ให้ผู้สมัครกรอกใบสมัครออนไลน์ได้เอง</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>สร้าง <b>ตำแหน่งงาน (Job Position)</b> เช่น พนักงานขาย</li>
+            <li>ผูก <b>แผนก (Department)</b> ให้ตรงฝ่ายขาย</li>
+            <li>กรอก <b>รายละเอียดงาน (Description)</b> ให้ผู้สมัครเข้าใจ</li>
+            <li>กด <b>เผยแพร่ตำแหน่ง (Publish)</b> เพื่อเปิดรับสมัครบนเว็บ</li>
+          </ol>
+          <div class="tip">ผู้สมัครกรอกใบสมัครออนไลน์จากหน้า Careers ได้เอง ระบบเก็บใบสมัครเข้ากระบวนการสรรหา</div>
+          <div class="mod">โมดูล: <code>website</code> + <code>hr_recruitment</code> (มาตรฐาน)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 2 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">2</div>
+        <div>
+          <h3>รับใบสมัคร คัดเลือก และตอบรับเข้าทำงาน</h3>
+          <div class="path">เส้นทาง: พนักงาน › <b>ระบบรับสมัครงาน</b> › เปิดใบสมัคร › สัมภาษณ์ › <b>รับเข้าทำงาน (Hired)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> พนักงาน</div>
+              <div class="mi active">การรับสมัคร</div><div class="mi">พนักงาน</div>
+              <div class="sp"></div><div class="systray">🔍 👤 HR</div>
+            </div>
+            <div class="bc"><span>พนักงาน</span><span>›</span><span>การรับสมัคร</span><span>›</span><span class="cur">พนักงานขาย</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ท่อผู้สมัคร (Applicant Kanban)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">3</span>&nbsp;รับเข้าทำงาน (Hired)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลผู้สมัคร</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อผู้สมัคร (Applicant) <span class="mk">1</span></div><div class="vv">สมชาย ใจดี</div></div>
+                  <div class="fld"><div class="lb">ตำแหน่ง (Applied Job)</div><div class="vv">พนักงานขาย</div></div>
+                  <div class="fld"><div class="lb">ขั้นตอน (Stage) <span class="mk">2</span></div><div class="vv sel">สัมภาษณ์ → เสนองาน → รับเข้าทำงาน</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>เมื่อกด <b>รับเข้าทำงาน</b> ระบบสร้าง <b>ข้อมูลพนักงาน (Employee)</b> ให้อัตโนมัติ พร้อมส่งต่อขั้นที่ 3</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>ใบสมัคร</b> ของผู้สมัครที่ต้องการ</li>
+            <li>เดินตาม <b>ขั้นตอน (Stage)</b> — สัมภาษณ์ → เสนองาน</li>
+            <li>กด <b>รับเข้าทำงาน (Hired)</b> เมื่อตัดสินใจจ้าง</li>
+          </ol>
+          <div class="tip">รับเข้าทำงานแล้วระบบสร้างข้อมูลพนักงานให้ — ลดการคีย์ซ้ำ</div>
+          <div class="mod">โมดูล: <code>hr_recruitment</code> (มาตรฐาน)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 3 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">3</div>
+        <div>
+          <h3>สร้าง/ตรวจข้อมูลพนักงาน (Employee)</h3>
+          <div class="path">เส้นทาง: พนักงาน (Employees) › <b>พนักงาน (Employees)</b> › <b>สร้าง (Create)</b> › กรอกชื่อ-นามสกุล/วันเริ่มงาน</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> พนักงาน</div>
+              <div class="mi active">พนักงาน</div><div class="mi">แผนก</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>พนักงาน</span><span>›</span><span>พนักงาน</span><span>›</span><span class="cur">ใหม่</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">พนักงาน (ใหม่) <span class="badge gray">มาตรฐาน</span></div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลพนักงาน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อ (Name) <span class="mk">1</span></div><div class="vv">สมชาย ใจดี</div></div>
+                  <div class="fld"><div class="lb">รหัสพนักงาน (Badge ID) <span class="mk">2</span></div><div class="vv">1001</div></div>
+                  <div class="fld"><div class="lb">วันเริ่มงาน (Start Date) <span class="mk">2</span></div><div class="vv">2026-12-15</div></div>
+                  <div class="fld"><div class="lb">อีเมลที่ทำงาน (Work Email) <span class="mk">3</span></div><div class="vv">somchai@autoinfo.co.th</div></div>
+                  <div class="fld"><div class="lb">เบอร์โทรที่ทำงาน</div><div class="vv">08x-xxx-xxxx</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ข้อมูลพนักงานนี้จะถูกใช้ผูกกับ <b>ผู้ใช้ระบบ (User)</b> และใช้เป็น <b>พนักงานขายประจำตัว</b> ในขั้นถัดไป</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>พนักงาน (Employees)</b> แล้วกด <b>สร้าง (Create)</b> กรอกชื่อ-นามสกุล</li>
+            <li>กรอก <b>รหัสพนักงาน (Badge ID)</b> และ <b>วันเริ่มงาน (Start Date)</b></li>
+            <li>กรอก <b>อีเมลที่ทำงาน</b> ให้ตรง (ใช้ผูกกับผู้ใช้ระบบ)</li>
+          </ol>
+          <div class="tip">ถ้ารับเข้าทำงานจากใบสมัคร (ขั้น 2) ระบบสร้างข้อมูลพนักงานให้แล้ว — เพียงตรวจความครบถ้วน</div>
+          <div class="mod">โมดูล: <code>hr</code> (มาตรฐาน)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 4 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">4</div>
+        <div>
+          <h3>ตั้งค่าแผนก ตำแหน่ง และหัวหน้างาน</h3>
+          <div class="path">เส้นทาง: ข้อมูลพนักงาน › แท็บ <b>ข้อมูลงาน (Work Information)</b> › เลือกแผนก/ตำแหน่ง/หัวหน้า</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👥</span> พนักงาน</div>
+              <div class="mi active">พนักงาน</div><div class="mi">แผนก</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>พนักงาน</span><span>›</span><span>พนักงาน</span><span>›</span><span class="cur">สมชาย ใจดี</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สมชาย ใจดี · ข้อมูลงาน</div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="tabs"><span class="tb on">ข้อมูลงาน (Work Information)</span><span class="tb">ข้อมูลส่วนตัว</span></div>
+              <div class="grp"><div class="gt">รายละเอียดงาน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">แผนก (Department) <span class="mk">1</span></div><div class="vv sel">ฝ่ายขาย (Sales)</div></div>
+                  <div class="fld"><div class="lb">ตำแหน่ง (Job Position) <span class="mk">2</span></div><div class="vv sel">พนักงานขาย (Sales Executive)</div></div>
+                  <div class="fld"><div class="lb">หัวหน้างาน (Manager) <span class="mk">3</span></div><div class="vv sel">คุณมาลี ศรีสุข</div></div>
+                  <div class="fld"><div class="lb">บริษัท (Company)</div><div class="vv">บริษัท ออโต้อินโฟ จำกัด</div></div>
+                  <div class="fld"><div class="lb">สัญญาจ้าง (Contract)</div><div class="vv">พนักงานประจำ · เริ่ม 2026-12-15</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>หัวหน้างานจะถูกดึงไปเป็น <b>ผู้อนุมัติชั้นที่ 1</b> ของใบเบิกค่าใช้จ่ายโดยอัตโนมัติ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เลือก <b>แผนก (Department)</b> — ฝ่ายขาย</li>
+            <li>เลือก <b>ตำแหน่ง (Job Position)</b> — พนักงานขาย</li>
+            <li>ระบุ <b>หัวหน้างาน (Manager)</b> ให้ถูกต้อง (เป็นผู้อนุมัติชั้น 1)</li>
+          </ol>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ถ้าแผนกยังไม่ตั้งหัวหน้า ฟิลด์หัวหน้าจะว่าง และการดึงผู้อนุมัติอัตโนมัติจะไม่ทำงาน</div>
+          <div class="mod">โมดูล: <code>hr</code> (มาตรฐาน)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 5 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">5</div>
+        <div>
+          <h3>ผูกผู้ใช้ระบบ (User) กับข้อมูลพนักงาน</h3>
+          <div class="path">เส้นทาง: การตั้งค่า › <b>ผู้ใช้และบริษัท › ผู้ใช้</b> › สร้างผู้ใช้ › ผูก <b>พนักงาน (Employee)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚙️</span> การตั้งค่า</div>
+              <div class="mi active">ผู้ใช้และบริษัท</div><div class="mi">ผู้ใช้</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>ผู้ใช้และบริษัท</span><span>›</span><span class="cur">ผู้ใช้ใหม่</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ผู้ใช้ (User) · ใหม่</div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลผู้ใช้</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ชื่อ (Name) <span class="mk">1</span></div><div class="vv">สมชาย ใจดี</div></div>
+                  <div class="fld"><div class="lb">อีเมลล็อกอิน (Email) <span class="mk">2</span></div><div class="vv">somchai@autoinfo.co.th</div></div>
+                  <div class="fld"><div class="lb">พนักงาน (Employee) <span class="mk">3</span></div><div class="vv sel">สมชาย ใจดี (ผูกแล้ว)</div></div>
+                  <div class="fld"><div class="lb"><span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span> แผนก (OD19 Department)</div><div class="vv">ฝ่ายขาย (สำเนาอัตโนมัติ)</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>โมดูลความปลอดภัยเก็บ <b>แผนกของพนักงาน</b> เป็นสำเนาบนผู้ใช้ เพื่อเขียนกฎสิทธิ์ตามแผนกได้ปลอดภัย</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>สร้าง <b>ผู้ใช้ (User)</b> ใหม่ กรอกชื่อ</li>
+            <li>ตั้ง <b>อีเมลล็อกอิน</b> ให้ตรงกับพนักงาน</li>
+            <li>ผูกผู้ใช้กับ <b>พนักงาน (Employee)</b> ที่สร้างไว้ในขั้น 3</li>
+          </ol>
+          <div class="tip">ตัวواج <b>แผนก (OD19 Department)</b> จะสำเนาจากพนักงานให้อัตโนมัติ และมี Cron ซ่อมให้ทุกวัน</div>
+          <div class="mod">โมดูล: <code>od19_security_roles</code> (+ <code>hr</code>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 6 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">6</div>
+        <div>
+          <h3>มอบบทบาท “พนักงานขาย” (Business Role)</h3>
+          <div class="path">เส้นทาง: ผู้ใช้ › แท็บ <b>บทบาท (Roles)</b> › เลือก <b>พนักงานขาย</b> › บันทึก</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚙️</span> การตั้งค่า</div>
+              <div class="mi active">ผู้ใช้และบริษัท</div><div class="mi">ผู้ใช้</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>ผู้ใช้และบริษัท</span><span>›</span><span>สมชาย ใจดี</span><span>›</span><span class="cur">บทบาท</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สมชาย ใจดี · บทบาท (Roles)</div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt">สิทธิ์ OD19 Roles <span class="badge" style="background:#f3e9f1;color:#7a3f6d;border:1px solid #e6d3e1">ปรับแต่ง</span></div>
+                <table class="lines">
+                  <thead><tr><th>บทบาทธุรกิจ (Role)</th><th>ขอบเขต</th><th>เลือก</th></tr></thead>
+                  <tbody>
+                    <tr><td>พนักงานขาย (Salesperson) <span class="mk">1</span></td><td>ฝ่ายขาย</td><td><span class="badge ok">✔</span></td></tr>
+                    <tr><td>ผู้จัดการขาย (Sales Manager)</td><td>ทั้งฝ่าย</td><td><span class="badge gray">–</span></td></tr>
+                    <tr><td>ดูทุกแผนก (All Departments) <span class="mk">2</span></td><td>ทั้งบริษัท</td><td><span class="badge gray">–</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="alert warn"><span>⚠️</span><span>ถ้าไม่เห็นเมนู “การขาย” ให้กลับมาตรวจ <b>บทบาท/สิทธิ์</b> ที่นี่ (ดูขั้น 10) <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิดแท็บ <b>บทบาท (Roles)</b> ของผู้ใช้ แล้วติ๊กบทบาท <b>พนักงานขาย</b></li>
+            <li>ถ้าต้องเห็นข้อมูลข้ามแผนก ให้เพิ่ม <b>ขอบเขตทุกแผนก</b> (ปกติของพนักงานขายไม่ต้อง)</li>
+            <li>ตรวจว่าเมื่อบันทึกแล้วพนักงานจะ <b>เห็นเมนูการขาย</b> และข้อมูลลูกค้าตามบทบาท</li>
+          </ol>
+          <div class="tip">แคตตาล็อกบทบาทอ้างกลุ่มสิทธิ์จากโมดูลธุรกิจจริง — จึงต้องติดตั้งโมดูลครบก่อน</div>
+          <div class="mod">โมดูล: <code>od19_role_catalog</code> + <code>od19_security_roles</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 7 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">7</div>
+        <div>
+          <h3>ตั้ง “พนักงานขายประจำตัว” เพื่อให้ใบเสนอราคามีชื่อผู้ขายอัตโนมัติ</h3>
+          <div class="path">เส้นทาง: ผู้ใช้ › แท็บ <b>สิทธิ์การเข้าถึง (Access Rights)</b> › ตั้ง <b>พนักงานขาย (Salesperson)</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">⚙️</span> การตั้งค่า</div>
+              <div class="mi">ผู้ใช้และบริษัท</div><div class="mi active">ผู้ใช้</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>การตั้งค่า</span><span>›</span><span>ผู้ใช้และบริษัท</span><span>›</span><span class="cur">สมชาย ใจดี</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">สมชาย ใจดี · สิทธิ์การเข้าถึง</div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt">สิทธิ์การเข้าถึง (Access Rights)</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">การขาย (Sales) <span class="mk">1</span></div><div class="vv sel">พนักงานขาย (Sales: User)</div></div>
+                  <div class="fld"><div class="lb">พนักงานขายประจำตัว (Salesperson) <span class="mk">2</span></div><div class="vv sel">สมชาย ใจดี</div></div>
+                  <div class="fld"><div class="lb">ทีมขาย (Sales Team)</div><div class="vv sel">ทีมวิศวกรรมโครงการ</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>เมื่อตั้งค่าครบ ใบเสนอราคาที่พนักงานออกจะ <b>เติมชื่อผู้ขายอัตโนมัติ</b> <span class="mk">3</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตั้งสิทธิ์แอป <b>การขาย (Sales)</b> เป็นพนักงานขาย</li>
+            <li>ตั้ง <b>พนักงานขายประจำตัว (Salesperson)</b> ให้เป็นชื่อพนักงานคนนี้</li>
+            <li>ตรวจว่าค่าเริ่มต้นมีผล — ใบเสนอราคาใหม่จะมีชื่อผู้ขายทันที</li>
+          </ol>
+          <div class="edge"><b>กรณีปลีกย่อย</b> ถ้าไม่ตั้งพนักงานขายประจำตัว ใบเสนอราคาจะไม่มีชื่อผู้ขาย/ทีมขายอัตโนมัติ</div>
+          <div class="mod">โมดูล: <code>sales_team</code> (มาตรฐาน)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 8 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">8</div>
+        <div>
+          <h3>ตั้งค่าเริ่มต้น UI สำหรับพนักงานขายคนใหม่</h3>
+          <div class="path">เส้นทาง: ผู้ใช้ › <b>ค่ากำหนด (Preferences)</b> › เลือกแอปเริ่มต้น/ภาษา/รูปแบบวันที่</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">👤</span> โปรไฟล์</div>
+              <div class="mi active">ค่ากำหนด</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>โปรไฟล์</span><span>›</span><span class="cur">ค่ากำหนด (Preferences)</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ค่ากำหนดของสมชาย</div>
+                <div class="btns"><span class="btn pri">บันทึก</span></div></div>
+              <div class="grp"><div class="gt">ค่าเริ่มต้นการใช้งาน</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ภาษา (Language) <span class="mk">1</span></div><div class="vv sel">ไทย / Thai (th_TH)</div></div>
+                  <div class="fld"><div class="lb">เขตเวลา (Timezone) <span class="mk">2</span></div><div class="vv sel">Asia/Bangkok</div></div>
+                  <div class="fld"><div class="lb">แอปเริ่มต้นเมื่อเข้าสู่ระบบ <span class="mk">3</span></div><div class="vv sel">การขาย (Sales)</div></div>
+                  <div class="fld"><div class="lb">รูปแบบวันที่</div><div class="vv">วว/ดด/ปปปป (พ.ศ.)</div></div>
+                </div>
+              </div>
+              <div class="alert info"><span>ℹ️</span><span>ตั้งค่าเหล่านี้ช่วยให้พนักงานเข้าใช้งานได้เร็วและเห็นเมนูที่ใช้บ่อยก่อน</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>ตั้ง <b>ภาษา (Language)</b> เป็นไทย</li>
+            <li>ตั้ง <b>เขตเวลา (Timezone)</b> เป็น Asia/Bangkok</li>
+            <li>เลือก <b>แอปเริ่มต้น</b> เป็นการขาย เพื่อเปิดใช้งานได้เร็ว</li>
+          </ol>
+          <div class="tip">ค่าเริ่มต้น UI ทำได้ทั้งจากฝั่งผู้ใช้เอง และจากหน้าผู้ใช้ของฝ่ายไอที</div>
+          <div class="mod">โมดูล: <code>base</code> (มาตรฐาน · ค่ากำหนดผู้ใช้)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 9 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">9</div>
+        <div>
+          <h3>ฝึกอบรมด้วยทัวร์แนะนำการใช้งาน (Guided Tours)</h3>
+          <div class="path">เส้นทาง: เมนู <b>คู่มือการใช้งาน (User Guide)</b> › เลือกทัวร์ › เริ่มทัวร์ทีละขั้น</div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🎓</span> คู่มือการใช้งาน</div>
+              <div class="mi active">ทัวร์แนะนำ</div>
+              <div class="sp"></div><div class="systray">🔍 👤</div>
+            </div>
+            <div class="bc"><span>คู่มือการใช้งาน</span><span>›</span><span class="cur">ทัวร์แนะนำ</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ทัวร์แนะนำการใช้งาน (Guided Tours)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">3</span>&nbsp;เริ่มทัวร์</span></div></div>
+              <table class="lines">
+                <thead><tr><th>ทัวร์ (Tour)</th><th>โมดูล</th><th>เริ่ม</th></tr></thead>
+                <tbody>
+                  <tr><td>การขาย (Sales) <span class="mk">1</span></td><td>sales</td><td><span class="btn ghost">เริ่ม</span></td></tr>
+                  <tr><td>ค่าใช้จ่ายพนักงาน (HR Expense) <span class="mk">2</span></td><td>od19_hr_expense_thai</td><td><span class="btn ghost">เริ่ม</span></td></tr>
+                  <tr><td>จองห้องประชุม (Meeting Room)</td><td>od19_meeting_room_booking</td><td><span class="btn ghost">เริ่ม</span></td></tr>
+                </tbody>
+              </table>
+              <div class="alert info"><span>ℹ️</span><span>ทัวร์มีให้ครบทุกโมดูลธุรกิจ — เปิดได้จากเมนูคู่มือการใช้งาน ทั่วไป หรือลิงก์ตรง</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>เปิด <b>ทัวร์การขาย</b> เพื่อให้พนักงานรู้จักเมนูหลัก</li>
+            <li>เปิด <b>ทัวร์ค่าใช้จ่ายพนักงาน</b> เพื่อรู้วิธีเบิก/ติดตาม</li>
+            <li>กด <b>เริ่มทัวร์</b> แล้วทำตามไฮไลต์ทีละขั้นบนหน้าจอจริง</li>
+          </ol>
+          <div class="tip">แอดมินสามารถเปิดทัวร์ได้จาก Settings › Technical › Tours หรือลิงก์ตรง <code>/odoo?tour=&lt;name&gt;</code></div>
+          <div class="mod">โมดูล: <code>od19_user_guide_tours</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STEP 10 ============ -->
+    <div class="step">
+      <div class="step-head">
+        <div class="n">10</div>
+        <div>
+          <h3>ทดสอบ: ออกใบเสนอราคาใบแรก (พร้อมใช้งาน)</h3>
+          <div class="path">เส้นทาง: การขาย › <b>คำสั่ง › ใบเสนอราคา</b> › สร้างใหม่ › ตรวจชื่อผู้ขายอัตโนมัติ › <b>ยืนยัน</b></div>
+        </div>
+      </div>
+      <div class="step-grid">
+        <div class="screen-wrap">
+          <div class="win">
+            <div class="win-bar">
+              <div class="app-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="app"><span class="ic">🛒</span> การขาย</div>
+              <div class="mi active">คำสั่ง</div><div class="mi">ใบเสนอราคา</div>
+              <div class="sp"></div><div class="systray">🔍 👤 สมชาย</div>
+            </div>
+            <div class="bc"><span>การขาย</span><span>›</span><span>คำสั่ง</span><span>›</span><span class="cur">ใบเสนอราคาใหม่</span></div>
+            <div class="sheet">
+              <div class="sheet-h"><div class="t">ใบเสนอราคา (ใหม่)</div>
+                <div class="btns"><span class="btn pri"><span class="mk">4</span>&nbsp;ยืนยัน (Confirm)</span></div></div>
+              <div class="grp"><div class="gt">ข้อมูลใบเสนอราคา</div>
+                <div class="row three">
+                  <div class="fld"><div class="lb">ลูกค้า (Customer) <span class="mk">1</span></div><div class="vv sel">บริษัท สยาม ก่อสร้าง จำกัด</div></div>
+                  <div class="fld"><div class="lb">พนักงานขาย (Salesperson) <span class="mk">2</span></div><div class="vv">สมชาย ใจดี (อัตโนมัติ)</div></div>
+                  <div class="fld"><div class="lb">ทีมขาย (Sales Team)</div><div class="vv">ทีมวิศวกรรมโครงการ</div></div>
+                </div>
+              </div>
+              <table class="lines">
+                <thead><tr><th>สินค้า</th><th>จำนวน <span class="mk">3</span></th><th>ราคา/หน่วย</th><th>รวม</th></tr></thead>
+                <tbody><tr><td>งานติดตั้งระบบไฟฟ้า เฟส A</td><td class="num">1</td><td class="num">50,000.00</td><td class="num">50,000.00</td></tr></tbody>
+              </table>
+              <div class="alert ok"><span>✅</span><span>ถ้าออกใบเสนอราคาได้ = พนักงานขาย <b>พร้อมทำงาน</b> ส่งต่อ “เส้นทาง B” ได้ทันที</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <h4>สิ่งที่ต้องทำ</h4>
+          <ol>
+            <li>สร้าง <b>ใบเสนอราคา</b> เลือกลูกค้า</li>
+            <li>ตรวจว่า <b>พนักงานขาย (Salesperson)</b> เติมอัตโนมัติเป็นชื่อพนักงานคนนี้</li>
+            <li>เพิ่มรายการสินค้าและจำนวน</li>
+            <li>กด <b>ยืนยัน (Confirm)</b> — ถ้าสำเร็จคือพนักงานขายพร้อมใช้งาน</li>
+          </ol>
+          <div class="gate">ด่านบังคับ: ถ้าไม่เห็นเมนู “การขาย” หรือสร้างใบเสนอราคาไม่ได้ → กลับไปตรวจบทบาท/สิทธิ์ (ขั้น 6) และพนักงานขายประจำตัว (ขั้น 7)</div>
+          <div class="mod">โมดูล: <code>sale</code> (มาตรฐาน) + <code>od19_role_catalog</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EDGE CASES ============ -->
+    <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาครับพนักงานใหม่)</h2>
+    <div class="edge-grid">
+      <div class="ec"><b>พนักงานใหม่ไม่เห็นเมนูการขาย</b> เกิดจากบทบาท/สิทธิ์ไม่ครบ — กลับไปตรวจแท็บบทบาท (ขั้น 6) และผูกผู้ใช้–พนักงาน (ขั้น 5)</div>
+      <div class="ec"><b>ผู้ใช้ยังไม่ผูกพนักงาน</b> ระบบไม่รู้จักแผนก/หัวหน้า — ต้องผูก User กับ Employee ก่อนมอบงานขาย</div>
+      <div class="ec"><b>แผนกยังไม่ตั้งหัวหน้า</b> ฟิลด์หัวหน้าว่าง และการดึงผู้อนุมัติชั้น 1 (ค่าใช้จ่าย) อัตโนมัติจะไม่ทำงาน</div>
+      <div class="ec"><b>ไม่ตั้งพนักงานขายประจำตัว</b> ใบเสนอราคาไม่มีชื่อผู้ขาย/ทีมขายอัตโนมัติ — ตั้งที่แท็บสิทธิ์การเข้าถึง (ขั้น 7)</div>
+      <div class="ec"><b>อีเมลผู้ใช้ซ้ำกับพนักงานคนอื่น</b> ผูกผิดคนได้ — ตรวจอีเมลที่ทำงานให้ตรงกับข้อมูลพนักงาน</div>
+      <div class="ec"><b>มอบบทบาทผิด / เห็นข้อมูลข้ามแผนก</b> ระวังการเพิ่มขอบเขต “ทุกแผนก” ให้พนักงานทั่วไป — ใช้เท่าที่จำเป็น</div>
+      <div class="ec"><b>แคตตาล็อกบทบาทไม่ครบ</b> ต้องติดตั้งโมดูลธุรกิจ (sales/purchase/stock/account/hr ฯลฯ) ให้ครบก่อน จึงติดตั้งบทบาทได้</div>
+      <div class="ec"><b>พนักงานใหม่ยังไม่คุ้นระบบ</b> ให้เปิดทัวร์แนะนำการใช้งาน (ขั้น 9) เป็นการฝึกก่อนเริ่มงานจริง</div>
+    </div>
+
+    <div class="footer">
+      <p><strong>AutoInfo Process Screenbook · ภาค 13 รับพนักงานใหม่ → พร้อมเป็นพนักงานขาย</strong> · จัดทำ 2026-12-11 · รูปแบบเดียวกับคู่มือภาพฝ่ายขาย</p>
+      <p class="muted">หน้าจอทั้งหมดเป็นภาพจำลองเพื่อการเรียนรู้ วิเคราะห์จากซอร์สโค้ดของโมดูลที่ติดตั้งจริง ไม่ใช่ภาพถ่ายจากระบบที่กำลังรัน</p>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

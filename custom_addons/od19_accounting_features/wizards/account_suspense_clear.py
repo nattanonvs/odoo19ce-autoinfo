@@ -47,14 +47,14 @@ class Od19AccountSuspenseClearWizard(models.TransientModel):
 
     _name = "od19.account.suspense.clear.wizard"
     _inherit = ["od19.clear.wizard.mixin"]
-    _description = "Suspense / Intercompany Clearing (บัญชีพัก)"
+    _description = "Suspense / Intercompany Clearing"
 
     suspense_account_ids = fields.Many2many(
         comodel_name="account.account",
         relation="od19_suspense_clear_account_rel",
         column1="wizard_id",
         column2="account_id",
-        string="Suspense Accounts (บัญชีพัก)",
+        string="Suspense Accounts",
         domain="[('reconcile', '=', True), ('company_ids', 'in', company_id)]",
         default=lambda self: self.env.company.od19_suspense_account_ids.ids,
     )
@@ -63,7 +63,7 @@ class Od19AccountSuspenseClearWizard(models.TransientModel):
         relation="od19_intercompany_clear_account_rel",
         column1="wizard_id",
         column2="account_id",
-        string="Intercompany Accounts (บัญชีระหว่างบริษัท)",
+        string="Intercompany Accounts",
         domain="[('reconcile', '=', True), ('company_ids', 'in', company_id)]",
         default=lambda self: self.env.company.od19_intercompany_account_ids.ids,
     )

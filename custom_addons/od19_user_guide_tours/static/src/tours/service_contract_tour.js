@@ -17,7 +17,7 @@ registry.category("web_tour.tours").add("od19_service_contract_tour", {
     steps: () => [
         ...stepUtils.goToAppSteps(
             "account.menu_finance",
-            markup(_t("Let's manage <b>Service Contracts</b> (สัญญาบริการ)."))
+            markup(_t("Let's manage <b>Service Contracts</b>."))
         ),
         {
             trigger: navSection("Customers"),
