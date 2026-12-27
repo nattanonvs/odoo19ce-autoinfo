@@ -6,7 +6,10 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//page[@name='order_lines']" position="after">
+            <!-- Terms sit at the very end of the notebook, after the Other Info
+                 tab, so the tab order is Lines → Project &amp; Billing →
+                 Delivery &amp; Billing → Other Info → Terms. -->
+            <xpath expr="//notebook" position="inside">
                 <page string="Terms" name="od19_terms">
                     <group>
                         <group string="Template">

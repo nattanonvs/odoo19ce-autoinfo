@@ -5,7 +5,11 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='od19_contract_id']" position="after">
+            <!-- Billing readiness derives from the contract / evidence, so it
+                 sits with the contract fields in the "Contract &amp; Billing"
+                 group. That group is created by od19_sales_contract_core (a
+                 dependency) inside the "Project &amp; Billing" tab. -->
+            <xpath expr="//group[@name='od19_contract_billing']" position="inside">
                 <field name="od19_billing_readiness_state" readonly="1"/>
             </xpath>
         </field>
