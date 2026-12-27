@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Show the customer reference date next to the customer reference on the
+        standard invoice / credit note report (account.report_invoice_document).
+        The customer code (partner.ref) is already removed from this report by
+        od19_accounting_features, so no xpath for it is needed here.
+    -->
+    <template id="report_invoice_document_od19_customer_ref_date"
+              inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='informations']" position="attributes">
+            <attribute name="t-if">o.invoice_date or (o.invoice_date_due and o.move_type == 'out_invoice' and o.state == 'posted') or o.delivery_date or o.invoice_origin or o.ref or o.invoice_incoterm_id or o.od19_customer_ref_date</attribute>
+        </xpath>
+        <xpath expr="//div[@id='informations']//div[@name='reference']" position="after">
+            <div class="col" t-if="o.od19_customer_ref_date" name="od19_customer_ref_date">
+                <strong>Customer Reference Date</strong>
+                <div t-field="o.od19_customer_ref_date" t-options='{"widget": "date"}'>2023-12-31</div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

@@ -18,7 +18,9 @@ msgstr ""
 
 #. module: od19_sale_customer_ref
 #: model:ir.model.fields,field_description:od19_sale_customer_ref.field_sale_order__od19_client_order_ref_date
+#: model:ir.model.fields,field_description:od19_sale_customer_ref.field_account_move__od19_customer_ref_date
 #: model_terms:ir.ui.view,arch_db:od19_sale_customer_ref.report_saleorder_document_od19_customer_ref
+#: model_terms:ir.ui.view,arch_db:od19_sale_customer_ref.report_invoice_document_od19_customer_ref_date
 msgid "Customer Reference Date"
 msgstr "วันที่เอกสารอ้างอิงลูกค้า"
 
@@ -32,6 +34,15 @@ msgstr ""
 "(ที่บันทึกไว้ในช่อง 'Your Reference')"
 
 #. module: od19_sale_customer_ref
+#: model:ir.model.fields,help:od19_sale_customer_ref.field_account_move__od19_customer_ref_date
+msgid ""
+"Date on which the customer's reference / purchase order confirmation number "
+"(recorded in the 'Customer Reference' field) was received."
+msgstr ""
+"วันที่ที่ได้รับเลขเอกสารอ้างอิง / เลขยืนยันคำสั่งซื้อของลูกค้า "
+"(ที่บันทึกไว้ในช่อง 'Customer Reference')"
+
+#. module: od19_sale_customer_ref
 #: code:addons/od19_sale_customer_ref/models/sale_order.py:0
 #, python-format
 msgid ""
@@ -39,4 +50,14 @@ msgid ""
 "'Customer Reference Date' must also be filled in."
 msgstr ""
 "ไม่สามารถยืนยันออเดอร์ %s ได้ เนื่องจากมีการระบุเลขเอกสารอ้างอิงลูกค้า ('%s') "
+"จึงต้องกรอก 'วันที่เอกสารอ้างอิงลูกค้า' ด้วย"
+
+#. module: od19_sale_customer_ref
+#: code:addons/od19_sale_customer_ref/models/account_move.py:0
+#, python-format
+msgid ""
+"Cannot post %(move)s: a customer reference was provided ('%(ref)s'), so the "
+"'Customer Reference Date' must also be filled in."
+msgstr ""
+"ไม่สามารถยืนยันเอกสาร %(move)s ได้ เนื่องจากมีการระบุเลขเอกสารอ้างอิงลูกค้า ('%(ref)s') "
 "จึงต้องกรอก 'วันที่เอกสารอ้างอิงลูกค้า' ด้วย"
