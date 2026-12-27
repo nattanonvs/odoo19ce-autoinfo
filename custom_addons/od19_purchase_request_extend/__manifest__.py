@@ -1,6 +1,6 @@
 {
     "name": "OD19 Purchase Request Extension",
-    "version": "19.0.1.2.1",
+    "version": "19.0.1.3.0",
     "category": "Purchase Management",
     "summary": "Thai-specific extension for OCA Purchase Request",
     "author": "OD19",
@@ -9,6 +9,7 @@
         "purchase_request",
         "purchase_request_tier_validation",
         "hr",
+        "project",
         "account_asset_management",
         "od19_internal_issue",
         "od19_notification_multi_channel",

@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <!-- Sales staff who can be selected as a purchase request approver. -->
+    <record id="group_purchase_request_sales_approver" model="res.groups">
+        <field name="name">Sales Approver</field>
+        <field name="privilege_id" ref="purchase_request.res_groups_privilege_purchase_request"/>
+        <field name="implied_ids" eval="[(4, ref('purchase_request.group_purchase_request_user'))]"/>
+        <field name="comment">Can be selected as the approver of a purchase request.</field>
+    </record>
+
     <!-- Allow the assigned approver to read the purchase request -->
     <record id="purchase_request_assigned_approver_rule" model="ir.rule">
         <field name="name">Purchase Request: Assigned Approver Read</field>

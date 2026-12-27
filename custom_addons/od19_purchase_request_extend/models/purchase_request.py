@@ -40,9 +40,26 @@ class PurchaseRequest(models.Model):
         ondelete="set null",
         tracking=True,
     )
+    od19_project_id = fields.Many2one(
+        comodel_name="project.project",
+        string="Project",
+        index=True,
+        tracking=True,
+        help="Project this purchase request belongs to. Lines inherit this "
+        "project unless overridden.",
+    )
     od19_justification_required = fields.Boolean(
         string="Reason is required",
         compute="_compute_od19_justification_required",
+    )
+    # Widen the approver selection to include Sales Approvers in addition to
+    # Purchase Request Managers (OCA restricts it to managers only).
+    assigned_to = fields.Many2one(
+        comodel_name="res.users",
+        string="Approver",
+        tracking=True,
+        index=True,
+        domain=lambda self: [("group_ids", "in", self._od19_approver_group_ids())],
     )
 
     @api.model
@@ -75,17 +92,29 @@ class PurchaseRequest(models.Model):
     # ------------------------------------------------------------------
     # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
     # ------------------------------------------------------------------
+    @api.model
+    def _od19_approver_group_ids(self):
+        """Return ids of the groups whose members may be selected as approver."""
+        refs = (
+            "purchase_request.group_purchase_request_manager",
+            "od19_purchase_request_extend.group_purchase_request_sales_approver",
+        )
+        groups = [self.env.ref(xmlid, raise_if_not_found=False) for xmlid in refs]
+        return [group.id for group in groups if group]
+
     def _od19_gate_specs(self):
         return {
             "submit": (
-                ["requested_by", "department_id"],
+                ["requested_by", "department_id", "od19_project_id"],
                 {
                     "requested_by": _("Requester"),
                     "department_id": _("Requesting Department"),
+                    "od19_project_id": _("Project"),
                 },
                 {
                     "requested_by": _("select the requester"),
                     "department_id": _("select the requesting department"),
+                    "od19_project_id": _("select the project"),
                 },
             ),
         }
