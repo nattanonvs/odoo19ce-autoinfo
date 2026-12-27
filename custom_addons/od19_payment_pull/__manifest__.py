@@ -3,7 +3,7 @@
 
 {
     "name": "OD19 Payment Pull",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.1.0",
     "author": "OD19",
     "category": "Accounting/Payments",
     "summary": "Pull open vendor bills and customer invoices into payment "

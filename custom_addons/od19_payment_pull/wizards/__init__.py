@@ -3,3 +3,5 @@
 
 from . import od19_payment_pull_wizard_line
 from . import od19_payment_pull_wizard
+from . import od19_payment_pull_add_wizard_line
+from . import od19_payment_pull_add_wizard
