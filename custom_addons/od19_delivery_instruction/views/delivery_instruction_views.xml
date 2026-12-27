@@ -83,7 +83,9 @@
                         </h1>
                     </div>
                     <group>
-                        <group>
+                        <!-- Group headings mirror the Sale Order header so the
+                             whole sales document set shares one design language. -->
+                        <group name="od19_di_order_party" string="Order &amp; Party">
                             <field name="sale_order_id"
                                    options="{'no_create': True}"
                                    readonly="state != 'draft'"/>
@@ -94,7 +96,7 @@
                             <field name="project_id"/>
                             <field name="department_id"/>
                         </group>
-                        <group>
+                        <group name="od19_di_schedule" string="Schedule">
                             <field name="instruction_date"/>
                             <field name="requested_delivery_date" required="state != 'draft'"/>
                             <field name="priority" widget="priority"/>
