@@ -1,5 +1,6 @@
 from odoo import fields
 from odoo.exceptions import UserError
+from odoo.tests import tagged
 from odoo.tests.common import TransactionCase, new_test_user
 
 
@@ -98,8 +99,18 @@ class TestPurchaseRequestExtend(TransactionCase):
         self.assertEqual(request.state, "draft")
 
 
+@tagged("post_install", "-at_install")
 class TestPurchaseRequestGate(TransactionCase):
-    """Server-side gate on the submit-for-approval transition (P4 Tier-2)."""
+    """Server-side gate on the submit-for-approval transition (P4 Tier-2).
+
+    Tagged ``post_install`` on purpose: ``setUpClass`` creates a
+    ``project.project`` whose ``od19_project_type`` field is NOT NULL and is
+    owned by ``od19_project_document_sequence``, a module that loads *after*
+    this one. Running at ``at_install`` time the owning module's Python is not
+    imported yet, the field is unregistered, its default is not applied and the
+    insert violates the not-null constraint. Running after the whole registry
+    is loaded avoids that load-order artifact.
+    """
 
     @classmethod
     def setUpClass(cls):
@@ -196,6 +207,7 @@ class TestPurchaseRequestGate(TransactionCase):
         self.assertEqual(line.od19_project_id, other)
 
 
+@tagged("post_install", "-at_install")
 class TestPurchaseRequestShortfall(TransactionCase):
     """Shortfall handling: closing a request while some qty was not ordered.
 
@@ -203,6 +215,14 @@ class TestPurchaseRequestShortfall(TransactionCase):
     The ordered quantity never closes the request on its own; the decision
     stays with a human, and a shortfall beyond the company tolerance needs a
     Purchase Request Manager (server-side gate in ``button_done``).
+
+    Tagged ``post_install`` on purpose: these tests create
+    ``purchase.order.line`` records whose ``od19_procurement_purpose`` field is
+    NOT NULL and is owned by ``od19_purchase_procurement_core``, a module that
+    loads *after* this one. Running at ``at_install`` time the owning module's
+    Python is not imported yet, the field is unregistered, its default is not
+    applied and the insert violates the not-null constraint. Running after the
+    whole registry is loaded avoids that load-order artifact.
     """
 
     @classmethod
