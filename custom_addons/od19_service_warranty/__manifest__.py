@@ -5,7 +5,7 @@
     'version': '19.0.1.0.0',
     'category': 'Services/After-Sales',
     'summary': 'Warranty management and RMA/claims on top of repair',
-    'depends': ['repair', 'product_expiry', 'stock'],
+    'depends': ['repair', 'product_expiry', 'stock', 'od19_validation'],
     'data': [
         'data/sequence.xml',
         'security/ir.model.access.csv',

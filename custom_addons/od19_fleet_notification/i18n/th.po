@@ -16,12 +16,14 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_fleet_notification
-#: code:addons/od19_fleet_notification/views/fleet_vehicle_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_fleet_notification.fleet_vehicle_view_form_inherit_od19_notification
 msgid "Act (Tax)"
 msgstr "ภาษี"
 
 #. module: od19_fleet_notification
-#: code:addons/od19_fleet_notification/views/fleet_vehicle_views.xml:0
+#. odoo-python
+#: code:addons/od19_fleet_notification/models/fleet_vehicle.py:0
+#: model_terms:ir.ui.view,arch_db:od19_fleet_notification.fleet_vehicle_view_form_inherit_od19_notification
 msgid "Insurance"
 msgstr "ประกัน"
 

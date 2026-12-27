@@ -1,6 +1,6 @@
 {
     "name": "Helpdesk Extension (Internal + Sales Services)",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "summary": "Separate Internal IT Helpdesk vs Customer Sales Services on OCA helpdesk_mgmt",
     "category": "After-Sales",
     "author": "Custom",
@@ -11,6 +11,7 @@
         "stock",
         "hr",
         "account",
+        "od19_validation",
     ],
     "data": [
         "security/helpdesk_security.xml",

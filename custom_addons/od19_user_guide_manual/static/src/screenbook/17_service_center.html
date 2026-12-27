@@ -147,7 +147,7 @@
               <div class="grp"><div class="gt">แท็บ 5 มิติ (แก้ได้ในหน้าจอเดียว)</div>
                 <div class="small">แก้ <b>เมนู</b> · <b>ฟิลด์/Label</b> · <b>ดีไซน์</b> · <b>สูตร</b> · <b>การเชื่อมต่อ</b> ผ่านหน้าจอเดียว พร้อมปุ่มทดสอบในตัว <span class="mk">1</span></div>
               </div>
-              <div class="alert warn"><span>⚠️</span><span>การ <b>Apply</b> จะสร้างเมนูและฟิลด์จริงลงฐานข้อมูล — ควรทดลองใน pdev/puat และสำรองฐานข้อมูลก่อนเสมอ</span></div>
+              <div class="alert warn"><span>⚠️</span><span>การ <b>Apply</b> จะสร้างเมนูและฟิลด์จริงลงฐานข้อมูล — ควรทดลองใน pdev/hist และสำรองฐานข้อมูลก่อนเสมอ</span></div>
             </div>
           </div>
         </div>
@@ -634,7 +634,7 @@
     <!-- ============ EDGE CASES ============ -->
     <h2 class="sec"><span class="num">!</span>กรณีปลีกย่อย &amp; ข้อยกเว้น (ภาคศูนย์บริการ)</h2>
     <div class="edge-grid">
-      <div class="ec"><b>Apply สร้างของจริง</b> ก่อน Apply ทุกอย่างเป็นเพียงข้อมูล — เมื่อ Apply ระบบจะสร้างเมนู/ฟิลด์จริงลงฐานข้อมูล ควรทดลองใน pdev/puat ก่อน</div>
+      <div class="ec"><b>Apply สร้างของจริง</b> ก่อน Apply ทุกอย่างเป็นเพียงข้อมูล — เมื่อ Apply ระบบจะสร้างเมนู/ฟิลด์จริงลงฐานข้อมูล ควรทดลองใน pdev/hist ก่อน</div>
       <div class="ec"><b>Rollback ไม่ครบ</b> Rollback ย้อนกลับจาก Revision ได้เสมอ แต่ควร Preview ทุกครั้งก่อน Apply เพื่อลดความจำเป็นในการย้อนกลับ</div>
       <div class="ec"><b>ไม่มีสิทธิ์ Designer</b> ผู้ใช้ทั่วไป (<code>base.group_user</code>) อ่านได้อย่างเดียว — การสร้าง/แก้เทมเพลตต้องอยู่ในกลุ่ม Designer</div>
       <div class="ec"><b>ไม่เห็นเมนูแผนก</b> เมนูระดับแผนก (TA/SD/ISO/HR/Finance) จะเกิดหลัง Apply เทมเพลตนั้นแล้วเท่านั้น</div>

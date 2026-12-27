@@ -26,6 +26,7 @@ sub=แนวคิดกลางของระบบ · การนำทา
       <li><a href="#ov-6">การนำทางและทางลัด</a></li>
       <li><a href="#ov-7">สัญลักษณ์ที่ใช้ในคู่มือนี้</a></li>
       <li><a href="#ov-8">แผนผังโดเมนและจำนวนโมดูล</a></li>
+      <li><a href="#ov-9">ความหมายของ Required / Warning / Error และตัวชี้วัดความพร้อม (Readiness)</a></li>
     </ol>
   </nav>
 
@@ -174,23 +175,118 @@ sub=แนวคิดกลางของระบบ · การนำทา
       <tr><td>1</td><td>ภาพรวมระบบและวิธีใช้คู่มือ</td><td>overview (แนวคิดกลาง)</td></tr>
       <tr><td>2</td><td>เส้นทางกระบวนการธุรกิจครบวงจร (End-to-End)</td><td>overview (แผนที่เชื่อมทุกโดเมน · จุดส่งต่อระหว่างฝ่าย)</td></tr>
       <tr><td>3</td><td>บัญชีและการเงิน — แกนหลัก</td><td>od19_accounting_features · cheque · dncn · prepayment · petty_cash · payment_fee · reconcile_ui · advance · analytic_require</td></tr>
-      <tr><td>4</td><td>บัญชีและการเงิน — รายงานและภาษี</td><td>od19_etax_invoice · thai_tax_reports · mis_balance_sheet · accounting_reporting · money_in_report · operational_closure · doubtful_debt · payment_voucher_reports · currency_rate_bot · billing_request</td></tr>
-      <tr><td>5</td><td>การขายและลูกค้า</td><td>od19_sale* · od19_sales_*</td></tr>
+      <tr><td>4</td><td>บัญชีและการเงิน — รายงานและภาษี</td><td>od19_etax_invoice · thai_tax_reports · mis_balance_sheet · accounting_reporting · money_in_report · operational_closure · doubtful_debt · payment_voucher_reports · currency_rate_bot · billing_request · ar_ap_billing_summary</td></tr>
+      <tr><td>5</td><td>การขายและลูกค้า</td><td>od19_sale* · od19_sales_* · contact_person</td></tr>
       <tr><td>6</td><td>การจัดซื้อและผู้จำหน่าย</td><td>od19_purchase_*</td></tr>
-      <tr><td>7</td><td>สินค้าคงคลังและคลังสินค้า</td><td>od19_stock_* · od19_inventory_* · goods_issue · product_return · delivery_label</td></tr>
+      <tr><td>7</td><td>สินค้าคงคลังและคลังสินค้า</td><td>od19_stock_* · od19_inventory_* · goods_issue · product_return · delivery_label · barcode_camera</td></tr>
       <tr><td>8</td><td>บุคคลและค่าใช้จ่ายพนักงาน</td><td>od19_hr_* · meeting_room_booking · recognition</td></tr>
       <tr><td>9</td><td>ระบบคุณภาพ ISO</td><td>od19_iso_*</td></tr>
       <tr><td>10</td><td>โครงการและต้นทุน</td><td>od19_project_*</td></tr>
-      <tr><td>11</td><td>บริการและหลังการขาย</td><td>od19_service_* · quality_control · helpdesk_extension · after_sales_reporting · internal_issue</td></tr>
+      <tr><td>11</td><td>บริการและหลังการขาย</td><td>od19_service_* · quality_control · helpdesk_extension · after_sales_reporting · internal_issue · asset_registry</td></tr>
       <tr><td>12</td><td>ยานพาหนะและขนส่ง</td><td>od19_fleet_* · od19_transportation</td></tr>
       <tr><td>13</td><td>ทรัพย์สิน (ยืม/จำหน่าย)</td><td>od19_asset_*</td></tr>
       <tr><td>14</td><td>เอกสาร ความรู้ และการลงนาม</td><td>od19_document_* · announcement · knowledge_enhanced</td></tr>
       <tr><td>15</td><td>เว็บไซต์และบุคลากร</td><td>od19_website</td></tr>
       <tr><td>16</td><td>ผู้ช่วย AI และแดชบอร์ด</td><td>od19_ai_assistant · dashboard · *_jasper · reporting_jasper</td></tr>
       <tr><td>17</td><td>สิทธิ์และการอนุมัติ</td><td>od19_security_roles · role_catalog · approval_center · notification_multi_channel</td></tr>
-      <tr><td>18</td><td>การตั้งค่าและยูทิลิตี้</td><td>od19_thai_* · partner_thai_fields · web_navigation · offline_draft · field_hints · ui_defaults · apps_filter · misc_features</td></tr>
-      <tr><td>19</td><td>ศูนย์บริการ (Service Center / ASC)</td><td>od19_sc_core · sc_designer · sc_ta · sc_sd · sc_iso · sc_hr · sc_finance · sc_portal · od19_ta_asset · od19_ta_service</td></tr>
+      <tr><td>18</td><td>การตั้งค่าและยูทิลิตี้</td><td>od19_thai_* · partner_thai_fields · web_navigation · offline_draft · field_hints · ui_defaults · apps_filter · misc_features · app_taskbar · system_monitor · validation</td></tr>
+      <tr><td>19</td><td>ศูนย์บริการ (Service Center / ASC)</td><td>od19_sc_core · sc_designer · sc_ta · sc_sd · sc_iso · sc_hr · sc_finance · sc_portal · od19_ta_asset · od19_ta_service · od19_ta_portal</td></tr>
     </tbody>
   </table>
+
+<h3 class="mod" id="ov-9"><span class="mtag">od19_validation · od19_field_hints</span> ความหมายของ Required / Warning / Error และตัวชี้วัดความพร้อม (Readiness)</h3>
+  <p>
+    ทั้งระบบใช้มาตรฐานการแจ้งเตือนและสถานะเอกสารชุดเดียวกัน — เอกสารทุกประเภท (ใบเบิกค่าใช้จ่าย, เงินทดรอง,
+    ใบสั่งขาย, ใบสั่งซื้อ ฯลฯ) แสดง “ช่องบังคับ”, “คำเตือน” และ “ข้อผิดพลาด” ในรูปแบบเดียวกัน
+    เพื่อให้ผู้ใช้เรียนรู้ครั้งเดียวแล้วใช้ได้ทั้งระบบ ระบบออกแบบตามหลัก
+    <strong>“ป้องกันข้อผิดพลาด ไม่ใช่แค่รายงานข้อผิดพลาด” (Prevent Error, not just Report Error)</strong>
+  </p>
+
+  <h4>1) ระดับการแจ้งเตือน (L1–L5)</h4>
+  <table>
+    <thead><tr><th>ระดับ</th><th>ชื่อ</th><th>ความหมาย และตัวอย่างการแสดง</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="badge b-gray">L1</span></td>
+        <td>Required Indicator</td>
+        <td>ช่องบังคับกรอก แสดงเครื่องหมาย <strong>*</strong> สีแดงเลือดหมูต่อท้ายชื่อช่อง — เช่น <span class="pill">Cost Center *</span></td>
+      </tr>
+      <tr>
+        <td><span class="badge b-blue">L2</span></td>
+        <td>Inline Guidance</td>
+        <td>ข้อความช่วยอธิบายใต้ช่องกรอก (คำใบ้ฟิลด์) — เช่น “เลือก Cost Center ของโครงการนี้”</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-amber">L3</span></td>
+        <td>Warning</td>
+        <td>คำเตือนสีเหลือง — <strong>ดำเนินการต่อได้</strong> ไม่บล็อกการบันทึก — เช่น “เอกสารนี้ยังไม่มีไฟล์แนบ — ดำเนินการต่อได้”</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-red">L4</span></td>
+        <td>Validation Error</td>
+        <td>ข้อผิดพลาดสีแดง — <strong>ต้องแก้ก่อนบันทึก</strong> — เช่น “จำนวนเงินต้องมากกว่า 0”</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-red">L5</span></td>
+        <td>Workflow Blocking</td>
+        <td>บล็อกไม่ให้เปลี่ยนสถานะ (เช่น ส่งอนุมัติ) พร้อมสรุปข้อผิดพลาดและลิงก์ไปยังช่องที่ต้องแก้ — เช่น “ส่งอนุมัติไม่ได้เนื่องจากขาด Cost Center”</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>2) กฎข้อความแจ้งเตือน (Actionable Message Rule)</h4>
+  <p>
+    ข้อความระดับ L4 และ L5 ทุกข้อความต้องตอบคำถามให้ครบ <strong>3 ข้อ</strong> เสมอ และลงท้ายด้วย
+    <em>“แล้วลองอีกครั้ง”</em>
+  </p>
+  <div class="grid three">
+    <div class="tile"><div class="t">1. ผิดอะไร (What is wrong?)</div><p>ระบุปัญหาที่แท้จริง ไม่ใช่ข้อความกว้าง ๆ</p></div>
+    <div class="tile"><div class="t">2. ตรงไหน (Where?)</div><p>บอกส่วน (Section/Tab) และชื่อช่องที่ต้องแก้</p></div>
+    <div class="tile"><div class="t">3. ต้องทำอย่างไร (What should I do?)</div><p>บอกวิธีแก้อย่างชัดเจน แล้วให้ “ลองอีกครั้ง”</p></div>
+  </div>
+  <div class="callout tip">
+    <strong>ตัวอย่างที่ถูกต้อง:</strong> “ไม่สามารถส่งใบเบิกเพื่ออนุมัติได้ เนื่องจากยังไม่ได้ระบุ Cost Center →
+    ไปที่ส่วน Accounting Information › ช่อง Cost Center แล้วเลือก Cost Center ของโครงการนี้ แล้วลองอีกครั้ง”
+  </div>
+  <div class="callout danger">
+    <strong>รูปแบบที่ระบบไม่ใช้อีกต่อไป</strong> (ถ้าเห็นข้อความลักษณะนี้ ให้แจ้งผู้ดูแลระบบแก้ไข):
+    “ข้อมูลไม่ครบ” · “Invalid Data” · “Validation Error” · “Please select a journal.”
+  </div>
+
+  <h4>3) ตัวชี้วัดความพร้อม (Readiness Indicator)</h4>
+  <p>
+    ที่มุมของฟอร์มเอกสาร (และที่แถวของรายการในหน้ารายการ) จะมีตัวชี้วัดความพร้อมบอกว่าเอกสารนี้
+    “พร้อมดำเนินการต่อ” หรือยัง โดยมี 5 สถานะ:
+  </p>
+  <table>
+    <thead><tr><th>สถานะ</th><th>ความหมาย</th><th>เมื่อใดที่แสดง</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-green">✓ พร้อม (Ready)</span></td><td>ข้อมูลครบ พร้อมดำเนินการ</td><td>ไม่มีข้อผิดพลาด/คำเตือน/ข้อมูลขาด</td></tr>
+      <tr><td><span class="badge b-amber">⚠ คำเตือน (Warning)</span></td><td>มีคำเตือน แต่ยังดำเนินการต่อได้</td><td>มีข้อความระดับ L3</td></tr>
+      <tr><td><span class="badge b-red">✕ ผิดพลาด (Error)</span></td><td>ต้องแก้ก่อนบันทึก/ส่งอนุมัติ</td><td>มีข้อความระดับ L4/L5</td></tr>
+      <tr><td><span class="badge b-blue">◌ รอตรวจสอบ (Waiting for Review)</span></td><td>อยู่ในขั้นตอนการอนุมัติ</td><td>เอกสารถูกยื่นขออนุมัติแล้ว</td></tr>
+      <tr><td><span class="badge b-amber">⧗ ข้อมูลขาด (Missing Info)</span></td><td>ยังกรอกช่องบังคับไม่ครบ</td><td>มีช่อง Required ที่ยังว่าง</td></tr>
+    </tbody>
+  </table>
+  <div class="callout note">
+    <strong>ลำดับการประเมิน:</strong> ระบบจะแสดงผลตามลำดับ <strong>ผิดพลาด (Error) → รอตรวจสอบ (Waiting/ข้อผิดพลาดที่ทำให้ไม่พร้อม) → ข้อมูลขาด (Missing Info) → พร้อม (Ready)</strong>
+    กล่าวคือ ถ้ามีข้อผิดพลาด ระบบจะแสดง “ผิดพลาด” ก่อนเสมอ
+  </div>
+  <p class="footnote">
+    ชี้ที่ตัวชี้วัดจะเห็นคำอธิบาย (tooltip) ว่าติดที่ช่องใด — ทุกสถานะมีข้อความสำหรับโปรแกรมอ่านหน้าจอ (aria-label)
+    เช่น “ข้อมูลขาด: Cost Center” เพื่อการเข้าถึง (Accessibility)
+  </p>
+
+  <h4>4) การตรวจสอบอยู่ที่ฝั่งเซิร์ฟเวอร์ (Server-Side Validation)</h4>
+  <div class="callout warn">
+    การตรวจข้อมูลบังคับและ Workflow ทำที่ <strong>ฝั่งเซิร์ฟเวอร์เสมอ</strong> ไม่ใช่แค่การตรวจบนหน้าจอ —
+    จึงไม่สามารถข้ามการตรวจนี้ได้แม้จะนำเข้าข้อมูล (Import) หรือเรียกผ่าน API/RPC
+    ดังนั้น ต่อให้ปิดตัวชี้วัดความพร้อมในหน้าจอ การตรวจฝั่งเซิร์ฟเวอร์ก็ยังทำงานตามปกติ
+  </div>
+  <div class="callout note">
+    <strong>การเปิด/ปิดตัวชี้วัดความพร้อม:</strong> ผู้ดูแลระบบกำหนดได้ที่
+    <span class="path">การกำหนดค่า › การตั้งค่า › OD19 Field Hints › Show readiness indicator</span>
+    (ปิดได้เฉพาะการแสดงผลบนหน้าจอ — การตรวจฝั่งเซิร์ฟเวอร์ยังคงทำงาน)
+  </div>
 
 </section>

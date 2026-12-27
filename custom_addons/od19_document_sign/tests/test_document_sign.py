@@ -87,6 +87,7 @@ class TestDocumentSign(TransactionCase):
         self.assertEqual(document.refusal_reason, "Terms not accepted")
 
     def test_send_without_signer_raises(self):
+        """The send gate blocks a request without signers (server-side)."""
         empty_template = self.env["od19.document.template"].create({
             "name": "Empty Template",
             "body_html": "<p>Nothing</p>",
@@ -94,8 +95,34 @@ class TestDocumentSign(TransactionCase):
         document = self.env["od19.document"].create({
             "template_id": empty_template.id,
         })
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as cm:
             document.action_send()
+        message = str(cm.exception)
+        # What is wrong? Where? What should the user do?
+        self.assertIn("Signers", message)
+        self.assertIn("Go to Document Signing", message)
+        self.assertEqual(document.state, "draft")
+
+    def test_resend_requires_sent_state(self):
+        """Re-sending a draft request is blocked with an actionable message."""
+        document = self._create_document()
+        with self.assertRaises(UserError) as cm:
+            document.action_resend()
+        self.assertIn("draft", str(cm.exception))
+
+    def test_reset_draft_raises_when_already_draft(self):
+        """Resetting an already-draft request is blocked."""
+        document = self._create_document()
+        with self.assertRaises(UserError) as cm:
+            document.action_reset_draft()
+        self.assertIn("draft", str(cm.exception))
+
+    def test_expire_requires_sent_state(self):
+        """Expiring a request that was never sent is blocked."""
+        document = self._create_document()
+        with self.assertRaises(UserError) as cm:
+            document.action_expire()
+        self.assertIn("draft", str(cm.exception))
 
     def test_cron_expires_overdue_documents(self):
         document = self._create_document()

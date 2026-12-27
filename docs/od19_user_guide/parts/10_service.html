@@ -27,6 +27,10 @@ sub=ประกัน/เคลม · บัตรบริการและ�
       <li><a href="#svc-5">od19_helpdesk_extension — Helpdesk ภายใน vs บริการลูกค้า</a></li>
       <li><a href="#svc-6">od19_after_sales_reporting — รายงาน KPI และแดชบอร์ดหลังการขาย</a></li>
       <li><a href="#svc-7">od19_internal_issue — แจ้งปัญหาภายใน ความเป็นธรรมของคิว และการแซงคิว</a></li>
+      <li><a href="#svc-8">od19_service_site — ทะเบียนไซต์งานและสาเหตุราก</a></li>
+      <li><a href="#svc-9">od19_service_equipment — ทะเบียนเครื่องจักร/อุปกรณ์บริการ</a></li>
+      <li><a href="#svc-10">od19_asset_registry — ชั้นความเป็นเจ้าของทรัพย์สิน</a></li>
+      <li><a href="#svc-11">od19_service_maintenance — ใบแจ้งซ่อมงานบริการ (Service Requests)</a></li>
     </ol>
   </nav>
 
@@ -552,6 +556,116 @@ sub=ประกัน/เคลม · บัตรบริการและ�
   </div>
   <div class="callout warn">
     <strong>ข้อควรระวัง:</strong> การเลือก <em>เฉพาะแผนก</em> โดยไม่ระบุแผนก ทำให้ผู้แจ้งเห็นข้อมูลผิดขอบเขต — ระบบจึงบังคับให้ระบุ <span class="pill">แผนกที่มองเห็น (Visibility Department)</span> เมื่อเลือกโหมดนี้ · ปุ่ม <strong>ขอแซงคิว</strong> จะปิดเองหลังพ้นหน้าต่างเวลาที่เปิดให้ขอ
+  </div>
+
+  <h3 class="mod" id="svc-8"><span class="mtag">od19_service_site</span> ทะเบียนไซต์งานและสาเหตุราก (Site &amp; Root Cause)</h3>
+  <p>
+    ทะเบียน <strong>ไซต์งาน (Site)</strong> ของลูกค้า และทะเบียน <strong>สาเหตุราก (Root Cause)</strong>
+    แบบมีลำดับชั้น — ใช้เป็นฐานอ้างอิงกลางให้งานบริการ ใบแจ้งซ่อม และอุปกรณ์ อ้างถึงได้อย่างสม่ำเสมอ
+  </p>
+  <h4>เมนู</h4>
+  <p>อยู่ใต้ <span class="path">ศูนย์บริการ (Service Center) › บริการ (Service)</span>:
+    <span class="pill">ไซต์งาน (Sites)</span> · <span class="pill">สาเหตุราก (Root Causes)</span></p>
+  <h4>ไซต์งาน (service.site)</h4>
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">ชื่อไซต์ (Name)</span> / <span class="pill">รหัสไซต์ (Site Code)</span></td><td>ชื่อและรหัสอ้างอิงของสถานที่ติดตั้ง</td></tr>
+      <tr><td><span class="pill">ประเภทไซต์ (Site Type)</span></td><td>ประเภทของสถานที่ (เช่น โรงงาน/สำนักงาน/หน้าร้าน)</td></tr>
+      <tr><td><span class="pill">ลูกค้า (Customer)</span> / <span class="pill">โครงการ (Project)</span></td><td>เจ้าของไซต์และโครงการที่เกี่ยวข้อง</td></tr>
+      <tr><td><span class="pill">ที่อยู่ (Address)</span> / <span class="pill">ผู้ติดต่อ (Contact)</span></td><td>ที่อยู่และผู้ติดต่อประจำไซต์</td></tr>
+    </tbody>
+  </table>
+  <h4>สาเหตุราก (service.root.cause)</h4>
+  <p>จัดหมวดสาเหตุแบบต้นไม้ (มี <span class="pill">สาเหตุแม่ (Parent)</span> / <span class="pill">สาเหตุลูก (Child)</span>
+    และ <span class="pill">ชื่อเต็ม (Complete Name)</span>) เพื่อให้ลงลึกถึงสาเหตุที่แท้จริงได้</p>
+  <div class="callout tip">
+    ใช้ Site เป็นจุดอ้างอิงกลาง — เมื่อมีอุปกรณ์/งานบริการหลายรายการที่ไซต์เดียวกัน จะค้นและสรุปงานตามไซต์ได้ทันที
+  </div>
+
+  <h3 class="mod" id="svc-9"><span class="mtag">od19_service_equipment</span> ทะเบียนเครื่องจักร/อุปกรณ์บริการ (Equipment Master)</h3>
+  <p>
+    ยกระดับทะเบียนอุปกรณ์ (<code>maintenance.equipment</code>) ให้เป็น <strong>Equipment Master</strong> ของงานบริการ
+    — เก็บข้อมูลทรัพย์สิน ลูกค้า/ไซต์ สถานะการใช้งาน ข้อมูลเครือข่าย และประกัน/สัญญาบริการ ในระเบียนเดียว
+  </p>
+  <h4>เมนู</h4>
+  <p>อยู่ใต้ <span class="path">ศูนย์บริการ (Service Center) › บริการ (Service)</span>:
+    <span class="pill">อุปกรณ์ (Equipment)</span> · <span class="pill">ระดับการให้บริการ (Service Levels)</span>
+    · ทางลัดไป <span class="pill">ทะเบียน TA Asset Register</span></p>
+  <h4>ฟิลด์สำคัญที่เพิ่มในอุปกรณ์</h4>
+  <table>
+    <thead><tr><th>กลุ่ม</th><th>ฟิลด์</th></tr></thead>
+    <tbody>
+      <tr><td>รหัส/สถานะ</td><td><span class="pill">รหัสอุปกรณ์ (Equipment Code)</span> · <span class="pill">สถานะอุปกรณ์ (Equipment Status)</span> (ร่าง/ใช้งาน/ซ่อม/ไม่ใช้งาน/สูญหาย/จำหน่าย/คืนแล้ว)</td></tr>
+      <tr><td>ความเป็นเจ้าของ</td><td><span class="pill">ประเภทเจ้าของ (Ownership Type)</span> (ของบริษัท/ของลูกค้า/ของผู้ขาย/เช่า/ฝากขาย)</td></tr>
+      <tr><td>ความเชื่อมโยง</td><td><span class="pill">ลูกค้า (Customer)</span> · <span class="pill">ไซต์ (Site)</span> · <span class="pill">โครงการ (Project)</span> · <span class="pill">ผู้ใช้ปลายทาง (End User)</span> · <span class="pill">แผนก (Department)</span> · <span class="pill">พนักงาน (Employee)</span> · <span class="pill">อุปกรณ์แม่ (Parent Equipment)</span></td></tr>
+      <tr><td>เครือข่าย/เทคนิค</td><td>IP · MAC · เฟิร์มแวร์ (Firmware) · โปรโตคอล (Protocol) · <span class="pill">ความสำคัญ (Criticality)</span></td></tr>
+      <tr><td>ประกัน/สัญญา</td><td><span class="pill">วันเริ่มประกัน (Warranty Start)</span> · <span class="pill">สถานะประกัน (Warranty Status)</span> · <span class="pill">สัญญาบริการ (Service Contract)</span></td></tr>
+    </tbody>
+  </table>
+  <h4>ระดับการให้บริการ (service.level)</h4>
+  <p>กำหนด SLA ต่ออุปกรณ์/กลุ่มงาน ได้แก่ <span class="pill">เวลาตอบสนอง (Response Time)</span>
+    และ <span class="pill">เวลาแก้ไขให้แล้วเสร็จ (Resolution Time)</span></p>
+  <div class="callout note">
+    อุปกรณ์ที่อยู่ภายใต้สัญญาบริการรายงวดจะผูกกับ <a href="#svc-3">สัญญาบริการ (od19_service_contract)</a>
+    — เมื่อครบกำหนด ระบบช่วยติดตามรอบบำรุงรักษาได้
+  </div>
+
+  <h3 class="mod" id="svc-10"><span class="mtag">od19_asset_registry</span> ชั้นความเป็นเจ้าของทรัพย์สิน (Asset Registry Layer)</h3>
+  <p>
+    เพิ่มชั้น “ความเป็นเจ้าของ” ให้ทะเบียนอุปกรณ์ — ช่วยแยกให้ชัดว่าเครื่องนั้นเป็น
+    <strong>ทรัพย์สินของบริษัท</strong>, <strong>อุปกรณ์ของลูกค้า</strong> หรือ <strong>อุปกรณ์ของบุคคลที่สาม</strong>
+    (มีผลต่อการคิดค่าเสื่อม/ต้นทุนและการดูแล)
+  </p>
+  <h4>ฟิลด์ที่เพิ่ม</h4>
+  <p>บนทะเบียนอุปกรณ์ (<code>maintenance.equipment</code>):
+    <span class="pill">ชั้นทรัพย์สิน (Asset Class)</span> — เลือกเป็น
+    <span class="badge b-blue">Company Asset</span> (ทรัพย์สินบริษัท) ·
+    <span class="badge b-green">Customer Equipment</span> (อุปกรณ์ลูกค้า) ·
+    <span class="badge b-gray">Third-Party Equipment</span> (อุปกรณ์บุคคลที่สาม)
+    โดยค่าเริ่มต้นคือ <em>Customer Equipment</em></p>
+  <div class="callout note">
+    ชั้นทรัพย์สินนี้ทำงานคู่กับ “ประเภทเจ้าของ (Ownership Type)” ของ Equipment Master —
+    ช่วยแยกมุมมองทางบัญชี (ของบริษัท) ออกจากมุมมองงานบริการ (ของลูกค้า/บุคคลที่สาม)
+  </div>
+  <div class="callout tip">
+    เมื่อเปิดงานบริการ ให้ตรวจว่าเครื่องที่ให้บริการเป็นอุปกรณ์ของลูกค้า (มักไม่คิดค่าเสื่อมในบัญชีเรา)
+    หรือเป็นทรัพย์สินของบริษัท (ต้องติดตามค่าเสื่อม) เพื่อลงบัญชีให้ถูกต้อง
+  </div>
+
+  <h3 class="mod" id="svc-11"><span class="mtag">od19_service_maintenance</span> ใบแจ้งซ่อมงานบริการ (Service Requests)</h3>
+  <p>
+    เชื่อม <strong>Helpdesk (ตั๋วลูกค้า)</strong> เข้ากับ <strong>งานซ่อมบำรุง (maintenance.request)</strong>
+    ให้เป็นงานบริการชิ้นเดียวที่ติดตามได้ครบ — ตั้งแต่อาการ วิเคราะห์ เปลี่ยนอะไหล่ ไปจนถึงปิดงานด้วยสาเหตุรากที่ระบุได้
+  </p>
+  <h4>เมนู</h4>
+  <p>อยู่ใต้ <span class="path">ศูนย์บริการ (Service Center) › บริการ (Service)</span>:
+    <span class="pill">ใบแจ้งซ่อม (Service Requests)</span></p>
+  <h4>สถานะงานบริการ (Service State)</h4>
+  <p>ใหม่ → มอบหมาย → วินิจฉัย → รออะไหล่ → พร้อม → กำลังดำเนินการ → ทดสอบ → เสร็จสิ้น → ตรวจยืนยัน → ยกเลิก</p>
+  <h4>ฟิลด์สำคัญที่เพิ่มในงานซ่อม</h4>
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">ตั๋ว Helpdesk (Ticket)</span></td><td>ผูกงานซ่อมกับตั๋วลูกค้าต้นทาง</td></tr>
+      <tr><td><span class="pill">ลูกค้า / ไซต์ / โครงการ / อุปกรณ์</span></td><td>บริบทของงาน (สืบทอดจากตั๋วได้)</td></tr>
+      <tr><td><span class="pill">ประเภทงานบริการ (Service Type)</span></td><td>ซ่อม / บำรุงรักษา / ติดตั้ง / ตรวจสอบ</td></tr>
+      <tr><td><span class="pill">สาเหตุราก (Root Cause)</span></td><td>เลือกจากทะเบียนสาเหตุราก</td></tr>
+      <tr><td><span class="pill">อาการ (Diagnosis)</span> / <span class="pill">การแก้ไข (Resolution)</span></td><td>บันทึกผลการวิเคราะห์และวิธีแก้</td></tr>
+    </tbody>
+  </table>
+  <h4>ตารางย่อย</h4>
+  <ul>
+    <li><strong>แรงงาน (maintenance.request.labor)</strong> — บันทึกชั่วโมงทำงาน/ช่างผู้ปฏิบัติ</li>
+    <li><strong>อะไหล่ (maintenance.request.part)</strong> — บันทึกอะไหล่ที่ใช้ (จำนวน/สินค้า)</li>
+  </ul>
+  <div class="callout note">
+    ตั๋ว Helpdesk (<code>helpdesk.ticket</code>) ถูกขยายให้เชื่อมกับงานซ่อม — จึงเปิดงานซ่อมจากตั๋วได้
+    และเห็นสถานะงานซ่อมจากตั๋วได้ในที่เดียว
+  </div>
+  <div class="callout tip">
+    ระบุ <span class="pill">สาเหตุราก</span> ทุกครั้งที่ปิดงาน — ข้อมูลนี้ย้อนกลับไปช่วยงาน ISO/CAPA
+    และวิเคราะห์ปัญหาระยะยาวได้
   </div>
 
 </section>

@@ -23,7 +23,7 @@ r"""sim_replicate_stock_asset15 — replicate สต็อก (moves/value/lots)
 วิธีรัน (จาก root โปรเจกต์ c:\odoo-dev\odoo19):
     Get-Content -LiteralPath .\migration\simulate\sim_replicate_stock_asset15.py -Raw |
         .\venv19\Scripts\python.exe .\odoo-bin shell -c .\odoo.conf `
-        -d <odoo19_pdev|odoo19_puat|odoo19_hist> --no-http "--db-filter=^<odoo19_pdev|odoo19_puat|odoo19_hist>$"
+        -d <odoo19_pdev|odoo19_hist> --no-http "--db-filter=^<odoo19_pdev|odoo19_hist>$"
 
 ตัวแปรสภาพแวดล้อม
     MIG_DRY_RUN=1     ทดสอบโดยไม่เขียนจริง (สร้างใน savepoint แล้ว rollback)

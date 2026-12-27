@@ -540,6 +540,63 @@ class TestServiceMaintenanceFlow(TransactionCase):
             req.action_send_to_testing()
 
     # ------------------------------------------------------------------
+    # §AJ — actionable gates (What / Where / What-to-do), server-side
+    # ------------------------------------------------------------------
+    def test_send_to_testing_gate_lists_missing_fields(self):
+        req = self._make_request(name="Gate testing")
+        req.action_assign_technician()
+        req.action_start_diagnosis()
+        req.action_no_parts_required()
+        req.action_start_service()
+        self.assertEqual(req.service_state, "in_progress")
+
+        with self.assertRaises(UserError) as cm:
+            req.action_send_to_testing()
+        message = str(cm.exception)
+        # What is wrong? -> missing fields are named.
+        self.assertIn("Diagnosis is missing.", message)
+        self.assertIn("Root Cause is missing.", message)
+        self.assertIn("Corrective Action is missing.", message)
+        # Where + what to do? -> section / field path and the fix.
+        self.assertIn("go to Maintenance Request \u203a Diagnosis", message)
+        # The gate is server-side: the request has not moved.
+        self.assertEqual(req.service_state, "in_progress")
+
+    def test_request_parts_gate_blocks_without_lines(self):
+        req = self._make_request(name="Gate parts")
+        req.action_assign_technician()
+        req.action_start_diagnosis()
+
+        with self.assertRaises(UserError) as cm:
+            req.action_request_parts()
+        message = str(cm.exception)
+        self.assertIn("Parts is missing.", message)
+        self.assertIn("Go to Maintenance Request \u203a Parts", message)
+        self.assertEqual(req.service_state, "diagnosis")
+
+    def test_complete_requires_passed_test(self):
+        req = self._make_request(
+            name="Gate complete",
+            diagnosis="d",
+            root_cause_id=self.RootCause.id,
+            corrective_action="c",
+        )
+        req.action_assign_technician()
+        req.action_start_diagnosis()
+        req.action_no_parts_required()
+        req.action_start_service()
+        req.action_send_to_testing()
+        self.assertEqual(req.service_state, "testing")
+        self.assertEqual(req.test_result, "pending")
+
+        with self.assertRaises(UserError) as cm:
+            req.action_complete_service()
+        self.assertIn(
+            "Go to Maintenance Request \u203a Testing", str(cm.exception)
+        )
+        self.assertEqual(req.service_state, "testing")
+
+    # ------------------------------------------------------------------
     # §O — parts accounting helpers behave as documented
     # ------------------------------------------------------------------
     def test_parts_flags_and_cost(self):

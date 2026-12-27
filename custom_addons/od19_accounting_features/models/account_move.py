@@ -105,8 +105,9 @@ class AccountMove(models.Model):
         if not url:
             raise UserError(
                 self.env._(
-                    "No BOT URL or invoice number available. "
-                    "Configure the BOT URL in Settings and post the invoice first."
+                    "Cannot open the BOT lookup because no BOT URL or "
+                    "invoice number is available. Go to Settings, set the "
+                    "BOT URL, and post the invoice first, then try again."
                 )
             )
         return {

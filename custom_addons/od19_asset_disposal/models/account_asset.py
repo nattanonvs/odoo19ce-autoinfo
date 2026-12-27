@@ -10,7 +10,7 @@ _logger = logging.getLogger(__name__)
 
 
 class AccountAsset(models.Model):
-    _inherit = "account.asset"
+    _inherit = ["account.asset", "od19.validation.mixin"]
 
     state = fields.Selection(
         selection_add=[("disposed", "Disposed")],
@@ -205,6 +205,33 @@ class AccountAsset(models.Model):
     # ------------------------------------------------------------------
     # Disposal workflow
     # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Required data enforced before an asset can be disposed.
+
+        A disposal cannot be recorded without a reason, otherwise the disposal
+        journal entry would be posted with no auditable justification. The
+        message answers What / Where / What-to-do.
+        """
+        section = self.env._("Disposal")
+        fields_required = ["od19_disposal_reason"]
+        section_map = {field_name: section for field_name in fields_required}
+        fix_map = {
+            "od19_disposal_reason": self.env._(
+                "enter the reason for disposing this asset"
+            )
+        }
+        return {"dispose": (fields_required, section_map, fix_map)}
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_dispose(self):
         """Dispose the asset.
 
@@ -217,12 +244,19 @@ class AccountAsset(models.Model):
         """
         self.ensure_one()
         if self.state not in ("open", "close"):
+            state_label = dict(self._fields["state"].selection).get(
+                self.state, self.state
+            )
             raise UserError(
                 self.env._(
-                    "You can only dispose assets that are in "
-                    "'Running' or 'Close' state."
+                    "Cannot dispose this asset because it is in the "
+                    "'%(state)s' state. Only assets in the 'Running' or "
+                    "'Close' state can be disposed, so move the asset to a "
+                    "disposable state and try again.",
+                    state=state_label,
                 )
             )
+        self._od19_gate("dispose", self.env._("dispose this asset"))
 
         # Step 1: cancel draft depreciation moves
         draft_moves = self._od19_get_draft_depreciation_moves()

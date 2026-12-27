@@ -158,3 +158,26 @@ class TestIsoTraining(TransactionCase):
         count = len(self._competence_activities(emp_comp))
         Competence._cron_competence_expiry_reminder()
         self.assertEqual(len(self._competence_activities(emp_comp)), count)
+
+
+class TestIsoTrainingActionableFeedback(TransactionCase):
+    """P5: validation messages must be actionable (What / Where / fix)."""
+
+    def _assert_actionable(self, message, *needles):
+        for needle in needles:
+            self.assertIn(needle, message)
+        self.assertIn("try again", message)
+
+    def test_max_participants_message_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self.env["od19.iso.training.course"].create({
+                "name": "Bad Course",
+                "course_type": "internal",
+                "date": fields.Date.today(),
+                "max_participants": -1,
+            })
+        self._assert_actionable(
+            str(ctx.exception),
+            "Training Course",
+            "Maximum Number of Attendees",
+        )

@@ -3,7 +3,7 @@ r"""เปรียบเทียบงบดุล (Balance Sheet) Odoo 19 เ
 
 อ่านอย่างเดียว (read-only) ทั้งสองฐานข้อมูล:
     * Odoo 15 : od15_stage                              (psycopg2)
-    * Odoo 19 : odoo19_pdev / odoo19_puat / odoo19_hist (psycopg2, วนอัตโนมัติ)
+    * Odoo 19 : odoo19_pdev / odoo19_hist (psycopg2, วนอัตโนมัติ)
 
 เกณฑ์การตรวจสอบ (ตามที่ผู้ใช้กำหนด):
     ถ้าทั้งสองระบบให้ผลลัพธ์ "เหมือนกัน" ทุกรายบัญชี ณ วันเดียวที่เทียบได้
@@ -15,7 +15,7 @@ r"""เปรียบเทียบงบดุล (Balance Sheet) Odoo 19 เ
     จึงรายงานทั้งรายเดือนของ OD15 และการเทียบรายบัญชี ณ จุดตัดยอด
 
 รัน (จาก root โปรเจกต์):
-    .\venv19\Scripts\python.exe migration\recon\bs_compare.py [--db odoo19_pdev odoo19_puat odoo19_hist]
+    .\venv19\Scripts\python.exe migration\recon\bs_compare.py [--db odoo19_pdev odoo19_hist]
 
 ผลลัพธ์: ไฟล์ Excel หลายชีต ต่อฐานข้อมูล OD19 (ดู out_path_for() ด้านล่าง)
 """
@@ -36,7 +36,7 @@ from openpyxl.utils import get_column_letter
 # --------------------------------------------------------------------------
 CUTOFF = '2026-10-31'                       # วันตัดยอด (วันเดียวที่เทียบงบดุลได้)
 OD15_DB = 'od15_stage'
-OD19_DBS = ['odoo19_pdev', 'odoo19_puat', 'odoo19_hist']   # ฐานข้อมูล OD19 เป้าหมาย (วนอัตโนมัติ)
+OD19_DBS = ['odoo19_pdev', 'odoo19_hist']   # ฐานข้อมูล OD19 เป้าหมาย (วนอัตโนมัติ)
 OD19_CODE_KEY = '1'                         # คีย์บริษัทใน code_store (jsonb)
 TOL = 0.01                                  # ค่าคลาดเคลื่อนที่ยอมรับได้
 
@@ -372,7 +372,7 @@ def build_summary(wb, cut, rec, verdict, n_acc15, n_acc19, n_checked, notes):
     v.fill = OK_FILL if verdict.startswith('PASS') else BAD_FILL
 
     r = 7
-    hdr = ['หมวดบัญชี', 'OD15 (od15_stage)', 'OD19 (odoo19_puat)',
+    hdr = ['หมวดบัญชี', 'OD15 (od15_stage)', 'OD19 (odoo19_pdev)',
            'ผลต่าง (OD19-OD15)', 'สถานะ']
     for i, h in enumerate(hdr, start=1):
         ws.cell(row=r, column=i, value=h)

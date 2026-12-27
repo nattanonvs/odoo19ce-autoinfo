@@ -30,8 +30,9 @@
 
 **Gate**: **ต้องถือ lease** ก่อนทุกครั้ง — ดู [03-lease.md](03-lease.md)
 
-- เขียน / `-u` / migration บน DB ที่แชร์ (`odoo19_pdev`, `odoo19_puat`, `odoo19_hist`)
+- เขียน / `-i` / `-u` / migration บน DB ที่แชร์ (`odoo19_pdev`, `odoo19_hist`)
 - แตะ Odoo instance หรือพอร์ตที่แชร์ (`8070`)
+- **รีสตาร์ท service เพื่อให้การเปลี่ยนแปลงมีผล** — Odoo instance (`8070`), PostgreSQL (`pg_ctl`/`systemctl`/Windows service), nginx และ service อื่น ๆ — **ทำได้เอง ไม่จำกัดจำนวนครั้ง** (ดู §4 หมายเหตุ)
 - ลบ/สร้าง filestore หรือ data-dir ของ DB ที่แชร์
 - `git worktree add/remove/prune`
 - `git gc` / `git repack` / `git fetch --prune`
@@ -51,18 +52,17 @@
 | 4 | `git config` แก้ค่าใด ๆ (รวม `core.hooksPath`) | เปลี่ยนสภาพแวดล้อมของเครื่อง |
 | 5 | `git stash drop` / `git clean -fdx` | ลบงานที่ยังไม่ได้ commit |
 | 6 | ติดตั้ง / แก้ไข / ลบ ไฟล์ใน `.git/hooks/` | กระทบทุก agent บนเครื่องนี้ |
-| 7 | ปิด/รีสตาร์ท Odoo instance ที่แชร์ (`8070`) หรือ Nginx | กระทบผู้ใช้และ agent อื่น — **ยกเว้น** deploy+restart ใน S1 (ดูข้อยกเว้นข้อ 7) |
 
 **ข้อยกเว้นข้อ 1–2**: ผู้ใช้สั่งอนุมัติเป็นรายครั้ง แล้วตั้งค่า `OD19_PUSH_APPROVED=1` ก่อนสั่ง push
 
-**ข้อยกเว้นข้อ 7 (S1 deploy)**: การ deploy+restart `8070` ที่เป็นส่วนหนึ่งของ S1 (งานที่ agent ตัวเองเพิ่งติดตั้ง/อัปเดตลง DB) ทำได้เองโดยไม่ต้องขออนุมัติ **โดยมีเงื่อนไขครบทุกข้อ**:
-- คัดลอกโค้ดขึ้น `C:\odoo-dev\od19_release\custom_addons` ให้ตรงกันทุกไบต์ก่อน restart (เทียบ SHA256 ต่อไฟล์)
-- ถือ lease `instance:8070` (และ `db:odoo19_pdev` หากเขียน DB)
-- verify ว่า instance กลับมา online (`8070` LISTENING + `GET /web/login` = 200)
-- ถ้า start ไม่ขึ้น ต้องกู้ให้กลับมาได้เสมอ (แก้/rollback โค้ดใน release แล้ว start ซ้ำ)
-- รายละเอียดขั้นตอนครบที่ [04-delivery.md §2](04-delivery.md#2-s1--odoo19_pdev-อัตโนมัติ-ไม่ต้องขออนุมัติ)
+### หมายเหตุ: การรีสตาร์ทไม่ใช่ Destructive (r10)
 
-การปิด/รีสตาร์ท `8070`/Nginx **นอกกรณี S1 ข้างต้น** ยังคง **HARD LOCK** ต้องอนุมัติรายครั้ง
+การ **รีสตาร์ท Odoo / PostgreSQL / database / service อื่น ๆ** เพื่อให้การเปลี่ยนแปลงมีผล **ไม่ใช่ Destructive อีกต่อไป** — ย้ายไปเป็น Shared-Resource (§3) ทำได้เองโดยไม่ต้องขออนุมัติ และ **ไม่จำกัดจำนวนครั้ง** โดยมีเงื่อนไข:
+
+- ถือ lease ของ resource ที่แตะ (เช่น `instance:8070`, `db:odoo19_pdev`)
+- หลังรีสตาร์ทต้อง **verify ว่า instance กลับมา online** (`8070` LISTENING + `GET /web/login` = 200) และ log ไม่มี ERROR/Traceback
+- ถ้า start ไม่ขึ้น **ต้องกู้ server กลับมาให้ได้เสมอ** (แก้/rollback โค้ดใน release แล้ว start ซ้ำ) — ห้ามทิ้ง instance ไว้ล่ม
+- สคริปต์รีสตาร์ทต้องเลือกคำสั่งให้ตรงกับ OS ของเครื่องที่รันเอง (Windows / Ubuntu) — ดู [02-isolation.md §7](02-isolation.md#7-cross-platform-scripts-สคริปต์ข้ามแพลตฟอร์ม)
 
 ## 5. กฎตัดสินเมื่อไม่แน่ใจ (Decision rule)
 

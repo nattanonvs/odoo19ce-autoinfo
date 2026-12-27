@@ -52,9 +52,15 @@ class MoneyInReportWizard(models.TransientModel):
     def _check_date_range(self):
         for wizard in self:
             if wizard.date_from and wizard.date_to and wizard.date_from > wizard.date_to:
-                raise ValidationError(
-                    _("Date From must be earlier than or equal to Date To.")
-                )
+                raise ValidationError(_(
+                    "Cannot generate the report because the Date From "
+                    "(%(date_from)s) is after the Date To (%(date_to)s). "
+                    "Go to the Date Range, set Date From earlier than or equal "
+                    "to Date To, then try again."
+                ) % {
+                    "date_from": wizard.date_from,
+                    "date_to": wizard.date_to,
+                })
 
     @api.depends(
         "date_from",
@@ -86,18 +92,14 @@ class MoneyInReportWizard(models.TransientModel):
             "od19.money.in.report.builder"
         ].create_run_from_wizard(self)
         if not report_run.line_count:
-            help_message = _(
-                "No analysis lines were generated for this run.\n\n"
-                "Please check:\n"
-                "- Date range matches invoice_date (not stamp_date in Phase 1)\n"
-                "- Invoices are posted customer invoices\n"
-                "- Invoice lines contain products\n"
-                "- Filters (customer/salesperson/project/category/job type) are not too restrictive\n"
-                "- Selected company matches invoice company"
+            header = _(
+                "Cannot generate the report because no analysis line matched "
+                "the current filters. Go to the report wizard, widen the date "
+                "range or relax the filters so that at least one posted invoice "
+                "matches, then try again."
             )
             if self.phase == "phase2_cash_invoice_based":
-                help_message = _(
-                    "No analysis lines were generated for this run.\n\n"
+                checks = _(
                     "Please check:\n"
                     "- Date range matches payment_date in Phase 2A\n"
                     "- Invoices have real payment/reconcile events in the selected period\n"
@@ -105,7 +107,16 @@ class MoneyInReportWizard(models.TransientModel):
                     "- Filters (customer/salesperson/project/category/job type) are not too restrictive\n"
                     "- Selected company matches invoice company and payment company"
                 )
-            raise UserError(help_message)
+            else:
+                checks = _(
+                    "Please check:\n"
+                    "- Date range matches invoice_date (not stamp_date in Phase 1)\n"
+                    "- Invoices are posted customer invoices\n"
+                    "- Invoice lines contain products\n"
+                    "- Filters (customer/salesperson/project/category/job type) are not too restrictive\n"
+                    "- Selected company matches invoice company"
+                )
+            raise UserError("%s\n\n%s" % (header, checks))
         return report_run.action_open_lines()
 
     def action_generate(self):

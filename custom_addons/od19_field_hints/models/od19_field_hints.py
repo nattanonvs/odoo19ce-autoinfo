@@ -69,6 +69,14 @@ class Od19FieldHints(models.AbstractModel):
             "apply_core": str2bool(params.get_param("od19_field_hints.apply_core", "False")),
             "required_ux": str2bool(params.get_param("od19_field_hints.required_ux", "True")),
             "example_hints": str2bool(params.get_param("od19_field_hints.example_hints", "False")),
+            "readiness": {
+                "enabled": str2bool(
+                    params.get_param("od19_field_hints.readiness", "True")
+                ),
+                # model -> {"field": <ชื่อฟิลด์ state>, "values": {<ค่า>: <สถานะ>}}
+                # ใช้แสดงสถานะ Waiting for Review / Warning จากค่าฟิลด์ที่มีอยู่แล้ว
+                "state_map": {},
+            },
             "prefixes": PREFIXES,
             "auto": {key: list(value) for key, value in AUTO_HINTS.items()},
             "default": list(DEFAULT_HINT),

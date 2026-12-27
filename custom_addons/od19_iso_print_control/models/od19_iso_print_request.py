@@ -133,16 +133,29 @@ class Od19IsoPrintRequest(models.Model):
     def action_submit(self):
         for rec in self:
             if rec.state != DRAFT:
-                raise UserError(_("Only draft print requests can be submitted for approval"))
+                raise UserError(_(
+                    "Cannot submit this print request because it is not in "
+                    "'Draft' status. Go to Print Request \u203a Status, then "
+                    "reset it to Draft and try again."
+                ))
             if rec.copies_count <= 0:
-                raise UserError(_("The number of copies must be greater than 0"))
+                raise UserError(_(
+                    "Cannot submit this print request because Number of "
+                    "Copies is %(count)s. Go to Print Request \u203a Number of "
+                    "Copies, then enter 1 or more and try again.",
+                    count=rec.copies_count,
+                ))
             rec.state = REVIEW
             rec.message_post(body=_("Requested approval to print %s copies") % rec.copies_count)
 
     def action_approve(self):
         for rec in self:
             if rec.state != REVIEW:
-                raise UserError(_("Only print requests awaiting approval can be approved"))
+                raise UserError(_(
+                    "Cannot approve this print request because it is not "
+                    "awaiting approval. Go to Print Request \u203a Status, then "
+                    "submit it for approval first and try again."
+                ))
             rec._apply_approval_effect()
             rec.state = APPROVED
             rec.message_post(
@@ -152,7 +165,11 @@ class Od19IsoPrintRequest(models.Model):
     def action_mark_printed(self):
         for rec in self:
             if rec.state != APPROVED:
-                raise UserError(_("Only approved requests can be marked as printed"))
+                raise UserError(_(
+                    "Cannot mark this print request as printed because it is "
+                    "not approved. Go to Print Request \u203a Status, then "
+                    "approve the request first and try again."
+                ))
             rec.state = PRINTED
             rec.printed_by_id = self.env.user
             rec.print_date = fields.Datetime.now()
@@ -163,7 +180,11 @@ class Od19IsoPrintRequest(models.Model):
     def action_cancel(self):
         for rec in self:
             if rec.state == PRINTED:
-                raise UserError(_("A print request that has been printed cannot be cancelled"))
+                raise UserError(_(
+                    "Cannot cancel this print request because it has already "
+                    "been printed. Go to Print Request \u203a Status, then only "
+                    "cancel requests that are not yet printed and try again."
+                ))
             rec.state = CANCELLED
             rec.message_post(body=_("Print request cancelled"))
 

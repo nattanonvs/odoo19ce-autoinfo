@@ -15,7 +15,7 @@ class Od19SalesRetention(models.Model):
 
     _name = "od19.sales.retention"
     _description = "Sales Retention (เงินประกันผลงาน)"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "od19.validation.mixin"]
     _order = "release_date asc, id desc"
 
     name = fields.Char(
@@ -205,33 +205,73 @@ class Od19SalesRetention(models.Model):
                     _("Retention amount cannot be negative.")
                 )
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Document checks enforced before a retention is held.
+
+        A retention can only be held once it carries a positive amount to
+        carve out; the message answers What / Where / What-to-do.
+        """
+        section = _("Sales Retention")
+        hold_fields = ["retention_amount"]
+        return {
+            "hold": (
+                hold_fields,
+                {field_name: section for field_name in hold_fields},
+                {
+                    "retention_amount": _(
+                        "enter a retention amount greater than zero"
+                    ),
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def _od19_check_configuration(self):
         self.ensure_one()
         contract = self.contract_id
         if not contract.od19_retention_journal_id:
             raise UserError(
                 _(
-                    "Please configure the retention journal on contract '%s' "
-                    "first."
+                    "Cannot hold this retention because the retention journal "
+                    "is missing on contract '%(contract)s'. Go to Sales "
+                    "Contract \u203a Retention, then set the 'Retention "
+                    "Journal' and try again."
                 )
-                % contract.name
+                % {"contract": contract.name}
             )
         if not contract.od19_retention_account_id:
             raise UserError(
                 _(
-                    "Please configure the retention receivable account on "
-                    "contract '%s' first."
+                    "Cannot hold this retention because the retention "
+                    "receivable account is missing on contract "
+                    "'%(contract)s'. Go to Sales Contract \u203a Retention, "
+                    "then set the 'Retention Account' and try again."
                 )
-                % contract.name
+                % {"contract": contract.name}
             )
         receivable = self.partner_id.property_account_receivable_id
         if contract.od19_retention_account_id == receivable:
             raise UserError(
                 _(
-                    "The retention receivable account must be different from "
-                    "the customer receivable account (%s)."
+                    "Cannot hold this retention because the retention "
+                    "receivable account is the same as the customer "
+                    "receivable account (%(account)s). Go to Sales Contract "
+                    "\u203a Retention, then set a different 'Retention "
+                    "Account' and try again."
                 )
-                % (receivable.display_name or "-")
+                % {"account": receivable.display_name or "-"}
             )
 
     def _od19_return_move(self, move):
@@ -323,13 +363,13 @@ class Od19SalesRetention(models.Model):
         self.ensure_one()
         if self.state != "draft":
             raise UserError(
-                _("Only draft retentions can be held (current state: %s).")
-                % self.state
+                _(
+                    "Cannot hold this retention because it is in '%(state)s' "
+                    "status. Only draft retentions can be held."
+                )
+                % {"state": self.state}
             )
-        if self.retention_amount <= 0:
-            raise UserError(
-                _("Retention amount must be greater than zero to hold it.")
-            )
+        self._od19_gate("hold", _("hold this retention"))
         self._od19_check_configuration()
         move = self.env["account.move"].create(self._prepare_hold_move_vals())
         move.action_post()
@@ -341,8 +381,11 @@ class Od19SalesRetention(models.Model):
         self.ensure_one()
         if self.state != "held":
             raise UserError(
-                _("Only held retentions can be released (current state: %s).")
-                % self.state
+                _(
+                    "Cannot release this retention because it is in "
+                    "'%(state)s' status. Only held retentions can be released."
+                )
+                % {"state": self.state}
             )
         move = self.env["account.move"].create(self._prepare_release_move_vals())
         move.action_post()
@@ -359,7 +402,12 @@ class Od19SalesRetention(models.Model):
         for record in self:
             if record.state != "released":
                 raise UserError(
-                    _("Only released retentions can be closed.")
+                    _(
+                        "Cannot close this retention because it is in "
+                        "'%(state)s' status. Only released retentions can be "
+                        "closed."
+                    )
+                    % {"state": record.state}
                 )
             record.state = "closed"
         return True
@@ -369,9 +417,12 @@ class Od19SalesRetention(models.Model):
             if record.state != "draft":
                 raise UserError(
                     _(
-                        "Only draft retentions can be cancelled. Release the "
-                        "retention first if it is already held."
+                        "Cannot cancel this retention because it is in "
+                        "'%(state)s' status. Only draft retentions can be "
+                        "cancelled; release the retention first if it is "
+                        "already held."
                     )
+                    % {"state": record.state}
                 )
             record.state = "cancelled"
         return True
@@ -379,7 +430,14 @@ class Od19SalesRetention(models.Model):
     def action_draft(self):
         for record in self:
             if record.state != "cancelled":
-                raise UserError(_("Only cancelled retentions can be reset."))
+                raise UserError(
+                    _(
+                        "Cannot reset this retention to draft because it is in "
+                        "'%(state)s' status. Only cancelled retentions can be "
+                        "reset."
+                    )
+                    % {"state": record.state}
+                )
             record.state = "draft"
         return True
 

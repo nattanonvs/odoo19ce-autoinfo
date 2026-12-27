@@ -211,6 +211,7 @@ NAVBAR_GROUPS = (
         11,
         (
             "od19_accounting_cheque.menu_account_cheque",
+            "od19_accounting_cheque.menu_account_cheque_supplier",
             "od19_accounting_advance.menu_account_advance",
             "od19_accounting_petty_cash.menu_petty_cash_root",
         ),

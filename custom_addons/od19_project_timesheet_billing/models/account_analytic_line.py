@@ -38,7 +38,12 @@ class AccountAnalyticLine(models.Model):
     def _search_od19_is_billable_unbilled(self, operator, value):
         if operator not in ("=", "!=") or not isinstance(value, bool):
             raise UserError(
-                _("Search conditions are not supported for the 'Billable (Unbilled)' filter")
+                _(
+                    "Cannot filter timesheets by 'Billable (Unbilled)' with these "
+                    "conditions. Go to the Timesheets list › Filters, then use the "
+                    "'Billable (Unbilled)' filter with 'is set' or 'is not set' and "
+                    "try again."
+                )
             )
         leaves = [
             ("so_line", "!=", False),
@@ -57,7 +62,13 @@ class AccountAnalyticLine(models.Model):
         self.ensure_one()
         order = self.so_line.order_id
         if not order:
-            raise UserError(_("This timesheet is not yet linked to a sales line"))
+            raise UserError(
+                _(
+                    "Cannot open the sales order because this timesheet is not "
+                    "linked to a sales order line. Go to the Timesheet form, then "
+                    "set the 'Sales Order Item' on the line and try again."
+                )
+            )
         return {
             "type": "ir.actions.act_window",
             "res_model": "sale.order",

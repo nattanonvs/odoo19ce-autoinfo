@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 OD19
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0) -->
+<odoo>
+
+    <record id="od19_purchase_demand_vendor_discount_view_form" model="ir.ui.view">
+        <field name="name">od19.purchase.demand.vendor.discount.form</field>
+        <field name="model">od19.purchase.demand.vendor.discount</field>
+        <field name="arch" type="xml">
+            <form string="ส่วนลดผู้ขาย">
+                <group>
+                    <field name="board_id" readonly="1" invisible="1"/>
+                    <field name="vendor_id"/>
+                    <field name="discount_type"/>
+                    <field name="discount_value"/>
+                </group>
+                <footer>
+                    <button name="action_apply"
+                            string="ใช้ส่วนลด"
+                            type="object"
+                            class="oe_highlight"/>
+                    <button special="cancel" string="ยกเลิก" class="oe_link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="od19_purchase_demand_vendor_discount_action" model="ir.actions.act_window">
+        <field name="name">ส่วนลดผู้ขาย</field>
+        <field name="res_model">od19.purchase.demand.vendor.discount</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

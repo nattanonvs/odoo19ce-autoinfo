@@ -7,7 +7,7 @@ _logger = logging.getLogger(__name__)
 
 
 class SaleOrder(models.Model):
-    _inherit = "sale.order"
+    _inherit = ["sale.order", "od19.validation.mixin"]
 
     od19_is_credit_sale = fields.Boolean(
         string="Credit Sale",
@@ -50,34 +50,69 @@ class SaleOrder(models.Model):
             _reason, message = order._od19_check_customer_gate("read")
             order.od19_gate_blocked_reason = message or ""
 
+    def _od19_gate_action_label(self, stage):
+        """Return the human action phrase used to make the gate actionable."""
+        if stage in ("quotation_create", "quotation_write"):
+            return _("save this quotation")
+        if stage == "order_confirm":
+            return _("confirm this order")
+        return _("process this order")
+
     def _od19_check_customer_gate(self, stage):
+        """Return ``(reason_code, message)`` for the first blocking rule hit.
+
+        Every message answers the three mandatory questions so a blocked user
+        knows exactly what is wrong, where to fix it, and what to do next.
+        """
         self.ensure_one()
+        action = self._od19_gate_action_label(stage)
         # Risk fields are restricted to credit reviewers / partner managers,
         # but the gate must run for every sales user.  Read them with sudo()
         # so the check raises the intended UserError instead of AccessError.
         commercial = self.partner_id.commercial_partner_id.sudo()
+        where = _("Contacts \u203a %s \u203a Credit & Risk") % commercial.display_name
         if commercial.od19_blacklist_status == "blacklisted":
             return (
                 "blacklist",
-                _("Blacklist: customer %s is blacklisted and cannot be sold to.")
-                % commercial.display_name,
+                _(
+                    "Cannot %(action)s because customer %(partner)s is blacklisted. "
+                    "Go to %(where)s, then ask a Credit Reviewer to clear the "
+                    "Blacklist Status, or select another customer, and try again."
+                )
+                % {
+                    "action": action,
+                    "partner": commercial.display_name,
+                    "where": where,
+                },
             )
         if self.od19_is_credit_sale and not commercial.od19_credit_sale_allowed:
             return (
                 "credit",
                 _(
-                    "credit: customer %s is not approved for credit sales. "
-                    "Request credit approval or use a cash payment term."
+                    "Cannot %(action)s because customer %(partner)s is not approved "
+                    "for credit sales. Go to %(where)s, then request credit approval "
+                    "or switch the payment term to a cash term, and try again."
                 )
-                % commercial.display_name,
+                % {
+                    "action": action,
+                    "partner": commercial.display_name,
+                    "where": where,
+                },
             )
         if self.od19_is_credit_sale and commercial.od19_credit_on_hold:
             return (
                 "credit_hold",
                 _(
-                    "credit_hold: customer %s is on credit hold (%s)."
+                    "Cannot %(action)s because customer %(partner)s is on credit hold "
+                    "(%(reason)s). Go to %(where)s, then settle the overdue invoices "
+                    "or ask a Credit Reviewer to clear the hold, and try again."
                 )
-                % (commercial.display_name, commercial.od19_credit_hold_reason),
+                % {
+                    "action": action,
+                    "partner": commercial.display_name,
+                    "where": where,
+                    "reason": commercial.od19_credit_hold_reason,
+                },
             )
         if (
             self.od19_is_credit_sale
@@ -88,14 +123,18 @@ class SaleOrder(models.Model):
             return (
                 "credit",
                 _(
-                    "credit: customer %s has insufficient available credit "
-                    "(available %.2f, order %.2f)."
+                    "Cannot %(action)s because customer %(partner)s has insufficient "
+                    "available credit (available %(available).2f, order %(total).2f). "
+                    "Go to %(where)s, then increase the credit limit or reduce the "
+                    "order amount, and try again."
                 )
-                % (
-                    commercial.display_name,
-                    commercial.od19_credit_available,
-                    self.amount_total,
-                ),
+                % {
+                    "action": action,
+                    "partner": commercial.display_name,
+                    "where": where,
+                    "available": commercial.od19_credit_available,
+                    "total": self.amount_total,
+                },
             )
         return (None, None)
 

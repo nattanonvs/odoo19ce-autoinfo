@@ -269,7 +269,7 @@ try {
 
             $xml = New-OdooMonthlyTaskXml -UserId $User -Time $TriggerTime `
                 -Argument $actBackup.Arguments `
-                -Description "Monthly database backup of odoo19_pdev/odoo19_puat/odoo19_hist (STEP-4-Backup-Odoo19.ps1)"
+                -Description "Monthly database backup of odoo19_pdev/odoo19_hist (STEP-4-Backup-Odoo19.ps1)"
             Register-ScheduledTask -TaskName $TaskBackup -Xml $xml -Force | Out-Null
             Write-Host "  สร้าง task ใหม่: วันที่ 1 ของทุกเดือน เวลา $TriggerTime -> STEP-4, logon type S4U" -ForegroundColor Green
             $summary += "OK       $TaskBackup (สร้างใหม่ monthly $TriggerTime)"
@@ -336,7 +336,7 @@ try {
 
             $xml = New-OdooWeeklyTaskXml -UserId $User -Time $VerifyTime -DayOfWeek $VerifyDay `
                 -Argument $actVerify.Arguments `
-                -Description "Weekly restore drill of odoo19_pdev/odoo19_puat/odoo19_hist backups (STEP-5-Verify-Backup-Odoo19.ps1)"
+                -Description "Weekly restore drill of odoo19_pdev/odoo19_hist backups (STEP-5-Verify-Backup-Odoo19.ps1)"
             Register-ScheduledTask -TaskName $TaskVerify -Xml $xml -Force | Out-Null
             Write-Host "  สร้าง task ใหม่: ทุกสัปดาห์ ($VerifyDay) เวลา $VerifyTime -> STEP-5, logon type S4U" -ForegroundColor Green
             $summary += "OK       $TaskVerify (สร้างใหม่ weekly $VerifyDay $VerifyTime)"

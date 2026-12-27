@@ -27,6 +27,8 @@ sub=ศูนย์รวมเอกสารและหมวดหมู่ 
       <li><a href="#doc-5">ประกาศองค์กร (Announcement)</a></li>
       <li><a href="#doc-6">คลังความรู้ (Knowledge Enhanced)</a></li>
       <li><a href="#doc-7">แฟ้มเรื่องเรียกร้อง (Claim Documents)</a></li>
+      <li><a href="#doc-8">กล่องรับเข้าเอกสาร (Document Intake)</a></li>
+      <li><a href="#doc-9">สแกนเอกสารเป็นบทความความรู้ (Document Scan)</a></li>
     </ol>
   </nav>
 
@@ -498,6 +500,58 @@ sub=ศูนย์รวมเอกสารและหมวดหมู่ 
   </div>
   <div class="callout tip">
     <strong>เชื่อมกับศูนย์เอกสารกลาง:</strong> ไฟล์แนบของเรื่องเรียกร้องถูกจัดเก็บในระบบเอกสารกลาง (doc-1) จึงค้นหาและกำหนดหมวด/ความลับได้จากที่เดียว
+  </div>
+
+  <h3 class="mod" id="doc-8"><span class="mtag">od19_document_intake</span> กล่องรับเข้าเอกสาร (Document Intake)</h3>
+  <p>
+    เพิ่ม <strong>กล่องรับเข้าเอกสาร</strong> สำหรับรับเอกสารจากหลายช่องทาง (อัปโหลด/อีเมล/สแกน) แล้ว
+    ให้ระบบ <strong>ช่วยจำแนกหมวดและคู่ค้า</strong> เบื้องต้น ก่อนส่งให้ผู้ตรวจยืนยันและผูกเข้า
+    <a href="#doc-1">ศูนย์เอกสารกลาง</a>
+  </p>
+  <h4>เมนู</h4>
+  <p>อยู่ใต้ <span class="path">เอกสาร (Documents)</span>:
+    <span class="pill">กล่องรับเข้า (Inbox)</span> · <span class="pill">อัปโหลดยกชุด (Bulk Upload)</span> ·
+    <span class="pill">ช่องทางรับเอกสาร (Channels)</span> · <span class="pill">กฎจัดหมวด (Classify Rules)</span></p>
+  <h4>วงจรสถานะของรายการรับเข้า (od19.document.inbox)</h4>
+  <p>ใหม่ → กำลังประมวลผล → รอตรวจ → ผูกแล้ว → ปฏิเสธ / ผิดพลาด</p>
+  <h4>ฟิลด์สำคัญ</h4>
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">ช่องทาง (Channel)</span></td><td>ที่มาของเอกสาร (อัปโหลด/อีเมล/สแกน) ตามที่ตั้งใน od19.document.channel</td></tr>
+      <tr><td><span class="pill">หมวดที่แนะนำ (Suggested Category)</span> / <span class="pill">คู่ค้าที่แนะนำ (Suggested Partner)</span></td><td>ผลการจำแนกอัตโนมัติจากกฎ</td></tr>
+      <tr><td><span class="pill">ความเชื่อมั่น (Confidence)</span> / <span class="pill">วิธีจำแนก (Classify Method)</span></td><td>ระดับความมั่นใจและวิธีที่ใช้จำแนก</td></tr>
+    </tbody>
+  </table>
+  <h4>กฎจัดหมวด (od19.document.classify.rule)</h4>
+  <p>กำหนดเงื่อนไข (เช่น คำในชื่อไฟล์/เนื้อหา) เพื่อให้ระบบเสนอหมวดและคู่ค้าโดยอัตโนมัติ ลดงานกรอกมือ</p>
+  <div class="callout note">
+    รายการที่ “รอตรวจ” จะยังไม่ถูกผูกเข้าศูนย์เอกสารกลาง — ผู้ใช้ต้องยืนยัน/แก้หมวดก่อน จึงจะกลายเป็น “ผูกแล้ว”
+  </div>
+  <div class="callout tip">
+    ตั้งกฎจัดหมวดให้ครอบคลุมเอกสารที่มาบ่อย (ใบกำกับ/ใบเสร็จ/ใบวางบิล) — จะช่วยให้จัดหมวดอัตโนมัติได้แม่นขึ้น
+  </div>
+
+  <h3 class="mod" id="doc-9"><span class="mtag">od19_document_scan</span> สแกนเอกสารเป็นบทความความรู้ (Document Scan)</h3>
+  <p>
+    สแกนเอกสาร (ผ่านกล้อง/ไฟล์) แล้ว <strong>แปลงเป็นบทความความรู้ (Knowledge)</strong> ด้วย OCR
+    พร้อมส่งไฟล์ต้นฉบับเข้าศูนย์เอกสาร — เชื่อมงาน “กระดาษ” เข้ากับ <a href="#doc-6">คลังความรู้</a>
+  </p>
+  <h4>เมนู</h4>
+  <p>อยู่ใต้ <span class="path">ความรู้ (Knowledge)</span>: <span class="pill">สแกนเป็นบทความ (Scan to Article)</span></p>
+  <h4>การทำงาน</h4>
+  <ol class="steps">
+    <li><span class="stitle">เปิดวิซาร์ดสแกน</span> เลือก “สแกนเป็นบทความ” (od19.scan.article.wizard)</li>
+    <li><span class="stitle">เลือกไฟล์/ถ่ายภาพ</span> อัปโหลดไฟล์สแกนหรือใช้กล้อง</li>
+    <li><span class="stitle">ให้ระบบอ่านข้อความ (OCR)</span> ระบบสกัดข้อความจากเอกสาร</li>
+    <li><span class="stitle">สร้างบทความ</span> บันทึกเป็นบทความใน Knowledge พร้อมแนบไฟล์ต้นฉบับ</li>
+  </ol>
+  <div class="callout note">
+    โมดูลนี้ขยาย <span class="path">การตั้งค่า (Settings)</span> เพิ่มตัวเลือกที่เกี่ยวข้อง และ
+    เพิ่มปุ่มกล้องในแชทเตอร์ (chatter) เพื่อสแกนเอกสารแนบได้จากเอกสารต้นทางโดยตรง
+  </div>
+  <div class="callout tip">
+    ใช้สำหรับคู่มือ/ใบรับรอง/เอกสารอ้างอิงที่ต้องการค้นหาภายหลัง — ข้อความที่ OCR ได้จะค้นเจอใน Knowledge
   </div>
 
 </section>

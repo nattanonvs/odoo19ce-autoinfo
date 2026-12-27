@@ -15,12 +15,12 @@
 
 คืนค่า exit: 0 = ผ่าน, 1 = ไม่ผ่าน
 
-ข้อกำหนดของโปรเจกต์: ค่าเริ่มต้นตรวจฐานข้อมูล odoo19_pdev, odoo19_puat และ odoo19_hist
+ข้อกำหนดของโปรเจกต์: ค่าเริ่มต้นตรวจฐานข้อมูล odoo19_pdev และ odoo19_hist
     (วนอัตโนมัติทีละฐานข้อมูล โดยเลือกไฟล์สำรองล่าสุดของแต่ละ DB จาก manifest)
     (ฐานข้อมูลชั่วคราวใช้เฉพาะระหว่างตรวจสอบ และถูกลบทุกครั้ง)
 
 ใช้งาน:
-    venv19\\Scripts\\python.exe STEP-5-Verify-Backup-Odoo19.py [--conf odoo.conf] [--db odoo19_pdev odoo19_puat odoo19_hist]
+    venv19\\Scripts\\python.exe STEP-5-Verify-Backup-Odoo19.py [--conf odoo.conf] [--db odoo19_pdev odoo19_hist]
 """
 
 import argparse
@@ -193,8 +193,8 @@ def main():
     parser.add_argument(
         "--db",
         nargs="+",
-        default=["odoo19_pdev", "odoo19_puat", "odoo19_hist"],
-        help="source database(s) (default: odoo19_pdev odoo19_puat odoo19_hist)",
+        default=["odoo19_pdev", "odoo19_hist"],
+        help="source database(s) (default: odoo19_pdev odoo19_hist)",
     )
     parser.add_argument("--folder", default=os.path.join(PROJECT_ROOT, "backups"), help="backup folder")
     parser.add_argument("--temp-db", default="odoo19_restoretest", help="temporary restore database name")

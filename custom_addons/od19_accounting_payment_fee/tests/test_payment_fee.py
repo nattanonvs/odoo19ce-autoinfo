@@ -1,5 +1,5 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged, TransactionCase
 
 
@@ -68,11 +68,15 @@ class TestPaymentFee(TransactionCase):
     def test_fee_without_account_raises(self):
         payment = self._create_payment(amount=1000, fee=50)
         payment.fee_account_id = False
-        with self.assertRaises(ValidationError):
+        with self.assertRaises(UserError) as error:
             payment.action_post()
+        message = str(error.exception)
+        self.assertIn("Fee Account", message)
+        self.assertIn("missing", message)
+        self.assertIn("Go to", message)
 
     def test_negative_fee_raises(self):
-        with self.assertRaises(ValidationError):
+        with self.assertRaises(ValidationError) as error:
             self.env["account.payment"].create({
                 "partner_id": self.partner.id,
                 "payment_type": "inbound",
@@ -82,6 +86,27 @@ class TestPaymentFee(TransactionCase):
                 "fee_account_id": self.fee_account.id,
                 "journal_id": self.bank_journal.id,
             })
+        self.assertIn("cannot be negative", str(error.exception))
+
+    def test_negative_fee_line_is_actionable(self):
+        payment = self._create_payment_with_fee_lines(amount=1000, fees=(30, 20))
+        with self.assertRaises(ValidationError) as error:
+            payment.od19_fee_ids[0].amount = -10
+        self.assertIn("cannot be negative", str(error.exception))
+
+    def test_no_fee_posts_without_fee_account(self):
+        """The fee gate only applies when a legacy fee amount is set: a payment
+        with no fee must still post without a fee account."""
+        payment = self.env["account.payment"].create({
+            "partner_id": self.partner.id,
+            "payment_type": "inbound",
+            "partner_type": "customer",
+            "amount": 1000,
+            "journal_id": self.bank_journal.id,
+        })
+        payment.action_post()
+        self.assertNotEqual(payment.state, "draft")
+        self.assertTrue(payment.move_id)
 
     def test_no_fee_normal_payment(self):
         payment = self._create_payment(amount=1000, fee=0)

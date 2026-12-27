@@ -1,6 +1,7 @@
 # Copyright 2026 TRAE
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
+from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase
 
 
@@ -105,12 +106,27 @@ class TestHelpdeskExtension(TransactionCase):
             2000.0,
         )
 
-    def test_action_create_invoice_without_partner_is_noop(self):
+    def test_action_create_invoice_without_partner_is_blocked(self):
+        """Invoicing without a customer must be blocked with an actionable msg."""
         team = self._create_team(team_type="customer_service")
-        ticket = self._create_ticket(team_id=team.id)
+        ticket = self._create_ticket(team_id=team.id, total_cost=1000.0)
         ticket.partner_id = False
-        result = ticket.action_create_invoice()
-        self.assertIsNone(result)
+        with self.assertRaises(UserError) as cm:
+            ticket.action_create_invoice()
+        message = str(cm.exception)
+        self.assertIn("Go to", message)
+        self.assertIn("Contact", message)
+        self.assertFalse(ticket.invoice_id)
+
+    def test_action_create_invoice_without_cost_is_blocked(self):
+        """Invoicing with a zero service cost must be blocked with guidance."""
+        team = self._create_team(team_type="customer_service")
+        ticket = self._create_ticket(team_id=team.id, total_cost=0.0)
+        with self.assertRaises(UserError) as cm:
+            ticket.action_create_invoice()
+        message = str(cm.exception)
+        self.assertIn("Go to", message)
+        self.assertIn("Service Cost", message)
         self.assertFalse(ticket.invoice_id)
 
     def test_action_create_invoice_is_idempotent(self):

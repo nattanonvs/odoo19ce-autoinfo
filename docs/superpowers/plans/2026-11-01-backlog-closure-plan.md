@@ -180,7 +180,7 @@ graph TD
 - [ ] **Objective:** รัน import runner `migration/import/run.py` (s01–s10) บน sandbox
 - [ ] **Acceptance:** re-run ได้ไม่ซ้ำ (idempotent ผ่าน `__import15__`)
 - [ ] **Preconditions:**
-  - sandbox DB ใหม่ (เช่น `odoo19_mig`) — **ห้ามชี้ `odoo19_pdev`/`odoo19_puat` ที่มีข้อมูลจริง**
+  - sandbox DB ใหม่ (เช่น `odoo19_mig`) — **ห้ามชี้ `odoo19_pdev`/`odoo19_hist` ที่มีข้อมูลจริง**
   - `odoo.conf` ที่มี credential ฝั่ง Odoo 19 (target) และฝั่ง Odoo 15 (legacy, read-only — recon ใช้ `psycopg2`)
   - โมดูล custom ทั้งหมดอัปเดตแล้ว (`-u all`) ก่อนเริ่ม import
   - environment variable ที่ใช้สั่งงาน: `MIG_STEPS` (ค่าเริ่มต้น `all`), `MIG_FROM`, `MIG_DRY_RUN`, `MIG_STOP_ON_ERROR` (odoo shell กลืน `argv` จึงต้องสั่งผ่าน env)

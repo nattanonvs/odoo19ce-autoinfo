@@ -9,6 +9,7 @@
     "depends": [
         "calendar",
         "mail",
+        "od19_validation",
     ],
     "data": [
         "security/meeting_room_security.xml",

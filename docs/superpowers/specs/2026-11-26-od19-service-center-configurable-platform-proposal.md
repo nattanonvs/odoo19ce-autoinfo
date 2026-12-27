@@ -273,7 +273,7 @@ od19.sc.template                      ← หัวเทมเพลต (รห
 | **Department** | TA (แผนกบริการทางเทคนิค) |
 | **Designed Template** | 01 |
 | **Design Header Name** | **TA Service & Equipment Workload Monitoring** · _ศูนย์ติดตามภาระงานบริการลูกค้าและอุปกรณ์ (แผนก TA)_ |
-| **โมดูลฐาน (มีแล้ว)** | `od19_ta_asset`, `od19_ta_service` (commit `0bedae3ee23`, `bc83bb49e91` — สถานะ `puat` แล้ว) |
+| **โมดูลฐาน (มีแล้ว)** | `od19_ta_asset`, `od19_ta_service` (commit `0bedae3ee23`, `bc83bb49e91` — สถานะ `pdev`+`hist` แล้ว) |
 | **Reuse** | `helpdesk.ticket` (OCA), `maintenance.equipment` (core), `project.project`, `res.partner` |
 | **มิติที่ใช้** | ครบ 5 — เมนู (ทะเบียน/งาน/รายงาน) · ฟิลด์ TA · ธีม Liquid Glass · สูตร Workload/Coverage · เชื่อมระบบเดิม (Flask/ATG) ผ่าน API |
 
@@ -345,7 +345,7 @@ od19.sc.template                      ← หัวเทมเพลต (รห
 | **P3 — พอร์ทัล & รายงาน** | `od19_sc_portal` + แดชบอร์ด | ลูกค้า/พนักงาน self-service + KPI |
 | **P4 — ขยายเทมเพลตอื่น** | Template 02, 03, ... | พิสูจน์ว่า "แผนกใหม่ = ออกแบบผ่านหน้าจอ" จริง |
 
-> ทุกเฟสต้องผ่าน delivery pipeline S1→S4 ตาม AGENTS.md (pdev → puat+push → PR → cleanup)
+> ทุกเฟสต้องผ่าน delivery pipeline S1→S4 ตาม AGENTS.md (pdev+hist → push → PR → cleanup)
 
 ---
 

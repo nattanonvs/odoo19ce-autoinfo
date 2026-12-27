@@ -19,6 +19,11 @@
 
     ใช้ -DryRun เพื่อดูความต่างโดยไม่คัดลอกจริง
 
+    ข้ามแพลตฟอร์ม: สคริปต์ตรวจ OS เองแล้วเลือกคำสั่งที่เข้ากันได้
+    (Windows: robocopy /MIR · Ubuntu/Linux: rsync -a --delete)
+
+    ค่าเริ่มต้น C = โฟลเดอร์พี่น้องของ repo (od19_release/custom_addons) — override ได้ด้วย -TargetRoot
+
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\STEP-SYNC-Deploy-Odoo19.ps1
 
@@ -30,15 +35,23 @@
 #>
 param(
     [string[]]$Modules = @('od19_sc_core'),
-    [string]$TargetRoot = 'C:\odoo-dev\od19_release\custom_addons',
+    [string]$TargetRoot = '',
     [switch]$DryRun,
     [switch]$NoPause
 )
 
 $ErrorActionPreference = 'Stop'
 
-$Root       = $PSScriptRoot
+$Root = $PSScriptRoot
+
+# โหลดคลังฟังก์ชันข้ามแพลตฟอร์ม (Windows + Ubuntu/Linux)
+. (Join-Path $Root "od19-platform.ps1")
+
 $SourceRoot = Join-Path $Root 'custom_addons'          # B : canonical
+# C (production deploy tree): ค่าเริ่มต้น = โฟลเดอร์พี่น้อง 'od19_release/custom_addons' ของ repo
+if (-not $TargetRoot) {
+    $TargetRoot = Join-Path (Join-Path (Split-Path $Root -Parent) 'od19_release') 'custom_addons'
+}
 $LogDir     = Join-Path $Root 'logs'
 $LogPath    = Join-Path $LogDir 'deploy_sync_odoo19.log'
 
@@ -74,11 +87,11 @@ function Get-TreeList([string]$Path) {
     if (-not (Test-Path -LiteralPath $Path)) { return $map }
     $files = Get-ChildItem -LiteralPath $Path -Recurse -File -Force |
         Where-Object {
-            $_.FullName -notmatch '\\__pycache__\\' -and
+            $_.FullName -notmatch '[\\/]__pycache__[\\/]' -and
             $_.Extension -notin @('.pyc', '.pyo')
         } | Sort-Object { $_.FullName }
     foreach ($f in $files) {
-        $rel = $f.FullName.Substring($Path.Length).TrimStart('\')
+        $rel = $f.FullName.Substring($Path.Length).TrimStart('\', '/')
         $map[$rel] = Get-NormalizedHash $f.FullName
     }
     return $map
@@ -104,6 +117,40 @@ function Compare-Tree($MapA, $MapB) {
     }
     return $diffs
 }
+
+# ---- Pre-flight guard (per-module): แต่ละโมดูลที่จะซิงก์ต้องตรง release state (origin/19.0) ----
+# เหตุผล: B = working tree ของ repo ที่รันสคริปต์ ซึ่งเปลี่ยนตาม branch ปัจจุบัน
+# ถ้าโมดูลใน B ไม่ตรง release state แล้วรัน mirror (robocopy /MIR) จะทับ C (production)
+# ด้วยโค้ดที่ยังไม่ merge -> production ย้อนกลับ / ไฟล์ใน C หายไป
+# เช็ค "รายโมดูล" (ไม่ใช่ทั้ง HEAD เป๊ะ) เพื่อให้ยังรันได้แม้ checkout อยู่ commit อื่น
+# ตราบใดที่โมดูลที่จะซิงก์ไม่มีความต่างจาก origin/19.0
+$ExpectedRef = 'origin/19.0'
+$RefSpec     = "refs/remotes/$ExpectedRef"
+$RefSha = $null
+try { $RefSha = "$(& git -C $Root rev-parse --verify --quiet $RefSpec 2>$null)".Trim() } catch { $RefSha = $null }
+
+if ([string]::IsNullOrWhiteSpace($RefSha)) {
+    Write-Log "[ยกเลิก] หา ref '$ExpectedRef' ไม่ได้ใน repo นี้ (ยังไม่ fetch?) — รัน: git fetch origin" 'Red'
+    if (-not $NoPause) { Read-Host "`nกด Enter เพื่อปิดหน้าต่างนี้" }
+    exit 1
+}
+
+$DriftModules = @()
+foreach ($m in $Modules) {
+    $rel = "custom_addons/$m"
+    & git -C $Root diff --quiet $ExpectedRef -- $rel 2>$null
+    $hasDiff   = ($LASTEXITCODE -ne 0)
+    $untracked = "$(& git -C $Root ls-files --others --exclude-standard -- $rel 2>$null)".Trim()
+    if ($hasDiff -or $untracked) { $DriftModules += $m }
+}
+if ($DriftModules.Count -gt 0) {
+    Write-Log "[ยกเลิก] โมดูลต่อไปนี้ไม่ตรง release state ($ExpectedRef) — ยังไม่ merge หรือมีไฟล์ค้าง:" 'Red'
+    foreach ($m in $DriftModules) { Write-Log "  - $m" 'Red' }
+    Write-Log "  ทางแก้: merge ให้ตรง 19.0 ก่อน แล้วลองใหม่ (หรือรันจาก checkout ของ 19.0)" 'Yellow'
+    if (-not $NoPause) { Read-Host "`nกด Enter เพื่อปิดหน้าต่างนี้" }
+    exit 1
+}
+Write-Log ("Pre-flight: $($Modules.Count) module(s) ตรง $ExpectedRef (" + $RefSha.Substring(0, 12) + ")") 'Green'
 
 Write-Log "=== STEP-SYNC deploy custom_addons  B -> C ===" 'Cyan'
 Write-Log "B (canonical) : $SourceRoot"
@@ -146,13 +193,12 @@ foreach ($m in $Modules) {
 
     if ($DryRun) { continue }
 
-    # ---- mirror copy B -> C ----
-    robocopy $src $dst /MIR /XD __pycache__ .git /XF *.pyc *.pyo /NP /R:1 /W:1 /NFL /NDL /NJH /NJS | Out-Null
-    $rc = $LASTEXITCODE
-    if ($rc -ge 8) {
-        Write-Log "  [ผิดพลาด] robocopy exit=$rc" 'Red'; $fail++; continue
+    # ---- mirror copy B -> C (Windows: robocopy · Linux: rsync) ----
+    $rc = Sync-Od19Directory -Source $src -Destination $dst
+    if ($rc -ne 0) {
+        Write-Log "  [ผิดพลาด] mirror sync exit=$rc" 'Red'; $fail++; continue
     }
-    Write-Log "  robocopy สำเร็จ (exit=$rc)"
+    Write-Log "  mirror sync สำเร็จ"
 
     # ---- ตรวจ fingerprint หลังซิงก์ ----
     $dstMap  = Get-TreeList $dst

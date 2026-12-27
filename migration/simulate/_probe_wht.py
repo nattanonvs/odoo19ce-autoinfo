@@ -4,7 +4,7 @@ r"""_probe_wht — สืบหาว่าบรรทัดบัญชี WHT
 วิธีรัน:
     Get-Content -LiteralPath .\migration\simulate\_probe_wht.py -Raw |
         .\venv19\Scripts\python.exe -u .\odoo-bin shell -c .\odoo.conf `
-        -d odoo19_puat --no-http --db-filter=^odoo19_puat$
+        -d odoo19_pdev --no-http --db-filter=^odoo19_pdev$
 """
 import os
 import sys

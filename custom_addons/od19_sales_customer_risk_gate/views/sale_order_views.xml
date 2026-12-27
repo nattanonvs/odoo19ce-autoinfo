@@ -20,7 +20,7 @@
                        invisible="1"/>
             </xpath>
 
-            <xpath expr="//page[@name='other_information']" position="inside">
+            <xpath expr="//page[@name='od19_project_billing']" position="inside">
                 <group string="Credit &amp; Risk Gate">
                     <field name="od19_is_credit_sale"/>
                     <field name="od19_risk_status_snapshot"/>

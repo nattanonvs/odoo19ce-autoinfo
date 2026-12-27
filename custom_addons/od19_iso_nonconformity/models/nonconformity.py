@@ -208,13 +208,24 @@ class IsoNonconformity(models.Model):
     def _check_dates(self):
         for rec in self:
             if rec.due_date and rec.action_date and rec.action_date > rec.due_date:
-                raise ValidationError(_("Action date must not be after the due date"))
+                raise ValidationError(_(
+                    "Cannot save this nonconformity because Processing Date "
+                    "%(action)s is after Due Date %(due)s. Go to Nonconformity "
+                    "\u203a Processing Date, then set it on or before the Due "
+                    "Date and try again.",
+                    action=rec.action_date,
+                    due=rec.due_date,
+                ))
 
     @api.constrains("state", "verification_date")
     def _check_verification(self):
         for rec in self:
             if rec.state == "closed" and not rec.verification_date:
-                raise ValidationError(_("Please enter the verification date before closing"))
+                raise ValidationError(_(
+                    "Cannot close this nonconformity because Audit Date is "
+                    "missing. Go to Nonconformity \u203a Audit Date, then enter "
+                    "the verification date and try again."
+                ))
 
     # ------------------------------------------------------------------
     # Cron: due reminders

@@ -1,5 +1,5 @@
 # ============================================================
-#  STEP-HARDEN : Odoo 19 Security Hardening (Run as Administrator)
+#  STEP-HARDEN : Odoo 19 Security Hardening (Run as Administrator/root)
 # ============================================================
 #  วัตถุประสงค์:
 #   1. ล็อกพอร์ต 8070 (Odoo ตรง)      -> เข้าจาก LAN เท่านั้น
@@ -7,9 +7,13 @@
 #      (คงการเข้าใช้ของออฟฟิศ เพราะออฟฟิศเข้ามาทาง pdev-erp.auto-info.com -> Cloudflare)
 #   3. [-CleanNginxRules] ลบ firewall rule "nginx" ที่เปิดทุกพอร์ตบน Public (กว้างเกินไป)
 #   4. [-LockPostgres]    ล็อก PostgreSQL ให้ฟังเฉพาะ localhost
-#   5. [-FullScan]        ตรวจ Defender Exclusion + สแกนเต็ม
+#   5. [-FullScan]        ตรวจ Defender Exclusion + สแกนเต็ม (เฉพาะ Windows)
 #
-#  Usage (PowerShell as Administrator):
+#  ข้ามแพลตฟอร์ม: สคริปต์ตรวจ OS เองแล้วเลือกคำสั่งที่เข้ากันได้
+#    Windows      : Windows Firewall (Get/Set-NetFirewallRule) · Windows Defender
+#    Ubuntu/Linux : ufw / firewalld · systemctl restart postgresql
+#
+#  Usage (Windows PowerShell as Administrator · Ubuntu: sudo pwsh):
 #    ดูตัวอย่างก่อน (ไม่แก้อะไร):  & "C:\odoo-dev\odoo19\STEP-HARDEN-Firewall-Odoo19.ps1"
 #    ลงมือแก้ firewall:           & "C:\odoo-dev\odoo19\STEP-HARDEN-Firewall-Odoo19.ps1" -Apply
 #    ครบทุกอย่าง:                 & "C:\odoo-dev\odoo19\STEP-HARDEN-Firewall-Odoo19.ps1" -Apply -CleanNginxRules -LockPostgres -FullScan
@@ -41,6 +45,11 @@ param(
 $ErrorActionPreference = "Stop"
 $ProgressPreference    = "SilentlyContinue"
 
+# โหลดคลังฟังก์ชันข้ามแพลตฟอร์ม — ตรวจ OS เองแล้วเลือกคำสั่งที่เข้ากันได้
+# (Windows: Windows Firewall · Ubuntu/Linux: ufw / firewalld)
+. (Join-Path $PSScriptRoot "od19-platform.ps1")
+$Platform = Get-Od19Platform
+
 function Say($msg, $color = "Gray") { Write-Host $msg -ForegroundColor $color }
 function Head($msg) {
     Write-Host ""
@@ -50,15 +59,19 @@ function Head($msg) {
 }
 
 Head "Odoo 19 Security Hardening"
+Say ("Platform : " + $Platform) "Cyan"
 Say ("Mode : " + $(if ($Apply) { "APPLY (แก้จริง)" } else { "PREVIEW (ดูตัวอย่างเท่านั้น)" })) $(if ($Apply) { "Yellow" } else { "Green" })
 
-# --- 0. ต้องเป็น Administrator ---
-$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-if (-not $isAdmin) {
-    Say "[ERROR] ต้องรัน PowerShell แบบ Administrator" "Red"
+# --- 0. ต้องมีสิทธิ์ elevated (Administrator บน Windows · root บน Ubuntu/Linux) ---
+if (-not (Test-Od19Administrator)) {
+    if ($Platform -eq 'Windows') {
+        Say "[ERROR] ต้องรัน PowerShell แบบ Administrator" "Red"
+    } else {
+        Say "[ERROR] ต้องรันด้วย sudo / root: sudo pwsh -File ./STEP-HARDEN-Firewall-Odoo19.ps1" "Red"
+    }
     exit 1
 }
-Say "[OK] Running as Administrator" "Green"
+Say "[OK] Running with elevated privileges" "Green"
 
 # --- 1. ดึง Cloudflare IP ranges (สด) ---
 Head "1) Cloudflare IP ranges"
@@ -94,10 +107,15 @@ function Show-Rule($name) {
         Say ("  {0,-24} : Enabled={1} Action={2} Profile={3} Port={4} Remote={5}" -f $one.DisplayName, $one.Enabled, $one.Action, $one.Profile, $pf.LocalPort, (($af.RemoteAddress | Select-Object -First 3) -join ','))
     }
 }
-Show-Rule $Prt8070Rule
-Show-Rule $Prt80Rule
-$nginxRules = Get-NetFirewallRule -DisplayName "nginx" -ErrorAction SilentlyContinue
-Say ("  {0,-24} : พบ {1} rule (เปิดทุกพอร์ต/Public)" -f "nginx", ($nginxRules | Measure-Object).Count) $(if ($nginxRules) { "Yellow" } else { "Gray" })
+if ($Platform -eq 'Windows') {
+    Show-Rule $Prt8070Rule
+    Show-Rule $Prt80Rule
+    $nginxRules = Get-NetFirewallRule -DisplayName "nginx" -ErrorAction SilentlyContinue
+    Say ("  {0,-24} : พบ {1} rule (เปิดทุกพอร์ต/Public)" -f "nginx", ($nginxRules | Measure-Object).Count) $(if ($nginxRules) { "Yellow" } else { "Gray" })
+} else {
+    if (Get-Command ufw -ErrorAction SilentlyContinue) { & ufw status verbose }
+    else { Say "  (ไม่พบ ufw — แสดงสถานะ firewall ไม่ได้)" "Gray" }
+}
 
 # --- 3. แผนที่จะทำ ---
 Head "3) แผนการแก้ไข"
@@ -114,38 +132,78 @@ if (-not $Apply) {
     return
 }
 
-# --- 4. APPLY : firewall ---
+# --- 4. APPLY : firewall (Windows: Windows Firewall · Ubuntu/Linux: ufw / firewalld) ---
 Head "4) ลงมือแก้ firewall"
-if (Get-NetFirewallRule -DisplayName $Prt8070Rule -ErrorAction SilentlyContinue) {
-    Set-NetFirewallRule -DisplayName $Prt8070Rule -RemoteAddress $allow8070 -Profile Any
-    Say "[OK] ล็อก 8070 -> LAN เท่านั้น" "Green"
-} else {
-    Say "[SKIP] ไม่พบ rule 8070" "Yellow"
-}
-
-if (Get-NetFirewallRule -DisplayName $Prt80Rule -ErrorAction SilentlyContinue) {
-    Set-NetFirewallRule -DisplayName $Prt80Rule -RemoteAddress $allow80 -Profile Any
-    Say "[OK] ล็อก 80 -> Cloudflare IP + LAN" "Green"
-} else {
-    Say "[SKIP] ไม่พบ rule 80" "Yellow"
-}
-
-if ($CleanNginxRules) {
-    $n = Get-NetFirewallRule -DisplayName "nginx" -ErrorAction SilentlyContinue
-    if ($n) {
-        $n | Remove-NetFirewallRule
-        Say "[OK] ลบ rule `"nginx`" ที่เปิดกว้าง ($($n.Count) รายการ)" "Green"
+if ($Platform -eq 'Windows') {
+    if (Get-NetFirewallRule -DisplayName $Prt8070Rule -ErrorAction SilentlyContinue) {
+        Set-NetFirewallRule -DisplayName $Prt8070Rule -RemoteAddress $allow8070 -Profile Any
+        Say "[OK] ล็อก 8070 -> LAN เท่านั้น" "Green"
     } else {
-        Say "[SKIP] ไม่มี rule `"nginx`"" "Yellow"
+        Say "[SKIP] ไม่พบ rule 8070" "Yellow"
+    }
+
+    if (Get-NetFirewallRule -DisplayName $Prt80Rule -ErrorAction SilentlyContinue) {
+        Set-NetFirewallRule -DisplayName $Prt80Rule -RemoteAddress $allow80 -Profile Any
+        Say "[OK] ล็อก 80 -> Cloudflare IP + LAN" "Green"
+    } else {
+        Say "[SKIP] ไม่พบ rule 80" "Yellow"
+    }
+
+    if ($CleanNginxRules) {
+        $n = Get-NetFirewallRule -DisplayName "nginx" -ErrorAction SilentlyContinue
+        if ($n) {
+            $n | Remove-NetFirewallRule
+            Say "[OK] ลบ rule `"nginx`" ที่เปิดกว้าง ($($n.Count) รายการ)" "Green"
+        } else {
+            Say "[SKIP] ไม่มี rule `"nginx`"" "Yellow"
+        }
+    }
+} else {
+    if (Get-Command ufw -ErrorAction SilentlyContinue) {
+        # 8070: เปิดให้เฉพาะ LAN subnet (loopback ไม่ต้องเปิด)
+        foreach ($cidr in $allow8070) {
+            if ($cidr -eq '127.0.0.1') { continue }
+            & ufw allow from $cidr to any port 8070 proto tcp | Out-Null
+            Say "[OK] ufw: allow 8070 จาก $cidr" "Green"
+        }
+        # 80: เปิดให้เฉพาะ Cloudflare + LAN
+        foreach ($cidr in $allow80) {
+            & ufw allow from $cidr to any port 80 proto tcp | Out-Null
+        }
+        Say "[OK] ufw: allow 80 จาก Cloudflare ($($cfV4.Count)+$($cfV6.Count)) + LAN" "Green"
+        if (-not (& ufw status | Select-String -Pattern 'Status:\s*active')) {
+            Say "  [WARN] ufw ยังไม่ active — เปิดด้วย: sudo ufw enable" "Yellow"
+        }
+    } elseif (Get-Command firewall-cmd -ErrorAction SilentlyContinue) {
+        # firewalld ใช้ rich rule ระบุ source
+        foreach ($cidr in $allow8070) {
+            if ($cidr -eq '127.0.0.1') { continue }
+            & firewall-cmd --permanent --add-rich-rule ("rule family=`"ipv4`" source address=`"{0}`" port port=`"8070`" protocol=`"tcp`" accept" -f $cidr) | Out-Null
+        }
+        foreach ($cidr in $allow80) {
+            $fam = if ($cidr -match ':') { 'ipv6' } else { 'ipv4' }
+            & firewall-cmd --permanent --add-rich-rule ("rule family=`"{0}`" source address=`"{1}`" port port=`"80`" protocol=`"tcp`" accept" -f $fam, $cidr) | Out-Null
+        }
+        & firewall-cmd --reload | Out-Null
+        Say "[OK] firewalld: เพิ่ม rich rule สำหรับ 8070/80" "Green"
+    } else {
+        Say "[WARN] ไม่พบ ufw/firewalld — จัดการ firewall เอง (เช่น เปิด ingress ตาม CIDR ข้างบน)" "Yellow"
     }
 }
 
 # --- 5. APPLY : PostgreSQL ---
 if ($LockPostgres) {
     Head "5) ล็อก PostgreSQL -> localhost"
-    $pgConf = "C:\Program Files\PostgreSQL\16\data\postgresql.conf"
-    $svc    = "postgresql-x64-16"
-    if (Test-Path $pgConf) {
+    if ($Platform -eq 'Windows') {
+        $pgConf = "C:\Program Files\PostgreSQL\16\data\postgresql.conf"
+        $svc    = "postgresql-x64-16"
+    } else {
+        # Ubuntu/Debian: /etc/postgresql/<ver>/main/postgresql.conf (เลือกเวอร์ชันสูงสุด)
+        $pgConf = (Get-ChildItem '/etc/postgresql/*/main/postgresql.conf' -ErrorAction SilentlyContinue |
+            Sort-Object FullName -Descending | Select-Object -First 1).FullName
+        $svc    = "postgresql"
+    }
+    if ($pgConf -and (Test-Path $pgConf)) {
         $backup = "$pgConf.bak-" + (Get-Date -Format "yyyyMMdd-HHmmss")
         Copy-Item $pgConf $backup
         Say "  สำรองไฟล์เดิม -> $backup" "Gray"
@@ -153,34 +211,55 @@ if ($LockPostgres) {
         $new = [regex]::Replace($raw, "(?m)^\s*#?\s*listen_addresses\s*=.*$", "listen_addresses = 'localhost'")
         Set-Content -Path $pgConf -Value $new -NoNewline
         Say "[OK] แก้ listen_addresses = 'localhost'" "Green"
-        Restart-Service $svc
+        if ($Platform -eq 'Windows') {
+            Restart-Service $svc
+        } else {
+            & systemctl restart $svc
+        }
         Say "[OK] restart service $svc แล้ว" "Green"
     } else {
-        Say "[SKIP] ไม่พบ $pgConf" "Yellow"
+        Say "[SKIP] ไม่พบไฟล์ postgresql.conf" "Yellow"
     }
     Say "  [เตือน] ถ้ามี Odoo/โปรแกรมจากเครื่องอื่นต่อ PostgreSQL เครื่องนี้ จะต่อไม่ได้" "Yellow"
 }
 
-# --- 6. APPLY : Defender ---
+# --- 6. APPLY : Defender (Windows-only) ---
 if ($FullScan) {
-    Head "6) Defender"
-    $p = Get-MpPreference
-    Say "  ExclusionPath      : $($p.ExclusionPath -join ', ')"
-    Say "  ExclusionProcess   : $($p.ExclusionProcess -join ', ')"
-    Say "  ExclusionExtension : $($p.ExclusionExtension -join ', ')"
-    Say "  [หมายเหตุ] ถ้าไม่รู้จักรายการข้างบน ให้สงสัยไว้ก่อน" "Yellow"
-    Say "  กำลังเริ่ม Full Scan (ใช้เวลานาน)..." "Yellow"
-    Start-MpScan -ScanType FullScan
-    Say "[OK] สแกนเต็มเสร็จสิ้น" "Green"
+    Head "6) Defender / Antivirus"
+    if ($Platform -eq 'Windows') {
+        $p = Get-MpPreference
+        Say "  ExclusionPath      : $($p.ExclusionPath -join ', ')"
+        Say "  ExclusionProcess   : $($p.ExclusionProcess -join ', ')"
+        Say "  ExclusionExtension : $($p.ExclusionExtension -join ', ')"
+        Say "  [หมายเหตุ] ถ้าไม่รู้จักรายการข้างบน ให้สงสัยไว้ก่อน" "Yellow"
+        Say "  กำลังเริ่ม Full Scan (ใช้เวลานาน)..." "Yellow"
+        Start-MpScan -ScanType FullScan
+        Say "[OK] สแกนเต็มเสร็จสิ้น" "Green"
+    } else {
+        Say "[N/A] บน Ubuntu/Linux ไม่มี Windows Defender — สแกนด้วยเครื่องมือของระบบ (clamav ฯลฯ) แทน" "Yellow"
+        if (Get-Command clamscan -ErrorAction SilentlyContinue) {
+            Say "  พบ clamscan — ตัวอย่าง: sudo clamscan -r /home" "Gray"
+        }
+    }
 }
 
 # --- 7. ตรวจผลหลังแก้ ---
 Head "7) ตรวจผลหลังแก้"
-Show-Rule $Prt8070Rule
-Show-Rule $Prt80Rule
-$lb = Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike "127.*" }
+if ($Platform -eq 'Windows') {
+    Show-Rule $Prt8070Rule
+    Show-Rule $Prt80Rule
+    $lb = Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike "127.*" }
+    Say "  IP เครื่องนี้: $(($lb.IPAddress) -join ', ')" "Cyan"
+} else {
+    if (Get-Command ufw -ErrorAction SilentlyContinue) { & ufw status verbose }
+    elseif (Get-Command firewall-cmd -ErrorAction SilentlyContinue) { & firewall-cmd --list-all }
+    $lb = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue | Where-Object { $_.IPAddress -notlike "127.*" }
+    if (-not $lb) {
+        $lb = (& hostname -I 2>$null) -split '\s+' | Where-Object { $_ -and $_ -notlike '127.*' }
+    }
+    Say "  IP เครื่องนี้: $((@($lb) | ForEach-Object { if ($_ -is [string]) { $_ } else { $_.IPAddress } }) -join ', ')" "Cyan"
+}
 Say ""
-Say "  IP เครื่องนี้: $(($lb.IPAddress) -join ', ')" "Cyan"
 Say "  ทดสอบในเครื่อง : http://localhost:8070/web" "Cyan"
 Say "  ทดสอบผ่านเว็บ  : https://pdev-erp.auto-info.com" "Cyan"
 Say ""

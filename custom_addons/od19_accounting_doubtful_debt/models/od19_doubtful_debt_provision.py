@@ -5,7 +5,7 @@ from odoo.exceptions import UserError
 class Od19DoubtfulDebtProvision(models.Model):
     _name = "od19.doubtful.debt.provision"
     _description = "Doubtful Debt Provision"
-    _inherit = ["mail.thread"]
+    _inherit = ["mail.thread", "od19.date.formula.mixin", "od19.validation.mixin"]
     _order = "date desc, id desc"
 
     name = fields.Char(default="New", copy=False, required=True)
@@ -76,6 +76,22 @@ class Od19DoubtfulDebtProvision(models.Model):
                 provision.line_ids.mapped("provision_amount")
             )
 
+    @api.onchange("od19_due_formula")
+    def _onchange_od19_provision_date(self):
+        """Pre-fill the provision date from the editable date formula.
+
+        The formula is relative to today, which lets the accountant schedule the
+        provision with a preset such as ``end_of_month`` while still being able
+        to type a custom formula. Without a formula the existing default (today)
+        is kept.
+        """
+        for provision in self:
+            computed = provision._od19_formula_date(
+                fields.Date.context_today(provision)
+            )
+            if computed:
+                provision.date = computed
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
@@ -87,6 +103,37 @@ class Od19DoubtfulDebtProvision(models.Model):
                     or "New"
                 )
         return super().create(vals_list)
+
+    def _od19_state_label(self):
+        """Human label of the current state, for actionable error messages."""
+        self.ensure_one()
+        return dict(self._fields["state"].selection).get(self.state, self.state)
+
+    # ------------------------------------------------------------------
+    # Validation gate (P5)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Required data enforced before a provision can be posted."""
+        section = _("Provision Lines")
+        fields_required = ["line_ids"]
+        section_map = {field_name: section for field_name in fields_required}
+        fix_map = {
+            "line_ids": _(
+                "click Compute to build the provision lines from the open "
+                "receivables"
+            )
+        }
+        return {"post": (fields_required, section_map, fix_map)}
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
 
     # ------------------------------------------------------------------
     # Compute helpers
@@ -116,12 +163,23 @@ class Od19DoubtfulDebtProvision(models.Model):
         for provision in self:
             if provision.state != "draft":
                 raise UserError(
-                    _("Computation is only allowed for documents in draft state")
+                    _(
+                        "Cannot compute this provision because it is in the "
+                        "'%(state)s' state. Only draft provisions can be "
+                        "computed, so reset the document to draft and try again.",
+                        state=provision._od19_state_label(),
+                    )
                 )
             buckets = provision.company_id.od19_doubtful_debt_aging_line_ids
             if not buckets:
                 raise UserError(
-                    _("No doubtful debt aging buckets configured for this company")
+                    _(
+                        "Cannot compute this provision because the company has "
+                        "no doubtful debt aging buckets configured. Go to "
+                        "Settings \u203a Accounting \u203a Doubtful Debt, add at "
+                        "least one aging bucket with a provision rate, then try "
+                        "again."
+                    )
                 )
             provision.line_ids.unlink()
             grouped = {}
@@ -162,13 +220,23 @@ class Od19DoubtfulDebtProvision(models.Model):
         for provision in self:
             if provision.state != "draft":
                 raise UserError(
-                    _("Posting is only allowed for documents in draft state")
+                    _(
+                        "Cannot post this provision because it is in the "
+                        "'%(state)s' state. Only draft provisions can be posted, "
+                        "so reset the document to draft and try again.",
+                        state=provision._od19_state_label(),
+                    )
                 )
-            if not provision.line_ids:
-                raise UserError(_("No provision lines. Please compute before posting"))
+            provision._od19_gate("post", _("post this provision"))
             total = provision.total_provision_amount
             if provision.currency_id.is_zero(total):
-                raise UserError(_("Provision amount is zero; cannot post"))
+                raise UserError(
+                    _(
+                        "Cannot post this provision because the total provision "
+                        "amount is zero. Check the aging bucket rates and the "
+                        "open receivables, then click Compute again."
+                    )
+                )
             move = provision._od19_create_move(total)
             provision.write({"move_id": move.id, "state": "posted"})
         return True
@@ -211,7 +279,14 @@ class Od19DoubtfulDebtProvision(models.Model):
     def action_cancel(self):
         for provision in self:
             if provision.state != "draft":
-                raise UserError(_("Only draft documents can be cancelled"))
+                raise UserError(
+                    _(
+                        "Cannot cancel this provision because it is in the "
+                        "'%(state)s' state. Only draft provisions can be "
+                        "cancelled.",
+                        state=provision._od19_state_label(),
+                    )
+                )
             provision.state = "cancelled"
         return True
 
@@ -219,7 +294,12 @@ class Od19DoubtfulDebtProvision(models.Model):
         for provision in self:
             if provision.state != "cancelled":
                 raise UserError(
-                    _("Only cancelled documents can be reset to draft")
+                    _(
+                        "Cannot reset this provision to draft because it is in "
+                        "the '%(state)s' state. Only cancelled provisions can be "
+                        "reset to draft.",
+                        state=provision._od19_state_label(),
+                    )
                 )
             provision.state = "draft"
         return True

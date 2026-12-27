@@ -31,6 +31,7 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
       <li><a href="#acc2-11">รหัสเอกสารบัญชี (Document Sequences)</a></li>
       <li><a href="#acc2-12">งบการเงินระดับหัวข้อบัญชี (MIS Financial Statements)</a></li>
       <li><a href="#acc2-13">ดึงเอกสารสร้างใบสำคัญ (Payment Pull)</a></li>
+      <li><a href="#acc2-14">รายงานเปรียบเทียบลูกหนี้/เจ้าหนี้ตามเอกสาร (AR/AP Billing Summary)</a></li>
     </ol>
   </nav>
 
@@ -780,9 +781,45 @@ sub=งานบัญชีเชิงลึก: e-Tax Invoice, รายง�
     กรณีจ่ายบางส่วน (partial) ระบบจะออกใบแยกให้เสมอ
   </div>
 
+  <h3 class="mod" id="acc2-14"><span class="mtag">od19_ar_ap_billing_summary</span> รายงานเปรียบเทียบลูกหนี้/เจ้าหนี้ตามเอกสาร (AR/AP Billing Summary)</h3>
+  <p>
+    รายงานเปรียบเทียบ <strong>ยอดลูกหนี้ (AR)</strong> และ <strong>เจ้าหนี้ (AP)</strong> โดยเทียบบน “เอกสาร” ต้นทาง
+    — ช่วยให้เห็นยอดรวม · ยอดที่ออกใบแจ้งหนี้แล้ว · ยอดคงค้างที่ยังไม่วางบิล · ยอดชำระแล้ว · ยอดค้างชำระ ในมุมมองเดียว
+  </p>
+  <h4>การเข้าถึง</h4>
+  <p><span class="path">การออกใบแจ้งหนี้ (Invoicing) › รายงาน (Reporting) › AR / AP Billing Summary</span></p>
+  <h4>มุมมองรายงาน</h4>
+  <ul>
+    <li><strong>ตามเอกสาร (By Document)</strong> — แยกรายเอกสารต้นทาง (ใบสั่งขาย/ใบสั่งซื้อ)</li>
+    <li><strong>ตามคู่ค้า (By Partner)</strong> — สรุปรวมต่อลูกค้า/ผู้ขาย</li>
+    <li><strong>ตามงวด (By Period)</strong> — สรุปตามช่วงเวลา</li>
+  </ul>
+  <h4>คอลัมน์หลัก</h4>
+  <table>
+    <thead><tr><th>คอลัมน์</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">ประเภทเอกสาร (Document Type)</span></td><td>ฝั่งขาย (Sale) หรือฝั่งซื้อ (Purchase)</td></tr>
+      <tr><td><span class="pill">คู่ค้า (Partner)</span></td><td>ลูกค้า/ผู้ขายของเอกสารนั้น</td></tr>
+      <tr><td><span class="pill">วันที่สั่ง (Date Order)</span></td><td>วันที่ของเอกสารต้นทาง</td></tr>
+      <tr><td><span class="pill">ยอดรวม (Amount Total)</span></td><td>มูลค่ารวมของเอกสาร</td></tr>
+      <tr><td><span class="pill">ออกใบแจ้งหนี้แล้ว (Amount Invoiced)</span></td><td>มูลค่าที่ออกใบแจ้งหนี้/วางบิลแล้ว</td></tr>
+      <tr><td><span class="pill">ยังไม่วางบิล (Amount to Invoice)</span></td><td>มูลค่าส่วนที่ยังไม่ได้ออกใบแจ้งหนี้</td></tr>
+      <tr><td><span class="pill">ชำระแล้ว (Amount Paid)</span></td><td>ยอดที่รับ/จ่ายชำระแล้ว</td></tr>
+      <tr><td><span class="pill">ค้างชำระ (Amount Unpaid)</span></td><td>ยอดคงเหลือที่ยังไม่ได้รับ/ยังไม่จ่าย</td></tr>
+    </tbody>
+  </table>
+  <div class="callout note">
+    ข้อมูลของรายงานนี้มาจากวิวข้อมูล (SQL view) ที่เชื่อมใบสั่งขาย/ซื้อเข้ากับเอกสารใบแจ้งหนี้โดยตรง
+    — จึงสะท้อนทั้งสองฝั่ง (AR และ AP) ในตารางเดียว
+  </div>
+  <div class="callout tip">
+    ใช้มุมมอง “ตามคู่ค้า” เพื่อดูว่าลูกค้า/ผู้ขายรายใดมียอดค้างชำระสะสม หรือมีส่วน “ยังไม่วางบิล”
+    ค้างอยู่เป็นจำนวนมาก เพื่อวางแผนติดตามเก็บเงิน/ปิดบิล
+  </div>
+
   <hr>
   <p class="footnote">
-    ส่วนที่ 4 (บัญชีและการเงิน — รายงานและภาษี) · ครอบคลุม 13 โมดูล ·
+    ส่วนที่ 4 (บัญชีและการเงิน — รายงานและภาษี) · ครอบคลุม 14 โมดูล ·
     เนื้อหาอ้างอิงจากโค้ดโมดูลจริงใน <code>custom_addons/</code> (manifest, models, views, data, report)
   </p>
 </section>

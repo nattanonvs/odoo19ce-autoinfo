@@ -119,8 +119,10 @@ class Od19AccountWhtClearWizard(models.TransientModel):
         if not self.settlement_account_id:
             raise UserError(
                 self.env._(
-                    "Please select a WHT to Remit account before "
-                    "clearing the balance."
+                    "Cannot clear the WHT balance because no WHT to Remit "
+                    "account is set. Go to the Settlement Account field, "
+                    "select the WHT to Remit account, then clear the balance "
+                    "again."
                 )
             )
         line_commands.append(

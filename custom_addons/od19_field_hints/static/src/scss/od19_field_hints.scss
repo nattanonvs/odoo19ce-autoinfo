@@ -228,3 +228,77 @@ $od19-fh-panel: #f9fafb;
     border-top: 1px solid $od19-fh-line;
     background: $od19-fh-panel;
 }
+
+// ==========================================================================
+// Readiness Indicator (§8.3) — สถานะความพร้อม ระดับ Form และ Line
+// สีตาม §9 · พื้นหลังโปร่งใส (hover/focus/active) · มี text alternative
+// ==========================================================================
+$od19-rd-ready: #2f855a;
+$od19-rd-warning: #b7791f;
+$od19-rd-error: #c0392b;
+$od19-rd-waiting: #2b6cb0;
+$od19-rd-missing: #c05621;
+
+.o_od19_rd {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 1px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
+    background: transparent;
+}
+
+.o_od19_rd_ic {
+    font-size: 12px;
+    line-height: 1;
+}
+
+.o_od19_rd_detail {
+    font-weight: 500;
+    opacity: 0.9;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// ต่อสถานะ — สีตัวอักษร + ขอบจาง พื้นหลังโปร่งใส (§9)
+.o_od19_rd_ready    { color: $od19-rd-ready;    border-color: rgba(47, 133, 90, 0.35); }
+.o_od19_rd_warning  { color: $od19-rd-warning;  border-color: rgba(183, 121, 31, 0.35); }
+.o_od19_rd_error    { color: $od19-rd-error;    border-color: rgba(192, 57, 43, 0.35); }
+.o_od19_rd_waiting  { color: $od19-rd-waiting;  border-color: rgba(43, 108, 176, 0.35); }
+.o_od19_rd_missing  { color: $od19-rd-missing;  border-color: rgba(192, 86, 33, 0.35); }
+
+// ต้องคงพื้นหลังโปร่งใสทั้ง 3 สถานะ (ตาม user preference)
+.o_od19_rd:hover,
+.o_od19_rd:focus,
+.o_od19_rd:active {
+    background: transparent;
+}
+
+// badge มุม header — เว้นระยะจากปุ่ม save/discard
+.o_od19_rd_badge {
+    margin: 0 8px;
+}
+
+// line cell — ชิดซ้าย กว้างเท่าที่จำเป็น
+.o_od19_rd_cell {
+    width: 1%;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.o_od19_rd_line {
+    font-size: 11.5px;
+    padding: 0 8px;
+}
+
+.o_od19_rd_line .o_od19_rd_detail {
+    max-width: 200px;
+}
+

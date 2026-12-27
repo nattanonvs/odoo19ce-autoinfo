@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 r"""sim_replicate_recon15 — Phase 5.4 p54b+c: เติม invoice_date_due + replicate partial reconcile
 
-ทำ 2 งานบนฐานข้อมูล od19 (odoo19_hist / odoo19_puat / odoo19_pdev):
+ทำ 2 งานบนฐานข้อมูล od19 (odoo19_hist / odoo19_pdev):
   1) patch_due_dates()  — เขียน invoice_date_due ของ move ที่ replicate แล้ว ให้ตรง od15
         (เดิม Odoo19 fallback เป็น 'วันนี้' เพราะไม่ได้ส่งค่า -> aging เพี้ยน)
         กติกา: target = od15.invoice_date_due ถ้ามี มิฉะนั้น = od19 move.date

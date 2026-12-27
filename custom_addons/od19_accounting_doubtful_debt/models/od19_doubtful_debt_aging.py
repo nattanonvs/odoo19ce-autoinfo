@@ -34,16 +34,28 @@ class Od19DoubtfulDebtAgingLine(models.Model):
     def _check_bucket(self):
         for line in self:
             if line.from_days < 0:
-                raise ValidationError(_("Minimum outstanding days cannot be negative"))
+                raise ValidationError(_(
+                    "Cannot save this aging bucket because From Days cannot be "
+                    "negative. Go to Aging Buckets \u203a From Days, then enter "
+                    "0 or more and try again."
+                ))
             if line.to_days and line.to_days < line.from_days:
-                raise ValidationError(
-                    _("Maximum outstanding days (%s) cannot be less than the minimum (%s)")
-                    % (line.to_days, line.from_days)
-                )
+                raise ValidationError(_(
+                    "Cannot save this aging bucket because To Days "
+                    "(%(to_days)s) cannot be less than From Days "
+                    "(%(from_days)s). Go to Aging Buckets \u203a To Days, then "
+                    "enter a value greater than or equal to From Days and try "
+                    "again.",
+                    to_days=line.to_days,
+                    from_days=line.from_days,
+                ))
             if line.provision_rate < 0 or line.provision_rate > 100:
-                raise ValidationError(
-                    _("Provision rate must be between 0 and 100 percent")
-                )
+                raise ValidationError(_(
+                    "Cannot save this aging bucket because Provision Rate (%) "
+                    "must be between 0 and 100. Go to Aging Buckets \u203a "
+                    "Provision Rate (%), then enter a value between 0 and 100 "
+                    "and try again."
+                ))
 
     def _od19_match(self, days):
         """Return True when ``days`` (age of the debt) falls in this bucket."""

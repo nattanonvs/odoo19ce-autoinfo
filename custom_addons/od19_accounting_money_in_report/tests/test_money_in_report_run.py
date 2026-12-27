@@ -19,14 +19,20 @@ class TestMoneyInReportRun(MoneyInReportCommon):
     def test_lock_snapshot_fields_on_done(self):
         """TR-2.1: write locked field on done run raises UserError (AC-1)."""
         self.run.status = "done"
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as error:
             self.run.write({"date_from": "2026-09-01"})
+        message = str(error.exception)
+        self.assertIn("Cannot change the snapshot fields", message)
+        self.assertIn("Go to", message)
 
     def test_cannot_revert_done(self):
         """TR-2.2: write status done -> draft raises UserError (AC-2)."""
         self.run.status = "done"
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as error:
             self.run.write({"status": "draft"})
+        message = str(error.exception)
+        self.assertIn("Cannot revert the report run", message)
+        self.assertIn("Go to", message)
 
     def test_non_locked_field_editable_on_done(self):
         """TR-2.3: write non-locked field (notes) on done run succeeds."""

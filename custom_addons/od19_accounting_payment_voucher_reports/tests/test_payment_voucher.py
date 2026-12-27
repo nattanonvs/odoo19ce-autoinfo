@@ -87,8 +87,11 @@ class TestPaymentVoucherNumber(TransactionCase):
 
     def test_approve_requires_prepare(self):
         payment = self._create_payment("outbound", "supplier")
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as error:
             payment.action_od19_approve()
+        message = str(error.exception)
+        self.assertIn("Cannot approve this payment", message)
+        self.assertIn("Go to", message)
 
     def test_approve_records_approver(self):
         payment = self._create_payment("outbound", "supplier")
@@ -101,8 +104,11 @@ class TestPaymentVoucherNumber(TransactionCase):
     def test_prepare_denied_when_not_draft(self):
         payment = self._create_payment("outbound", "supplier")
         payment.state = "in_process"
-        with self.assertRaises(UserError):
+        with self.assertRaises(UserError) as error:
             payment.action_od19_prepare()
+        message = str(error.exception)
+        self.assertIn("Cannot prepare this payment", message)
+        self.assertIn("Go to", message)
 
     def test_prepare_keeps_number_stable(self):
         payment = self._create_payment("outbound", "supplier")

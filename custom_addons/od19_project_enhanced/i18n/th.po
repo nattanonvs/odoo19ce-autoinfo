@@ -186,7 +186,6 @@ msgstr "กำหนดประเภทโครงการของคุณ
 #: model:ir.model.fields,field_description:od19_project_enhanced.field_od19_project_pnl_report_line__display_name
 #: model:ir.model.fields,field_description:od19_project_enhanced.field_od19_project_risk_report__display_name
 #: model:ir.model.fields,field_description:od19_project_enhanced.field_od19_project_type__display_name
-#: model:ir.model.fields,field_description:od19_project_enhanced.field_project_project__display_name
 #: model:ir.model.fields,field_description:od19_project_enhanced.field_project_task__display_name
 msgid "Display Name"
 msgstr "ชื่อที่แสดง"
@@ -234,7 +233,6 @@ msgstr "สูง"
 #: model:ir.model.fields,field_description:od19_project_enhanced.field_od19_project_pnl_report_line__id
 #: model:ir.model.fields,field_description:od19_project_enhanced.field_od19_project_risk_report__id
 #: model:ir.model.fields,field_description:od19_project_enhanced.field_od19_project_type__id
-#: model:ir.model.fields,field_description:od19_project_enhanced.field_project_project__id
 #: model:ir.model.fields,field_description:od19_project_enhanced.field_project_task__id
 msgid "ID"
 msgstr "ID"
@@ -371,7 +369,6 @@ msgid "Parent Type"
 msgstr "ประเภทหลัก"
 
 #. module: od19_project_enhanced
-#: model:ir.model,name:od19_project_enhanced.model_project_project
 #: model:ir.model.fields,field_description:od19_project_enhanced.field_od19_project_pnl_report_line__project_id
 #: model:ir.model.fields,field_description:od19_project_enhanced.field_od19_project_risk_report__project_id
 msgid "Project"
@@ -534,29 +531,6 @@ msgid "Usable on Tasks"
 msgstr "ใช้ได้กับงาน"
 
 #. module: od19_project_enhanced
-#: model:ir.model.fields,help:od19_project_enhanced.field_project_task__display_name
-msgid ""
-"Use these keywords in the title to set new tasks:\n"
-"\n"
-"            #tags Set tags on the task\n"
-"            @user Assign the task to a user\n"
-"            ! Set the task a medium priority\n"
-"            !! Set the task a high priority\n"
-"            !!! Set the task a urgent priority\n"
-"\n"
-"            Make sure to use the right format and order e.g. Improve the configuration screen #feature #v16 @Mitchell !"
-msgstr ""
-"ใช้คีย์เวิร์ดเหล่านี้ในชื่อเรื่องเพื่อกำหนดงานใหม่:\n"
-"\n"
-"            #tags กำหนดแท็กให้งาน\n"
-"            @user มอบหมายงานให้ผู้ใช้\n"
-"            ! กำหนดงานให้มีความสำคัญปานกลาง\n"
-"            !! กำหนดงานให้มีความสำคัญสูง\n"
-"            !!! กำหนดงานให้มีความสำคัญเร่งด่วน\n"
-"\n"
-"            ตรวจสอบให้แน่ใจว่าใช้รูปแบบและลำดับที่ถูกต้อง เช่น Improve the configuration screen #feature #v16 @Mitchell !"
-
-#. module: od19_project_enhanced
 #: model:ir.model.fields,field_description:od19_project_enhanced.field_od19_project_pnl_report_line__warning
 msgid "Warning"
 msgstr "คำเตือน"
@@ -659,6 +633,6 @@ msgid "ใบสั่งขาย / Sales Order"
 msgstr "ใบสั่งขาย"
 
 #. module: od19_project_enhanced
-#: code:addons/od19_project_enhanced/views/project_project_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_project_enhanced.view_project_project_form_title_inherit_od19_enhanced
 msgid "+ Create Analytic"
 msgstr "+ สร้าง Analytic"

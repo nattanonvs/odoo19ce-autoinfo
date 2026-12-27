@@ -3,12 +3,12 @@
 
 {
     "name": "OD19 Document Intake",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Document Management",
     "summary": "กล่องรับเข้า ช่องทางรับเอกสาร การสกัดข้อความ และการจัดหมวดด้วยกฎ/AI",
     "author": "TRAE",
     "license": "LGPL-3",
-    "depends": ["od19_document_hub", "od19_ai_assistant"],
+    "depends": ["od19_document_hub", "od19_ai_assistant", "od19_validation"],
     "data": [
         "security/ir.model.access.csv",
         "data/ir_cron_data.xml",

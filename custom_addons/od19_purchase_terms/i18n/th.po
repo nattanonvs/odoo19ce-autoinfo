@@ -16,61 +16,71 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_purchase_terms
+#. odoo-python
 #: code:addons/od19_purchase_terms/models/purchase_term_template.py:0
 msgid "Active"
 msgstr "ใช้งาน"
 
 #. module: od19_purchase_terms
-#: code:addons/od19_purchase_terms/views/purchase_order_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_purchase_terms.view_purchase_order_form_inherit_od19_purchase_terms
 msgid "Combined Terms Preview"
 msgstr "ตัวอย่างข้อความเงื่อนไขทั้งหมด"
 
 #. module: od19_purchase_terms
+#. odoo-python
 #: code:addons/od19_purchase_terms/models/purchase_term_template.py:0
 msgid "Content"
 msgstr "เนื้อหาเงื่อนไข"
 
 #. module: od19_purchase_terms
+#. odoo-python
 #: code:addons/od19_purchase_terms/models/purchase_order.py:0
 msgid "Delivery To"
 msgstr "สถานที่จัดส่ง"
 
 #. module: od19_purchase_terms
+#. odoo-python
 #: code:addons/od19_purchase_terms/models/purchase_order.py:0
 msgid "Payment Term"
 msgstr "เงื่อนไขการชำระเงิน"
 
 #. module: od19_purchase_terms
+#. odoo-python
 #: code:addons/od19_purchase_terms/models/purchase_order.py:0
 msgid "Shipment"
 msgstr "เงื่อนไขการขนส่ง"
 
 #. module: od19_purchase_terms
+#. odoo-python
 #: code:addons/od19_purchase_terms/models/purchase_term_template.py:0
 msgid "Template Name"
 msgstr "ชื่อแม่แบบ"
 
 #. module: od19_purchase_terms
+#. odoo-python
 #: code:addons/od19_purchase_terms/models/purchase_term_template.py:0
 msgid "Term Type"
 msgstr "ประเภทเงื่อนไข"
 
 #. module: od19_purchase_terms
-#: code:addons/od19_purchase_terms/views/purchase_order_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_purchase_terms.view_purchase_order_form_inherit_od19_purchase_terms
 msgid "Terms"
 msgstr "เงื่อนไข"
 
 #. module: od19_purchase_terms
+#. odoo-python
 #: code:addons/od19_purchase_terms/models/purchase_order.py:0
 msgid "Terms Text"
 msgstr "ข้อความเงื่อนไขทั้งหมด"
 
 #. module: od19_purchase_terms
+#. odoo-python
 #: code:addons/od19_purchase_terms/models/purchase_order.py:0
 msgid "Warranty"
 msgstr "การรับประกัน"
 
 #. module: od19_purchase_terms
+#. odoo-python
 #: code:addons/od19_purchase_terms/models/purchase_order.py:0
 msgid "Weight"
 msgstr "น้ำหนัก"

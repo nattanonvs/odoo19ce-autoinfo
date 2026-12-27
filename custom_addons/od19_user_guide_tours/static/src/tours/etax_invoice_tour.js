@@ -1,6 +1,6 @@
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
-import { stepUtils, navSection, navItem, waitForAction } from "@od19_user_guide_tours/tours/tour_utils";
+import { stepUtils, navSection, navItem, waitForAction, readinessStep } from "@od19_user_guide_tours/tours/tour_utils";
 import { markup } from "@odoo/owl";
 
 /**
@@ -72,6 +72,8 @@ registry.category("web_tour.tours").add("od19_etax_invoice_tour", {
             )),
             tooltipPosition: "bottom",
         },
+        // --- Readiness indicator (§8.3): required fields + server-side gate ---
+        readinessStep(),
         {
             trigger: ".o_form_statusbar",
             content: markup(_t(

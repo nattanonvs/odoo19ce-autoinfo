@@ -1,0 +1,35 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* od19_accounting_dncn
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-21 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_accounting_dncn
+#. odoo-python
+#: code:addons/od19_accounting_dncn/models/:0
+msgid "Cannot %(action)s because the invoice is in the '%(state)s' state. Only a posted invoice can produce a note, so post the invoice first and then try again."
+msgstr "ไม่สามารถ%(action)sได้ เนื่องจากใบแจ้งหนี้อยู่ในสถานะ '%(state)s' ใบแจ้งหนี้ที่ผ่านรายการแล้วเท่านั้นจึงจะออกใบเพิ่ม/ลดหนี้ได้ กรุณาผ่านรายการใบแจ้งหนี้ก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_dncn
+#. odoo-python
+#: code:addons/od19_accounting_dncn/models/:0
+msgid "Cannot %(action)s because this document is already a %(label)s. Open the parent invoice to create another note, then try again."
+msgstr "ไม่สามารถ%(action)sได้ เนื่องจากเอกสารนี้เป็น %(label)s อยู่แล้ว กรุณาเปิดใบแจ้งหนี้ต้นทางเพื่อสร้างเอกสารใหม่ แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_dncn
+#. odoo-python
+#: code:addons/od19_accounting_dncn/models/:0
+msgid "Cannot remove the reason from this %(label)s because it is already posted. Go to the invoice form header, set the Reason again — or reset the document to draft first — then try again."
+msgstr "ไม่สามารถลบเหตุผลออกจาก %(label)s นี้ได้ เนื่องจากผ่านรายการแล้ว กรุณาไปที่ส่วนหัวของแบบฟอร์มใบแจ้งหนี้ กำหนดเหตุผลอีกครั้ง — หรือรีเซ็ตเอกสารกลับเป็นฉบับร่างก่อน — แล้วลองอีกครั้ง"
+
