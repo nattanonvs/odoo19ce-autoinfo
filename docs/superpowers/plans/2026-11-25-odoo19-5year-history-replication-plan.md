@@ -160,9 +160,9 @@
       - **หมายเหตุ:** ทุก probe กรอง **stray move 9 ใบ** (move ที่ไม่มี External ID `__import15__` = test data 2026-11-26) ออก
 - [x] 5.2 ตรวจ **Payment** และ **CN/DN** แยกประเภท (ขยาย parity ที่ยังไม่มี)
       - **CN/DN ผ่านเป๊ะ** (`_payment_cndn_hist.log`): od15 in_refund 15 / out_refund 25 = od19 15/25 · ยอดตรง (in 674,557.00 · out 12,830,545.65) · refund AR/AP net รายปีตรงทุกปี 2022–2026
-      - **Payment เจอช่องว่าง** (`_payment_gap_hist.log`): od15 `account_payment` n=**5,893** (in 3,182 / out 2,711) · od19 `account.payment` n=**13** (test data 2026-11-26 ทั้งหมด)
-        - replicate เก็บ payment เป็น **entry move 1:1** (od19 entry move ในธนาคาร/เงินสด = 9,207 ใบ · GL ตรง) แต่ **ไม่มี record `account.payment`**
-        - ∴ รายงาน **R-AC-001 Payment Outbound** (`payment_outbound_report.py` อ่าน `account_payment`) จะพัง — **known difference (รอ Entscheid: สร้าง `account.payment` ย้อนหลัง vs ปรับรายงานให้อ่าน GL)**
+      - **Payment แก้แล้ว (Phase 5.2 · สร้าง `account.payment` ย้อนหลัง 1:1)** (`_payment_gap_hist.log`): od15 `account_payment` n=**5,893** (posted 5,784) · od19 `account.payment` n=**5,803** = replicate 1:1 กับ move od19 **5,784 ใบ** + test data 19 ใบ · ต่าง 90 = ใบ cancel 106 + draft 3 ที่ไม่ replicate (by design)
+        - replicate เก็บ payment เป็น **entry move 1:1** (od19 entry move ในธนาคาร/เงินสด = 9,215 ใบ · GL ตรง) และสร้าง record **`account.payment` ผูก `move_id` 1:1** กับ move od19 ที่มีอยู่ โดยไม่สร้าง journal entry ใหม่ (replicate ไม่เพิ่ม `account.move`)
+        - ∴ รายงาน **R-AC-001 Payment Outbound** (`payment_outbound_report.py` อ่าน `account_payment`) ใช้งานได้ — **แก้แล้ว** (สคริปต์ `sim_replicate_payment15.py` · commit `72462abe79d`)
 - [x] 5.3 ตรวจ **สินทรัพย์ถาวร** และ **สินค้าคงคลัง** รายงวด
       - **ผล (`_asset_stock_periodic_hist.log`):** สินค้าคงคลัง **0/60 เดือนต่าง** · สินทรัพย์ **0/60 เดือนต่าง** (วันสิ้นเดือน 2022-01..2026-12) — ผ่าน
 - [x] 5.4 ตรวจ **MIS/Jasper (ครบชุด)** — เรียกทั้งสองระบบ เทียบ output ทีละฉบับ
@@ -207,7 +207,7 @@
         - evidence probes (รอบ replicate): `_report_parity_summary.py` · `_parity_arap_card.py` · `_parity_monthly.py` · `_probe_asset_stock_periodic.py` · `_probe_payment_cndn.py` · `_probe_payment_gap.py` · `_probe_vat_exig.py` · `_probe_vat_recon{,2,3}.py` · `_bf_*.py` (7) · `.sql` probes
         - commit อ้างอิง: `c008ce9d793` · `f28dd6eaf0c` · `b90f6cbf680` · `2087cedf4f5` · `6cacd99ef52` · `e66b267ab37`
       - **รายงาน:** `migration/recon/parity_summary_od15_vs_od19_odoo19_hist.xlsx` (6 ชีต: Summary · รายละเอียด · งบกลุ่ม_BS_PL · Payment_CNDN · Known_Differences · แหล่งอ้างอิง_Logs) — สร้างโดย `_report_parity_summary.py` (read-only อ่าน log) · **PASS 7/10 หมวด · KNOWN 3 · FAIL 0**
-      - **สรุปผลรวม (Gate 1–5 ผ่าน):** GL/TB NET ต่อบัญชี = 0 (205 บัญชี) · AR/AP 809 คู่ค้า = 0 · รายเดือน 57 เดือน = 0 ต่าง · สต็อก/สินทรัพย์ 0/60 เดือนต่าง · BF @2025-12-31 tie GL od19 = 0 · known differences ครบ 3 หมวด (AP Aging 0.21 · Payment `account.payment` 13 vs 5,893 od15 · ทะเบียนภาษี scope by design)
+      - **สรุปผลรวม (Gate 1–5 ผ่าน):** GL/TB NET ต่อบัญชี = 0 (205 บัญชี) · AR/AP 809 คู่ค้า = 0 · รายเดือน 57 เดือน = 0 ต่าง · สต็อก/สินทรัพย์ 0/60 เดือนต่าง · BF @2025-12-31 tie GL od19 = 0 · known differences ครบ 3 หมวด (AP Aging 0.21 · Payment `account.payment` 5,803 vs 5,893 od15 (replicate 1:1 แล้ว · ต่าง 90 = non-posted by design) · ทะเบียนภาษี scope by design)
       - **หมายเหตุ:** `*.xlsx` + `*.log` ถูก **gitignore** ⇒ เป็น artifact ท้องถิ่น (สร้างซ้ำได้จากสคริปต์ที่ commit) · ไฟล์รายงานที่ commit ได้ = แผนนี้ + สคริปต์ pipeline
 
 **Gate 6:** deploy สำเร็จ ✅ + เอกสารครบ ✅ · **parity บน `odoo19_hist` — ⏳ ยังไม่ทำ (6.1 ข้าม)**
