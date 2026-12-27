@@ -44,7 +44,7 @@ c.name as company_name,
 	,COALESCE(c2.company_fax,'') AS company_fax
 	,COALESCE(c2.company_email,'') AS company_email
 	,COALESCE(c2.company_website,'') AS company_website,
-       COALESCE(p.complete_name, p.name) as partner_name,
+       COALESCE(p.tax_name, p.complete_name, p.name) as partner_name,
        concat(p.street) as partner_address_1,
        concat(p.street2) as partner_address_2,
        p.ref as partner_code,

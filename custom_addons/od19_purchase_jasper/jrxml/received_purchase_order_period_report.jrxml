@@ -71,7 +71,7 @@
 	,COALESCE(c.company_email,'') AS company_email
 	,COALESCE(c.company_website,'') AS company_website
 
-	,pn.name AS vendor_name
+	,COALESCE(pn.tax_name, pn.name) AS vendor_name
 	,ai.name AS vendor_bill_no
 	,ai.invoice_date AS vendor_bill_date
 	,ai.amount_total AS vendor_bill_amount

@@ -54,13 +54,13 @@
 	,to_char(so.date_order, 'YYYY-MM') AS sale_year_month
 	,(SELECT e.name FROM hr_employee e WHERE e.user_id = so.user_id LIMIT 1) AS sale_name
 	,pn.ref AS customer_code
-	,pn.complete_name AS customer_name
+	,COALESCE(pn.tax_name, pn.complete_name, pn.name) AS customer_name
 	,COALESCE(NULLIF(so.od19_contact_person,''), pn.name, '') AS customer_contact
 	,COALESCE(NULLIF(so.od19_contact_phone,''), pn.phone, '') AS customer_phone
 	,COALESCE(pn.fax,'') AS customer_fax
 	,COALESCE(pn.vat,'') AS customer_tax
 	,COALESCE(pn.branch_code,'') AS customer_branch
-	,COALESCE((SELECT p.name FROM res_partner p WHERE p.id = so.partner_shipping_id),'') AS customer_shipping_name
+	,COALESCE((SELECT COALESCE(p.tax_name, p.name) FROM res_partner p WHERE p.id = so.partner_shipping_id),'') AS customer_shipping_name
 	,COALESCE((SELECT rp.name_en FROM hr_employee e LEFT JOIN res_partner rp ON rp.id = e.work_contact_id WHERE e.user_id = so.user_id LIMIT 1),'') AS sale_person1_en
 	,COALESCE((SELECT e.name FROM hr_employee e WHERE e.user_id = so.user_id LIMIT 1),'') AS sale_person1_thai
 	,COALESCE((SELECT e.mobile_phone FROM hr_employee e WHERE e.user_id = so.user_id LIMIT 1),'') AS sale_person1_mobile_phone

@@ -40,7 +40,7 @@ c_lot.name AS line_lot_name,
 '-' as line_claim_product,
 
 pn.ref AS customer_code,
-pn.display_name AS customer_name,
+COALESCE(pn.tax_name, pn.display_name) AS customer_name,
 pn.street as partner_address,
 pn.street2 as partner_address2,
 COALESCE(pn.name,'') AS customer_contact,

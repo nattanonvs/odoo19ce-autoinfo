@@ -63,7 +63,7 @@
 	,''::varchar AS voucher_title_general_th
 	,''::varchar AS voucher_title_receive_th
 	,''::varchar AS voucher_title_pay_th
-	,pn.tax_name AS partner_name
+	,COALESCE(pn.tax_name, pn.name, '') AS partner_name
 	,pn.ref AS partner_ref
 	,CONCAT(pn.street,' ',pn.street2) AS partner_address
 	,COALESCE(pn.phone,'') AS partner_phone

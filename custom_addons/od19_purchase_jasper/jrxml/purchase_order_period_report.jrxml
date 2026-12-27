@@ -63,7 +63,7 @@
 	,COALESCE(c.company_website,'') AS company_website
 
 	,p.partner_id as partner_id
-	,pn.name AS partner_name
+	,COALESCE(pn.tax_name, pn.name) AS partner_name
 	, p.name AS po_no
 	,p.date_order AS po_date
 	,p.date_approve AS po_date_approve
