@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 OD19
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0) -->
+<odoo>
+
+    <record id="od19_purchase_demand_board_view_form" model="ir.ui.view">
+        <field name="name">od19.purchase.demand.board.form</field>
+        <field name="model">od19.purchase.demand.board</field>
+        <field name="arch" type="xml">
+            <form string="รวมความต้องการซื้อ">
+                <header>
+                    <button name="action_refresh"
+                            string="รีเฟรช"
+                            type="object"
+                            class="btn-secondary"/>
+                    <button name="action_apply_vendor_discount"
+                            string="ใช้ส่วนลดผู้ขาย"
+                            type="object"
+                            class="btn-secondary"/>
+                    <button name="action_create_rfqs"
+                            string="สร้าง RFQ"
+                            type="object"
+                            class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="asof_date"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="vendor_count"/>
+                            <field name="total_amount"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="ส่วนลดเร็ว">
+                        <field name="new_vendor_id"/>
+                        <field name="new_discount_type"/>
+                        <field name="new_discount_value"/>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom"
+                              default_group_by="vendor_id"
+                              decoration-info="leverage == True">
+                            <field name="selected" widget="boolean_toggle"/>
+                            <field name="vendor_id"/>
+                            <field name="product_id"/>
+                            <field name="product_uom_id"/>
+                            <field name="request_id"/>
+                            <field name="department_id" optional="hide"/>
+                            <field name="quantity"/>
+                            <field name="price_unit"/>
+                            <field name="discount"/>
+                            <field name="taxes_id" widget="many2many_tags" optional="hide"/>
+                            <field name="price_subtotal"/>
+                            <field name="leverage" optional="hide"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="od19_purchase_demand_board_action" model="ir.actions.act_window">
+        <field name="name">รวมความต้องการซื้อ</field>
+        <field name="res_model">od19.purchase.demand.board</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+</odoo>

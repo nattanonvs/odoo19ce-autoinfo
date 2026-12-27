@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_od19_purchase_demand_board_user,od19.purchase.demand.board user,model_od19_purchase_demand_board,purchase.group_purchase_user,1,1,1,1
+access_od19_purchase_demand_board_line_user,od19.purchase.demand.board.line user,model_od19_purchase_demand_board_line,purchase.group_purchase_user,1,1,1,1
+access_od19_purchase_demand_vendor_discount_user,od19.purchase.demand.vendor.discount user,model_od19_purchase_demand_vendor_discount,purchase.group_purchase_user,1,1,1,1
