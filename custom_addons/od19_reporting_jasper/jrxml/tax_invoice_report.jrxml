@@ -37,7 +37,8 @@
                     p.zip,
                     case when COALESCE(pc.name->>'th_TH', pc.name->>'en_US') is not null then ' ' else '' end,
                     COALESCE(pc.name->>'th_TH', pc.name->>'en_US')) as partner_address_2,
-       p.ref as partner_code, 
+       inv.ref as customer_ref,
+       to_char(inv.od19_customer_ref_date, 'DD/MM/YYYY') as customer_ref_date,
        p.vat as partner_tax,  
        case when p.branch_code is null or p.branch_code = '00000' then 'สำนักงานใหญ่' else p.branch_code end as partner_branch_code, 
        p.phone as partner_phone,
@@ -148,8 +149,11 @@ order by invl.sequence, invl.id]]>
 	<field name="partner_address_2" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="partner_address_2"/>
 	</field>
-	<field name="partner_code" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.label" value="partner_code"/>
+	<field name="customer_ref" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="customer_ref"/>
+	</field>
+	<field name="customer_ref_date" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="customer_ref_date"/>
 	</field>
 	<field name="partner_tax" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.label" value="partner_tax"/>
@@ -376,15 +380,7 @@ order by invl.sequence, invl.id]]>
 							<textFieldExpression><![CDATA["<style isBold='true'>" + "ที่อยู่คู่ค้า : " + "</style>" + $F{partner_address_1}]]></textFieldExpression>
 						</textField>
 						<textField>
-							<reportElement x="0" y="37" width="340" height="20" uuid="1352b5ef-5c36-47e2-a792-17307c678eab"/>
-							<box leftPadding="5"/>
-							<textElement verticalAlignment="Middle" markup="styled">
-								<font fontName="TH Sarabun New" size="12"/>
-							</textElement>
-							<textFieldExpression><![CDATA["<style isBold='true'>" + "รหัสลูกค้า : " + "</style>" + IF($F{partner_code}==null, "",$F{partner_code})]]></textFieldExpression>
-						</textField>
-						<textField>
-							<reportElement x="0" y="50" width="340" height="20" uuid="36ccacad-473f-44c9-8c4d-0e1ee55a3efe"/>
+							<reportElement x="0" y="37" width="340" height="20" uuid="36ccacad-473f-44c9-8c4d-0e1ee55a3efe"/>
 							<box leftPadding="5"/>
 							<textElement verticalAlignment="Middle" markup="styled">
 								<font fontName="TH Sarabun New" size="12"/>
@@ -393,7 +389,7 @@ order by invl.sequence, invl.id]]>
 + "     " + "<style isBold='true'>" +  "สาขาที่ : " + "</style>" + $F{partner_branch_code}]]></textFieldExpression>
 						</textField>
 						<textField>
-							<reportElement x="0" y="63" width="340" height="20" uuid="a9c529b6-6875-4143-9c3f-fcb6cd445202"/>
+							<reportElement x="0" y="50" width="340" height="20" uuid="a9c529b6-6875-4143-9c3f-fcb6cd445202"/>
 							<box leftPadding="5"/>
 							<textElement verticalAlignment="Middle" markup="styled">
 								<font fontName="TH Sarabun New" size="12"/>
@@ -401,20 +397,20 @@ order by invl.sequence, invl.id]]>
 							<textFieldExpression><![CDATA["<style isBold='true'>" + "เบอร์โทร : " + "</style>" + IF($F{partner_phone}==null,"", $F{partner_phone}) + " "+ IF($F{partner_mobile}==null,"", $F{partner_mobile})]]></textFieldExpression>
 						</textField>
 						<textField>
-							<reportElement x="0" y="76" width="340" height="20" uuid="39f74acc-81ac-4e05-8d68-6f097b832cfc"/>
+							<reportElement x="0" y="63" width="340" height="20" uuid="39f74acc-81ac-4e05-8d68-6f097b832cfc"/>
 							<box leftPadding="5"/>
 							<textElement verticalAlignment="Middle" markup="styled">
 								<font fontName="TH Sarabun New" size="12"/>
 							</textElement>
-							<textFieldExpression><![CDATA["<style isBold='true'>" + "เลขที่อ้างอิงลูกค้า : " + "</style>" + IF($F{partner_po_ref}==null,"",$F{partner_po_ref})]]></textFieldExpression>
+							<textFieldExpression><![CDATA["<style isBold='true'>" + "เลขที่อ้างอิงลูกค้า : " + "</style>" + IF($F{partner_po_ref}==null, IF($F{invoice_sale_order}==null, IF($F{customer_ref}==null,"",$F{customer_ref}), ""),$F{partner_po_ref})]]></textFieldExpression>
 						</textField>
 						<textField>
-							<reportElement x="0" y="89" width="340" height="20" uuid="7b1c2a41-3d9e-4f60-9a11-6c2b8f0d4e73"/>
+							<reportElement x="0" y="76" width="340" height="20" uuid="7b1c2a41-3d9e-4f60-9a11-6c2b8f0d4e73"/>
 							<box leftPadding="5"/>
 							<textElement verticalAlignment="Middle" markup="styled">
 								<font fontName="TH Sarabun New" size="12"/>
 							</textElement>
-							<textFieldExpression><![CDATA["<style isBold='true'>" + "วันที่อ้างอิงลูกค้า : " + "</style>" + IF($F{partner_po_ref_date}==null,"",$F{partner_po_ref_date})]]></textFieldExpression>
+							<textFieldExpression><![CDATA["<style isBold='true'>" + "วันที่อ้างอิงลูกค้า : " + "</style>" + IF($F{partner_po_ref_date}==null, IF($F{invoice_sale_order}==null, IF($F{customer_ref_date}==null,"",$F{customer_ref_date}), ""),$F{partner_po_ref_date})]]></textFieldExpression>
 						</textField>
 						<textField>
 							<reportElement x="40" y="24" width="300" height="20" uuid="65412eee-d26f-4866-b1e2-374cfb247d95"/>
