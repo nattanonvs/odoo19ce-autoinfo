@@ -1,7 +1,7 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 {
     "name": "OD19 Accounting Analytic Require",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "summary": "Force analytic account on journal items for specified accounts",
     "author": "OD19",
     "category": "Accounting",

@@ -202,9 +202,14 @@ class IsoSupplierEvalCriteria(models.Model):
     def _check_score(self):
         for rec in self:
             if rec.score < 0 or rec.score > rec.max_score:
-                raise ValidationError(
-                    _("Score must be between 0 and %.2f for '%s'") % (rec.max_score, rec.name)
-                )
+                raise ValidationError(_(
+                    "Cannot save this evaluation criteria because Achieved "
+                    "Score %(score)s is outside the range 0-%(max)s. Go to "
+                    "Supplier Evaluation \u203a Achieved Score, then enter a "
+                    "value between 0 and the Max Score and try again.",
+                    score=rec.score,
+                    max=rec.max_score,
+                ))
 
 
 class ResPartner(models.Model):

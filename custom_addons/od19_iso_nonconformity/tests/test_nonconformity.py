@@ -233,3 +233,53 @@ class TestIsoNcAction(TransactionCase):
         action.action_done()
         self.assertEqual(action.status, "done")
         self.assertTrue(action.done_date)
+
+
+class TestIsoNonconformityActionableFeedback(TransactionCase):
+    """P5: validation messages must be actionable (What / Where / fix)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.NC = cls.env["od19.iso.nonconformity"]
+
+    def _create_nc(self, **overrides):
+        vals = {
+            "title": "NC for feedback",
+            "severity": "minor",
+            "source": "process",
+            "category": "quality",
+            "description": "Dimension out of tolerance",
+        }
+        vals.update(overrides)
+        return self.NC.create(vals)
+
+    def _assert_actionable(self, message, *needles):
+        for needle in needles:
+            self.assertIn(needle, message)
+        self.assertIn("try again", message)
+
+    def test_processing_date_message_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self._create_nc(
+                due_date="2026-01-01",
+                action_date="2026-02-01",
+            )
+        self._assert_actionable(str(ctx.exception), "Nonconformity", "Processing Date")
+
+    def test_verification_date_message_is_actionable(self):
+        nc = self._create_nc()
+        nc.action_open()
+        nc.action_analysis()
+        nc.root_cause_method = "5why"
+        nc.root_cause = "Operator skipped the gauge check"
+        nc.action_action()
+        nc.corrective_action = "Retrain operators"
+        nc.responsible_id = self.env.user.id
+        nc.due_date = fields.Date.add(fields.Date.today(), days=7)
+        nc.action_verification()
+        # Bypass the action_close gate by writing the state straight through
+        # the ORM: the ValidationError must still guard the missing date.
+        with self.assertRaises(ValidationError) as ctx:
+            nc.write({"state": "closed"})
+        self._assert_actionable(str(ctx.exception), "Nonconformity", "Audit Date")

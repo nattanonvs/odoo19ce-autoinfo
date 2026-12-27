@@ -1,6 +1,6 @@
 {
     "name": "Document Signing",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "summary": "Electronic document signing with templates, roles and customer portal",
     "description": """
 Document Signing
@@ -26,6 +26,7 @@ Features
     "depends": [
         "mail",
         "portal",
+        "od19_validation",
     ],
     "data": [
         "security/od19_document_sign_security.xml",

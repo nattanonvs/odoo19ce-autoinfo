@@ -110,7 +110,13 @@ class IsoTrainingCourse(models.Model):
     def _check_max_participants(self):
         for rec in self:
             if rec.max_participants < 0:
-                raise ValidationError(_("Maximum participants must not be negative"))
+                raise ValidationError(_(
+                    "Cannot save this training course because Maximum Number of "
+                    "Attendees is %(count)s. Go to Training Course \u203a "
+                    "Maximum Number of Attendees, then enter 0 or more and try "
+                    "again.",
+                    count=rec.max_participants,
+                ))
 
 
 class IsoTrainingParticipant(models.Model):

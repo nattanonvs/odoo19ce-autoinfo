@@ -265,6 +265,24 @@ class Od19PaymentPullWizard(models.TransientModel):
     # ACTIONS
     # -------------------------------------------------------------------------
 
+    def action_open_add_bills(self):
+        """Open the manual picker so the clerk can add extra documents."""
+        self.ensure_one()
+        wizard = self.env["od19.payment.pull.add.wizard"].create(
+            {
+                "res_model": self._name,
+                "res_id": self.id,
+            }
+        )
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Add bills"),
+            "res_model": wizard._name,
+            "res_id": wizard.id,
+            "view_mode": "form",
+            "target": "new",
+        }
+
     def action_pull(self):
         self.ensure_one()
         lines = self.line_ids.filtered("selected")

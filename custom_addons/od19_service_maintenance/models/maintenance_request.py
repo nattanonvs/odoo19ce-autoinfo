@@ -49,7 +49,7 @@ OPEN_SERVICE_STATES = (
 
 
 class MaintenanceRequest(models.Model):
-    _inherit = "maintenance.request"
+    _inherit = ["maintenance.request", "od19.validation.mixin"]
 
     # ------------------------------------------------------------------
     # §L ความเชื่อมโยงบริการ
@@ -456,32 +456,105 @@ class MaintenanceRequest(models.Model):
     # ------------------------------------------------------------------
     # Helpers
     # ------------------------------------------------------------------
-    def _require_service_state(self, *states):
+    def _od19_gate_specs(self):
+        """Service checks enforced before a request crosses a stage gate.
+
+        Each entry answers What / Where / What-to-do so the user can fix every
+        blocking field in one pass (OD19 Validation & Feedback Standard).
+        """
+        section = _("Maintenance Request")
+        testing_fields = [
+            "equipment_id",
+            "user_id",
+            "diagnosis",
+            "root_cause_id",
+            "corrective_action",
+        ]
+        return {
+            "send_to_testing": (
+                testing_fields,
+                {field_name: section for field_name in testing_fields},
+                {
+                    "equipment_id": _("select the equipment being serviced"),
+                    "user_id": _("assign a technician to the request"),
+                    "diagnosis": _("record the diagnosis"),
+                    "root_cause_id": _("select the root cause"),
+                    "corrective_action": _("describe the corrective action taken"),
+                },
+            ),
+            "request_parts": (
+                ["part_ids"],
+                {"part_ids": section},
+                {
+                    "part_ids": _(
+                        "add at least one part line before requesting parts"
+                    ),
+                },
+            ),
+        }
+
+    def _od19_gate(self, stage, action_label):
         self.ensure_one()
-        if self.service_state not in states:
-            label = dict(SERVICE_STATES).get(self.service_state, self.service_state)
-            raise UserError(
-                _("This action is not allowed from the '%(state)s' status.", state=label)
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
+    def _require_service_state(self, *states, action=None):
+        self.ensure_one()
+        if self.service_state in states:
+            return
+        label = dict(SERVICE_STATES).get(self.service_state, self.service_state)
+        allowed = ", ".join(
+            dict(SERVICE_STATES).get(state, state) for state in states
+        )
+        raise UserError(
+            _(
+                "Cannot %(action)s because this request is in '%(state)s' status. "
+                "This action is only allowed from: %(allowed)s."
             )
+            % {
+                "action": action or _("perform this action"),
+                "state": label,
+                "allowed": allowed,
+            }
+        )
 
     def _require_service_manager(self):
         if not self.env.user.has_group("od19_service_site.group_service_manager"):
-            raise UserError(_("Only a Service Manager is allowed to perform this action."))
+            raise UserError(
+                _(
+                    "Only a Service Manager is allowed to perform this action. "
+                    "Ask a user with the Service Manager role to do it."
+                )
+            )
 
     # ------------------------------------------------------------------
     # §Z/§AA Workflow actions
     # ------------------------------------------------------------------
     def action_assign_technician(self):
         for request in self:
-            request._require_service_state("new")
+            request._require_service_state(
+                "new", action=_("assign a technician")
+            )
             if not request.user_id and not request.maintenance_team_id:
-                raise UserError(_("Set a Maintenance Team or Technician before assigning."))
+                raise UserError(_(
+                    "Cannot assign this request because neither a Maintenance "
+                    "Team nor a Technician is set. Go to Maintenance Request › "
+                    "Assigned To, then select a maintenance team or a technician "
+                    "and try again."
+                ))
             request.service_state = "assigned"
 
     def action_start_diagnosis(self):
         now = fields.Datetime.now()
         for request in self:
-            request._require_service_state("assigned")
+            request._require_service_state(
+                "assigned", action=_("start the diagnosis")
+            )
             request.write({
                 "service_state": "diagnosis",
                 "diagnosis_start_datetime": request.diagnosis_start_datetime or now,
@@ -489,34 +562,53 @@ class MaintenanceRequest(models.Model):
 
     def action_no_parts_required(self):
         for request in self:
-            request._require_service_state("diagnosis", "waiting_parts")
+            request._require_service_state(
+                "diagnosis",
+                "waiting_parts",
+                action=_("mark that no parts are required"),
+            )
             request.service_state = "ready"
 
     def action_request_parts(self):
         for request in self:
-            request._require_service_state("diagnosis")
-            if not request.part_ids:
-                raise UserError(_("Add at least one part line before requesting parts."))
+            request._require_service_state(
+                "diagnosis", action=_("request parts")
+            )
+            request._od19_gate("request_parts", _("request parts"))
             request.service_state = "waiting_parts"
 
     def action_parts_ready(self):
         for request in self:
-            request._require_service_state("waiting_parts")
+            request._require_service_state(
+                "waiting_parts", action=_("mark the parts as ready")
+            )
             if not request.parts_ready:
-                raise UserError(_("Not all requested parts have been issued yet."))
+                raise UserError(_(
+                    "Cannot mark the parts as ready because not all requested "
+                    "parts have been issued yet. Go to Maintenance Request › "
+                    "Parts, then issue every part line up to the requested "
+                    "quantity and try again."
+                ))
             request.service_state = "ready"
 
     def action_issue_parts(self):
         """§Q เบิกอะไหล่ทุกบรรทัดที่ยังขาดให้ครบตามจำนวนที่ขอ (ผ่าน stock move)."""
         for request in self:
-            request._require_service_state("diagnosis", "waiting_parts", "ready")
+            request._require_service_state(
+                "diagnosis",
+                "waiting_parts",
+                "ready",
+                action=_("issue parts"),
+            )
             for part in request.part_ids.filtered(lambda p: p.qty_to_issue > 0):
                 part.action_issue()
 
     def action_start_service(self):
         now = fields.Datetime.now()
         for request in self:
-            request._require_service_state("ready")
+            request._require_service_state(
+                "ready", action=_("start the service")
+            )
             request.write({
                 "service_state": "in_progress",
                 "service_start_datetime": request.service_start_datetime or now,
@@ -524,28 +616,20 @@ class MaintenanceRequest(models.Model):
 
     def action_send_to_testing(self):
         for request in self:
-            request._require_service_state("in_progress")
-            missing = []
-            if not request.equipment_id:
-                missing.append(_("Equipment"))
-            if not request.user_id:
-                missing.append(_("Technician"))
-            if not request.diagnosis:
-                missing.append(_("Diagnosis"))
-            if not request.root_cause_id:
-                missing.append(_("Root Cause"))
-            if not request.corrective_action:
-                missing.append(_("Corrective Action"))
-            if missing:
-                raise UserError(
-                    _("Complete the required information before testing: %s", ", ".join(missing))
-                )
+            request._require_service_state(
+                "in_progress", action=_("send the request to testing")
+            )
+            request._od19_gate(
+                "send_to_testing", _("send this request to testing")
+            )
             request.service_state = "testing"
 
     def action_pass_test(self):
         now = fields.Datetime.now()
         for request in self:
-            request._require_service_state("testing")
+            request._require_service_state(
+                "testing", action=_("record the test as passed")
+            )
             request.write({
                 "test_result": "pass",
                 "test_date": now,
@@ -555,7 +639,9 @@ class MaintenanceRequest(models.Model):
     def action_fail_test(self):
         now = fields.Datetime.now()
         for request in self:
-            request._require_service_state("testing")
+            request._require_service_state(
+                "testing", action=_("record the test as failed")
+            )
             request.write({
                 "test_result": "fail",
                 "test_date": now,
@@ -567,13 +653,22 @@ class MaintenanceRequest(models.Model):
         """§AA Complete Service — ต้องผ่าน Test และกระทบยอดอะไหล่ครบ (§AJ #11/#12)."""
         now = fields.Datetime.now()
         for request in self:
-            request._require_service_state("testing")
+            request._require_service_state(
+                "testing", action=_("complete the service")
+            )
             if request.test_result != "pass":
-                raise UserError(_("Cannot complete: the service test has not passed."))
+                raise UserError(_(
+                    "Cannot complete the service because the test has not "
+                    "passed. Go to Maintenance Request › Testing, then run the "
+                    "test and record the result as Pass before completing."
+                ))
             if not request.parts_reconciled:
-                raise UserError(
-                    _("Cannot complete: there are parts that are issued but not accounted for (used or returned).")
-                )
+                raise UserError(_(
+                    "Cannot complete the service because some issued parts are "
+                    "not yet accounted for. Go to Maintenance Request › Parts, "
+                    "then mark the issued quantity as used or returned on every "
+                    "part line and try again."
+                ))
             request.write({
                 "service_state": "completed",
                 "service_end_datetime": now,
@@ -582,15 +677,26 @@ class MaintenanceRequest(models.Model):
 
     def action_verify_service(self):
         for request in self:
-            request._require_service_state("completed")
+            request._require_service_state(
+                "completed", action=_("verify the service")
+            )
             request.service_state = "verified"
 
     def action_reopen_service(self):
         self._require_service_manager()
         for request in self:
-            request._require_service_state("completed", "verified", "cancelled")
+            request._require_service_state(
+                "completed",
+                "verified",
+                "cancelled",
+                action=_("reopen the request"),
+            )
             if not request.reopen_reason:
-                raise UserError(_("Record a Reopen Reason before reopening the request."))
+                raise UserError(_(
+                    "Cannot reopen this request because no Reopen Reason is "
+                    "recorded. Go to Maintenance Request › Reopen Reason, then "
+                    "enter why the request is being reopened and try again."
+                ))
             request.write({
                 "service_state": "assigned",
                 "completion_date": False,
@@ -599,10 +705,16 @@ class MaintenanceRequest(models.Model):
 
     def action_cancel_service(self):
         for request in self:
-            request._require_service_state(*OPEN_SERVICE_STATES)
+            request._require_service_state(
+                *OPEN_SERVICE_STATES, action=_("cancel the request")
+            )
             request._require_service_manager()
             if not request.cancel_reason:
-                raise UserError(_("Record a Cancel Reason before cancelling the request."))
+                raise UserError(_(
+                    "Cannot cancel this request because no Cancel Reason is "
+                    "recorded. Go to Maintenance Request › Cancel Reason, then "
+                    "enter why the request is being cancelled and try again."
+                ))
             request.service_state = "cancelled"
 
     # ------------------------------------------------------------------

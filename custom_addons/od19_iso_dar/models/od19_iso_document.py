@@ -28,9 +28,11 @@ class IsoDocument(models.Model):
         """
         for doc in self:
             if doc.status != "approved":
-                raise UserError(
-                    _("A new revision can only be added to an approved document")
-                )
+                raise UserError(_(
+                    "Cannot add a new revision because the document is not "
+                    "approved. Go to Document \u203a Status, then approve the "
+                    "document first and try again."
+                ))
             self.env["od19.iso.document.revision"].create({
                 "document_id": doc.id,
                 "revision": doc.revision,

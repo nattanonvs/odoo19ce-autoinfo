@@ -1,7 +1,7 @@
 {
     "name": "OD19 Sales OCA Workflow Bridge",
     "author": "OD19",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "depends": [
         "sale_delivery_state",
         "base_revision",
@@ -10,6 +10,7 @@
         "sale_exception",
         "sale_blanket_order",
         "base_tier_validation",
+        "od19_validation",
     ],
     "data": [
         "security/sale_director_security.xml",

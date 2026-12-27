@@ -15,7 +15,7 @@
                            widget="od19_delivery_button"/>
                 </button>
             </xpath>
-            <xpath expr="//notebook" position="inside">
+            <xpath expr="//page[@name='od19_project_billing']" position="after">
                 <page string="Delivery &amp; Billing" name="od19_delivery_billing">
                     <group>
                         <group>

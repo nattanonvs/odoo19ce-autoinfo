@@ -165,7 +165,7 @@ class ProjectProject(models.Model):
                         if sale_person_id
                         else False
                     )
-                    initials = sale_person.od19_initials if sale_person else ""
+                    initials = (sale_person.od19_initials or "") if sale_person else ""
                     generated = sequence.next_by_id(
                         sequence_date=self._od19_sequence_date(vals)
                     )

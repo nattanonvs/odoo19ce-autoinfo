@@ -16,18 +16,29 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_asset_disposal
+#. odoo-python
 #: code:addons/od19_asset_disposal/models/account_asset.py:0
 msgid "Additional Document"
 msgstr "เอกสารเพิ่มเติม"
 #. module: od19_asset_disposal
+#. odoo-python
 #: code:addons/od19_asset_disposal/models/account_asset.py:0
 msgid "Disposal Date"
 msgstr "วันที่จำหน่าย"
 #. module: od19_asset_disposal
+#. odoo-python
 #: code:addons/od19_asset_disposal/models/account_asset.py:0
 msgid "Disposal Reason"
 msgstr "เหตุผลการจำหน่าย"
 #. module: od19_asset_disposal
+#. odoo-python
 #: code:addons/od19_asset_disposal/models/account_asset.py:0
 msgid "Supporting Document"
 msgstr "เอกสารสนับสนุน"
+
+#. module: od19_asset_disposal
+#. odoo-python
+#: code:addons/od19_asset_disposal/models/:0
+msgid "Cannot dispose this asset because it is in the '%(state)s' state. Only assets in the 'Running' or 'Close' state can be disposed, so move the asset to a disposable state and try again."
+msgstr "ไม่สามารถจำหน่ายสินทรัพย์นี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' จำหน่ายได้เฉพาะสินทรัพย์ที่อยู่ในสถานะ 'ใช้งาน' หรือ 'ปิด' เท่านั้น กรุณาเปลี่ยนสินทรัพย์ให้อยู่ในสถานะที่จำหน่ายได้ แล้วลองอีกครั้ง"
+

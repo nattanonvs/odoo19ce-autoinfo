@@ -1,3 +1,5 @@
+from odoo import _
+
 from odoo.tests.common import TransactionCase, tagged
 
 
@@ -187,7 +189,9 @@ class TestInternalIssueTicket(TransactionCase):
         ticket = self._create_ticket(impact="I1", urgency="U1")
         ticket.impact = "I3"
         ticket.urgency = "U3"
+        # เทียบกับข้อความเดียวกับที่โมดูลโพสต์ (ผ่าน _) เพื่อให้ทดสอบได้ทุกภาษา
+        expected = _("Priority changed to %s") % ticket._priority_label()
         self.assertTrue(
-            any("ปรับความสำคัญ" in (m.body or "") for m in ticket.message_ids),
+            any(expected in (m.body or "") for m in ticket.message_ids),
             "การ recompute priority ต้องมี audit log",
         )

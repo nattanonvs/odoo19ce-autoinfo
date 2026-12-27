@@ -7,4 +7,5 @@ from . import test_clearing_wizards
 from . import test_supplier_ref_unique
 from . import test_vendor_bill_required
 from . import test_od19_payment_wht
+from . import test_cancel_reason_actionable
 from . import test_bills_payment_number

@@ -1,6 +1,6 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 from odoo import fields
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged, TransactionCase
 
 
@@ -72,8 +72,12 @@ class TestDNCN(TransactionCase):
                 "price_unit": 50,
             })],
         })
-        with self.assertRaises(ValidationError):
+        with self.assertRaises(UserError) as error:
             dn.action_post()
+        message = str(error.exception)
+        self.assertIn("Reason", message)
+        self.assertIn("missing", message)
+        self.assertIn("Go to", message)
 
     def test_dn_with_reason_posts(self):
         invoice = self._create_invoice()
@@ -183,8 +187,11 @@ class TestDNCN(TransactionCase):
             invoice.action_create_credit_note()["res_id"]
         )
         self.assertFalse(cn.reason_id)
-        with self.assertRaises(ValidationError):
+        with self.assertRaises(UserError) as error:
             cn.action_post()
+        message = str(error.exception)
+        self.assertIn("Credit Note", message)
+        self.assertIn("Reason", message)
 
     def test_remaster_invoice_copies_lines(self):
         invoice = self._create_invoice()
@@ -250,3 +257,65 @@ class TestDNCN(TransactionCase):
         receivable = self.partner.property_account_receivable_id
         dn_line = dn.line_ids.filtered(lambda line: line.account_id == receivable)
         self.assertFalse(dn_line.reconciled)
+
+    def test_plain_invoice_posts_without_reason(self):
+        """The reason gate only applies to DN/CN documents: a plain invoice
+        must still post without a reason."""
+        invoice = self._create_invoice()
+        invoice.action_post()
+        self.assertEqual(invoice.state, "posted")
+        self.assertFalse(invoice.reason_id)
+
+    def test_create_credit_note_on_draft_is_blocked(self):
+        invoice = self._create_invoice()
+        with self.assertRaises(UserError) as error:
+            invoice.action_create_credit_note()
+        self.assertIn("posted", str(error.exception))
+
+    def test_create_debit_note_on_note_is_blocked(self):
+        invoice = self._create_invoice()
+        invoice.action_post()
+        dn = self.env["account.move"].create({
+            "move_type": "out_invoice",
+            "partner_id": self.partner.id,
+            "journal_id": self.journal.id,
+            "dncn": "dn",
+            "parent_id": invoice.id,
+            "reason_id": self.reason.id,
+            "invoice_line_ids": [(0, 0, {
+                "product_id": self.product.id,
+                "quantity": 1,
+                "price_unit": 50,
+            })],
+        })
+        dn.action_post()
+        with self.assertRaises(UserError) as error:
+            dn.action_create_debit_note()
+        self.assertIn("already a Debit Note", str(error.exception))
+
+    def test_remaster_on_draft_is_blocked(self):
+        invoice = self._create_invoice()
+        with self.assertRaises(UserError) as error:
+            invoice.action_remaster_invoice()
+        self.assertIn("posted", str(error.exception))
+
+    def test_posted_dn_reason_removal_is_blocked(self):
+        invoice = self._create_invoice()
+        invoice.action_post()
+        dn = self.env["account.move"].create({
+            "move_type": "out_invoice",
+            "partner_id": self.partner.id,
+            "journal_id": self.journal.id,
+            "dncn": "dn",
+            "parent_id": invoice.id,
+            "reason_id": self.reason.id,
+            "invoice_line_ids": [(0, 0, {
+                "product_id": self.product.id,
+                "quantity": 1,
+                "price_unit": 50,
+            })],
+        })
+        dn.action_post()
+        with self.assertRaises(ValidationError) as error:
+            dn.reason_id = False
+        self.assertIn("already posted", str(error.exception))

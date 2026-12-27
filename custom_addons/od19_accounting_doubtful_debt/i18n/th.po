@@ -16,171 +16,281 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_aging.py:0
 msgid "Minimum outstanding days cannot be negative"
 msgstr "อายุหนี้ขั้นต่ำต้องไม่ติดลบ"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_aging.py:0
 msgid "Maximum outstanding days (%s) cannot be less than the minimum (%s)"
 msgstr "อายุหนี้ขั้นสูง (%s) ต้องไม่น้อยกว่าขั้นต่ำ (%s)"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_aging.py:0
 msgid "Provision rate must be between 0 and 100 percent"
 msgstr "อัตราการตั้งเผื่อต้องอยู่ระหว่าง 0 ถึง 100 เปอร์เซ็นต์"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_provision.py:0
 msgid "Computation is only allowed for documents in draft state"
 msgstr "คำนวณได้เฉพาะเอกสารสถานะร่างเท่านั้น"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_provision.py:0
 msgid "No doubtful debt aging buckets configured for this company"
 msgstr "ยังไม่ได้ตั้งค่าช่วงอายุหนี้สำหรับบริษัทนี้"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_provision.py:0
 msgid "Posting is only allowed for documents in draft state"
 msgstr "ลงบัญชีได้เฉพาะเอกสารสถานะร่างเท่านั้น"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_provision.py:0
 msgid "No provision lines. Please compute before posting"
 msgstr "ไม่มีรายการตั้งค่าเผื่อ กรุณาคำนวณก่อนลงบัญชี"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_provision.py:0
 msgid "Provision amount is zero; cannot post"
 msgstr "ยอดตั้งค่าเผื่อเป็นศูนย์ ไม่สามารถลงบัญชีได้"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_provision.py:0
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_writeoff.py:0
 msgid "Only draft documents can be cancelled"
 msgstr "ยกเลิกได้เฉพาะเอกสารสถานะร่างเท่านั้น"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_provision.py:0
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_writeoff.py:0
 msgid "Only cancelled documents can be reset to draft"
 msgstr "ตั้งกลับเป็นร่างได้เฉพาะเอกสารที่ยกเลิกแล้วเท่านั้น"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_writeoff.py:0
 msgid "Write-off lines must belong to the receivable of %s only"
 msgstr "รายการตัดหนี้สูญต้องเป็นลูกหนี้ของ %s เท่านั้น"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_writeoff.py:0
 msgid "Only draft documents can be approved"
 msgstr "อนุมัติได้เฉพาะเอกสารสถานะร่างเท่านั้น"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_writeoff.py:0
 msgid "Only an Accounting Manager can approve this write-off"
 msgstr "เฉพาะผู้จัดการบัญชีเท่านั้นที่อนุมัติได้"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_writeoff.py:0
 msgid "The write-off must be approved before it can be posted"
 msgstr "ต้องได้รับการอนุมัติก่อนจึงจะตัดหนี้สูญได้"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_writeoff.py:0
 #: code:addons/od19_accounting_doubtful_debt/wizard/od19_writeoff_wizard.py:0
 msgid "No receivable lines to write off"
 msgstr "ไม่มีรายการลูกหนี้ที่จะตัดหนี้สูญ"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_writeoff.py:0
 msgid "Evidence must be attached before posting the write-off"
 msgstr "ต้องแนบหลักฐานประกอบการตัดหนี้สูญก่อนลงบัญชี"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_writeoff.py:0
 msgid "Write-off amount is zero; cannot post"
 msgstr "ยอดตัดหนี้สูญเป็นศูนย์ ไม่สามารถลงบัญชีได้"
 
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_writeoff.py:0
 msgid "Only documents that are not yet posted can be cancelled"
 msgstr "ยกเลิกได้เฉพาะเอกสารที่ยังไม่ลงบัญชีเท่านั้น"
 
 #. module: od19_accounting_doubtful_debt
-#: code:addons/od19_accounting_doubtful_debt/views/menus.xml:0
+#: model:ir.ui.menu,name:od19_accounting_doubtful_debt.menu_od19_doubtful_debt_aging
+#: model_terms:ir.ui.view,arch_db:od19_accounting_doubtful_debt.res_config_settings_view_form_od19_doubtful_debt
 msgid "Aging Buckets"
 msgstr "ช่วงอายุหนี้"
 #. module: od19_accounting_doubtful_debt
-#: code:addons/od19_accounting_doubtful_debt/views/menus.xml:0
+#: model:ir.model,name:od19_accounting_doubtful_debt.model_od19_doubtful_debt_writeoff
+#: model:ir.ui.menu,name:od19_accounting_doubtful_debt.menu_od19_doubtful_debt_writeoff
+#: model_terms:ir.ui.view,arch_db:od19_accounting_doubtful_debt.view_od19_doubtful_debt_writeoff_form
+#: model_terms:ir.ui.view,arch_db:od19_accounting_doubtful_debt.view_od19_doubtful_debt_writeoff_wizard_form
 msgid "Bad Debt Write-off"
 msgstr "ตัดหนี้สูญ"
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_writeoff.py:0
 msgid "Bad Debt Write-off Reason (e.g. debtor out of business, cannot locate)"
 msgstr "เหตุผลการตัดหนี้สูญ (เช่น ลูกหนี้เลิกกิจการ, ค้นหาตัวไม่พบ)"
 #. module: od19_accounting_doubtful_debt
-#: code:addons/od19_accounting_doubtful_debt/views/res_config_settings_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_accounting_doubtful_debt.res_config_settings_view_form_od19_doubtful_debt
 msgid "Credit - Trade Receivable Valuation Account"
 msgstr "เครดิต — บัญชีปรับมูลค่าลูกหนี้การค้า"
 #. module: od19_accounting_doubtful_debt
-#: code:addons/od19_accounting_doubtful_debt/views/res_config_settings_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_accounting_doubtful_debt.res_config_settings_view_form_od19_doubtful_debt
 msgid "Debit when making the allowance and writing off bad debts"
 msgstr "เดบิตเมื่อตั้งค่าเผื่อและเมื่อตัดหนี้สูญ"
 #. module: od19_accounting_doubtful_debt
-#: code:addons/od19_accounting_doubtful_debt/views/res_config_settings_views.xml:0
+#: model_terms:ir.ui.view,arch_db:od19_accounting_doubtful_debt.res_config_settings_view_form_od19_doubtful_debt
 msgid "Define the aging buckets and the doubtful debt allowance rate"
 msgstr "กำหนดช่วงอายุหนี้และอัตราการตั้งค่าเผื่อหนี้สงสัยจะสูญ"
 #. module: od19_accounting_doubtful_debt
-#: code:addons/od19_accounting_doubtful_debt/views/menus.xml:0
+#: model:ir.ui.menu,name:od19_accounting_doubtful_debt.menu_od19_doubtful_debt_root
 msgid "Doubtful Debt"
 msgstr "หนี้สงสัยจะสูญ"
 #. module: od19_accounting_doubtful_debt
-#: code:addons/od19_accounting_doubtful_debt/views/res_config_settings_views.xml:0
+#: model:ir.model.fields,field_description:od19_accounting_doubtful_debt.field_res_company__od19_doubtful_debt_allowance_account_id
+#: model:ir.model.fields,field_description:od19_accounting_doubtful_debt.field_res_config_settings__od19_doubtful_debt_allowance_account_id
+#: model_terms:ir.ui.view,arch_db:od19_accounting_doubtful_debt.res_config_settings_view_form_od19_doubtful_debt
 msgid "Doubtful Debt Allowance Account"
 msgstr "Doubtful Debt Allowance Account (ค่าเผื่อหนี้สงสัยจะสูญ)"
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/res_company.py:0
 msgid "Doubtful Debt Allowance Account (credit) - receivables valuation account"
 msgstr "บัญชีค่าเผื่อหนี้สงสัยจะสูญ (เครดิต) — บัญชีปรับมูลค่าลูกหนี้"
 #. module: od19_accounting_doubtful_debt
-#: code:addons/od19_accounting_doubtful_debt/views/res_config_settings_views.xml:0
+#: model:ir.model.fields,field_description:od19_accounting_doubtful_debt.field_res_company__od19_doubtful_debt_expense_account_id
+#: model:ir.model.fields,field_description:od19_accounting_doubtful_debt.field_res_config_settings__od19_doubtful_debt_expense_account_id
+#: model_terms:ir.ui.view,arch_db:od19_accounting_doubtful_debt.res_config_settings_view_form_od19_doubtful_debt
 msgid "Doubtful Debt Expense Account"
 msgstr "Doubtful Debt Expense Account (ค่าใช้จ่ายหนี้สงสัยจะสูญ)"
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/res_company.py:0
 msgid "Doubtful Debt Expense Account (debit)"
 msgstr "บัญชีค่าใช้จ่ายหนี้สงสัยจะสูญ (เดบิต)"
 #. module: od19_accounting_doubtful_debt
-#: code:addons/od19_accounting_doubtful_debt/views/res_config_settings_views.xml:0
+#: model:ir.model.fields,field_description:od19_accounting_doubtful_debt.field_res_company__od19_doubtful_debt_journal_id
+#: model:ir.model.fields,field_description:od19_accounting_doubtful_debt.field_res_config_settings__od19_doubtful_debt_journal_id
+#: model_terms:ir.ui.view,arch_db:od19_accounting_doubtful_debt.res_config_settings_view_form_od19_doubtful_debt
 msgid "Doubtful Debt Journal"
 msgstr "Doubtful Debt Journal (สมุดรายวัน)"
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_aging.py:0
 msgid "Doubtful debt allowance rate for this aging bucket"
 msgstr "อัตราการตั้งค่าเผื่อหนี้สงสัยจะสูญของช่วงอายุหนี้นี้"
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/res_company.py:0
 msgid "General journal used to record the allowance and write-off"
 msgstr "สมุดรายวันทั่วไปที่ใช้บันทึกค่าเผื่อและตัดหนี้สูญ"
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_aging.py:0
 msgid "Maximum aging for this bucket (days) - 0 = unlimited (last bucket)"
 msgstr "อายุหนี้ขั้นสูงของช่วงนี้ (วัน) — 0 = ไม่จำกัด (ช่วงสุดท้าย)"
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_aging.py:0
 msgid "Minimum aging for this bucket (days)"
 msgstr "อายุหนี้ขั้นต่ำของช่วงนี้ (วัน)"
 #. module: od19_accounting_doubtful_debt
-#: code:addons/od19_accounting_doubtful_debt/views/menus.xml:0
+#: model:ir.ui.menu,name:od19_accounting_doubtful_debt.menu_od19_doubtful_debt_provision
 msgid "Provision for Doubtful Debt"
 msgstr "ตั้งค่าเผื่อหนี้สงสัยจะสูญ"
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_provision.py:0
 msgid "Receivables Valuation Account (doubtful debt allowance)"
 msgstr "บัญชีปรับมูลค่าลูกหนี้ (ค่าเผื่อหนี้สงสัยจะสูญ)"
 #. module: od19_accounting_doubtful_debt
+#. odoo-python
 #: code:addons/od19_accounting_doubtful_debt/models/od19_doubtful_debt_writeoff.py:0
 msgid "Reference document/supporting evidence (e.g. Supreme Court Decision 186 (2534), Section 65 bis (9))"
 msgstr "เอกสารอ้างอิง/หลักฐานประกอบ (เช่น ฎ.186 (2534), ม.65 ทวิ (9))"
+
+#. module: od19_accounting_doubtful_debt
+#. odoo-python
+#: code:addons/od19_accounting_doubtful_debt/models/:0
+msgid "Cannot approve this write-off because you do not have the 'Accounting Manager' role. Ask an Accounting Manager to approve it, then try again."
+msgstr "ไม่สามารถอนุมัติการตัดหนี้สูญนี้ได้ เนื่องจากคุณไม่มีบทบาท 'ผู้จัดการบัญชี' กรุณาให้ผู้จัดการบัญชีอนุมัติ แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_doubtful_debt
+#. odoo-python
+#: code:addons/od19_accounting_doubtful_debt/models/:0
+msgid "Cannot compute this provision because it is in the '%(state)s' state. Only draft provisions can be computed, so reset the document to draft and try again."
+msgstr "ไม่สามารถคำนวณค่าเผื่อหนี้สงสัยจะสูญนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' คำนวณได้เฉพาะรายการที่เป็นฉบับร่างเท่านั้น กรุณารีเซ็ตเอกสารกลับเป็นฉบับร่าง แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_doubtful_debt
+#. odoo-python
+#: code:addons/od19_accounting_doubtful_debt/models/:0
+msgid "Cannot compute this provision because the company has no doubtful debt aging buckets configured. Go to Settings › Accounting › Doubtful Debt, add at least one aging bucket with a provision rate, then try again."
+msgstr "ไม่สามารถคำนวณค่าเผื่อหนี้สงสัยจะสูญนี้ได้ เนื่องจากบริษัทยังไม่ได้ตั้งค่าช่วงอายุหนี้ กรุณาไปที่ ตั้งค่า › การบัญชี › หนี้สงสัยจะสูญ เพิ่มช่วงอายุหนี้อย่างน้อยหนึ่งช่วงพร้อมอัตราค่าเผื่อ แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_doubtful_debt
+#. odoo-python
+#: code:addons/od19_accounting_doubtful_debt/models/:0
+msgid "Cannot create this write-off because no receivable lines are selected. Choose a partner to load its open receivables, select the lines to write off, then try again."
+msgstr "ไม่สามารถสร้างการตัดหนี้สูญนี้ได้ เนื่องจากยังไม่ได้เลือกรายการลูกหนี้ กรุณาเลือกลูกค้าเพื่อโหลดลูกหนี้คงค้าง เลือกรายการที่ต้องการตัดหนี้สูญ แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_doubtful_debt
+#. odoo-python
+#: code:addons/od19_accounting_doubtful_debt/models/:0
+msgid "Cannot post this provision because it is in the '%(state)s' state. Only draft provisions can be posted, so reset the document to draft and try again."
+msgstr "ไม่สามารถผ่านรายการค่าเผื่อหนี้สงสัยจะสูญนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' ผ่านรายการได้เฉพาะรายการฉบับร่างเท่านั้น กรุณารีเซ็ตเอกสารกลับเป็นฉบับร่าง แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_doubtful_debt
+#. odoo-python
+#: code:addons/od19_accounting_doubtful_debt/models/:0
+msgid "Cannot post this write-off because it is in the '%(state)s' state. Only approved write-offs can be posted, so click Approve first and try again."
+msgstr "ไม่สามารถผ่านรายการตัดหนี้สูญนี้ได้ เนื่องจากอยู่ในสถานะ '%(state)s' ผ่านรายการได้เฉพาะรายการที่อนุมัติแล้วเท่านั้น กรุณาคลิกอนุมัติก่อน แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_doubtful_debt
+#. odoo-python
+#: code:addons/od19_accounting_doubtful_debt/models/:0
+msgid "Cannot post this write-off because no supporting evidence is attached. Attach at least one document (e.g. the court decision or debtor notice) to the write-off, then try again."
+msgstr "ไม่สามารถผ่านรายการตัดหนี้สูญนี้ได้ เนื่องจากยังไม่ได้แนบหลักฐานประกอบ กรุณาแนบเอกสารอย่างน้อยหนึ่งฉบับ (เช่น คำพิพากษาศาลหรือหนังสือแจ้งลูกหนี้) เข้ากับการตัดหนี้สูญ แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_doubtful_debt
+#. odoo-python
+#: code:addons/od19_accounting_doubtful_debt/models/:0
+msgid "Cannot post this write-off because the total amount is zero. Check the selected receivable lines, then try again."
+msgstr "ไม่สามารถผ่านรายการตัดหนี้สูญนี้ได้ เนื่องจากยอดรวมเป็นศูนย์ กรุณาตรวจสอบรายการลูกหนี้ที่เลือก แล้วลองอีกครั้ง"
+
+#. module: od19_accounting_doubtful_debt
+#. odoo-python
+#: code:addons/od19_accounting_doubtful_debt/models/:0
+msgid "Cannot save this aging bucket because From Days cannot be negative. Go to Aging Buckets › From Days, then enter 0 or more and try again."
+msgstr "ไม่สามารถบันทึกช่วงอายุหนี้นี้ได้ เนื่องจากจำนวนวันเริ่มต้นต้องไม่ติดลบ กรุณาไปที่ ช่วงอายุหนี้ › จำนวนวันเริ่มต้น แล้วป้อน 0 หรือมากกว่า และลองอีกครั้ง"
+
+#. module: od19_accounting_doubtful_debt
+#. odoo-python
+#: code:addons/od19_accounting_doubtful_debt/models/:0
+msgid "Cannot save this aging bucket because Provision Rate (%) must be between 0 and 100. Go to Aging Buckets › Provision Rate (%), then enter a value between 0 and 100 and try again."
+msgstr "ไม่สามารถบันทึกช่วงอายุหนี้นี้ได้ เนื่องจากอัตราค่าเผื่อ (%) ต้องอยู่ระหว่าง 0 ถึง 100 กรุณาไปที่ ช่วงอายุหนี้ › อัตราค่าเผื่อ (%) แล้วป้อนค่าระหว่าง 0 ถึง 100 และลองอีกครั้ง"
+
+#. module: od19_accounting_doubtful_debt
+#. odoo-python
+#: code:addons/od19_accounting_doubtful_debt/models/:0
+msgid "Cannot save this aging bucket because To Days (%(to_days)s) cannot be less than From Days (%(from_days)s). Go to Aging Buckets › To Days, then enter a value greater than or equal to From Days and try again."
+msgstr "ไม่สามารถบันทึกช่วงอายุหนี้นี้ได้ เนื่องจากจำนวนวันสิ้นสุด (%(to_days)s) ต้องไม่น้อยกว่าจำนวนวันเริ่มต้น (%(from_days)s) กรุณาไปที่ ช่วงอายุหนี้ › จำนวนวันสิ้นสุด แล้วป้อนค่าให้มากกว่าหรือเท่ากับจำนวนวันเริ่มต้น และลองอีกครั้ง"
+
+#. module: od19_accounting_doubtful_debt
+#. odoo-python
+#: code:addons/od19_accounting_doubtful_debt/models/:0
+msgid "Cannot save this write-off because some Written-off Receivables belong to a partner other than '%(partner)s'. Go to Written-off Receivables › Receivable Line, then remove the lines that belong to another partner and try again."
+msgstr "ไม่สามารถบันทึกการตัดหนี้สูญนี้ได้ เนื่องจากรายการลูกหนี้ที่ตัดหนี้สูญบางรายการเป็นของคู่ค้าอื่นที่ไม่ใช่ '%(partner)s' กรุณาไปที่ ลูกหนี้ที่ตัดหนี้สูญ › รายการลูกหนี้ แล้วลบบรรทัดที่เป็นของคู่ค้าอื่น และลองอีกครั้ง"
+

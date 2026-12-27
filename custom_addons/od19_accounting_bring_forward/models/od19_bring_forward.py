@@ -7,6 +7,7 @@ class Od19BringForward(models.Model):
     _description = "Bring Forward"
     _rec_name = "doc_no"
     _order = "doc_no desc"
+    _inherit = ["od19.validation.mixin"]
 
     doc_no = fields.Char(string="Document No.", default="New", readonly=True, copy=False)
     name = fields.Char(string="Name")
@@ -129,6 +130,47 @@ class Od19BringForward(models.Model):
         if self.company_id and self.company_id.bring_forward_journal_id:
             self.journal_id = self.company_id.bring_forward_journal_id.id
 
+    # ------------------------------------------------------------------
+    # Validation (P5)
+    # ------------------------------------------------------------------
+    def _od19_state_label(self):
+        """Human label of the current state, for actionable error messages."""
+        self.ensure_one()
+        return dict(self._fields["state"].selection).get(self.state, self.state)
+
+    def _od19_mode_label(self):
+        """Human label of the current mode, for actionable error messages."""
+        self.ensure_one()
+        return dict(self._fields["mode"].selection).get(self.mode, self.mode)
+
+    def _od19_gate_specs(self):
+        """Required data enforced before a bring forward can be posted."""
+        header = _("the header")
+        chart = _("the 'Chart of Accounts' tab")
+        fields_required = ["journal_id", "line_ids"]
+        section_map = {
+            "journal_id": header,
+            "line_ids": chart,
+        }
+        fix_map = {
+            "journal_id": _("select the journal used for the bring forward entry"),
+            "line_ids": _(
+                "click Compute (or Gather Documents) to build the chart of "
+                "accounts lines"
+            ),
+        }
+        return {"post": (fields_required, section_map, fix_map)}
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def _add_amounts(self, move_lines):
         """Accumulate debit/credit of ``move_lines`` into the matching chart lines."""
         self.ensure_one()
@@ -155,11 +197,27 @@ class Od19BringForward(models.Model):
     def _check_period(self):
         self.ensure_one()
         if not self.date_from or not self.date_to:
-            raise UserError(
-                _("Please set the period (Period From / Period To) for the automatic mode.")
+            header = _("the header")
+            self._od19_require(
+                ["date_from", "date_to"],
+                _("gather documents for this bring forward"),
+                section_map={"date_from": header, "date_to": header},
+                fix_map={
+                    "date_from": _("set the Period From date"),
+                    "date_to": _("set the Period To date"),
+                },
             )
         if self.date_from > self.date_to:
-            raise UserError(_("Period From must be earlier than Period To."))
+            raise UserError(
+                _(
+                    "Cannot gather documents for this bring forward because "
+                    "Period From (%(date_from)s) is later than Period To "
+                    "(%(date_to)s). Go to the header, set Period From to a date "
+                    "on or before Period To, then try again.",
+                    date_from=self.date_from,
+                    date_to=self.date_to,
+                )
+            )
 
     def _clear_links(self):
         self.ensure_one()
@@ -178,7 +236,25 @@ class Od19BringForward(models.Model):
         """Link the posted documents of the period (automatic mode only)."""
         for rec in self:
             if rec.mode != "auto":
-                raise UserError(_("Gathering is only available in Automatic mode."))
+                raise UserError(
+                    _(
+                        "Cannot gather documents because this bring forward is "
+                        "in the '%(mode)s' mode. Gathering is only available in "
+                        "Automatic mode, so open the header, switch Mode to "
+                        "'Automatic', then try again.",
+                        mode=rec._od19_mode_label(),
+                    )
+                )
+            if rec.state not in ("draft", "computed"):
+                raise UserError(
+                    _(
+                        "Cannot gather documents because this bring forward is "
+                        "in the '%(state)s' state. Only a draft or computed "
+                        "document can gather documents, so create a new bring "
+                        "forward document instead.",
+                        state=rec._od19_state_label(),
+                    )
+                )
             rec._check_period()
             rec._clear_links()
             rec._gather_documents()
@@ -271,30 +347,95 @@ class Od19BringForward(models.Model):
     def _validate_compute(self):
         self.ensure_one()
         if self.customer_invoice_ids.filtered(lambda m: m.state not in ("posted", "cancel")):
-            raise ValidationError(_("Please validate customer invoices first."))
+            raise ValidationError(
+                _(
+                    "Cannot compute this bring forward because some linked "
+                    "customer invoices are not posted. Open the 'Customer "
+                    "Invoices' smart button, post those invoices, then try again."
+                )
+            )
         if self.vendor_bill_ids.filtered(lambda m: m.state not in ("posted", "cancel")):
-            raise ValidationError(_("Please validate vendor bills first."))
+            raise ValidationError(
+                _(
+                    "Cannot compute this bring forward because some linked "
+                    "vendor bills are not posted. Open the 'Vendor Bills' smart "
+                    "button, post those bills, then try again."
+                )
+            )
         if self.customer_credit_note_ids.filtered(lambda m: m.state not in ("posted", "cancel")):
-            raise ValidationError(_("Please validate customer credit notes first."))
+            raise ValidationError(
+                _(
+                    "Cannot compute this bring forward because some linked "
+                    "customer credit notes are not posted. Open the 'Customer "
+                    "Credit Note' smart button, post them, then try again."
+                )
+            )
         if self.customer_debit_note_ids.filtered(lambda m: m.state not in ("posted", "cancel")):
-            raise ValidationError(_("Please validate customer debit notes first."))
+            raise ValidationError(
+                _(
+                    "Cannot compute this bring forward because some linked "
+                    "customer debit notes are not posted. Open the 'Customer "
+                    "Debit Note' smart button, post them, then try again."
+                )
+            )
         if self.vendor_credit_note_ids.filtered(lambda m: m.state not in ("posted", "cancel")):
-            raise ValidationError(_("Please validate vendor credit notes first."))
+            raise ValidationError(
+                _(
+                    "Cannot compute this bring forward because some linked "
+                    "vendor credit notes are not posted. Open the 'Vendor Credit "
+                    "Note' smart button, post them, then try again."
+                )
+            )
         if self.payment_receipt_ids.filtered(lambda p: p.state == "draft"):
-            raise ValidationError(_("Please post the receipt payments first."))
+            raise ValidationError(
+                _(
+                    "Cannot compute this bring forward because some receipt "
+                    "payments are still in draft. Open the 'Payment Receipt' "
+                    "smart button, post those payments, then try again."
+                )
+            )
         if self.payment_send_ids.filtered(lambda p: p.state == "draft"):
-            raise ValidationError(_("Please post the outgoing payments first."))
+            raise ValidationError(
+                _(
+                    "Cannot compute this bring forward because some outgoing "
+                    "payments are still in draft. Open the 'Payment Send Money' "
+                    "smart button, post those payments, then try again."
+                )
+            )
         moves = self.env["stock.move"].search([("od19_bf_id", "=", self.id)])
         if moves.filtered(lambda m: m.state not in ("done", "cancel")):
-            raise ValidationError(_("Please validate the inventory adjustment first."))
+            raise ValidationError(
+                _(
+                    "Cannot compute this bring forward because some inventory "
+                    "adjustments are not validated. Open the 'Inventory "
+                    "Adjustment' smart button, validate them, then try again."
+                )
+            )
         for asset in self.account_asset_asset_ids:
             if asset.depreciation_line_ids.filtered(
                 lambda l: l.move_id and l.move_id.state != "posted"
             ):
-                raise ValidationError(_("Please post the fixed asset depreciation first."))
+                raise ValidationError(
+                    _(
+                        "Cannot compute this bring forward because some fixed "
+                        "asset depreciation entries are not posted. Open the "
+                        "'Fixed Assets' smart button, post the depreciation, then "
+                        "try again."
+                    )
+                )
 
     def action_compute(self):
         for rec in self:
+            if rec.state not in ("draft", "computed"):
+                raise UserError(
+                    _(
+                        "Cannot compute this bring forward because it is in the "
+                        "'%(state)s' state. Only a draft or computed document "
+                        "can be computed, so create a new bring forward document "
+                        "instead.",
+                        state=rec._od19_state_label(),
+                    )
+                )
             if rec.mode == "auto":
                 rec.action_gather()
             rec._validate_compute()
@@ -319,16 +460,37 @@ class Od19BringForward(models.Model):
         precision = self.env["decimal.precision"].precision_get("Bring Forward")
         if self.line_ids.filtered(lambda l: l.difference_debit < 0 or l.difference_credit < 0):
             raise ValidationError(
-                _("Please check the target total debit or credit: the target cannot be lower than the computed amount.")
+                _(
+                    "Cannot post this bring forward because the target total is "
+                    "lower than the computed amount on one or more lines. Open "
+                    "the 'Chart of Accounts' tab, raise the Target Total Debit / "
+                    "Target Total Credit so they are at least equal to the "
+                    "computed amounts, then try again."
+                )
             )
         total_debit = round(sum(self.line_ids.mapped("difference_debit")), precision)
         total_credit = round(sum(self.line_ids.mapped("difference_credit")), precision)
         if total_debit != total_credit:
-            raise ValidationError(_("Total difference debit and credit are not balanced."))
+            raise ValidationError(
+                _(
+                    "Cannot post this bring forward because the total difference "
+                    "debit and credit are not balanced. Open the 'Chart of "
+                    "Accounts' tab and adjust the target totals so the total "
+                    "difference debit equals the total difference credit, then "
+                    "try again."
+                )
+            )
         if not self.line_ids.filtered(lambda l: l.difference_debit > 0) or not self.line_ids.filtered(
             lambda l: l.difference_credit > 0
         ):
-            raise ValidationError(_("There is no data to create the journal entry."))
+            raise ValidationError(
+                _(
+                    "Cannot post this bring forward because there is no data to "
+                    "create the journal entry. Open the 'Chart of Accounts' tab "
+                    "and set a target total above the computed amount on at "
+                    "least one debit line and one credit line, then try again."
+                )
+            )
 
     def _prepare_move_line(self, line, debit, credit):
         return {
@@ -340,6 +502,17 @@ class Od19BringForward(models.Model):
 
     def action_post(self):
         for rec in self:
+            if rec.state not in ("draft", "computed"):
+                raise UserError(
+                    _(
+                        "Cannot post this bring forward because it is in the "
+                        "'%(state)s' state. A bring forward can only be posted "
+                        "once, so create a new bring forward document to post "
+                        "another entry.",
+                        state=rec._od19_state_label(),
+                    )
+                )
+            rec._od19_gate("post", _("post this bring forward"))
             rec.action_compute()
             rec._validate_post()
             debit_lines = [

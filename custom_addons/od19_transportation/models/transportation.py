@@ -6,7 +6,8 @@ from odoo.exceptions import UserError, ValidationError
 class Od19TransportOrder(models.Model):
     _name = 'od19.transport.order'
     _description = 'Transport Order'
-    _inherit = ['mail.thread', 'mail.activity.mixin', 'tier.validation']
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'tier.validation',
+                'od19.validation.mixin']
     _order = 'date desc, id desc'
 
     # OCA tier validation: confirm requires approval when cost exceeds the
@@ -63,6 +64,43 @@ class Od19TransportOrder(models.Model):
                 vals['name'] = self.env['ir.sequence'].next_by_code('od19.transport.order') or '/'
         return super().create(vals_list)
 
+    # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Document checks enforced before a transport order can be confirmed.
+
+        Confirming a trip needs the vehicle, the driver, both locations and
+        the transport date. Messages answer What / Where / What-to-do.
+        """
+        section = _('Transport Order')
+        fields_required = [
+            'vehicle_id',
+            'driver_id',
+            'origin_location',
+            'destination_location',
+            'date',
+        ]
+        section_map = {field_name: section for field_name in fields_required}
+        fix_map = {
+            'vehicle_id': _('select the vehicle that will make the trip'),
+            'driver_id': _('select the driver'),
+            'origin_location': _('enter the origin location'),
+            'destination_location': _('enter the destination location'),
+            'date': _('set the transport date'),
+        }
+        return {'confirm': (fields_required, section_map, fix_map)}
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
     def action_confirm(self):
         """Confirm transport orders, routing through tier validation.
 
@@ -73,10 +111,7 @@ class Od19TransportOrder(models.Model):
         """
         awaiting = self.browse()
         for order in self:
-            if not order.vehicle_id:
-                raise UserError(_('Please specify a vehicle.'))
-            if not order.driver_id:
-                raise UserError(_('Please specify a driver.'))
+            order._od19_gate('confirm', _('confirm this transport order'))
             # ``need_validation`` is a non-stored computed field, so it can
             # still hold the value cached before the validation request was
             # created. Drop that stale value so the check below is accurate.
@@ -84,8 +119,11 @@ class Od19TransportOrder(models.Model):
             if order.review_ids:
                 if order.validation_status != 'validated':
                     raise UserError(
-                        _('This transport order is waiting for tier validation '
-                          'before it can be confirmed.')
+                        _('Cannot confirm this transport order because it is '
+                          'still waiting for tier validation (status '
+                          '\'%(status)s\'). Ask the approver to validate it, '
+                          'then press Confirm again.')
+                        % {'status': order.validation_status}
                     )
             elif order.need_validation:
                 awaiting |= order
@@ -99,21 +137,32 @@ class Od19TransportOrder(models.Model):
     def action_start_transit(self):
         for order in self:
             if order.state != 'confirmed':
-                raise UserError(_('Only confirmed orders can start transit.'))
+                raise UserError(_(
+                    "Cannot start transit for this transport order because it "
+                    "is in '%(state)s' status. Only confirmed orders can start "
+                    "transit."
+                ) % {'state': order.state})
             order.state = 'in_transit'
             order.departure_time = fields.Datetime.now()
 
     def action_deliver(self):
         for order in self:
             if order.state != 'in_transit':
-                raise UserError(_('Only in-transit orders can be delivered.'))
+                raise UserError(_(
+                    "Cannot deliver this transport order because it is in "
+                    "'%(state)s' status. Only in-transit orders can be "
+                    "delivered."
+                ) % {'state': order.state})
             order.state = 'delivered'
             order.arrival_time = fields.Datetime.now()
 
     def action_cancel(self):
         for order in self:
             if order.state in ('delivered',):
-                raise UserError(_('Delivered orders cannot be cancelled.'))
+                raise UserError(_(
+                    "Cannot cancel this transport order because it is in "
+                    "'%(state)s' status. Delivered orders cannot be cancelled."
+                ) % {'state': order.state})
             order.state = 'cancelled'
 
 

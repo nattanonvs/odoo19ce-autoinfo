@@ -1,6 +1,6 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 import re
 
 
@@ -84,7 +84,13 @@ class AccountChequeBook(models.Model):
         self.cheque_ids.unlink()
         caught = re.findall(r"\d+", self.first_cheque_no)
         if not caught:
-            raise ValidationError(_("The cheque number must contain at least one digit."))
+            raise ValidationError(_(
+                "Cannot generate cheque leaves because First Cheque No "
+                "'%(value)s' has no digit. Go to the cheque book \u203a First "
+                "Cheque No, then enter a number that contains at least one "
+                "digit and try again.",
+                value=self.first_cheque_no,
+            ))
         initial_number = caught[-1]
         padding = len(initial_number)
         splitted = re.split(initial_number, self.first_cheque_no)
@@ -114,7 +120,11 @@ class AccountChequeBook(models.Model):
     def action_confirm(self):
         self.ensure_one()
         if not self.cheque_ids:
-            raise ValidationError(_("Please generate cheque leaves first."))
+            raise UserError(_(
+                "Cannot confirm this cheque book because it has no cheque "
+                "leaves. Go to the cheque book, click \"List Cheques\" to "
+                "generate the leaves, then click \"Confirm\" and try again."
+            ))
         seq = self.env["ir.sequence"]
         name = seq.next_by_code("cheque.book") or "/"
         self.write({"name": name, "state": "confirm"})

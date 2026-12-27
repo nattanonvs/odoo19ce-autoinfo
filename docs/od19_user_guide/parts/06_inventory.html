@@ -33,6 +33,7 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
       <li><a href="#inv-8">คืนสินค้า / RMA</a></li>
       <li><a href="#inv-9">ใบปะหน้าสินค้ารอส่ง (Delivery Label)</a></li>
       <li><a href="#inv-10">แบบพิมพ์และรายงาน Jasper (J-Report OD15)</a></li>
+      <li><a href="#inv-11">สแกนบาร์โค้ดด้วยกล้อง (Barcode Camera)</a></li>
     </ol>
   </nav>
 
@@ -722,6 +723,36 @@ sub=รับ-จ่าย-โอน · มูลค่า FIFO · ปรับ�
   </div>
   <div class="callout tip">
     เลือกปีพุทธศักราช (BE) และภาษาไทยสำหรับเอกสารภายใน; ป้ายบาร์โค้ด/QR จะพิมพ์เป็นภาษาอังกฤษเสมอ
+  </div>
+
+  <h3 class="mod" id="inv-11"><span class="mtag">od19_barcode_camera</span> สแกนบาร์โค้ดด้วยกล้อง (Barcode Camera)</h3>
+  <p>
+    เพิ่มความสามารถ <strong>สแกนบาร์โค้ดด้วยกล้อง</strong> ผ่านหน้าจอเต็มจอ (ใช้กล้องของอุปกรณ์)
+    พร้อมเก็บ <strong>ประวัติการสแกน</strong> ไว้ตรวจสอบย้อนหลัง — เหมาะกับงานรับเข้า/จ่ายออก/โอนย้ายที่ต้องยิงบาร์โค้ดหน้างาน
+  </p>
+  <h4>เมนู</h4>
+  <ul>
+    <li><span class="path">สินค้าคงคลัง (Inventory) › สแกนบาร์โค้ด (Scan Barcode)</span> — เปิดหน้าจอสแกนเต็มจอ</li>
+    <li><span class="path">สินค้าคงคลัง (Inventory) › ประวัติการสแกน (Scan History)</span> — ดูรายการที่สแกนไว้</li>
+  </ul>
+  <h4>ประวัติการสแกน (od19.barcode.scan.log)</h4>
+  <table>
+    <thead><tr><th>ฟิลด์</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">บาร์โค้ด (Barcode)</span></td><td>ค่าที่อ่านได้จากกล้อง</td></tr>
+      <tr><td><span class="pill">ประเภทการสแกน (Scan Type)</span></td><td>สินค้า / ล็อต / ตำแหน่ง / หีบห่อ / ไม่รู้จัก</td></tr>
+      <tr><td><span class="pill">จับคู่ได้ (Matched)</span></td><td>ผลการจับคู่กับข้อมูลในระบบ</td></tr>
+      <tr><td><span class="pill">สินค้า / ล็อต / ตำแหน่ง / ใบรับ-จ่าย</span></td><td>ข้อมูลที่จับคู่ได้ (ถ้ามี)</td></tr>
+      <tr><td><span class="pill">จำนวน (Quantity)</span></td><td>จำนวนที่นับ/สแกน</td></tr>
+      <tr><td><span class="pill">ผู้ใช้ (User)</span></td><td>ผู้ที่ทำการสแกน</td></tr>
+    </tbody>
+  </table>
+  <div class="callout note">
+    ต้องอนุญาตให้เบราว์เซอร์/อุปกรณ์เข้าถึง <strong>กล้อง</strong> ก่อนใช้งาน และควรใช้ผ่าน HTTPS (หรือ localhost)
+  </div>
+  <div class="callout tip">
+    หากต้องการสแกนเป็นชุด (รับของหลายชิ้น) ให้เปิดหน้าจอสแกนค้างไว้ แล้วยิงต่อเนื่อง — ระบบจะบันทึกประวัติทุกครั้ง
+    ไว้ให้ตรวจนับย้อนหลัง
   </div>
 
 </section>

@@ -2,6 +2,7 @@
 from datetime import timedelta
 
 from odoo import fields
+from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -24,6 +25,18 @@ class TestServiceCard(TransactionCase):
         cls.partner = cls.env['res.partner'].create({
             'name': 'Test Customer',
         })
+        cls.technician = cls.env['res.partner'].create({
+            'name': 'Test Technician',
+        })
+
+    def _make_card(self, **overrides):
+        vals = {
+            'partner_id': self.partner.id,
+            'product_id': self.product.id,
+            'service_type': 'preventive',
+        }
+        vals.update(overrides)
+        return self.env['od19.service.card'].create(vals)
 
     def test_next_service_date_computation(self):
         """Next service date should be service_date + interval."""
@@ -52,11 +65,10 @@ class TestServiceCard(TransactionCase):
 
     def test_service_card_workflow(self):
         """Service card should follow draft -> confirmed -> done."""
-        card = self.env['od19.service.card'].create({
-            'partner_id': self.partner.id,
-            'product_id': self.product.id,
-            'service_type': 'preventive',
-        })
+        card = self._make_card(
+            technician_id=self.technician.id,
+            description='Checked and cleaned the unit',
+        )
         self.assertEqual(card.state, 'draft')
 
         card.action_confirm()
@@ -127,12 +139,11 @@ class TestServiceCard(TransactionCase):
         self.assertTrue(card.is_sla_breached)
 
     def test_sla_not_breached_when_done(self):
-        card = self.env['od19.service.card'].create({
-            'partner_id': self.partner.id,
-            'product_id': self.product.id,
-            'service_type': 'preventive',
-            'sla_hours': 1,
-        })
+        card = self._make_card(
+            sla_hours=1,
+            technician_id=self.technician.id,
+            description='Serviced within SLA',
+        )
         card.sla_deadline = fields.Datetime.now() - timedelta(hours=2)
         card.action_confirm()
         card.action_done()
@@ -189,4 +200,78 @@ class TestServiceCard(TransactionCase):
             'sale_order_id': order.id,
         })
         self.assertEqual(card.sale_order_id, order)
+
+    # ------------------------------------------------------------------
+    # Validation gate tests (server-side, see od19.validation.mixin)
+    # ------------------------------------------------------------------
+    def test_confirm_gate_is_server_side(self):
+        """Confirming without a technician is blocked on the server."""
+        card = self._make_card()
+        with self.assertRaises(UserError) as ctx:
+            card.action_confirm()
+        message = str(ctx.exception)
+        self.assertIn('Technician', message)
+        self.assertIn('Go to', message)
+        self.assertEqual(card.state, 'draft')
+
+    def test_confirm_gate_message_is_actionable(self):
+        """The gate message answers What / Where / What-to-do."""
+        card = self._make_card()
+        with self.assertRaises(UserError) as ctx:
+            card.action_confirm()
+        message = str(ctx.exception)
+        self.assertIn('Cannot confirm this service card', message)
+        self.assertIn('Service Card', message)
+        self.assertIn('assign the technician who will perform the service', message)
+
+    def test_confirm_passes_with_technician(self):
+        card = self._make_card(technician_id=self.technician.id)
+        card.action_confirm()
+        self.assertEqual(card.state, 'confirmed')
+
+    def test_done_gate_requires_description(self):
+        """Completing a service card without a description is blocked."""
+        card = self._make_card(technician_id=self.technician.id)
+        card.action_confirm()
+        with self.assertRaises(UserError) as ctx:
+            card.action_done()
+        message = str(ctx.exception)
+        self.assertIn('Service Description', message)
+        self.assertIn('record what was done during the service', message)
+        self.assertEqual(card.state, 'confirmed')
+
+    def test_confirm_requires_draft_state(self):
+        card = self._make_card(technician_id=self.technician.id)
+        card.action_confirm()
+        with self.assertRaises(UserError) as ctx:
+            card.action_confirm()
+        self.assertIn("'confirmed'", str(ctx.exception))
+
+    def test_done_requires_confirmed_state(self):
+        card = self._make_card(technician_id=self.technician.id)
+        with self.assertRaises(UserError) as ctx:
+            card.action_done()
+        self.assertIn("'draft'", str(ctx.exception))
+
+    def test_cancel_done_is_blocked(self):
+        card = self._make_card(
+            technician_id=self.technician.id,
+            description='Completed service',
+        )
+        card.action_confirm()
+        card.action_done()
+        with self.assertRaises(UserError) as ctx:
+            card.action_cancel()
+        self.assertIn("'done'", str(ctx.exception))
+
+    def test_reset_done_is_blocked(self):
+        card = self._make_card(
+            technician_id=self.technician.id,
+            description='Completed service',
+        )
+        card.action_confirm()
+        card.action_done()
+        with self.assertRaises(UserError) as ctx:
+            card.action_reset_to_draft()
+        self.assertIn("'done'", str(ctx.exception))
 

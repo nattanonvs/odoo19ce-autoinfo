@@ -1,7 +1,8 @@
 # Copyright 2026 TRAE
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
+from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 
@@ -154,3 +155,96 @@ class TestIsoDocumentSequence(TransactionCase):
         self.assertEqual(doc.status, "approved")
         self.assertTrue(doc.effective_date)
         self.assertTrue(doc.revision_history_ids)
+
+
+@tagged("post_install", "-at_install")
+class TestIsoDocumentActionableFeedback(TransactionCase):
+    """Each guard must answer What / Where / What-to-do (§8.2)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.Doc = cls.env["od19.iso.document"]
+        cls.cat_fm = cls.env.ref("od19_iso_document_control.iso_doc_cat_fm")
+        cls.dept = cls.env["hr.department"].create(
+            {"name": "Purchasing FB", "code": "PU"}
+        )
+        cls.other_user = cls.env["res.users"].create(
+            {"name": "Other Reviewer", "login": "iso_doc_other_rev"}
+        )
+
+    def _create_doc(self, **overrides):
+        vals = {
+            "document_title": "Feedback Document",
+            "category_id": self.cat_fm.id,
+            "department_id": self.dept.id,
+        }
+        vals.update(overrides)
+        return self.Doc.create(vals)
+
+    def _assert_actionable(self, message, *needles):
+        for needle in needles:
+            self.assertIn(needle, message)
+        self.assertIn("try again", message)
+
+    def test_code_unique_message_is_actionable(self):
+        doc = self._create_doc()
+        with self.assertRaises(ValidationError) as ctx:
+            self._create_doc(code=doc.code)
+        self._assert_actionable(
+            str(ctx.exception), "Cannot save this document", "Document Code"
+        )
+
+    def test_revision_format_message_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self._create_doc(revision="AA")
+        self._assert_actionable(str(ctx.exception), "Revision")
+
+    def test_submit_wrong_state_message_is_actionable(self):
+        doc = self._create_doc(reviewer_id=self.env.user.id)
+        doc.status = "review"
+        with self.assertRaises(UserError) as ctx:
+            doc.action_submit_for_review()
+        self._assert_actionable(
+            str(ctx.exception), "Cannot submit this document for review", "Status"
+        )
+
+    def test_review_approve_wrong_state_message_is_actionable(self):
+        doc = self._create_doc(reviewer_id=self.env.user.id)
+        with self.assertRaises(UserError) as ctx:
+            doc.action_review_approve()
+        self._assert_actionable(
+            str(ctx.exception), "Waiting for Review", "Status"
+        )
+
+    def test_approval_role_not_set_message_is_actionable(self):
+        doc = self._create_doc()
+        with self.assertRaises(UserError) as ctx:
+            doc._check_approval_role("reviewer_id")
+        self._assert_actionable(str(ctx.exception), "Reviewer", "Approval")
+
+    def test_approval_role_wrong_user_message_is_actionable(self):
+        doc = self._create_doc(reviewer_id=self.env.user.id)
+        doc.action_submit_for_review()
+        with self.assertRaises(UserError) as ctx:
+            doc.with_user(self.other_user).action_review_approve()
+        self._assert_actionable(
+            str(ctx.exception), "Cannot process this document", "Reviewer"
+        )
+
+    def test_mark_obsolete_wrong_state_message_is_actionable(self):
+        doc = self._create_doc()
+        with self.assertRaises(UserError) as ctx:
+            doc.action_mark_obsolete()
+        self._assert_actionable(
+            str(ctx.exception), "Cannot mark this document obsolete", "Status"
+        )
+
+    def test_reset_to_draft_approved_message_is_actionable(self):
+        doc = self._create_doc()
+        doc.status = "approved"
+        with self.assertRaises(UserError) as ctx:
+            doc.action_reset_to_draft()
+        self._assert_actionable(
+            str(ctx.exception), "Cannot reset this document to draft", "Status"
+        )

@@ -1,7 +1,7 @@
 {
     "name": "OD19 Accounting - Bring Forward (ยกยอดปิดงวด)",
     "author": "OD19",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.1.0",
     "category": "Accounting/Accounting",
     "summary": "ยกยอดคงเหลือเอกสารปิดงวด (AR/AP, CN/DN, Payment, สินทรัพย์ถาวร, "
     "ปรับปรุงสต็อก) ไปงวดใหม่ พร้อมโหมดอัตโนมัติรวมเอกสารและคำนวณ",
@@ -33,6 +33,7 @@ OD19 Accounting - Bring Forward (ยกยอดปิดงวด)
         "account_asset_management",
         "od19_accounting_document_sequence",
         "od19_accounting_dncn",
+        "od19_validation",
     ],
     "data": [
         "security/ir.model.access.csv",

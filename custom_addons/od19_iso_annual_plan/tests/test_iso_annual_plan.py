@@ -262,3 +262,35 @@ class TestIsoAnnualPlanGate(TransactionCase):
         with self.assertRaises(UserError):
             plan.sudo().action_approve()
         self.assertEqual(plan.state, "draft")
+
+
+class TestIsoAnnualPlanActionableFeedback(TransactionCase):
+    """P5: validation messages must be actionable (What / Where / fix)."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.Plan = cls.env["od19.iso.annual.plan"]
+
+    def _assert_actionable(self, message, *needles):
+        for needle in needles:
+            self.assertIn(needle, message)
+        self.assertIn("try again", message)
+
+    def test_year_out_of_range_message_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self.Plan.create({"name": "Bad", "year": 1999})
+        self._assert_actionable(str(ctx.exception), "Annual Plan", "Year")
+
+    def test_invalid_reminder_days_message_is_actionable(self):
+        with self.assertRaises(ValidationError) as ctx:
+            self.Plan.create(
+                {
+                    "name": "Bad Reminder",
+                    "year": fields.Date.today().year,
+                    "reminder_days": "abc",
+                }
+            )
+        self._assert_actionable(
+            str(ctx.exception), "Annual Plan", "Advance Notice"
+        )

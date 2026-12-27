@@ -16,6 +16,107 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: od19_sales_contract_core
+#. odoo-python
 #: code:addons/od19_sales_contract_core/models/contract_billing_line.py:0
 msgid "Installment number used to enforce order."
 msgstr "Installment number (งวดที่) used to enforce order."
+
+#. module: od19_sales_contract_core
+#. odoo-python
+#: code:addons/od19_sales_contract_core/models/sales_contract.py:0
+msgid ""
+"Cannot approve this contract because it is in '%(state)s' status. Only a "
+"contract in 'Draft' can be approved."
+msgstr ""
+"ไม่สามารถอนุมัติสัญญานี้ได้ เนื่องจากสัญญาอยู่ในสถานะ '%(state)s' "
+"จะอนุมัติได้เฉพาะสัญญาที่เป็นฉบับร่าง (Draft) เท่านั้น"
+
+#. module: od19_sales_contract_core
+#. odoo-python
+#: code:addons/od19_sales_contract_core/models/sales_contract.py:0
+msgid ""
+"Cannot activate this contract because it is in '%(state)s' status. Only an "
+"approved contract can be activated."
+msgstr ""
+"ไม่สามารถเปิดใช้งานสัญญานี้ได้ เนื่องจากสัญญาอยู่ในสถานะ '%(state)s' "
+"จะเปิดใช้งานได้เฉพาะสัญญาที่อนุมัติแล้วเท่านั้น"
+
+#. module: od19_sales_contract_core
+#. odoo-python
+#: code:addons/od19_sales_contract_core/models/sales_contract.py:0
+msgid ""
+"Cannot close this contract because it is in '%(state)s' status. Only a "
+"contract that is 'Approved' or 'Active' can be closed."
+msgstr ""
+"ไม่สามารถปิดสัญญานี้ได้ เนื่องจากสัญญาอยู่ในสถานะ '%(state)s' "
+"จะปิดได้เฉพาะสัญญาที่อนุมัติแล้วหรือกำลังใช้งานเท่านั้น"
+
+#. module: od19_sales_contract_core
+#. odoo-python
+#: code:addons/od19_sales_contract_core/models/sales_contract.py:0
+msgid ""
+"Cannot reset this contract to draft because it is in '%(state)s' status. Only "
+"a 'Closed' contract can be reset to draft."
+msgstr ""
+"ไม่สามารถย้อนสัญญานี้กลับเป็นฉบับร่างได้ เนื่องจากสัญญาอยู่ในสถานะ '%(state)s' "
+"จะย้อนกลับได้เฉพาะสัญญาที่ปิดแล้วเท่านั้น"
+
+#. module: od19_sales_contract_core
+#. odoo-python
+#: code:addons/od19_sales_contract_core/models/sales_contract.py:0
+msgid "Contract"
+msgstr "สัญญา"
+
+#. module: od19_sales_contract_core
+#. odoo-python
+#: code:addons/od19_sales_contract_core/models/sales_contract.py:0
+msgid "enter the contract limit amount"
+msgstr "กรอกวงเงินของสัญญา"
+
+#. module: od19_sales_contract_core
+#. odoo-python
+#: code:addons/od19_sales_contract_core/models/sales_contract.py:0
+msgid "set the start date"
+msgstr "กำหนดวันเริ่มต้น"
+
+#. module: od19_sales_contract_core
+#. odoo-python
+#: code:addons/od19_sales_contract_core/models/sales_contract.py:0
+msgid "set the end date"
+msgstr "กำหนดวันสิ้นสุด"
+
+#. module: od19_sales_contract_core
+#. odoo-python
+#: code:addons/od19_sales_contract_core/models/sales_contract.py:0
+msgid "Revenue (TFRS 15)"
+msgstr "รายได้ (TFRS 15)"
+
+#. module: od19_sales_contract_core
+#. odoo-python
+#: code:addons/od19_sales_contract_core/models/sales_contract.py:0
+msgid "select the revenue journal"
+msgstr "เลือกสมุดรายวันรายได้ (Revenue Journal)"
+
+#. module: od19_sales_contract_core
+#. odoo-python
+#: code:addons/od19_sales_contract_core/models/sales_contract.py:0
+msgid "select the deferred revenue account"
+msgstr "เลือกบัญชีรายได้รับล่วงหน้า (Deferred Revenue Account)"
+
+#. module: od19_sales_contract_core
+#. odoo-python
+#: code:addons/od19_sales_contract_core/models/sales_contract.py:0
+msgid "select the revenue account"
+msgstr "เลือกบัญชีรายได้ (Revenue Account)"
+
+#. module: od19_sales_contract_core
+#. odoo-python
+#: code:addons/od19_sales_contract_core/models/sales_contract.py:0
+msgid "activate this contract"
+msgstr "เปิดใช้งานสัญญานี้"
+
+#. module: od19_sales_contract_core
+#. odoo-python
+#: code:addons/od19_sales_contract_core/models/sales_contract.py:0
+msgid "recognize revenue for this contract"
+msgstr "รับรู้รายได้สำหรับสัญญานี้"

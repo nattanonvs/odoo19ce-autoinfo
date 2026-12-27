@@ -20,3 +20,16 @@ msgstr ""
 #: model:res.groups,name:od19_sales_oca_bridge_workflow.group_sale_director
 msgid "Sales Director"
 msgstr "ผู้อำนวยการฝ่ายขาย"
+
+#. module: od19_sales_oca_bridge_workflow
+#. odoo-python
+#: code:addons/od19_sales_oca_bridge_workflow/models/:0
+msgid "Cannot confirm this sale order because it is waiting for tier validation and the required approvals are not complete yet (Approval Status: %(status)s). Go to the sale order's Reviews panel, have an authorized reviewer approve it, then try again."
+msgstr "ไม่สามารถยืนยันใบสั่งขายนี้ได้ เนื่องจากอยู่ระหว่างรอการตรวจสอบตามลำดับและยังอนุมัติไม่ครบ (สถานะการอนุมัติ: %(status)s) กรุณาไปที่แผง 'การตรวจสอบ' ของใบสั่งขาย ให้ผู้ตรวจสอบที่มีสิทธิ์อนุมัติ แล้วลองอีกครั้ง"
+
+#. module: od19_sales_oca_bridge_workflow
+#. odoo-python
+#: code:addons/od19_sales_oca_bridge_workflow/models/:0
+msgid "Cannot set the Sale Order Manager Approval Threshold (%(manager)s) above the Sales Director Approval Threshold (%(director)s) because the Sales Manager approval band would never apply. Go to Settings › Companies › %(company)s › Sale Order Approvals, then set the manager threshold at or below the director threshold and try again."
+msgstr "ไม่สามารถกำหนดเกณฑ์อนุมัติของหัวหน้าฝ่ายขาย (%(manager)s) ให้สูงกว่าเกณฑ์อนุมัติของผู้อำนวยการฝ่ายขาย (%(director)s) ได้ เนื่องจากช่วงการอนุมัติของหัวหน้าฝ่ายขายจะไม่ถูกใช้เลย กรุณาไปที่ ตั้งค่า › บริษัท › %(company)s › การอนุมัติใบสั่งขาย กำหนดเกณฑ์ของหัวหน้าฝ่ายขายให้เท่ากับหรือต่ำกว่าเกณฑ์ของผู้อำนวยการ แล้วลองอีกครั้ง"
+

@@ -7,7 +7,7 @@ import json
 import logging
 import re
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 from odoo.addons.od19_ai_assistant.lib.client import AiClientError, chat_completion
 
@@ -35,7 +35,7 @@ CONFIDENCE_THRESHOLD = 70.0
 class Od19DocumentInbox(models.Model):
     _name = "od19.document.inbox"
     _description = "กล่องรับเข้าเอกสาร (staging)"
-    _inherit = ["mail.thread"]
+    _inherit = ["mail.thread", "od19.validation.mixin"]
     _order = "create_date desc, id desc"
 
     name = fields.Char("ชื่อเรื่อง", required=True, default="เอกสารเข้า", tracking=True)
@@ -188,6 +188,36 @@ class Od19DocumentInbox(models.Model):
         return category, empty_partner, confidence, "ai"
 
     # ------------------------------------------------------------------
+    # OD19 validation gates (server-side; cannot be bypassed via RPC/import)
+    # ------------------------------------------------------------------
+    def _od19_gate_specs(self):
+        """Required data enforced before an intake item can be processed/linked.
+
+        A document cannot be turned into an attachment (processing or manual
+        linking) when its source file is missing, otherwise the resulting
+        attachment would carry no content. The message answers
+        What / Where / What-to-do.
+        """
+        section = _("Document")
+        fields_required = ["file"]
+        section_map = {field_name: section for field_name in fields_required}
+        fix_map = {"file": _("attach the source document file")}
+        return {
+            "process": (fields_required, section_map, fix_map),
+            "link": (fields_required, section_map, fix_map),
+        }
+
+    def _od19_gate(self, stage, action_label):
+        self.ensure_one()
+        fields_required, section_map, fix_map = self._od19_gate_specs()[stage]
+        self._od19_require(
+            fields_required,
+            action_label,
+            section_map=section_map,
+            fix_map=fix_map,
+        )
+
+    # ------------------------------------------------------------------
     # Pipeline
     # ------------------------------------------------------------------
     def _od19_create_attachment(self, category=None, res_model=None, res_id=None):
@@ -259,6 +289,7 @@ class Od19DocumentInbox(models.Model):
 
     def action_process(self):
         for inbox in self:
+            inbox._od19_gate("process", _("process this document"))
             inbox._od19_process()
 
     @api.model

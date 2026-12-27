@@ -2,7 +2,7 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 
 # Lifecycle statuses (4-level approval + terminal states)
 DRAFT = "draft"
@@ -204,15 +204,23 @@ class Od19IsoDar(models.Model):
     def _check_document_required(self):
         for dar in self:
             if dar.request_type in DOCUMENT_REQUIRED_TYPES and not dar.document_id:
-                raise UserError(
-                    _("Request type '%s' requires a referenced document before saving")
-                    % dict(REQUEST_TYPE)[dar.request_type]
-                )
+                raise ValidationError(_(
+                    "Cannot save this document action request because Source "
+                    "Reference is required for Request Type "
+                    "'%(type)s'. Go to Document Action Request \u203a Source "
+                    "Reference, then select the referenced document and try "
+                    "again.",
+                    type=dict(REQUEST_TYPE)[dar.request_type],
+                ))
             if dar.request_type in PRINT_REQUIRED_TYPES and (dar.copies_count or 0) <= 0:
-                raise UserError(
-                    _("Request type '%s' requires a number of printed copies greater than 0")
-                    % dict(REQUEST_TYPE)[dar.request_type]
-                )
+                raise ValidationError(_(
+                    "Cannot save this document action request because Number "
+                    "of Copies Requested must be greater than 0 for Request "
+                    "Type '%(type)s'. Go to Document Action Request \u203a "
+                    "Number of Copies Requested, then enter 1 or more and try "
+                    "again.",
+                    type=dict(REQUEST_TYPE)[dar.request_type],
+                ))
 
     # ------------------------------------------------------------------
     # Approval helper (mirrors od19.iso.document._check_approval_role)
@@ -225,16 +233,23 @@ class Od19IsoDar(models.Model):
         )
         expected_user = self[expected_user_field]
         if not expected_user:
-            raise UserError(
-                _("%s is not set. Please configure it before proceeding") % field_label
-            )
+            raise UserError(_(
+                "Cannot process this request because %(field)s is not set. Go "
+                "to Document Action Request \u203a %(field)s, then select a "
+                "user and try again.",
+                field=field_label,
+            ))
         if self.env.user != expected_user and not self.env.user.has_group(
             "base.group_system"
         ):
-            raise UserError(
-                _("Only %s can perform this step")
-                % expected_user.name
-            )
+            raise UserError(_(
+                "Cannot process this request because it is assigned to "
+                "%(name)s. Go to Document Action Request \u203a %(field)s, "
+                "then ask %(name)s to perform this step or reassign "
+                "%(field)s and try again.",
+                name=expected_user.name,
+                field=field_label,
+            ))
 
     # ------------------------------------------------------------------
     # 4-level approval workflow
@@ -242,26 +257,48 @@ class Od19IsoDar(models.Model):
     def action_submit_for_review(self):
         for dar in self:
             if dar.status != DRAFT:
-                raise UserError(_("Only requests in 'Draft' status can be submitted for review"))
+                raise UserError(_(
+                    "Cannot submit this request for review because it is not "
+                    "in 'Draft' status. Go to Document Action Request \u203a "
+                    "Status, then reset it to Draft and try again."
+                ))
             if not dar.reviewer_id:
-                raise UserError(_("Please set a reviewer before submitting for review"))
+                raise UserError(_(
+                    "Cannot submit this request for review because Reviewer "
+                    "is not set. Go to Document Action Request \u203a "
+                    "Reviewer, then select a reviewer and try again."
+                ))
             dar.status = REVIEW
             dar.message_post(body=_("Request submitted for review by %s") % self.env.user.name)
 
     def action_review_approve(self):
         for dar in self:
             if dar.status != REVIEW:
-                raise UserError(_("This request is not in the pending review status"))
+                raise UserError(_(
+                    "Cannot approve the review because this request is not in "
+                    "'Waiting Review' status. Go to Document Action Request "
+                    "\u203a Status, then submit it for review first and try "
+                    "again."
+                ))
             dar._check_approval_role("reviewer_id")
             if not dar.approver_id:
-                raise UserError(_("Please set an approver before proceeding"))
+                raise UserError(_(
+                    "Cannot approve the review because Approver is not set. "
+                    "Go to Document Action Request \u203a Approver, then "
+                    "select an approver and try again."
+                ))
             dar.status = APPROVAL
             dar.message_post(body=_("Review approved by %s") % self.env.user.name)
 
     def action_review_reject(self):
         for dar in self:
             if dar.status != REVIEW:
-                raise UserError(_("This request is not in the pending review status"))
+                raise UserError(_(
+                    "Cannot reject the review because this request is not in "
+                    "'Waiting Review' status. Go to Document Action Request "
+                    "\u203a Status, then submit it for review first and try "
+                    "again."
+                ))
             dar._check_approval_role("reviewer_id")
             dar.status = DRAFT
             dar.message_post(body=_("Review rejected by %s, returned to draft") % self.env.user.name)
@@ -269,17 +306,31 @@ class Od19IsoDar(models.Model):
     def action_approve(self):
         for dar in self:
             if dar.status != APPROVAL:
-                raise UserError(_("This request is not in the pending approval status"))
+                raise UserError(_(
+                    "Cannot approve this request because it is not in "
+                    "'Waiting Approval' status. Go to Document Action Request "
+                    "\u203a Status, then make sure the review is approved first "
+                    "and try again."
+                ))
             dar._check_approval_role("approver_id")
             if not dar.final_approver_id:
-                raise UserError(_("Please set a final approver before proceeding"))
+                raise UserError(_(
+                    "Cannot approve this request because Final Approver is not "
+                    "set. Go to Document Action Request \u203a Final Approver, "
+                    "then select a final approver and try again."
+                ))
             dar.status = FINAL_APPROVAL
             dar.message_post(body=_("Approved by %s") % self.env.user.name)
 
     def action_approve_reject(self):
         for dar in self:
             if dar.status != APPROVAL:
-                raise UserError(_("This request is not in the pending approval status"))
+                raise UserError(_(
+                    "Cannot reject this request because it is not in "
+                    "'Waiting Approval' status. Go to Document Action Request "
+                    "\u203a Status, then make sure the review is approved first "
+                    "and try again."
+                ))
             dar._check_approval_role("approver_id")
             dar.status = DRAFT
             dar.message_post(body=_("Rejected by %s, returned to draft") % self.env.user.name)
@@ -287,7 +338,12 @@ class Od19IsoDar(models.Model):
     def action_final_approve(self):
         for dar in self:
             if dar.status != FINAL_APPROVAL:
-                raise UserError(_("This request is not in the pending final approval status"))
+                raise UserError(_(
+                    "Cannot give final approval because this request is not in "
+                    "'Waiting Final Approval' status. Go to Document Action "
+                    "Request \u203a Status, then approve it first and try "
+                    "again."
+                ))
             dar._check_approval_role("final_approver_id")
             dar.status = APPROVED
             if not dar.effective_date:
@@ -298,7 +354,11 @@ class Od19IsoDar(models.Model):
     def action_final_reject(self):
         for dar in self:
             if dar.status != FINAL_APPROVAL:
-                raise UserError(_("This request is not in the pending final approval status"))
+                raise UserError(_(
+                    "Cannot reject this request because it is not in 'Waiting "
+                    "Final Approval' status. Go to Document Action Request "
+                    "\u203a Status, then approve it first and try again."
+                ))
             dar._check_approval_role("final_approver_id")
             dar.status = DRAFT
             dar.message_post(body=_("Final rejection by %s, returned to draft") % self.env.user.name)
@@ -306,25 +366,45 @@ class Od19IsoDar(models.Model):
     def action_cancel(self):
         for dar in self:
             if dar.status in (APPROVED, CANCELLED, CLOSED):
-                raise UserError(_("Cannot cancel a request that is approved, cancelled or closed"))
+                raise UserError(_(
+                    "Cannot cancel this request because its Status is already "
+                    "Approved, Cancelled or Closed. Go to Document Action "
+                    "Request \u203a Status, then only cancel requests that are "
+                    "still in progress and try again."
+                ))
             dar.status = CANCELLED
             dar.message_post(body=_("Request cancelled by %s") % self.env.user.name)
 
     def action_close(self):
         for dar in self:
             if dar.status != APPROVED:
-                raise UserError(_("Only approved requests can be closed"))
+                raise UserError(_(
+                    "Cannot close this request because it is not approved. Go "
+                    "to Document Action Request \u203a Status, then complete "
+                    "the approval first and try again."
+                ))
             dar.status = CLOSED
             dar.message_post(body=_("Request closed by %s") % self.env.user.name)
 
     def action_reset_to_draft(self):
         for dar in self:
             if dar.status in (APPROVED, CLOSED):
-                raise UserError(_("Cannot reset an approved request to draft"))
+                raise UserError(_(
+                    "Cannot reset this request to draft because its Status is "
+                    "already Approved or Closed. Go to Document Action Request "
+                    "\u203a Status, then only reset requests that are still in "
+                    "progress and try again."
+                ))
             if self.env.user != dar.requester_id and not self.env.user.has_group(
                 "base.group_system"
             ):
-                raise UserError(_("Only the requester can reset the request to draft"))
+                raise UserError(_(
+                    "Cannot reset this request to draft because it was created "
+                    "by %(name)s. Go to Document Action Request \u203a "
+                    "Requester, then ask %(name)s to reset it or sign in as "
+                    "the requester and try again.",
+                    name=dar.requester_id.name,
+                ))
             dar.status = DRAFT
             dar.message_post(body=_("Reset to draft by %s") % self.env.user.name)
 

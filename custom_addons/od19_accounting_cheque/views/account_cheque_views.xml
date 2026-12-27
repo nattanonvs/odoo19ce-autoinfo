@@ -40,6 +40,7 @@
                     <button name="action_deposit" type="object" string="Deposit"
                             invisible="state not in ('confirmed', 'to_pay')"/>
                     <button name="action_clear" type="object" string="Clear"
+                            help="Record that the bank cleared this cheque. No journal entry is created here: the money already entered the bank account when the cheque was Deposited."
                             invisible="state != 'deposited'"/>
                     <button name="action_paid" type="object" string="Mark Paid"
                             invisible="state not in ('to_pay', 'deposited', 'cleared')"/>
@@ -63,6 +64,12 @@
                                 class="oe_stat_button" icon="fa-print">
                             <span>Print Cheque</span>
                         </button>
+                    </div>
+                    <div class="alert alert-info" role="status"
+                         invisible="state not in ('deposited', 'cleared')">
+                        The bank entry (Dr Bank / Cr Cheque Received) is created when this cheque is
+                        <b>Deposited</b>. "Clear" only records that the bank has cleared the cheque —
+                        it does not post an additional journal entry.
                     </div>
                     <group>
                         <group>
