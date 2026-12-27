@@ -2,11 +2,22 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0)
 
 from odoo.exceptions import UserError
+from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 
+@tagged("post_install", "-at_install")
 class TestPurchaseRequestLineGate(TransactionCase):
-    """A vendor and a unit price are required before a PR can be submitted."""
+    """A vendor and a unit price are required before a PR can be submitted.
+
+    Tagged ``post_install`` on purpose: ``setUpClass`` creates a
+    ``project.project`` whose ``od19_project_type`` field is NOT NULL and is
+    owned by ``od19_project_document_sequence``, a module that loads *after*
+    this one. Running at ``at_install`` time the owning module's Python is not
+    imported yet, the field is unregistered, its default is not applied and the
+    insert violates the not-null constraint. Running after the whole registry
+    is loaded avoids that load-order artifact.
+    """
 
     @classmethod
     def setUpClass(cls):
@@ -75,8 +86,16 @@ class TestPurchaseRequestLineGate(TransactionCase):
         self.assertEqual(request.state, "to_approve")
 
 
+@tagged("post_install", "-at_install")
 class TestPurchaseRequestToPurchaseOrder(TransactionCase):
-    """Price and project flow from an approved PR into the generated PO."""
+    """Price and project flow from an approved PR into the generated PO.
+
+    Tagged ``post_install`` on purpose: ``setUpClass`` creates a
+    ``project.project`` whose ``od19_project_type`` field is NOT NULL and is
+    owned by ``od19_project_document_sequence``, a module that loads *after*
+    this one. Running after the whole registry is loaded avoids the load-order
+    not-null violation.
+    """
 
     @classmethod
     def setUpClass(cls):
@@ -134,6 +153,7 @@ class TestPurchaseRequestToPurchaseOrder(TransactionCase):
         wizard = Wizard.create(
             {
                 "supplier_id": self.supplier.id,
+                "department_id": request.department_id.id,
                 "item_ids": Wizard.get_items(line.ids),
             }
         )
