@@ -265,7 +265,7 @@ $V{T_bal}.add($F{debit}).subtract($F{credit})]]></variableExpression>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textField>
-						<reportElement mode="Opaque" x="0" y="1" width="60" height="18" backcolor="#FFFFFF" uuid="3601e463-f15d-4c04-9067-15c8e4a7d5f5">
+						<reportElement mode="Opaque" x="0" y="1" width="52" height="18" backcolor="#FFFFFF" uuid="3601e463-f15d-4c04-9067-15c8e4a7d5f5">
 							<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 							<property name="com.jaspersoft.studio.unit.width" value="px"/>
 							<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -283,7 +283,7 @@ $V{T_bal}.add($F{debit}).subtract($F{credit})]]></variableExpression>
 						<textFieldExpression><![CDATA[$F{account_code}]]></textFieldExpression>
 					</textField>
 					<textField>
-						<reportElement mode="Opaque" x="60" y="1" width="310" height="18" backcolor="#FFFFFF" uuid="eb46384b-ba05-4677-b28b-fbc26e0163c3">
+						<reportElement mode="Opaque" x="52" y="1" width="477" height="18" backcolor="#FFFFFF" uuid="eb46384b-ba05-4677-b28b-fbc26e0163c3">
 							<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 						</reportElement>
 						<textElement verticalAlignment="Middle">
