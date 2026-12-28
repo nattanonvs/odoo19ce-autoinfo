@@ -79,12 +79,12 @@
 	,COALESCE(pn2.fax,'') AS customer_invoice_fax
 	,COALESCE(pn2.branch_code,'') AS customer_invoice_branch
 	,(SELECT COALESCE(a.name->>'th_TH', a.name->>'en_US', '') FROM account_payment_term a WHERE a.id = so.payment_term_id) AS payment_term
-	,pn.street AS partner_address
-	,pn.street2 AS partner_address2
-	,pn1.street AS partner_shipping_address
-	,pn1.street2 AS partner_shipping_address2
-	,pn2.street AS partner_invoice_address
-	,pn2.street2 AS partner_invoice_address2
+	,COALESCE(pn.street,'') AS partner_address
+	,COALESCE(pn.street2,'') AS partner_address2
+	,COALESCE(pn1.street,'') AS partner_shipping_address
+	,COALESCE(pn1.street2,'') AS partner_shipping_address2
+	,COALESCE(pn2.street,'') AS partner_invoice_address
+	,COALESCE(pn2.street2,'') AS partner_invoice_address2
 	,so.commitment_date::date AS plan_delivery_date
 	,so.effective_date
 	,sl.name AS product_name
@@ -112,8 +112,8 @@
 	,(SELECT a.store_fname FROM ir_attachment a LEFT JOIN hr_employee e ON e.id = a.res_id WHERE a.res_model = 'hr.employee' AND a.res_field = 'signature' AND e.user_id = so.confirmed_by_id LIMIT 1) AS stamp_signature
 	,COALESCE((SELECT p.job_no FROM project_project p WHERE p.id = so.od19_project_id),'') AS stamp_job_no
 	,so.amount_untaxed
-	,0::numeric AS amount_trade_discount
-	,so.amount_untaxed AS amount_untaxed_before_trade_discount
+	,(SELECT COALESCE(SUM(sl2.product_uom_qty * sl2.price_unit),0) FROM sale_order_line sl2 WHERE sl2.order_id = so.id AND COALESCE(sl2.display_type,'') = '') AS amount_untaxed_before_trade_discount
+	,((SELECT COALESCE(SUM(sl2.product_uom_qty * sl2.price_unit),0) FROM sale_order_line sl2 WHERE sl2.order_id = so.id AND COALESCE(sl2.display_type,'') = '') - so.amount_untaxed) AS amount_trade_discount
 	,so.amount_untaxed AS amount_untaxed_trade_discount
 	,so.amount_untaxed AS amount_subtotal_before_tax
 	,so.amount_tax
