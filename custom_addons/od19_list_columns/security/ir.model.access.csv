@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_od19_list_column_pref_user,od19.list.column.pref user,model_od19_list_column_pref,base.group_user,1,1,1,1

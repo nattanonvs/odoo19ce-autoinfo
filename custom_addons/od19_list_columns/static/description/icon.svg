@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="OD19 List Column Manager">
+    <defs>
+        <linearGradient id="od19bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#71639e"/>
+            <stop offset="1" stop-color="#5f5290"/>
+        </linearGradient>
+    </defs>
+    <rect width="128" height="128" rx="24" fill="url(#od19bg)"/>
+    <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="26" y="30" width="76" height="68" rx="10"/>
+        <path d="M46 30v68M66 30v68M86 30v68"/>
+    </g>
+</svg>
