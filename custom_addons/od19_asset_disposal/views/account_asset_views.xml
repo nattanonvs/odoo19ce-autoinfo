@@ -49,31 +49,35 @@
                             <field name="od19_disposal_reason" />
                             <field name="od19_disposal_move_id" readonly="1" />
                         </group>
-                        <group string="Linked Documents">
-                            <field
-                                name="od19_additional_bill_ids"
-                                widget="many2many_tags"
-                            />
-                            <button
-                                name="action_open_additional_bills"
-                                string="Open Additional Documents"
-                                type="object"
-                                class="btn-link"
-                                icon="fa-external-link"
-                            />
-                            <field
-                                name="od19_supporting_move_ids"
-                                widget="many2many_tags"
-                            />
-                            <button
-                                name="action_open_supporting_documents"
-                                string="Open Supporting Documents"
-                                type="object"
-                                class="btn-link"
-                                icon="fa-external-link"
-                            />
-                        </group>
                     </group>
+                    <separator string="Linked Documents" />
+                    <field
+                        name="od19_additional_bill_ids"
+                        widget="many2many"
+                        options="{'no_create': True}"
+                    >
+                        <list string="Additional Documents">
+                            <field name="name" />
+                            <field name="invoice_date" />
+                            <field name="partner_id" />
+                            <field name="amount_total" />
+                            <field name="state" />
+                        </list>
+                    </field>
+                    <separator string="Supporting Documents" />
+                    <field
+                        name="od19_supporting_move_ids"
+                        widget="many2many"
+                        options="{'no_create': True}"
+                    >
+                        <list string="Supporting Documents">
+                            <field name="name" />
+                            <field name="date" />
+                            <field name="partner_id" />
+                            <field name="amount_total" />
+                            <field name="state" />
+                        </list>
+                    </field>
                 </page>
             </xpath>
 
