@@ -20,3 +20,11 @@ class ResConfigSettings(models.TransientModel):
         readonly=False,
         string="Document E-mail: Accounting",
     )
+    od19_add_customer_vendor_follower = fields.Boolean(
+        string="Add Customer/Vendor to Followers",
+        config_parameter="od19_misc_features.add_customer_vendor_follower",
+        default=False,
+        help="When enabled, the customer (sales) or vendor (purchases) of a document "
+             "is automatically added as a follower on the chatter of every module. "
+             "Off by default.",
+    )
