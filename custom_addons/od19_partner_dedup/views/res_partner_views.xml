@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Partner form: live duplicate status + confirm override + merge button -->
+    <record id="view_partner_form_od19_dedup" model="ir.ui.view">
+        <field name="name">res.partner.form.od19.dedup</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='branch_code']" position="after">
+                <field name="od19_dedup_confirmed"/>
+                <field name="od19_dedup_confirmed_reason"
+                       invisible="not od19_dedup_confirmed"/>
+                <field name="od19_dedup_confirmed_by"
+                       invisible="not od19_dedup_confirmed"/>
+                <field name="od19_dedup_confirmed_date"
+                       invisible="not od19_dedup_confirmed"/>
+                <field name="od19_dup_suspect_count" readonly="1"/>
+                <field name="od19_dup_risk_label" readonly="1"/>
+                <field name="od19_dup_tax_key" readonly="1"
+                       groups="base.group_no_one"/>
+                <field name="od19_dup_name_key" readonly="1"
+                       groups="base.group_no_one"/>
+                <button name="action_od19_merge_suspects" type="object"
+                        string="Merge Duplicates" class="btn-link"
+                        invisible="od19_dup_suspect_count == 0"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Duplicate Dashboard: dedicated search view -->
+    <record id="view_od19_duplicate_partner_search" model="ir.ui.view">
+        <field name="name">od19.duplicate.partner.search</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <search string="Duplicate Partners">
+                <field name="name" string="Partner"/>
+                <field name="vat"/>
+                <field name="branch_code"/>
+                <filter name="od19_dup_suspects" string="Has Suspects"
+                        domain="[('od19_dup_suspect_count', '&gt;', 0)]"/>
+                <group>
+                    <filter name="group_by_tax_key" string="Tax Identity Key"
+                            domain="[]" context="{'group_by': 'od19_dup_tax_key'}"/>
+                    <filter name="group_by_name_key" string="Name Key"
+                            domain="[]" context="{'group_by': 'od19_dup_name_key'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_od19_duplicate_dashboard" model="ir.actions.act_window">
+        <field name="name">Duplicate Partners</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('od19_dup_suspect_count', '&gt;', 0)]</field>
+        <field name="search_view_id" ref="view_od19_duplicate_partner_search"/>
+        <field name="context">{'search_default_group_by_tax_key': 1}</field>
+    </record>
+
+</odoo>

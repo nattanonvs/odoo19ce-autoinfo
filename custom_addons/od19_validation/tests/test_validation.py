@@ -2,8 +2,12 @@
 import re
 
 from odoo.addons.od19_validation.models.od19_validation_mixin import (
+    od19_build_duplicate_error,
     od19_build_error_summary,
+    od19_build_mismatch_error,
+    od19_build_mismatch_summary,
     od19_build_single_error,
+    od19_format_amount,
     od19_missing_problem,
 )
 from odoo.tests.common import TransactionCase
@@ -19,6 +23,15 @@ OD19_VALIDATION_MSGIDS = (
     "the form",
     "fill in the required information",
     "Warning",
+    "Cannot %(action)s because %(field)s '%(value)s' is already used by "
+    "%(existing)s. Open that record and edit it, or tick "
+    "'Confirmed not a duplicate' with a reason, then try again.",
+    "Cannot %(action)s because %(label)s is %(actual)s but should be "
+    "%(expected)s (off by %(diff)s). Go to %(section)s, then %(fix)s and "
+    "try again.",
+    "Cannot %(action)s because %(count)s amounts do not match the document:",
+    "\u2022 %(label)s is %(actual)s but should be %(expected)s (off by %(diff)s) \u2014 go to %(section)s, then %(fix)s.",
+    "correct the amount so it matches the document",
 )
 
 _PLACEHOLDER = re.compile(r"%\(([^)]+)\)s")
@@ -132,3 +145,56 @@ class TestOd19ValidationI18n(TransactionCase):
         th = mixin.with_context(lang="th_TH")._od19_warn("Please review.")
         self.assertEqual(en["params"]["title"], "Warning")
         self.assertEqual(th["params"]["title"], "\u0e04\u0e33\u0e40\u0e15\u0e37\u0e2d\u0e19")
+
+
+class TestOd19ValidationDuplicateAndArithmetic(TransactionCase):
+    """Unit tests for the duplicate + arithmetic builders (P1 extension)."""
+
+    # -- duplicate (What / Where / What-to-do) --------------------------------
+    def test_duplicate_error_is_actionable(self):
+        message = od19_build_duplicate_error(
+            "create this partner",
+            "Tax ID",
+            "0105555555555",
+            "ACME Co., Ltd.",
+        )
+        # What is wrong?
+        self.assertIn("create this partner", message)
+        self.assertIn("Tax ID '0105555555555'", message)
+        # Where? (which existing record holds it)
+        self.assertIn("ACME Co., Ltd.", message)
+        # What should I do?
+        self.assertIn("Confirmed not a duplicate", message)
+        self.assertIn("try again", message)
+
+    # -- arithmetic mismatch --------------------------------------------------
+    def test_mismatch_error_names_expected_and_actual(self):
+        message = od19_build_mismatch_error(
+            "post this invoice", "Total", 1070.00, 1000.00
+        )
+        self.assertIn("post this invoice", message)
+        self.assertIn("Total", message)
+        self.assertIn("1,000.00", message)
+        self.assertIn("1,070.00", message)
+        self.assertIn("70.00", message)  # the difference
+        self.assertIn("try again", message)
+
+    def test_mismatch_error_uses_safe_defaults(self):
+        message = od19_build_mismatch_error("save this record", "Subtotal", 100, 90)
+        self.assertIn("the form", message)
+        self.assertIn("correct the amount so it matches the document", message)
+
+    def test_mismatch_summary_lists_every_amount(self):
+        items = [
+            {"label": "Untaxed", "expected": 100.0, "actual": 90.0},
+            {"label": "Total", "expected": 107.0, "actual": 100.0},
+        ]
+        message = od19_build_mismatch_summary("post this invoice", items)
+        self.assertIn("2 amounts do not match the document", message)
+        self.assertIn("Untaxed", message)
+        self.assertIn("Total", message)
+        self.assertIn("\u2022", message)
+
+    def test_format_amount(self):
+        self.assertEqual(od19_format_amount(1234.5), "1,234.50")
+        self.assertEqual(od19_format_amount(0), "0.00")
