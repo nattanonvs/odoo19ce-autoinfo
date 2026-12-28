@@ -17,6 +17,12 @@ class SaleOrder(models.Model):
         self._od19_check_client_order_ref_date()
         return super().action_confirm()
 
+    def _prepare_invoice(self):
+        vals = super()._prepare_invoice()
+        if self.od19_client_order_ref_date:
+            vals["od19_customer_ref_date"] = self.od19_client_order_ref_date
+        return vals
+
     def _od19_check_client_order_ref_date(self):
         """Require a reference date whenever a customer reference is given.
 
