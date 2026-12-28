@@ -346,7 +346,7 @@ $P!{ids}]]>
 							<textElement verticalAlignment="Middle" markup="styled">
 								<font fontName="TH Sarabun New" size="12"/>
 							</textElement>
-							<textFieldExpression><![CDATA["<style isBold='true'>" + "รหัสลูกค้า : " + "</style>" + IF($F{partner_code}==null, "",$F{partner_code})]]></textFieldExpression>
+							<textFieldExpression><![CDATA[""]]></textFieldExpression>
 						</textField>
 						<textField>
 							<reportElement x="0" y="50" width="340" height="20" uuid="66eb648d-ba0c-4d68-a8a7-a1894c7299c2"/>

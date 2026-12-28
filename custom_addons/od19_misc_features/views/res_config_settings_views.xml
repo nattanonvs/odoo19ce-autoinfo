@@ -38,4 +38,22 @@
         </field>
     </record>
 
+    <record id="view_res_config_settings_form_customer_vendor_follower" model="ir.ui.view">
+        <field name="name">res.config.settings.form.customer.vendor.follower</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='general_settings']" position="inside">
+                <block title="Chatter Followers" id="od19_customer_vendor_follower_settings">
+                    <setting id="od19_add_customer_vendor_follower_setting"
+                             string="Add Customer/Vendor to Followers"
+                             help="Automatically add the customer (sales) or vendor (purchases) as a follower on the chatter of documents in every module."
+                             groups="base.group_system">
+                        <field name="od19_add_customer_vendor_follower"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
 </odoo>

@@ -1,0 +1,114 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* od19_reference_guard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-28 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_reference_guard
+#. odoo-python
+#: code:addons/od19_reference_guard/models/res_partner.py:0
+msgid "save this partner"
+msgstr "บันทึกคู่ค้านี้"
+
+#. module: od19_reference_guard
+#. odoo-python
+#: code:addons/od19_reference_guard/models/od19_reference_mixin.py:0
+msgid "save this record"
+msgstr "บันทึกระเบียนนี้"
+
+#. module: od19_reference_guard
+#. odoo-python
+#: code:addons/od19_reference_guard/models/od19_reference_mixin.py:0
+msgid "%(field)s '%(value)s' does not match the required format %(pattern)s"
+msgstr "%(field)s '%(value)s' ไม่ตรงกับรูปแบบที่กำหนด %(pattern)s"
+
+#. module: od19_reference_guard
+#. odoo-python
+#: code:addons/od19_reference_guard/models/od19_reference_mixin.py:0
+msgid "%(field)s '%(value)s' is already used by %(existing)s"
+msgstr "%(field)s '%(value)s' ถูกใช้โดย %(existing)s แล้ว"
+
+#. module: od19_reference_guard
+#. odoo-python
+#: code:addons/od19_reference_guard/models/od19_reference_mixin.py:0
+msgid ""
+"Cannot %(action)s because %(problem)s. Go to %(section)s › %(field)s, "
+"then %(fix)s and try again."
+msgstr ""
+"ไม่สามารถ%(action)sได้ เนื่องจาก %(problem)s กรุณาไปที่ %(section)s › "
+"%(field)s แล้ว%(fix)s และลองอีกครั้ง"
+
+#. module: od19_reference_guard
+#. odoo-python
+#: code:addons/od19_reference_guard/models/od19_reference_mixin.py:0
+msgid "Cannot %(action)s because %(count)s reference values are not valid:"
+msgstr "ไม่สามารถ%(action)sได้ เนื่องจากค่าอ้างอิง %(count)s รายการไม่ถูกต้อง:"
+
+#. module: od19_reference_guard
+#. odoo-python
+#: code:addons/od19_reference_guard/models/od19_reference_mixin.py:0
+msgid ""
+"• %(problem)s — go to %(section)s › %(field)s, then %(fix)s."
+msgstr "• %(problem)s — ไปที่ %(section)s › %(field)s แล้ว%(fix)s"
+
+#. module: od19_reference_guard
+#. odoo-python
+#: code:addons/od19_reference_guard/models/od19_reference_mixin.py:0
+msgid "the form"
+msgstr "แบบฟอร์ม"
+
+#. module: od19_reference_guard
+#. odoo-python
+#: code:addons/od19_reference_guard/models/od19_reference_mixin.py:0
+msgid "correct the value so it is unique and well-formed"
+msgstr "แก้ไขค่าให้ไม่ซ้ำและถูกรูปแบบ"
+
+#. module: od19_reference_guard
+#. odoo-python
+#: code:addons/od19_reference_guard/models/od19_reference_rule.py:0
+msgid ""
+"The format pattern of rule '%(name)s' is not a valid regular expression: "
+"%(error)s"
+msgstr "รูปแบบ (regex) ของกฎ '%(name)s' ไม่ถูกต้อง: %(error)s"
+
+#. module: od19_reference_guard
+#: model:ir.model.fields,field_description:od19_reference_guard.field_od19_reference_rule__unique_scope
+msgid "Not unique"
+msgstr "ไม่บังคับไม่ซ้ำ"
+
+#. module: od19_reference_guard
+#: model:ir.model.fields,field_description:od19_reference_guard.field_od19_reference_rule__unique_scope
+msgid "Unique globally"
+msgstr "ไม่ซ้ำทั้งระบบ"
+
+#. module: od19_reference_guard
+#: model:ir.model.fields,field_description:od19_reference_guard.field_od19_reference_rule__unique_scope
+msgid "Unique per company"
+msgstr "ไม่ซ้ำต่อบริษัท"
+
+#. module: od19_reference_guard
+#: model:ir.model.fields,field_description:od19_reference_guard.field_od19_reference_rule__unique_scope
+msgid "Unique per partner"
+msgstr "ไม่ซ้ำต่อคู่ค้า"
+
+#. module: od19_reference_guard
+#: model:ir.actions.act_window,name:od19_reference_guard.action_od19_reference_rule
+#: model:ir.ui.menu,name:od19_reference_guard.menu_od19_reference_rule
+msgid "Reference Rules"
+msgstr "กฎอ้างอิง"
+
+#. module: od19_reference_guard
+#: model_terms:ir.ui.view,arch_db:od19_reference_guard.view_od19_reference_rule_form
+msgid "Reference Rule"
+msgstr "กฎอ้างอิง"

@@ -216,3 +216,61 @@ class TestAssetMultiBill(AccountTestInvoicingCommon):
                 lambda line: line.od19_target_asset_id == asset
             ).asset_id
         )
+
+    def test_07_linked_asset_backlink_on_move(self):
+        """Every document linked to an asset exposes a backlink that points
+        back to that asset (asset_count + action_view_assets), including bills
+        merged into the asset and supporting documents."""
+        # Source bill -> creates the asset and points back to it.
+        bill_1 = self._create_bill(1000.0, name="Laptop")
+        bill_1.action_post()
+        asset = self._get_single_asset()
+        self.assertEqual(bill_1.asset_count, 1)
+        action = bill_1.action_view_assets()
+        self.assertEqual(action["res_model"], "account.asset")
+        self.assertEqual(action["res_id"], asset.id)
+
+        # Bill merged into the asset -> also points back to it.
+        bill_2 = self._create_bill(250.0, name="Dock", target_asset=asset)
+        bill_2.action_post()
+        self.assertEqual(bill_2.asset_count, 1)
+        self.assertEqual(bill_2.action_view_assets()["res_id"], asset.id)
+
+        # Supporting document (plain bill on a non-asset account) linked only
+        # through the m2m -> points back to the asset as well.
+        support = (
+            self.env["account.move"]
+            .with_context(check_move_validity=False)
+            .create(
+                {
+                    "move_type": "in_invoice",
+                    "invoice_date": fields.Date.context_today(self.env.user),
+                    "partner_id": self.partner_a.id,
+                    "invoice_line_ids": [
+                        Command.create(
+                            {
+                                "name": "Shipping",
+                                "quantity": 1.0,
+                                "price_unit": 50.0,
+                                "account_id": self.company_data[
+                                    "default_account_expense"
+                                ].id,
+                            }
+                        )
+                    ],
+                }
+            )
+        )
+        support.action_post()
+        self.assertEqual(support.asset_count, 0)
+        asset.od19_supporting_move_ids = [Command.link(support.id)]
+        support.invalidate_recordset(["asset_count"])
+        self.assertEqual(support.asset_count, 1)
+        self.assertEqual(support.action_view_assets()["res_id"], asset.id)
+
+        # A move with no link has no backlink.
+        orphan = self._create_bill(10.0, name="Orphan")
+        self.assertEqual(orphan.asset_count, 0)
+        self.assertEqual(
+            orphan.action_view_assets(), {"type": "ir.actions.act_window_close"}
+        )

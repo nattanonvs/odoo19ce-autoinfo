@@ -131,4 +131,15 @@
         <field name="print_report_name">'Billing Note - %s' % (object.name)</field>
     </record>
 
+    <record id="report_invoice_document_hide_customer_code" model="ir.ui.view">
+        <field name="name">account.report.invoice.document.hide.customer.code</field>
+        <field name="inherit_id" ref="account.report_invoice_document"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='informations']" position="attributes">
+                <attribute name="t-if">o.invoice_date or (o.invoice_date_due and o.move_type == 'out_invoice' and o.state == 'posted') or o.delivery_date or o.invoice_origin or o.ref or o.invoice_incoterm_id</attribute>
+            </xpath>
+            <xpath expr="//div[@name='customer_code']" position="replace"/>
+        </field>
+    </record>
+
 </odoo>

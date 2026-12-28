@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Phase 1 seed rules: Thai partner identity references -->
+        <record id="rule_partner_company_registry" model="od19.reference.rule">
+            <field name="name">Partner Company Registry (Global)</field>
+            <field name="model_name">res.partner</field>
+            <field name="field_name">company_registry</field>
+            <field name="label">Company ID</field>
+            <field name="unique_scope">global</field>
+        </record>
+
+        <record id="rule_partner_ref" model="od19.reference.rule">
+            <field name="name">Partner Internal Reference (Per Company)</field>
+            <field name="model_name">res.partner</field>
+            <field name="field_name">ref</field>
+            <field name="label">Reference</field>
+            <field name="unique_scope">company</field>
+        </record>
+
+    </data>
+</odoo>

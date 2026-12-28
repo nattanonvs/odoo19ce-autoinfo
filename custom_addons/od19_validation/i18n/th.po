@@ -57,3 +57,33 @@ msgstr "กรอกข้อมูลที่จำเป็น"
 msgid "Warning"
 msgstr "คำเตือน"
 
+#. module: od19_validation
+#. odoo-python
+#: code:addons/od19_validation/models/:0
+msgid "Cannot %(action)s because %(field)s '%(value)s' is already used by %(existing)s. Open that record and edit it, or tick 'Confirmed not a duplicate' with a reason, then try again."
+msgstr "ไม่สามารถ%(action)sได้ เนื่องจาก %(field)s '%(value)s' ถูกใช้โดย %(existing)s แล้ว กรุณาเปิดบันทึกนั้นเพื่อแก้ไข หรือติ๊ก 'ยืนยันว่าไม่ใช่รายการซ้ำ' พร้อมเหตุผล แล้วลองอีกครั้ง"
+
+#. module: od19_validation
+#. odoo-python
+#: code:addons/od19_validation/models/:0
+msgid "Cannot %(action)s because %(label)s is %(actual)s but should be %(expected)s (off by %(diff)s). Go to %(section)s, then %(fix)s and try again."
+msgstr "ไม่สามารถ%(action)sได้ เนื่องจาก %(label)s เป็น %(actual)s แต่ควรเป็น %(expected)s (ต่าง %(diff)s) กรุณาไปที่ %(section)s แล้ว%(fix)s และลองอีกครั้ง"
+
+#. module: od19_validation
+#. odoo-python
+#: code:addons/od19_validation/models/:0
+msgid "Cannot %(action)s because %(count)s amounts do not match the document:"
+msgstr "ไม่สามารถ%(action)sได้ เนื่องจากมียอดที่ไม่ตรงกับเอกสาร %(count)s รายการ:"
+
+#. module: od19_validation
+#. odoo-python
+#: code:addons/od19_validation/models/:0
+msgid "• %(label)s is %(actual)s but should be %(expected)s (off by %(diff)s) — go to %(section)s, then %(fix)s."
+msgstr "• %(label)s เป็น %(actual)s แต่ควรเป็น %(expected)s (ต่าง %(diff)s) — กรุณาไปที่ %(section)s แล้ว%(fix)s"
+
+#. module: od19_validation
+#. odoo-python
+#: code:addons/od19_validation/models/:0
+msgid "correct the amount so it matches the document"
+msgstr "แก้ไขยอดให้ตรงกับเอกสาร"
+

@@ -73,6 +73,51 @@ class AccountMove(models.Model):
                 ).asset_id = False
         return super().button_draft()
 
+    # ------------------------------------------------------------------
+    # Backlink: assets linked to this move
+    # ------------------------------------------------------------------
+    def _od19_get_linked_assets(self):
+        """Return every asset linked to this move.
+
+        This covers the asset created from the move, the asset(s) the move was
+        merged into (via its lines' ``asset_id``) and any asset that lists the
+        move as an additional or supporting document. Extending the standard
+        ``asset_count`` / ``action_view_assets`` (which only look at the
+        depreciation lines) makes the backlink button appear on additional and
+        supporting documents as well.
+        """
+        self.ensure_one()
+        assets = self.line_ids.asset_id
+        asset_model = self.env["account.asset"]
+        assets |= asset_model.search(
+            [("od19_additional_bill_ids", "in", self.ids)]
+        )
+        assets |= asset_model.search(
+            [("od19_supporting_move_ids", "in", self.ids)]
+        )
+        return assets
+
+    def _compute_asset_count(self):
+        for move in self:
+            move.asset_count = len(move._od19_get_linked_assets())
+
+    def action_view_assets(self):
+        self.ensure_one()
+        assets = self._od19_get_linked_assets()
+        action = self.env.ref("account_asset_management.account_asset_action")
+        action_dict = action.sudo().read()[0]
+        if len(assets) == 1:
+            res = self.env.ref(
+                "account_asset_management.account_asset_view_form", False
+            )
+            action_dict["views"] = [(res and res.id or False, "form")]
+            action_dict["res_id"] = assets.id
+        elif assets:
+            action_dict["domain"] = [("id", "in", assets.ids)]
+        else:
+            action_dict = {"type": "ir.actions.act_window_close"}
+        return action_dict
+
 
 class AccountMoveLine(models.Model):
     _inherit = "account.move.line"

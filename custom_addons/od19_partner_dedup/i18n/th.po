@@ -1,0 +1,81 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* od19_partner_dedup
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-28 00:00+0000\n"
+"Last-Translator: The Auto-Info Co., Ltd.\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: od19_partner_dedup
+#. odoo-python
+#: code:addons/od19_partner_dedup/models/:0
+msgid "Duplicate"
+msgstr "รายการซ้ำ"
+
+#. module: od19_partner_dedup
+#. odoo-python
+#: code:addons/od19_partner_dedup/models/:0
+msgid "Check"
+msgstr "ต้องตรวจสอบ"
+
+#. module: od19_partner_dedup
+#. odoo-python
+#: code:addons/od19_partner_dedup/models/:0
+msgid "Possible duplicate partner"
+msgstr "อาจเป็นคู่ค้าซ้ำ"
+
+#. module: od19_partner_dedup
+#. odoo-python
+#: code:addons/od19_partner_dedup/models/:0
+msgid ""
+"Another partner already uses this identity:\n"
+"%(names)s\n"
+"Open it to edit, or tick 'Confirmed not a duplicate' with a reason if "
+"these are genuinely different records."
+msgstr ""
+"คู่ค้ารายอื่นใช้ข้อมูลระบุตัวตนนี้แล้ว:\n"
+"%(names)s\n"
+"กรุณาเปิดบันทึกนั้นเพื่อแก้ไข หรือติ๊ก 'ยืนยันว่าไม่ใช่รายการซ้ำ' พร้อมเหตุผล "
+"หากเป็นบันทึกที่แตกต่างกันจริง"
+
+#. module: od19_partner_dedup
+#. odoo-python
+#: code:addons/od19_partner_dedup/models/:0
+msgid "save this partner"
+msgstr "บันทึกคู่ค้านี้"
+
+#. module: od19_partner_dedup
+#. odoo-python
+#: code:addons/od19_partner_dedup/models/:0
+msgid "Tax ID"
+msgstr "เลขประจำตัวผู้เสียภาษี"
+
+#. module: od19_partner_dedup
+#. odoo-python
+#: code:addons/od19_partner_dedup/models/:0
+msgid ""
+"A reason is required to confirm that '%(partner)s' is not a duplicate. "
+"Fill in 'Confirmation Reason' and try again."
+msgstr ""
+"ต้องระบุเหตุผลเพื่อยืนยันว่า '%(partner)s' ไม่ใช่รายการซ้ำ "
+"กรุณากรอก 'เหตุผลการยืนยัน' แล้วลองอีกครั้ง"
+
+#. module: od19_partner_dedup
+#. odoo-python
+#: code:addons/od19_partner_dedup/models/:0
+msgid "Merge Duplicate Partners"
+msgstr "รวมคู่ค้าที่ซ้ำกัน"
+
+#. module: od19_partner_dedup
+#: model:ir.actions.act_window,name:od19_partner_dedup.action_od19_duplicate_dashboard
+msgid "Duplicate Partners"
+msgstr "คู่ค้าที่ซ้ำกัน"

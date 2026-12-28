@@ -74,6 +74,84 @@ def od19_build_error_summary(action, items):
     return "\n".join([header, *lines])
 
 
+def od19_format_amount(value):
+    """Format a monetary/numeric value for a human-readable message."""
+    try:
+        return f"{float(value):,.2f}"
+    except (TypeError, ValueError):
+        return str(value)
+
+
+def od19_build_duplicate_error(action, field_label, value, existing_display):
+    """Build the actionable message for a duplicate identity value.
+
+    Answers What / Where / What-to-do:
+    ``Cannot {action} because {field} '{value}' is already used by {existing}.
+    Open that record and edit it, or tick 'Confirmed not a duplicate' with a
+    reason, then try again.``
+    """
+    return _(
+        "Cannot %(action)s because %(field)s '%(value)s' is already used by "
+        "%(existing)s. Open that record and edit it, or tick "
+        "'Confirmed not a duplicate' with a reason, then try again."
+    ) % {
+        "action": action,
+        "field": field_label,
+        "value": value,
+        "existing": existing_display,
+    }
+
+
+def od19_build_mismatch_error(action, label, expected, actual, section=None, fix=None):
+    """Build the actionable message for a value that is off from its expected.
+
+    Answers What / Where / What-to-do:
+    ``Cannot {action} because {label} is {actual} but should be {expected}
+    (off by {diff}). Go to {section}, then {fix} and try again.``
+    """
+    diff = abs(float(expected) - float(actual))
+    return _(
+        "Cannot %(action)s because %(label)s is %(actual)s but should be "
+        "%(expected)s (off by %(diff)s). Go to %(section)s, then %(fix)s and "
+        "try again."
+    ) % {
+        "action": action,
+        "label": label,
+        "actual": od19_format_amount(actual),
+        "expected": od19_format_amount(expected),
+        "diff": od19_format_amount(diff),
+        "section": section or _("the form"),
+        "fix": fix or _("correct the amount so it matches the document"),
+    }
+
+
+def od19_build_mismatch_summary(action, items):
+    """Aggregate several off-amount mismatches into one actionable summary.
+
+    :param items: iterable of ``{"label", "expected", "actual", "section",
+        "fix"}``
+    """
+    lines = [
+        _("\u2022 %(label)s is %(actual)s but should be %(expected)s (off by %(diff)s) \u2014 go to %(section)s, then %(fix)s.")
+        % {
+            "label": item["label"],
+            "actual": od19_format_amount(item["actual"]),
+            "expected": od19_format_amount(item["expected"]),
+            "diff": od19_format_amount(abs(float(item["expected"]) - float(item["actual"]))),
+            "section": item.get("section") or _("the form"),
+            "fix": item.get("fix") or _("correct the amount so it matches the document"),
+        }
+        for item in items
+    ]
+    header = _(
+        "Cannot %(action)s because %(count)s amounts do not match the document:"
+    ) % {
+        "action": action,
+        "count": len(lines),
+    }
+    return "\n".join([header, *lines])
+
+
 class Od19ValidationMixin(models.AbstractModel):
     _name = "od19.validation.mixin"
     _description = "OD19 Validation Helper"
@@ -145,6 +223,89 @@ class Od19ValidationMixin(models.AbstractModel):
             message = od19_build_error_summary(action, missing)
 
         _logger.info("OD19 validation blocked '%s': %s", action, message)
+        raise UserError(message)
+
+    def _od19_require_unique(
+        self, key_fields, action, extra_domain=None, labels=None
+    ):
+        """Block the action when another record shares the same key values.
+
+        Only compares when *every* key field holds a value, so a half-filled
+        identity never blocks (missing data is handled by :meth:`_od19_require`).
+
+        :param key_fields: iterable of field names forming the identity
+        :param action: human action phrase, e.g. ``"create this partner"``
+        :param extra_domain: optional extra domain terms to scope the search
+            (e.g. ``[("company_id", "=", self.company_id.id)]``)
+        :param labels: optional ``{field: "Label"}`` overrides
+        :raises UserError: when a different record already holds the same key
+        """
+        self.ensure_one()
+        key_fields = list(key_fields)
+        values = []
+        for field_name in key_fields:
+            value = self[field_name]
+            if not value:
+                return
+            values.append((field_name, value))
+
+        domain = [(field_name, "=", value) for field_name, value in values]
+        domain.append(("id", "!=", self.id))
+        if extra_domain:
+            domain += list(extra_domain)
+
+        other = self.search(domain, limit=1)
+        if not other:
+            return
+
+        first_field = key_fields[0]
+        field_label = (labels or {}).get(first_field) or self._od19_field_label(
+            first_field
+        )
+        message = od19_build_duplicate_error(
+            action, field_label, self[first_field], other.display_name
+        )
+        _logger.info("OD19 duplicate blocked '%s': %s", action, message)
+        raise UserError(message)
+
+    def _od19_check_arithmetic(self, checks, action, tolerance=0.005):
+        """Block the action when computed amounts drift from the document.
+
+        :param checks: iterable of ``{"label", "expected", "actual",
+            "section"?, "fix"?}`` mappings. ``expected``/``actual`` are the two
+            amounts that must agree within ``tolerance``.
+        :param action: human action phrase, e.g. ``"post this invoice"``
+        :param tolerance: maximum accepted difference (default 0.005)
+        :raises UserError: when one or more amounts are off
+        """
+        self.ensure_one()
+        mismatches = []
+        for check in checks:
+            expected = check.get("expected")
+            actual = check.get("actual")
+            if expected is None or actual is None:
+                continue
+            if abs(float(expected) - float(actual)) <= tolerance:
+                continue
+            mismatches.append(check)
+
+        if not mismatches:
+            return
+
+        if len(mismatches) == 1:
+            item = mismatches[0]
+            message = od19_build_mismatch_error(
+                action,
+                item["label"],
+                item["expected"],
+                item["actual"],
+                item.get("section"),
+                item.get("fix"),
+            )
+        else:
+            message = od19_build_mismatch_summary(action, mismatches)
+
+        _logger.info("OD19 arithmetic blocked '%s': %s", action, message)
         raise UserError(message)
 
     def _od19_warn(self, message, title=None, sticky=False):

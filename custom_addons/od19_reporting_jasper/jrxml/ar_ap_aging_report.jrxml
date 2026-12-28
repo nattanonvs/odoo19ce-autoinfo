@@ -652,7 +652,7 @@ ORDER BY p.ref, p.name]]>
 					<font fontName="TH Sarabun New" size="12" isBold="true"/>
 					<paragraph leftIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$V{REPORT_COUNT}+" )   "+($F{partner_ref} != null ? $F{partner_ref}+": " : "") + $F{name}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}+" )   "+$F{name}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0.00">
 				<reportElement x="312" y="0" width="61" height="20" uuid="55078edf-e7c1-4f30-b404-25c8a1fd773f">
