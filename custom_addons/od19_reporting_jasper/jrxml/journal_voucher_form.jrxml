@@ -515,8 +515,8 @@ IF($F{company_name_en}==null,"",$F{company_name_en})
 						<paragraph leftIndent="7"/>
 					</textElement>
 					<textFieldExpression><![CDATA[IF($P{p_language}.toString().equals("thai"),
-"คู่ค้า  :\t" + IF($F{partner_name}==null,"",IF($F{partner_ref}==null,"", $F{partner_ref} + " - ") +$F{partner_name}), 
-"Partner  :\t" + IF($F{partner_name}==null,"",IF($F{partner_ref}==null,"", $F{partner_ref} + " - ") +$F{partner_name}) 
+"คู่ค้า  :\t" + IF($F{partner_name}==null,"",$F{partner_name}), 
+"Partner  :\t" + IF($F{partner_name}==null,"",$F{partner_name}) 
 )]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">

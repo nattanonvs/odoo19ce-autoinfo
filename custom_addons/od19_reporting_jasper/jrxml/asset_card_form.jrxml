@@ -450,7 +450,7 @@ $P!{p_Where}]]>
 					<font fontName="TH Sarabun New" size="12"/>
 					<paragraph leftIndent="5"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{partner_code}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="0" y="334" width="120" height="22" uuid="470a8079-eba9-4d50-bb18-80c38e9040ab"/>

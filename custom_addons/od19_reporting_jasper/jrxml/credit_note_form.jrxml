@@ -539,7 +539,7 @@ IF($F{company_name_en}==null,"",$F{company_name_en})
 						<font fontName="TH Sarabun New" size="12" isBold="true"/>
 						<paragraph lineSpacing="Fixed" lineSpacingSize="6.0" leftIndent="10" spacingBefore="2"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{customer_code} == null ? $F{customer} : msg("{0} - {1}",$F{customer_code}, $F{customer})]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{customer}]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" evaluationTime="Group" evaluationGroup="group_id" isBlankWhenNull="true">
 					<reportElement x="96" y="79" width="84" height="25" uuid="444e13cd-c4d9-4df4-9e74-fd3465a40f89"/>
