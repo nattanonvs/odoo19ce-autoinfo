@@ -9,7 +9,7 @@ class AccountMove(models.Model):
     od19_customer_ref_date = fields.Date(
         string="Customer Reference Date",
         tracking=True,
-        help="Date on which the customer's reference / purchase order "
+        help="Date on which the customer's reference or purchase order "
         "confirmation number (recorded in the 'Customer Reference' field) "
         "was received.",
     )
