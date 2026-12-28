@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="od19_list_columns.ColumnManager">
+        <div class="o_od19_lc position-relative">
+            <button type="button"
+                    class="btn btn-secondary o_od19_lc_btn"
+                    t-att-class="{ active: state.open }"
+                    t-att-aria-expanded="state.open ? 'true' : 'false'"
+                    t-on-click="togglePanel">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="me-1">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="M9 4v16M15 4v16"/>
+                </svg>
+                <t t-out="labels.button"/>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-1">
+                    <path d="m6 9 6 6 6-6"/>
+                </svg>
+            </button>
+
+            <div t-if="state.open" class="o_od19_lc_backdrop" t-on-click="closePanel"/>
+
+            <aside t-if="state.open" class="o_od19_lc_panel">
+                <div class="o_od19_lc_head">
+                    <div class="o_od19_lc_head_top">
+                        <span class="o_od19_lc_title" t-out="labels.title"/>
+                        <span class="o_od19_lc_count" t-out="countLabel"/>
+                    </div>
+                    <div class="o_od19_lc_search">
+                        <input type="text" t-model="state.filter" t-att-placeholder="labels.search"/>
+                    </div>
+                </div>
+
+                <div class="o_od19_lc_body">
+                    <t t-foreach="groups" t-as="group" t-key="group.name">
+                        <div class="o_od19_lc_group_name" t-out="group.name"/>
+                        <t t-foreach="group.items" t-as="item" t-key="item.name">
+                            <div class="o_od19_lc_item"
+                                 t-att-class="{ on: isOn(item.name) }"
+                                 t-on-click="() => this.toggle(item.name)">
+                                <svg class="o_od19_lc_grip" width="10" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/>
+                                    <circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/>
+                                    <circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/>
+                                </svg>
+                                <span class="o_od19_lc_check">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m5 13 4 4L19 7"/>
+                                    </svg>
+                                </span>
+                                <span class="o_od19_lc_label" t-out="item.label"/>
+                                <span t-if="!item.stored" class="o_od19_lc_badge" t-out="labels.computed"/>
+                            </div>
+                        </t>
+                    </t>
+                    <div t-if="!hasVisibleItems" class="o_od19_lc_empty" t-out="labels.empty"/>
+                </div>
+
+                <div class="o_od19_lc_legend">
+                    <span><span class="dot stored"/> <t t-out="labels.legendStored"/></span>
+                    <span><span class="dot comp"/> <t t-out="labels.legendComputed"/></span>
+                </div>
+
+                <div class="o_od19_lc_foot">
+                    <a class="o_od19_lc_link" t-on-click="showAll" t-out="labels.all"/>
+                    <a class="o_od19_lc_link" t-on-click="reset" t-out="labels.reset"/>
+                    <span class="spacer"/>
+                    <button type="button" class="o_od19_lc_save" t-on-click="save" t-out="labels.save"/>
+                </div>
+            </aside>
+        </div>
+    </t>
+
+    <!-- แทรกปุ่ม "คอลัมน์" ต่อจาก SearchBar ใน slot layout-actions ของทุก List View -->
+    <t t-name="od19_list_columns.ListView.Buttons"
+       t-inherit="web.ListView"
+       t-inherit-mode="extension">
+        <xpath expr="//Layout/t[@t-set-slot='layout-actions']/SearchBar" position="after">
+            <ColumnManager
+                resModel="props.resModel"
+                fields="props.fields"
+                archInfo="archInfo"
+                viewId="env.config.viewId or 0"
+                onApply.bind="od19ApplyColumns"
+            />
+        </xpath>
+    </t>
+
+</templates>
