@@ -113,8 +113,14 @@
                                     <a class="od19-shortcut" href="/my/approvals">
                                         <i class="fa fa-check-square-o" aria-hidden="true"/><span>Approvals</span>
                                     </a>
-                                    <a class="od19-shortcut" href="/web#action=od19_hr_expense_claim.action_od19_expense_claim_my">
-                                        <i class="fa fa-money" aria-hidden="true"/><span>Expenses</span>
+                                    <a class="od19-shortcut" href="/my/expenses">
+                                        <i class="fa fa-money" aria-hidden="true"/><span>ค่าใช้จ่าย</span>
+                                    </a>
+                                    <a class="od19-shortcut" href="/my/advances">
+                                        <i class="fa fa-credit-card" aria-hidden="true"/><span>เงินทดรอง</span>
+                                    </a>
+                                    <a class="od19-shortcut" href="/web#action=od19_asset_loan.asset_loan_action">
+                                        <i class="fa fa-archive" aria-hidden="true"/><span>ยืมอุปกรณ์</span>
                                     </a>
                                     <a class="od19-shortcut" href="/web#action=od19_meeting_room_booking.action_meeting_room_booking">
                                         <i class="fa fa-calendar-check-o" aria-hidden="true"/><span>Book Room</span>
@@ -424,8 +430,16 @@
                             <div class="od19-portal-card">
                                 <div class="od19-portal-icon"><i class="fa fa-money" aria-hidden="true"/></div>
                                 <h5>Expenses</h5>
-                                <p>HR Expense</p>
-                                <a href="/web#action=od19_hr_expense_claim.action_od19_expense_claim_my" aria-label="Open Expenses">Open →</a>
+                                <p>ใบเบิกค่าใช้จ่าย</p>
+                                <a href="/my/expenses" aria-label="Open Expenses">Open →</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
+                            <div class="od19-portal-card">
+                                <div class="od19-portal-icon"><i class="fa fa-credit-card" aria-hidden="true"/></div>
+                                <h5>Advances</h5>
+                                <p>เงินทดรอง</p>
+                                <a href="/my/advances" aria-label="Open Advances">Open →</a>
                             </div>
                         </div>
                         <div class="col-lg-3 col-md-4 col-sm-6 mb-3">

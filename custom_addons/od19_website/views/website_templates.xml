@@ -217,4 +217,20 @@
         </xpath>
     </template>
 
+    <!-- ============================================================ -->
+    <!-- Employee Portal entry in the front-end user dropdown           -->
+    <!-- Shown only to internal users (staff) — the "groups" attribute  -->
+    <!-- makes the item disappear for portal/public visitors.           -->
+    <!-- ============================================================ -->
+    <template id="od19_user_dropdown_employee_portal"
+              name="Auto-Info: Employee Portal in user dropdown"
+              inherit_id="portal.user_dropdown" priority="40">
+        <xpath expr="//div[@id='o_logout_divider']" position="before">
+            <a groups="base.group_user" href="/employee-portal" role="menuitem"
+               class="dropdown-item ps-3" id="o_od19_employee_portal_link">
+                <i class="fa fa-fw fa-lock me-1 small text-primary-emphasis"/> Employee Portal
+            </a>
+        </xpath>
+    </template>
+
 </odoo>

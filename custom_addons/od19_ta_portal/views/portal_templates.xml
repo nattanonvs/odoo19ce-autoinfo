@@ -18,6 +18,7 @@
     <template id="portal_my_home_od19_ta" name="Portal: TA Assets entry" inherit_id="portal.portal_my_home" priority="32">
         <xpath expr="//div[@id='portal_common_category']" position="inside">
             <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/od19_ta_asset/static/description/icon.svg'"/>
                 <t t-set="config_card" t-value="True"/>
                 <t t-set="title">สินทรัพย์ ATG</t>
                 <t t-set="text">ดูไซต์ ถัง และอุปกรณ์ ATG ของบริษัทท่าน</t>
