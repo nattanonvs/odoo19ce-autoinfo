@@ -42,6 +42,18 @@ msgstr "ค้นหาคอลัมน์…"
 #. module: od19_list_columns
 #. odoo-javascript
 #: code:addons/od19_list_columns/static/src/js/column_manager.js:0
+msgid "Showing"
+msgstr "กำลังแสดง"
+
+#. module: od19_list_columns
+#. odoo-javascript
+#: code:addons/od19_list_columns/static/src/js/column_manager.js:0
+msgid "Remove"
+msgstr "ถอดออก"
+
+#. module: od19_list_columns
+#. odoo-javascript
+#: code:addons/od19_list_columns/static/src/js/column_manager.js:0
 msgid "Show all"
 msgstr "แสดงทั้งหมด"
 

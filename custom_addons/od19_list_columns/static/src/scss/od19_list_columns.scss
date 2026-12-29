@@ -1,29 +1,82 @@
-// OD19 List Column Manager
-// Palette อ้างอิงจาก mockup ที่อนุมัติ (list-column-manager-mockup.html)
+// OD19 List Column Manager — relaxed, soft, tactile
+// โทนนุ่ม สบายตา เน้นความรู้สึก "เปิดแล้วเพลิน ใช้ง่าย"
 
-$od19-lc-accent: #71639e;
-$od19-lc-accent-600: #5f5290;
-$od19-lc-accent-050: #f2f0f8;
-$od19-lc-ink: #1f1c2b;
-$od19-lc-ink-2: #5b5768;
-$od19-lc-ink-3: #8b8798;
-$od19-lc-line: #e6e3ee;
-$od19-lc-ok: #2e9e6b;
-$od19-lc-warn: #c9852b;
-$od19-lc-radius: 14px;
+$od19-lc-accent: #6f63a5;
+$od19-lc-accent-600: #5b4f8e;
+$od19-lc-accent-050: #f3f1fa;
+$od19-lc-accent-100: #e7e3f6;
+$od19-lc-ink: #241f36;
+$od19-lc-ink-2: #5c5772;
+$od19-lc-ink-3: #918da6;
+$od19-lc-line: #ebe8f3;
+$od19-lc-ok: #2f9e6b;
+$od19-lc-warn: #c98a2e;
+$od19-lc-radius: 18px;
+$od19-lc-radius-sm: 11px;
+$od19-lc-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
 .o_od19_lc {
-    // wrapper ของปุ่ม + panel
     &.position-relative {
         position: relative;
     }
 }
 
+// ---- ปุ่ม "คอลัมน์" ----
 .o_od19_lc_btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     white-space: nowrap;
+    border: 1px solid $od19-lc-line;
+    background: #fff;
+    color: $od19-lc-ink-2;
+    border-radius: 999px;
+    padding: 0.32rem 0.85rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(36, 31, 54, 0.05);
+    transition: background 0.18s $od19-lc-ease, color 0.18s $od19-lc-ease,
+        border-color 0.18s $od19-lc-ease, box-shadow 0.18s $od19-lc-ease,
+        transform 0.18s $od19-lc-ease;
 
-    i {
-        vertical-align: middle;
+    .o_od19_lc_btn_icon {
+        display: inline-flex;
+        opacity: 0.8;
+    }
+
+    .o_od19_lc_chev {
+        opacity: 0.7;
+        transition: transform 0.22s $od19-lc-ease;
+    }
+
+    &:hover {
+        color: $od19-lc-accent-600;
+        border-color: $od19-lc-accent-100;
+        background: $od19-lc-accent-050;
+        box-shadow: 0 4px 12px -4px rgba(111, 99, 165, 0.35);
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    &.is-open {
+        color: #fff;
+        border-color: transparent;
+        background: linear-gradient(155deg, $od19-lc-accent, $od19-lc-accent-600);
+        box-shadow: 0 10px 22px -10px rgba(111, 99, 165, 0.85);
+
+        .o_od19_lc_btn_icon {
+            opacity: 1;
+        }
+
+        .o_od19_lc_chev {
+            opacity: 1;
+            transform: rotate(180deg);
+        }
     }
 }
 
@@ -34,25 +87,41 @@ $od19-lc-radius: 14px;
     background: transparent;
 }
 
+// ---- แผงจัดการคอลัมน์ ----
 .o_od19_lc_panel {
     position: absolute;
-    top: 56px;
-    right: 16px;
+    top: calc(100% + 10px);
+    right: 0;
     z-index: 1030;
-    width: 344px;
-    max-width: calc(100vw - 32px);
-    background: #fff;
-    border: 1px solid $od19-lc-line;
+    width: 360px;
+    max-width: calc(100vw - 24px);
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.8);
     border-radius: $od19-lc-radius;
-    box-shadow: 0 18px 48px rgba(31, 28, 43, 0.18);
+    box-shadow: 0 24px 60px -20px rgba(36, 31, 54, 0.42), 0 2px 8px rgba(36, 31, 54, 0.06);
     color: $od19-lc-ink;
     font-size: 0.875rem;
     overflow: hidden;
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    transform-origin: top right;
+    animation: od19-lc-pop 0.18s $od19-lc-ease;
+}
+
+@keyframes od19-lc-pop {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .o_od19_lc_head {
-    padding: 0.85rem 0.9rem 0.6rem;
+    padding: 0.9rem 1rem 0.7rem;
     border-bottom: 1px solid $od19-lc-line;
 }
 
@@ -61,146 +130,230 @@ $od19-lc-radius: 14px;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.65rem;
 }
 
 .o_od19_lc_title {
     font-weight: 600;
+    font-size: 0.9375rem;
     color: $od19-lc-ink;
 }
 
 .o_od19_lc_count {
     font-size: 0.75rem;
-    color: $od19-lc-ink-3;
+    font-weight: 600;
+    color: $od19-lc-accent-600;
     background: $od19-lc-accent-050;
+    border: 1px solid $od19-lc-accent-100;
     border-radius: 999px;
-    padding: 0.1rem 0.5rem;
+    padding: 0.12rem 0.6rem;
 }
 
 .o_od19_lc_search {
-    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid $od19-lc-line;
+    border-radius: $od19-lc-radius-sm;
+    background: #fff;
+    padding: 0.4rem 0.7rem;
+    color: $od19-lc-ink-3;
+    transition: border-color 0.18s $od19-lc-ease, box-shadow 0.18s $od19-lc-ease;
+
+    svg {
+        flex: 0 0 auto;
+    }
 
     input {
-        width: 100%;
-        border: 1px solid $od19-lc-line;
-        border-radius: 10px;
-        padding: 0.35rem 0.6rem;
+        flex: 1 1 auto;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
         font-size: 0.8125rem;
-        outline: none;
         color: $od19-lc-ink;
-
-        &:focus {
-            border-color: $od19-lc-accent;
-            box-shadow: 0 0 0 3px rgba(113, 99, 158, 0.15);
-        }
 
         &::placeholder {
             color: $od19-lc-ink-3;
         }
     }
+
+    &:focus-within {
+        border-color: $od19-lc-accent;
+        box-shadow: 0 0 0 3px rgba(111, 99, 165, 0.14);
+
+        svg {
+            color: $od19-lc-accent;
+        }
+    }
 }
 
-.o_od19_lc_body {
-    max-height: 46vh;
+// ---- ชิป "ที่กำลังแสดง" ----
+.o_od19_lc_shown {
+    padding: 0.75rem 1rem 0.15rem;
+}
+
+.o_od19_lc_shown_label {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 600;
+    color: $od19-lc-ink-3;
+    margin-bottom: 0.5rem;
+}
+
+.o_od19_lc_chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    max-height: 92px;
     overflow-y: auto;
-    padding: 0.4rem 0.4rem 0.5rem;
+}
+
+.o_od19_lc_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.75rem;
+    color: $od19-lc-ink-2;
+    background: $od19-lc-accent-050;
+    border: 1px solid $od19-lc-accent-100;
+    border-radius: 999px;
+    padding: 0.15rem 0.55rem;
+    white-space: nowrap;
+
+    &.is-removable {
+        cursor: pointer;
+        transition: background 0.16s $od19-lc-ease, color 0.16s $od19-lc-ease,
+            border-color 0.16s $od19-lc-ease, transform 0.16s $od19-lc-ease;
+
+        &:hover {
+            color: #b4555f;
+            background: #fbeef0;
+            border-color: #f3d6da;
+            transform: translateY(-1px);
+        }
+    }
+
+    .o_od19_lc_chip_x {
+        flex: 0 0 auto;
+        opacity: 0.55;
+    }
+}
+
+// ---- รายการฟิลด์ ----
+.o_od19_lc_body {
+    max-height: 42vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.5rem 0.5rem 0.6rem;
 }
 
 .o_od19_lc_group_name {
     font-size: 0.6875rem;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.07em;
+    font-weight: 600;
     color: $od19-lc-ink-3;
-    padding: 0.5rem 0.5rem 0.25rem;
+    padding: 0.55rem 0.6rem 0.3rem;
 }
 
 .o_od19_lc_item {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.35rem 0.5rem;
-    border-radius: 9px;
+    gap: 0.6rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: $od19-lc-radius-sm;
     cursor: pointer;
     user-select: none;
+    transition: background 0.16s $od19-lc-ease, transform 0.12s $od19-lc-ease;
 
     &:hover {
         background: $od19-lc-accent-050;
     }
 
-    &.locked {
-        cursor: default;
-        opacity: 0.6;
-
-        &:hover {
-            background: transparent;
-        }
-    }
-
-    .o_od19_lc_grip {
-        color: $od19-lc-ink-3;
-        opacity: 0.5;
-        cursor: grab;
-        font-size: 0.75rem;
-    }
-
-    .o_od19_lc_check {
-        width: 17px;
-        height: 17px;
-        border-radius: 5px;
-        border: 1.5px solid $od19-lc-ink-3;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex: 0 0 auto;
-        color: #fff;
-
-        svg {
-            width: 11px;
-            height: 11px;
-            opacity: 0;
-        }
-    }
-
-    &.on .o_od19_lc_check {
-        background: $od19-lc-accent;
-        border-color: $od19-lc-accent;
-
-        svg {
-            opacity: 1;
-        }
+    &:active {
+        transform: scale(0.99);
     }
 
     .o_od19_lc_label {
         flex: 1 1 auto;
+        min-width: 0;
         color: $od19-lc-ink;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+        transition: color 0.16s $od19-lc-ease;
+    }
+
+    &.on .o_od19_lc_label {
+        color: $od19-lc-accent-600;
+        font-weight: 600;
     }
 
     .o_od19_lc_badge {
         flex: 0 0 auto;
         font-size: 0.6875rem;
         color: $od19-lc-warn;
-        border: 1px solid rgba(201, 133, 43, 0.35);
-        background: rgba(201, 133, 43, 0.1);
+        background: #fdf4e6;
+        border: 1px solid #f0e2c8;
         border-radius: 999px;
-        padding: 0 0.4rem;
+        padding: 0 0.45rem;
+    }
+
+    .o_od19_lc_switch {
+        flex: 0 0 auto;
+        width: 30px;
+        height: 18px;
+        border-radius: 999px;
+        background: #e3e0ee;
+        padding: 2px;
+        display: inline-flex;
+        align-items: center;
+        transition: background 0.2s $od19-lc-ease;
+
+        .o_od19_lc_knob {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(36, 31, 54, 0.28);
+            transform: translateX(0);
+            transition: transform 0.22s $od19-lc-ease;
+        }
+    }
+
+    &.on .o_od19_lc_switch {
+        background: linear-gradient(135deg, $od19-lc-accent, $od19-lc-accent-600);
+
+        .o_od19_lc_knob {
+            transform: translateX(12px);
+        }
     }
 }
 
 .o_od19_lc_empty {
-    padding: 1.5rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2rem 0.75rem;
     text-align: center;
     color: $od19-lc-ink-3;
     font-size: 0.8125rem;
+
+    svg {
+        opacity: 0.5;
+    }
 }
 
 .o_od19_lc_legend {
     display: flex;
     gap: 0.9rem;
     flex-wrap: wrap;
-    padding: 0.4rem 0.9rem 0.6rem;
+    padding: 0.45rem 1rem 0.6rem;
     font-size: 0.6875rem;
     color: $od19-lc-ink-3;
     border-top: 1px solid $od19-lc-line;
@@ -225,10 +378,10 @@ $od19-lc-radius: 14px;
 .o_od19_lc_foot {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.6rem 0.9rem;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
     border-top: 1px solid $od19-lc-line;
-    background: #fbfaff;
+    background: rgba(250, 249, 253, 0.7);
 
     .spacer {
         flex: 1 1 auto;
@@ -239,23 +392,50 @@ $od19-lc-radius: 14px;
         font-size: 0.8125rem;
         text-decoration: none;
         cursor: pointer;
+        transition: color 0.16s $od19-lc-ease;
 
         &:hover {
+            color: $od19-lc-accent;
             text-decoration: underline;
+            text-underline-offset: 2px;
         }
     }
 
     .o_od19_lc_save {
         border: none;
-        background: $od19-lc-accent;
         color: #fff;
-        border-radius: 9px;
-        padding: 0.3rem 0.8rem;
+        background: linear-gradient(150deg, $od19-lc-accent, $od19-lc-accent-600);
+        border-radius: 999px;
+        padding: 0.36rem 1rem;
         font-size: 0.8125rem;
+        font-weight: 600;
         cursor: pointer;
+        box-shadow: 0 6px 16px -8px rgba(111, 99, 165, 0.85);
+        transition: transform 0.16s $od19-lc-ease, box-shadow 0.16s $od19-lc-ease,
+            filter 0.16s $od19-lc-ease;
 
         &:hover {
-            background: $od19-lc-accent-600;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px -10px rgba(111, 99, 165, 0.95);
+            filter: brightness(1.05);
         }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_od19_lc_btn,
+    .o_od19_lc_chev,
+    .o_od19_lc_item,
+    .o_od19_lc_switch,
+    .o_od19_lc_knob,
+    .o_od19_lc_save,
+    .o_od19_lc_chip,
+    .o_od19_lc_panel {
+        animation: none !important;
+        transition: none !important;
     }
 }

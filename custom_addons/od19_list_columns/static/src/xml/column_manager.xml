@@ -4,16 +4,18 @@
     <t t-name="od19_list_columns.ColumnManager">
         <div class="o_od19_lc position-relative">
             <button type="button"
-                    class="btn btn-secondary o_od19_lc_btn"
-                    t-att-class="{ active: state.open }"
+                    class="o_od19_lc_btn"
+                    t-att-class="{ 'is-open': state.open }"
                     t-att-aria-expanded="state.open ? 'true' : 'false'"
                     t-on-click="togglePanel">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="me-1">
-                    <rect x="3" y="4" width="18" height="16" rx="2"/>
-                    <path d="M9 4v16M15 4v16"/>
-                </svg>
+                <span class="o_od19_lc_btn_icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                        <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+                        <path d="M9 4v16M15 4v16"/>
+                    </svg>
+                </span>
                 <t t-out="labels.button"/>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-1">
+                <svg class="o_od19_lc_chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                     <path d="m6 9 6 6 6-6"/>
                 </svg>
             </button>
@@ -26,8 +28,29 @@
                         <span class="o_od19_lc_title" t-out="labels.title"/>
                         <span class="o_od19_lc_count" t-out="countLabel"/>
                     </div>
-                    <div class="o_od19_lc_search">
+                    <label class="o_od19_lc_search">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="m21 21-4.3-4.3"/>
+                        </svg>
                         <input type="text" t-model="state.filter" t-att-placeholder="labels.search"/>
+                    </label>
+                </div>
+
+                <div t-if="shownItems.length" class="o_od19_lc_shown">
+                    <div class="o_od19_lc_shown_label" t-out="labels.shown"/>
+                    <div class="o_od19_lc_chips">
+                        <t t-foreach="shownItems" t-as="chip" t-key="chip.name">
+                            <span class="o_od19_lc_chip"
+                                  t-att-class="{ 'is-removable': chip.removable }"
+                                  t-att-title="chip.removable ? labels.remove : ''"
+                                  t-on-click="() => this.onChip(chip)">
+                                <t t-out="chip.label"/>
+                                <svg t-if="chip.removable" class="o_od19_lc_chip_x" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                                    <path d="M6 6l12 12M18 6 6 18"/>
+                                </svg>
+                            </span>
+                        </t>
                     </div>
                 </div>
 
@@ -38,22 +61,21 @@
                             <div class="o_od19_lc_item"
                                  t-att-class="{ on: isOn(item.name) }"
                                  t-on-click="() => this.toggle(item.name)">
-                                <svg class="o_od19_lc_grip" width="10" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                    <circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/>
-                                    <circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/>
-                                    <circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/>
-                                </svg>
-                                <span class="o_od19_lc_check">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="m5 13 4 4L19 7"/>
-                                    </svg>
-                                </span>
                                 <span class="o_od19_lc_label" t-out="item.label"/>
                                 <span t-if="!item.stored" class="o_od19_lc_badge" t-out="labels.computed"/>
+                                <span class="o_od19_lc_switch">
+                                    <span class="o_od19_lc_knob"/>
+                                </span>
                             </div>
                         </t>
                     </t>
-                    <div t-if="!hasVisibleItems" class="o_od19_lc_empty" t-out="labels.empty"/>
+                    <div t-if="!hasVisibleItems" class="o_od19_lc_empty">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="m21 21-4.3-4.3"/>
+                        </svg>
+                        <span t-out="labels.empty"/>
+                    </div>
                 </div>
 
                 <div class="o_od19_lc_legend">
