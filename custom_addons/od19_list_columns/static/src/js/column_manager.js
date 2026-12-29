@@ -84,6 +84,8 @@ export class ColumnManager extends Component {
             button: _t("Columns"),
             title: _t("Manage columns"),
             search: _t("Search columns…"),
+            shown: _t("Showing"),
+            remove: _t("Remove"),
             all: _t("Show all"),
             reset: _t("Reset to default"),
             save: _t("Save as mine"),
@@ -153,6 +155,42 @@ export class ColumnManager extends Component {
         const arch = this.archFieldNames.size;
         const extra = Object.values(this.state.selection).filter(Boolean).length;
         return this.labels.count(arch + extra);
+    }
+
+    /** คอลัมน์ที่มาจาก arch เสมอ (แกะออกไม่ได้) ใช้แสดงเป็นชิปด้านบน */
+    get baseColumns() {
+        const items = [];
+        for (const column of this.props.archInfo.columns || []) {
+            if (column.type !== "field" || !column.name) {
+                continue;
+            }
+            const field = this.props.fields[column.name];
+            items.push({
+                name: column.name,
+                label: (field && field.string) || column.string || column.name,
+            });
+        }
+        return items;
+    }
+
+    /** ชิปสรุป "ที่กำลังแสดงอยู่" — arch ถอดไม่ได้, ที่เลือกเพิ่มถอดได้ */
+    get shownItems() {
+        const chips = this.baseColumns.map((col) => ({ ...col, removable: false }));
+        const byName = new Map(this.allItems.map((item) => [item.name, item]));
+        for (const name of this.selectedNames) {
+            const item = byName.get(name);
+            if (item) {
+                chips.push({ name: item.name, label: item.label, removable: true });
+            }
+        }
+        return chips;
+    }
+
+    /** คลิกชิปเพื่อถอดคอลัมน์ที่เลือกเพิ่มออก */
+    onChip(chip) {
+        if (chip && chip.removable) {
+            this.state.selection[chip.name] = false;
+        }
     }
 
     isOn(name) {
