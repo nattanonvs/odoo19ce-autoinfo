@@ -6,19 +6,20 @@
     <desc id="aiMarkDesc">Capital letter A in maroon serif with a silver orbit ring and a crimson sphere</desc>
 
     <defs>
-        <linearGradient id="aiA" gradientUnits="userSpaceOnUse" x1="60" y1="40" x2="340" y2="360">
-            <stop offset="0" stop-color="#C43A34"/>
-            <stop offset="0.4" stop-color="#9E2424"/>
-            <stop offset="0.75" stop-color="#8A1E1E"/>
-            <stop offset="1" stop-color="#6B1515"/>
+        <!-- Gradients for the classic serif A, expressed in the letter's own
+             (520-wide) coordinate space that the group transform scales down. -->
+        <linearGradient id="aiA" gradientUnits="userSpaceOnUse" x1="138" y1="96" x2="422" y2="462">
+            <stop offset="0" stop-color="#C63A3A"/>
+            <stop offset="0.42" stop-color="#9E2424"/>
+            <stop offset="1" stop-color="#641212"/>
         </linearGradient>
-        <linearGradient id="aiALight" gradientUnits="userSpaceOnUse" x1="90" y1="0" x2="210" y2="0">
-            <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.32"/>
+        <linearGradient id="aiALight" gradientUnits="userSpaceOnUse" x1="152" y1="0" x2="252" y2="0">
+            <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.26"/>
             <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
         </linearGradient>
-        <linearGradient id="aiAShade" gradientUnits="userSpaceOnUse" x1="230" y1="0" x2="330" y2="0">
+        <linearGradient id="aiAShade" gradientUnits="userSpaceOnUse" x1="334" y1="0" x2="424" y2="0">
             <stop offset="0" stop-color="#000000" stop-opacity="0"/>
-            <stop offset="1" stop-color="#000000" stop-opacity="0.30"/>
+            <stop offset="1" stop-color="#000000" stop-opacity="0.26"/>
         </linearGradient>
         <linearGradient id="aiRingFront" gradientUnits="userSpaceOnUse" x1="120" y1="120" x2="330" y2="300">
             <stop offset="0" stop-color="#FFFFFF"/>
@@ -45,20 +46,27 @@
                  clip-path="url(#aiRingBackClip)"/>
     </g>
 
-    <!-- letter A -->
-    <g fill="url(#aiA)">
-        <path d="M200,46 L74,340 L152,340 L200,96 Z"/>
-        <path d="M200,46 L326,340 L248,340 L200,96 Z"/>
-        <rect x="126" y="252" width="148" height="40"/>
-        <rect x="40" y="340" width="128" height="28"/>
-        <rect x="232" y="340" width="128" height="28"/>
-    </g>
-
-    <!-- bevel: highlight left / shade right -->
-    <path d="M200,46 L74,340 L152,340 L200,96 Z" fill="url(#aiALight)"/>
-    <g fill="url(#aiAShade)">
-        <path d="M200,46 L326,340 L248,340 L200,96 Z"/>
-        <rect x="232" y="340" width="128" height="28"/>
+    <!-- letter A (classic serif, matching the original brand design) -->
+    <g transform="translate(200 200) scale(0.86) translate(-280 -285)">
+        <g fill="url(#aiA)">
+            <path d="M280,110 L262,110 L152,430 L216,430 Z"/>
+            <path d="M280,110 L298,110 L408,430 L344,430 Z"/>
+            <path d="M204,300 L356,300 L356,338 L204,338 Z"/>
+            <path d="M248,110 L312,110 L312,134 L248,134 Z"/>
+            <path d="M138,430 L230,430 L230,460 L138,460 Z"/>
+            <path d="M330,430 L422,430 L422,460 L330,460 Z"/>
+        </g>
+        <!-- bevel: highlight left / shade right -->
+        <path d="M280,110 L262,110 L152,430 L216,430 Z" fill="url(#aiALight)"/>
+        <g fill="url(#aiAShade)">
+            <path d="M280,110 L298,110 L408,430 L344,430 Z"/>
+            <path d="M330,430 L422,430 L422,460 L330,460 Z"/>
+        </g>
+        <!-- crisp top edges of the apex and the crossbar -->
+        <g fill="#E05A5A" opacity="0.55">
+            <path d="M248,110 L312,110 L312,118 L248,118 Z"/>
+            <path d="M204,300 L356,300 L356,307 L204,307 Z"/>
+        </g>
     </g>
 
     <!-- orbit ring: front half (passes in front of the A) -->
